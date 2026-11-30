@@ -203,3 +203,17 @@ def test_grep_no_runtime_module_reads_neo4j_uri_outside_resolver():
                 if pattern.search(line):
                     offenders.append(f"{path.relative_to(root)}:{number}")
     assert not offenders, "Direct Neo4j URI reads outside resolver: " + ", ".join(offenders)
+
+
+def test_browser_proxy_host_and_port_come_from_private_environment(monkeypatch):
+    import os
+    import subprocess
+    import sys
+    env = {**os.environ, 'GRAPHMINE_NEO4J_BROWSER_HOST': 'browser.example.invalid', 'GRAPHMINE_NEO4J_BROWSER_PORT': '18443'}
+    result = subprocess.run([sys.executable, '-c', 'from graphmine_agent.neo4j_browser import ORIGIN; print(ORIGIN)'],
+                            env=env, capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == 'https://browser.example.invalid:18443'
+    env.pop('GRAPHMINE_NEO4J_BROWSER_HOST')
+    result = subprocess.run([sys.executable, '-c', 'from graphmine_agent.neo4j_browser import HOST; print(HOST)'],
+                            env=env, capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == '127.0.0.1'

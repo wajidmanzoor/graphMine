@@ -53,6 +53,13 @@ workspace.
 
 ## Local service controls and manual access
 
+The Browser HTTPS/WebSocket proxy reads `GRAPHMINE_NEO4J_BROWSER_HOST` and
+`GRAPHMINE_NEO4J_BROWSER_PORT` from its private service environment. It defaults
+to loopback and port 17473. Set the intended LAN IPv4 address or hostname there
+before upgrading an existing proxy service; use only placeholders in public
+configuration. The same configured authority is checked for HTTP Host and
+WebSocket Origin and advertised in Browser discovery responses.
+
 From the checkout root, using the same Linux account that owns the services:
 
 ```sh

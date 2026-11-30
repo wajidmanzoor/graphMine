@@ -5,6 +5,8 @@ Neo4j; this proxy neither stores credentials nor authenticates on a user's behal
 """
 
 import asyncio
+import os
+import re
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
@@ -24,8 +26,12 @@ from .errors import AnalyticsError
 from .neo4j_backend import local_browser_endpoints
 from .neo4j_local import cli_settings
 
-HOST = "10.33.76.25"
-PORT = 17473
+HOST = os.environ.get("GRAPHMINE_NEO4J_BROWSER_HOST", "127.0.0.1").strip()
+if not re.fullmatch(r"[A-Za-z0-9.-]+", HOST):
+    raise ValueError("GRAPHMINE_NEO4J_BROWSER_HOST must be an IPv4 address or hostname")
+PORT = int(os.environ.get("GRAPHMINE_NEO4J_BROWSER_PORT", "17473"))
+if not 1 <= PORT <= 65535:
+    raise ValueError("GRAPHMINE_NEO4J_BROWSER_PORT must be between 1 and 65535")
 AUTHORITY = f"{HOST}:{PORT}"
 ORIGIN = f"https://{AUTHORITY}"
 REPOSITORY = Path(__file__).resolve().parents[2]
