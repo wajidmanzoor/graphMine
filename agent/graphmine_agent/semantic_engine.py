@@ -47,7 +47,7 @@ def load_engine() -> SemanticEngine:
         package = Path(distribution.locate_file("ladybug")).resolve()
         manifest = json.loads((package / "_graphmine_tento.json").read_text())
         if (manifest["commit"] != lock["commit"] or manifest["backend"] != "pybind"
-                or manifest.get("patches", []) != lock.get("patches", [])):
+                or manifest["source_tree"] != lock["source_tree"]):
             raise ValueError("Different engine source")
         native_path = (package / manifest["native_file"]).resolve()
         if native_path.parent != package:
@@ -73,7 +73,7 @@ def load_engine() -> SemanticEngine:
 def require_live_controls() -> None:
     """Fail before contacting a model when the pinned engine lacks its controls."""
     lock = engine_lock()
-    if (lock["live_blockers"] or lock["integration_blockers"] or not lock.get("patches")
+    if (lock["live_blockers"] or lock["integration_blockers"] or not lock.get("source_tree", {}).get("sha256")
             or lock.get("contract") != "supervised-live-v1"):
         raise AnalyticsError(
             "Live semantic execution requires the verified native request controls, "

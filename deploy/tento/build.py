@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build pinned Tentō plus reviewed patches in an isolated source tree."""
+"""Build the content-verified vendored Tentō source with out-of-tree artifacts."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tarfile
 import tomllib
 
+from source_tree import tree_identity
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = ROOT / "agent/graphmine_agent/semantic_engine.lock.json"
@@ -32,40 +32,21 @@ def output(command):
 
 
 def checked_source(source, lock):
-    if not (source / "ladybug/tools/python_api/Makefile").is_file():
-        raise ValueError("Initialize the private submodule: git submodule update --init third_party/tento")
-    commit = output(["git", "-C", str(source), "rev-parse", "HEAD"])
-    if commit != lock["commit"]:
-        raise ValueError("Tentō HEAD does not match semantic_engine.lock.json")
-    if output(["git", "-C", str(source), "status", "--porcelain", "--untracked-files=no"]):
-        raise ValueError("Tentō has tracked changes; build the unmodified pinned source")
+    if not (source / "ladybug/tools/python_api/CMakeLists.txt").is_file():
+        raise ValueError("The checkout is missing vendored source at third_party/tento/ladybug")
+    if tree_identity(source / "ladybug") != lock.get("source_tree"):
+        raise ValueError("Vendored Tentō content does not match semantic_engine.lock.json")
 
 
-def patched_source(source, build_dir, lock):
-    patches = lock.get("patches", [])
-    for item in patches:
-        if digest(ROOT / item["path"]) != item["sha256"]:
-            raise ValueError("Native patch does not match the engine lock")
-    identity = {"commit": lock["commit"], "patches": patches}
-    destination = build_dir / "source"
+def checked_build_directory(build_dir, lock, suffix):
+    identity = {"commit": lock["commit"], "source_tree": lock["source_tree"], "python_suffix": suffix}
     stamp = build_dir / "source-identity.json"
-    if destination.exists():
-        if not stamp.is_file() or json.loads(stamp.read_text()) != identity:
-            raise ValueError("Use a new --build-dir for a changed source or patch set")
-        return destination
-    destination.mkdir()
-    process = subprocess.Popen(["git", "-C", str(source), "archive", lock["commit"]], stdout=subprocess.PIPE)
-    try:
-        with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
-            archive.extractall(destination, filter="data")
-    finally:
-        process.stdout.close()
-    if process.wait():
-        raise ValueError("Could not export the pinned native source")
-    for item in patches:
-        subprocess.run(["git", "apply", str(ROOT / item["path"])], cwd=destination, check=True)
+    if stamp.exists():
+        if json.loads(stamp.read_text()) != identity:
+            raise ValueError("Use a new --build-dir for a changed source tree or Python ABI")
+    elif (build_dir / "native").exists() or (build_dir / "source").exists():
+        raise ValueError("Use a new --build-dir; existing native artifacts have no source identity")
     stamp.write_text(json.dumps(identity, indent=2) + "\n")
-    return destination
 
 
 def stage_package(stage, source, native, lock):
@@ -76,12 +57,12 @@ def stage_package(stage, source, native, lock):
     manifest = {
         "repository": lock["repository"], "commit": lock["commit"],
         "backend": "pybind", "native_file": native.name, "native_sha256": digest(native),
-        "patches": lock.get("patches", []),
+        "source_tree": lock["source_tree"],
     }
     (package / "_graphmine_tento.json").write_text(json.dumps(manifest, indent=2) + "\n")
     shutil.copy2(source / "ladybug/LICENSE", stage / "LICENSE")
-    # Keep bundled dependency notices with the binary, without editing the submodule.
-    for path in (source / "ladybug/third_party").rglob("*"):
+    # Keep all upstream notices with the binary, including extensions/dependencies.
+    for path in (source / "ladybug").rglob("*"):
         if path.is_file() and path.name.upper().startswith(("LICENSE", "COPYING", "NOTICE")):
             target = package / "_licenses" / path.relative_to(source / "ladybug")
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -128,7 +109,7 @@ def main():
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    for tool in ("git", "make", "cmake", "ninja", "uv", "c++"):
+    for tool in ("cmake", "ninja", "uv", "c++"):
         if not shutil.which(tool):
             parser.error(f"Required build tool is missing: {tool}")
     # Do not resolve the interpreter symlink: doing so would bypass its virtualenv.
@@ -156,18 +137,16 @@ def main():
         parser.error("The semantic extra and engine lock disagree")
     build_dir = args.build_dir.resolve()
     if build_dir == source or source in build_dir.parents:
-        parser.error("The packaging directory must be outside the Tentō submodule")
+        parser.error("The packaging directory must be outside the vendored Tentō source")
     build_dir.mkdir(parents=True, exist_ok=True)
-    upstream = source
-    source = patched_source(upstream, build_dir, lock)
+    checked_build_directory(build_dir, lock, target["suffix"])
     build_python = build_dir / "venv/bin/python"
     env = os.environ.copy()
     for name in ("PYTHONPATH", "PYTHONHOME", "OPENROUTER_API_KEY", "LLM_API_KEY", "GRAPHMINE_LLM_API_KEY"):
         env.pop(name, None)
     env["UV_CACHE_DIR"] = str(build_dir / "uv-cache")
     env["CMAKE_BUILD_PARALLEL_LEVEL"] = str(args.jobs)
-    env["GEN"] = "Ninja"
-    env["BUILD_CLEAN"] = "0"
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     log_path = build_dir / "build.log"
     print(f"Building Tentō {lock['commit']}; log: {log_path}", flush=True)
     with log_path.open("w") as log:
@@ -179,9 +158,15 @@ def main():
         elif output([str(build_python), "-c", "import sysconfig; print(sysconfig.get_config_var('EXT_SUFFIX'))"]) != target["suffix"]:
             raise ValueError("Use a separate --build-dir for each Python ABI")
         run(["uv", "pip", "install", "--python", build_python, *BUILD_REQUIREMENTS])
-        run(["make", "-C", source / "ladybug/tools/python_api", "-o", "requirements", "build-pybind-subdir",
-             f"LBUG_SOURCE_DIR={source / 'ladybug'}", f"PYTHON_BIN={build_python}"])
-        native = source / "ladybug/tools/python_api/build/ladybug" / ("_lbug" + target["suffix"])
+        native_build = build_dir / "native"
+        run(["cmake", "-S", source / "ladybug/tools/python_api", "-B", native_build, "-G", "Ninja",
+             "-DCMAKE_BUILD_TYPE=Release", f"-DLBUG_SOURCE_DIR={source / 'ladybug'}",
+             f"-DPYTHON_EXECUTABLE={build_python}", f"-DPython_EXECUTABLE={build_python}",
+             f"-DPython3_EXECUTABLE={build_python}",
+             "-DPYBIND11_PYTHON_VERSION=" + ".".join(map(str, target["version"]))])
+        run(["cmake", "--build", native_build, "--config", "Release", "--target", "_lbug",
+             "--parallel", args.jobs])
+        native = native_build / "ladybug" / ("_lbug" + target["suffix"])
         if not native.is_file():
             raise ValueError("The source build did not produce the requested Python ABI")
         wheels = build_dir / "wheels"
@@ -196,7 +181,7 @@ def main():
         if args.install:
             run(["uv", "pip", "install", "--python", target_python,
                  "--reinstall-package", lock["distribution"], wheel])
-    checked_source(upstream, lock)
+    checked_source(source, lock)
     evidence = {
         "timestamp": datetime.now(timezone.utc).isoformat(), "source": manifest,
         "target": target, "build_requirements": BUILD_REQUIREMENTS, "jobs": args.jobs,

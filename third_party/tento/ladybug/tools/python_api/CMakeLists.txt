@@ -70,9 +70,9 @@ pybind11_add_module(_lbug
 
 set_target_properties(_lbug
         PROPERTIES
-        LIBRARY_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/ladybug"
-        RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/ladybug"
-        ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/ladybug")
+        LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/ladybug"
+        RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/ladybug"
+        ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/ladybug")
 
 # Ensure hidden visibility is enforced for smaller binary sizes.
 set_target_properties(_lbug PROPERTIES
@@ -116,7 +116,7 @@ elseif(WIN32)
     # No extra extraction step is needed; the .pyd is already free of debug data.
     set_target_properties(_lbug PROPERTIES
         PDB_NAME "_lbug"
-        PDB_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/ladybug"
+        PDB_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/ladybug"
     )
 
     # Optional: Automatically optimize and strip unreferenced code/data.

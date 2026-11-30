@@ -14,14 +14,15 @@ spec.loader.exec_module(acceptance)
 @pytest.fixture
 def source():
     path = ROOT / "third_party/tento"
-    if not (path / "ladybug/scripts/paper/workload.py").is_file():
-        pytest.skip("initialize the pinned Tentō submodule for workload inventory checks")
+    assert (path / "ladybug/scripts/paper/workload.py").is_file(), "Vendored workload inventory is required"
     return path
 
 
 def test_every_workload_is_recorded_without_claiming_execution(source, tmp_path):
     report = acceptance.inventory(source, tmp_path, "local-fixture-model")
     assert report["status"] == "blocked" and not report["runner"]["invoked"]
+    assert report["source_matches_lock"]
+    assert report["source_tree"] == report["engine_lock"]["source_tree"]
     assert report["completed_workloads"] == report["failed_workloads"] == report["provider_requests_sent"] == 0
     assert [row["query"] for row in report["workloads"]] == [f"W{i}" for i in range(1, 25)]
     for row in report["workloads"]:

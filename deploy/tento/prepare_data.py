@@ -47,13 +47,18 @@ def export_flights(source, target):
             writer.writerow({"src": row["from"], "dst": row["to"]})
 
 
-def prepare(destination, download=False):
+def prepare(destination, movies_source, download=False):
+    if not movies_source.is_dir():
+        raise ValueError("Movie benchmark data is not vendored; --movies-source must name an external input directory")
+    lock = json.loads((ROOT / "agent/graphmine_agent/semantic_engine.lock.json").read_text())
+    source_tree = json.loads(subprocess.check_output(
+        [sys.executable, str(ROOT / "deploy/tento/source_tree.py"), "--check"], text=True))
     destination.mkdir(parents=True, exist_ok=True)
     demo, export = destination / "demo", destination / "paper_eval/export"
     demo.mkdir(exist_ok=True); export.mkdir(parents=True, exist_ok=True)
     movies = destination / "semantic_movies"
     subprocess.run([sys.executable, str(SOURCE / "ladybug/scripts/llm/load_semantic_movies.py"),
-                    "--source", str(SOURCE / "ipdb/benchmark/semantic_benchmark/data"), "--out", str(movies)], check=True)
+                    "--source", str(movies_source), "--out", str(movies)], check=True)
     build(demo / "semantic_movies.lbdb", (movies / "load.cypher").read_text())
     for name in ("movie.csv", "person.csv"):
         shutil.copy2(movies / name, export / name)
@@ -69,8 +74,8 @@ def prepare(destination, download=False):
     # W19 asks llm_build_graph to design its own schema. Precreating the older
     # quickstart's Professor(field) table collides with generated properties.
     build(demo / "kg.lbdb", "RETURN 1;")
-    origins = {"semantic_movies": {"repository_commit": subprocess.check_output(
-        ["git", "-C", str(SOURCE), "rev-parse", "HEAD"], text=True).strip(), "loader": "load_semantic_movies.py"}}
+    origins = {"semantic_movies": {"repository_commit": lock["commit"], "source_tree": source_tree,
+                                   "loader": "load_semantic_movies.py"}}
     origins["kg"] = {"workload": "W19", "initial_state": "empty database; model designs the schema"}
     if download:
         revision = subprocess.check_output(["git", "ls-remote", "https://github.com/jpatokal/openflights.git", "HEAD"], text=True).split()[0]
@@ -109,7 +114,11 @@ def prepare(destination, download=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", required=True, type=Path)
+    parser.add_argument("--movies-source", required=True, type=Path,
+                        help="External ipdb/benchmark/semantic_benchmark/data directory; not included in GraphMine")
     parser.add_argument("--download-openflights", action="store_true")
     args = parser.parse_args()
-    report = prepare(args.data_root.resolve(), args.download_openflights)
+    if not args.movies_source.is_dir():
+        parser.error("--movies-source must name an existing external movie input directory")
+    report = prepare(args.data_root.resolve(), args.movies_source.resolve(), args.download_openflights)
     print(json.dumps({"origins": report["origins"], "files": len(report["files"]), "unavailable": report["unavailable"]}, indent=2))

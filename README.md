@@ -54,6 +54,11 @@ workflows, visualization, exports and account limits in more detail.
 
 ## Install and run locally
 
+Tentō's semantic engine is included as ordinary source in
+[`third_party/tento`](third_party/tento/SOURCE.md), with permission from Zachary
+Zhao. No private submodule access is needed. The optional source-built Python
+wheel and its checks are documented in the [Tentō build guide](deploy/tento/README.md).
+
 The following setup uses Linux and Bash. It builds the CPU runtime and starts
 the web workspace with local accounts. You can build workflows in Expert mode
 without a language model; natural-language planning requires the optional

@@ -6,13 +6,13 @@ sent to the author. [Report and measurements](../../agent/evaluation/reports/ten
 and [reproduction instructions](README.md) accompany every request.
 
 The user authorized “fix the rest of the things whatever is needed” after the
-Phase 5 checkpoint. GraphMine now carries a reviewable local patch outside the
-unchanged pinned submodule. Requests 1–3 below describe the original upstream
+Phase 5 checkpoint. GraphMine now vendors the engine with the reviewed supervision and
+batch-priority changes applied to its source. Requests 1–3 below describe the original upstream
 deficiencies; the local supervised-worker contract addresses them and passes
 native fixtures plus real local-Qwen verification. No message has been sent to
 the author. The earlier author-only decision is superseded for this local work.
 
-See [the patch](patches/0001-supervised-live-contracts.patch),
+See [the source and adaptation history](../../third_party/tento/SOURCE.md),
 [build instructions](README.md), and
 [live verification](../../agent/evaluation/reports/tento_fixes_20261127.md).
 The remaining author dependencies are the missing benchmark samples/reference

@@ -1,5 +1,19 @@
 # Third-party research artifacts
 
+## Tentō and LadybugDB
+
+The semantic engine in [`third_party/tento/ladybug`](third_party/tento/ladybug)
+is Tentō by **Zachary Zhao**, based on the **LadybugDB project**, from
+[`zacharyzhijun/francis`](https://github.com/zacharyzhijun/francis) at
+`62e124217e2c0f82e327136b5888263e95671fae`. Public copying was authorized by
+Zachary, as confirmed by GraphMine's owner. The upstream [MIT license](third_party/tento/ladybug/LICENSE)
+is preserved, including the Kùzu Inc. and Ladybug Memory Inc. copyright notices.
+Extension and bundled dependency licenses remain in their original locations;
+the wheel also includes these notices. See [source provenance and exclusions](third_party/tento/SOURCE.md)
+for the export and GraphMine adaptations.
+
+## Browser dependencies
+
 The result-view browser assets are rebuilt offline from exact versions in
 `agent/frontend/package-lock.json`. Their license texts are retained in
 `agent/graphmine_agent/static/vendor/`.

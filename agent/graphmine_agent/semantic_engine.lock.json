@@ -2,7 +2,7 @@
   "repository": "https://github.com/zacharyzhijun/francis",
   "commit": "62e124217e2c0f82e327136b5888263e95671fae",
   "distribution": "graphmine-tento",
-  "version": "0.1.0+62e124217e2c.gm2",
+  "version": "0.1.0+62e124217e2c.gm3",
   "required_functions": [
     "LLM",
     "LLM_SCORE",
@@ -14,15 +14,9 @@
   "live_blockers": [],
   "integration_blockers": [],
   "graph_mapping": "explicit-labels-v1",
-  "patches": [
-    {
-      "path": "deploy/tento/patches/0001-supervised-live-contracts.patch",
-      "sha256": "c711e4c782ae05bb0e7218689027bf989a901f6853970c4bb5425550728388fe"
-    },
-    {
-      "path": "deploy/tento/patches/0002-batch-priority.patch",
-      "sha256": "c06bc02c65a1ac3b2c8bf679b8add743240a6bcb8f17439dfcf791b1e3e61359"
-    }
-  ],
-  "contract": "supervised-live-v1"
+  "contract": "supervised-live-v1",
+  "source_tree": {
+    "hash_format": "sha256-path-mode-content-v1",
+    "sha256": "53297f16a8c0b4d7c47f48d8c9a92310c4c174591dfbd3f2bbfe5f7e05fe0d6f"
+  }
 }

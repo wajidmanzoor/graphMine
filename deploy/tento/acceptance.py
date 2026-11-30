@@ -113,11 +113,12 @@ def inventory(source, data_root, model_id):
                         "status": "not_measured" if METRICS[name] else "not_scored_by_paper_systems_table",
                         "optional_metric": "Annotated-object recall (separate ablation scorer)" if name == "W24" else None},
         })
-    commit = subprocess.run(["git", "-C", str(source), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    source_tree = json.loads(subprocess.check_output(
+        [sys.executable, str(ROOT / "deploy/tento/source_tree.py"), "--source", str(source / "ladybug")], text=True))
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(), "status": "blocked",
-        "kind": "live_acceptance_prerequisites", "engine_commit": commit, "engine_lock": lock,
-        "source_matches_lock": commit == lock["commit"],
+        "kind": "live_acceptance_prerequisites", "engine_commit": lock["commit"], "engine_lock": lock,
+        "source_tree": source_tree, "source_matches_lock": source_tree == lock["source_tree"],
         "runner": {"path": str(paper / "run_tento.py"), "sha256": digest(paper / "run_tento.py"),
                    "workload_sha256": digest(paper / "workload.py"), "quality_scorer_sha256": digest(paper / "make_eval_table.py"),
                    "target_aliases": target_aliases, "existing_model_ids": model_ids,

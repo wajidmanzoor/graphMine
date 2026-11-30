@@ -65,7 +65,7 @@ def test_missing_engine_is_an_actionable_503(monkeypatch):
         assert "deploy/tento/build.sh" in response.json()["error"]["message"]
 
 
-@pytest.mark.parametrize("problem", ["version", "commit", "patches", "native_hash", "missing_native", "shadowed"])
+@pytest.mark.parametrize("problem", ["version", "commit", "source_tree", "missing_source_tree", "native_hash", "missing_native", "shadowed"])
 def test_foreign_or_damaged_engine_is_rejected(tmp_path, monkeypatch, problem):
     lock = semantic_engine.engine_lock()
     package = tmp_path / "ladybug"
@@ -74,15 +74,18 @@ def test_foreign_or_damaged_engine_is_rejected(tmp_path, monkeypatch, problem):
     native.write_bytes(b"fixture native artifact")
     manifest = {
         "commit": lock["commit"], "backend": "pybind", "native_file": native.name,
-        "native_sha256": hashlib.sha256(native.read_bytes()).hexdigest(), "patches": lock.get("patches", []),
+        "native_sha256": hashlib.sha256(native.read_bytes()).hexdigest(), "source_tree": lock["source_tree"],
     }
     version = lock["version"]
     if problem == "version":
         version = "0.0.1"
     elif problem == "commit":
         manifest["commit"] = "0" * 40
-    elif problem == "patches":
-        manifest["patches"] = []
+    elif problem == "source_tree":
+        manifest["source_tree"] = {**lock["source_tree"], "sha256": "0" * 64}
+    elif problem == "missing_source_tree":
+        del manifest["source_tree"]
+        manifest["patches"] = [{"path": "obsolete.patch", "sha256": "0" * 64}]
     elif problem == "native_hash":
         native.write_bytes(b"replaced binary")
     elif problem == "missing_native":
@@ -131,6 +134,7 @@ def test_installed_engine_smoke_and_live_gate():
         assert report["status"] == expected_status
         assert report["mock"]["status"] == "passed"
         assert report["engine"]["commit"] == semantic_engine.engine_lock()["commit"]
+        assert report["engine"]["source_tree"] == semantic_engine.engine_lock()["source_tree"]
         if arguments:
             assert report["live"]["requests_sent"] == 0
             assert report["error"]["code"] == "semantic_live_configuration"
