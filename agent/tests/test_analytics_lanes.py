@@ -42,6 +42,8 @@ async def test_description_uses_full_snapshot_evidence_and_no_plan(normal):
              "edges": [{"id": i, "source": i, "target": i + 40} for i in range(40)]}
     file = service.graph_store.ingest(session_id=session, role=FileRole.graph, filename="large.json", content=json.dumps(graph).encode())
     body.inputs = {"main": InputReference(file_id=file.id)}
+    # Provenance IDs may contain the model's invented count by coincidence.
+    body.request_id = "00000000-0000-4000-9999-000000000000"
     body.message = "How many Users are loaded?"
     planner = SelectLane(settings, service, events, select=lambda payload: {
         "intent": "describe_input", "message": "ignored model count 999",
@@ -49,7 +51,9 @@ async def test_description_uses_full_snapshot_evidence_and_no_plan(normal):
     answer = await planner.plan(session, body)
     assert answer["lane"] == "describe_input" and answer["plan"] is None
     assert answer["answer"]["facts"][0]["value"] == 40
-    assert "999" not in json.dumps(answer["answer"])
+    assert "999" not in answer["answer"]["text"]
+    assert all(fact["value"] != 999 for fact in answer["answer"]["facts"])
+    assert {source["turn_id"] for source in answer["answer"]["sources"]} == {body.request_id}
     assert len(planner.calls) == 1 and service.list(session) == []
 
 
