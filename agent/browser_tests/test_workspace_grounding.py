@@ -66,6 +66,53 @@ def test_inline_answer_does_not_repeat_facts_and_keeps_saved_result_link(loading
     assert bubble.find_element(By.CSS_SELECTOR, ".grounded-answer p").is_displayed()
 
 
+def test_natural_definition_labels_model_review_separately_from_computed_facts(loading_browser, loading_server):
+    browser, server = loading_browser, loading_server
+    saved_network(server)
+    text = 'A maximal clique cannot take another member while keeping everyone connected to everyone else. It need not be the largest clique.'
+    cited = citation('doc.cliques', 'doc', 'catalog/agent_concepts.json#clique-terms')
+    event(server, 'chat', 'concept', role='user', message='What does maximal clique mean?')
+    event(server, 'chat', 'concept', role='assistant', status='answered', message=text,
+          answer={'text': text, 'citations': [cited], 'sources': [{**cited, 'title': 'Clique definitions', 'text': 'A maximal clique cannot be extended.'}],
+                  'grounding': {'checked': True, 'method': 'model_reviewed_paraphrase'}})
+    open_saved(browser, server)
+    bubble = browser.find_element(By.CSS_SELECTOR, '.assistant[data-turn="concept"]')
+    assert text in bubble.text
+    assert 'Definitions reviewed ✓' in bubble.text and 'Validated ✓' not in bubble.text
+    bubble.find_element(By.CSS_SELECTOR, '.answer-details').click()
+    step = browser.find_element(By.CSS_SELECTOR, '.activity-step[data-stage="grounding"]')
+    if not step.get_attribute('open'):
+        step.find_element(By.TAG_NAME, 'summary').click()
+    assert 'reviewed by the model against cited definitions' in step.text
+    assert 'not a computed result' in step.text
+
+
+@pytest.mark.parametrize('width', [390, 1200])
+def test_saved_output_count_preserves_scope_and_result_link_on_reload(loading_browser, loading_server, width):
+    browser, server = loading_browser, loading_server
+    browser.browsing_context.set_viewport(context=browser.current_window_handle, viewport={'width': width, 'height': 1000})
+    saved_network(server)
+    text = 'There are 2 saved groups matching size = 3.\nThe saved output is complete. Method: a heuristic, so it does not guarantee the best possible answer.'
+    cited = citation('saved.query', ref='workflow:saved-analysis:revision:1:output:core:groups:query:fixture')
+    event(server, 'chat', 'count', role='user', message='How many have size 3?')
+    event(server, 'planning', 'count', stage='inspect', status='answered', message='Answered from the saved result.')
+    event(server, 'chat', 'count', role='assistant', status='answered', lane='inspect', message=text,
+          answer={'text': text, 'citations': [cited], 'sources': [{**cited, 'text': text}], 'workflow_id': 'saved-analysis',
+                  'inspection': {'workflow_id': 'saved-analysis', 'revision': 1, 'matched_items': 2},
+                  'grounding': {'checked': True, 'method': 'saved_result_query'}})
+    open_saved(browser, server)
+    for reload in (False, True):
+        if reload:
+            browser.refresh()
+        from test_workspace_loading import wait_for
+        wait_for(browser, "document.querySelector('.assistant[data-turn=\"count\"] .grounded-answer')")
+        bubble = browser.find_element(By.CSS_SELECTOR, '.assistant[data-turn="count"]')
+        assert bubble.text.count('2 saved groups matching size = 3') == 1
+        assert 'does not guarantee the best possible answer' in bubble.text
+        assert bubble.find_element(By.CSS_SELECTOR, '.result-link').get_attribute('href').endswith('/results/saved-analysis')
+        assert browser.execute_script('return document.documentElement.scrollWidth <= innerWidth + 2')
+
+
 @pytest.mark.parametrize('status', ['ok', 'blocked', 'disabled'])
 def test_google_sources_or_failure_link_are_explicit_and_safe(loading_browser, loading_server, status):
     browser, server = loading_browser, loading_server

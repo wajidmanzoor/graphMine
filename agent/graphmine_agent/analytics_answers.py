@@ -444,6 +444,10 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
     """
     from .accounts import model_post
     from .llm_power import power_notice, power_request
+    if not data_answer and evidence.sources and all(row['kind'] in {'doc', 'contract'} for row in evidence.sources.values()):
+        from .concept_answers import compose_concept
+        return await compose_concept(settings, question, evidence, default_ids=default_ids,
+            on_call=on_call, on_start=on_start, on_power=on_power, power=power, wake=wake)
     schema = answer_schema(evidence, data_answer=data_answer)
     # Qwen's deployed grammar engine cannot compile uniqueItems. The complete
     # schema still validates its output locally, including duplicate citations.
@@ -553,9 +557,9 @@ async def compose(settings, question, facts, *, on_call=None, on_start=None, on_
 def writer_observers(settings, events, database, session_id, turn_id, *, power=None, **context):
     """One activity/capture entry per actual attempt, including a failed retry."""
     call = {}
-    async def on_start():
+    async def on_start(stage='answer'):
         call.clear()
-        call.update(turn_id=turn_id, call_id=str(uuid4()), stage='answer',
+        call.update(turn_id=turn_id, call_id=str(uuid4()), stage=stage,
                     model=settings.model_for_role('analyst'), model_provenance=settings.model_provenance('analyst'), **context)
         await events.publish(session_id, 'workflow.model_call', dict(call))
     async def on_power(state):
@@ -564,10 +568,11 @@ def writer_observers(settings, events, database, session_id, turn_id, *, power=N
              'message': 'Waking the model…' if state == 'waking' else 'The model is ready.', **context})
     async def on_call(**observation):
         if database.capture:
-            database.capture.model_call(session_id, stage='answer', turn_id=turn_id,
+            database.capture.model_call(session_id, stage=call.get('stage', 'answer'), turn_id=turn_id,
                                         workflow_id=context.get('workflow_id'), **observation)
         response = observation.get('response')
         response = response if isinstance(response, dict) else {}
+        call['model_provenance'] = settings.model_provenance('analyst', served_model=response.get('model'))
         choices = response.get('choices')
         choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
         message = choice.get('message')

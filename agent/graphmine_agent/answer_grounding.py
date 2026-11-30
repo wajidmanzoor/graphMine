@@ -60,6 +60,25 @@ class Evidence:
     def public_sources(self, identifiers):
         return [deepcopy(self.sources[key]) for key in dict.fromkeys(identifiers)]
 
+    def concept_references(self, answer):
+        """Validate citation identity for a paraphrase, not semantic entailment.
+
+        The concept writer separately reviews its meaning. Data and web answers
+        continue to use the exact-statement checker below.
+        """
+        if not isinstance(answer.get('text'), str) or not answer['text'].strip():
+            return ['The explanation is empty.']
+        citations = answer.get('citations')
+        if not isinstance(citations, list) or not citations:
+            return ['An explanation needs cited definitions.']
+        for citation in citations:
+            key = citation.get('id') if isinstance(citation, dict) else None
+            source = self.sources.get(key) if isinstance(key, str) else None
+            if (not source or source.get('turn_id') != self.turn_id or source['kind'] not in {'doc', 'contract'}
+                    or citation != self.citation(key)):
+                return ['Concept explanations may cite only current local definitions and contracts.']
+        return []
+
     def render(self, answer, *, data_answer=False):
         """Expand only citations selected from this turn's real tool results."""
         identifiers = {row['id'] for row in answer.get('citations', [])}

@@ -41,7 +41,7 @@ window.GraphMineActivity = ({state, api, node, W, methodName, qualityDescription
     catch (error) { notice(`Calculation details could not be loaded. ${error.message}`, true); }
     finally { requests.delete(key); }
   }
-  const stageNames = {family: "Family", topic: "Topic", route: "Route", candidates: "Candidates", clarify: "Clarify", plan: "Plan", validation: "Validation", calculation: "Calculation", answer: "Answer", grounding: "Grounding", sources: "Sources"};
+  const stageNames = {family: "Family", topic: "Topic", route: "Route", candidates: "Candidates", clarify: "Clarify", inspect: "Saved output", plan: "Plan", validation: "Validation", calculation: "Calculation", answer: "Answer", concept_review: "Definition review", grounding: "Grounding", sources: "Sources"};
   const statusNames = {reply: "Documentation answer", answered: "Answered", calculate: "Use the selected calculation", needs_information: "Needs clarification", options: "Choose a calculation", ready: "Ready for review", awaiting_review: "Ready for review", selected: "Selected", passed: "Passed", completed: "Complete", running: "Running", waking: "Waking the model…", failed: "Failed"};
   const title = value => String(value || "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
   const pretty = value => typeof value === "string" ? value : W.stringify(value, true);
@@ -163,7 +163,9 @@ window.GraphMineActivity = ({state, api, node, W, methodName, qualityDescription
     if (row.stage === "calculation") calculation(body, row.record, answer);
     else if (row.stage === "sources") sourceContent(body, answer);
     else if (row.stage === "grounding") {
-      body.append(node("p", {class: "grounding-status"}, answer?.grounding?.checked || row.status === "passed" ? "✓ Answer checked against recorded evidence" : "✗ Answer verification did not pass"));
+      body.append(node("p", {class: "grounding-status"}, answer?.grounding?.method === "model_reviewed_paraphrase"
+        ? "✓ Explanation reviewed by the model against cited definitions. This is not a computed result."
+        : answer?.grounding?.checked || row.status === "passed" ? "✓ Answer checked against recorded evidence" : "✗ Answer verification did not pass"));
       const sources = answer?.sources || [], sentences = String(answer?.text || answer?.lead || "").split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
       for (const sentence of sentences) {
         const matches = sources.filter(source => (source.text || source.statement || "").includes(sentence) || sentence.includes(source.text || source.statement || "\0"));

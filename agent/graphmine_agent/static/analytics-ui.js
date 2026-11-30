@@ -378,7 +378,8 @@
     const checks = [];
     if (quality.length) checks.push(quality.map(title).join(" / "));
     if (devices.length) checks.push(devices.join(" / "));
-    if (record?.validation?.workflow_hash || answer?.grounding?.checked) checks.push("Validated ✓");
+    if (answer?.grounding?.method === "model_reviewed_paraphrase") checks.push("Definitions reviewed ✓");
+    else if (record?.validation?.workflow_hash || answer?.grounding?.checked) checks.push("Validated ✓");
     if (checks.length) footer.append(node("small", {class: "answer-validation"}, checks.join(" · ")));
     if (record?.status === "completed" || results.some(result => result.status === "completed")) footer.append(node("a", {class: "result-link", href: route("results", record.id)}, "View results →"));
     if (turn) { const details = node("button", {class: "quiet answer-details", type: "button", "data-activity-turn": turn}, "Details"); details.addEventListener("click", () => activity.open(turn, null, null, details)); footer.append(details); }

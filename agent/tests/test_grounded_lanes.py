@@ -24,7 +24,7 @@ def check_turn(service, session, response, *, data=False):
 
 
 @pytest.mark.parametrize('repair_works', [True, False])
-async def test_router_claim_is_checked_once_repaired_and_recorded(setup, monkeypatch, repair_works):
+async def test_concept_draft_is_reviewed_repaired_and_recorded(setup, monkeypatch, repair_works):
     settings, service, events, session, body = setup
     settings = replace(settings, llm_enabled=True, llm_base_url='http://writer.test/v1')
     body.inputs = {}
@@ -33,20 +33,27 @@ async def test_router_claim_is_checked_once_repaired_and_recorded(setup, monkeyp
         'intent': 'reply', 'source_ids': ['doc.core-truss'], 'message': 'Mallory proved k-core has 99 members.'})
     calls = []
     def response(request):
-        calls.append(json.loads(request.content))
-        return httpx.Response(200, json={'choices': [{'message': {'content': json.dumps({
-            'text': '{{doc.core-truss}}' if repair_works else 'Mallory proved k-core has 99 members.',
-            'source_ids': ['doc.core-truss']})}}]})
+        payload = json.loads(request.content); calls.append(payload)
+        if payload['response_format']['json_schema']['name'] == 'ConceptReview':
+            value = {'supported': False, 'reason': 'The definitions contain no Mallory or computed counts.'}
+        else:
+            value = {'text': '{{doc.core-truss}}' if repair_works and len(calls) > 1 else 'Mallory proved k-core has 99 members.',
+                     'source_ids': ['doc.core-truss']}
+        return httpx.Response(200, json={'choices': [{'message': {'content': json.dumps(value)}}]})
     original = httpx.AsyncClient
     monkeypatch.setattr('graphmine_agent.analytics_answers.httpx.AsyncClient', lambda **kwargs: original(
         transport=httpx.MockTransport(response), **kwargs))
     result = await planner.plan(session, body)
-    assert len(planner.calls) == len(calls) == 1
-    assert result['answer']['grounding'] == {'checked': True, 'attempts': 2, 'fallback': not repair_works}
+    assert len(planner.calls) == 1
+    assert len(calls) == (3 if repair_works else 4)
+    assert result['answer']['grounding'] == {'checked': True, 'attempts': 2, 'fallback': not repair_works,
+                                            'method': 'exact_source_text', 'model_calls': len(calls)}
     assert 'Mallory' not in result['answer']['text'] and '99' not in result['answer']['text']
     check_turn(service, session, result)
     calls_in_activity = [row for row in service.database.events(session) if row.type == 'workflow.model_call']
-    assert len(calls_in_activity) == 1 and calls_in_activity[0].payload['stage'] == 'answer'
+    assert [call.payload['stage'] for call in calls_in_activity] == ['answer', 'concept_review', 'answer'] + ([] if repair_works else ['concept_review'])
+    reviews = [row.payload for row in service.database.events(session) if row.type == 'workflow.diagnostics' and row.payload['stage'] == 'concept_review']
+    assert all(review['outcome'] == 'grounding_failed' for review in reviews)
     assert service.list(session) == []
 
 
