@@ -43,6 +43,8 @@ jobs:
       - uses: browser-actions/setup-firefox@0bc507ddf224827e3b1af68e014d5e42ab93e795
         id: firefox
       - uses: browser-actions/setup-geckodriver@78df1e66d20b8af6da82099a570868d171e5ad18
+        with:
+          token: ${{ github.token }}
       - name: Prepare browsers
         env:
           FIREFOX_PATH: ${{ steps.firefox.outputs.firefox-path }}
