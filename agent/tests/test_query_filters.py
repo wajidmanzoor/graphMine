@@ -13,6 +13,7 @@ from graphmine_agent.query_previews import QueryPreviews
 from graphmine_agent.database_sources import validate_cypher
 from test_database_workspace import source, workspace, driver_path  # noqa: F401
 from test_database_query_projection import read_transaction
+from test_semantic_native import native_engine  # noqa: F401
 
 FILTER = "llm('qwen', 'Keep {{n.name}} {keep BOOLEAN}')"
 QUERY = f"MATCH (n) WHERE n.name IS NOT NULL AND {FILTER} RETURN n LIMIT 1"
@@ -221,3 +222,26 @@ def test_candidate_confirmation_is_owner_scoped(workspace, source, monkeypatch):
             workspace.runtime.database_jobs.confirm_candidates(job['id'])
     assert calls == []
     assert workspace.client.get(f"/api/database-jobs/{job['id']}").json()['status'] == 'awaiting_confirmation'
+
+
+def test_real_retry_and_annotation_spend_one_shared_query_budget(workspace, source, monkeypatch, native_engine):
+    from semantic_provider_fixture import provider
+    from test_semantic_live import request_rows
+    def answer(number, body):
+        rows = request_rows(body)
+        return {'results': [{'id': r['id'], 'keep': None if number == 1 and i == len(rows) - 1 else True}
+                            for i, r in enumerate(rows)]}
+    a, b = driver_path(source).nodes
+    read_transaction(monkeypatch, [Record({'n': n, '__gm_filter_0_0': name, '__gm_input_0_0': name}) for n, name in [(a, 'Ada'), (b, 'Ben')]])
+    monkeypatch.setattr('graphmine_agent.database_queries.execute_query', execute_query)
+    monkeypatch.setattr(QueryPreviews, 'store', lambda *a, **k: pytest.fail('published after exhausted retry budget'))
+    with provider(answer=answer) as (url, calls):
+        workspace.runtime.settings = replace(workspace.runtime.settings, semantic_mode='live', llm_base_url=url, llm_model='fixture-model')
+        query = QUERY.replace('RETURN n', "SET n.summary=llm('qwen','Describe {{n.name}} {answer STRING}') RETURN n")
+        response = workspace.client.post('/api/database-sources/demo/queries', json={'statement': query, 'call_limit': 2, 'reuse_answers': False})
+    assert response.status_code == 422, response.text
+    error = response.json()['error']
+    assert error['code'] == 'semantic_call_limit'
+    assert error['details']['usage']['retry_requests'] == 1
+    assert error['details']['usage']['http_requests'] == len(calls) == 2
+    assert len(request_rows(calls[1]['body'])) == 1
