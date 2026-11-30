@@ -25,7 +25,7 @@ jobs:
           npm test --prefix agent/frontend
       - name: Build, validate and test without CUDA
         run: python tools/run_cpu_checks.py --build '${{ runner.temp }}/graphmine-native' --reports '${{ runner.temp }}/graphmine-cpu-reports'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: cpu-test-reports
@@ -55,9 +55,69 @@ jobs:
         env:
           TEST_SUITE: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'browser' || 'browser-smoke' }}
         run: python tools/run_cpu_checks.py --build '${{ runner.temp }}/graphmine-native' --reports '${{ runner.temp }}/graphmine-browser-reports' --suite "$TEST_SUITE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: browser-test-reports
           path: ${{ runner.temp }}/graphmine-browser-reports
+          retention-days: 14
+  semantic:
+    name: Vendored semantic engine and fixture tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SEMANTIC_BUILD: ${{ runner.temp }}/graphmine-semantic
+      SEMANTIC_VENV: ${{ runner.temp }}/graphmine-semantic-venv
+      SEMANTIC_REPORTS: ${{ runner.temp }}/graphmine-semantic-reports
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/test-environment
+      - name: Install native build tools
+        run: |
+          python -m pip install uv==0.12.10 ninja==1.13.0
+          uv venv --system-site-packages --python "$(command -v python)" "$SEMANTIC_VENV"
+      - name: Verify source and identify native toolchain
+        id: identity
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, ssl, subprocess, sys, sysconfig
+          from pathlib import Path
+          identity = json.loads(subprocess.check_output([sys.executable, "deploy/tento/source_tree.py", "--check"], text=True))
+          toolchain = {
+              "compiler": subprocess.check_output(["c++", "--version"], text=True),
+              "cmake": subprocess.check_output(["cmake", "--version"], text=True),
+              "ninja": subprocess.check_output(["ninja", "--version"], text=True),
+              "python": sys.version, "abi": sysconfig.get_config_var("SOABI"),
+              "machine": platform.machine(), "libc": platform.libc_ver(),
+              "openssl": ssl.OPENSSL_VERSION, "runner_image": os.environ.get("ImageVersion"),
+          }
+          fingerprint = hashlib.sha256(json.dumps(toolchain, sort_keys=True).encode()).hexdigest()
+          reports = Path(os.environ["SEMANTIC_REPORTS"])
+          reports.mkdir(parents=True, exist_ok=True)
+          (reports / "build-inputs.json").write_text(json.dumps({"source_tree": identity, "toolchain": toolchain}, indent=2) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+              stream.write(f"tree={identity['sha256']}\ntoolchain={fingerprint}\n")
+          PY
+      - name: Cache native wheel
+        id: native-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ runner.temp }}/graphmine-semantic/wheels
+          key: ${{ runner.os }}-${{ runner.arch }}-tento-v1-${{ steps.identity.outputs.tree }}-${{ steps.identity.outputs.toolchain }}-${{ hashFiles('deploy/tento/build.py', 'deploy/tento/build.sh', 'deploy/tento/source_tree.py', 'agent/graphmine_agent/semantic_engine.lock.json') }}
+      - name: Build vendored engine on cache miss
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        run: deploy/tento/build.sh --python "$SEMANTIC_VENV/bin/python" --build-dir "$SEMANTIC_BUILD" --jobs 2
+      - name: Install native wheel
+        run: uv pip install --python "$SEMANTIC_VENV/bin/python" --no-deps "$SEMANTIC_BUILD"/wheels/*.whl
+      - name: Verify native contracts with controlled providers
+        run: |
+          "$SEMANTIC_VENV/bin/python" tools/run_cpu_checks.py --build '${{ runner.temp }}/graphmine-semantic-cpu' --reports "$SEMANTIC_REPORTS" --suite semantic
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: semantic-test-reports
+          path: |
+            ${{ runner.temp }}/graphmine-semantic-reports
+            ${{ runner.temp }}/graphmine-semantic/build.log
+            ${{ runner.temp }}/graphmine-semantic/build-evidence.json
           retention-days: 14

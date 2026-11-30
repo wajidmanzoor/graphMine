@@ -21,7 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--reports", type=Path, required=True)
-    parser.add_argument("--suite", choices=["unit", "browser-smoke", "browser"], default="unit")
+    parser.add_argument("--suite", choices=["unit", "semantic", "browser-smoke", "browser"], default="unit")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--prepared", action="store_true", help="Use previously validated evidence in --reports")
     args = parser.parse_args()
@@ -47,6 +47,10 @@ def main():
         print(f"{name}: passed", flush=True)
 
     evidence = reports / "native_execution_evidence.json"
+    if args.suite == "semantic":
+        # Missing/incompatible native support must fail this job, never turn it
+        # into a successful run consisting of optional-engine skips.
+        run("semantic-smoke", [sys.executable, "deploy/tento/smoke.py", "--output", reports / "semantic-smoke.json"])
     if not args.prepared:
         run("configure", ["cmake", "-S", "library/runtime", "-B", build, "-DCMAKE_BUILD_TYPE=Release"])
         run("build", ["cmake", "--build", build, "-j2"])
@@ -74,6 +78,11 @@ def main():
         parser.error("Run preparation before using --prepared.")
     if args.suite == "unit":
         selection = ["agent/tests", "--ignore-glob=*browser*.py"]
+    elif args.suite == "semantic":
+        selection = [str(path.relative_to(ROOT)) for path in sorted((ROOT / "agent/tests").glob("test_semantic*.py"))]
+        selection += ["agent/tests/test_query_annotations.py", "agent/tests/test_query_filters.py",
+                      "agent/tests/test_admin_semantic.py"]
+        selection += [str(path.relative_to(ROOT)) for path in sorted((ROOT / "deploy/tests").glob("test_tento*.py"))]
     else:
         # Missing browsers must fail CI instead of producing a green skipped suite.
         env["GRAPHMINE_REQUIRE_BROWSER_TESTS"] = "1"
@@ -86,7 +95,9 @@ def main():
     original = target.read_bytes()
     try:
         target.write_bytes(evidence.read_bytes())
-        run(args.suite, [sys.executable, "-m", "pytest", "-q", *selection, "--junitxml", reports / f"{args.suite}.xml"])
+        warnings = ["-W", "error::pytest.PytestUnraisableExceptionWarning"] if args.suite in {"unit", "semantic"} else []
+        run(args.suite, [sys.executable, "-m", "pytest", "-c", ROOT / "agent/pyproject.toml", "-q",
+                        *selection, *warnings, "--junitxml", reports / f"{args.suite}.xml"])
     finally:
         target.write_bytes(original)
 

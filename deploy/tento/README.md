@@ -46,9 +46,16 @@ Ordinary Python build dependencies still require a package index or populated
 cache. The default is eight compiler jobs; adjust with `--jobs`.
 
 Use a fresh build directory for a changed tree or Python ABI. Unchanged native
-builds can be reused. If caching in CI, key on the locked source hash and compiler
-version as well as OS/architecture/Python ABI; CMake's build directory must remain
-at a compatible path. Do not reuse native outputs across toolchain changes.
+builds can be reused. Do not reuse native outputs across toolchain changes.
+
+The `semantic` job in `.github/workflows/tests.yml` caches the compiled wheel,
+keyed by the verified source hash, build scripts and lock, compiler, CMake,
+Ninja, Python ABI, platform libraries and runner image. An unchanged engine uses
+that wheel without recompiling. Every run still verifies the source identity,
+installs the wheel in a disposable environment, and runs the smoke and controlled
+provider suite. Missing or incompatible native support fails this job before
+pytest can skip optional-engine tests. Reports include the build inputs, smoke
+result and JUnit results. A cache miss also uploads the native build evidence.
 
 ```bash
 python3 deploy/tento/source_tree.py --check
@@ -71,6 +78,15 @@ controlled loopback providers to verify filters, annotations, answer reuse,
 shared request budgets, strict JSON and batch priority. Tests that invoke CPU
 graph solvers also need the GraphMine CPU runtime; use the repository's
 `tools/run_cpu_checks.py` setup for those prerequisites.
+
+After installing the wheel and the CPU test dependencies, run the same suite
+locally with the wheel's interpreter:
+
+```bash
+.venv-semantic/bin/python tools/run_cpu_checks.py \
+  --suite semantic --build /tmp/graphmine-semantic-cpu \
+  --reports /tmp/graphmine-semantic-reports
+```
 
 An explicit live smoke is available to an operator who wants it:
 
