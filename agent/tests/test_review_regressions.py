@@ -43,7 +43,10 @@ def test_summary_does_not_retain_unpaged_native_collections(tmp_path):
         summary = index.summary(1)
         assert len(json.dumps(summary)) < 2000
         result = summary["steps"]["groups"]["result"]
-        assert result["result"] == {"count": 10000} and result["raw_result_truncated"]
+        assert result["collection_layout"] == "group-port-reference-v1"
+        assert result["result"] == {"count": 10000, "groups": {"$port": "groups"}}
+        assert result["raw_result_truncated"]
+        assert result["ports"]["groups"]["value"] == rows[:1]
         assert result["ports"]["groups"]["total_items"] == 10000
         assert index.page(json.dumps(["groups", "groups"], separators=(",", ":")), 9999, 1)["items"] == rows[-1:]
     assert len(saved["steps"]["groups"]["result"]["result"]["groups"]) == 10000
