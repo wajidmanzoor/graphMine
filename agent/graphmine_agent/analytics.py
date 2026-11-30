@@ -205,17 +205,24 @@ class AnalyticsService(AnalyticsResults):
     async def close(self):
         self.closed = True
         self.result_cache.clear()
+        # Health checks and disconnected viewers can leave a shielded shared
+        # verification running even when the workflow store was never opened.
+        # Reap its worker while this event loop and its pipe transports live.
+        tasks = list(self.tasks.values()) + list(self.answer_tasks)
+        if self.capability_task is not None:
+            tasks.append(self.capability_task)
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+        self.capability_task = None
+        self.capability_cache = None
         if not self.opened:
             if self._owns_power:
                 await self.llm_power.close()
             if self.run_log is not None:
                 await asyncio.to_thread(self.run_log.close)
             return
-        tasks = list(self.tasks.values()) + list(self.answer_tasks)
-        for task in tasks:
-            task.cancel()
-        if tasks:
-            await asyncio.gather(*tasks, return_exceptions=True)
         if self._owns_power:
             await self.llm_power.close()
         for record in self._all():
@@ -682,6 +689,8 @@ class AnalyticsService(AnalyticsResults):
 
     async def _native_capabilities(self, refresh=False):
         """One shared verification serves every viewer until evidence changes."""
+        if self.closed:
+            raise AnalyticsError("The analytics service is shutting down", "service_unavailable", 503)
         key = self._capability_key()
         cached = self.capability_cache
         if not refresh and cached and cached[0] == key and time.monotonic() < cached[1]:
@@ -887,7 +896,7 @@ class AnalyticsService(AnalyticsResults):
         # Health answers at once: it reads the shared verification and only
         # starts a refresh in the background, never waiting for a worker.
         cached, task = self.capability_cache, self.capability_task
-        if (not cached or time.monotonic() >= cached[1]) and (
+        if not self.closed and (not cached or time.monotonic() >= cached[1]) and (
             task is None or task.done()
         ):
             refresh = asyncio.create_task(

@@ -1073,6 +1073,50 @@ def _not_running(pid):
         return True
 
 
+@pytest.mark.parametrize("entry,opened", [("health", True), ("viewer", True), ("viewer", False)])
+async def test_service_shutdown_reaps_shared_capability_worker(
+    settings, database, graph_store, tmp_path, entry, opened
+):
+    script, pidfile = _sleeping_worker(tmp_path)
+    service = _service(replace(settings, analytics_python=script, job_timeout_seconds=None),
+                       database, graph_store)
+    viewer = shared = None
+    if opened:
+        service.open()
+    try:
+        if entry == "health":
+            await service.health()
+        else:
+            viewer = asyncio.create_task(service.capabilities())
+        async with asyncio.timeout(5):
+            while not pidfile.exists():
+                await asyncio.sleep(0.01)
+        shared = service.capability_task
+        assert shared is not None and not shared.done()
+        if viewer:
+            viewer.cancel()
+            await asyncio.gather(viewer, return_exceptions=True)
+            assert not shared.done(), "A disconnected viewer must not cancel a shared check"
+        await service.close()
+        assert shared.done(), "Shutdown must await the shared verification task"
+        assert shared.cancelled()
+        assert all(_not_running(pid) for pid in json.loads(pidfile.read_text()))
+        assert service.capability_task is None
+        with pytest.raises(AnalyticsError) as error:
+            await service.capabilities()
+        assert error.value.status == 503
+        if opened:
+            await service.health()
+            assert service.capability_task is None, "Health must not restart work during shutdown"
+    finally:
+        # Keep a failing regression run from leaking its deliberately stuck worker.
+        for task in (viewer, shared, service.capability_task):
+            if task is not None:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+        await service.close()
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("cancel", [True, False])
 async def test_process_group_cancellation_and_deadline(

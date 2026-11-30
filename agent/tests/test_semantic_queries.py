@@ -24,12 +24,15 @@ from test_semantic_native import native_engine  # noqa: F401
 
 @pytest.fixture(autouse=True)
 def installed_distribution(monkeypatch):
-    # Admission needs only metadata, never a native import. Real execution tests
-    # separately require native_engine, preserving failure on an incompatible pin.
+    # Admission and schema availability inspect the same installed metadata.
+    # Real execution still uses the real distribution and native_engine fixture,
+    # preserving skips for absence and failures for an incompatible native pin.
     original = metadata.version
-    monkeypatch.setattr("graphmine_agent.semantic_queries.package_metadata", SimpleNamespace(
+    installed = SimpleNamespace(
         version=lambda name: engine_lock()["version"] if name == "graphmine-tento" else original(name),
-        PackageNotFoundError=metadata.PackageNotFoundError))
+        distribution=metadata.distribution, PackageNotFoundError=metadata.PackageNotFoundError)
+    monkeypatch.setattr("graphmine_agent.semantic_queries.package_metadata", installed)
+    monkeypatch.setattr("graphmine_agent.semantic_engine.metadata", installed)
 
 
 def submit(workspace, key="semantic-first", **fields):
@@ -105,6 +108,7 @@ def test_inspection_checks_owned_snapshot_policy_without_starting_work(workspace
     def no_worker(*args, **kwargs):
         pytest.fail("Inspection must not execute a query or reserve a job")
     monkeypatch.setattr(workspace.runtime.database_jobs, "enqueue", no_worker)
+    monkeypatch.setattr("graphmine_agent.semantic_engine.load_engine", no_worker)
     body = {"base_version_id": identifier, "statement": "MATCH(n:Vertex) RETURN llm('mock','Describe {{n.name}} {answer STRING}')", "model": "mock", "call_limit": 10000}
     response = workspace.client.post("/api/semantic-queries/validate", json=body)
     assert response.status_code == 200, response.text
@@ -120,6 +124,23 @@ def test_inspection_checks_owned_snapshot_policy_without_starting_work(workspace
     assert next(m for m in info["models"] if m["alias"] == "mock")["available"] is True
     assert next(m for m in info["models"] if m["alias"] == "qwen")["available"] is True
     assert all(set(model) == {"alias", "model_id", "available"} for model in info["models"])
+
+
+@pytest.mark.parametrize("installation", ["missing", "incompatible"])
+def test_snapshot_schema_reports_unavailable_engine_without_importing_it(workspace, monkeypatch, installation):
+    def unavailable(_):
+        if installation == "missing":
+            raise metadata.PackageNotFoundError("graphmine-tento")
+        return "0.0.0"
+
+    monkeypatch.setattr("graphmine_agent.semantic_engine.metadata.version", unavailable)
+    monkeypatch.setattr("graphmine_agent.semantic_engine.load_engine",
+                        lambda: pytest.fail("Schema inspection must not import native code"))
+    identifier = workspace.snapshot["dataset"]["id"]
+    response = workspace.client.get(f"/api/database-query-snapshots/{identifier}/semantic-schema")
+    assert response.status_code == 200
+    models = {item["alias"]: item["available"] for item in response.json()["models"]}
+    assert models["mock"] is True and models["qwen"] is False
 
 
 def test_schema_and_admission_reject_live_cache_writes_and_missing_support(workspace, monkeypatch):
