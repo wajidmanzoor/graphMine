@@ -65,13 +65,14 @@ jobs:
     name: Vendored semantic engine and fixture tests
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    env:
-      SEMANTIC_BUILD: ${{ runner.temp }}/graphmine-semantic
-      SEMANTIC_VENV: ${{ runner.temp }}/graphmine-semantic-venv
-      SEMANTIC_REPORTS: ${{ runner.temp }}/graphmine-semantic-reports
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/test-environment
+      - name: Set disposable semantic paths
+        run: |
+          echo "SEMANTIC_BUILD=$RUNNER_TEMP/graphmine-semantic" >> "$GITHUB_ENV"
+          echo "SEMANTIC_VENV=$RUNNER_TEMP/graphmine-semantic-venv" >> "$GITHUB_ENV"
+          echo "SEMANTIC_REPORTS=$RUNNER_TEMP/graphmine-semantic-reports" >> "$GITHUB_ENV"
       - name: Install native build tools
         run: |
           python -m pip install uv==0.12.10 ninja==1.13.0
