@@ -1,0 +1,105 @@
+-SKIP
+-DATASET CSV empty
+
+--
+
+# CREATE_IMAGE_EMBEDDING. Skipped like the other provider tests: the OpenRouter cases need
+# OPENROUTER_API_KEY, the Vertex case GOOGLE_VERTEX_ACCESS_KEY and GOOGLE_CLOUD_PROJECT_ID. The
+# images are made by images/make_images.py.
+
+-CASE OpenRouterImageEmbedding
+
+-STATEMENT load extension "${LBUG_ROOT_DIRECTORY}/extension/llm/build/libllm.lbug_extension"
+---- ok
+
+-LOG LocalPath
+-STATEMENT RETURN size(CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/red_circle.png", "openrouter", "google/gemini-embedding-2", 768));
+---- 1
+768
+
+-LOG FileURI
+-STATEMENT RETURN size(CREATE_IMAGE_EMBEDDING("file://${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/blue_circle.png", "openrouter", "google/gemini-embedding-2", 768));
+---- 1
+768
+
+-LOG DataURI
+-STATEMENT RETURN size(CREATE_IMAGE_EMBEDDING("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAA6klEQVR42u3RAQ0AQAgDMUQgAu1v8pEBCb1MwRpfo4ULAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAECLAfLVqQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAVhTAylBCSbNhiXEAAAAAElFTkSuQmCC", "openrouter", "google/gemini-embedding-2", 768));
+---- 1
+768
+
+-LOG NullInput
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING(CAST(NULL AS STRING), "openrouter", "google/gemini-embedding-2") IS NULL;
+---- 1
+True
+
+-LOG TextFindsItsImage
+-STATEMENT WITH CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/yellow_triangle.png", "openrouter", "google/gemini-embedding-2", 768) AS img, CREATE_EMBEDDING("a yellow triangle", "openrouter", "google/gemini-embedding-2", 768) AS same, CREATE_EMBEDDING("a blue circle", "openrouter", "google/gemini-embedding-2", 768) AS other RETURN array_cosine_similarity(img, same) > array_cosine_similarity(img, other);
+---- 1
+True
+
+-LOG Endpoint
+-STATEMENT RETURN size(CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/red_square.png", "openrouter", "google/gemini-embedding-2", 768, "https://openrouter.ai/api/v1"));
+---- 1
+768
+
+# CREATE_EMBEDDING over several rows of a MATCH ... SET (one flat row per call): every row gets its
+# own text's embedding (upstream gave every row the first row's).
+-LOG TextEmbeddingPerRow
+-STATEMENT CREATE NODE TABLE Cap(id INT64 PRIMARY KEY, text STRING, emb FLOAT[768]);
+---- ok
+-STATEMENT CREATE (:Cap {id: 1, text: "a red circle"}), (:Cap {id: 2, text: "a yellow triangle"}), (:Cap {id: 3});
+---- ok
+-STATEMENT MATCH (c:Cap) SET c.emb = CREATE_EMBEDDING(c.text, "openrouter", "google/gemini-embedding-2", 768);
+---- ok
+-STATEMENT MATCH (a:Cap {id: 1}), (b:Cap {id: 2}), (n:Cap {id: 3}) RETURN a.emb = b.emb, n.emb IS NULL;
+---- 1
+False|True
+
+-CASE GoogleVertexImageEmbedding
+
+-STATEMENT load extension "${LBUG_ROOT_DIRECTORY}/extension/llm/build/libllm.lbug_extension"
+---- ok
+
+-STATEMENT WITH CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/red_circle.png", "google-vertex", "multimodalembedding@001", 128, "us-central1") AS img, CREATE_EMBEDDING("a red circle", "google-vertex", "multimodalembedding@001", 128, "us-central1") AS same, CREATE_EMBEDDING("a yellow triangle", "google-vertex", "multimodalembedding@001", 128, "us-central1") AS other RETURN size(img), array_cosine_similarity(img, same) > array_cosine_similarity(img, other);
+---- 1
+128|True
+
+-CASE ImageEmbeddingErrors
+
+-STATEMENT load extension "${LBUG_ROOT_DIRECTORY}/extension/llm/build/libllm.lbug_extension"
+---- ok
+
+-LOG ProviderWithoutImages
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/red_circle.png", "openai", "text-embedding-3-small");
+---- error(regex)
+^Binder exception: CREATE_IMAGE_EMBEDDING: provider 'openai' with model 'text-embedding-3-small' does not embed images\.[\s\S]*
+
+-LOG VertexTextModel
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/red_circle.png", "google-vertex", "gemini-embedding-001", "us-central1");
+---- error(regex)
+^Binder exception: CREATE_IMAGE_EMBEDDING: provider 'google-vertex' with model 'gemini-embedding-001' does not embed images\.[\s\S]*
+
+-LOG NotAnImage
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("${LBUG_ROOT_DIRECTORY}/extension/llm/test/images/make_images.py", "openrouter", "google/gemini-embedding-2");
+---- error(regex)
+^Runtime exception: CREATE_IMAGE_EMBEDDING: '.*/make_images\.py' is not a PNG, JPEG, GIF, BMP, WebP or TIFF image\.$
+
+-LOG MissingFile
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("/no/such/file.png", "openrouter", "google/gemini-embedding-2");
+---- error
+Runtime exception: CREATE_IMAGE_EMBEDDING: could not open the image file '/no/such/file.png'.
+
+-LOG NotBase64DataURI
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("data:image/png,abc", "openrouter", "google/gemini-embedding-2");
+---- error
+Runtime exception: CREATE_IMAGE_EMBEDDING: only base64 data URIs (data:<type>;base64,<data>) are supported.
+
+-LOG CloudStorageOnOpenRouter
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING("gs://bucket/image.png", "openrouter", "google/gemini-embedding-2");
+---- error
+Runtime exception: CREATE_IMAGE_EMBEDDING: openrouter cannot read gs://bucket/image.png; give a local path, an http(s) URL, a data URI or the bytes.
+
+-LOG WrongArgumentType
+-STATEMENT RETURN CREATE_IMAGE_EMBEDDING(42, "openrouter", "google/gemini-embedding-2");
+---- error(regex)
+^Binder exception: Function CREATE_IMAGE_EMBEDDING did not receive correct arguments:[\s\S]*\(BLOB,STRING,STRING,INT64,STRING\) -> LIST$

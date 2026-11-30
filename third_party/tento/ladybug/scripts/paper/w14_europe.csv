@@ -1,0 +1,740 @@
+code,name,city,country,latitude,longitude,europe,rule
+AAE,Rabah Bitat Airport,Annaba,Algeria,36.822201,7.809174,no,UN geoscheme: not Europe
+AAL,Aalborg Airport,Aalborg,Denmark,57.0927589138,9.84924316406,yes,UN geoscheme: Europe
+AAQ,Anapa Vityazevo Airport,Anapa,Russia,45.002101898193,37.347301483154,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+AAR,Aarhus Airport,Aarhus,Denmark,56.2999992371,10.619000434899998,yes,UN geoscheme: Europe
+ABA,Abakan Airport,Abakan,Russia,53.7400016784668,91.38500213623047,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+ABJ,Port Bouet Airport,Abidjan,Cote d'Ivoire,5.261390209197998,-3.9262900352478027,no,UN geoscheme: not Europe
+ABV,Nnamdi Azikiwe International Airport,Abuja,Nigeria,9.006790161132812,7.263169765472412,no,UN geoscheme: not Europe
+ABZ,Aberdeen Dyce Airport,Aberdeen,United Kingdom,57.201900482177734,-2.197779893875122,yes,UN geoscheme: Europe
+ACC,Kotoka International Airport,Accra,Ghana,5.605189800262451,-0.16678600013256073,no,UN geoscheme: not Europe
+ACE,Lanzarote Airport,Arrecife,Spain,28.945499,-13.6052,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+ACH,St Gallen Altenrhein Airport,Altenrhein,Switzerland,47.4850006104,9.560770034789998,yes,UN geoscheme: Europe
+ADA,Adana Airport,Adana,Turkey,36.9822006226,35.280399322499996,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ADB,Adnan Menderes International Airport,Izmir,Turkey,38.2924003601,27.156999588,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ADD,Addis Ababa Bole International Airport,Addis Ababa,Ethiopia,8.97789001465,38.799301147499996,no,UN geoscheme: not Europe
+ADF,Adıyaman Airport,Adiyaman,Turkey,37.7313995361,38.4688987732,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+AER,Sochi International Airport,Sochi,Russia,43.449902,39.9566,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+AES,Ålesund Airport,Alesund,Norway,62.5625,6.119699954986572,yes,UN geoscheme: Europe
+AGA,Al Massira Airport,Agadir,Morocco,30.325000762939453,-9.413069725036621,no,UN geoscheme: not Europe
+AGF,Agen-La Garenne Airport,Agen,France,44.17470169067383,0.5905560255050659,yes,UN geoscheme: Europe
+AGH,Ängelholm-Helsingborg Airport,Ängelholm,Sweden,56.29610061645508,12.847100257873535,yes,UN geoscheme: Europe
+AGP,Málaga Airport,Malaga,Spain,36.67490005493164,-4.499110221862793,yes,UN geoscheme: Europe
+AHO,Alghero-Fertilia Airport,Alghero,Italy,40.632099,8.29077,yes,UN geoscheme: Europe
+AJA,Ajaccio-Napoléon Bonaparte Airport,Ajaccio,France,41.92359924316406,8.8029203414917,yes,UN geoscheme: Europe
+AJI,Ağrı Airport,Agri,Turkey,39.654541015625,43.025978088378906,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ALA,Almaty Airport,Alma-ata,Kazakhstan,43.35210037231445,77.04049682617188,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+ALC,Alicante International Airport,Alicante,Spain,38.28219985961914,-0.5581560134887695,yes,UN geoscheme: Europe
+ALF,Alta Airport,Alta,Norway,69.976097106934,23.371700286865,yes,UN geoscheme: Europe
+ALG,Houari Boumediene Airport,Algier,Algeria,36.691001892089844,3.215409994125366,no,UN geoscheme: not Europe
+AMM,Queen Alia International Airport,Amman,Jordan,31.7226009369,35.9931983948,no,UN geoscheme: not Europe
+AMS,Amsterdam Airport Schiphol,Amsterdam,Netherlands,52.308601,4.76389,yes,UN geoscheme: Europe
+ANR,Antwerp International Airport (Deurne),Antwerp,Belgium,51.1893997192,4.46027994156,yes,UN geoscheme: Europe
+AOE,Anadolu Airport,Eskissehir,Turkey,39.809898,30.5194,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+AOI,Ancona Falconara Airport,Ancona,Italy,43.616299,13.3623,yes,UN geoscheme: Europe
+AOK,Karpathos Airport,Karpathos,Greece,35.4213981628418,27.145999908447266,yes,UN geoscheme: Europe
+AQJ,Aqaba King Hussein International Airport,Aqaba,Jordan,29.611600875854492,35.01810073852539,no,UN geoscheme: not Europe
+ARH,Talagi Airport,Arkhangelsk,Russia,64.60030364990234,40.71670150756836,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+ARN,Stockholm-Arlanda Airport,Stockholm,Sweden,59.651901245117,17.918600082397,yes,UN geoscheme: Europe
+ASB,Ashgabat International Airport,Ashkhabad,Turkmenistan,37.986801,58.361,no,UN geoscheme: not Europe
+ASF,Astrakhan Airport,Astrakhan,Russia,46.2832984924,48.0063018799,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+ASR,Kayseri Erkilet Airport,Kayseri,Turkey,38.770401001,35.4953994751,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ATH,Eleftherios Venizelos International Airport,Athens,Greece,37.9364013672,23.9444999695,yes,UN geoscheme: Europe
+ATL,Hartsfield Jackson Atlanta International Airport,Atlanta,United States,33.6367,-84.428101,no,UN geoscheme: not Europe
+AUA,Queen Beatrix International Airport,Oranjestad,Aruba,12.5014,-70.015198,no,UN geoscheme: not Europe
+AUH,Abu Dhabi International Airport,Abu Dhabi,United Arab Emirates,24.433000564575195,54.651100158691406,no,UN geoscheme: not Europe
+AUR,Aurillac Airport,Aurillac,France,44.89139938354492,2.4219400882720947,yes,UN geoscheme: Europe
+AUS,Austin Bergstrom International Airport,Austin,United States,30.194499969482422,-97.6698989868164,no,UN geoscheme: not Europe
+AYT,Antalya International Airport,Antalya,Turkey,36.898701,30.800501,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+BAH,Bahrain International Airport,Bahrain,Bahrain,26.27079963684082,50.63359832763672,no,UN geoscheme: not Europe
+BAL,Batman Airport,Batman,Turkey,37.929000854499996,41.1166000366,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+BAX,Barnaul Airport,Barnaul,Russia,53.363800048828125,83.53849792480469,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+BCN,Barcelona International Airport,Barcelona,Spain,41.2971,2.07846,yes,UN geoscheme: Europe
+BDS,Brindisi – Salento Airport,Brindisi,Italy,40.6576,17.947001,yes,UN geoscheme: Europe
+BDU,Bardufoss Airport,Bardufoss,Norway,69.055801391602,18.540399551392,yes,UN geoscheme: Europe
+BEG,Belgrade Nikola Tesla Airport,Belgrade,Serbia,44.8184013367,20.3090991974,yes,UN geoscheme: Europe
+BEN,Benina International Airport,Benghazi,Libya,32.096801757799994,20.2695007324,no,UN geoscheme: not Europe
+BES,Brest Bretagne Airport,Brest,France,48.447898864746094,-4.418540000915527,yes,UN geoscheme: Europe
+BEY,Beirut Rafic Hariri International Airport,Beirut,Lebanon,33.820899963378906,35.488399505615234,no,UN geoscheme: not Europe
+BFS,Belfast International Airport,Belfast,United Kingdom,54.6575012207,-6.2158298492399995,yes,UN geoscheme: Europe
+BGF,Bangui M'Poko International Airport,Bangui,Central African Republic,4.39847993850708,18.518800735473633,no,UN geoscheme: not Europe
+BGG,Bingöl Çeltiksuyu Airport,Bingol,Turkey,38.8592605591,40.5959625244,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+BGI,Sir Grantley Adams International Airport,Bridgetown,Barbados,13.0746002197,-59.4925003052,no,UN geoscheme: not Europe
+BGO,Bergen Airport Flesland,Bergen,Norway,60.29339981,5.218140125,yes,UN geoscheme: Europe
+BGW,Baghdad International Airport,Baghdad,Iraq,33.262500762900004,44.2346000671,no,UN geoscheme: not Europe
+BGY,Il Caravaggio International Airport,Bergamo,Italy,45.673901,9.70417,yes,UN geoscheme: Europe
+BHD,George Best Belfast City Airport,Belfast,United Kingdom,54.618099212646484,-5.872499942779541,yes,UN geoscheme: Europe
+BHX,Birmingham International Airport,Birmingham,United Kingdom,52.453899383499994,-1.74802994728,yes,UN geoscheme: Europe
+BIA,Bastia-Poretta Airport,Bastia,France,42.55270004272461,9.48373031616211,yes,UN geoscheme: Europe
+BIO,Bilbao Airport,Bilbao,Spain,43.30110168457031,-2.9106099605560303,yes,UN geoscheme: Europe
+BIQ,Biarritz-Anglet-Bayonne Airport,Biarritz-bayonne,France,43.4683333,-1.5311111,yes,UN geoscheme: Europe
+BJA,Soummam Airport,Bejaja,Algeria,36.7120018005,5.0699200630200005,no,UN geoscheme: not Europe
+BJL,Banjul International Airport,Banjul,Gambia,13.338000297546387,-16.65220069885254,no,UN geoscheme: not Europe
+BJM,Bujumbura International Airport,Bujumbura,Burundi,-3.3240199089050293,29.318500518798828,no,UN geoscheme: not Europe
+BJV,Milas Bodrum International Airport,Bodrum,Turkey,37.25059890749999,27.6643009186,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+BJZ,Badajoz Airport,Badajoz,Spain,38.891300201416016,-6.8213300704956055,yes,UN geoscheme: Europe
+BKK,Suvarnabhumi Airport,Bangkok,Thailand,13.681099891662598,100.74700164794922,no,UN geoscheme: not Europe
+BKO,Modibo Keita International Airport,Bamako,Mali,12.5335,-7.94994,no,UN geoscheme: not Europe
+BLJ,Batna Airport,Batna,Algeria,35.752101898199996,6.308589935300001,no,UN geoscheme: not Europe
+BLK,Blackpool International Airport,Blackpool,United Kingdom,53.77170181274414,-3.0286099910736084,yes,UN geoscheme: Europe
+BLL,Billund Airport,Billund,Denmark,55.7402992249,9.15178012848,yes,UN geoscheme: Europe
+BLQ,Bologna Guglielmo Marconi Airport,Bologna,Italy,44.5354,11.2887,yes,UN geoscheme: Europe
+BLR,Kempegowda International Airport,Bangalore,India,13.1979,77.706299,no,UN geoscheme: not Europe
+BMA,Stockholm-Bromma Airport,Stockholm,Sweden,59.354400634765625,17.941699981689453,yes,UN geoscheme: Europe
+BNN,Brønnøysund Airport,Bronnoysund,Norway,65.461097717285,12.217499732971,yes,UN geoscheme: Europe
+BNX,Banja Luka International Airport,Banja Luka,Bosnia and Herzegovina,44.94139862060547,17.297500610351562,yes,UN geoscheme: Europe
+BOD,Bordeaux-Mérignac Airport,Bordeaux,France,44.828300476100004,-0.715556025505,yes,UN geoscheme: Europe
+BOG,El Dorado International Airport,Bogota,Colombia,4.70159,-74.1469,no,UN geoscheme: not Europe
+BOH,Bournemouth Airport,Bournemouth,United Kingdom,50.779998779296875,-1.8424999713897705,yes,UN geoscheme: Europe
+BOJ,Burgas Airport,Bourgas,Bulgaria,42.56959915161133,27.515199661254883,yes,UN geoscheme: Europe
+BOM,Chhatrapati Shivaji International Airport,Mumbai,India,19.0886993408,72.8678970337,no,UN geoscheme: not Europe
+BON,Flamingo International Airport,Kralendijk,Netherlands Antilles,12.130999565124512,-68.26850128173828,no,UN geoscheme: not Europe
+BOO,Bodø Airport,Bodo,Norway,67.26920318603516,14.365300178527832,yes,UN geoscheme: Europe
+BOS,General Edward Lawrence Logan International Airport,Boston,United States,42.36429977,-71.00520325,no,UN geoscheme: not Europe
+BRE,Bremen Airport,Bremen,Germany,53.0475006104,8.78666973114,yes,UN geoscheme: Europe
+BRI,Bari Karol Wojtyła Airport,Bari,Italy,41.138901,16.760599,yes,UN geoscheme: Europe
+BRN,Bern Belp Airport,Bern,Switzerland,46.914100647,7.497149944309999,yes,UN geoscheme: Europe
+BRS,Bristol Airport,Bristol,United Kingdom,51.382702,-2.71909,yes,UN geoscheme: Europe
+BRU,Brussels Airport,Brussels,Belgium,50.901401519800004,4.48443984985,yes,UN geoscheme: Europe
+BSB,Presidente Juscelino Kubistschek International Airport,Brasilia,Brazil,-15.86916732788086,-47.920833587646484,no,UN geoscheme: not Europe
+BSK,Biskra Airport,Biskra,Algeria,34.793300628699996,5.73823022842,no,UN geoscheme: not Europe
+BSL,EuroAirport Basel-Mulhouse-Freiburg Airport,Mulhouse,France,47.59,7.5291667,yes,UN geoscheme: Europe
+BSR,Basrah International Airport,Basrah,Iraq,30.549100875854492,47.66210174560547,no,UN geoscheme: not Europe
+BTK,Bratsk Airport,Bratsk,Russia,56.370601654052734,101.697998046875,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+BTS,M. R. Štefánik Airport,Bratislava,Slovakia,48.17020034790039,17.21269989013672,yes,UN geoscheme: Europe
+BUD,Budapest Liszt Ferenc International Airport,Budapest,Hungary,47.42976,19.261093,yes,UN geoscheme: Europe
+BUS,Batumi International Airport,Batumi,Georgia,41.6102981567,41.5997009277,no,"Georgia: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+BVA,Paris Beauvais Tillé Airport,Beauvais,France,49.45439910888672,2.1127800941467285,yes,UN geoscheme: Europe
+BVC,Rabil Airport,Boa Vista,Cape Verde,16.136499404907227,-22.888900756835938,no,UN geoscheme: not Europe
+BVE,Brive Souillac Airport,Brive,France,45.039722,1.485556,yes,UN geoscheme: Europe
+BWI,Baltimore/Washington International Thurgood Marshall Airport,Baltimore,United States,39.1754,-76.668297,no,UN geoscheme: not Europe
+BZG,Bydgoszcz Ignacy Jan Paderewski Airport,Bydgoszcz,Poland,53.096801757799994,17.9776992798,yes,UN geoscheme: Europe
+BZO,Bolzano Airport,Bolzano,Italy,46.460201,11.3264,yes,UN geoscheme: Europe
+BZR,Béziers-Vias Airport,Beziers,France,43.32350158691406,3.3538999557495117,yes,UN geoscheme: Europe
+BZV,Maya-Maya Airport,Brazzaville,Congo (Brazzaville),-4.251699924468994,15.253000259399414,no,UN geoscheme: not Europe
+CAG,Cagliari Elmas Airport,Cagliari,Italy,39.251499,9.05428,yes,UN geoscheme: Europe
+CAI,Cairo International Airport,Cairo,Egypt,30.12190055847168,31.40559959411621,no,UN geoscheme: not Europe
+CAN,Guangzhou Baiyun International Airport,Guangzhou,China,23.39240074157715,113.29900360107422,no,UN geoscheme: not Europe
+CAY,Cayenne-Rochambeau Airport,Cayenne,French Guiana,4.819809913639999,-52.360401153599994,no,UN geoscheme: not Europe
+CCC,Jardines Del Rey Airport,Cunagua,Cuba,22.461000442499998,-78.32839965820001,no,UN geoscheme: not Europe
+CCF,Carcassonne Airport,Carcassonne,France,43.215999603271484,2.3063199520111084,yes,UN geoscheme: Europe
+CCS,Simón Bolívar International Airport,Caracas,Venezuela,10.601194,-66.991222,no,UN geoscheme: not Europe
+CDG,Charles de Gaulle International Airport,Paris,France,49.012798,2.55,yes,UN geoscheme: Europe
+CEE,Cherepovets Airport,Cherepovets,Russia,59.273601532,38.015800476100004,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+CEK,Chelyabinsk Balandino Airport,Chelyabinsk,Russia,55.305801,61.5033,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+CFE,Clermont-Ferrand Auvergne Airport,Clermont-Ferrand,France,45.7867012024,3.1691699028,yes,UN geoscheme: Europe
+CFN,Donegal Airport,Dongloe,Ireland,55.0442008972168,-8.340999603271484,yes,UN geoscheme: Europe
+CFR,Caen-Carpiquet Airport,Caen,France,49.173301696777344,-0.44999998807907104,yes,UN geoscheme: Europe
+CFU,Ioannis Kapodistrias International Airport,Kerkyra/corfu,Greece,39.601898193359375,19.911699295043945,yes,UN geoscheme: Europe
+CGN,Cologne Bonn Airport,Cologne,Germany,50.8658981323,7.1427397728,yes,UN geoscheme: Europe
+CHQ,Chania International Airport,Chania,Greece,35.531700134277344,24.149700164794922,yes,UN geoscheme: Europe
+CIA,Ciampino–G. B. Pastine International Airport,Rome,Italy,41.7994,12.5949,yes,UN geoscheme: Europe
+CIT,Shymkent Airport,Chimkent,Kazakhstan,42.364200592041016,69.47889709472656,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+CIY,Comiso Airport,Comiso,Italy,36.994601,14.607182,yes,UN geoscheme: Europe
+CKG,Chongqing Jiangbei International Airport,Chongqing,China,29.719200134277344,106.64199829101562,no,UN geoscheme: not Europe
+CKY,Conakry International Airport,Conakry,Guinea,9.57689,-13.612,no,UN geoscheme: not Europe
+CLJ,Cluj-Napoca International Airport,Cluj-napoca,Romania,46.78519821166992,23.686199188232422,yes,UN geoscheme: Europe
+CLO,Alfonso Bonilla Aragon International Airport,Cali,Colombia,3.54322,-76.3816,no,UN geoscheme: not Europe
+CLT,Charlotte Douglas International Airport,Charlotte,United States,35.2140007019043,-80.94309997558594,no,UN geoscheme: not Europe
+CLY,Calvi-Sainte-Catherine Airport,Calvi,France,42.5244444,8.7930556,yes,UN geoscheme: Europe
+CMB,Bandaranaike International Colombo Airport,Colombo,Sri Lanka,7.180759906768799,79.88410186767578,no,UN geoscheme: not Europe
+CMN,Mohammed V International Airport,Casablanca,Morocco,33.36750030517578,-7.589970111846924,no,UN geoscheme: not Europe
+CND,Mihail Kogălniceanu International Airport,Constanta,Romania,44.36220169067383,28.488300323486328,yes,UN geoscheme: Europe
+COO,Cadjehoun Airport,Cotonou,Benin,6.357230186462402,2.384350061416626,no,UN geoscheme: not Europe
+CPH,Copenhagen Kastrup Airport,Copenhagen,Denmark,55.617900848389,12.656000137329,yes,UN geoscheme: Europe
+CPT,Cape Town International Airport,Cape Town,South Africa,-33.9648017883,18.6016998291,no,UN geoscheme: not Europe
+CRL,Brussels South Charleroi Airport,Charleroi,Belgium,50.459202,4.45382,yes,UN geoscheme: Europe
+CTA,Catania-Fontanarossa Airport,Catania,Italy,37.466801,15.0664,yes,UN geoscheme: Europe
+CTU,Chengdu Shuangliu International Airport,Chengdu,China,30.578500747680664,103.9469985961914,no,UN geoscheme: not Europe
+CUN,Cancún International Airport,Cancun,Mexico,21.036500930800003,-86.8770980835,no,UN geoscheme: not Europe
+CUR,Hato International Airport,Willemstad,Netherlands Antilles,12.1889,-68.959801,no,UN geoscheme: not Europe
+CVG,Cincinnati Northern Kentucky International Airport,Cincinnati,United States,39.0488014221,-84.6678009033,no,UN geoscheme: not Europe
+CWL,Cardiff International Airport,Cardiff,United Kingdom,51.39670181274414,-3.343329906463623,yes,UN geoscheme: Europe
+CZL,Mohamed Boudiaf International Airport,Constantine,Algeria,36.2760009765625,6.620389938354492,no,UN geoscheme: not Europe
+DAC,Hazrat Shahjalal International Airport,Dhaka,Bangladesh,23.843347,90.397783,no,UN geoscheme: not Europe
+DAR,Julius Nyerere International Airport,Dar Es Salaam,Tanzania,-6.87811,39.202599,no,UN geoscheme: not Europe
+DBV,Dubrovnik Airport,Dubrovnik,Croatia,42.5614013671875,18.268199920654297,yes,UN geoscheme: Europe
+DCM,Castres-Mazamet Airport,Castres,France,43.55630111694336,2.289180040359497,yes,UN geoscheme: Europe
+DEL,Indira Gandhi International Airport,Delhi,India,28.5665,77.103104,no,UN geoscheme: not Europe
+DEN,Denver International Airport,Denver,United States,39.861698150635,-104.672996521,no,UN geoscheme: not Europe
+DFW,Dallas Fort Worth International Airport,Dallas-Fort Worth,United States,32.896801,-97.038002,no,UN geoscheme: not Europe
+DIY,Diyarbakir Airport,Diyabakir,Turkey,37.893901825,40.201000213600004,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+DJE,Djerba Zarzis International Airport,Djerba,Tunisia,33.875,10.775500297546387,no,UN geoscheme: not Europe
+DKR,Léopold Sédar Senghor International Airport,Dakar,Senegal,14.739700317382812,-17.49020004272461,no,UN geoscheme: not Europe
+DLA,Douala International Airport,Douala,Cameroon,4.0060801506,9.719479560849999,no,UN geoscheme: not Europe
+DLM,Dalaman International Airport,Dalaman,Turkey,36.7131004333,28.7924995422,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+DME,Domodedovo International Airport,Moscow,Russia,55.40879821777344,37.90629959106445,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+DMM,King Fahd International Airport,Dammam,Saudi Arabia,26.471200942993164,49.79790115356445,no,UN geoscheme: not Europe
+DNK,Dnipropetrovsk International Airport,Dnepropetrovsk,Ukraine,48.357200622558594,35.10060119628906,yes,UN geoscheme: Europe
+DNZ,Çardak Airport,Denizli,Turkey,37.7855987549,29.7012996674,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+DOH,Hamad International Airport,Doha,Qatar,25.273056,51.608056,no,UN geoscheme: not Europe
+DOK,Donetsk International Airport,Donetsk,Ukraine,48.07360076904297,37.73970031738281,yes,UN geoscheme: Europe
+DOL,Deauville-Saint-Gatien Airport,Deauville,France,49.3652992249,0.154305994511,yes,UN geoscheme: Europe
+DRS,Dresden Airport,Dresden,Germany,51.1328010559082,13.767200469970703,yes,UN geoscheme: Europe
+DSA,Robin Hood Doncaster Sheffield Airport,"Doncaster, Sheffield",United Kingdom,53.4805378105,-1.01065635681,yes,UN geoscheme: Europe
+DTM,Dortmund Airport,Dortmund,Germany,51.51829910279999,7.61223983765,yes,UN geoscheme: Europe
+DTW,Detroit Metropolitan Wayne County Airport,Detroit,United States,42.212398529052734,-83.35340118408203,no,UN geoscheme: not Europe
+DUB,Dublin Airport,Dublin,Ireland,53.421299,-6.27007,yes,UN geoscheme: Europe
+DUS,Düsseldorf Airport,Duesseldorf,Germany,51.289501,6.76678,yes,UN geoscheme: Europe
+DWC,Al Maktoum International Airport,Dubai,United Arab Emirates,24.896356,55.161389,no,UN geoscheme: not Europe
+DXB,Dubai International Airport,Dubai,United Arab Emirates,25.2527999878,55.3643989563,no,UN geoscheme: not Europe
+DYU,Dushanbe Airport,Dushanbe,Tajikistan,38.543300628699996,68.8249969482,no,UN geoscheme: not Europe
+DZA,Dzaoudzi Pamandzi International Airport,Dzaoudzi,Mayotte,-12.804699897766113,45.28110122680664,no,UN geoscheme: not Europe
+EAS,San Sebastian Airport,San Sebastian,Spain,43.35649871826172,-1.7906099557876587,yes,UN geoscheme: Europe
+EBA,Marina Di Campo Airport,Marina Di Campo,Italy,42.7603,10.2394,yes,UN geoscheme: Europe
+EBB,Entebbe International Airport,Entebbe,Uganda,0.042386,32.443501,no,UN geoscheme: not Europe
+EBL,Erbil International Airport,Erbil,Iraq,36.23759841918945,43.963199615478516,no,UN geoscheme: not Europe
+ECN,Ercan International Airport,Nicosia,Cyprus,35.154701232910156,33.49610137939453,yes,"Cyprus: counted as Europe (an EU member), though geographically in Asia"
+EDI,Edinburgh Airport,Edinburgh,United Kingdom,55.95000076293945,-3.372499942779541,yes,UN geoscheme: Europe
+EIN,Eindhoven Airport,Eindhoven,Netherlands,51.4500999451,5.37452983856,yes,UN geoscheme: Europe
+ELQ,Gassim Airport,Gassim,Saudi Arabia,26.302799224853516,43.77439880371094,no,UN geoscheme: not Europe
+EMA,East Midlands Airport,East Midlands,United Kingdom,52.8311004639,-1.32806003094,yes,UN geoscheme: Europe
+ERC,Erzincan Airport,Erzincan,Turkey,39.7102012634,39.527000427199994,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ERZ,Erzurum International Airport,Erzurum,Turkey,39.9565010071,41.17020034789999,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ESB,Esenboğa International Airport,Ankara,Turkey,40.128101348899996,32.995098114,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ESU,Mogador Airport,Essadouira,Morocco,31.3974990845,-9.6816701889,no,UN geoscheme: not Europe
+ETZ,Metz-Nancy-Lorraine Airport,Metz,France,48.9821014404,6.25131988525,yes,UN geoscheme: Europe
+EVE,"Harstad/Narvik Airport, Evenes",Harstad/Narvik,Norway,68.491302490234,16.678100585938,yes,UN geoscheme: Europe
+EVG,Sveg Airport,Sveg,Sweden,62.04779815673828,14.422900199890137,yes,UN geoscheme: Europe
+EVN,Zvartnots International Airport,Yerevan,Armenia,40.1473007202,44.3959007263,no,"Armenia: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+EWR,Newark Liberty International Airport,Newark,United States,40.692501068115234,-74.168701171875,no,UN geoscheme: not Europe
+EXT,Exeter International Airport,Exeter,United Kingdom,50.73440170288086,-3.4138898849487305,yes,UN geoscheme: Europe
+EYK,Beloyarskiy Airport,Beloyarsky,Russia,63.686901,66.698601,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+EZE,Ministro Pistarini International Airport,Buenos Aires,Argentina,-34.8222,-58.5358,no,UN geoscheme: not Europe
+EZS,Elazığ Airport,Elazig,Turkey,38.6068992615,39.2914009094,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+FAE,Vagar Airport,Vagar,Faroe Islands,62.0635986328125,-7.277219772338867,yes,UN geoscheme: Europe
+FAO,Faro Airport,Faro,Portugal,37.0144004822,-7.96590995789,yes,UN geoscheme: Europe
+FCO,Leonardo da Vinci–Fiumicino Airport,Rome,Italy,41.8002778,12.2388889,yes,UN geoscheme: Europe
+FDF,Martinique Aimé Césaire International Airport,Fort-de-france,Martinique,14.590999603271484,-61.00320053100586,no,UN geoscheme: not Europe
+FDH,Friedrichshafen Airport,Friedrichshafen,Germany,47.671298980699994,9.51148986816,yes,UN geoscheme: Europe
+FEZ,Saïss Airport,Fes,Morocco,33.9272994995,-4.977960109709999,no,UN geoscheme: not Europe
+FIH,Ndjili International Airport,Kinshasa,Congo (Kinshasa),-4.38575,15.4446,no,UN geoscheme: not Europe
+FKB,Karlsruhe Baden-Baden Airport,Karlsruhe/Baden-Baden,Germany,48.7793998718,8.08049964905,yes,UN geoscheme: Europe
+FLL,Fort Lauderdale Hollywood International Airport,Fort Lauderdale,United States,26.072599,-80.152702,no,UN geoscheme: not Europe
+FLR,Peretola Airport,Florence,Italy,43.810001,11.2051,yes,UN geoscheme: Europe
+FMM,Memmingen Allgau Airport,Memmingen,Germany,47.988800048799995,10.2395000458,yes,UN geoscheme: Europe
+FMO,Münster Osnabrück Airport,Munster,Germany,52.134601593,7.68483018875,yes,UN geoscheme: Europe
+FNA,Lungi International Airport,Freetown,Sierra Leone,8.61644,-13.1955,no,UN geoscheme: not Europe
+FNC,Madeira Airport,Funchal,Portugal,32.697899,-16.7745,yes,"Madeira: counted as Europe (part of Portugal), though on the African plate"
+FOR,Pinto Martins International Airport,Fortaleza,Brazil,-3.776279926300049,-38.53260040283203,no,UN geoscheme: not Europe
+FRA,Frankfurt am Main Airport,Frankfurt,Germany,50.033333,8.570556,yes,UN geoscheme: Europe
+FRO,Florø Airport,Floro,Norway,61.583599090576,5.0247201919556,yes,UN geoscheme: Europe
+FRU,Manas International Airport,Bishkek,Kyrgyzstan,43.0612983704,74.4776000977,no,UN geoscheme: not Europe
+FSC,Figari Sud-Corse Airport,Figari,France,41.5005989074707,9.097780227661133,yes,UN geoscheme: Europe
+FUE,Fuerteventura Airport,Fuerteventura,Spain,28.452699661254883,-13.863800048828125,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+FUK,Fukuoka Airport,Fukuoka,Japan,33.585899353027344,130.4510040283203,no,UN geoscheme: not Europe
+GCI,Guernsey Airport,Guernsey,Guernsey,49.435001373291016,-2.6019699573516846,yes,UN geoscheme: Europe
+GDN,Gdańsk Lech Wałęsa Airport,Gdansk,Poland,54.377601623535156,18.46619987487793,yes,UN geoscheme: Europe
+GDZ,Gelendzhik Airport,Gelendzhik,Russia,44.5820926295,38.0124807358,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+GEV,Gällivare Airport,Gallivare,Sweden,67.13240051269531,20.814599990844727,yes,UN geoscheme: Europe
+GIB,Gibraltar Airport,Gibraltar,Gibraltar,36.1511993408,-5.3496599197400005,yes,UN geoscheme: Europe
+GIG,Rio Galeão – Tom Jobim International Airport,Rio De Janeiro,Brazil,-22.8099994659,-43.2505569458,no,UN geoscheme: not Europe
+GLA,Glasgow International Airport,Glasgow,United Kingdom,55.8718986511,-4.43306016922,yes,UN geoscheme: Europe
+GNY,Şanlıurfa GAP Airport,Sanliurfa,Turkey,37.445663,38.895592,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+GOA,Genoa Cristoforo Colombo Airport,Genoa,Italy,44.4133,8.8375,yes,UN geoscheme: Europe
+GOH,Godthaab / Nuuk Airport,Godthaab,Greenland,64.19090271,-51.6781005859,no,UN geoscheme: not Europe
+GOJ,Nizhny Novgorod Strigino International Airport,Nizhniy Novgorod,Russia,56.230098724365,43.784000396729,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+GOT,Gothenburg-Landvetter Airport,Gothenborg,Sweden,57.662799835205,12.279800415039,yes,UN geoscheme: Europe
+GPA,Araxos Airport,Patras,Greece,38.1511,21.4256,yes,UN geoscheme: Europe
+GRO,Girona Airport,Gerona,Spain,41.901000977,2.7605500221,yes,UN geoscheme: Europe
+GRU,Guarulhos - Governador André Franco Montoro International Airport,Sao Paulo,Brazil,-23.435556411743164,-46.47305679321289,no,UN geoscheme: not Europe
+GRX,Federico Garcia Lorca Airport,Granada,Spain,37.18870162963867,-3.777359962463379,yes,UN geoscheme: Europe
+GRZ,Graz Airport,Graz,Austria,46.9911003112793,15.439599990844727,yes,UN geoscheme: Europe
+GSE,Gothenburg City Airport,Gothenborg,Sweden,57.7747,11.8704,yes,UN geoscheme: Europe
+GUA,La Aurora Airport,Guatemala City,Guatemala,14.5833,-90.527496,no,UN geoscheme: not Europe
+GUW,Atyrau Airport,Atyrau,Kazakhstan,47.12189865112305,51.8213996887207,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+GVA,Geneva Cointrin International Airport,Geneva,Switzerland,46.23809814453125,6.108950138092041,yes,UN geoscheme: Europe
+GWT,Westerland Sylt Airport,Westerland,Germany,54.9132003784,8.34047031403,yes,UN geoscheme: Europe
+GYD,Heydar Aliyev International Airport,Baku,Azerbaijan,40.467498779296875,50.04669952392578,no,"Azerbaijan: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+GYE,José Joaquín de Olmedo International Airport,Guayaquil,Ecuador,-2.1574199199699997,-79.88359832760001,no,UN geoscheme: not Europe
+GZP,Gazipaşa Airport,Alanya,Turkey,36.299217,32.300598,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+GZT,Gaziantep International Airport,Gaziantep,Turkey,36.9472007751,37.4786987305,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+HAD,Halmstad Airport,Halmstad,Sweden,56.69110107421875,12.820199966430664,yes,UN geoscheme: Europe
+HAJ,Hannover Airport,Hannover,Germany,52.461101532,9.685079574580001,yes,UN geoscheme: Europe
+HAM,Hamburg Airport,Hamburg,Germany,53.630401611328,9.9882297515869,yes,UN geoscheme: Europe
+HAN,Noi Bai International Airport,Hanoi,Vietnam,21.221200942993164,105.80699920654297,no,UN geoscheme: not Europe
+HAU,Haugesund Airport,Haugesund,Norway,59.34529876709,5.2083601951599,yes,UN geoscheme: Europe
+HAV,José Martí International Airport,Havana,Cuba,22.989200592041016,-82.40910339355469,no,UN geoscheme: not Europe
+HBE,Borg El Arab International Airport,Alexandria,Egypt,30.917699813842773,29.696399688720703,no,UN geoscheme: not Europe
+HDF,Heringsdorf Airport,Heringsdorf,Germany,53.8787002563,14.152299881,yes,UN geoscheme: Europe
+HEL,Helsinki Vantaa Airport,Helsinki,Finland,60.317199707031,24.963300704956,yes,UN geoscheme: Europe
+HER,Heraklion International Nikos Kazantzakis Airport,Heraklion,Greece,35.3396987915,25.180299758900002,yes,UN geoscheme: Europe
+HFS,Hagfors Airport,Hagfors,Sweden,60.02009963989258,13.578900337219238,yes,UN geoscheme: Europe
+HGH,Hangzhou Xiaoshan International Airport,Hangzhou,China,30.22949981689453,120.43399810791016,no,UN geoscheme: not Europe
+HHN,Frankfurt-Hahn Airport,Hahn,Germany,49.9487,7.26389,yes,UN geoscheme: Europe
+HKG,Hong Kong International Airport,Hong Kong,Hong Kong,22.308901,113.915001,no,UN geoscheme: not Europe
+HKT,Phuket International Airport,Phuket,Thailand,8.1132,98.316902,no,UN geoscheme: not Europe
+HND,Tokyo Haneda International Airport,Tokyo,Japan,35.552299,139.779999,no,UN geoscheme: not Europe
+HOG,Frank Pais International Airport,Holguin,Cuba,20.785600662231445,-76.31510162353516,no,UN geoscheme: not Europe
+HOV,"Ørsta-Volda Airport, Hovden",Orsta-Volda,Norway,62.180000305176,6.0741000175476,yes,UN geoscheme: Europe
+HRE,Robert Gabriel Mugabe International Airport,Harare,Zimbabwe,-17.931801,31.0928,no,UN geoscheme: not Europe
+HRG,Hurghada International Airport,Hurghada,Egypt,27.178300857543945,33.799400329589844,no,UN geoscheme: not Europe
+HRK,Kharkiv International Airport,Kharkov,Ukraine,49.924800872802734,36.290000915527344,yes,UN geoscheme: Europe
+HTA,Chita-Kadala Airport,Chita,Russia,52.026299,113.306,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+HTY,Hatay Airport,Hatay,Turkey,36.36277771,36.282222747800006,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+HUY,Humberside Airport,Humberside,United Kingdom,53.57440185546875,-0.350832998752594,yes,UN geoscheme: Europe
+HYD,Rajiv Gandhi International Airport,Hyderabad,India,17.2313175201,78.4298553467,no,UN geoscheme: not Europe
+IAD,Washington Dulles International Airport,Washington,United States,38.94449997,-77.45580292,no,UN geoscheme: not Europe
+IAH,George Bush Intercontinental Houston Airport,Houston,United States,29.984399795532227,-95.34140014648438,no,UN geoscheme: not Europe
+IAS,Iaşi Airport,Iasi,Romania,47.17850112915039,27.6205997467041,yes,UN geoscheme: Europe
+IBZ,Ibiza Airport,Ibiza,Spain,38.872898101800004,1.3731199502899998,yes,UN geoscheme: Europe
+ICN,Incheon International Airport,Seoul,South Korea,37.46910095214844,126.45099639892578,no,UN geoscheme: not Europe
+IEV,Kiev Zhuliany International Airport,Kiev,Ukraine,50.40194,30.45194,yes,UN geoscheme: Europe
+IFN,Esfahan Shahid Beheshti International Airport,Esfahan,Iran,32.75080108642578,51.86130142211914,no,UN geoscheme: not Europe
+IFO,Ivano-Frankivsk International Airport,Ivano-Frankivsk,Ukraine,48.88420104980469,24.686100006103516,yes,UN geoscheme: Europe
+IGD,Iğdır Airport,Igdir,Turkey,39.9766273499,43.8766479492,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+IKA,Imam Khomeini International Airport,Tehran,Iran,35.416099548339844,51.152198791503906,no,UN geoscheme: not Europe
+IKT,Irkutsk Airport,Irkutsk,Russia,52.268001556396,104.38899993896,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+INN,Innsbruck Airport,Innsbruck,Austria,47.260201,11.344,yes,UN geoscheme: Europe
+INV,Inverness Airport,Inverness,United Kingdom,57.54249954223633,-4.047500133514404,yes,UN geoscheme: Europe
+IOM,Isle of Man Airport,Isle Of Man,Isle of Man,54.08330154418945,-4.623889923095703,yes,UN geoscheme: Europe
+ISB,New Islamabad International Airport,Islamabad,Pakistan,33.560713,72.851613,no,UN geoscheme: not Europe
+ISE,Süleyman Demirel International Airport,Isparta,Turkey,37.8554000854,30.368400573699997,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+IST,Istanbul Airport,Istanbul,Turkey,41.275278,28.751944,yes,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+ISU,Sulaymaniyah International Airport,Sulaymaniyah,Iraq,35.5617485046,45.316738128699996,no,UN geoscheme: not Europe
+IVL,Ivalo Airport,Ivalo,Finland,68.607299804688,27.405300140381,yes,UN geoscheme: Europe
+JED,King Abdulaziz International Airport,Jeddah,Saudi Arabia,21.6796,39.156502,no,UN geoscheme: not Europe
+JER,Jersey Airport,Jersey,Jersey,49.20790100097656,-2.195509910583496,yes,UN geoscheme: Europe
+JIB,Djibouti-Ambouli Airport,Djibouti,Djibouti,11.547300338745117,43.15950012207031,no,UN geoscheme: not Europe
+JKG,Jönköping Airport,Joenkoeping,Sweden,57.757598876953125,14.068699836730957,yes,UN geoscheme: Europe
+JKH,Chios Island National Airport,Chios,Greece,38.34320068359375,26.140600204467773,yes,UN geoscheme: Europe
+JMK,Mikonos Airport,Mykonos,Greece,37.43510055541992,25.348100662231445,yes,UN geoscheme: Europe
+JNB,OR Tambo International Airport,Johannesburg,South Africa,-26.1392,28.246,no,UN geoscheme: not Europe
+JOE,Joensuu Airport,Joensuu,Finland,62.662899017334,29.607500076294,yes,UN geoscheme: Europe
+JRO,Kilimanjaro International Airport,Kilimanjaro,Tanzania,-3.42940998077,37.0745010376,no,UN geoscheme: not Europe
+JTR,Santorini Airport,Thira,Greece,36.399200439453125,25.479299545288086,yes,UN geoscheme: Europe
+JYV,Jyvaskyla Airport,Jyvaskyla,Finland,62.399501800537,25.678300857544,yes,UN geoscheme: Europe
+KAJ,Kajaani Airport,Kajaani,Finland,64.285499572754,27.692399978638,yes,UN geoscheme: Europe
+KAN,Mallam Aminu International Airport,Kano,Nigeria,12.0476,8.52462,no,UN geoscheme: not Europe
+KAO,Kuusamo Airport,Kuusamo,Finland,65.987602233887,29.239400863647,yes,UN geoscheme: Europe
+KBL,Hamid Karzai International Airport,Kabul,Afghanistan,34.565899,69.212303,no,UN geoscheme: not Europe
+KBP,Boryspil International Airport,Kiev,Ukraine,50.345001220703125,30.894699096679688,yes,UN geoscheme: Europe
+KCM,Kahramanmaraş Airport,Kahramanmaras,Turkey,37.5388259888,36.9535217285,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+KEF,Keflavik International Airport,Keflavik,Iceland,63.985000610352,-22.605600357056,yes,UN geoscheme: Europe
+KEJ,Kemerovo Airport,Kemorovo,Russia,55.27009963989258,86.1072006225586,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KEM,Kemi-Tornio Airport,Kemi,Finland,65.778701782227,24.582099914551,yes,UN geoscheme: Europe
+KFS,Kastamonu Airport,Kastamonu,Turkey,41.31420135498047,33.795799255371094,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+KGD,Khrabrovo Airport,Kaliningrad,Russia,54.88999938964844,20.592599868774414,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KGF,Sary-Arka Airport,Karaganda,Kazakhstan,49.670799255371094,73.33439636230469,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+KGL,Kigali International Airport,Kigali,Rwanda,-1.96863,30.1395,no,UN geoscheme: not Europe
+KGS,Kos Airport,Kos,Greece,36.79330062866211,27.091699600219727,yes,UN geoscheme: Europe
+KHI,Jinnah International Airport,Karachi,Pakistan,24.9065,67.160797,no,UN geoscheme: not Europe
+KHV,Khabarovsk-Novy Airport,Khabarovsk,Russia,48.52799987793,135.18800354004,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KID,Kristianstad Airport,Kristianstad,Sweden,55.92169952392578,14.08549976348877,yes,UN geoscheme: Europe
+KIR,Kerry Airport,Kerry,Ireland,52.18090057373047,-9.52377986907959,yes,UN geoscheme: Europe
+KIT,Kithira Airport,Kithira,Greece,36.2742996216,23.0170001984,yes,UN geoscheme: Europe
+KIV,Chişinău International Airport,Chisinau,Moldova,46.92770004272461,28.930999755859375,yes,UN geoscheme: Europe
+KIX,Kansai International Airport,Osaka,Japan,34.42729949951172,135.24400329589844,no,UN geoscheme: not Europe
+KJA,Yemelyanovo Airport,Krasnoyarsk,Russia,56.172901,92.493301,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KKN,Kirkenes Airport (Høybuktmoen),Kirkenes,Norway,69.725799560547,29.891300201416,yes,UN geoscheme: Europe
+KLR,Kalmar Airport,Kalkmar,Sweden,56.68550109863281,16.287599563598633,yes,UN geoscheme: Europe
+KLU,Klagenfurt Airport,Klagenfurt,Austria,46.642502,14.3377,yes,UN geoscheme: Europe
+KLV,Karlovy Vary International Airport,Karlovy Vary,Czech Republic,50.202999114990234,12.914999961853027,yes,UN geoscheme: Europe
+KLX,Kalamata Airport,Kalamata,Greece,37.06829833984375,22.02549934387207,yes,UN geoscheme: Europe
+KOK,Kokkola-Pietarsaari Airport,Kruunupyy,Finland,63.721199035645,23.143100738525,yes,UN geoscheme: Europe
+KRF,Kramfors Sollefteå Airport,Kramfors,Sweden,63.04859924316406,17.76889991760254,yes,UN geoscheme: Europe
+KRK,Kraków John Paul II International Airport,Krakow,Poland,50.077702,19.7848,yes,UN geoscheme: Europe
+KRN,Kiruna Airport,Kiruna,Sweden,67.821998596191,20.336799621582,yes,UN geoscheme: Europe
+KRP,Karup Airport,Karup,Denmark,56.29750061035156,9.124629974365234,yes,UN geoscheme: Europe
+KRR,Krasnodar Pashkovsky International Airport,Krasnodar,Russia,45.034698486328,39.170501708984,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KRS,Kristiansand Airport,Kristiansand,Norway,58.204201,8.08537,yes,UN geoscheme: Europe
+KRT,Khartoum International Airport,Khartoum,Sudan,15.589500427246094,32.553199768066406,no,UN geoscheme: not Europe
+KSC,Košice Airport,Kosice,Slovakia,48.66310119628906,21.241100311279297,yes,UN geoscheme: Europe
+KSD,Karlstad Airport,Karlstad,Sweden,59.444698333699996,13.337400436400001,yes,UN geoscheme: Europe
+KSH,Shahid Ashrafi Esfahani Airport,Bakhtaran,Iran,34.3459014893,47.1581001282,no,UN geoscheme: not Europe
+KSN,Kostanay West Airport,Kostanay,Kazakhstan,53.20690155029297,63.55030059814453,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+KSU,Kristiansund Airport (Kvernberget),Kristiansund,Norway,63.111801147461,7.824520111084,yes,UN geoscheme: Europe
+KSY,Kars Airport,Kars,Turkey,40.562198638916016,43.1150016784668,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+KTM,Tribhuvan International Airport,Kathmandu,Nepal,27.6966,85.3591,no,UN geoscheme: not Europe
+KTW,Katowice International Airport,Katowice,Poland,50.4743,19.08,yes,UN geoscheme: Europe
+KUF,Kurumoch International Airport,Samara,Russia,53.504901885986,50.16429901123,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KUL,Kuala Lumpur International Airport,Kuala Lumpur,Malaysia,2.745579957962,101.70999908447,no,UN geoscheme: not Europe
+KUN,Kaunas International Airport,Kaunas,Lithuania,54.96390151977539,24.084800720214844,yes,UN geoscheme: Europe
+KUO,Kuopio Airport,Kuopio,Finland,63.007099151611,27.797800064087,yes,UN geoscheme: Europe
+KUT,Kopitnari Airport,Kutaisi,Georgia,42.176700592,42.4826011658,no,"Georgia: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+KVA,Alexander the Great International Airport,Kavala,Greece,40.913299560546875,24.619199752807617,yes,UN geoscheme: Europe
+KVD,Ganja Airport,Ganja,Azerbaijan,40.737701416015625,46.31760025024414,no,"Azerbaijan: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+KVX,Pobedilovo Airport,Kirov,Russia,58.503299713135,49.348300933838,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KWI,Kuwait International Airport,Kuwait,Kuwait,29.226600646972656,47.96889877319336,no,UN geoscheme: not Europe
+KYA,Konya Airport,Konya,Turkey,37.979,32.561901,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+KZN,Kazan International Airport,Kazan,Russia,55.606201171875,49.278701782227,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+KZR,Zafer Airport,Kutahya,Turkey,39.113079,30.128111,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+LAD,Quatro de Fevereiro Airport,Luanda,Angola,-8.85837,13.2312,no,UN geoscheme: not Europe
+LAI,Lannion-Côte de Granit Airport,Lannion,France,48.754398,-3.47166,yes,UN geoscheme: Europe
+LAS,McCarran International Airport,Las Vegas,United States,36.08010101,-115.1520004,no,UN geoscheme: not Europe
+LAX,Los Angeles International Airport,Los Angeles,United States,33.94250107,-118.4079971,no,UN geoscheme: not Europe
+LBA,Leeds Bradford Airport,Leeds,United Kingdom,53.86589813232422,-1.6605700254440308,yes,UN geoscheme: Europe
+LBV,Libreville Leon M'ba International Airport,Libreville,Gabon,0.458600014448,9.412280082699999,no,UN geoscheme: not Europe
+LCA,Larnaca International Airport,Larnaca,Cyprus,34.875099182128906,33.624900817871094,yes,"Cyprus: counted as Europe (an EU member), though geographically in Asia"
+LCG,A Coruña Airport,La Coruna,Spain,43.302101,-8.37726,yes,UN geoscheme: Europe
+LCY,London City Airport,London,United Kingdom,51.505299,0.055278,yes,UN geoscheme: Europe
+LDE,Tarbes-Lourdes-Pyrénées Airport,Tarbes,France,43.1786994934082,-0.006438999902456999,yes,UN geoscheme: Europe
+LED,Pulkovo Airport,St. Petersburg,Russia,59.80030059814453,30.262500762939453,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+LEI,Almería International Airport,Almeria,Spain,36.84389877319336,-2.3701000213623047,yes,UN geoscheme: Europe
+LEJ,Leipzig/Halle Airport,Leipzig,Germany,51.423889,12.236389,yes,UN geoscheme: Europe
+LEN,Leon Airport,Leon,Spain,42.5890007019043,-5.65556001663208,yes,UN geoscheme: Europe
+LFW,Lomé-Tokoin Airport,Lome,Togo,6.165609836578369,1.2545100450515747,no,UN geoscheme: not Europe
+LGW,London Gatwick Airport,London,United Kingdom,51.148102,-0.190278,yes,UN geoscheme: Europe
+LHE,Alama Iqbal International Airport,Lahore,Pakistan,31.5216007232666,74.40360260009766,no,UN geoscheme: not Europe
+LHR,London Heathrow Airport,London,United Kingdom,51.4706,-0.461941,yes,UN geoscheme: Europe
+LIG,Limoges Airport,Limoges,France,45.86280059814453,1.1794400215148926,yes,UN geoscheme: Europe
+LIL,Lille-Lesquin Airport,Lille,France,50.563332,3.086886,yes,UN geoscheme: Europe
+LIM,Jorge Chávez International Airport,Lima,Peru,-12.0219,-77.114305,no,UN geoscheme: not Europe
+LIN,Milano Linate Airport,Milan,Italy,45.445099,9.27674,yes,UN geoscheme: Europe
+LIS,Humberto Delgado Airport (Lisbon Portela Airport),Lisbon,Portugal,38.7813,-9.13592,yes,UN geoscheme: Europe
+LJU,Ljubljana Jože Pučnik Airport,Ljubljana,Slovenia,46.223701,14.4576,yes,UN geoscheme: Europe
+LLA,Luleå Airport,Lulea,Sweden,65.543800354004,22.121999740601,yes,UN geoscheme: Europe
+LMP,Lampedusa Airport,Lampedusa,Italy,35.497898,12.6181,yes,UN geoscheme: Europe
+LNZ,Linz Hörsching Airport,Linz,Austria,48.2332,14.1875,yes,UN geoscheme: Europe
+LOS,Murtala Muhammed International Airport,Lagos,Nigeria,6.5773701667785645,3.321160078048706,no,UN geoscheme: not Europe
+LPA,Gran Canaria Airport,Gran Canaria,Spain,27.931900024414062,-15.38659954071045,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+LPI,Linköping City Airport,Linkoeping,Sweden,58.4062004089,15.680500030500001,yes,UN geoscheme: Europe
+LPL,Liverpool John Lennon Airport,Liverpool,United Kingdom,53.33359909057617,-2.849720001220703,yes,UN geoscheme: Europe
+LPY,Le Puy-Loudes Airport,Le Puy,France,45.0806999206543,3.762890100479126,yes,UN geoscheme: Europe
+LRH,La Rochelle-Île de Ré Airport,La Rochelle,France,46.17919921875,-1.1952799558639526,yes,UN geoscheme: Europe
+LRM,Casa De Campo International Airport,La Romana,Dominican Republic,18.450700759887695,-68.91179656982422,no,UN geoscheme: not Europe
+LRT,Lorient South Brittany (Bretagne Sud) Airport,Lorient,France,47.76060104370117,-3.440000057220459,yes,UN geoscheme: Europe
+LTN,London Luton Airport,London,United Kingdom,51.874698638916016,-0.36833301186561584,yes,UN geoscheme: Europe
+LUG,Lugano Airport,Lugano,Switzerland,46.00429916379999,8.9105796814,yes,UN geoscheme: Europe
+LUX,Luxembourg-Findel International Airport,Luxemburg,Luxembourg,49.6233333,6.2044444,yes,UN geoscheme: Europe
+LUZ,Lublin Airport,Lublin,Poland,51.240278,22.713611,yes,UN geoscheme: Europe
+LWO,Lviv International Airport,Lvov,Ukraine,49.8125,23.956100463867188,yes,UN geoscheme: Europe
+LXR,Luxor International Airport,Luxor,Egypt,25.671,32.7066,no,UN geoscheme: not Europe
+LYC,Lycksele Airport,Lycksele,Sweden,64.54830169677734,18.71619987487793,yes,UN geoscheme: Europe
+LYR,"Svalbard Airport, Longyear",Svalbard,Norway,78.246101379395,15.465600013733,yes,UN geoscheme: Europe
+LYS,Lyon Saint-Exupéry Airport,Lyon,France,45.725556,5.081111,yes,UN geoscheme: Europe
+MAA,Chennai International Airport,Madras,India,12.990005493164062,80.16929626464844,no,UN geoscheme: not Europe
+MAD,Adolfo Suárez Madrid–Barajas Airport,Madrid,Spain,40.471926,-3.56264,yes,UN geoscheme: Europe
+MAH,Menorca Airport,Menorca,Spain,39.86259841918945,4.218649864196777,yes,UN geoscheme: Europe
+MAN,Manchester Airport,Manchester,United Kingdom,53.35369873046875,-2.2749500274658203,yes,UN geoscheme: Europe
+MBA,Mombasa Moi International Airport,Mombasa,Kenya,-4.034830093383789,39.594200134277344,no,UN geoscheme: not Europe
+MBJ,Sangster International Airport,Montego Bay,Jamaica,18.503700256347656,-77.91339874267578,no,UN geoscheme: not Europe
+MCO,Orlando International Airport,Orlando,United States,28.429399490356445,-81.30899810791016,no,UN geoscheme: not Europe
+MCT,Muscat International Airport,Muscat,Oman,23.593299865722656,58.284400939941406,no,UN geoscheme: not Europe
+MDE,Jose Maria Córdova International Airport,Rio Negro,Colombia,6.16454,-75.4231,no,UN geoscheme: not Europe
+MED,Prince Mohammad Bin Abdulaziz Airport,Madinah,Saudi Arabia,24.5534,39.705101,no,UN geoscheme: not Europe
+MEX,Licenciado Benito Juarez International Airport,Mexico City,Mexico,19.4363,-99.072098,no,UN geoscheme: not Europe
+MHD,Mashhad International Airport,Mashhad,Iran,36.235198974609375,59.64099884033203,no,UN geoscheme: not Europe
+MHG,Mannheim-City Airport,Mannheim,Germany,49.473057,8.514167,yes,UN geoscheme: Europe
+MHQ,Mariehamn Airport,Mariehamn,Finland,60.122200012207,19.898199081421,yes,UN geoscheme: Europe
+MIA,Miami International Airport,Miami,United States,25.79319953918457,-80.29060363769531,no,UN geoscheme: not Europe
+MIR,Monastir Habib Bourguiba International Airport,Monastir,Tunisia,35.75809860229492,10.75469970703125,no,UN geoscheme: not Europe
+MJT,Mytilene International Airport,Mytilini,Greece,39.0567016602,26.5983009338,yes,UN geoscheme: Europe
+MJV,San Javier Airport,Murcia,Spain,37.775001525878906,-0.8123890161514282,yes,UN geoscheme: Europe
+MLA,Malta International Airport,Malta,Malta,35.857498,14.4775,yes,UN geoscheme: Europe
+MLE,Malé International Airport,Male,Maldives,4.191830158233643,73.52909851074219,no,UN geoscheme: not Europe
+MLN,Melilla Airport,Melilla,Spain,35.279800415,-2.9562599659,no,Melilla: on the coast of Africa
+MLX,Malatya Erhaç Airport,Malatya,Turkey,38.435298919699996,38.0909996033,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+MME,Durham Tees Valley Airport,Teesside,United Kingdom,54.50920104980469,-1.4294099807739258,yes,UN geoscheme: Europe
+MMK,Murmansk Airport,Murmansk,Russia,68.78170013427734,32.75080108642578,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+MMX,Malmö Sturup Airport,Malmoe,Sweden,55.536305364,13.376197814900001,yes,UN geoscheme: Europe
+MNL,Ninoy Aquino International Airport,Manila,Philippines,14.5086,121.019997,no,UN geoscheme: not Europe
+MOL,Molde Airport,Molde,Norway,62.744701385498,7.2624998092651,yes,UN geoscheme: Europe
+MPL,Montpellier-Méditerranée Airport,Montpellier,France,43.57619857788086,3.96301007270813,yes,UN geoscheme: Europe
+MQF,Magnitogorsk International Airport,Magnetiogorsk,Russia,53.39310073852539,58.755699157714844,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+MQM,Mardin Airport,Mardin,Turkey,37.223300933800004,40.6316986084,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+MRS,Marseille Provence Airport,Marseille,France,43.439271922,5.22142410278,yes,UN geoscheme: Europe
+MRU,Sir Seewoosagur Ramgoolam International Airport,Plaisance,Mauritius,-20.430201,57.683601,no,UN geoscheme: not Europe
+MRV,Mineralnyye Vody Airport,Mineralnye Vody,Russia,44.225101470947266,43.08190155029297,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+MSP,Minneapolis-St Paul International/Wold-Chamberlain Airport,Minneapolis,United States,44.882,-93.221802,no,UN geoscheme: not Europe
+MSQ,Minsk National Airport,Minsk 2,Belarus,53.882499694824,28.030700683594,yes,UN geoscheme: Europe
+MSR,Muş Airport,Mus,Turkey,38.747798919677734,41.66120147705078,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+MUC,Munich Airport,Munich,Germany,48.353802,11.7861,yes,UN geoscheme: Europe
+MVD,Carrasco International /General C L Berisso Airport,Montevideo,Uruguay,-34.838402,-56.0308,no,UN geoscheme: not Europe
+MXP,Malpensa International Airport,Milano,Italy,45.6306,8.72811,yes,UN geoscheme: Europe
+MXX,Mora Airport,Mora,Sweden,60.957901,14.5114,yes,UN geoscheme: Europe
+MZH,Amasya Merzifon Airport,Merzifon,Turkey,40.829399,35.521999,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+MZR,Mazar I Sharif Airport,Mazar-i-sharif,Afghanistan,36.70690155029297,67.20970153808594,no,UN geoscheme: not Europe
+NAJ,Nakhchivan Airport,Nakhchivan,Azerbaijan,39.18880081176758,45.45840072631836,no,"Azerbaijan: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+NAP,Naples International Airport,Naples,Italy,40.886002,14.2908,yes,UN geoscheme: Europe
+NAS,Lynden Pindling International Airport,Nassau,Bahamas,25.0389995575,-77.46620178219999,no,UN geoscheme: not Europe
+NAV,Nevşehir Kapadokya Airport,Nevsehir,Turkey,38.7719,34.5345,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+NBC,Begishevo Airport,Nizhnekamsk,Russia,55.564701080322266,52.092498779296875,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NBE,Enfidha - Hammamet International Airport,Enfidha,Tunisia,36.075833,10.438611,no,UN geoscheme: not Europe
+NBO,Jomo Kenyatta International Airport,Nairobi,Kenya,-1.31923997402,36.9277992249,no,UN geoscheme: not Europe
+NCE,Nice-Côte d'Azur Airport,Nice,France,43.6584014893,7.215869903560001,yes,UN geoscheme: Europe
+NCL,Newcastle Airport,Newcastle,United Kingdom,55.037498474121094,-1.6916699409484863,yes,UN geoscheme: Europe
+NCU,Nukus Airport,Nukus,Uzbekistan,42.488399505615234,59.62329864501953,no,UN geoscheme: not Europe
+NDJ,N'Djamena International Airport,N'djamena,Chad,12.1337,15.034,no,UN geoscheme: not Europe
+NDR,Nador International Airport,El Aroui,Morocco,34.988800048799995,-3.0282099247,no,UN geoscheme: not Europe
+NER,Chulman Airport,Neryungri,Russia,56.913898468018,124.91400146484,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NGO,Chubu Centrair International Airport,Nagoya,Japan,34.8583984375,136.80499267578125,no,UN geoscheme: not Europe
+NIM,Diori Hamani International Airport,Niamey,Niger,13.4815,2.18361,no,UN geoscheme: not Europe
+NJC,Nizhnevartovsk Airport,Nizhnevartovsk,Russia,60.94929885864258,76.48359680175781,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NJF,Al Najaf International Airport,Najaf,Iraq,31.989853,44.404317,no,UN geoscheme: not Europe
+NKC,Nouakchott–Oumtounsy International Airport,Nouakschott,Mauritania,18.31,-15.9697222,no,UN geoscheme: not Europe
+NKG,Nanjing Lukou Airport,Nanjing,China,31.742000579833984,118.86199951171875,no,UN geoscheme: not Europe
+NOC,Ireland West Knock Airport,Connaught,Ireland,53.910301208496094,-8.818490028381348,yes,UN geoscheme: Europe
+NOP,Sinop Airport,Sinop,Turkey,42.015800476074,35.066398620605,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+NOZ,Spichenkovo Airport,Novokuznetsk,Russia,53.811401,86.877197,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NQY,Newquay Cornwall Airport,Newquai,United Kingdom,50.44060134887695,-4.995409965515137,yes,UN geoscheme: Europe
+NRK,Norrköping Airport,Norrkoeping,Sweden,58.586299896240234,16.250600814819336,yes,UN geoscheme: Europe
+NRN,Weeze Airport,Weeze,Germany,51.6024017334,6.14216995239,yes,UN geoscheme: Europe
+NRT,Narita International Airport,Tokyo,Japan,35.7647018433,140.386001587,no,UN geoscheme: not Europe
+NSI,Yaoundé Nsimalen International Airport,Yaounde,Cameroon,3.722559928894043,11.553299903869629,no,UN geoscheme: not Europe
+NSK,Norilsk-Alykel Airport,Norilsk,Russia,69.31109619140625,87.33219909667969,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NTE,Nantes Atlantique Airport,Nantes,France,47.153198242200006,-1.61073005199,yes,UN geoscheme: Europe
+NUE,Nuremberg Airport,Nuernberg,Germany,49.498699,11.078056,yes,UN geoscheme: Europe
+NUX,Novy Urengoy Airport,Novy Urengoy,Russia,66.06939697265625,76.52030181884766,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NWI,Norwich International Airport,Norwich,United Kingdom,52.6758003235,1.28278005123,yes,UN geoscheme: Europe
+NYM,Nadym Airport,Nadym,Russia,65.48090362548828,72.69889831542969,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+NYO,Stockholm Skavsta Airport,Stockholm,Sweden,58.78860092163086,16.912200927734375,yes,UN geoscheme: Europe
+OAK,Metropolitan Oakland International Airport,Oakland,United States,37.721298,-122.221001,no,UN geoscheme: not Europe
+ODS,Odessa International Airport,Odessa,Ukraine,46.42679977416992,30.67650032043457,yes,UN geoscheme: Europe
+OER,Örnsköldsvik Airport,Ornskoldsvik,Sweden,63.40829849243164,18.989999771118164,yes,UN geoscheme: Europe
+OLA,Ørland Airport,Orland,Norway,63.69889831542969,9.604000091552734,yes,UN geoscheme: Europe
+OLB,Olbia Costa Smeralda Airport,Olbia,Italy,40.898701,9.51763,yes,UN geoscheme: Europe
+OMS,Omsk Central Airport,Omsk,Russia,54.96699905395508,73.31050109863281,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+ONQ,Zonguldak Airport,Zonguldak,Turkey,41.506401062,32.0886001587,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+OPO,Francisco de Sá Carneiro Airport,Porto,Portugal,41.2481002808,-8.68138980865,yes,UN geoscheme: Europe
+ORD,Chicago O'Hare International Airport,Chicago,United States,41.9786,-87.9048,no,UN geoscheme: not Europe
+ORK,Cork Airport,Cork,Ireland,51.84130096435547,-8.491109848022461,yes,UN geoscheme: Europe
+ORN,Es Senia Airport,Oran,Algeria,35.6239013672,-0.6211829781529999,no,UN geoscheme: not Europe
+ORY,Paris-Orly Airport,Paris,France,48.7233333,2.3794444,yes,UN geoscheme: Europe
+OSD,Åre Östersund Airport,Östersund,Sweden,63.194400787354,14.50030040741,yes,UN geoscheme: Europe
+OSL,Oslo Lufthavn,Oslo,Norway,60.121,11.0502,yes,UN geoscheme: Europe
+OSM,Mosul International Airport,Mosul,Iraq,36.305801,43.1474,no,UN geoscheme: not Europe
+OSR,Ostrava Leos Janáček Airport,Ostrava,Czech Republic,49.6963005065918,18.111099243164062,yes,UN geoscheme: Europe
+OSS,Osh Airport,Osh,Kyrgyzstan,40.6090011597,72.793296814,no,UN geoscheme: not Europe
+OTP,Henri Coandă International Airport,Bucharest,Romania,44.5711111,26.085,yes,UN geoscheme: Europe
+OUA,Ouagadougou Airport,Ouagadougou,Burkina Faso,12.3532,-1.51242,no,UN geoscheme: not Europe
+OUD,Angads Airport,Oujda,Morocco,34.787200927734375,-1.92399001121521,no,UN geoscheme: not Europe
+OUL,Oulu Airport,Oulu,Finland,64.930099487305,25.354600906372,yes,UN geoscheme: Europe
+OVB,Tolmachevo Airport,Novosibirsk,Russia,55.012599945068,82.650703430176,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+OVD,Asturias Airport,Aviles,Spain,43.5635986328125,-6.0346198081970215,yes,UN geoscheme: Europe
+OVS,Sovetskiy Airport,Sovetskiy,Russia,61.326622009277344,63.60191345214844,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+OZH,Zaporizhzhia International Airport,Zaporozhye,Ukraine,47.867000579833984,35.31570053100586,yes,UN geoscheme: Europe
+OZZ,Ouarzazate Airport,Ouarzazate,Morocco,30.9391002655,-6.909430027010001,no,UN geoscheme: not Europe
+PAD,Paderborn Lippstadt Airport,Paderborn,Germany,51.614101409899995,8.616319656369999,yes,UN geoscheme: Europe
+PAP,Toussaint Louverture International Airport,Port-au-prince,Haiti,18.579999923706055,-72.2925033569336,no,UN geoscheme: not Europe
+PBM,Johan Adolf Pengel International Airport,Zandery,Suriname,5.4528298377999995,-55.1878013611,no,UN geoscheme: not Europe
+PDL,João Paulo II Airport,Ponta Delgada,Portugal,37.7411994934,-25.6979007721,yes,Azores: counted as Europe by convention
+PDX,Portland International Airport,Portland,United States,45.58869934,-122.5979996,no,UN geoscheme: not Europe
+PEE,Bolshoye Savino Airport,Perm,Russia,57.914501190186,56.021198272705,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+PEK,Beijing Capital International Airport,Beijing,China,40.080101013183594,116.58499908447266,no,UN geoscheme: not Europe
+PFO,Paphos International Airport,Paphos,Cyprus,34.71799850463867,32.48569869995117,yes,"Cyprus: counted as Europe (an EU member), though geographically in Asia"
+PGF,Perpignan-Rivesaltes (Llabanère) Airport,Perpignan,France,42.74039840698242,2.8706700801849365,yes,UN geoscheme: Europe
+PGX,Périgueux-Bassillac Airport,Perigueux,France,45.19810104370117,0.815555989742279,yes,UN geoscheme: Europe
+PHL,Philadelphia International Airport,Philadelphia,United States,39.87189865112305,-75.24109649658203,no,UN geoscheme: not Europe
+PHX,Phoenix Sky Harbor International Airport,Phoenix,United States,33.43429946899414,-112.01200103759766,no,UN geoscheme: not Europe
+PIK,Glasgow Prestwick Airport,Prestwick,United Kingdom,55.5093994140625,-4.586669921875,yes,UN geoscheme: Europe
+PIS,Poitiers-Biard Airport,Poitiers,France,46.58769989013672,0.30666598677635193,yes,UN geoscheme: Europe
+PIT,Pittsburgh International Airport,Pittsburgh,United States,40.49150085,-80.23290253,no,UN geoscheme: not Europe
+PKC,Yelizovo Airport,Petropavlovsk,Russia,53.16790008544922,158.45399475097656,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+PLQ,Palanga International Airport,Palanga,Lithuania,55.973201751708984,21.093900680541992,yes,UN geoscheme: Europe
+PMI,Palma De Mallorca Airport,Palma de Mallorca,Spain,39.551700592,2.73881006241,yes,UN geoscheme: Europe
+PMO,Falcone–Borsellino Airport,Palermo,Italy,38.175999,13.091,yes,UN geoscheme: Europe
+PNA,Pamplona Airport,Pamplona,Spain,42.77000045776367,-1.6463299989700317,yes,UN geoscheme: Europe
+PNL,Pantelleria Airport,Pantelleria,Italy,36.816502,11.9689,yes,UN geoscheme: Europe
+PNQ,Pune Airport,Pune,India,18.58209991455078,73.9197006225586,no,UN geoscheme: not Europe
+PNR,Pointe Noire Airport,Pointe-noire,Congo (Brazzaville),-4.816030025482178,11.88659954071045,no,UN geoscheme: not Europe
+POP,Gregorio Luperon International Airport,Puerto Plata,Dominican Republic,19.75790023803711,-70.56999969482422,no,UN geoscheme: not Europe
+POR,Pori Airport,Pori,Finland,61.461700439453,21.799999237061,yes,UN geoscheme: Europe
+POZ,Poznań-Ławica Airport,Poznan,Poland,52.421001434299995,16.8262996674,yes,UN geoscheme: Europe
+PRG,Václav Havel Airport Prague,Prague,Czech Republic,50.1008,14.26,yes,UN geoscheme: Europe
+PRN,Priština International Airport,Pristina,Serbia,42.5728,21.035801,yes,UN geoscheme: Europe
+PSA,Pisa International Airport,Pisa,Italy,43.683899,10.3927,yes,UN geoscheme: Europe
+PTP,Pointe-à-Pitre Le Raizet,Pointe-a-pitre,Guadeloupe,16.265301,-61.531799,no,UN geoscheme: not Europe
+PTY,Tocumen International Airport,Panama City,Panama,9.0713596344,-79.3834991455,no,UN geoscheme: not Europe
+PUF,Pau Pyrénées Airport,Pau,France,43.380001068115234,-0.41861099004745483,yes,UN geoscheme: Europe
+PUJ,Punta Cana International Airport,Punta Cana,Dominican Republic,18.567399978599997,-68.36340332030001,no,UN geoscheme: not Europe
+PUY,Pula Airport,Pula,Croatia,44.89350128173828,13.922200202941895,yes,UN geoscheme: Europe
+PVG,Shanghai Pudong International Airport,Shanghai,China,31.143400192260742,121.80500030517578,no,UN geoscheme: not Europe
+PVK,Aktion National Airport,Preveza,Greece,38.925498962402344,20.765300750732422,yes,UN geoscheme: Europe
+PWE,Pevek Airport,Pevek,Russia,69.783302307129,170.59700012207,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+QSF,Ain Arnat Airport,Setif,Algeria,36.178100585900005,5.3244900703399995,no,UN geoscheme: not Europe
+RAI,Praia International Airport,"Praia, Santiago Island",Cape Verde,14.924500465393066,-23.493499755859375,no,UN geoscheme: not Europe
+RAK,Menara Airport,Marrakech,Morocco,31.606899261499997,-8.03629970551,no,UN geoscheme: not Europe
+RBA,Rabat-Salé Airport,Rabat,Morocco,34.051498,-6.75152,no,UN geoscheme: not Europe
+RDU,Raleigh Durham International Airport,Raleigh-durham,United States,35.877601623535156,-78.7874984741211,no,UN geoscheme: not Europe
+RDZ,Rodez-Marcillac Airport,Rodez,France,44.407901763916016,2.4826700687408447,yes,UN geoscheme: Europe
+REC,Guararapes - Gilberto Freyre International Airport,Recife,Brazil,-8.126489639282227,-34.92359924316406,no,UN geoscheme: not Europe
+REG,Reggio Calabria Airport,Reggio Calabria,Italy,38.071201,15.6516,yes,UN geoscheme: Europe
+REN,Orenburg Central Airport,Orenburg,Russia,51.795799255371094,55.45669937133789,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+REU,Reus Air Base,Reus,Spain,41.14739990234375,1.1671700477600098,yes,UN geoscheme: Europe
+RGS,Burgos Airport,Burgos,Spain,42.357601,-3.62076,yes,UN geoscheme: Europe
+RHO,Diagoras Airport,Rhodos,Greece,36.405399322509766,28.086200714111328,yes,UN geoscheme: Europe
+RIX,Riga International Airport,Riga,Latvia,56.92359924316406,23.971099853515625,yes,UN geoscheme: Europe
+RJK,Rijeka Airport,Rijeka,Croatia,45.21689987182617,14.570300102233887,yes,UN geoscheme: Europe
+RJL,Logroño-Agoncillo Airport,Logroño-Agoncillo,Spain,42.4609534888,-2.32223510742,yes,UN geoscheme: Europe
+RLG,Rostock-Laage Airport,Laage,Germany,53.9182014465,12.278300285299999,yes,UN geoscheme: Europe
+RMF,Marsa Alam International Airport,Marsa Alam,Egypt,25.557100296,34.5836982727,no,UN geoscheme: not Europe
+RNB,Ronneby Airport,Ronneby,Sweden,56.266700744629,15.265000343323,yes,UN geoscheme: Europe
+RNN,Bornholm Airport,Ronne,Denmark,55.06330108642578,14.759599685668945,yes,UN geoscheme: Europe
+RNS,Rennes-Saint-Jacques Airport,Rennes,France,48.069499969499994,-1.73478996754,yes,UN geoscheme: Europe
+ROB,Roberts International Airport,Monrovia,Liberia,6.23379,-10.3623,no,UN geoscheme: not Europe
+ROV,Platov International Airport,Rostov,Russia,47.493888,39.924722,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+RRS,Røros Airport,Roros,Norway,62.578399658203,11.342300415039,yes,UN geoscheme: Europe
+RSW,Southwest Florida International Airport,Fort Myers,United States,26.53619956970215,-81.75520324707031,no,UN geoscheme: not Europe
+RTM,Rotterdam The Hague Airport,Rotterdam,Netherlands,51.956902,4.43722,yes,UN geoscheme: Europe
+RUH,King Khaled International Airport,Riyadh,Saudi Arabia,24.957599639892578,46.69879913330078,no,UN geoscheme: not Europe
+RUN,Roland Garros Airport,St.-denis,Reunion,-20.887100219726562,55.51029968261719,no,UN geoscheme: not Europe
+RVN,Rovaniemi Airport,Rovaniemi,Finland,66.564796447754,25.830400466919,yes,UN geoscheme: Europe
+RYG,"Moss Airport, Rygge",Rygge,Norway,59.378817,10.785439,yes,UN geoscheme: Europe
+RZE,Rzeszów-Jasionka Airport,Rzeszow,Poland,50.1100006104,22.0189990997,yes,UN geoscheme: Europe
+SAH,Sana'a International Airport,Sanaa,Yemen,15.476300239562988,44.21969985961914,no,UN geoscheme: not Europe
+SAN,San Diego International Airport,San Diego,United States,32.7336006165,-117.190002441,no,UN geoscheme: not Europe
+SAW,Sabiha Gökçen International Airport,Istanbul,Turkey,40.898601532,29.3092002869,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+SBZ,Sibiu International Airport,Sibiu,Romania,45.78559875488281,24.091299057006836,yes,UN geoscheme: Europe
+SCL,Comodoro Arturo Merino Benítez International Airport,Santiago,Chile,-33.393001556396484,-70.78579711914062,no,UN geoscheme: not Europe
+SCN,Saarbrücken Airport,Saarbruecken,Germany,49.214599609400004,7.10950994492,yes,UN geoscheme: Europe
+SCO,Aktau Airport,Aktau,Kazakhstan,43.8601,51.091999,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+SCQ,Santiago de Compostela Airport,Santiago,Spain,42.89630126953125,-8.415140151977539,yes,UN geoscheme: Europe
+SCU,Antonio Maceo International Airport,Santiago De Cuba,Cuba,19.96980094909668,-75.83540344238281,no,UN geoscheme: not Europe
+SCW,Syktyvkar Airport,Syktyvkar,Russia,61.64699935913086,50.84510040283203,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+SDL,Sundsvall-Härnösand Airport,Sundsvall,Sweden,62.528099060058594,17.443899154663086,yes,UN geoscheme: Europe
+SDN,Sandane Airport (Anda),Sandane,Norway,61.830001831055,6.1058301925659,yes,UN geoscheme: Europe
+SDQ,Las Américas International Airport,Santo Domingo,Dominican Republic,18.42970085144,-69.668899536133,no,UN geoscheme: not Europe
+SDR,Santander Airport,Santander,Spain,43.427101135253906,-3.82000994682312,yes,UN geoscheme: Europe
+SEA,Seattle Tacoma International Airport,Seattle,United States,47.449001,-122.308998,no,UN geoscheme: not Europe
+SEN,Southend Airport,Southend,United Kingdom,51.5713996887207,0.6955559849739075,yes,UN geoscheme: Europe
+SEZ,Seychelles International Airport,Mahe,Seychelles,-4.67434,55.521801,no,UN geoscheme: not Europe
+SFA,Sfax Thyna International Airport,Sfax,Tunisia,34.71799850463867,10.690999984741211,no,UN geoscheme: not Europe
+SFB,Orlando Sanford International Airport,Sanford,United States,28.777599334716797,-81.23750305175781,no,UN geoscheme: not Europe
+SFJ,Kangerlussuaq Airport,Sondrestrom,Greenland,67.0122218992,-50.7116031647,no,UN geoscheme: not Europe
+SFO,San Francisco International Airport,San Francisco,United States,37.61899948120117,-122.375,no,UN geoscheme: not Europe
+SFT,Skellefteå Airport,Skelleftea,Sweden,64.62480163574219,21.076900482177734,yes,UN geoscheme: Europe
+SGC,Surgut Airport,Surgut,Russia,61.34370040893555,73.40180206298828,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+SGD,Sønderborg Airport,Soenderborg,Denmark,54.96440124511719,9.791729927062988,yes,UN geoscheme: Europe
+SGN,Tan Son Nhat International Airport,Ho Chi Minh City,Vietnam,10.8187999725,106.652000427,no,UN geoscheme: not Europe
+SHE,Taoxian Airport,Shenyang,China,41.639801025390625,123.48300170898438,no,UN geoscheme: not Europe
+SHJ,Sharjah International Airport,Sharjah,United Arab Emirates,25.32859992980957,55.5172004699707,no,UN geoscheme: not Europe
+SID,Amílcar Cabral International Airport,Amilcar Cabral,Cape Verde,16.7414,-22.9494,no,UN geoscheme: not Europe
+SIN,Singapore Changi Airport,Singapore,Singapore,1.35019,103.994003,no,UN geoscheme: not Europe
+SIP,Simferopol International Airport,Simferopol,Ukraine,45.05220031738281,33.975101470947266,yes,UN geoscheme: Europe
+SJJ,Sarajevo International Airport,Sarajevo,Bosnia and Herzegovina,43.82460021972656,18.331499099731445,yes,UN geoscheme: Europe
+SJO,Juan Santamaria International Airport,San Jose,Costa Rica,9.993860244750977,-84.20880126953125,no,UN geoscheme: not Europe
+SJU,Luis Munoz Marin International Airport,San Juan,Puerto Rico,18.4393997192,-66.0018005371,no,UN geoscheme: not Europe
+SKE,Skien Airport,Skien,Norway,59.185001373291016,9.566940307617188,yes,UN geoscheme: Europe
+SKG,Thessaloniki Macedonia International Airport,Thessaloniki,Greece,40.51969909667969,22.97089958190918,yes,UN geoscheme: Europe
+SKP,Skopje Alexander the Great Airport,Skopje,Macedonia,41.961601,21.621401,yes,UN geoscheme: Europe
+SLC,Salt Lake City International Airport,Salt Lake City,United States,40.78839874267578,-111.97799682617188,no,UN geoscheme: not Europe
+SLM,Salamanca Airport,Salamanca,Spain,40.95209884643555,-5.501989841461182,yes,UN geoscheme: Europe
+SMI,Samos Airport,Samos,Greece,37.689998626708984,26.911699295043945,yes,UN geoscheme: Europe
+SNN,Shannon Airport,Shannon,Ireland,52.702,-8.92482,yes,UN geoscheme: Europe
+SOF,Sofia Airport,Sofia,Bulgaria,42.696693420410156,23.411436080932617,yes,UN geoscheme: Europe
+SOG,Sogndal Airport,Sogndal,Norway,61.156101,7.13778,yes,UN geoscheme: Europe
+SOU,Southampton Airport,Southampton,United Kingdom,50.95029830932617,-1.3567999601364136,yes,UN geoscheme: Europe
+SPC,La Palma Airport,Santa Cruz De La Palma,Spain,28.626499,-17.7556,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+SPU,Split Airport,Split,Croatia,43.53889846801758,16.29800033569336,yes,UN geoscheme: Europe
+SRP,Stord Airport,Stord,Norway,59.791900634765625,5.340849876403809,yes,UN geoscheme: Europe
+SSA,Deputado Luiz Eduardo Magalhães International Airport,Salvador,Brazil,-12.9086112976,-38.3224983215,no,UN geoscheme: not Europe
+SSG,Malabo Airport,Malabo,Equatorial Guinea,3.755270004272461,8.708720207214355,no,UN geoscheme: not Europe
+SSH,Sharm El Sheikh International Airport,Sharm El Sheikh,Egypt,27.9773006439,34.3950004578,no,UN geoscheme: not Europe
+SSJ,Sandnessjøen Airport (Stokka),Sandnessjoen,Norway,65.956802368164,12.468899726868,yes,UN geoscheme: Europe
+STN,London Stansted Airport,London,United Kingdom,51.8849983215,0.234999999404,yes,UN geoscheme: Europe
+STR,Stuttgart Airport,Stuttgart,Germany,48.689899444599995,9.22196006775,yes,UN geoscheme: Europe
+STW,Stavropol Shpakovskoye Airport,Stavropol,Russia,45.10919952392578,42.11280059814453,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+SUF,Lamezia Terme Airport,Lamezia,Italy,38.905399,16.2423,yes,UN geoscheme: Europe
+SVG,Stavanger Airport Sola,Stavanger,Norway,58.876701354,5.6377801895,yes,UN geoscheme: Europe
+SVL,Savonlinna Airport,Savonlinna,Finland,61.943099975586,28.945100784302,yes,UN geoscheme: Europe
+SVO,Sheremetyevo International Airport,Moscow,Russia,55.972599,37.4146,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+SVQ,Sevilla Airport,Sevilla,Spain,37.417999267578125,-5.8931097984313965,yes,UN geoscheme: Europe
+SVX,Koltsovo Airport,Yekaterinburg,Russia,56.743099212646,60.802700042725,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+SXB,Strasbourg Airport,Strasbourg,France,48.538299560546875,7.628230094909668,yes,UN geoscheme: Europe
+SXF,Berlin-Schönefeld Airport,Berlin,Germany,52.380001,13.5225,yes,UN geoscheme: Europe
+SXM,Princess Juliana International Airport,Philipsburg,Netherlands Antilles,18.041000366200002,-63.1088981628,no,UN geoscheme: not Europe
+SYZ,Shiraz Shahid Dastghaib International Airport,Shiraz,Iran,29.539199829101562,52.58980178833008,no,UN geoscheme: not Europe
+SZG,Salzburg Airport,Salzburg,Austria,47.793300628699996,13.0043001175,yes,UN geoscheme: Europe
+SZZ,"Szczecin-Goleniów ""Solidarność"" Airport",Szczecin,Poland,53.584701538100006,14.902199745199999,yes,UN geoscheme: Europe
+TAB,Tobago-Crown Point Airport,Scarborough,Trinidad and Tobago,11.149700164794922,-60.83219909667969,no,UN geoscheme: not Europe
+TAS,Tashkent International Airport,Tashkent,Uzbekistan,41.257900238,69.2811965942,no,UN geoscheme: not Europe
+TAY,Tartu Airport,Tartu,Estonia,58.3074989319,26.690399169900004,yes,UN geoscheme: Europe
+TBS,Tbilisi International Airport,Tbilisi,Georgia,41.6692008972,44.95470047,no,"Georgia: south of the Caucasus watershed, Asia (UN geoscheme: Western Asia)"
+TBW,Donskoye Airport,Tambow,Russia,52.806098937988,41.482799530029,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+TBZ,Tabriz International Airport,Tabriz,Iran,38.1338996887207,46.23500061035156,no,UN geoscheme: not Europe
+TFN,Tenerife Norte Airport,Tenerife,Spain,28.4827003479,-16.3414993286,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+TFS,Tenerife South Airport,Tenerife,Spain,28.044500351,-16.5725002289,yes,"Canary Islands: counted as Europe (part of Spain), though off the coast of Africa"
+TGD,Podgorica Airport,Podgorica,Montenegro,42.359402,19.2519,yes,UN geoscheme: Europe
+TIA,Tirana International Airport Mother Teresa,Tirana,Albania,41.4146995544,19.7206001282,yes,UN geoscheme: Europe
+TIF,Ta’if Regional Airport,Taif,Saudi Arabia,21.483001,40.543442,no,UN geoscheme: not Europe
+TIP,Tripoli International Airport,Tripoli,Libya,32.6635017395,13.1590003967,no,UN geoscheme: not Europe
+TIV,Tivat Airport,Tivat,Montenegro,42.404701232910156,18.72330093383789,yes,UN geoscheme: Europe
+TJM,Roshchino International Airport,Tyumen,Russia,57.189601898199996,65.3243026733,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+TKU,Turku Airport,Turku,Finland,60.514099121094,22.262800216675,yes,UN geoscheme: Europe
+TLL,Lennart Meri Tallinn Airport,Tallinn-ulemiste International,Estonia,59.41329956049999,24.832799911499997,yes,UN geoscheme: Europe
+TLM,Zenata – Messali El Hadj Airport,Tlemcen,Algeria,35.0167007446,-1.45000004768,no,UN geoscheme: not Europe
+TLN,Toulon-Hyères Airport,Hyeres,France,43.0973014832,6.14602994919,yes,UN geoscheme: Europe
+TLS,Toulouse-Blagnac Airport,Toulouse,France,43.629101,1.36382,yes,UN geoscheme: Europe
+TLV,Ben Gurion International Airport,Tel-aviv,Israel,32.01139831542969,34.88669967651367,no,UN geoscheme: not Europe
+TMP,Tampere-Pirkkala Airport,Tampere,Finland,61.414100646973,23.604400634766,yes,UN geoscheme: Europe
+TNG,Ibn Batouta Airport,Tanger,Morocco,35.726898193400004,-5.91689014435,no,UN geoscheme: not Europe
+TNR,Ivato Airport,Antananarivo,Madagascar,-18.7969,47.478802,no,UN geoscheme: not Europe
+TOE,Tozeur Nefta International Airport,Tozeur,Tunisia,33.939701080322266,8.110560417175293,no,UN geoscheme: not Europe
+TOF,Bogashevo Airport,Tomsk,Russia,56.380298614502,85.208297729492,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+TOS,"Tromsø Airport,",Tromso,Norway,69.68329620361328,18.918899536132812,yes,UN geoscheme: Europe
+TPA,Tampa International Airport,Tampa,United States,27.975500106811523,-82.533203125,no,UN geoscheme: not Europe
+TPE,Taiwan Taoyuan International Airport,Taipei,Taiwan,25.0777,121.233002,no,UN geoscheme: not Europe
+TPS,Vincenzo Florio Airport Trapani-Birgi,Trapani,Italy,37.9114,12.488,yes,UN geoscheme: Europe
+TRD,Trondheim Airport Værnes,Trondheim,Norway,63.4578018,10.9239998,yes,UN geoscheme: Europe
+TRF,"Sandefjord Airport, Torp",Sandefjord,Norway,59.1866989136,10.258600235,yes,UN geoscheme: Europe
+TRN,Turin Airport,Torino,Italy,45.200802,7.64963,yes,UN geoscheme: Europe
+TRS,Trieste–Friuli Venezia Giulia Airport,Ronchi De Legionari,Italy,45.827499,13.4722,yes,UN geoscheme: Europe
+TSE,Astana International Airport,Tselinograd,Kazakhstan,51.02220153808594,71.46690368652344,no,"Kazakhstan: Asia (UN geoscheme: Central Asia); Atyrau lies at the Ural River, the boundary"
+TSF,Treviso-Sant'Angelo Airport,Treviso,Italy,45.648399,12.1944,yes,UN geoscheme: Europe
+TSR,Timişoara Traian Vuia Airport,Timisoara,Romania,45.809898376464844,21.337900161743164,yes,UN geoscheme: Europe
+TUF,Tours-Val-de-Loire Airport,Tours,France,47.4322013855,0.727605998516,yes,UN geoscheme: Europe
+TUN,Tunis Carthage International Airport,Tunis,Tunisia,36.85100173950195,10.22719955444336,no,UN geoscheme: not Europe
+TXL,Berlin-Tegel Airport,Berlin,Germany,52.5597,13.2877,yes,UN geoscheme: Europe
+TZX,Trabzon International Airport,Trabzon,Turkey,40.99509811401367,39.78969955444336,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+UCT,Ukhta Airport,Ukhta,Russia,63.566898345947266,53.8046989440918,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+UFA,Ufa International Airport,Ufa,Russia,54.557498931885,55.874401092529,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+UGC,Urgench Airport,Urgench,Uzbekistan,41.58430099487305,60.641700744628906,no,UN geoscheme: not Europe
+UIO,Mariscal Sucre International Airport,Quito,Ecuador,-0.129166666667,-78.3575,no,UN geoscheme: not Europe
+UIP,Quimper-Cornouaille Airport,Quimper,France,47.974998474121094,-4.167789936065674,yes,UN geoscheme: Europe
+UKS,Belbek Airport,Sevastopol,Ukraine,44.688999176,33.570999145500004,yes,UN geoscheme: Europe
+ULN,Chinggis Khaan International Airport,Ulan Bator,Mongolia,47.843102,106.766998,no,UN geoscheme: not Europe
+UME,Umeå Airport,Umea,Sweden,63.791801452637,20.282800674438,yes,UN geoscheme: Europe
+URC,Ürümqi Diwopu International Airport,Urumqi,China,43.907100677490234,87.47419738769531,no,UN geoscheme: not Europe
+URS,Kursk East Airport,Kursk,Russia,51.7505989074707,36.29560089111328,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+UUD,Ulan-Ude Airport (Mukhino),Ulan-ude,Russia,51.80780029296875,107.43800354003906,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+UUS,Yuzhno-Sakhalinsk Airport,Yuzhno-sakhalinsk,Russia,46.88869857788086,142.71800231933594,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+UVF,Hewanorra International Airport,Hewandorra,Saint Lucia,13.7332,-60.952599,no,UN geoscheme: not Europe
+VAA,Vaasa Airport,Vaasa,Finland,63.050701141357,21.762199401855,yes,UN geoscheme: Europe
+VAN,Van Ferit Melen Airport,Van,Turkey,38.46820068359375,43.332298278808594,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+VAR,Varna Airport,Varna,Bulgaria,43.232101,27.8251,yes,UN geoscheme: Europe
+VAS,Sivas Nuri Demirağ Airport,Sivas,Turkey,39.813801,36.9035,no,"Turkey: Europe only in East Thrace, west of the Bosporus (IST); Asia elsewhere (SAW is on the Asian shore)"
+VBY,Visby Airport,Visby,Sweden,57.662799835205,18.346200942993,yes,UN geoscheme: Europe
+VCE,Venice Marco Polo Airport,Venice,Italy,45.505299,12.3519,yes,UN geoscheme: Europe
+VDB,Leirin Airport,Fagernes,Norway,61.015598297119,9.2880601882935,yes,UN geoscheme: Europe
+VGO,Vigo Airport,Vigo,Spain,42.2318000793457,-8.62677001953125,yes,UN geoscheme: Europe
+VHM,Vilhelmina Airport,Vilhelmina,Sweden,64.5791015625,16.833599090576172,yes,UN geoscheme: Europe
+VIE,Vienna International Airport,Vienna,Austria,48.110298156738,16.569700241089,yes,UN geoscheme: Europe
+VKO,Vnukovo International Airport,Moscow,Russia,55.5914993286,37.2615013123,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+VLC,Valencia Airport,Valencia,Spain,39.4893,-0.481625,yes,UN geoscheme: Europe
+VLL,Valladolid Airport,Valladolid,Spain,41.7061004639,-4.85194015503,yes,UN geoscheme: Europe
+VNO,Vilnius International Airport,Vilnius,Lithuania,54.634102,25.285801,yes,UN geoscheme: Europe
+VOG,Volgograd International Airport,Volgograd,Russia,48.782501220703125,44.34550094604492,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+VOL,Nea Anchialos Airport,Nea Anghialos,Greece,39.219600677490234,22.794300079345703,yes,UN geoscheme: Europe
+VOZ,Voronezh International Airport,Voronezh,Russia,51.81420135498047,39.22959899902344,yes,"Russia: Europe west of the Urals (60°E), Asia east of them"
+VRA,Juan Gualberto Gomez International Airport,Varadero,Cuba,23.034400939941406,-81.435302734375,no,UN geoscheme: not Europe
+VRN,Verona Villafranca Airport,Villafranca,Italy,45.395699,10.8885,yes,UN geoscheme: Europe
+VVI,Viru Viru International Airport,Santa Cruz,Bolivia,-17.6448,-63.135399,no,UN geoscheme: not Europe
+VVO,Vladivostok International Airport,Vladivostok,Russia,43.39899826049805,132.1479949951172,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+VXE,São Pedro Airport,Sao Vicente Island,Cape Verde,16.833200454711914,-25.055299758911133,no,UN geoscheme: not Europe
+VXO,Växjö Kronoberg Airport,Vaxjo,Sweden,56.929100036621094,14.727999687194824,yes,UN geoscheme: Europe
+WAT,Waterford Airport,Waterford,Ireland,52.187198638916016,-7.0869598388671875,yes,UN geoscheme: Europe
+WAW,Warsaw Chopin Airport,Warsaw,Poland,52.1656990051,20.967100143399996,yes,UN geoscheme: Europe
+WDH,Hosea Kutako International Airport,Windhoek,Namibia,-22.4799,17.4709,no,UN geoscheme: not Europe
+WMI,Modlin Airport,Warsaw,Poland,52.451099,20.6518,yes,UN geoscheme: Europe
+WRO,Copernicus Wrocław Airport,Wroclaw,Poland,51.1026992798,16.885799408,yes,UN geoscheme: Europe
+WUH,Wuhan Tianhe International Airport,Wuhan,China,30.7838,114.208,no,UN geoscheme: not Europe
+XIY,Xi'an Xianyang International Airport,Xi'an,China,34.447102,108.751999,no,UN geoscheme: not Europe
+XMN,Xiamen Gaoqi International Airport,Xiamen,China,24.54400062561035,118.12799835205078,no,UN geoscheme: not Europe
+XRY,Jerez Airport,Jerez,Spain,36.744598388671875,-6.060110092163086,yes,UN geoscheme: Europe
+YEG,Edmonton International Airport,Edmonton,Canada,53.309700012200004,-113.580001831,no,UN geoscheme: not Europe
+YHZ,Halifax / Stanfield International Airport,Halifax,Canada,44.8807983398,-63.5085983276,no,UN geoscheme: not Europe
+YKS,Yakutsk Airport,Yakutsk,Russia,62.093299865722656,129.77099609375,no,"Russia: Europe west of the Urals (60°E), Asia east of them"
+YNB,Prince Abdulmohsin Bin Abdulaziz Airport,Yenbo,Saudi Arabia,24.144199,38.0634,no,UN geoscheme: not Europe
+YOW,Ottawa Macdonald-Cartier International Airport,Ottawa,Canada,45.3224983215332,-75.66919708251953,no,UN geoscheme: not Europe
+YQB,Quebec Jean Lesage International Airport,Quebec,Canada,46.7911,-71.393303,no,UN geoscheme: not Europe
+YUL,Montreal / Pierre Elliott Trudeau International Airport,Montreal,Canada,45.4706001282,-73.7407989502,no,UN geoscheme: not Europe
+YVR,Vancouver International Airport,Vancouver,Canada,49.193901062,-123.183998108,no,UN geoscheme: not Europe
+YYC,Calgary International Airport,Calgary,Canada,51.113899231,-114.019996643,no,UN geoscheme: not Europe
+YYT,St. John's International Airport,St. John's,Canada,47.618598938,-52.7518997192,no,UN geoscheme: not Europe
+YYZ,Lester B. Pearson International Airport,Toronto,Canada,43.6772003174,-79.63059997559999,no,UN geoscheme: not Europe
+ZAD,Zadar Airport,Zadar,Croatia,44.108299,15.3467,yes,UN geoscheme: Europe
+ZAG,Zagreb Airport,Zagreb,Croatia,45.7429008484,16.0687999725,yes,UN geoscheme: Europe
+ZRH,Zürich Airport,Zurich,Switzerland,47.464699,8.54917,yes,UN geoscheme: Europe
+ZTH,"Zakynthos International Airport ""Dionysios Solomos""",Zakynthos,Greece,37.7509,20.8843,yes,UN geoscheme: Europe
+ZYL,Osmany International Airport,Sylhet Osmani,Bangladesh,24.963199615478516,91.8667984008789,no,UN geoscheme: not Europe

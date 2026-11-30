@@ -1,0 +1,143 @@
+Ladybug GPU 过程库：暂缓实现的算法清单
+==========================================
+
+记录日期：2026-10-07
+用途：GPU 过程库（类似 GDS 的 gpu_* 过程）第一批只用"有许可证的研究代码"和"自己写的实现"。
+      本文件记录暂时不做的部分，以后逐个解决许可证或重写后再加入。
+
+信息来源：GraphMine（https://github.com/wajidmanzoor/graphMine，提交 1fc95ae49ceb）的
+          THIRD_PARTY.md。许可证状态是 GraphMine 收集时的记录，正式引入任何一项之前，
+          都要到上游仓库核对一遍原始许可证文件和适用范围。
+
+"没有许可证"的含义：上游仓库没有给出许可证文件，默认保留全部权利，不能复制或再分发其代码。
+引入方式只有两种：
+  (1) 取得原作者的书面许可（邮件即可，存档到本仓库）；
+  (2) 只参考论文，自己从头实现（不复制、不改写对方代码）。
+
+另外：GraphMine 自己的适配层（library/）和仓库根目录都没有许可证。我们只借鉴它的思路，
+适配层按 Ladybug 的 CSR 自己写；如果要用它整理的正确性验证用例，先征得作者同意。
+
+
+一、没有任何可用实现的问题（原 P3，需要许可或重写）
+-----------------------------------------------------
+
+1. 动态三角形计数（GraphMine 操作 dynamic-triangle-counting）
+   计划过程名：gpu_dynamic_triangle_count
+   上游实现：EDTC  https://github.com/WXZ0v0/EDTC  提交 7da15bf9aded
+   许可证：无
+   说明：批量插入/删除边后精确更新三角形数。Ladybug 里需要先定义"更新批次"从哪来
+         （例如两次快照之间的边差异），设计上比其他算法多一步。
+
+2. 极大二分团枚举（maximal-bicliques）
+   计划过程名：gpu_maximal_bicliques
+   上游实现：cuMBE  https://github.com/NTUDDSNLab/cuMBE  提交 2fff8005b2f7
+   许可证：无
+
+3. 极大二分团计数（maximal-biclique-counting）
+   计划过程名：gpu_maximal_biclique_count
+   上游实现：MBE-GPU  https://github.com/fhxu00/MBE-GPU  提交 4ef91a0c8fd9（另有固定版本的 CUB 依赖）
+   许可证：无
+
+4. 最密子图（densest-subgraph）
+   计划过程名：gpu_densest_subgraph
+   上游实现：CDS  https://github.com/wajidmanzoor/CDS  提交 3e704f98cf87
+   许可证：无
+   说明：这是 GraphMine 作者本人的仓库，直接找他要许可最快。
+
+5. 群 Steiner 树（group-steiner-tree）
+   计划过程名：gpu_group_steiner_tree
+   上游实现：GPU4GST  https://github.com/toziki/GPU4GST-sigmod  提交 716a19c240c4
+   许可证：无
+
+6. 影响力最大化（influence-maximization）
+   计划过程名：gpu_influence_maximization
+   上游实现：SuperFuser（infuser）  https://github.com/ggokturk/infuser  提交 1506d275671a
+   许可证：无
+
+
+二、许可证范围不清楚的
+----------------------
+
+7. k-truss 分解（k-truss）
+   计划过程名：gpu_k_truss
+   上游实现：AccTD  https://github.com/RapidsAtHKUST/AccTrussDecomposition  提交 a8faa445ccb4
+   许可证：只在 msp/LICENSE.txt 找到一份，不确定是否覆盖 truss 分解的代码。
+   处理：核对许可证范围；不覆盖的话，参考论文自己实现（truss 分解基于三角形支持度逐层剥离，
+         可以复用我们自己的三角形计数）。确认之前先不做。
+
+
+三、问题本身会做、但这些"额外后端"没有许可证（以后可作为可选后端加入）
+---------------------------------------------------------------------
+
+第一批对这些问题用有许可证的实现或自己写的实现；下面这些后端暂不引入。
+将来取得许可后，可以用 backend := '...' 参数作为可选后端，便于做性能对照。
+
+8.  社区发现：gLeiden  https://github.com/Beenishgul/Leiden  提交 6aacd7f8e91d  许可证：无
+    （第一批用 PennsylvaniaGPUGraphClustering，有许可证）
+
+9.  图 motif 计数：DuMato  https://github.com/samuelbferraz/DuMato  提交 79c255ee2467  许可证：无
+    （第一批用 G2Miner / GraphSet，有许可证）
+
+10. k-团计数：KCGPU  https://github.com/ssmoha7/KCGPU  提交 314ac6d41fbe  许可证：无
+11. k-团计数、蝴蝶结构计数：GAMMA  https://github.com/pkumod/GAMMA  提交 3e01be68eded  许可证：无
+    （第一批 k-团用 GraphSet，蝴蝶结构用 G2Miner，都有许可证）
+
+12. k-core 分解：KCoreGPU  https://github.com/akhlaqueak/KCoreGPU  提交 0a2d37634024  许可证：无
+    （第一批自己写：逐层剥离）
+
+13. 三角形计数：ToT  https://github.com/yuang-chen/ToT-TPDS25  提交 5f9cde83a528  许可证：无
+14. 三角形计数：Wedge-Parallel  https://github.com/jeffreyspaan/wedge-parallel-triangle-counting
+    提交 f0c80447dc42  许可证：无
+    （第一批用 G2Miner / GraphSet 或自己写）
+
+15. 极大团枚举：G2-AIMD  https://github.com/Pz1996/g2-aimd  提交 751595c0511a  许可证：无
+    （第一批用 mce-gpu / RDMCE，有许可证）
+
+
+四、cuGraph（按决定暂不做）
+---------------------------
+
+cuGraph（NVIDIA RAPIDS，https://github.com/rapidsai/cugraph）是 Apache-2.0 许可证，没有许可证
+问题；暂缓的原因是它依赖整套 RAPIDS（RMM、RAFT 等），安装和编译都很重。
+以后作为可选后端（backend := 'cugraph'）接入，主要用途：和我们自己的实现做性能、正确性对照，
+并补上第一批没有覆盖的常用算法。
+
+cuGraph 可以覆盖的算法（以接入时 cuGraph 版本的文档为准）：
+  - 中心性：PageRank、个性化 PageRank、Katz、特征向量中心性、HITS、介数中心性（点/边）、度中心性
+  - 社区：Louvain、Leiden、ECG、谱聚类
+  - 结构：WCC、SCC、k-core / 核数、k-truss、三角形计数
+  - 遍历：BFS、SSSP
+  - 相似度：Jaccard、Overlap、Sorensen、Cosine
+  - 其他：node2vec / 随机游走、最小生成树
+其中 k-truss（第 7 项）在许可证不清楚时，也可以由 cuGraph 提供。
+
+
+五、以后引入某一项时的步骤
+--------------------------
+
+1. 核对上游许可证；没有许可证的，取得书面许可并存档，或者改为自己实现。
+2. 固定上游提交，源码放进 third_party/，旁边保留原始 LICENSE 文件。
+3. 写适配层：Ladybug 投影图的 CSR → 后端输入；后端输出 → (node, value) 等结果行。
+4. 小图上和 CPU 参考结果对照；没有 GPU 的机器上自动跳过 GPU 测试。
+5. 更新 gpu_algorithms() 目录和 MCP 的 gpu-algorithms-guide，并从本文件删去这一项。
+
+
+附：第一批计划使用的实现（THIRD_PARTY.md 记录为有许可证，引入前同样要核对）
+---------------------------------------------------------------------------
+  全局 PageRank：自己写（GraphMine 没有）
+  WCC / SCC：ECL-SCC
+  Louvain / Leiden：PennsylvaniaGPUGraphClustering
+  介数中心性：TurboBC
+  个性化 PageRank：kPAR（使用其发布包 v1.0/kPAR.zip）
+  k-core：自己写
+  三角形计数：G2Miner / GraphSet，或自己写
+  极大团：mce-gpu、RDMCE
+  最大团：CUDA-MS、GPUMaximumClique、Maximum-Clique-on-GPU
+  k-团：GraphSet
+  motif 计数、蝴蝶结构计数：G2Miner、GraphSet
+  子图匹配：gMatch
+  拟团：cuQC
+  时序 motif：Everest、Mayura
+  最大流最小割：ECL-MaxFlow
+  传递闭包：gdlog
+  线性指派：HungarianGPU

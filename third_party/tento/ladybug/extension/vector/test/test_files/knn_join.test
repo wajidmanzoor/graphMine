@@ -1,0 +1,395 @@
+-DATASET CSV empty
+
+--
+
+# VECTOR_KNN_JOIN on points of the unit circle (cosine distance = 1 - cos of the angle between
+# them): A 0, B 10, C 30, D 90, E 100, F 180 degrees; G has no vector.
+-CASE VectorKnnJoin
+-LOAD_DYNAMIC_EXTENSION vector
+-STATEMENT CREATE NODE TABLE P(name STRING PRIMARY KEY, v FLOAT[2], half INT64);
+---- ok
+-STATEMENT CREATE NODE TABLE Q(name STRING PRIMARY KEY, v FLOAT[2], w DOUBLE[2]);
+---- ok
+-STATEMENT CREATE (:P {name: 'A', v: [1.0, 0.0], half: 0});
+---- ok
+-STATEMENT CREATE (:P {name: 'B', v: [0.984808, 0.173648], half: 0});
+---- ok
+-STATEMENT CREATE (:P {name: 'C', v: [0.866025, 0.5], half: 0});
+---- ok
+-STATEMENT CREATE (:P {name: 'D', v: [0.0, 1.0], half: 1});
+---- ok
+-STATEMENT CREATE (:P {name: 'E', v: [-0.173648, 0.984808], half: 1});
+---- ok
+-STATEMENT CREATE (:P {name: 'F', v: [-1.0, 0.0], half: 1});
+---- ok
+-STATEMENT CREATE (:P {name: 'G', half: 1});
+---- ok
+-STATEMENT CREATE (:Q {name: 'q1', v: [0.997564, 0.069756]});
+---- ok
+-STATEMENT CREATE (:Q {name: 'q2', v: [-0.052336, 0.99863]});
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('P', 'p_idx', 'v', metric := 'cosine');
+---- ok
+# Each node's 2 nearest other nodes; G (no vector) is neither a source nor a neighbour.
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2) RETURN src.name, dst.name, round(distance, 3);
+---- 12
+A|B|0.015000
+A|C|0.134000
+B|A|0.015000
+B|C|0.060000
+C|B|0.060000
+C|A|0.134000
+D|E|0.015000
+D|C|0.500000
+E|D|0.015000
+E|C|0.658000
+F|E|0.826000
+F|D|1.000000
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2, max_distance := 0.1) RETURN src.name, dst.name, round(distance, 3);
+---- 6
+A|B|0.015000
+B|A|0.015000
+B|C|0.060000
+C|B|0.060000
+D|E|0.015000
+E|D|0.015000
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, exclude_self := false) RETURN src.name, dst.name, round(distance, 3);
+---- 6
+A|A|0.000000
+B|B|0.000000
+C|C|0.000000
+D|D|0.000000
+E|E|0.000000
+F|F|0.000000
+# Another table's vectors against P's index.
+-STATEMENT CALL VECTOR_KNN_JOIN('Q', 'v', 'P', 'p_idx', 2) RETURN src.name, dst.name, round(distance, 3);
+---- 4
+q1|A|0.002000
+q1|B|0.005000
+q2|D|0.001000
+q2|E|0.007000
+# Projected graphs filter the sources and the targets.
+-STATEMENT CALL project_graph('FIRST', {'P': 'n.half = 0'}, []);
+---- ok
+-STATEMENT CALL project_graph('QD', {'Q': "n.name = 'q2'"}, []);
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('QD', 'v', 'FIRST', 'p_idx', 2) RETURN src.name, dst.name, round(distance, 3);
+---- 2
+q2|C|0.546000
+q2|B|0.878000
+-STATEMENT CALL VECTOR_KNN_JOIN('FIRST', 'v', 'FIRST', 'p_idx', 1) RETURN src.name, dst.name, round(distance, 3);
+---- 3
+A|B|0.015000
+B|A|0.015000
+C|B|0.060000
+-STATEMENT CALL VECTOR_KNN_JOIN('FIRST', 'v', 'P', 'p_idx', 1) RETURN src.name, dst.name, round(distance, 3);
+---- 3
+A|B|0.015000
+B|A|0.015000
+C|B|0.060000
+# Similarity edges in one statement; a second run adds nothing.
+-STATEMENT CREATE REL TABLE SIMILAR_TO(FROM P TO P, distance DOUBLE);
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2, max_distance := 0.2) WITH src, dst, distance MERGE (src)-[r:SIMILAR_TO]->(dst) SET r.distance = distance;
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2, max_distance := 0.2) WITH src, dst, distance MERGE (src)-[r:SIMILAR_TO]->(dst) SET r.distance = distance;
+---- ok
+-STATEMENT MATCH (a:P)-[:SIMILAR_TO]->(b:P) RETURN a.name, b.name;
+---- 8
+A|B
+A|C
+B|A
+B|C
+C|A
+C|B
+D|E
+E|D
+-STATEMENT CREATE REL TABLE NEAREST(FROM P TO P) AS CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1) RETURN src.name, dst.name, distance;
+---- ok
+-STATEMENT MATCH (a:P)-[:NEAREST]->(b:P) RETURN a.name, b.name;
+---- 6
+A|B
+B|A
+C|B
+D|E
+E|D
+F|E
+# Errors.
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 0) RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: k must be greater than 0.
+-STATEMENT CALL VECTOR_KNN_JOIN('Q', 'x', 'P', 'p_idx', 2) RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: table Q has no property x.
+-STATEMENT CALL VECTOR_KNN_JOIN('Q', 'w', 'P', 'p_idx', 2) RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: Q.w is DOUBLE[2], but the index p_idx is on FLOAT[2] vectors. Both sides must have the same type.
+-STATEMENT CALL VECTOR_KNN_JOIN('Q', 'v', 'P', 'nope', 2) RETURN *;
+---- error
+Binder exception: Table P doesn't have an index with name nope.
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2, max_distance := 'far') RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: max_distance must be a number.
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 2, k2 := 1) RETURN *;
+---- error
+Binder exception: Unrecognized optional parameter k2 in VECTOR_KNN_JOIN.
+-STATEMENT CALL project_graph('SECOND', {'P': 'n.half = 1'}, []);
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('FIRST', 'v', 'SECOND', 'p_idx', 2) RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: with the same node table on both sides, the source and the target can be filtered only by the same projected graph or the same filter query.
+
+# semantic_join_knn: an llm() predicate on two lone nodes of tables with HNSW indexes of the same
+# vector type is judged only on kNN candidate pairs. A: 0, 90, 180 degrees; B: 5, 95, 185, 270.
+# The mock model answers true when its input has a negative word, so every pair with b0, b1 or b3
+# passes.
+-CASE SemanticJoinKnn
+-LOAD_DYNAMIC_EXTENSION vector
+-STATEMENT CALL semantic_selectivity_samples=0;
+---- ok
+-STATEMENT CALL llm_persistent_cache=false;
+---- ok
+-STATEMENT CALL semantic_join_decomposition=false;
+---- ok
+-STATEMENT CREATE NODE TABLE A(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE NODE TABLE B(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE NODE TABLE C(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE REL TABLE R(FROM A TO A);
+---- ok
+-STATEMENT CREATE (:A {name: 'a0', t: 'x', v: [1.0, 0.0]}), (:A {name: 'a1', t: 'x', v: [0.0, 1.0]}), (:A {name: 'a2', t: 'x', v: [-1.0, 0.0]});
+---- ok
+-STATEMENT CREATE (:B {name: 'b0', t: 'bad', v: [0.996195, 0.087156]}), (:B {name: 'b1', t: 'bad', v: [-0.087156, 0.996195]}), (:B {name: 'b2', t: 'good', v: [-0.996195, -0.087156]}), (:B {name: 'b3', t: 'bad', v: [0.0, -1.0]});
+---- ok
+-STATEMENT CREATE (:C {name: 'c0', t: 'bad', v: [1.0, 0.0]});
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('A', 'a_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('B', 'b_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL llm_usage() RETURN count(*);
+---- 1
+1
+# Off (the default): all 12 pairs are judged.
+-STATEMENT MATCH (a:A), (b:B) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 9
+a0|b0
+a0|b1
+a0|b3
+a1|b0
+a1|b1
+a1|b3
+a2|b0
+a2|b1
+a2|b3
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+12
+# k = 1: A, the smaller table, is the source; each a is judged with its nearest b only.
+-STATEMENT CALL semantic_join_knn=1;
+---- ok
+-STATEMENT MATCH (a:A), (b:B) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 2
+a0|b0
+a1|b1
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+3
+# Other conjuncts of the WHERE stay.
+-STATEMENT MATCH (a:A), (b:B) WHERE a.name <> 'a0' AND llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 1
+a1|b1
+-STATEMENT CALL llm_usage() RETURN count(*);
+---- 1
+1
+-STATEMENT CALL semantic_join_knn=2;
+---- ok
+-STATEMENT MATCH (b:B), (a:A) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 5
+a0|b0
+a0|b3
+a1|b0
+a1|b1
+a2|b1
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+6
+# Not rewritten: a table without an index (C), a node bound before the MATCH, a MATCH with a
+# relationship, OPTIONAL MATCH. Each judges every pair.
+-STATEMENT MATCH (a:A), (c:C) WHERE llm('mock', 'are {{a.t}} and {{c.t}} alike {x BOOLEAN}') RETURN count(*);
+---- 1
+3
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+3
+# (MATCH (a:A) WITH a MATCH (a), (b:B) ... fails in Ladybug with any predicate, also without
+# semantic_join_knn: "unordered_map::at: key not found".)
+-STATEMENT MATCH (a:A) MATCH (a), (b:B) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN count(*);
+---- 1
+9
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+12
+-STATEMENT MATCH (a:A)-[:R]->(:A), (b:B) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN count(*);
+---- 1
+0
+-STATEMENT OPTIONAL MATCH (a:A), (b:B) WHERE llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN count(*);
+---- 1
+9
+
+# The source of the kNN candidates is the side the WHERE filters on its own, even when it is the
+# larger table: B (3 nodes, filtered) is searched, not A (2 nodes). A: 0 and 90 degrees; B: 10,
+# 100 and 200 degrees. From B, b0 finds a0 and b2 finds a1 (b1 is filtered out); from A, a1 would
+# find b1 and b2 would never be a candidate.
+-CASE SemanticJoinKnnFilteredSource
+-LOAD_DYNAMIC_EXTENSION vector
+-STATEMENT CALL semantic_selectivity_samples=0;
+---- ok
+-STATEMENT CALL semantic_join_decomposition=false;
+---- ok
+-STATEMENT CREATE NODE TABLE A(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE NODE TABLE B(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE (:A {name: 'a0', t: 'x', v: [1.0, 0.0]}), (:A {name: 'a1', t: 'x', v: [0.0, 1.0]});
+---- ok
+-STATEMENT CREATE (:B {name: 'b0', t: 'bad', v: [0.984808, 0.173648]}), (:B {name: 'b1', t: 'bad', v: [-0.173648, 0.984808]}), (:B {name: 'b2', t: 'bad', v: [-0.939693, -0.342020]});
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('A', 'a_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('B', 'b_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL semantic_join_knn=1;
+---- ok
+-STATEMENT MATCH (a:A), (b:B) WHERE b.name <> 'b1' AND llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 2
+a0|b0
+a1|b2
+
+# A self-join with the WHERE's own conditions on both sides (2026-11-15). P on the unit circle:
+# p0 0, p1 5, p2 20, p3 90, p4 100 degrees; g = 1 for p0, p2 and p4. The conditions go into the
+# search as one filter query of P, so each g = 1 node gets its nearest g = 1 node. Applied after
+# the search, as before, they removed every candidate: the nearest other node of p0, p2 and p4
+# is p1, p1 and p3, all with g = 0.
+-CASE SemanticJoinKnnSelfJoinFilters
+-LOAD_DYNAMIC_EXTENSION vector
+-STATEMENT CALL semantic_selectivity_samples=0;
+---- ok
+-STATEMENT CALL llm_persistent_cache=false;
+---- ok
+-STATEMENT CALL semantic_join_decomposition=false;
+---- ok
+-STATEMENT CREATE NODE TABLE P(name STRING PRIMARY KEY, t STRING, g INT64, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE (:P {name: 'p0', t: 'bad', g: 1, v: [1.0, 0.0]}), (:P {name: 'p1', t: 'bad', g: 0, v: [0.996195, 0.087156]}), (:P {name: 'p2', t: 'bad', g: 1, v: [0.939693, 0.342020]}), (:P {name: 'p3', t: 'bad', g: 0, v: [0.0, 1.0]}), (:P {name: 'p4', t: 'bad', g: 1, v: [-0.173648, 0.984808]});
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('P', 'p_idx', 'v', metric := 'cosine');
+---- ok
+# The explicit form: target_filter restricts the neighbours, source_filter the sources.
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, target_filter := 'MATCH (n:P) WHERE n.g = 1 RETURN n') RETURN src.name, dst.name;
+---- 5
+p0|p2
+p1|p0
+p2|p0
+p3|p4
+p4|p2
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, source_filter := 'MATCH (n:P) WHERE n.g = 0 RETURN n') RETURN src.name, dst.name;
+---- 2
+p1|p0
+p3|p4
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, source_filter := 'MATCH (n:P) WHERE n.g = 1 RETURN n', target_filter := 'MATCH (n:P) WHERE n.g = 1 RETURN n') RETURN src.name, dst.name;
+---- 3
+p0|p2
+p2|p0
+p4|p2
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, source_filter := 'MATCH (n:P) WHERE n.g = 0 RETURN n', target_filter := 'MATCH (n:P) WHERE n.g = 1 RETURN n') RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: with the same node table on both sides, the source and the target can be filtered only by the same projected graph or the same filter query.
+-STATEMENT CREATE NODE TABLE Other(name STRING PRIMARY KEY);
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'P', 'p_idx', 1, target_filter := 'MATCH (n:Other) RETURN n') RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: target_filter must return nodes of P, not of Other.
+-STATEMENT CALL project_graph('G1', {'P': 'n.g = 1'}, []);
+---- ok
+-STATEMENT CALL VECTOR_KNN_JOIN('P', 'v', 'G1', 'p_idx', 1, target_filter := 'MATCH (n:P) RETURN n') RETURN *;
+---- error
+Binder exception: VECTOR_KNN_JOIN: give either a projected graph or target_filter for a side, not both.
+# The rewrite: a.name <> b.name rules out (a, a), so each node keeps k others.
+-STATEMENT CALL semantic_join_knn=1;
+---- ok
+-STATEMENT MATCH (a:P), (b:P) WHERE a.g = 1 AND b.g = 1 AND a.name <> b.name AND llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 3
+p0|p2
+p2|p0
+p4|p2
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+3
+# Without such a condition (a, a) is a pair of the MATCH: it stays a candidate, and each node
+# still gets k others.
+-STATEMENT MATCH (a:P), (b:P) WHERE a.g = 1 AND b.g = 1 AND llm('mock', 'are {{a.t}} and {{b.t}} alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 6
+p0|p0
+p0|p2
+p2|p0
+p2|p2
+p4|p2
+p4|p4
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+6
+
+# semantic_join_knn_check (on by default): with k set, the planner asks whether kNN candidates
+# suit the semantic predicate. mock:decompose says yes for questions with "look alike" or "fit"
+# and no otherwise; the plain mock models always say yes. Tables as in SemanticJoinKnn.
+-CASE SemanticJoinKnnCheck
+-LOAD_DYNAMIC_EXTENSION vector
+-STATEMENT CALL semantic_selectivity_samples=0;
+---- ok
+-STATEMENT CALL llm_persistent_cache=false;
+---- ok
+-STATEMENT CREATE NODE TABLE A(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE NODE TABLE B(name STRING PRIMARY KEY, t STRING, v FLOAT[2]);
+---- ok
+-STATEMENT CREATE (:A {name: 'a0', t: 'x', v: [1.0, 0.0]}), (:A {name: 'a1', t: 'x', v: [0.0, 1.0]}), (:A {name: 'a2', t: 'x', v: [-1.0, 0.0]});
+---- ok
+-STATEMENT CREATE (:B {name: 'b0', t: 'bad', v: [0.996195, 0.087156]}), (:B {name: 'b1', t: 'bad', v: [-0.087156, 0.996195]}), (:B {name: 'b2', t: 'good', v: [-0.996195, -0.087156]}), (:B {name: 'b3', t: 'bad', v: [0.0, -1.0]});
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('A', 'a_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL CREATE_VECTOR_INDEX('B', 'b_idx', 'v', metric := 'cosine');
+---- ok
+-STATEMENT CALL semantic_join_knn=1;
+---- ok
+-STATEMENT CALL llm_usage() RETURN count(*);
+---- 1
+1
+# Suitable: each a is judged with its nearest b only.
+-STATEMENT MATCH (a:A), (b:B) WHERE llm('mock:decompose', 'do {{a.t}} and {{b.t}} look alike {x BOOLEAN}') RETURN a.name, b.name;
+---- 2
+a0|b0
+a1|b1
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+3
+# Not suitable: every pair is judged.
+-STATEMENT MATCH (a:A), (b:B) WHERE llm('mock:decompose', 'are {{a.t}} and {{b.t}} by one author {x BOOLEAN}') RETURN count(*);
+---- 1
+9
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+12
+# With the check off, the candidates are used whenever the structure allows.
+-STATEMENT CALL semantic_join_knn_check=false;
+---- ok
+-STATEMENT MATCH (a:A), (b:B) WHERE llm('mock:decompose', 'are {{a.t}} and {{b.t}} by one author {x BOOLEAN}') RETURN a.name, b.name;
+---- 2
+a0|b0
+a1|b1
+-STATEMENT CALL llm_usage() RETURN input_rows;
+---- 1
+3

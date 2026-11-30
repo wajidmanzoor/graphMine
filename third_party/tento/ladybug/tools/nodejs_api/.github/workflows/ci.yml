@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            arch: x64
+            mac_env: false
+          - os: ubuntu-24.04-arm
+            platform: linux
+            arch: arm64
+            mac_env: false
+          - os: macos-latest
+            platform: darwin
+            arch: arm64
+            mac_env: true
+          - os: windows-latest
+            platform: win32
+            arch: x64
+            mac_env: false
+    steps:
+      - name: Checkout nodejs_api
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          path: tools/nodejs_api
+          submodules: recursive
+
+      - name: Fetch ladybug source archive
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/LadybugDB/ladybug/archive/refs/heads/main.tar.gz \
+            | tar -xz --strip-components=1 --exclude='*/tools/nodejs_api'
+        # Downloads the ladybug source tree (without a full clone) and extracts
+        # it into the working directory, excluding tools/nodejs_api since we
+        # already have it checked out there.
+
+      - name: Setup ccache (non-Windows)
+        if: ${{ matrix.platform != 'win32' }}
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: nodejs-${{ runner.os }}-${{ runner.arch }}-${{ github.ref }}
+          max-size: 2G
+          create-symlink: true
+          restore-keys: |
+            nodejs-${{ runner.os }}-${{ runner.arch }}-refs/heads/main
+            nodejs-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install Node.js dependencies (non-Windows)
+        if: ${{ matrix.platform != 'win32' }}
+        working-directory: tools/nodejs_api
+        run: npm i
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.mac_env && '13.3' || '' }}
+          ARCHFLAGS: ${{ matrix.mac_env && format('-arch {0}', matrix.arch) || '' }}
+
+      - name: Install Node.js dependencies (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        working-directory: tools/nodejs_api
+        run: npm i
+
+      - name: Enable long paths (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        run: |
+          New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+          git config --system core.longpaths true
+        shell: pwsh
+
+      - name: Set up ccache (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        shell: cmd
+        run: |
+          choco install ccache -y
+          echo CMAKE_C_COMPILER_LAUNCHER=ccache>> %GITHUB_ENV%
+          echo CMAKE_CXX_COMPILER_LAUNCHER=ccache>> %GITHUB_ENV%
+          echo CCACHE_DIR=D:\c>> %GITHUB_ENV%
+          echo CCACHE_TEMPDIR=D:\t>> %GITHUB_ENV%
+          if not exist D:\c mkdir D:\c
+          if not exist D:\t mkdir D:\t
+          ccache --set-config=max_size=2G
+          ccache --set-config=compression=true
+          ccache --set-config=cache_dir=D:\c
+          ccache --set-config=temporary_dir=D:\t
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+
+      - name: Cache ccache directory (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        uses: actions/cache@v4
+        with:
+          path: D:\c
+          key: ${{ runner.os }}-ccache-node-${{ hashFiles('**/CMakeLists.txt', '**/*.cpp', '**/*.h', 'tools/nodejs_api/**') }}
+          restore-keys: |
+            ${{ runner.os }}-ccache-node-
+
+      - name: Install OpenSSL (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        shell: pwsh
+        run: |
+          choco install openssl.light -y --no-progress
+          # Shining Light keeps the x64/MD import libs under lib/VC/x64/MD,
+          # which CMake's FindOpenSSL does not search (and it ignores the
+          # OPENSSL_*_LIBRARY env vars), so stage a standard layout in a
+          # space-free dir and point OPENSSL_ROOT_DIR at it.
+          New-Item -ItemType Directory -Force -Path D:\openssl\lib | Out-Null
+          Copy-Item -Recurse 'C:\Program Files\OpenSSL\include' D:\openssl\
+          Copy-Item 'C:\Program Files\OpenSSL\lib\VC\x64\MD\libcrypto.lib' D:\openssl\lib\
+          Copy-Item 'C:\Program Files\OpenSSL\lib\VC\x64\MD\libssl.lib' D:\openssl\lib\
+          "OPENSSL_ROOT_DIR=D:\openssl" >> $env:GITHUB_ENV
+          # Runtime DLLs (libcrypto/libssl-3-x64.dll) for the test step.
+          'C:\Program Files\OpenSSL\bin' >> $env:GITHUB_PATH
+          Get-ChildItem D:\openssl -Recurse | ForEach-Object { $_.FullName }
+
+      - name: Set up MSVC environment (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build Node.js native module (Windows)
+        if: ${{ matrix.platform == 'win32' }}
+        shell: cmd
+        env:
+          EXTRA_CMAKE_FLAGS: -DLBUG_NODEJS_ENABLE_TEST_EXPORTS=ON
+          # windows-2025 images ship mingw64 in PATH, which CMake would
+          # otherwise prefer over MSVC (breaking ws2_32 linking and ar).
+          # (cl itself comes from msvc-dev-cmd above via vswhere.)
+          CC: cl
+          CXX: cl
+        run: |
+          powershell.exe -Command "Add-MpPreference -ExclusionPath '${{ github.workspace }}'"
+          ccache -s
+          make GEN=Ninja nodejs && ccache -s
+
+      - name: Build Node.js native module (non-Windows)
+        if: ${{ matrix.platform != 'win32' }}
+        run: make GEN=Ninja nodejs
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.mac_env && '13.3' || '' }}
+          CMAKE_OSX_ARCHITECTURES: ${{ matrix.mac_env && matrix.arch || '' }}
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          EXTRA_CMAKE_FLAGS: -DLBUG_NODEJS_ENABLE_TEST_EXPORTS=ON
+
+      - name: Run Node.js tests
+        working-directory: tools/nodejs_api
+        run: npm test

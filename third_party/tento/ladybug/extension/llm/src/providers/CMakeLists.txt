@@ -1,0 +1,15 @@
+add_library(lbug_llm_providers
+        OBJECT
+        open-ai.cpp
+        ollama.cpp
+        voyage-ai.cpp
+        google-vertex.cpp
+        google-gemini.cpp
+        amazon-bedrock.cpp
+        openrouter.cpp
+        openai-compatible.cpp
+)
+
+set(LLM_EXTENSION_OBJECT_FILES
+        ${LLM_EXTENSION_OBJECT_FILES} $<TARGET_OBJECTS:lbug_llm_providers>
+        PARENT_SCOPE)
