@@ -22,6 +22,12 @@ The available views depend on the result type. A matrix preserves row and column
 
 A filtered table, a displayed graph, and a complete result are different scopes. Check the visible counts and truncation messages. An exact total can coexist with a capped list of witnesses.
 
+You can also search saved outputs in chat: ask for rows matching a name, a score
+threshold, or a group size, then request members or the next page. The answer
+keeps the original calculation settings and links back to its saved results.
+Large lists arrive in pages of at most 20 items; a shortened cell is marked as
+a preview. Unsupported calculations or ambiguous references need clarification.
+
 ## Downloads
 
 | Download | Contents |

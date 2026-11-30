@@ -10,7 +10,9 @@ the remaining starting points. The selected domain is saved with the conversatio
 vocabulary to the planner. Questions, clarification replies, planning decisions
 and model-returned reasoning are saved as authenticated workspace events.
 Follow-ups receive bounded conversation context; evaluation requests exclude it.
-The task-family picker is removed from the UI. The first model call's catalog
+Saved-result questions first use the bounded inspection path described in
+[Saved-result follow-ups](SAVED_RESULT_FOLLOWUPS.md). New calculations use the
+family/topic flow below. The task-family picker is removed from the UI. Its first model call's catalog
 context is only `catalog/family.json`: the 14 family titles, descriptions and
 deciding questions. The second receives only the chosen family's entries from
 `catalog/problems.json`, and selects up to two ranked topic candidates.
@@ -97,12 +99,18 @@ Data and conceptual answers include `text` and `citations`, whose entries contai
 `id`, `kind` (`fact`, `contract`, `doc`, or `web`) and `ref`. The **Sources** step in Activity
 shows the evidence behind each answer. Inline documentation citations open that step. Tool results are registered for the
 current turn; saved results are read again and identified by workflow revision.
-The checker compares complete factual sentences with the cited evidence. This
-conservative check rejects unsupported paraphrases as well as changed names,
-counts, units, negation and invented explanations. Data writers select source
+For computed results and web excerpts, the checker compares complete factual
+sentences with the cited evidence. This conservative check rejects unsupported
+paraphrases as well as changed names, counts, units, negation and invented
+explanations. Data writers select source
 placeholders; code inserts actual values and vertex identifiers. A failed draft
 gets one repair attempt, then code displays the bare facts. A service outage
 falls back immediately. Scalar results and input descriptions need no writer.
+Local conceptual definitions use a separate analyst path: write naturally from
+the verified definitions, validate citation identity, then review the meaning
+against the cited sources. One repair is allowed before falling back to exact
+source text. Activity labels this as model review, not deterministic verification
+of computed data. See [explanation boundaries](SAVED_RESULT_FOLLOWUPS.md#natural-definitions).
 Dataset Studio retains the original schema for historical `lead`/`fact_ids`
 captures. New answer reviews use `text`/`source_ids` with their recorded sources
 and the same grounding checker; offline review does not claim fresh retrieval.
@@ -239,7 +247,15 @@ question of an unnamed conversation becomes its title; conversation history
 (`GET /api/sessions?hide_empty=true`) omits unnamed conversations that have no
 messages, files or events yet.
 
-Follow-up questions see a short summary of the previous result. On the results
+Follow-up questions first see counts, field ranges and bounded distributions
+from the previous saved result. The model can request exact filtered counts,
+searches, sorted pages or group members through a typed, read-only query.
+The application performs these operations across saved rows, preserving the
+workflow revision, parameters, output completeness and method quality. For
+example, counting size-six maximal cliques does not switch to counting all
+six-cliques. Follow-ups can retain filters for “show those” and page references
+for “who is in the third one?”. See [limits and examples](SAVED_RESULT_FOLLOWUPS.md).
+On the results
 page, choosing a group or clique and returning to chat attaches it to the next
 question ("Asking about Clique 2"); the server reads its members from the saved
 result. Viewing a whole output attaches nothing, because the follow-up already

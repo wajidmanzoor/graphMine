@@ -25,6 +25,18 @@ If “important” is ambiguous, specify whether you mean many direct connection
 
 A follow-up can refer to the last answer or a selected result. Say whether you want to reuse the same input, analyze a returned subset, change a parameter, or compare a different question. Check the selected input and proposed operation again; a follow-up is still a new computation when it changes the calculation.
 
+For a saved result, try “how many groups have size 6?”, “show those”, “who is in
+the third one?”, or “show the highest scores”. GraphMine starts with a small
+summary, then searches the saved output and retrieves the relevant page. Counts
+cover all retained rows, including rows outside the preview. Incomplete outputs
+are labelled explicitly. Asking about size-six **maximal** cliques keeps that
+meaning; counting all six-cliques requires a different calculation.
+
+General definitions are explained from cited local sources. **Definitions
+reviewed** means a model checked the explanation against those definitions.
+It is separate from verification of computed results. Open **Details** to see
+the sources and review status.
+
 ## Activity and Details
 
 Use **Activity** to follow interpretation, validation, and execution. **Details** exposes the plan, parameters, recorded implementation, and diagnostic information associated with the answer. A status message is progress information; the result and its completeness fields establish what was computed.
