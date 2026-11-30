@@ -87,7 +87,7 @@ def test_schema_model_config_and_mobile_query_preservation(query_page):
     page,_,calls,_=query_page
     page.locator('#open-dataset-schema').click()
     dialog=page.get_by_role('dialog',name='Dataset schema')
-    pw.expect(dialog.get_by_text(re.compile('2 labels'))).to_be_visible()
+    pw.expect(dialog.get_by_text(re.compile('2 node types ·'))).to_be_visible()
     page.wait_for_function("() => document.querySelector('.workspace-schema-canvas')._cyreg?.cy?.edges().length === 1")
     page.wait_for_function("() => {const ns=document.querySelector('.workspace-schema-canvas')._cyreg.cy.nodes(); return Math.hypot(ns[0].position('x')-ns[1].position('x'),ns[0].position('y')-ns[1].position('y')) > 100;}")
     screenshot(page,'query-workspace-schema')

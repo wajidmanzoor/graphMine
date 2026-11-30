@@ -17,33 +17,35 @@ window.GraphMineWorkspaceTools = ({api, W, node, host, context, onChange}) => {
     const selected = context(), box = dialog("Dataset schema"), current = epoch;
     const status = node("p", {class: "source-hint", role: "status"}, "Reading the selected dataset schema…"); box.append(status);
     if (!selected.source || !selected.dataset) { status.textContent = "Select a ready dataset first."; return; }
+    box.classList.add("schema-explorer-dialog");
+    const content = node("div", {class: "schema-explorer"}); box.append(content);
+    let explorer = null, reference = null;
+    preview = {destroy() { explorer?.destroy(); reference?.destroy(); }};
+    const notes = node("details", {class: "schema-source-notes"});
+    notes.append(node("summary", {}, "About this schema"));
     if (selected.info?.schemas?.some(item => item.platform === "neo4j")) {
-      status.textContent = "Published dataset schema";
-      const content = node("div", {class: "workspace-published-schema"}); box.append(content);
-      preview = window.GraphMineBenchmarkDatasets({api, node, container: content, dataset: selected.info});
-      return;
+      const published = node("details", {class: "workspace-published-schema"}), referenceBox = node("div");
+      published.append(node("summary", {}, "Published reference diagram"), referenceBox);
+      published.ontoggle = () => {
+        if (published.open && !reference && current === epoch) reference = window.GraphMineBenchmarkDatasets({api, node, container: referenceBox, dataset: selected.info});
+      };
+      notes.append(published);
     }
+    box.append(notes);
     try {
       const data = await api(`/api/database-sources/${encodeURIComponent(selected.source)}/schema?dataset_id=${encodeURIComponent(selected.dataset)}&diagram=true`, {signal: controller.signal});
       if (current !== epoch) return;
-      const controls = node("div", {class: "workspace-graph-controls"}), canvas = node("div", {class: "workspace-schema-canvas", role: "img", "aria-label": "Selected dataset schema diagram"}), details = node("div", {class: "workspace-element-details"});
-      box.append(controls, canvas, details);
-      const vertices = data.entities.map(v => ({id: v.id, label: v.label, type: v.label, attributes: {properties: v.properties}}));
-      const known = new Set(vertices.map(v => v.id));
-      const edges = data.relationships.filter(e => known.has(e.source_entity) && known.has(e.target_entity)).map(e => ({id: e.id, source: e.source_entity, target: e.target_entity, type: e.label, attributes: {properties: e.properties}}));
-      status.textContent = `${data.entities.length} labels · ${data.relationships.length} relationship patterns. ${data.message || ""}`;
-      preview = window.GraphMineWorkspaceGraph({node, W, canvas, controls, details, schema: true});
-      await preview.draw({graph: {directed: true}, vertices, edges});
-      if (current !== epoch) return;
-      const cards = node("div", {class: "workspace-schema-cards"});
-      for (const entity of data.entities) {
-        const card = node("section"), properties = node("dl");
-        card.append(node("h3", {}, entity.label));
-        for (const property of entity.properties || []) properties.append(node("dt", {}, property.name), node("dd", {}, property.type || "Property"));
-        card.append(properties); cards.append(card);
+      status.textContent = `${selected.info?.name || "Selected dataset"} · ${data.entities.length} node types · ${data.relationships.length} relationship patterns`;
+      notes.insertBefore(node("p", {class: "source-hint"}, data.message || "Attributes come from the selected dataset’s schema."), notes.children[1] || null);
+      explorer = window.GraphMineSchemaExplorer({node, W, container: content, data});
+      await explorer.draw();
+    } catch (error) {
+      if (current === epoch) {
+        status.textContent = error.message;
+        const retry = node("button", {type: "button", class: "secondary"}, "Retry schema");
+        retry.onclick = () => schema.click(); content.append(retry);
       }
-      box.append(cards);
-    } catch (error) { if (current === epoch) status.textContent = error.message; }
+    }
   };
   model.onclick = async () => {
     const box = dialog("Model configuration"), current = epoch;

@@ -19,6 +19,7 @@ def test_query_model_controls_and_published_schema(loading_browser, loading_serv
         if (path.endsWith('/api/database-sources')) return reply([{id:'review',name:'Yelp',sql_type:'postgres',entities:[],relationships:[]}]);
         if (path.endsWith('/database-sources/review/status')) return reply({neo4j:{connected:true},sql:{connected:true},connected:true});
         if (path.endsWith('/database-sources/review/datasets')) return reply([{id:'yelp',name:'Yelp',status:'ready',default_query:'',tables:[],schemas:[{platform:'neo4j',image_url:'/review-schema.svg'}]}]);
+        if (path.includes('/database-sources/review/schema?')) return reply({entities:[{id:'review',label:'Review',properties:[{name:'text',type:'STRING'}]},{id:'business',label:'Business',properties:[{name:'name',type:'STRING'}]}],relationships:[{id:'reviews',label:'REVIEWS',source_entity:'review',target_entity:'business',properties:[]}]});
         if (path === '/review-schema.svg') return Promise.resolve(new Response('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><text x="10" y="30">Review → Business</text></svg>', {headers:{'Content-Type':'image/svg+xml'}}));
         if (path.endsWith('/api/query-models')) return reply({available:true,reuse_answers:true,can_administer:true,models:[{alias:'qwen',model_id:'fixture'}],
           defaults:{call_limit:10,batch_size:16,model_timeout_seconds:300},limits:{call_limit:100,batch_size:128,model_timeout_seconds:600},
@@ -53,5 +54,9 @@ def test_query_model_controls_and_published_schema(loading_browser, loading_serv
         Select(browser.find_element(By.CSS_SELECTOR, 'select[aria-label="Graph layout"]')).select_by_value(layout)
     assert browser.execute_script('return reviewQueries.length') == 1
     browser.execute_script("document.getElementById('open-dataset-schema').click()")
-    wait.until(lambda d: d.execute_script("const i=document.getElementById('benchmark-schema-image');return i && !i.hidden && i.complete && i.naturalWidth > 0"))
-    assert 'PropGBench' in browser.find_element(By.ID, 'benchmark-schema-image').get_attribute('alt')
+    wait.until(lambda d: d.execute_script("return document.querySelector('.workspace-schema-canvas')?._cyreg?.cy?.nodes().length === 2"))
+    assert not browser.find_elements(By.CSS_SELECTOR, 'dialog #benchmark-schema-image')
+    browser.find_element(By.CSS_SELECTOR, '.schema-source-notes > summary').click()
+    browser.find_element(By.CSS_SELECTOR, '.workspace-published-schema > summary').click()
+    wait.until(lambda d: d.execute_script("const i=document.querySelector('dialog #benchmark-schema-image');return i && !i.hidden && i.complete && i.naturalWidth > 0"))
+    assert 'PropGBench' in browser.find_element(By.CSS_SELECTOR, 'dialog #benchmark-schema-image').get_attribute('alt')
