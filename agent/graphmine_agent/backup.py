@@ -345,7 +345,7 @@ def restore_snapshot(snapshot: Path, destination: Path) -> dict:
                 cancelled.append(identifier)
             if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='database_jobs'").fetchone():
                 for identifier, document in connection.execute(
-                    "SELECT id,document FROM database_jobs WHERE status IN ('queued','running','cancelling')"
+                    "SELECT id,document FROM database_jobs WHERE status IN ('queued','running','cancelling','awaiting_confirmation')"
                 ).fetchall():
                     job = json.loads(document)
                     now = utc_now().isoformat()

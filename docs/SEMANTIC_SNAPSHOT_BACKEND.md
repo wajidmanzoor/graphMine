@@ -88,7 +88,31 @@ MATCH/WITH clauses, and model predicates attached directly to OPTIONAL MATCH
 are rejected with an explanation. Put grouping or optional matches in WITH
 before the terminal WHERE. Project named nodes/relationships, not scalar rows.
 Model outputs never enter the source query. Null, malformed or missing model
-answers fail the complete query rather than silently dropping uncertain rows.
+answers retry only the affected inputs once, using the same strict JSON contract,
+temperature zero, thinking-off setting and query budget. Valid inputs are not
+resent. A second invalid answer fails the complete query; no rows are silently
+dropped. Usage and provenance record `retry_requests` and `retry_rows`, included
+in the total HTTP usage. HTTP transport retries retain their existing bounded
+budget behavior.
+
+Before any model call, the workspace reports the captured candidate count,
+distinct model inputs, and approximate batch request count. The estimate is
+before filtering and answer reuse, and excludes retries. Above **1,000 candidate
+rows**, the query pauses for **Confirm and call model**. Administration → Capacity
+can change this threshold next to the timeout/result limits. Confirmation resumes
+the exact captured rows without another Neo4j read; their count, threshold and
+confirmation are recorded in snapshot provenance. Waiting releases the queue
+worker, stays cancellable, and expires after 15 minutes. Restarting interrupts
+waiting work; it is never automatically replayed. Captured rows are private and
+are not published as a preview before model execution succeeds.
+
+API clients should submit with `Prefer: respond-async`, inspect the job's
+`awaiting_confirmation` state and `candidate_check`, then explicitly send
+`POST /api/database-jobs/{id}/confirm-candidates` with `{"confirm":true}` as the
+same owner. Duplicate confirmations are refused. Synchronous requests above the
+threshold return `candidate_confirmation_required` without calling the model;
+submit them asynchronously for confirmation. A `WITH ... LIMIT` before the model
+condition remains the way to bound candidates in the read query itself.
 
 Ordinary predicates run first, then model filters, then the final row window,
 then annotations on surviving entities. The result reports candidate, kept,

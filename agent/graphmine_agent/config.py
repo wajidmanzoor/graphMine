@@ -165,6 +165,7 @@ class Settings:
     database_pool_idle_seconds: int = 300
     query_timeout_seconds: int = 300
     query_result_bytes: int = 2 * 1024 * 1024 * 1024
+    query_candidate_confirmation_rows: int = 1000
     benchmark_datasets_root: Path | None = None
     neo4j_datasets_registry: Path | None = None
     neo4j_instances_root: Path | None = None
@@ -236,6 +237,8 @@ class Settings:
             raise ValueError("Query transaction timeout must be between 1 and 21600 seconds")
         if type(self.query_result_bytes) is not int or not 1024 <= self.query_result_bytes <= 2**53 - 1:
             raise ValueError("Query result limit must be a positive byte budget of at least 1024 bytes")
+        if type(self.query_candidate_confirmation_rows) is not int or not 1 <= self.query_candidate_confirmation_rows <= 1_000_000:
+            raise ValueError("Model candidate confirmation threshold must be between 1 and 1000000 rows")
         if self.llm_thinking_stages is not None and set(self.llm_thinking_stages) - {"family", "topic", "route", "clarify", "analyst", "plan", "candidates"}:
             raise ValueError("Unknown GRAPHMINE_LLM_THINKING_STAGES value")
         if self.llm_sleep_level != 1:
@@ -464,6 +467,7 @@ class Settings:
             llm_require_role_adapters=_boolean("GRAPHMINE_LLM_REQUIRE_ROLE_ADAPTERS", False),
             query_timeout_seconds=_integer("GRAPHMINE_QUERY_TIMEOUT_SECONDS", 300),
             query_result_bytes=_integer("GRAPHMINE_QUERY_RESULT_BYTES", 2 * 1024 * 1024 * 1024),
+            query_candidate_confirmation_rows=_integer("GRAPHMINE_QUERY_CANDIDATE_CONFIRMATION_ROWS", 1000),
             llm_max_num_seqs=_integer("GRAPHMINE_LLM_MAX_NUM_SEQS", 2),
             llm_chat_reserved_slots=_integer("GRAPHMINE_LLM_CHAT_RESERVED_SLOTS", 2),
             llm_priority_enabled=_boolean("GRAPHMINE_LLM_PRIORITY_ENABLED", False),

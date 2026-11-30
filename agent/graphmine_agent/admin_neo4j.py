@@ -40,7 +40,7 @@ class BackendSwitch:
     def jobs(self):
         with self.runtime.database._connect() as db:
             return [{key: value[key] for key in ("id", "owner_id", "kind", "source_id", "status", "cancellable")}
-                    for (document,) in db.execute("SELECT document FROM database_jobs WHERE status IN ('queued','running','cancelling')")
+                    for (document,) in db.execute("SELECT document FROM database_jobs WHERE status IN ('queued','running','cancelling','awaiting_confirmation')")
                     for value in [json.loads(document)]]
 
     def status(self):

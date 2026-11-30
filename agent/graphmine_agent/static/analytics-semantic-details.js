@@ -17,6 +17,14 @@ window.GraphMineSemanticDetails = ({node, W, source, versionId}) => {
   line(settings.query_wide_call_limit_supported ? "Total HTTP request limit" : "Limit per expression (not query total)", settings.request_limit ?? settings.llm_max_calls);
   line("Selected inputs (not completed judgments)", usage.llm_rows ?? "Not reported");
   if (usage.completed_rows != null) line("Completed answer evaluations", usage.completed_rows);
+  if (usage.retry_requests != null) line("Retry requests (included in total)", usage.retry_requests);
+  if (usage.retry_rows != null) line("Retried model inputs", usage.retry_rows);
+  if (source.candidate_check) {
+    const check = source.candidate_check;
+    line("Captured candidates", check.candidate_rows);
+    line("Estimated model requests before filtering/reuse", check.estimated_requests);
+    line("Candidate confirmation", check.confirmation?.confirmed ? `Confirmed ${check.confirmation.confirmed_at}` : "Below confirmation threshold");
+  }
   if (usage.stored_hits != null) line("Retained answers reused", usage.stored_hits);
   line("Cached inputs (includes retained)", usage.cache_hits ?? "Not reported");
   line("Provider HTTP requests", settings.http_requests);

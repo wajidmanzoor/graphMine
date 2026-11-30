@@ -19,13 +19,13 @@ PREVIEW_SECONDS = 24 * 3600
 # Active jobs are durable snapshot leases; completion/cancellation/recovery
 # deletes the job row and releases the lease in the same transaction.
 UNPINNED = """NOT EXISTS (SELECT 1 FROM database_jobs j WHERE j.kind='semantic'
-    AND j.status IN ('queued','running','cancelling') AND j.owner_id=query_previews.owner_id
+    AND j.status IN ('queued','running','cancelling','awaiting_confirmation') AND j.owner_id=query_previews.owner_id
     AND json_extract(j.document,'$.query.base_version_id')=query_previews.id)"""
 
 
 def snapshot_in_use(db, identifier, owner):
     return db.execute("""SELECT 1 FROM database_jobs WHERE kind='semantic' AND owner_id=?
-        AND status IN ('queued','running','cancelling')
+        AND status IN ('queued','running','cancelling','awaiting_confirmation')
         AND json_extract(document,'$.query.base_version_id')=? LIMIT 1""", (owner or "", identifier)).fetchone() is not None
 
 

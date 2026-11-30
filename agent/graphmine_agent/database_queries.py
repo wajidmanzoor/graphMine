@@ -474,74 +474,87 @@ def _run_query(runtime, source_id, body):
         read_body = body.model_copy(update={"statement": annotations.statement})
         graph, lineage, sample, rows, table = execute_query(source, read_body, result_limit,
             timeout_seconds=settings.query_timeout_seconds, annotations=annotations)
-        model_details = annotate(runtime, body, annotations, graph)
-        if annotations.filters:
-            sample, rows = annotations.selected_rows[:50], len(annotations.selected_rows)
-            retained = {kind: {_key(item["id"]) for item in graph[kind]} for kind in ("vertices", "edges")}
-            lineage = {kind: {identity: value for identity, value in lineage[kind].items() if identity in retained[kind]}
-                       for kind in ("vertices", "edges")}
-        table = None  # An empty graph selection is still a graph query.
-        runtime.graph_store._validate_graph(graph)
-        if len(_json(graph).encode()) > result_limit:
-            raise AnalyticsError("Annotated graph exceeds the result byte limit.", "resource_limit")
     else:
         graph, lineage, sample, rows, table = execute_query(source, body, result_limit,
             timeout_seconds=settings.query_timeout_seconds)
-        model_details = {}
-    checkpoint("validating", rows)
-    if source.fingerprint() != resolve_source(runtime.settings, get_source(runtime.settings, source_id), body.dataset_id).fingerprint():
-        raise AnalyticsError(
-            "Source settings changed. Run the query again.", "source_changed", 409
-        )
-    metadata = table_metadata = None
-    provenance = {
-        **model_details,
-        "query_limits": {"transaction_timeout_seconds": settings.query_timeout_seconds,
-                         "result_bytes": minimum_limit(result_limit, source.max_bytes),
-                         "source_max_rows": source.max_rows},
-        "type": "database_query",
-        "backend_id": source.backend_id,
-        "database_dataset": {key: dataset[key] for key in ("id", "name", "registry", "workload_url", "load_finished_at", "load_seconds", "script_hashes")
-                             if key in dataset} if dataset else None,
-        "database_source": {"id": source.id, "name": source.name, "mapping_hash": source.fingerprint(), "revision": source.revision,
-                            "capabilities": source.capabilities()},
-        "query": body.statement, "parameters": body.parameters, "projection": body.projection,
-        "weight_property": body.weight_property, "fetched_at": utc_now().isoformat(), "lineage": lineage, "row_count": rows,
-        "scope": "exact returned table rows" if table is not None else "one derived edge per returned source/target row" if body.projection == "rows" else "exact returned graph elements and relationship endpoints",
-    }
-    name = body.name or (dataset["name"] if dataset else source.name)
-    begin_commit("saving")
-    if graph["vertices"] or annotations:
-        metadata = QueryPreviews(runtime).store(
-            graph,
-            name=name,
-            kind="graph",
-            complete=True,
-            source=provenance,
-        )
-    elif table is not None:
-        table_metadata = QueryPreviews(runtime).store(table, name=name, kind="table", complete=True, source=provenance)
-    preview = graph_preview(graph)
-    return {
-        **({"usage": model_details["usage"]} if model_details else {}),
-        **({"filter_summary": model_details["filter_summary"]} if "filter_summary" in model_details else {}),
-        "dataset": metadata,
-        "table": table_metadata,
-        "row_count": rows,
-        "rows": sample,
-        "rows_truncated": rows > len(sample),
-        "graph": preview,
-        "vertex_count": len(graph["vertices"]),
-        "edge_count": len(graph["edges"]),
-        "elapsed_ms": round((perf_counter() - started) * 1000),
-        "message": (preview["preview_message"] or "Graph preview ready. Save it or use it in chat within 24 hours.")
-        if metadata
-        else (
-            (f"{rows:,} rows saved in a temporary table. Browse, export, save, or map its columns for analysis." if rows else "No rows matched. The empty table retains the query's column names for inspection and export.")
-            if table_metadata else
-            "No rows matched. Check the selected connection, labels, filters and parameter values."
-        ),
-    }
+    from .query_candidates import guard, inspect
+    candidate_check = inspect(annotations, settings, body)
+
+    def finish(confirmation=None):
+        nonlocal lineage, sample, rows, table
+        if confirmation and source.fingerprint() != resolve_source(runtime.settings, get_source(runtime.settings, source_id), body.dataset_id).fingerprint():
+            raise AnalyticsError("Source settings changed. Run the query again.", "source_changed", 409)
+        if annotations:
+            model_details = annotate(runtime, body, annotations, graph)
+            if annotations.filters:
+                sample, rows = annotations.selected_rows[:50], len(annotations.selected_rows)
+                retained = {kind: {_key(item["id"]) for item in graph[kind]} for kind in ("vertices", "edges")}
+                lineage = {kind: {identity: value for identity, value in lineage[kind].items() if identity in retained[kind]}
+                           for kind in ("vertices", "edges")}
+            table = None  # An empty graph selection is still a graph query.
+            runtime.graph_store._validate_graph(graph)
+            if len(_json(graph).encode()) > result_limit:
+                raise AnalyticsError("Annotated graph exceeds the result byte limit.", "resource_limit")
+        else:
+            model_details = {}
+        if candidate_check:
+            model_details["candidate_check"] = {**candidate_check, "confirmation": confirmation}
+        checkpoint("validating", rows)
+        if source.fingerprint() != resolve_source(runtime.settings, get_source(runtime.settings, source_id), body.dataset_id).fingerprint():
+            raise AnalyticsError(
+                "Source settings changed. Run the query again.", "source_changed", 409
+            )
+        metadata = table_metadata = None
+        provenance = {
+            **model_details,
+            "query_limits": {"transaction_timeout_seconds": settings.query_timeout_seconds,
+                             "result_bytes": minimum_limit(result_limit, source.max_bytes),
+                             "source_max_rows": source.max_rows},
+            "type": "database_query",
+            "backend_id": source.backend_id,
+            "database_dataset": {key: dataset[key] for key in ("id", "name", "registry", "workload_url", "load_finished_at", "load_seconds", "script_hashes")
+                                 if key in dataset} if dataset else None,
+            "database_source": {"id": source.id, "name": source.name, "mapping_hash": source.fingerprint(), "revision": source.revision,
+                                "capabilities": source.capabilities()},
+            "query": body.statement, "parameters": body.parameters, "projection": body.projection,
+            "weight_property": body.weight_property, "fetched_at": utc_now().isoformat(), "lineage": lineage, "row_count": rows,
+            "scope": "exact returned table rows" if table is not None else "one derived edge per returned source/target row" if body.projection == "rows" else "exact returned graph elements and relationship endpoints",
+        }
+        name = body.name or (dataset["name"] if dataset else source.name)
+        begin_commit("saving")
+        if graph["vertices"] or annotations:
+            metadata = QueryPreviews(runtime).store(
+                graph,
+                name=name,
+                kind="graph",
+                complete=True,
+                source=provenance,
+            )
+        elif table is not None:
+            table_metadata = QueryPreviews(runtime).store(table, name=name, kind="table", complete=True, source=provenance)
+        preview = graph_preview(graph)
+        return {
+            **({"usage": model_details["usage"]} if model_details else {}),
+            **({"filter_summary": model_details["filter_summary"]} if "filter_summary" in model_details else {}),
+            "dataset": metadata,
+            "table": table_metadata,
+            "row_count": rows,
+            "rows": sample,
+            "rows_truncated": rows > len(sample),
+            "graph": preview,
+            "vertex_count": len(graph["vertices"]),
+            "edge_count": len(graph["edges"]),
+            "elapsed_ms": round((perf_counter() - started) * 1000),
+            "message": (preview["preview_message"] or "Graph preview ready. Save it or use it in chat within 24 hours.")
+            if metadata
+            else (
+                (f"{rows:,} rows saved in a temporary table. Browse, export, save, or map its columns for analysis." if rows else "No rows matched. The empty table retains the query's column names for inspection and export.")
+                if table_metadata else
+                "No rows matched. Check the selected connection, labels, filters and parameter values."
+            ),
+        }
+
+    return guard(candidate_check, finish)
 
 
 def open_chat(runtime, version_id, body):

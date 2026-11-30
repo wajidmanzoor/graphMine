@@ -5,13 +5,15 @@ window.GraphMineQueryProgress = ({api, W, node: makeNode, container, prefix = ""
   const section = node("section", {class: "query-progress", "aria-label": "Query progress", hidden: true});
   const monitor = node("div", {class: "database-job-monitor", hidden: true});
   const status = node("p", {id: "database-job-status", role: "status"});
+  const candidates = node("p", {id: "query-candidate-count", hidden: true});
   const progress = node("progress", {"aria-label": "Query progress"});
   const hint = node("p", {class: "source-hint"}, "Keep this view open to receive the result.");
   const cancel = node("button", {id: "cancel-database-job", type: "button", class: "quiet"}, "Cancel query");
   const refresh = node("button", {id: "refresh-database-job", type: "button", class: "quiet"}, "Refresh status");
-  const actions = node("div", {class: "database-job-actions"}); actions.append(cancel, refresh);
+  const confirm = node("button", {id: "confirm-query-candidates", type: "button", hidden: true}, "Confirm and call model");
+  const actions = node("div", {class: "database-job-actions"}); actions.append(confirm, cancel, refresh);
   const synchronization = node("section", {id: "database-sync-summary", class: "database-sync-summary", hidden: true, "aria-label": "Synchronization changes"});
-  monitor.append(status, progress, actions, hint, synchronization);
+  monitor.append(status, candidates, progress, actions, hint, synchronization);
   section.append(monitor); container.append(section);
   const semantic = node("div", {class: "semantic-progress", hidden: true});
   monitor.append(semantic);
@@ -56,6 +58,8 @@ window.GraphMineQueryProgress = ({api, W, node: makeNode, container, prefix = ""
     renderSynchronization(job.kind === "sync" ? job.synchronization : null);
     active = job; monitor.hidden = section.hidden = false;
     const stage = job.progress || {};
+    candidates.hidden = !job.candidate_check || job.status === "awaiting_confirmation";
+    if (job.candidate_check) candidates.textContent = `${job.candidate_check.candidate_rows.toLocaleString()} candidates, about ${job.candidate_check.estimated_requests.toLocaleString()} model requests`;
     const isSemantic = job.kind === "semantic" || Boolean(stage.usage || job.error?.details?.usage) || ["waiting_for_semantic_slot", "loaded", "asking_model", "filtering_model", "annotating_model", "building_graph"].includes(stage.stage);
     semantic.hidden = !isSemantic;
     if (isSemantic) {
@@ -74,7 +78,7 @@ window.GraphMineQueryProgress = ({api, W, node: makeNode, container, prefix = ""
       semantic.append(stages);
       const start = Date.parse(job.started_at || job.created_at), end = Date.parse(job.finished_at || job.updated_at);
       if (Number.isFinite(start)) semantic.append(node("p", {}, `Elapsed: ${Math.max(0, ((["completed", "failed", "cancelled", "interrupted"].includes(job.status) && Number.isFinite(end) ? end : Date.now()) - start) / 1000).toFixed(1)}s`));
-      const counts = Object.entries({http_requests: "HTTP requests", completed_rows: "Completed answers", calls: "Engine calls observed", llm_rows: "Selected inputs"}).filter(([key]) => usage[key] != null).map(([key, label]) => `${label}: ${usage[key]}`);
+      const counts = Object.entries({http_requests: "HTTP requests", retry_requests: "Retry requests", retry_rows: "Retried inputs", completed_rows: "Completed answers", calls: "Engine calls observed", llm_rows: "Selected inputs"}).filter(([key]) => usage[key] != null).map(([key, label]) => `${label}: ${usage[key]}`);
       if (counts.length) semantic.append(node("p", {}, counts.join(" · ")));
       if (terminal) semantic.append(node("p", {}, "No new graph was published. The source data is unchanged."));
     }
@@ -85,11 +89,14 @@ window.GraphMineQueryProgress = ({api, W, node: makeNode, container, prefix = ""
     if (stage.total > 0 && stage.completed != null) { progress.max = stage.total; progress.value = stage.completed; }
     else progress.removeAttribute("value");
     progress.hidden = !["queued", "running", "cancelling"].includes(job.status);
-    cancel.hidden = refresh.hidden = !["queued", "running", "cancelling"].includes(job.status);
+    cancel.hidden = refresh.hidden = !["queued", "running", "cancelling", "awaiting_confirmation"].includes(job.status);
+    confirm.hidden = job.status !== "awaiting_confirmation";
+    confirm.disabled = false;
     cancel.textContent = job.kind === "sync" ? "Cancel refresh" : "Cancel query";
     cancel.disabled = !job.cancellable;
     hint.textContent = ["committing", "saving"].includes(stage.stage) && job.status === "running"
       ? "Saving the result; cancellation is no longer available."
+      : job.status === "awaiting_confirmation" ? `This exceeds the ${job.candidate_check.threshold.toLocaleString()}-row confirmation threshold. No model calls have started. The estimate counts ${job.candidate_check.model_inputs.toLocaleString()} distinct model inputs before filtering and answer reuse; retries may add requests. Confirm within 15 minutes or cancel.`
       : job.status === "completed" ? "Result ready."
       : ["failed", "cancelled", "interrupted"].includes(job.status) ? "Review the request before running it again."
       : "Keep this view open to receive the result.";
@@ -144,6 +151,16 @@ window.GraphMineQueryProgress = ({api, W, node: makeNode, container, prefix = ""
       if (current === generation && !destroyed) { render(job); schedule(current, 0); }
     } catch (error) {
       if (current === generation && !destroyed) { status.textContent = error.message; cancel.disabled = !active.cancellable; schedule(current, 750); }
+    }
+  };
+  confirm.onclick = async () => {
+    if (!active || confirm.disabled || active.status !== "awaiting_confirmation") return;
+    const current = generation, id = active.id; confirm.disabled = true;
+    try {
+      const response = await request("post", "/api/database-jobs/{identifier}/confirm-candidates", {path: {identifier: id}, body: {confirm: true}});
+      if (current === generation && !destroyed) { render(response.job); schedule(current, 0); }
+    } catch (error) {
+      if (current === generation && !destroyed) { status.textContent = error.message; confirm.disabled = false; schedule(current, 750); }
     }
   };
   const reconcile = () => { if (!document.hidden && pending) schedule(generation, 0); };

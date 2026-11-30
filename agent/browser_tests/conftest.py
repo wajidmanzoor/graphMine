@@ -54,10 +54,12 @@ def isolated_backend_state():
 
 @pytest.fixture(scope="session", autouse=True)
 def required_browsers():
-    if os.getenv("GRAPHMINE_REQUIRE_BROWSER_TESTS") != "1":
+    required = os.getenv("GRAPHMINE_REQUIRE_BROWSER_TESTS")
+    if required not in {"1", "chromium"}:
         return
-    root = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
-    assert all((root / name).is_file() for name in ("firefox", "geckodriver")), "Install Firefox and geckodriver for the required browser gate"
+    if required == "1":
+        root = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
+        assert all((root / name).is_file() for name in ("firefox", "geckodriver")), "Install Firefox and geckodriver for the required browser gate"
     from playwright.sync_api import sync_playwright
     with sync_playwright() as playwright:
         assert Path(playwright.chromium.executable_path).is_file(), "Install Playwright Chromium for the required browser gate"

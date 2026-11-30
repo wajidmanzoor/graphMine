@@ -81,7 +81,7 @@ def delete_user(runtime, username, *, data, confirm, confirm_username):
         owner = row["id"]
         if db.execute("SELECT 1 FROM account_leases WHERE user_id=? AND expires_at>?", (owner, now)).fetchone():
             raise AccountError("Wait for this user's active requests and jobs to finish before deleting.", "account_busy", 409)
-        if db.execute("SELECT 1 FROM database_jobs WHERE owner_id=? AND status IN ('queued','running','cancelling')", (owner,)).fetchone():
+        if db.execute("SELECT 1 FROM database_jobs WHERE owner_id=? AND status IN ('queued','running','cancelling','awaiting_confirmation')", (owner,)).fetchone():
             raise AccountError("Cancel this user's database jobs before deleting.", "account_busy", 409)
         sessions = [r[0] for r in db.execute("SELECT id FROM sessions WHERE owner_id=?", (owner,))]
         workflows, paths = [], []

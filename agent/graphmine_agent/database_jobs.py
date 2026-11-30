@@ -14,6 +14,7 @@ from typing import Literal
 
 from fastapi import Query, Request
 from fastapi.responses import JSONResponse
+from pydantic import StrictBool
 from starlette.concurrency import run_in_threadpool
 
 from .analytics import AnalyticsError, _json
@@ -25,8 +26,10 @@ from .datasets import _owner
 from .identity import AccountError, Principal, current_principal, identity_scope
 from .models import new_id, utc_now
 from .query_previews import QueryPreviews
+from .query_candidates import CandidateConfirmationRequired
+from .database_sources import Strict
 
-PENDING = ("queued", "running", "cancelling")
+PENDING = ("queued", "running", "cancelling", "awaiting_confirmation")
 TERMINAL = ("completed", "failed", "cancelled", "interrupted")
 MAX_OWNER_PENDING = 8
 # Finished work exists only in memory while clients collect its result.
@@ -36,6 +39,7 @@ MAX_RESULTS = 256
 # Reserve enough for a bounded request, sampled rows and terminal diagnostics.
 MAX_DOCUMENT_BYTES = 768 * 1024
 MAX_SAMPLE_BYTES = 256 * 1024
+CONFIRMATION_TTL_SECONDS = 15 * 60
 logger = logging.getLogger(__name__)
 
 
@@ -88,6 +92,9 @@ class JobControl:
         self.service._change(self.job["id"], update)
         self.sealed = True
 
+    def candidates(self, details):
+        self.service._change(self.job["id"], lambda job: job.update(candidate_check={**details, "confirmation": None}))
+
 
 class DatabaseJobs:
     def __init__(self, runtime):
@@ -97,6 +104,8 @@ class DatabaseJobs:
         self._stopping = False
         self._loop = None
         self._finished = OrderedDict()
+        # Private, bounded captured reads. Never persisted or published as snapshots.
+        self._continuations = {}
 
     def _prune_finished(self):
         now = time.monotonic()
@@ -175,7 +184,7 @@ class DatabaseJobs:
             return self.public(self._row(db, identifier))
 
     def list(self, *, source_id=None, kind=None, offset=0, limit=20):
-        clauses, values = ["owner_id=?", "status IN ('queued','running','cancelling')", "neo4j_visible(document)"], [_owner() or ""]
+        clauses, values = ["owner_id=?", "status IN ('queued','running','cancelling','awaiting_confirmation')", "neo4j_visible(document)"], [_owner() or ""]
         if source_id is not None:
             clauses.append("source_id=?"); values.append(source_id)
         if kind is not None:
@@ -246,7 +255,7 @@ class DatabaseJobs:
                     if existing["request_hash"] != request_hash:
                         raise AnalyticsError("This request key was already used for different work.", "idempotency_conflict", 409)
                     return self.public(json.loads(existing["document"]))
-            pending = db.execute("SELECT count(*),coalesce(sum(owner_id=?),0) FROM database_jobs WHERE status IN ('queued','running','cancelling')", (owner,)).fetchone()
+            pending = db.execute("SELECT count(*),coalesce(sum(owner_id=?),0) FROM database_jobs WHERE status IN ('queued','running','cancelling','awaiting_confirmation')", (owner,)).fetchone()
             if pending[0] >= self.runtime.settings.max_pending_jobs or pending[1] >= MAX_OWNER_PENDING:
                 raise AnalyticsError("Database job queue is full. Wait for a job to finish or cancel one.", "database_queue_full", 429)
             principal = current_principal.get()
@@ -267,15 +276,42 @@ class DatabaseJobs:
                 return
             if not job["cancellable"]:
                 raise AnalyticsError("This job is committing its result and can no longer be cancelled.", "database_committing", 409)
-            job["status"] = "cancelled" if job["status"] == "queued" else "cancelling"
+            job["status"] = "cancelled" if job["status"] in {"queued", "awaiting_confirmation"} else "cancelling"
             job["cancellable"] = False
             if job["status"] == "cancelled":
                 job["finished_at"] = utc_now().isoformat()
         job = self._change(identifier, update, owned=not administrator)
+        if job["status"] == "cancelled":
+            self._continuations.pop(identifier, None)
         control = self._controls.get(identifier)
         if control and job["status"] == "cancelling":
             control.cancelled.set()
         return self.public(job)
+
+    def confirm_candidates(self, identifier):
+        def update(job):
+            if job["status"] != "awaiting_confirmation":
+                raise AnalyticsError("This query is not waiting for confirmation.", "database_job_state", 409)
+            continuation = self._continuations.get(identifier)
+            if continuation is None or continuation[0] <= time.monotonic():
+                raise AnalyticsError("Captured rows have expired. Run the query again.", "candidate_confirmation_expired", 409)
+            self._check_source(job)
+            job["candidate_check"]["confirmation"] = {"confirmed": True, "confirmed_at": utc_now().isoformat(),
+                                                      "confirmed_by": _owner(), "job_id": identifier}
+            job.update(status="queued", progress={"stage": "queued", "completed": None, "total": None})
+        job = self._change(identifier, update, owned=True)
+        if self._loop and not self._loop.is_closed():
+            self._loop.call_soon_threadsafe(self._ready.set)
+        return self.public(job)
+
+    def _expire_confirmations(self):
+        with self.database._lock:
+            for identifier, (expires, _) in list(self._continuations.items()):
+                if expires <= time.monotonic():
+                    self._change(identifier, lambda job: job.update(status="interrupted", cancellable=False,
+                        finished_at=utc_now().isoformat(), error={"code": "candidate_confirmation_expired",
+                        "message": "Captured rows expired before model execution. Run the query again."}))
+                    self._continuations.pop(identifier, None)
 
     def retry(self, identifier, *, request_key=None):
         from .database_queries import CypherRequest
@@ -327,7 +363,7 @@ class DatabaseJobs:
             with self.database._connect() as db:
                 db.execute("BEGIN IMMEDIATE")
                 db.execute("DELETE FROM database_jobs WHERE status IN ('completed','failed','cancelled','interrupted')")
-                rows = db.execute("SELECT document,request_key,request_hash FROM database_jobs WHERE status IN ('running','cancelling')").fetchall()
+                rows = db.execute("SELECT document,request_key,request_hash FROM database_jobs WHERE status IN ('running','cancelling','awaiting_confirmation') OR json_extract(document, '$.candidate_check.confirmation.confirmed')=1").fetchall()
                 for row in rows:
                     job = json.loads(row[0])
                     job.update(status="interrupted", cancellable=False, finished_at=utc_now().isoformat(),
@@ -337,8 +373,10 @@ class DatabaseJobs:
                     recovered.append((job, (row[1], row[2])))
             for job, receipt in recovered:
                 self._remember_finished(job, receipt)
+            self._continuations.clear()
 
     def _claim(self):
+        self._expire_confirmations()
         with self.database._lock, self.database._connect() as db:
             self._prune_finished()
             db.execute("BEGIN IMMEDIATE")
@@ -412,6 +450,10 @@ class DatabaseJobs:
             job = await run_in_threadpool(self.get, identifier)
             if job["status"] == "completed":
                 return {**await run_in_threadpool(self.result, identifier), "job_id": identifier}
+            if job["status"] == "awaiting_confirmation":
+                raise AnalyticsError("Confirm the captured candidates before calling the model.",
+                                     "candidate_confirmation_required", 409,
+                                     details={"job_id": identifier, **job["candidate_check"]})
             if job["status"] in TERMINAL:
                 error = job.get("error") or {}
                 details = error.get("details")
@@ -433,7 +475,14 @@ class DatabaseJobs:
                 elif job["kind"] == "query":
                     from .database_queries import CypherRequest, run_query
 
-                    response = run_query(self.runtime, job["source_id"], CypherRequest.model_validate(job["query"]))
+                    confirmation = job.get("candidate_check", {}).get("confirmation")
+                    if confirmation:
+                        continuation = self._continuations.pop(job["id"], None)
+                        if continuation is None or continuation[0] <= time.monotonic():
+                            raise WorkStopped(interrupted=True)
+                        response = continuation[1](confirmation)
+                    else:
+                        response = run_query(self.runtime, job["source_id"], CypherRequest.model_validate(job["query"]))
                     result = self._query_result(response)
                 else:
                     from .database_sync import sync_source
@@ -446,6 +495,20 @@ class DatabaseJobs:
                     current.update(status="completed", result=result, cancellable=False, finished_at=utc_now().isoformat(),
                                    progress={"stage": "completed", "completed": None, "total": None})
                 self._change(job["id"], complete)
+        except CandidateConfirmationRequired as pending:
+            with self.database._lock:
+                details = {**pending.details, "confirmation": None}
+                def pause(current):
+                    if self._stopping or control.stopped.is_set() or control.cancelled.is_set() or current["status"] == "cancelling":
+                        current.update(status="interrupted" if self._stopping or control.stopped.is_set() else "cancelled",
+                                       cancellable=False, finished_at=utc_now().isoformat())
+                        return
+                    current.update(status="awaiting_confirmation", candidate_check=details,
+                        progress={"stage": "awaiting_confirmation", "completed": 0, "total": details["model_inputs"],
+                        "message": f"{details['candidate_rows']:,} candidates, about {details['estimated_requests']:,} model requests"})
+                paused = self._change(job["id"], pause)
+                if paused["status"] == "awaiting_confirmation":
+                    self._continuations[job["id"]] = (time.monotonic() + CONFIRMATION_TTL_SECONDS, pending.resume)
         except Exception as error:
             if isinstance(error, WorkStopped):
                 status = "interrupted" if error.interrupted else "cancelled"
@@ -479,7 +542,10 @@ class DatabaseJobs:
                                 control.stopped.set()
                             await run_in_threadpool(self._execute, job, control)
                     finally:
-                        self._controls.pop(job["id"], None)
+                        # A confirmed continuation may already have been claimed by
+                        # another worker. Do not remove that worker's cancel control.
+                        if self._controls.get(job["id"]) is control:
+                            self._controls.pop(job["id"], None)
                     continue
             except Exception:
                 # Keep the durable queue recoverable after a transient store error.
@@ -516,6 +582,11 @@ class DatabaseJobs:
         self._stopping = True
         for control in self._controls.values():
             control.stopped.set()
+        for identifier in list(self._continuations):
+            self._change(identifier, lambda job: job.update(status="interrupted", cancellable=False,
+                finished_at=utc_now().isoformat(), error={"code": "database_interrupted",
+                "message": "The server stopped while this query awaited confirmation. Run it again."}))
+        self._continuations.clear()
         self._ready.set()
         if self._workers:
             drain = asyncio.gather(*self._workers, return_exceptions=True)
@@ -562,3 +633,13 @@ def register_database_job_routes(router):
     @router.post("/database-jobs/{identifier}/retry", status_code=202)
     def retry(identifier: str, request: Request):
         return accepted(request.app.state.runtime.database_jobs.retry(identifier, request_key=request.headers.get("Idempotency-Key")))
+
+    @router.post("/database-jobs/{identifier}/confirm-candidates", status_code=202)
+    def confirm_candidates(identifier: str, body: CandidateConfirmation, request: Request):
+        if body.confirm is not True:
+            raise AnalyticsError("Explicit confirmation is required.", "candidate_confirmation_required", 422)
+        return accepted(request.app.state.runtime.database_jobs.confirm_candidates(identifier))
+
+
+class CandidateConfirmation(Strict):
+    confirm: StrictBool

@@ -113,6 +113,15 @@ jobs:
       - name: Verify native contracts with controlled providers
         run: |
           "$SEMANTIC_VENV/bin/python" tools/run_cpu_checks.py --build '${{ runner.temp }}/graphmine-semantic-cpu' --reports "$SEMANTIC_REPORTS" --suite semantic
+      - name: Install Chromium for semantic browser checks
+        run: '"$SEMANTIC_VENV/bin/python" -m playwright install --with-deps chromium'
+      - name: Verify candidate confirmation and retries in the browser
+        env:
+          PYTHONPATH: agent:agent/tests:.
+          GRAPHMINE_REQUIRE_BROWSER_TESTS: chromium
+        run: |
+          "$SEMANTIC_VENV/bin/python" -m pytest -q agent/browser_tests/test_query_confirmation_retry.py agent/tests/test_admin_manage_browser.py \
+            --junitxml "$SEMANTIC_REPORTS/semantic-browser.xml"
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

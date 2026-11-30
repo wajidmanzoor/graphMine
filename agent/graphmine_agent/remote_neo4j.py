@@ -381,7 +381,7 @@ class RemoteNeo4j:
                 with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=3) as db:
                     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='database_jobs'").fetchone():
                         continue
-                    if db.execute("SELECT 1 FROM database_jobs WHERE status IN ('queued','running','cancelling') LIMIT 1").fetchone():
+                    if db.execute("SELECT 1 FROM database_jobs WHERE status IN ('queued','running','cancelling','awaiting_confirmation') LIMIT 1").fetchone():
                         return True
             return False
         except sqlite3.Error:

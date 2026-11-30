@@ -561,6 +561,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       if (snapshot?.temporary) status.textContent += " This preview expires in 24 hours. Save it or use it in analysis to keep it.";
       if (response.row_sample_warning) status.textContent += " " + response.row_sample_warning;
       if (response.usage) status.textContent += ` Model: ${response.usage.http_requests || 0} HTTP requests · ${response.usage.completed_rows || 0} generated answers.`;
+      if (response.usage?.retry_requests) status.textContent += ` ${response.usage.retry_requests} retry requests for ${response.usage.retry_rows} inputs, included in the total.`;
       const previousLabel = nodeLabels.value, names = [...new Set(response.graph.vertices.flatMap(v => Object.keys(v.attributes || {})))].sort();
       nodeLabels.replaceChildren(node("option", {value: ""}, "Default labels"), ...names.map(name => node("option", {value: name}, name)));
       if (names.includes(previousLabel)) nodeLabels.value = previousLabel;

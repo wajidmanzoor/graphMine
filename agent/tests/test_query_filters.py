@@ -136,3 +136,88 @@ def test_configured_transaction_and_result_limits_reach_execution(workspace, sou
     a._properties['text'] = 'x' * 2000
     response = workspace.client.post('/api/database-sources/demo/queries', json={'statement': 'MATCH (n) RETURN n'})
     assert response.status_code == 422 and response.json()['error']['code'] == 'resource_limit'
+
+
+@pytest.mark.parametrize('threshold,confirmation', [(1, True), (2, False), (3, False)])
+def test_candidate_guard_counts_before_calls_and_resumes_exact_rows(workspace, source, monkeypatch, threshold, confirmation):
+    from test_database_jobs import submit, wait_job
+    from graphmine_agent import admin_settings
+    _, _, calls = prepare(workspace, source, monkeypatch, [[False, True]])
+    admin_settings.save(workspace.runtime, {'GRAPHMINE_QUERY_CANDIDATE_CONFIRMATION_ROWS': threshold}, keys=admin_settings.CAPACITY_KEYS, target='capacity')
+    job = submit(workspace, statement=QUERY, batch_size=1)
+    if confirmation:
+        waiting = wait_job(workspace.client, job['id'], 'awaiting_confirmation')
+        assert calls == [] and waiting['progress']['message'] == '2 candidates, about 2 model requests'
+        assert waiting['candidate_check']['model_inputs'] == 2
+        # A waiting query releases the source and worker; ordinary reads still run.
+        other = submit(workspace, key='ordinary', statement='MATCH (n) RETURN n')
+        wait_job(workspace.client, other['id'])
+        # A confirmation must never read Neo4j again, even if its data changed.
+        monkeypatch.setattr('graphmine_agent.database_queries.execute_query', lambda *a, **k: pytest.fail('read twice'))
+        endpoint = f"/api/database-jobs/{job['id']}/confirm-candidates"
+        for invalid in ({}, {'confirm': False}, {'confirm': 'true'}, {'confirm': 1}):
+            assert workspace.client.post(endpoint, json=invalid).status_code == 422
+            assert calls == []
+        assert workspace.client.post(endpoint, json={'confirm': True}).status_code == 202
+        assert workspace.client.post(endpoint, json={'confirm': True}).status_code == 409
+    wait_job(workspace.client, job['id'])
+    result = workspace.client.get(f"/api/database-jobs/{job['id']}/result").json()
+    details = result['dataset']['source']['candidate_check']
+    assert details['candidate_rows'] == details['model_inputs'] == details['estimated_requests'] == 2
+    assert details['threshold'] == threshold and details['confirmation_required'] == confirmation
+    assert bool(details['confirmation']) == confirmation
+    if confirmation:
+        assert details['confirmation']['confirmed'] and details['confirmation']['job_id'] == job['id']
+    assert len(calls) == 1 and result['row_count'] == 1
+
+
+@pytest.mark.parametrize('action', ['cancel', 'expire', 'restart'])
+def test_pending_candidates_never_call_model_after_discard(workspace, source, monkeypatch, action):
+    from test_database_jobs import submit, wait_job
+    from graphmine_agent.database_jobs import DatabaseJobs
+    workspace.runtime.settings = replace(workspace.runtime.settings, query_candidate_confirmation_rows=1)
+    _, _, calls = prepare(workspace, source, monkeypatch, [[True, True]])
+    service = workspace.runtime.database_jobs
+    job = submit(workspace, statement=QUERY)
+    wait_job(workspace.client, job['id'], 'awaiting_confirmation')
+    if action == 'cancel':
+        assert workspace.client.delete(f"/api/database-jobs/{job['id']}").json()['status'] == 'cancelled'
+    elif action == 'expire':
+        with service.database._lock:
+            service._continuations[job['id']] = (0, service._continuations[job['id']][1])
+            service._expire_confirmations()
+        wait_job(workspace.client, job['id'], 'interrupted')
+    else:
+        # A new process has durable metadata, but no captured read or permission to replay it.
+        recovered = DatabaseJobs(workspace.runtime)
+        recovered.recover()
+        assert recovered.get(job['id'])['status'] == 'interrupted'
+        service._continuations.clear()
+    assert workspace.client.post(f"/api/database-jobs/{job['id']}/confirm-candidates", json={'confirm': True}).status_code in {404, 409}
+    assert calls == [] and job['id'] not in service._continuations
+
+
+def test_synchronous_candidate_guard_requires_async_confirmation(workspace, source, monkeypatch):
+    workspace.runtime.settings = replace(workspace.runtime.settings, query_candidate_confirmation_rows=1)
+    _, _, calls = prepare(workspace, source, monkeypatch, [[True, True]])
+    response = workspace.client.post('/api/database-sources/demo/queries', json={'statement': QUERY})
+    assert response.status_code == 409, response.text
+    error = response.json()['error']
+    assert error['code'] == 'candidate_confirmation_required' and error['details']['candidate_rows'] == 2
+    assert 'database job' in error['message'] and calls == []
+
+
+def test_candidate_confirmation_is_owner_scoped(workspace, source, monkeypatch):
+    from types import SimpleNamespace
+    from graphmine_agent.database import RecordNotFound
+    from graphmine_agent.identity import identity_scope
+    from test_database_jobs import submit, wait_job
+    workspace.runtime.settings = replace(workspace.runtime.settings, query_candidate_confirmation_rows=1)
+    _, _, calls = prepare(workspace, source, monkeypatch, [[True, True]])
+    job = submit(workspace, statement=QUERY)
+    wait_job(workspace.client, job['id'], 'awaiting_confirmation')
+    with identity_scope(SimpleNamespace(user_id='another-owner')):
+        with pytest.raises(RecordNotFound):
+            workspace.runtime.database_jobs.confirm_candidates(job['id'])
+    assert calls == []
+    assert workspace.client.get(f"/api/database-jobs/{job['id']}").json()['status'] == 'awaiting_confirmation'
