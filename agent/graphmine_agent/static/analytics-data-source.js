@@ -84,8 +84,10 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     schemaBox.append(node("summary", {}, "Dataset schema"), schemaView);
     const queryHeading = node("div", {class: "source-section-heading"});
     const discardDraft = button("discard-query-draft", "Discard draft", "quiet"); discardDraft.disabled = true;
+    const loadStarter = button("load-starter-query", "Starter query", "quiet");
+    const starterHint = node("p", {id: "query-starter-description", class: "source-hint", hidden: true});
     const draftStatus = node("p", {id: "query-draft-status", class: "source-hint", role: "status"}, "Drafts are saved in this browser as you type.");
-    queryHeading.append(node("h2", {id: "data-query-heading"}, "Query"), discardDraft, node("span", {class: "source-badge"}, "Cypher"));
+    queryHeading.append(node("h2", {id: "data-query-heading"}, "Query"), loadStarter, discardDraft, node("span", {class: "source-badge"}, "Cypher"));
     const sharedMovies = button("query-shared-movies", "Example: users who rated the same movies", "quiet");
     sharedMovies.hidden = true;
     const editor = node("textarea", {id: "cypher-editor", class: "code-editor", rows: "8", spellcheck: "false", "aria-label": "Cypher query", "aria-describedby": "cypher-hint"});
@@ -139,7 +141,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     const sync = button("sync-database", "Refresh graph from tables", "quiet");
     const jobsBox = node("div");
     const importDescription = node("p", {id: "source-import-description", class: "source-hint", hidden: true});
-    work.append(queryHeading, queryScope, sharedMovies, editor, draftStatus, options, jobsBox);
+    work.append(queryHeading, queryScope, starterHint, sharedMovies, editor, draftStatus, options, jobsBox);
     work.append(importDescription);
     connectionPopup.append(sync, schemaBox);
     const previewPane = node("section", {class: "source-preview data-pane", id: "data-preview-pane", "data-heading": "data-preview-heading", tabindex: "0"});
@@ -266,6 +268,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       saveSnapshot.textContent = canSave ? saved?.response?.table ? "Save table to datasets" : "Save graph to datasets" : "Saved in datasets";
       discardPreview.disabled = value;
       discardDraft.disabled = value || !draftPresent;
+      loadStarter.disabled = value || unavailable;
       queryTools.setBusy(value);
       dataset.disabled = reloadDatasets.disabled = value;
       source.disabled = edit.disabled = value;
@@ -339,9 +342,9 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
         if (current === healthGeneration && dialog.isConnected) setBusy(false);
       }
     }
-    const defaultQuery = item => item?.entities?.length
-      ? `MATCH p = (a:${item.entities[0].label})-[r${item.relationships?.length ? ":" + item.relationships[0].label : ""}]->(b)\nRETURN p\nLIMIT 1000`
-      : "MATCH p = (a)-[r]->(b)\nRETURN p\nLIMIT 1000";
+    // Compatibility fallback for connections without starter metadata: each
+    // returned relationship contributes at most two of the 200 allowed nodes.
+    const defaultQuery = () => "MATCH p = (a)-[r]->(b)\nRETURN p\nLIMIT 100";
     const modelExample = () => "MATCH (n)\nWITH n LIMIT 10\nSET n.summary = llm('qwen', 'Summarize this record using only its properties: {{properties(n)}} {summary STRING}')\nRETURN n";
     const annotationExample = node("button", {type: "button", class: "quiet", id: "query-model-example"}, "Model annotation example");
     sidebar.append(annotationExample);
@@ -356,13 +359,22 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       const draft = useSaved && draftContext ? drafts.get(source.value, dataset.value) : null;
       const sameInput = provenance?.database_source?.id === source.value && (provenance?.database_dataset?.id || "default") === dataset.value;
       editor.value = draft?.query ?? (sameInput ? provenance.query : null) ?? (selected?.default_query || defaultQuery(sources.find(s => s.id === source.value)));
-      parameters.value = draft?.parameters ?? W.stringify(sameInput ? provenance.parameters || {} : {}, true);
-      direction.value = draft?.direction ?? (sameInput && currentFile?.metadata?.directed === false ? "undirected" : "directed");
-      projection.value = draft?.projection ?? (sameInput ? provenance.projection : null) ?? "elements";
+      parameters.value = draft?.parameters ?? W.stringify(sameInput ? provenance.parameters || {} : selected?.default_parameters || {}, true);
+      direction.value = draft?.direction ?? (sameInput ? currentFile?.metadata?.directed === false ? "undirected" : "directed" : selected?.default_direction || "undirected");
+      projection.value = draft?.projection ?? (sameInput ? provenance.projection : null) ?? selected?.default_projection ?? "elements";
       draftDirty = false; draftPresent = Boolean(draft);
       draftStatus.textContent = draft ? draft.persisted ? "Draft restored from this browser." : "Draft restored for this tab only. Browser storage is unavailable or full." : "Drafts are saved in this browser as you type.";
       if (draftContext) drafts.select(source.value, dataset.value);
     }
+    loadStarter.onclick = () => {
+      const selected = datasets.find(d => d.id === dataset.value);
+      if (busy || selected?.status !== "ready") return;
+      editor.value = selected.default_query || defaultQuery();
+      parameters.value = W.stringify(selected.default_parameters || {}, true);
+      direction.value = selected.default_direction || "undirected";
+      projection.value = selected.default_projection || "elements";
+      describeProjection(); invalidate(); queryTools.sync();
+    };
     discardDraft.onclick = () => {
       if (!draftContext || busy) return;
       const discarded = drafts.discard(draftContext.source, draftContext.dataset);
@@ -373,6 +385,8 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     function describeDataset(preserve = false) {
       resetPreview(); workspaceTools.contextChanged(); benchmarks?.destroy();
       const selected = datasets.find(d => d.id === dataset.value);
+      starterHint.textContent = selected?.starter_description ? `Starter: ${selected.starter_description}` : "";
+      starterHint.hidden = !starterHint.textContent;
       queryScope.textContent = selected?.status === "ready" ? "" : "Choose a ready dataset to run a query.";
       queryScope.hidden = !queryScope.textContent;
       schemaView.replaceChildren();

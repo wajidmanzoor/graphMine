@@ -7,6 +7,7 @@ from .analytics import AnalyticsError
 from .benchmark_datasets import describe
 from .database import RecordNotFound
 from .database_sources import get_source
+from .dataset_starters import starter_defaults
 from .neo4j_registry import ready_datasets
 
 
@@ -24,10 +25,9 @@ def default_dataset(source):
              "labels": [m.label], "columns": [{"name": c, "type": ""} for c in m.attributes]}
             for m in source.entities + source.relationships
         ],
-        "default_query": ("MATCH p = (a:" + source.entities[0].label + ")-[r"
-                          + (":" + source.relationships[0].label if source.relationships else "")
-                          + "]->(b) RETURN p LIMIT 1000") if source.entities
-                         else "MATCH p = (a)-[r]->(b) RETURN p LIMIT 1000",
+        **starter_defaults(source.neo4j_database if source.backend_id == "iu-remote" else None,
+                           label=source.entities[0].label if source.entities else None,
+                           relationship=source.relationships[0].label if source.relationships else None),
     }
 
 
@@ -39,6 +39,7 @@ def datasets(settings, source):
     for entry in ready_datasets(settings):
         if entry["id"] != identifier:
             continue
+        entry.update(starter_defaults(identifier))
         if settings.benchmark_datasets_root:
             try:
                 published = describe(settings, identifier)
