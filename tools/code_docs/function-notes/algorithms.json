@@ -1536,15 +1536,15 @@
     },
     "returns": "No value; throws on invalid execution options, input size, or an unavailable implementation.",
     "details": [
-      "Admits one nonnegative device ordinal, timeout up to 86400 seconds, at most one million vertices and ten million canonical edges."
+      "Admits one nonnegative device ordinal, at most one million vertices and ten million canonical edges. A zero worker timeout means unlimited execution."
     ]
   },
   "namespacegraphmine_1_1anonymous__namespace_02repaired__algorithms_8cpp_03_1ab89ea931b87a156c8a656f076161dc5a": {
-    "summary": "Read a bounded adapter result file into memory.",
+    "summary": "Read an adapter result file into memory.",
     "parameters": {
-      "path": "Result file to read; maximum admitted size is 64 MiB."
+      "path": "Result file to read."
     },
-    "returns": "File contents; missing, oversized, or unreadable output fails result certification.",
+    "returns": "File contents; missing or unreadable output fails result certification.",
     "details": []
   },
   "namespacegraphmine_1_1anonymous__namespace_02repaired__algorithms_8cpp_03_1ac826320c19fee101d7ef2a77364393a2": {
@@ -1711,7 +1711,7 @@
     },
     "returns": "No value; throws when execution limits are invalid or expansion support is not built.",
     "details": [
-      "Admits one nonnegative device ordinal, timeout at most 86400 seconds, one million vertices, and ten million canonical edges."
+      "Admits one nonnegative device ordinal, at most one million vertices and ten million canonical edges. A zero worker timeout means unlimited execution."
     ]
   },
   "namespacegraphmine_1_1anonymous__namespace_02validated__expansion_8cpp_03_1a470916c75163c838727c10c3d7c67023": {
@@ -1935,7 +1935,7 @@
       "Drops loops, charges view construction to Work, and records graph-view normalization provenance. Nonnegative-weight and sum-overflow errors are translated to invalid input."
     ]
   },
-  "namespacegraphmine_1_1runtime_1ab8f6ae4da39fba530f15ea0df551ed4d": {
+  "namespacegraphmine_1_1runtime_1a022bb59f9464d27d37d2edb9b5f1caff": {
     "summary": "Check problem-specific semantic restrictions before choosing a GPU implementation.",
     "parameters": {
       "problem": "Runtime problem identifier.",
@@ -1947,7 +1947,7 @@
       "Checks include weighted betweenness, link-prediction metric, personalized-PageRank dangling policy, and shortest-path arithmetic bounds. An empty result is not full input validation."
     ]
   },
-  "namespacegraphmine_1_1runtime_1aea1ba4d15a146c109c507ce9245ed953": {
+  "namespacegraphmine_1_1runtime_1a0762369b2bec4536d84bef8979c6fbbe": {
     "summary": "Check a concrete algorithm adapter's admitted input and arithmetic domain.",
     "parameters": {
       "problem": "Runtime problem identifier.",

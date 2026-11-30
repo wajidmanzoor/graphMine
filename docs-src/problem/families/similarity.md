@@ -1,18 +1,18 @@
 # Similarity & comparison
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 How alike are two vertices or two graphs, or which link is missing? Compare network neighborhoods, score possible missing links, or compare and align graphs through edit distance, common subgraphs or vertex correspondences.
 
 **Start with this question:** How alike are two vertices or two graphs, or which link is missing?
 
-[Explore these operations](../explorer.md#family/similarity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/similarity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [SimRank and General Vertex-to-Vertex Structural Similarity](#simrank_vertex_similarity)
 - [Link Prediction](#link_prediction)
@@ -37,9 +37,9 @@ Distinct vertices use the recursive neighbor similarity; self-similarity and emp
 
 **Required outputs:** `similarity_scores`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp` | — | Numerical |
 
@@ -47,20 +47,20 @@ Distinct vertices use the recursive neighbor similarity; self-similarity and emp
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run simrank INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/simrank_vertex_similarity) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/simrank_vertex_similarity) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/29_simrank_vertex_similarity/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [ClipSim: A GPU-friendly Parallel Framework for Single-Source SimRank with Accuracy Guarantee](https://dl.acm.org/doi/10.1145/3588707). ACM Transactions on Database Systems, 2023.
 
@@ -82,30 +82,30 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 **Required outputs:** `ranked_predictions`, `evaluated_candidate_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp` | `libcugraph` | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp` | — | Numerical |
 
 **`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run link-prediction INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/link_prediction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/link_prediction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/19_link_prediction/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - cuGraph Cosine neighborhood link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Jaccard link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
@@ -130,9 +130,9 @@ tau is a sequence of edits. Maximum-common-subgraph mode instead maximizes the s
 
 **Required outputs:** `task_result`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp` | — | Exact |
 | [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp` | — | Exact |
@@ -143,20 +143,20 @@ tau is a sequence of edits. Maximum-common-subgraph mode instead maximizes the s
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-edit-distance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_edit_distance_mcs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_edit_distance_mcs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/24_graph_edit_distance_mcs/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [A GPU Based Maximum Common Subgraph Algorithm for Drug Discovery Applications](https://people.cse.nitc.ac.in/sites/default/files/jayaraj/files/ipdps_online_paper.pdf). IEEE (Chicago), 2016. Author-hosted proceedings version; replaces an unavailable older PDF link. Checked November 19, 2026.
 - [Efficient Accelerated Graph Edit Distance Computation on GPU](https://arxiv.org/abs/2605.00830). ICCS 2026, 2026 · [Author code](https://gitlab.jsc.fz-juelich.de/dabah2/fast-ged.git).
@@ -179,9 +179,9 @@ M is an admissible vertex mapping; its cardinality, injectivity, weights, and ob
 
 **Required outputs:** `vertex_mapping`, `objective_value`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`network-alignment`](../explorer.md#problem/network_alignment) | `cpp` | — | Exact |
 
@@ -189,20 +189,20 @@ M is an admissible vertex mapping; its cardinality, injectivity, weights, and ob
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run network-alignment INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/network_alignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/network_alignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/25_network_alignment/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Graphics processing unit-based alignment of protein interaction networks](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687428/). IET Systems Biology, 2015. The originally recorded author code site is unavailable. The paper remains available. Checked November 19, 2026.
 - [cuAlign: Scalable Network Alignment on GPU Accelerators](https://www.pnnl.gov/publications/cualign-scalable-network-alignment-gpu-accelerators). IA^3 2023 (SC23 workshop), 2023.

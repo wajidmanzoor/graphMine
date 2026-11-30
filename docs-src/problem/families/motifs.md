@@ -1,18 +1,18 @@
 # Counting motifs
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? Count or list the supported shapes, including updates to triangle counts and ordered temporal events. Bipartite and temporal input requirements determine eligibility, not separate families.
 
 **Start with this question:** How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there?
 
-[Explore these operations](../explorer.md#family/motifs) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/motifs) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Triangle Counting and Listing](#triangle_counting_listing)
 - [Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs](#butterfly_counting_bipartite)
@@ -38,12 +38,12 @@ Each unordered triple is counted once after the contract's normalization.
 
 **Required outputs:** `global_triangle_count`, `instances_complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `tot`, `wetric` | Exact |
+| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
@@ -51,20 +51,20 @@ Each unordered triple is counted once after the contract's normalization.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run dynamic-triangle-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/triangle_counting_listing) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/triangle_counting_listing) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/10_triangle_counting_listing/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
@@ -92,30 +92,30 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 **Required outputs:** `butterfly_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp` | `graphminer`, `gamma-butterfly` | Exact |
+| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp` | — | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run butterfly-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/butterfly_counting_bipartite) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/butterfly_counting_bipartite) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/23_butterfly_counting_bipartite/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
@@ -140,9 +140,9 @@ H is a connected induced graphlet; each vertex subset is counted once by its iso
 
 **Required outputs:** `count_by_graphlet`, `graphlet_dictionary`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp` | — | Exact |
 
@@ -150,20 +150,20 @@ H is a connected induced graphlet; each vertex subset is counted once by its iso
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graphlet-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graphlet_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graphlet_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/12_graphlet_counting/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
@@ -187,30 +187,30 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 **Required outputs:** `count_by_motif`, `instances_complete_by_motif`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp` | `graphminer`, `graphset`, `dumato` | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp` | — | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run motif-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_motif_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_motif_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/11_graph_motif_counting/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
@@ -234,30 +234,30 @@ An occurrence must match the declared event pattern and its time window; profile
 
 **Required outputs:** `occurrence_count`, `instances_complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp` | `everest`, `mayura` | Exact |
+| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp` | — | Exact |
 
 **`temporal-motifs`** — Exact native structural matching and injective event assignments. Rational UTC timestamps, acyclic partial order, inclusive duration limit, optional temporal inducedness and typed predicates. Event tuples in query-edge input order identify occurrences. Counts and vertex participation remain complete when instance lists are capped.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run temporal-motifs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/temporal_motif_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/temporal_motif_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/15_temporal_motif_mining/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Everest: GPU-Accelerated System for Mining Temporal Motifs](https://www.vldb.org/pvldb/vol17/p162-yuan.pdf). PVLDB, 2024 · [Author code](https://github.com/yichao-yuan-99/Everest).
 - [Mayura: Exploiting Similarities in Motifs for Temporal Co-Mining](https://arxiv.org/abs/2507.14813). PVLDB, 2025 · [Author code](https://github.com/singam-sanjay/Mayura).

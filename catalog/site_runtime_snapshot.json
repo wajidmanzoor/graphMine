@@ -5,8 +5,8 @@
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
     "library/cmake/RepairedAlgorithms.cmake": "c59a1e6a0285682d87034223fc74839aec99b03838ea35c6abf3d7ae27b4144a",
     "library/cmake/ValidatedExpansion.cmake": "c8a4df295b70551361e0b19e62d12c036171afd5ff4a7d1b52da8c37c9372466",
-    "library/include/graphmine/backend.hpp": "17b312f520a4248d54a3d8538ea682c645d31b0e5457eab13df9149266a71f0f",
-    "library/include/graphmine/execution.hpp": "1dc47c6bc045d329664064e9765cc4251c86780c10fb9110811411135dbbeca7",
+    "library/include/graphmine/backend.hpp": "2c9b7975b78361f5fbdea04284e424199577d7b3b955686cb32385ac1984e79e",
+    "library/include/graphmine/execution.hpp": "e85b64effcd1c57749e1d4db01fed604bc8b95e7d9209da8c2fd556493653dbb",
     "library/include/graphmine/graph.hpp": "a9eb474f43a1bd02ba9929e8d17a661348d7d343057a1a36893504a6c76c42e9",
     "library/include/graphmine/problems/betweenness_centrality.hpp": "2928c42754ab452e9fe95c1186bb7cacefdb91b8cafdabffad88bcc12c3e1c08",
     "library/include/graphmine/problems/community_detection.hpp": "e3b3870dbc7f6425707394fa999c9e607b8b9f3c3fdb4c1580ec7b6ef81f06c6",
@@ -22,28 +22,28 @@
     "library/include/graphmine/problems/subgraph_isomorphism.hpp": "f46ba2781773abbb1357ae5ec5018d30c433d8acd413b0a5427ac54e084f47d7",
     "library/include/graphmine/problems/temporal_motif_mining.hpp": "51faddac960723194590693ac267e9c17d3638a0e3ed573a920eebaa61a7a940",
     "library/include/graphmine/problems/triangle_counting.hpp": "acfe8e467560ec7ed9826fa9221ac2d2bfac70e7d86fe606b6509b79af8a28da",
-    "library/include/graphmine/problems/validated_expansion.hpp": "91b29cbbeb9e10d6f2e6aa2aed2bebd61bd417850928567372071053528f67e8",
+    "library/include/graphmine/problems/validated_expansion.hpp": "457619d8aceba12ba4aa0b7308a18441defad03da6c4c4083152f85024079597",
     "library/include/graphmine/runtime.hpp": "63febdb063f65c6479b5e86ab040c538e8e85212252a6a1931cb66960fb19d30",
     "library/include/graphmine/runtime_c.h": "228af698dd32fe186ecb8a12570b4f69bc494f73d6976cb4ef2c616e4b27acd7",
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
-    "library/include/graphmine/views.hpp": "4305a560cd9f755bf4bd78fd187f1ab7c5148bf51df93a17c3f24880fa363b7d",
+    "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "2df0665e21b1f7cd8c7dffabfcf71cf1fab0d5454288b14cd0235fe0893c9610",
-    "library/manifests/graphmine_manifest.json": "b78fb5c2467ca703e39812b260a88d9c3f602f89787b762d4873e17f9626fdc3",
+    "library/manifests/graphmine_catalog.json": "4a2e6ff7d8cfc4f76ecff823b2cd4ab57e2f6d77de62fc59854b037203488738",
+    "library/manifests/graphmine_manifest.json": "45b7a51848c2a8ece294c5878181f2aa7cdfb6c2e66e35a311e5bc56d1736175",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
-    "library/manifests/problems.json": "b82afc27a60ef636e0fc8b5c2d65e8fe0aae3065e646a5340e034bef90d873f4",
-    "library/runtime/CMakeLists.txt": "f7aee5495c6efc24c44423363f355de3c085693c40d28dd32a8dcf8332273220",
+    "library/manifests/problems.json": "5721f34c4ac91640c6d0ce5b66e11d3cf39752521f4f9bc9d5bd71cbf927ff1f",
+    "library/runtime/CMakeLists.txt": "a9595275ed45d8cd6abb5073b1145f70d678e74be60bf68cdc5549f0d4467268",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
     "library/runtime/catalog_data.hpp.in": "fb9eb8c88294e4a4181e95ab57b1da65d2703fd31671d7914bdc6edf03dd9db3",
-    "library/runtime/cli.cpp": "57545e992d8f037dd909980735871051dbe8473cb45b7c924ed508a158e95f6f",
+    "library/runtime/cli.cpp": "25e6645dd8020a96b6642254060c6f212d3847330154091902a7e718454c982a",
     "library/runtime/comparison_input.hpp": "62fcd7d4312c48a7b80a4ad2e959e01cd1c6cc530d5ce462a71e1589c31cb107",
     "library/runtime/cuda_device.cpp": "8ab5c98ab2210ca5547d4a5c768170742dd84ec0a249ef532408220e4d7f036c",
     "library/runtime/cugraph.cpp": "5a61b4991908d6b183bd92e166a82b9b6988d6e6a45ece2331fb9a5574f281db",
-    "library/runtime/cugraph_cpp.cpp": "fd3023ea4667a1c60e376df4516f06a546e773ca4206fdb61dca2af6970ad50b",
+    "library/runtime/cugraph_cpp.cpp": "5239a25947c37c29ba2dd69a8bfacbd8311ac6f95f3e710b29aa8a8eba4e822d",
     "library/runtime/cugraph_cpp_stub.cpp": "93edf3c7e7bbff5cce63625dc9dac6c271dec85b4a9b6e9a7810f3580319810d",
-    "library/runtime/cugraph_reference.cpp": "3fbe5f9d1e419b9a3406dcca356e408c6ecaf063f3e6248c6ac58e114f6241f5",
+    "library/runtime/cugraph_reference.cpp": "ceffab9c27f164091a355a2bd3b4dd9d7cb92f4e14f6a226f7db620d61d02e29",
     "library/runtime/device_stub.cpp": "f6c338645e64d3e255365fd8a0cc845684985e11ed3332bfea62a62ec8c28730",
     "library/runtime/dynamic_input.hpp": "f66e64cf6b3a7bc520454334603923a3ccc75a68331dfd5938f08463d137b927",
     "library/runtime/edge_set_input.hpp": "1295f7b9e4202a34510d1af62235ac5b1608c9005d75c2f8fb7b6227a755836b",
@@ -53,41 +53,41 @@
     "library/runtime/exact_number.hpp": "e1f2c0a85c661256c8c7747406a31aac0e6683948b95e9d3245cacf1fa3a5edb",
     "library/runtime/families/alignment.cpp": "065133d315c2c6472d860b0c05c33e41555d6f3ce404aab56ae628ec1149a761",
     "library/runtime/families/anomalies.cpp": "b529cfc65aeb8da2842274ae602d14fd54eed9e1827759a04401bb55ad35b96f",
-    "library/runtime/families/bipartite.cpp": "5ba10d0db4627c049ee8a2885fc770f5f152922ac0f2da56edd7344e9ce5f7aa",
+    "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
     "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
     "library/runtime/families/centrality_measures.cpp": "01a88ec59720a1a872ca4fabec31596ac7e7bca96e2b3ba289b9cfd52d991253",
     "library/runtime/families/cliques.cpp": "78f76b98ec141b56a0ca72cd06ac3c7b6ffa13db723298e651f387d490cbbe66",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "cd147030a6b373bc2ce8b8ac99dbff9ec1eca94ee95bc9519119a6d99a76f907",
-    "library/runtime/families/comparison.cpp": "393577e4961dbc975643a665735b599d2e838427f72ece188de853d078365a8c",
+    "library/runtime/families/common.cpp": "2739bd25393c87f50e043e0189e8a5dba5ed5aacc496d94da40d8f35052d6627",
+    "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
     "library/runtime/families/construction.cpp": "bbac975e6863b2efaeee90cf28d6c3fa184e9a254788edba33a70bff84062e33",
     "library/runtime/families/density.cpp": "c0ea9b59eb2829e1151d39c4bddd451ac82fe2b40eea7cf4b106bb30fe7f3e0b",
-    "library/runtime/families/embeddings.cpp": "e2b4dc8ffb6053da3acc69761dbf4f9b3d9bca7c00539a8ea267403226949e0e",
+    "library/runtime/families/embeddings.cpp": "8a1521409b6e971388b335ad21b1f8aaf7c29df665e32104148237c496f69a87",
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "0966c23345f7d2e06acab3694aec55e45ae07c57de23e310a614f344e32813aa",
-    "library/runtime/families/flow.cpp": "ff3ff2c7bac5f2933dfe1e82a17417b6a658584875c09b10b5c2882fe60178c6",
+    "library/runtime/families/flow.cpp": "3189b9094cb342364c763185cdb63e10a68807ee09d33a0d3d0bd789376e732f",
     "library/runtime/families/frequent_patterns.cpp": "c36f65157c26410b8e39319fada39ace7907215196f84c748e47f8f83ff9f461",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
-    "library/runtime/families/influence.cpp": "984bcd6094b0f9ada0f1916c3bbb1d93c9424b43d2e7c50673158d1df5947ed0",
-    "library/runtime/families/layout.cpp": "253d2313a70bee0462077e935bd2a2b448a6a9df2e41f2066cbc4ef0317422f0",
+    "library/runtime/families/influence.cpp": "7e963fae699a5d8d320bdc05a64675d61dd891cf1f75e49345d339769778e780",
+    "library/runtime/families/layout.cpp": "cb3d86d1d6725790becd5a4a7eb5d4226da3576825c95ea7a00b46ef533742d9",
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
-    "library/runtime/families/matching.cpp": "d3d3c7ef03bc448a608f5eed683d9102f7d810361a9d7685905a3e994d34cfce",
-    "library/runtime/families/null_models.cpp": "8015ba127481b9ca0cd3e12b0c3324350fde3105dc434e473afa890bff47cdcc",
+    "library/runtime/families/matching.cpp": "2efaa3dd664bbb9e12abb4459ae61ee526aa406b4c1ebaafb7c2731aabcb71dd",
+    "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
     "library/runtime/families/partitioning.cpp": "4ff99296a47f4f2032c18ae12d4234dc089b9239ddb060445fe70b7ed320c036",
-    "library/runtime/families/path_profiles.cpp": "b58f4bbdade6cf042f12f84a807c9cf6af9e3a3c5d78c5d93a0607768da539ec",
+    "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "8d52ec6af84ed17d7282ba1b6919f8f6d1ec501c96f1a5c79612b38e855ed530",
     "library/runtime/families/patterns.cpp": "35a87051270bd3df32a03176c66981f53ac0e4b4a37e76f3dbb639b9676c6628",
     "library/runtime/families/queries.cpp": "b2f250b94834770aa81153c210cee5d4b6d44b45492adc1a42721672154d2e25",
     "library/runtime/families/reachability.cpp": "90ba7c2b0ad818b82e320b90105286067db48278d142062dbfa579e21c84e399",
-    "library/runtime/families/sampling.cpp": "926c981489c3c6dac27f0d50943acb51bd2ef07ee1b5bf0a2a7e28a3ad555a40",
+    "library/runtime/families/sampling.cpp": "f04b0d4b3e09f33919a48e2afd494915f9559b3af8ec3f056d25a11cae9407f4",
     "library/runtime/families/similarity.cpp": "35a9c5dce78f96e43b3d16118533ddf76d6cb6c652bf96400bd93f92f99a70fb",
     "library/runtime/families/simrank.cpp": "816c915acc474ce9f995bfa2f9c64fb36c83f1719dee10099f747d35d9367548",
     "library/runtime/families/sparsification.cpp": "6f199f6514de2b1d16c33783584f1de590781e79b76b7de94f27b9b8020a7cf8",
     "library/runtime/families/spectral.cpp": "977f2dab5b52c0d654dd4c4ffefc12904cc004577b4837f030d4e908c8b3e5d7",
-    "library/runtime/families/steiner.cpp": "433effd0fa87e258243bbade4783dfec16ee9fc5a00928c05e9f63eb63b3f2f8",
+    "library/runtime/families/steiner.cpp": "763484d9a63db83aee93730aad383749fb8799b47b73f15bb60c775b2f1487b2",
     "library/runtime/families/structure.cpp": "256b866a202e5447eecd2515a09d8f0b6d5974b79f010b781d5b265c9cce044e",
     "library/runtime/families/subgraphs.cpp": "60b5f69d804844b4871017e79eeab34dd10a4fea2918d6b05b7aa596579dd325",
     "library/runtime/families/supervised_learning.cpp": "4a1d0d7f723b6c6480cc93688278610296673a505154cba3575bca2d68eb37c2",
@@ -95,7 +95,7 @@
     "library/runtime/families/topology.cpp": "e9cb2f3c9c3b94da2bddf34315a855b450bf473bd71cec36f0dc3f961612fc51",
     "library/runtime/families/traversal.cpp": "1d6eb5f7f648330f460f3af789bf1bbed88e8cf7e13151fa431819ba7d74f678",
     "library/runtime/families/weighted_paths.cpp": "84715b20ff920b083b2eba1901c7c75a6fe442487b105af61035ecd9378aff10",
-    "library/runtime/family_util.hpp": "04d018bb6998922d25b67d4898041b0bd3836a6b0f19f4d2a11df6f5454b27e4",
+    "library/runtime/family_util.hpp": "53899537744e6f9994e1f0fd281648c384c6011841ff924c1202c3c85313d3b3",
     "library/runtime/feature_input.hpp": "6ce324114bc957c9de8d0b39a65452860f64e98288bc6da3ab2598fb7bafc663",
     "library/runtime/filtration_input.hpp": "144c926681e0f548d111e66cd3eabb8b0d5fdf8c0ef8cd5751b8bf68334c9372",
     "library/runtime/flow_input.hpp": "c06e0ea5b10dfc764d208224d0eb5f099ed57f335dcfcba37595b7e2dc2d8570",
@@ -106,32 +106,32 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "f56a619754af46d4f4586bdf6aa3c4aa41958e336c24af690737f075e0ad747f",
-    "library/runtime/io/cudf_csv.cpp": "f64cc8f9ae59e0d96c3ee9471cb4d0935a852958aabdc33e52c5329a8e80e570",
+    "library/runtime/internal.hpp": "3d8f44ebb4d5142c3fe6592d26f82084360b416ccac7240ec8556707133237f9",
+    "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
-    "library/runtime/io/table_projection.cpp": "9ac2999bf935fbdffe647b13ec750b984556f1ddf412250690d5e59efd03121d",
+    "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
     "library/runtime/io_stub.cpp": "c8a116e6966ee916f736bb38ab22a8f5f4ca983a86808108e80f89cff68793cc",
-    "library/runtime/json_graph.cpp": "079c6097b9d750eeb9d8d61c91322d31682d278b235fa741ea58bcdc21c3cd5d",
+    "library/runtime/json_graph.cpp": "2201729c3efed10a862b2b5ec4a081392c71d46c2306874215a106775315ed11",
     "library/runtime/json_input.cpp": "17966b5c6f86043090c7638fa60b4593c5276f2511eab7c02eefb535c344d8ba",
     "library/runtime/learning.cpp": "993b0ca85d99752469ba82472d207af5fca5e32016b7a013d0b524b5de5bb427",
     "library/runtime/learning.hpp": "006cce67344870986e0b876d83d3ad7d5c75af3b3df01b71c8cb7c477df03882",
     "library/runtime/matching_input.hpp": "13aa5b2d22c4317b71006237949dfbb13d7fbdffc73967fc00fcd25e349c2c7c",
     "library/runtime/native_random.hpp": "31154c1bbaef466c738a046f0760a91c66fafceb57ed9008a899623f7560bbfb",
     "library/runtime/native_time.hpp": "2d4cebcc2f2f52f0346394982e0d5f361c96035e7d8e86d58ae167d782408373",
-    "library/runtime/numeric.cpp": "60c4cf89ff372364a4fc9f4197ea9db43749faf539ed4bf8c6da4c6d8f6f7a4a",
-    "library/runtime/numeric.hpp": "aaab8a343f6e9407dc680264d3c285a637774f326ef693d742c571e6f83da23b",
-    "library/runtime/original_extensions.cpp": "99f5b1a43fa57d27aa4d8cb9c2e14993f14c343c33b46da6d18d7d07bb6b7436",
-    "library/runtime/original_mining.cpp": "9e95d9f48f15571b115ee25295a76028febee4b4f26cddd767451986481bf05b",
-    "library/runtime/original_optimization.cpp": "7b830ef37b8fc06efd45ef0287f8f49656031f755d5dafbf930ad2a28da5b2d6",
+    "library/runtime/numeric.cpp": "b78d664ad51c30aeef37bed188997d047ecfe9fd71459a87861c7290afd6ec84",
+    "library/runtime/numeric.hpp": "bad755c4b89c7e2a5a2506d9fc56c9904a39181f309551bdfbe95559b9240b94",
+    "library/runtime/original_extensions.cpp": "3f1235322978e9b85eb21926b1529efc390de79016cf521f376685fc5d04cfe8",
+    "library/runtime/original_mining.cpp": "e3f90d268255c74b7da710bbd37012ad1662f0533272b1631a5e31f1a2e0a591",
+    "library/runtime/original_optimization.cpp": "bc70587fbf7cf80a457a70333a9e3a8ca33507b8a7c295ed3feb617a24bdac7d",
     "library/runtime/path_input.hpp": "eaa036ce25c25886ed24fc5e70aea2af86b9dfaf183e6b2cc59e53370cae072f",
     "library/runtime/pattern_match.cpp": "7ffca02435c5d56f2465fbe753c12175c95741c107575e942fc7bf97f5cbc115",
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
-    "library/runtime/record_query.cpp": "8b08ffdd8d8eda923b676b4faedbd9fd5a71c63df57ae65dd590564a039d8d61",
+    "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "94f035cf4fb638db7ddf1df6bc5f33f3e82a6455d0a36b3fb092fd0422d86343",
+    "library/runtime/registry.cpp": "512aec20b96421cd9d935257c09a72a716c0077404d48abcd320129778cb284b",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
-    "library/runtime/runtime.cpp": "a90b678b286f85dafc71a79ec33e9f2a4a9ab9b931d830f11623e430e74f18ba",
+    "library/runtime/runtime.cpp": "6993d4a4ed69999deb79139d09ff8d8f710172afbbbc4a78a773feeb07f9d94d",
     "library/runtime/sampling_input.hpp": "e7bf3c6c4ec5445f05b44d9cf022f8d4515fef5a5314e7f672f42685f7860e32",
     "library/runtime/signed_input.hpp": "f5ffa1c95db572f1f9426d19088e9861ea447497d78e9451e2a714db6b680c9f",
     "library/runtime/sparsification_input.hpp": "dfd5c8cdaa2094fac70c617daf9bcfa4faed7fc95366fb4de2f520880e2e10ab",
@@ -139,33 +139,33 @@
     "library/runtime/structure_input.hpp": "465192b6b93d3750cd692c62a8e79b15d96a7c9415a989c01dfe3ce621eb7851",
     "library/runtime/structured_input.hpp": "5c90a786d62279099441bf1a671d9b5e734625647fdbe304b52d8f535afdcc4a",
     "library/runtime/temporal_motif_input.hpp": "c7fc374bbe14948861f448f9e60c89207157c7adb804c86159823df23b004a5a",
-    "library/runtime/tests/centrality_test.cpp": "dbd779847f09de5caacfc0d6566d0461d4c5b9a46e073b2da0c94d38dfbe28e8",
+    "library/runtime/tests/centrality_test.cpp": "f1676ef107d833a7e24d887a17b74c652385eda21ab2046fc924fdd720226def",
     "library/runtime/tests/core_view_test.cpp": "577be545f2c042f5358e6e1e6776bc1ea2d6a5c09fddbd9b35dac47866d20fe4",
-    "library/runtime/tests/cpu_views_golden.cpp": "df913e2fe3c139cd26877a753d257484cb7569b661518e11b0f9a7ff8e774d3e",
-    "library/runtime/tests/flow_test.cpp": "2c1bfedc39d7ce7b86e463e324f25cb2f17319d73ef37690511446a8d44e7723",
-    "library/runtime/tests/legacy_normalizers.hpp": "376df869dc9a3e8ed658cfd17b770790d3121a8d2091b013f468b4e55013a383",
-    "library/runtime/tests/matching_test.cpp": "fdfd12da90171bd46c39a3ffb711c465f524e253262e160e90b77962ce8d3098",
-    "library/runtime/tests/mining_test.cpp": "84624e66d04366b468e65d4aa70547a4a41dac34837bffb91590c4f01041c8e9",
+    "library/runtime/tests/cpu_views_golden.cpp": "b7121257321458a5180cbdb6ef110b853d670b2e6113e1a2b0c8155202f53915",
+    "library/runtime/tests/flow_test.cpp": "cfe627e38b23e1f0efe255d39fe2964e7ba90689cbca98b3c545af55c2b5bce0",
+    "library/runtime/tests/legacy_normalizers.hpp": "afd4897cd03e8f7e7ef5d5587ef71950ce39b68ed9bbe6ec9876fa2384076852",
+    "library/runtime/tests/matching_test.cpp": "247fa4b3766623c5558250432c7f406058a1288fb7c245569bbf46a6432634f1",
+    "library/runtime/tests/mining_test.cpp": "ab7bfb0a912351897d4027afa1e983a8019ece22d67b5923d3aa8ebdf57b0b75",
     "library/runtime/tests/normalizer_audit.cpp": "3459bdecfd58a81334cbafdc5b8fb785a5df2eaab4468b3402e399dbfce89867",
     "library/runtime/tests/normalizer_golden.cpp": "68467bebc5f8bb7ba03923b3f2022d5625c0fedf8a3ab0af5b9a0b044777af12",
-    "library/runtime/tests/reference_test.cpp": "2c62e5ebe66203786d496391aad3c9404780d293ed15dec723eccbde1a420e22",
-    "library/runtime/tests/runtime_test.cpp": "7987faad1b10117c8426172d24db99e31e9b22917a596908574ea594b0b2b434",
-    "library/runtime/tests/selection_test.cpp": "84b1e4f048c5b7075d174bb8a49d019998b04062dd24912a1d3ba182666b3f2d",
-    "library/runtime/tests/structure_test.cpp": "d7c052fd51349ec94017fa0440466682000e677b26f23361ebd6fdf7765572fa",
-    "library/runtime/tests/views_test.cpp": "0fe8e727f506f96bf49442d3361fe7b62d8dc3953fd311ba23507c309855d458",
-    "library/runtime/validation.cpp": "459b6e5ae07fbc141892131939b1ecf1f5296effaf2e88728408b14728c78c49",
+    "library/runtime/tests/reference_test.cpp": "03ef0a3293094c9a861c6d1c9ece803cef0632540c9e848444feabb36a5f43d0",
+    "library/runtime/tests/runtime_test.cpp": "54068aad4d2c97093272937c52d82e7b92a82d26d9c5b2a120871cdde881866c",
+    "library/runtime/tests/selection_test.cpp": "b90f0908dba58abdc66e681fc1b45082ac84632ea22c5aed679bd6f85c8e7d56",
+    "library/runtime/tests/structure_test.cpp": "261feb794590435b99e88ddbacdf3a325f436bcae2d08fdfcee59ad8976a4f34",
+    "library/runtime/tests/views_test.cpp": "164b52be95539d507c3ebdbb1efa58ddfab1c0ab8a4a2227cace4217be05bca5",
+    "library/runtime/validation.cpp": "b2ba693af6cf021926e64e4c8bf748d1cdcd6261bfa1d52239dfb49f2a61fdb5",
     "library/runtime/vertex_records_input.hpp": "150738b9f685288c0150ae172adb761a5f49fcb38892f1fefbe6860ec378d016",
-    "library/runtime/view_profiles.cpp": "49385ef7c56649a2ccbf747a27edf611e6718c2af6cf35395884a7bc98ea23a4",
-    "library/runtime/view_profiles.hpp": "7314c4c432123297323da7f29420408fbac745ca26524295dc4f3148c93a69d5",
-    "library/runtime/views.cpp": "b33235d1324aba269fa5490c6415c1700079223d09467be61eef83553adac4a5",
-    "library/runtime/views_input.cpp": "a18a3c994507b4ad5734480f0ca2be67f8316ee521c101ff41e0945584051db7",
+    "library/runtime/view_profiles.cpp": "11ba7524516472903f38838ebdc0400da285304981a504fb86ec5ecce8330af0",
+    "library/runtime/view_profiles.hpp": "b97476fb07db3612cadd2ae98a86d01fae9602d2a2b1c6fe8a089e7fe5f61371",
+    "library/runtime/views.cpp": "0f3c6388c8badbe021454b937acfb83c69ba906e7b5dad81a043c40a4a3db959",
+    "library/runtime/views_input.cpp": "076e8f0fa52ca228883f0f2d307c44bba495cc414839ee9f7ea2b0409de4782e",
     "library/runtime/views_internal.hpp": "4d45ea0dcf97f0daa075a6e02d066b487f797e49279d0e3a0ea585fc166593cf",
     "library/runtime/walk_input.hpp": "87dca25fe296b9b73c136afa942fc705db92b0d4e181096bea1577d23354dca4",
     "library/src/backends/betweenness_centrality_backend.hpp": "0aedd415c5fdc62a11a94ca30ce50ddbd64b178d26d9e84a1836ef07aa07398a",
     "library/src/backends/community_detection_backend.hpp": "d957a80c0f37e24cfd9fb6d25d1d105dfb7403378296e81570022c6cc6a7d0c4",
     "library/src/backends/cuda_ms.cpp": "4694444220c7dfa42d066157e14f3a40bb2ae5bc8f43fa8f4b83d7463aba617c",
     "library/src/backends/cuda_ms_stub.cpp": "74fd9b03e095d65faa0b606a6aac6629b9fbe118d9d64c515e59261f888acdde",
-    "library/src/backends/cumbe.cu": "a555398ca1758042396f4c7e0cd3b1970c7f6569dca43e29cfdd84055c67c557",
+    "library/src/backends/cumbe.cu": "42306aecdab07766555af5c814705c6d0377ce098f815329033a1d322ec1196c",
     "library/src/backends/cumbe_stub.cpp": "853372dbdd49ddcb964c65896ba23409a1494dda7cf6dc50545508b9dec3ca66",
     "library/src/backends/cuqc_stub.cpp": "1b5355bb90ed49d0f63aa9585f11b9ca348b370f3c9871003d47dd3841b311e5",
     "library/src/backends/dumato_motif.cu": "4912da4594567cc091ceaf1e7ce52ebe9b744dcb86ad7300938fb6b4e3ae3fa7",
@@ -207,7 +207,7 @@
     "library/src/backends/g2miner_motif_stub.cpp": "0d1d33d42045fca2160e1e3d63f24e93200a234b46486158b65be0104eb49e3f",
     "library/src/backends/gamma_kclique.cu": "d16109ee33acdf8f689625e103fd3e8cc0228efc3c3b7991d24455944dd2fb13",
     "library/src/backends/gamma_kclique_stub.cpp": "a1507f77ce109bab8766136b3eaa6bcb09155e7c3a9fb59bc4cda2ef2bf044a9",
-    "library/src/backends/gleiden.cu": "fbff8af408309c9d293fd200cd0195eed1a10b928682e45fcf2b4873ebac2691",
+    "library/src/backends/gleiden.cu": "570a4e897d9f02dda3e398c0a06091f313010523ef18d3f133bc62524d4db230",
     "library/src/backends/gleiden_stub.cpp": "0308396b9be96a0fd031143b298aa5bae8166f8497d8a9250d1507ea6f5a0f78",
     "library/src/backends/gmatch.cu": "c2cde0a39bd445deb84bd8a70f978500da11d670b16e2f5f842bef5c16d0478a",
     "library/src/backends/gmatch_stub.cpp": "6e1fe85cf379eca70dca22785fdbf12975be76d3f07995d177056fa26d18b991",
@@ -222,7 +222,7 @@
     "library/src/backends/k_core_backend.hpp": "a218c1a2f934fd0eee3c0bc1ec7715f8367bb9d3a35f54650c4de8e540898826",
     "library/src/backends/kcgpu.cu": "82990a52dc043d992cc6ef3413661a5153820c0236c00bff26fb0439f180a1c7",
     "library/src/backends/kcgpu_stub.cpp": "6d6298c84f2d11a1c9f70ad49aaef7de645cff377904bdc67a7b3648625fa55c",
-    "library/src/backends/kcore_gpu.cu": "6231fff08a07ecf76412c325464fbd7da58dd466644a5b1edcec0604c13302c0",
+    "library/src/backends/kcore_gpu.cu": "f063c59e8a57e9da4a1700f589712140b92f4fa1b438ced58f8a8ef6ff4e5513",
     "library/src/backends/kcore_gpu_stub.cpp": "82df05919de0306b9e1e1a0d1896710d362f7d29dd32186d075471b090f3d7b6",
     "library/src/backends/maximal_biclique_backend.hpp": "acbdfad0b3b321b435000078e239c95d88c32bbf4f2a1231400b777d9850e64d",
     "library/src/backends/maximal_cliques/backend.hpp": "6f386e8228d20edaae30674c144a607a9a66f288b64f65f87cd6cfe382295fe4",
@@ -242,48 +242,48 @@
     "library/src/backends/quasi_clique_backend.hpp": "4284fc6dd4e35a9d2c6e169e59a88b61980cddcacf252b438b9039360563ab0d",
     "library/src/backends/subgraph_isomorphism_backend.hpp": "1873519c16e13bbaf3773d99d09e344517a9023475b1f3a8743f558d640e6eb3",
     "library/src/backends/temporal_motif_backend.hpp": "44872127dbaeb435d0c63d3e7e0c54824d02f80cd10bfff1bc7d2e09a580e0a1",
-    "library/src/backends/temporal_motif_cuda_runner.cuh": "b3bc8adf57543a09603314f90ff62d8b6d854192de7e27c00be93b33d2a9f35c",
+    "library/src/backends/temporal_motif_cuda_runner.cuh": "8b637f5dc7fa5803177bb4617f9f07fc8099d27bb9706187756c5a8510f21f23",
     "library/src/backends/tot.cu": "8a4d11a9f86299544c0f1176e507154d351a8a71baabfc47152737f281fe64ee",
     "library/src/backends/tot_stub.cpp": "ceee5bb40d339dc13e154689362b67f2cc10af4fae2a026b7f4f09c4ee959903",
     "library/src/backends/triangle_backend.hpp": "e31395039da614b39e5452db5b469be98983740e19b6cd7889fa79db9cc9e4dd",
-    "library/src/backends/turbobc.cu": "5a228c169d0d410fb3f706be8cb9e213b04a81195d105d124f538d302691dcf9",
+    "library/src/backends/turbobc.cu": "7ae287e672924bae6d729aa3bbcfb6e21eb06fda9b2970b64ec5efb5a19ee3e9",
     "library/src/backends/turbobc_stub.cpp": "d951823fb3158e3798ea795ccd859a50de5f29fa39d392740eb81320a7e8ba8e",
     "library/src/backends/wetric.cu": "58b05098fb86a63c4726d58e905b3512da83a7828adb5ad1cd46edcde1b2d669",
     "library/src/backends/wetric_stub.cpp": "12a9934a298f1c731cd7812f7a97f2e282b857cf7fd741d641e6e18eb5bf6883",
-    "library/src/cli/graphmine.cpp": "825215d0565ba7ddf86e6e5d02796567ca36c2228c42f18c5dc4e3ea4c1724f1",
+    "library/src/cli/graphmine.cpp": "eb512fe7714ce35497d2213e5e3d915339949f9e1bbb89aa3a72e86fc0352d6f",
     "library/src/core/graph.cpp": "3192e189513d1722db3ab76ee461cb90882d89909fb3d006113a5411c65d1b35",
     "library/src/core/graph_fingerprint.cpp": "9c0ff987dfb5390f77aa062c9f7b6cdc52f104620c23614998e4362af1dc748d",
     "library/src/core/json.cpp": "154e142cf081b143e69a2f8afa9362cf52dc74597ecc9f4ff5c0f765af4d4459",
     "library/src/core/representation_store.cpp": "c2574b2af59bcb09e52186550cebe31a60c6a4d3cf43e5361cb6ea15af4a19ba",
     "library/src/core/representation_store.hpp": "7604152e5b1f9b2173f982cc14a5b628c828465b31b9dea83fb9838375373857",
     "library/src/core/view_cache.cpp": "59d526fcf56bffbcfb749dca74400a2499f5c20616a80562d7f165c7fb35d257",
-    "library/src/core/view_json.cpp": "e817c335effa6778cd01e8b1c0398972a9273b55d79edfdf9396af9fae45556c",
+    "library/src/core/view_json.cpp": "7a5ef9f49aa16d61d0d1a04d0c8390c74ecc8890a5f2045347c003453374da65",
     "library/src/core/view_json.hpp": "65c9db5d7926499d03bf6815d54b8fbb0ad020c98fac5a6940cee64abfca6ceb",
     "library/src/problems/betweenness_centrality.cpp": "06265d19a8eef873860e10f6803f1f4069bfb8fd6eb87e370c24c880c741a345",
     "library/src/problems/community_detection.cpp": "e25f957b9dc87fd3cd1a7c25d207204f24c612abb78bd0862de47905d3ffe55f",
     "library/src/problems/dynamic_triangle_counting.cpp": "53151edf7909fea6f962b330fae6df4dbf55b83a56fe1c8bda2b275b992a2eb7",
-    "library/src/problems/graph_motifs.cpp": "956d4292e1e17f7604aea6b987c6c7fb2b16f9ca401e683b375bc2ddc808e929",
-    "library/src/problems/k_cliques.cpp": "c072f654515901dabba7f37f4729fe4087fc65a6be9aba05fe00fe2ddcef7470",
+    "library/src/problems/graph_motifs.cpp": "787f8e9afd26c58b081d6f578b65c6f15ee40975709449cd8724557d4f2de1c3",
+    "library/src/problems/k_cliques.cpp": "386402eefec5f8d65167c3572e7d9289091985b950658146bba7d18693916cc9",
     "library/src/problems/k_core.cpp": "f4fca705c79ef584d5045b92017b15d6c9b1df12f470fe47f195839c2d2ec170",
     "library/src/problems/maximal_bicliques.cpp": "9d486d1c61d190748296c84d9d1635353428f5f43fd3d7ef9051cb5e3656ad22",
-    "library/src/problems/maximal_cliques.cpp": "febb34699567026600df7e7877cd26b35250342ecd7606799c3a0e442bb47a63",
-    "library/src/problems/maximum_clique.cpp": "beb422dafcd4dffd16b83025ea809edd43558c9ceff38ba6b7865bc9ef25ad72",
+    "library/src/problems/maximal_cliques.cpp": "71a4325c92fa5024bea3393e719c4306dd83891c9b2f24f23451a3409765e445",
+    "library/src/problems/maximum_clique.cpp": "ab5932b4a350d1085b3ae1dda6dff4ceaf99a6795f1f631f31eae3b1ee7037ab",
     "library/src/problems/quasi_cliques.cpp": "733a15349b1b08782776136d23e1bc34fca46a09365700ecfa347c9a03adfe6f",
-    "library/src/problems/repaired_algorithms.cpp": "c6bb700b893de4012fa616971be4f55b0490bd505c6810abd738f740f6cb07a6",
+    "library/src/problems/repaired_algorithms.cpp": "67f1849183b268006f3bf876a72a356b22dd475226543589dbab5964121af8dd",
     "library/src/problems/subgraph_isomorphism.cpp": "77a6d409cfcad21323900226e857c364812dd6f521b8a9461b7acc51873b90a2",
     "library/src/problems/temporal_motif_mining.cpp": "55b6f1885fdb8018321d5560411af979553d284678c0a8a74b4a0c794fb98374",
-    "library/src/problems/triangle_counting.cpp": "44210e4cc1d69984cef50f8b26d45276d18bf22f5fc220de480e28c6d188e5e3",
-    "library/src/problems/validated_expansion.cpp": "c7d377539aaa12fca38f0d0d8dc2ec539cb4ccff1445ac52690e4bdbe215df51",
-    "library/src/worker_process.hpp": "26dcfd65168ac8d43f743cca7ab9176c5aaf452993e597d068d5f6d1f0ba03a4"
+    "library/src/problems/triangle_counting.cpp": "2a96e29243f690d1c63039f1d6e46b39584cdc0b4128966dd1d541e47f41072d",
+    "library/src/problems/validated_expansion.cpp": "b212c10a31f298f43eb6e974a8695720f0f54a4f54784f77c9cfce2308fa6e1a",
+    "library/src/worker_process.hpp": "49b759d3c00d451450aff547285ce53a4f6f7e7dc60438e1ff41fce92db784c4"
   },
   "catalog": {
     "schema_version": 1,
-    "scope": "Generated from catalog/family.json and catalog/problems.json; do not edit.",
+    "scope": "Generated documentation topics; no executable contracts.",
     "topics": [
       {
         "id": "graph_record_queries",
-        "name": "Canonical graph record queries",
-        "contract": null,
+        "title": "Canonical graph record queries",
+        "description": "Look up, filter and summarize stored vertex and edge records, query bounded paths, or extract selected graph records. query-paths returns all hop-shortest or all vertex-simple source-to-target paths up to a hop limit over filtered records; bounded-paths-cycles in paths enumerates directed simple paths or cycles, with optional chronological ordering. query-subgraph extracts vertex-induced, edge-induced or filtered-neighborhood records; induced-subgraph in preparation extracts an induced graph on selected vertices or an ego neighborhood around seeds.",
         "family": "records",
         "problems": [
           "node-lookup",
@@ -293,713 +293,642 @@
           "query-paths",
           "graph-aggregate",
           "query-subgraph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "breadth_first_search",
-        "name": "Breadth-First Search and Unweighted Shortest Paths",
-        "contract": "problems/38_breadth_first_search/problem.json",
+        "title": "Breadth-First Search and Unweighted Shortest Paths",
+        "description": "Compute minimum hop distances and optional predecessor paths from one or more source vertices.",
         "family": "paths",
         "problems": [
           "breadth-first-search"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "single_source_shortest_paths",
-        "name": "Weighted Single-Source Shortest Paths",
-        "contract": "problems/39_single_source_shortest_paths/problem.json",
+        "title": "Weighted Single-Source Shortest Paths",
+        "description": "Compute minimum path-weight sums from one source to every vertex in a graph with nonnegative edge weights.",
         "family": "paths",
         "problems": [
           "single-source-shortest-paths"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "many_source_shortest_paths",
-        "name": "Many-Source and All-Pairs Shortest Distances",
-        "contract": "problems/40_many_source_shortest_paths/problem.json",
+        "title": "Many-Source and All-Pairs Shortest Distances",
+        "description": "Compute a matrix of minimum path-weight sums for selected origins and destinations, including all-pairs queries.",
         "family": "paths",
         "problems": [
           "many-source-shortest-paths"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "widest_paths",
-        "name": "Single-Source Widest Paths",
-        "contract": "problems/61_widest_paths/problem.json",
+        "title": "Single-Source Widest Paths",
+        "description": "For each vertex v, maximize the minimum edge capacity along a directed path from a designated source to v.",
         "family": "paths",
         "problems": [
           "widest-paths"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "temporal_fastest_paths",
-        "name": "Temporal Fastest and Earliest-Arrival Paths",
-        "contract": "problems/57_temporal_fastest_paths/problem.json",
+        "title": "Temporal Fastest and Earliest-Arrival Paths",
+        "description": "Find time-respecting journeys minimizing elapsed duration or arrival time in a directed temporal graph.",
         "family": "paths",
         "problems": [
           "temporal-paths"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "top_k_critical_paths_dag",
-        "name": "Top-k Critical Paths in DAGs",
-        "contract": "problems/58_top_k_critical_paths_dag/problem.json",
+        "title": "Top-k Critical Paths in DAGs",
+        "description": "Return up to k distinct source-to-sink paths of greatest total edge delay in a directed acyclic graph.",
         "family": "paths",
         "problems": [
           "top-k-critical-paths"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "hop_constrained_cycle_path_enumeration",
-        "name": "Hop-Constrained Simple Path and Cycle Enumeration",
-        "contract": "problems/26_hop_constrained_cycle_path_enumeration/problem.json",
+        "title": "Hop-Constrained Simple Path and Cycle Enumeration",
+        "description": "Given a directed graph and a hop bound k, enumerate every simple (vertex-disjoint except endpoints) s-t path with at most k edges, or every simple cycle through a given vertex or edge with at most k edges. bounded-paths-cycles enumerates directed simple paths or cycles, with optional chronological ordering. query-paths in records also enumerates all hop-shortest or all vertex-simple paths between endpoints over filtered records; the distinction is the requested path-analysis or record-query profile, not whether enumeration is exhaustive.",
         "family": "paths",
         "problems": [
           "bounded-paths-cycles"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "transitive_closure_reachability",
-        "name": "Transitive Closure and Reachability Indexing",
-        "contract": "problems/33_transitive_closure_reachability/problem.json",
+        "title": "Transitive Closure and Reachability Indexing",
+        "description": "Given a directed graph, determine for queried vertex pairs whether the target is reachable from the source via a directed path, and optionally materialize or index full reachability to answer many such queries efficiently.",
         "family": "paths",
         "problems": [
           "transitive-closure"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "topological_sort",
-        "name": "Topological Sorting and DAG Levels",
-        "contract": "problems/45_topological_sort/problem.json",
+        "title": "Topological Sorting and DAG Levels",
+        "description": "Determine whether a directed graph is acyclic and return a valid topological vertex order and optional dependency levels.",
         "family": "paths",
         "problems": [
           "topological-sort"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "connected_components",
-        "name": "Connected Components (Weakly and Strongly Connected)",
-        "contract": "problems/35_connected_components/problem.json",
+        "title": "Connected Components (Weakly and Strongly Connected)",
+        "description": "Partition all vertices into maximal groups such that every pair of vertices within a group is connected according to a declared connectivity definition: weak (undirected) connectivity, or strong (directed, mutual-reachability) connectivity.",
         "family": "connectivity",
         "problems": [
           "connected-components"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "biconnected_components",
-        "name": "Biconnected Components, Articulation Points and Bridges",
-        "contract": "problems/56_biconnected_components/problem.json",
+        "title": "Biconnected Components, Articulation Points and Bridges",
+        "description": "Compute vertex-biconnected blocks of a simple undirected graph, plus vertices and edges whose removal increases component count.",
         "family": "connectivity",
         "problems": [
           "biconnected-components"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "max_flow_min_cut",
-        "name": "Maximum Flow and Minimum s-t Cut",
-        "contract": "problems/22_max_flow_min_cut/problem.json",
+        "title": "Maximum Flow and Minimum s-t Cut",
+        "description": "Given a capacitated graph and distinct source and sink vertices, compute a maximum feasible flow and a minimum-capacity separating cut. With optional vertex capacities, the cut can contain both original edges and capacity-limited vertices.",
         "family": "connectivity",
         "problems": [
           "max-flow-min-cut"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "spanning_tree_forest",
-        "name": "Minimum and Maximum Spanning Trees and Forests",
-        "contract": "problems/41_spanning_tree_forest/problem.json",
+        "title": "Minimum and Maximum Spanning Trees and Forests",
+        "description": "Select an acyclic spanning subgraph minimizing or maximizing total edge weight independently within each connected component.",
         "family": "connectivity",
         "problems": [
           "spanning-tree-forest"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "group_steiner_tree",
-        "name": "Group Steiner Tree",
-        "contract": "problems/27_group_steiner_tree/problem.json",
+        "title": "Group Steiner Tree",
+        "description": "Given an edge-weighted graph and a collection of potentially overlapping vertex groups, find a minimum-weight connected subtree that includes at least one vertex from every group.",
         "family": "connectivity",
         "problems": [
           "group-steiner-tree"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "maximal_clique_enumeration",
-        "name": "Maximal Clique Enumeration",
-        "contract": "problems/01_maximal_clique_enumeration/problem.json",
+        "title": "Maximal Clique Enumeration",
+        "description": "Given an undirected graph, enumerate every vertex set that forms a clique and is not a proper subset of another clique.",
         "family": "dense",
         "problems": [
           "maximal-cliques"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "maximum_clique",
-        "name": "Maximum Clique",
-        "contract": "problems/02_maximum_clique/problem.json",
+        "title": "Maximum Clique",
+        "description": "Given an undirected graph, find a clique with the largest possible number of vertices.",
         "family": "dense",
         "problems": [
           "maximum-clique"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "k_clique_counting_enumeration",
-        "name": "k-Clique Counting and Enumeration",
-        "contract": "problems/03_k_clique_counting_enumeration/problem.json",
+        "title": "k-Clique Counting and Enumeration",
+        "description": "Given an undirected graph and integer k, count or enumerate every complete vertex set containing exactly k vertices.",
         "family": "dense",
         "problems": [
           "k-cliques"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "maximal_biclique_enumeration",
-        "name": "Maximal Biclique Enumeration",
-        "contract": "problems/09_maximal_biclique_enumeration/problem.json",
+        "title": "Maximal Biclique Enumeration",
+        "description": "Given a bipartite graph, enumerate complete bipartite subgraphs that cannot be extended by adding a vertex to either side.",
         "family": "dense",
         "problems": [
           "maximal-bicliques",
           "maximal-biclique-counting"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "quasi_clique_mining",
-        "name": "Quasi-Clique Mining",
-        "contract": "problems/04_quasi_clique_mining/problem.json",
+        "title": "Quasi-Clique Mining",
+        "description": "Find vertex subsets whose induced subgraphs satisfy a minimum internal-degree fraction, allowing dense groups that are not complete cliques.",
         "family": "dense",
         "problems": [
           "quasi-cliques"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "densest_subgraph",
-        "name": "Densest Subgraph",
-        "contract": "problems/05_densest_subgraph/problem.json",
+        "title": "Densest Subgraph",
+        "description": "Find a nonempty vertex subset maximizing its induced k-clique count divided by the number of selected vertices. Clique order k=2 gives ordinary edge density; the k=2 weighted variant uses total induced edge weight. Clique order does not constrain result cardinality.",
         "family": "dense",
         "problems": [
           "densest-subgraph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "densest_k_subgraph",
-        "name": "Densest k-Subgraph",
-        "contract": "problems/06_densest_k_subgraph/problem.json",
+        "title": "Densest k-Subgraph",
+        "description": "Given an undirected graph and integer k, find exactly k vertices maximizing the total value of edges induced by those vertices.",
         "family": "dense",
         "problems": [
           "densest-k-subgraph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "k_core_decomposition",
-        "name": "k-Core Decomposition",
-        "contract": "problems/07_k_core_decomposition/problem.json",
+        "title": "k-Core Decomposition",
+        "description": "Assign every vertex its largest k for which it belongs to the maximal induced subgraph whose vertices all have internal degree at least k.",
         "family": "dense",
         "problems": [
           "k-core"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "k_truss_decomposition",
-        "name": "k-Truss Decomposition",
-        "contract": "problems/08_k_truss_decomposition/problem.json",
+        "title": "k-Truss Decomposition",
+        "description": "Assign every edge the largest k for which it belongs to a maximal subgraph where each edge participates in at least k-2 triangles within that subgraph.",
         "family": "dense",
         "problems": [
           "k-truss"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "community_detection",
-        "name": "Disjoint Community Detection",
-        "contract": "problems/16_community_detection/problem.json",
+        "title": "Disjoint Community Detection",
+        "description": "Partition all graph vertices into nonoverlapping communities that maximize a declared within-community quality function.",
         "family": "communities",
         "problems": [
           "community-detection"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "seeded_local_community_detection",
-        "name": "Seeded Local Community Detection",
-        "contract": "problems/49_seeded_local_community_detection/problem.json",
+        "title": "Seeded Local Community Detection",
+        "description": "Find a nontrivial low-conductance vertex subset containing a specified seed set.",
         "family": "communities",
         "problems": [
           "seeded-local-community"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "overlapping_community_detection",
-        "name": "Overlapping Community Detection by k-Clique Percolation",
-        "contract": "problems/17_overlapping_community_detection/problem.json",
+        "title": "Overlapping Community Detection by k-Clique Percolation",
+        "description": "Find overlapping communities formed by connected components of the clique-adjacency graph, where two k-cliques are adjacent when they share k-1 vertices.",
         "family": "communities",
         "problems": [
           "overlapping-communities"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "balanced_graph_partitioning",
-        "name": "Balanced k-Way Graph Partitioning",
-        "contract": "problems/30_balanced_graph_partitioning/problem.json",
+        "title": "Balanced k-Way Graph Partitioning",
+        "description": "Given an undirected graph and a target part count k, assign every vertex to exactly one of k parts of approximately equal size so that the total weight of edges crossing between parts is minimized.",
         "family": "communities",
         "problems": [
           "balanced-partitioning"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "hypergraph_partitioning",
-        "name": "Balanced Hypergraph Partitioning",
-        "contract": "problems/54_hypergraph_partitioning/problem.json",
+        "title": "Balanced Hypergraph Partitioning",
+        "description": "Partition vertices of a weighted hypergraph into balanced parts while minimizing a declared hyperedge cut objective.",
         "family": "communities",
         "problems": [
           "hypergraph-partitioning"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "signed_network_structural_balance",
-        "name": "Signed Network Structural Balance and Frustration Minimization",
-        "contract": "problems/32_signed_network_structural_balance/problem.json",
+        "title": "Signed Network Structural Balance and Frustration Minimization",
+        "description": "Given a graph whose edges are each labeled positive or negative, determine whether it is structurally balanced (partitionable into two factions so every positive edge stays within a faction and every negative edge crosses factions), and when it is not, find a two-faction assignment minimizing the total weight of frustrated edges.",
         "family": "communities",
         "problems": [
           "signed-balance"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "centrality_influential_node_mining",
-        "name": "Centrality and Influential-Node Mining",
-        "contract": "problems/18_centrality_influential_node_mining/problem.json",
+        "title": "Centrality and Influential-Node Mining",
+        "description": "Compute a declared centrality score for graph vertices and rank the most structurally influential vertices under that definition.",
         "family": "importance",
         "problems": [
           "pagerank",
           "degree-centrality",
           "betweenness-centrality"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "personalized_pagerank_rwr",
-        "name": "Personalized PageRank and Random Walk with Restart",
-        "contract": "problems/21_personalized_pagerank_rwr/problem.json",
+        "title": "Personalized PageRank and Random Walk with Restart",
+        "description": "Given one or more seed vertices, compute each vertex's steady-state visitation probability under a random walk that restarts to the seed distribution with fixed probability, and rank vertices by that score relative to the seeds.",
         "family": "importance",
         "problems": [
           "personalized-pagerank"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "influence_maximization",
-        "name": "Influence Maximization under Diffusion Models",
-        "contract": "problems/28_influence_maximization/problem.json",
+        "title": "Influence Maximization under Diffusion Models",
+        "description": "Given a directed graph with edge-level influence probabilities and a declared stochastic diffusion model, select a seed set of a given size that maximizes the expected number of vertices eventually activated.",
         "family": "importance",
         "problems": [
           "influence-maximization"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "simrank_vertex_similarity",
-        "name": "SimRank and General Vertex-to-Vertex Structural Similarity",
-        "contract": "problems/29_simrank_vertex_similarity/problem.json",
+        "title": "SimRank and General Vertex-to-Vertex Structural Similarity",
+        "description": "Compute a pairwise structural similarity score between vertices based on the recursive principle that two vertices are similar to the extent their in-neighbors (or neighbors) are similar, for a single source vertex, a query pair, or top-k over all vertices.",
         "family": "similarity",
         "problems": [
           "simrank"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "link_prediction",
-        "name": "Link Prediction",
-        "contract": "problems/19_link_prediction/problem.json",
+        "title": "Link Prediction",
+        "description": "Score and rank currently unconnected vertex pairs according to a declared structural link-prediction measure.",
         "family": "similarity",
         "problems": [
           "link-prediction"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_edit_distance_mcs",
-        "name": "Graph Edit Distance and Maximum Common Subgraph",
-        "contract": "problems/24_graph_edit_distance_mcs/problem.json",
+        "title": "Graph Edit Distance and Maximum Common Subgraph",
+        "description": "Given two graphs, compute either the minimum total cost of vertex/edge insertions, deletions, and substitutions transforming one graph into the other (graph edit distance), or a largest common induced or non-induced subgraph shared by both (maximum common subgraph).",
         "family": "similarity",
         "problems": [
           "graph-edit-distance",
           "maximum-common-subgraph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "network_alignment",
-        "name": "Pairwise Network Alignment",
-        "contract": "problems/25_network_alignment/problem.json",
+        "title": "Pairwise Network Alignment",
+        "description": "Given two graphs and optional vertex-similarity priors, find a vertex mapping between them that maximizes conserved topology (and prior similarity, when supplied), either as a global one-to-one mapping or a local many-to-one set of high-scoring alignments.",
         "family": "similarity",
         "problems": [
           "network-alignment"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "triangle_counting_listing",
-        "name": "Triangle Counting and Listing",
-        "contract": "problems/10_triangle_counting_listing/problem.json",
+        "title": "Triangle Counting and Listing",
+        "description": "Count all unordered triples of vertices connected by all three possible edges and optionally list the triples or their per-vertex and per-edge participation counts.",
         "family": "motifs",
         "problems": [
           "triangle-counting",
           "dynamic-triangle-counting"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "butterfly_counting_bipartite",
-        "name": "Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs",
-        "contract": "problems/23_butterfly_counting_bipartite/problem.json",
+        "title": "Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs",
+        "description": "Given a bipartite graph, count butterflies (complete 2x2 bicliques) globally and per vertex/edge, and optionally compute maximal vertex sets satisfying separate left/right thresholds. core_measure explicitly distinguishes conventional degree-based (alpha,beta)-cores from the butterfly-participation variant.",
         "family": "motifs",
         "problems": [
           "butterfly-counting"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graphlet_counting",
-        "name": "Graphlet Counting",
-        "contract": "problems/12_graphlet_counting/problem.json",
+        "title": "Graphlet Counting",
+        "description": "Classify and count small connected induced subgraphs by their unlabeled isomorphism class, optionally including per-vertex orbit participation.",
         "family": "motifs",
         "problems": [
           "graphlet-counting"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_motif_counting",
-        "name": "Graph Motif Counting",
-        "contract": "problems/11_graph_motif_counting/problem.json",
+        "title": "Graph Motif Counting",
+        "description": "Count occurrences of one or more supplied small structural patterns in a directed or undirected graph.",
         "family": "motifs",
         "problems": [
           "motif-counting"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "temporal_motif_mining",
-        "name": "Temporal Motif Mining",
-        "contract": "problems/15_temporal_motif_mining/problem.json",
+        "title": "Temporal Motif Mining",
+        "description": "Count occurrences of a small ordered edge pattern whose matched events occur in the required order within a bounded time window.",
         "family": "motifs",
         "problems": [
           "temporal-motifs"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "subgraph_isomorphism",
-        "name": "Subgraph Isomorphism and Pattern Matching",
-        "contract": "problems/13_subgraph_isomorphism/problem.json",
+        "title": "Subgraph Isomorphism and Pattern Matching",
+        "description": "Find injective mappings from the vertices of a query graph to a data graph that preserve required edges, direction, and requested attribute predicates.",
         "family": "patterns",
         "problems": [
           "subgraph-isomorphism"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "frequent_subgraph_mining",
-        "name": "Frequent Subgraph Mining",
-        "contract": "problems/14_frequent_subgraph_mining/problem.json",
+        "title": "Frequent Subgraph Mining",
+        "description": "Given a collection of graphs, discover unique subgraph patterns appearing in at least a specified fraction of the collection.",
         "family": "patterns",
         "problems": [
           "frequent-subgraphs"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "single_graph_frequent_subgraph_mining",
-        "name": "Frequent Subgraphs in One Labeled Graph",
-        "contract": "problems/68_single_graph_frequent_subgraph_mining/problem.json",
+        "title": "Frequent Subgraphs in One Labeled Graph",
+        "description": "Enumerate or count connected labeled patterns meeting a declared minimum-image-support threshold in one labeled host graph.",
         "family": "patterns",
         "problems": [
           "single-graph-frequent-subgraphs"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "bipartite_matching_assignment",
-        "name": "Bipartite Matching and Linear Assignment",
-        "contract": "problems/31_bipartite_matching_assignment/problem.json",
+        "title": "Bipartite Matching and Linear Assignment",
+        "description": "Given a bipartite graph, find a matching (a set of edges with no shared endpoints) that is optimal under a declared objective: maximum cardinality, maximum total weight, or minimum total cost.",
         "family": "selection",
         "problems": [
           "bipartite-matching"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "general_graph_weighted_matching",
-        "name": "General-Graph Weighted Matching",
-        "contract": "problems/44_general_graph_weighted_matching/problem.json",
+        "title": "General-Graph Weighted Matching",
+        "description": "Find a matching of high total nonnegative edge weight in an undirected graph without a bipartiteness assumption.",
         "family": "selection",
         "problems": [
           "weighted-matching"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "maximal_independent_set",
-        "name": "Maximal Independent Set",
-        "contract": "problems/42_maximal_independent_set/problem.json",
+        "title": "Maximal Independent Set",
+        "description": "Find one independent vertex set that cannot be enlarged by adding any remaining vertex.",
         "family": "selection",
         "problems": [
           "maximal-independent-set"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "maximum_independent_set",
-        "name": "Maximum Independent Set",
-        "contract": "problems/66_maximum_independent_set/problem.json",
+        "title": "Maximum Independent Set",
+        "description": "Find an independent vertex set of maximum cardinality in a simple undirected graph.",
         "family": "selection",
         "problems": [
           "maximum-independent-set"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "minimum_vertex_cover",
-        "name": "Minimum Vertex Cover",
-        "contract": "problems/69_minimum_vertex_cover/problem.json",
+        "title": "Minimum Vertex Cover",
+        "description": "Find a smallest set of vertices touching every edge, or decide whether a cover of size at most k exists.",
         "family": "selection",
         "problems": [
           "minimum-vertex-cover"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "vertex_coloring",
-        "name": "Vertex Coloring",
-        "contract": "problems/43_vertex_coloring/problem.json",
+        "title": "Vertex Coloring",
+        "description": "Assign colors so vertices within a declared graph distance receive different colors.",
         "family": "selection",
         "problems": [
           "vertex-coloring"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "entity_resolution_blocking",
-        "name": "Graph-Based Entity Resolution and Rule-Based Blocking",
-        "contract": "problems/34_entity_resolution_blocking/problem.json",
+        "title": "Graph-Based Entity Resolution and Rule-Based Blocking",
+        "description": "Given a collection of candidate entity records and one or more declared blocking rules over record attributes, generate the reduced set of candidate record pairs worth comparing, and optionally confirm matches and merge them into resolved-entity clusters.",
         "family": "preparation",
         "problems": [
           "entity-resolution"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_coarsening",
-        "name": "Graph Coarsening and Quotient Construction",
-        "contract": "problems/62_graph_coarsening/problem.json",
+        "title": "Graph Coarsening and Quotient Construction",
+        "description": "Map every vertex to a nonempty coarse cluster and construct the weighted quotient graph with declared edge and feature aggregation.",
         "family": "preparation",
         "problems": [
           "graph-coarsening"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "induced_subgraph_ego_extraction",
-        "name": "Induced Subgraph and Ego-Network Extraction",
-        "contract": "problems/48_induced_subgraph_ego_extraction/problem.json",
+        "title": "Induced Subgraph and Ego-Network Extraction",
+        "description": "Extract the graph induced by an explicit vertex set or by vertices within a hop radius of declared seeds. induced-subgraph extracts an induced graph on selected vertices or an ego neighborhood around seeds. query-subgraph in records also supports vertex-induced, edge-induced and filtered-neighborhood extraction with record selectors.",
         "family": "preparation",
         "problems": [
           "induced-subgraph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "knn_graph_construction",
-        "name": "k-Nearest-Neighbor Graph Construction",
-        "contract": "problems/64_knn_graph_construction/problem.json",
+        "title": "k-Nearest-Neighbor Graph Construction",
+        "description": "Construct a graph connecting each feature vector to its k nearest distinct input vectors under a declared distance metric.",
         "family": "preparation",
         "problems": [
           "knn-graph"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "spectral_graph_sparsification",
-        "name": "Spectral Graph Sparsification",
-        "contract": "problems/55_spectral_graph_sparsification/problem.json",
+        "title": "Spectral Graph Sparsification",
+        "description": "Construct a sparse reweighted subgraph approximating the quadratic form of a weighted undirected graph Laplacian.",
         "family": "preparation",
         "problems": [
           "spectral-sparsification"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "neighborhood_sampling",
-        "name": "Neighborhood Sampling",
-        "contract": "problems/47_neighborhood_sampling/problem.json",
+        "title": "Neighborhood Sampling",
+        "description": "Sample multihop neighborhoods around seed vertices using declared fanouts and neighbor-selection probabilities.",
         "family": "preparation",
         "problems": [
           "neighborhood-sampling"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "random_walk_generation",
-        "name": "Graph Random-Walk Generation",
-        "contract": "problems/46_random_walk_generation/problem.json",
+        "title": "Graph Random-Walk Generation",
+        "description": "Generate vertex sequences sampled from a declared graph transition process.",
         "family": "preparation",
         "problems": [
           "random-walks"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_layout_force_directed",
-        "name": "Force-Directed Graph Layout",
-        "contract": "problems/36_graph_layout_force_directed/problem.json",
+        "title": "Force-Directed Graph Layout",
+        "description": "Given a graph, compute a position for every vertex in 2 or 3 dimensions under a declared force model, so that connected vertices are pulled together and all vertices repel each other, producing a drawing that visually reveals clusters and hubs.",
         "family": "preparation",
         "problems": [
           "force-directed-layout"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_laplacian_eigenpairs",
-        "name": "Graph Laplacian Eigenpairs",
-        "contract": "problems/63_graph_laplacian_eigenpairs/problem.json",
+        "title": "Graph Laplacian Eigenpairs",
+        "description": "Compute selected eigenpairs of the combinatorial or symmetric normalized Laplacian of a nonnegative undirected graph.",
         "family": "spectral",
         "problems": [
           "laplacian-eigenpairs"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_signal_denoising",
-        "name": "Graph Signal Denoising and Trend Filtering",
-        "contract": "problems/59_graph_signal_denoising/problem.json",
+        "title": "Graph Signal Denoising and Trend Filtering",
+        "description": "Estimate a vertex signal from noisy observations using a declared graph-difference regularizer.",
         "family": "spectral",
         "problems": [
           "graph-signal-denoising"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "persistent_homology",
-        "name": "Flag-Complex Persistent Homology",
-        "contract": "problems/67_persistent_homology/problem.json",
+        "title": "Flag-Complex Persistent Homology",
+        "description": "Compute persistence intervals over a declared prime field for the flag-complex filtration induced by nonnegative undirected edge filtration values.",
         "family": "spectral",
         "problems": [
           "persistent-homology"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_anomaly_detection",
-        "name": "Graph Anomaly Detection",
-        "contract": "problems/20_graph_anomaly_detection/problem.json",
+        "title": "Graph Anomaly Detection",
+        "description": "Rank graph entities by how strongly their declared structural or temporal features deviate from a specified normality reference.",
         "family": "statistics",
         "problems": [
           "graph-anomalies"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "null_model_significance_testing",
-        "name": "Null-Model Significance Testing via Degree-Preserving Graph Randomization",
-        "contract": "problems/37_null_model_significance_testing/problem.json",
+        "title": "Null-Model Significance Testing via Degree-Preserving Graph Randomization",
+        "description": "Given an observed graph and a declared structural statistic, determine how unusual the statistic's observed value is by comparing it against its distribution over an ensemble of randomized graphs sampled from a declared null model, typically one preserving the degree sequence.",
         "family": "statistics",
         "problems": [
           "null-model-significance"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "node_classification_regression",
-        "name": "Node Classification and Regression",
-        "contract": "problems/52_node_classification_regression/problem.json",
+        "title": "Node Classification and Regression",
+        "description": "Train or apply a graph model to predict categorical labels or numerical targets for specified vertices.",
         "family": "learning",
         "problems": [
           "node-learning"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_classification_regression",
-        "name": "Graph Classification and Regression",
-        "contract": "problems/53_graph_classification_regression/problem.json",
+        "title": "Graph Classification and Regression",
+        "description": "Predict one categorical label or numerical target for each graph in a collection.",
         "family": "learning",
         "problems": [
           "graph-learning"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "hypergraph_node_learning",
-        "name": "Hypergraph Node Classification and Regression",
-        "contract": "problems/65_hypergraph_node_learning/problem.json",
+        "title": "Hypergraph Node Classification and Regression",
+        "description": "Train or evaluate a declared hypergraph neural model to predict vertex labels or targets while preserving hyperedge incidence.",
         "family": "learning",
         "problems": [
           "hypergraph-node-learning"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_condensation",
-        "name": "Learned Graph Condensation",
-        "contract": "problems/70_graph_condensation/problem.json",
+        "title": "Learned Graph Condensation",
+        "description": "Learn a smaller synthetic attributed graph whose supervised training utility approximates that of the original training graph.",
         "family": "learning",
         "problems": [
           "graph-condensation"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "graph_based_geolocation",
-        "name": "Graph-Based Geolocation",
-        "contract": "problems/60_graph_based_geolocation/problem.json",
+        "title": "Graph-Based Geolocation",
+        "description": "Infer geographic coordinates for unlocated vertices using declared graph propagation or supervised graph-learning models.",
         "family": "learning",
         "problems": [
           "graph-geolocation"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "node_embedding",
-        "name": "Node Embedding",
-        "contract": "problems/50_node_embedding/problem.json",
+        "title": "Node Embedding",
+        "description": "Learn a vector for every vertex under a declared graph representation-learning objective.",
         "family": "learning",
         "problems": [
           "node-embedding"
-        ],
-        "runtime_integration": "implemented"
+        ]
       },
       {
         "id": "knowledge_graph_embedding",
-        "name": "Knowledge-Graph Embedding",
-        "contract": "problems/51_knowledge_graph_embedding/problem.json",
+        "title": "Knowledge-Graph Embedding",
+        "description": "Learn entity and relation representations from typed directed triples for relational link prediction.",
         "family": "learning",
         "problems": [
           "knowledge-graph-embedding"
-        ],
-        "runtime_integration": "implemented"
+        ]
       }
     ],
     "families": [
@@ -1201,6 +1130,7 @@
     "problems": [
       {
         "id": "node-lookup",
+        "problem_id": "node-lookup",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Look up entity records",
@@ -1299,6 +1229,7 @@
       },
       {
         "id": "edge-filter",
+        "problem_id": "edge-filter",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Filter relationship records and join endpoint attributes",
@@ -1481,6 +1412,7 @@
       },
       {
         "id": "neighbors",
+        "problem_id": "neighbors",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Find nearby entities over selected relationships",
@@ -1590,6 +1522,7 @@
       },
       {
         "id": "common-neighbors",
+        "problem_id": "common-neighbors",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Find the direct neighbors two entities share",
@@ -1692,6 +1625,7 @@
       },
       {
         "id": "query-paths",
+        "problem_id": "query-paths",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Find bounded connections between two entities",
@@ -1814,6 +1748,7 @@
       },
       {
         "id": "graph-aggregate",
+        "problem_id": "graph-aggregate",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Summarize recorded numeric values",
@@ -1952,6 +1887,7 @@
       },
       {
         "id": "query-subgraph",
+        "problem_id": "query-subgraph",
         "topic_id": "graph_record_queries",
         "family": "records",
         "title": "Extract selected records as a graph",
@@ -2134,6 +2070,7 @@
       },
       {
         "id": "node-embedding",
+        "problem_id": "node-embedding",
         "topic_id": "node_embedding",
         "family": "learning",
         "title": "Learn vertex vectors from edge or walk context objectives",
@@ -2267,6 +2204,7 @@
       },
       {
         "id": "knowledge-graph-embedding",
+        "problem_id": "knowledge-graph-embedding",
         "topic_id": "knowledge_graph_embedding",
         "family": "learning",
         "title": "Learn typed directed triple scores with DistMult",
@@ -2417,6 +2355,7 @@
       },
       {
         "id": "node-learning",
+        "problem_id": "node-learning",
         "topic_id": "node_classification_regression",
         "family": "learning",
         "title": "Train a graph-based vertex classifier or regressor",
@@ -2731,6 +2670,7 @@
       },
       {
         "id": "graph-learning",
+        "problem_id": "graph-learning",
         "topic_id": "graph_classification_regression",
         "family": "learning",
         "title": "Train a permutation-invariant graph predictor",
@@ -3019,6 +2959,7 @@
       },
       {
         "id": "hypergraph-node-learning",
+        "problem_id": "hypergraph-node-learning",
         "topic_id": "hypergraph_node_learning",
         "family": "learning",
         "title": "Learn vertex targets through the original hyperedge incidence",
@@ -3147,6 +3088,7 @@
       },
       {
         "id": "graph-geolocation",
+        "problem_id": "graph-geolocation",
         "topic_id": "graph_based_geolocation",
         "family": "learning",
         "title": "Propagate geographic seed locations under a geodesic objective",
@@ -3319,6 +3261,7 @@
       },
       {
         "id": "graph-condensation",
+        "problem_id": "graph-condensation",
         "topic_id": "graph_condensation",
         "family": "learning",
         "title": "Learn synthetic graph features by matching supervised gradients",
@@ -3451,6 +3394,7 @@
       },
       {
         "id": "graph-anomalies",
+        "problem_id": "graph-anomalies",
         "topic_id": "graph_anomaly_detection",
         "family": "statistics",
         "title": "Rank graph entities against a declared reference",
@@ -3514,6 +3458,7 @@
       },
       {
         "id": "entity-resolution",
+        "problem_id": "entity-resolution",
         "topic_id": "entity_resolution_blocking",
         "family": "preparation",
         "title": "Find candidate record pairs and resolve declared matches",
@@ -3580,6 +3525,7 @@
       },
       {
         "id": "graph-edit-distance",
+        "problem_id": "graph-edit-distance",
         "topic_id": "graph_edit_distance_mcs",
         "family": "similarity",
         "title": "Compute minimum graph edit cost with an executable witness",
@@ -3672,6 +3618,7 @@
       },
       {
         "id": "maximum-common-subgraph",
+        "problem_id": "maximum-common-subgraph",
         "topic_id": "graph_edit_distance_mcs",
         "family": "similarity",
         "title": "Find the largest common graph by vertex count",
@@ -3764,6 +3711,7 @@
       },
       {
         "id": "graph-coarsening",
+        "problem_id": "graph-coarsening",
         "topic_id": "graph_coarsening",
         "family": "preparation",
         "title": "Aggregate vertices and edges into a weighted quotient graph",
@@ -3829,6 +3777,7 @@
       },
       {
         "id": "spectral-sparsification",
+        "problem_id": "spectral-sparsification",
         "topic_id": "spectral_graph_sparsification",
         "family": "preparation",
         "title": "Sample fewer edges and measure every Laplacian distortion direction",
@@ -3881,6 +3830,7 @@
       },
       {
         "id": "frequent-subgraphs",
+        "problem_id": "frequent-subgraphs",
         "topic_id": "frequent_subgraph_mining",
         "family": "patterns",
         "title": "Mine patterns shared across graph transactions",
@@ -3983,6 +3933,7 @@
       },
       {
         "id": "single-graph-frequent-subgraphs",
+        "problem_id": "single-graph-frequent-subgraphs",
         "topic_id": "single_graph_frequent_subgraph_mining",
         "family": "patterns",
         "title": "Mine frequent labeled patterns within a graph",
@@ -4069,6 +4020,7 @@
       },
       {
         "id": "temporal-motifs",
+        "problem_id": "temporal-motifs",
         "topic_id": "temporal_motif_mining",
         "family": "motifs",
         "title": "Count graph patterns with ordered edge events",
@@ -4126,13 +4078,13 @@
           {
             "id": "everest",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "mayura",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -4145,6 +4097,7 @@
       },
       {
         "id": "knn-graph",
+        "problem_id": "knn-graph",
         "topic_id": "knn_graph_construction",
         "family": "preparation",
         "title": "Connect nearby feature vectors",
@@ -4212,6 +4165,7 @@
       },
       {
         "id": "hypergraph-partitioning",
+        "problem_id": "hypergraph-partitioning",
         "topic_id": "hypergraph_partitioning",
         "family": "communities",
         "title": "Partition hyperedges directly with bounded vertex weights",
@@ -4260,6 +4214,7 @@
       },
       {
         "id": "subgraph-isomorphism",
+        "problem_id": "subgraph-isomorphism",
         "topic_id": "subgraph_isomorphism",
         "family": "patterns",
         "title": "Find matches for a supplied graph pattern",
@@ -4312,7 +4267,7 @@
           {
             "id": "gmatch",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -4325,6 +4280,7 @@
       },
       {
         "id": "motif-counting",
+        "problem_id": "motif-counting",
         "topic_id": "graph_motif_counting",
         "family": "motifs",
         "title": "Count supplied connected motifs",
@@ -4385,19 +4341,19 @@
           {
             "id": "graphminer",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "graphset",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "dumato",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -4410,6 +4366,7 @@
       },
       {
         "id": "graphlet-counting",
+        "problem_id": "graphlet-counting",
         "topic_id": "graphlet_counting",
         "family": "motifs",
         "title": "Count connected induced graph shapes and vertex roles",
@@ -4464,6 +4421,7 @@
       },
       {
         "id": "group-steiner-tree",
+        "problem_id": "group-steiner-tree",
         "topic_id": "group_steiner_tree",
         "family": "connectivity",
         "title": "Connect representatives of every required group",
@@ -4511,7 +4469,7 @@
           {
             "id": "gpu4gst",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -4524,6 +4482,7 @@
       },
       {
         "id": "network-alignment",
+        "problem_id": "network-alignment",
         "topic_id": "network_alignment",
         "family": "similarity",
         "title": "Align two graphs while conserving edges and supplied similarities",
@@ -4597,6 +4556,7 @@
       },
       {
         "id": "influence-maximization",
+        "problem_id": "influence-maximization",
         "topic_id": "influence_maximization",
         "family": "importance",
         "title": "Choose seeds that maximize expected diffusion",
@@ -4662,7 +4622,7 @@
           {
             "id": "superfuser",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -4675,6 +4635,7 @@
       },
       {
         "id": "null-model-significance",
+        "problem_id": "null-model-significance",
         "topic_id": "null_model_significance_testing",
         "family": "statistics",
         "title": "Compare a statistic with a random graph ensemble",
@@ -4757,6 +4718,7 @@
       },
       {
         "id": "persistent-homology",
+        "problem_id": "persistent-homology",
         "topic_id": "persistent_homology",
         "family": "spectral",
         "title": "Track connected components and holes across edge thresholds",
@@ -4801,6 +4763,7 @@
       },
       {
         "id": "seeded-local-community",
+        "problem_id": "seeded-local-community",
         "topic_id": "seeded_local_community_detection",
         "family": "communities",
         "title": "Find a community around required seeds",
@@ -4853,6 +4816,7 @@
       },
       {
         "id": "force-directed-layout",
+        "problem_id": "force-directed-layout",
         "topic_id": "graph_layout_force_directed",
         "family": "preparation",
         "title": "Compute a force-directed network drawing",
@@ -4945,6 +4909,7 @@
       },
       {
         "id": "laplacian-eigenpairs",
+        "problem_id": "laplacian-eigenpairs",
         "topic_id": "graph_laplacian_eigenpairs",
         "family": "spectral",
         "title": "Compute Laplacian eigenvalues and eigenvectors",
@@ -5003,6 +4968,7 @@
       },
       {
         "id": "graph-signal-denoising",
+        "problem_id": "graph-signal-denoising",
         "topic_id": "graph_signal_denoising",
         "family": "spectral",
         "title": "Smooth noisy measurements over a graph",
@@ -5070,6 +5036,7 @@
       },
       {
         "id": "simrank",
+        "problem_id": "simrank",
         "topic_id": "simrank_vertex_similarity",
         "family": "similarity",
         "title": "Compare vertices by the similarity of their neighbors",
@@ -5162,6 +5129,7 @@
       },
       {
         "id": "widest-paths",
+        "problem_id": "widest-paths",
         "topic_id": "widest_paths",
         "family": "paths",
         "title": "Find the greatest bottleneck capacity from a source",
@@ -5193,6 +5161,7 @@
       },
       {
         "id": "top-k-critical-paths",
+        "problem_id": "top-k-critical-paths",
         "topic_id": "top_k_critical_paths_dag",
         "family": "paths",
         "title": "Find the highest-cost paths through a DAG",
@@ -5236,6 +5205,7 @@
       },
       {
         "id": "temporal-paths",
+        "problem_id": "temporal-paths",
         "topic_id": "temporal_fastest_paths",
         "family": "paths",
         "title": "Find earliest arrivals or fastest journeys through timed events",
@@ -5294,6 +5264,7 @@
       },
       {
         "id": "bounded-paths-cycles",
+        "problem_id": "bounded-paths-cycles",
         "topic_id": "hop_constrained_cycle_path_enumeration",
         "family": "paths",
         "title": "Enumerate bounded simple paths or cycles",
@@ -5371,6 +5342,7 @@
       },
       {
         "id": "community-detection",
+        "problem_id": "community-detection",
         "topic_id": "community_detection",
         "family": "communities",
         "title": "Divide a network into communities",
@@ -5440,25 +5412,25 @@
           {
             "id": "gleiden",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "parallel-louvain",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "parallel-leiden",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "parallel-leiden-plus",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -5471,6 +5443,7 @@
       },
       {
         "id": "balanced-partitioning",
+        "problem_id": "balanced-partitioning",
         "topic_id": "balanced_graph_partitioning",
         "family": "communities",
         "title": "Split a graph into balanced groups with few crossing edges",
@@ -5559,6 +5532,7 @@
       },
       {
         "id": "signed-balance",
+        "problem_id": "signed-balance",
         "topic_id": "signed_network_structural_balance",
         "family": "communities",
         "title": "Check balance or minimize frustrated connections",
@@ -5610,6 +5584,7 @@
       },
       {
         "id": "densest-subgraph",
+        "problem_id": "densest-subgraph",
         "topic_id": "densest_subgraph",
         "family": "dense",
         "title": "Find the region with the most edges or cliques per vertex",
@@ -5666,7 +5641,7 @@
           {
             "id": "cds",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -5679,6 +5654,7 @@
       },
       {
         "id": "densest-k-subgraph",
+        "problem_id": "densest-k-subgraph",
         "topic_id": "densest_k_subgraph",
         "family": "dense",
         "title": "Find exactly k vertices with the greatest internal edge value",
@@ -5730,6 +5706,7 @@
       },
       {
         "id": "quasi-cliques",
+        "problem_id": "quasi-cliques",
         "topic_id": "quasi_clique_mining",
         "family": "dense",
         "title": "Find groups meeting a minimum internal-degree fraction",
@@ -5775,7 +5752,7 @@
           {
             "id": "cuqc",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -5788,6 +5765,7 @@
       },
       {
         "id": "maximal-bicliques",
+        "problem_id": "maximal-bicliques",
         "topic_id": "maximal_biclique_enumeration",
         "family": "dense",
         "title": "Find completely connected groups across two sides",
@@ -5843,7 +5821,7 @@
           {
             "id": "cumbe",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -5856,6 +5834,7 @@
       },
       {
         "id": "butterfly-counting",
+        "problem_id": "butterfly-counting",
         "topic_id": "butterfly_counting_bipartite",
         "family": "motifs",
         "title": "Count four-way connections between two sides",
@@ -5936,13 +5915,13 @@
           {
             "id": "graphminer",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           },
           {
             "id": "gamma-butterfly",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -5952,6 +5931,7 @@
       },
       {
         "id": "transitive-closure",
+        "problem_id": "transitive-closure",
         "topic_id": "transitive_closure_reachability",
         "family": "paths",
         "title": "Find which places can reach each other",
@@ -6001,7 +5981,7 @@
           {
             "id": "gdlog",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -6014,6 +5994,7 @@
       },
       {
         "id": "overlapping-communities",
+        "problem_id": "overlapping-communities",
         "topic_id": "overlapping_community_detection",
         "family": "communities",
         "title": "Find overlapping tightly connected groups",
@@ -6058,6 +6039,7 @@
       },
       {
         "id": "breadth-first-search",
+        "problem_id": "breadth-first-search",
         "topic_id": "breadth_first_search",
         "family": "paths",
         "title": "Connections within a number of steps",
@@ -6113,7 +6095,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "exact",
@@ -6122,6 +6104,7 @@
       },
       {
         "id": "triangle-counting",
+        "problem_id": "triangle-counting",
         "topic_id": "triangle_counting_listing",
         "family": "motifs",
         "title": "Count or list triangles",
@@ -6165,12 +6148,12 @@
           {
             "id": "tot",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "wetric",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "exact",
@@ -6179,6 +6162,7 @@
       },
       {
         "id": "single-source-shortest-paths",
+        "problem_id": "single-source-shortest-paths",
         "topic_id": "single_source_shortest_paths",
         "family": "paths",
         "title": "Shortest weighted paths from one vertex",
@@ -6218,7 +6202,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "backend_dependent",
@@ -6230,6 +6214,7 @@
       },
       {
         "id": "many-source-shortest-paths",
+        "problem_id": "many-source-shortest-paths",
         "topic_id": "many_source_shortest_paths",
         "family": "paths",
         "title": "Shortest paths between selected vertex sets",
@@ -6274,7 +6259,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "backend_dependent",
@@ -6286,6 +6271,7 @@
       },
       {
         "id": "spanning-tree-forest",
+        "problem_id": "spanning-tree-forest",
         "topic_id": "spanning_tree_forest",
         "family": "connectivity",
         "title": "Minimum or maximum spanning forest",
@@ -6328,7 +6314,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "exact",
@@ -6337,6 +6323,7 @@
       },
       {
         "id": "connected-components",
+        "problem_id": "connected-components",
         "topic_id": "connected_components",
         "family": "connectivity",
         "title": "Connected vertex groups",
@@ -6369,12 +6356,12 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "ecl-scc",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -6384,6 +6371,7 @@
       },
       {
         "id": "topological-sort",
+        "problem_id": "topological-sort",
         "topic_id": "topological_sort",
         "family": "paths",
         "title": "Order a directed acyclic graph",
@@ -6409,6 +6397,7 @@
       },
       {
         "id": "pagerank",
+        "problem_id": "pagerank",
         "topic_id": "centrality_influential_node_mining",
         "family": "importance",
         "title": "PageRank influence scores",
@@ -6463,7 +6452,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "numerical",
@@ -6472,6 +6461,7 @@
       },
       {
         "id": "degree-centrality",
+        "problem_id": "degree-centrality",
         "topic_id": "centrality_influential_node_mining",
         "family": "importance",
         "title": "Rank vertices by their number of connections",
@@ -6516,6 +6506,7 @@
       },
       {
         "id": "betweenness-centrality",
+        "problem_id": "betweenness-centrality",
         "topic_id": "centrality_influential_node_mining",
         "family": "importance",
         "title": "Rank vertices that connect shortest paths",
@@ -6554,13 +6545,13 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "turbo-bc",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original all-source GPU Brandes kernels, float32 accumulation"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "backend_dependent",
@@ -6574,6 +6565,7 @@
       },
       {
         "id": "personalized-pagerank",
+        "problem_id": "personalized-pagerank",
         "topic_id": "personalized_pagerank_rwr",
         "family": "importance",
         "title": "Restart walks around seed vertices",
@@ -6692,12 +6684,12 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "kpar",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -6711,6 +6703,7 @@
       },
       {
         "id": "link-prediction",
+        "problem_id": "link-prediction",
         "topic_id": "link_prediction",
         "family": "similarity",
         "title": "Score potential links from local neighborhoods",
@@ -6768,7 +6761,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "numerical",
@@ -6780,6 +6773,7 @@
       },
       {
         "id": "maximal-independent-set",
+        "problem_id": "maximal-independent-set",
         "topic_id": "maximal_independent_set",
         "family": "selection",
         "title": "Find a non-conflicting group that cannot be extended",
@@ -6808,7 +6802,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "exact",
@@ -6817,6 +6811,7 @@
       },
       {
         "id": "vertex-coloring",
+        "problem_id": "vertex-coloring",
         "topic_id": "vertex_coloring",
         "family": "selection",
         "title": "Assign different colors to nearby vertices",
@@ -6855,7 +6850,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "heuristic",
@@ -6864,6 +6859,7 @@
       },
       {
         "id": "random-walks",
+        "problem_id": "random-walks",
         "topic_id": "random_walk_generation",
         "family": "preparation",
         "title": "Generate walks from chosen vertices",
@@ -6928,7 +6924,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "stochastic",
@@ -6941,6 +6937,7 @@
       },
       {
         "id": "neighborhood-sampling",
+        "problem_id": "neighborhood-sampling",
         "topic_id": "neighborhood_sampling",
         "family": "preparation",
         "title": "Sample connections around starting vertices",
@@ -7015,6 +7012,7 @@
       },
       {
         "id": "induced-subgraph",
+        "problem_id": "induced-subgraph",
         "topic_id": "induced_subgraph_ego_extraction",
         "family": "preparation",
         "title": "Extract a graph around selected vertices",
@@ -7073,7 +7071,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           }
         ],
         "quality": "exact",
@@ -7085,6 +7083,7 @@
       },
       {
         "id": "max-flow-min-cut",
+        "problem_id": "max-flow-min-cut",
         "topic_id": "max_flow_min_cut",
         "family": "connectivity",
         "title": "Find capacity and bottlenecks between two places",
@@ -7153,7 +7152,7 @@
           {
             "id": "ecl-maxflow",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "isolated original CUDA flow worker with native exact flow and cut certification"
           }
         ],
@@ -7167,6 +7166,7 @@
       },
       {
         "id": "weighted-matching",
+        "problem_id": "weighted-matching",
         "topic_id": "general_graph_weighted_matching",
         "family": "selection",
         "title": "Find the highest-value non-conflicting pairs",
@@ -7203,6 +7203,7 @@
       },
       {
         "id": "bipartite-matching",
+        "problem_id": "bipartite-matching",
         "topic_id": "bipartite_matching_assignment",
         "family": "selection",
         "title": "Match items on two sides by count, value or cost",
@@ -7261,7 +7262,7 @@
           {
             "id": "hungarian-cuda",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "isolated original CUDA assignment worker with native exact optimality verification"
           }
         ],
@@ -7275,6 +7276,7 @@
       },
       {
         "id": "maximal-cliques",
+        "problem_id": "maximal-cliques",
         "topic_id": "maximal_clique_enumeration",
         "family": "dense",
         "title": "Find complete groups that cannot be extended",
@@ -7311,20 +7313,20 @@
           {
             "id": "rdmce",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU count plus bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "mce-gpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU count plus bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "g2-aimd",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU count plus bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7337,6 +7339,7 @@
       },
       {
         "id": "maximum-clique",
+        "problem_id": "maximum-clique",
         "topic_id": "maximum_clique",
         "family": "dense",
         "title": "Find the largest fully connected group",
@@ -7369,20 +7372,20 @@
           {
             "id": "cuda-ms",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7391,6 +7394,7 @@
       },
       {
         "id": "k-cliques",
+        "problem_id": "k-cliques",
         "topic_id": "k_clique_counting_enumeration",
         "family": "dense",
         "title": "Count or list complete groups of a chosen size",
@@ -7440,20 +7444,20 @@
           {
             "id": "graphset",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU count plus optional bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gamma",
             "device": "gpu",
-            "compiled": true,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "kcgpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7466,6 +7470,7 @@
       },
       {
         "id": "biconnected-components",
+        "problem_id": "biconnected-components",
         "topic_id": "biconnected_components",
         "family": "connectivity",
         "title": "Find fragile connections and cut vertices",
@@ -7499,6 +7504,7 @@
       },
       {
         "id": "k-truss",
+        "problem_id": "k-truss",
         "topic_id": "k_truss_decomposition",
         "family": "dense",
         "title": "Find connections supported by triangles",
@@ -7528,12 +7534,12 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "acctd",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -7543,6 +7549,7 @@
       },
       {
         "id": "k-core",
+        "problem_id": "k-core",
         "topic_id": "k_core_decomposition",
         "family": "dense",
         "title": "Find the well-connected core",
@@ -7576,13 +7583,13 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": true
+            "compiled": false
           },
           {
             "id": "kcore-gpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU peeling kernels"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7591,6 +7598,7 @@
       },
       {
         "id": "maximum-independent-set",
+        "problem_id": "maximum-independent-set",
         "topic_id": "maximum_independent_set",
         "family": "selection",
         "title": "Find the largest non-conflicting group",
@@ -7622,20 +7630,20 @@
           {
             "id": "cuda-ms",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7644,6 +7652,7 @@
       },
       {
         "id": "minimum-vertex-cover",
+        "problem_id": "minimum-vertex-cover",
         "topic_id": "minimum_vertex_cover",
         "family": "selection",
         "title": "Cover every connection with as few vertices as possible",
@@ -7683,20 +7692,20 @@
           {
             "id": "cuda-ms",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
-            "compiled": true,
-            "execution": "original GPU witness plus native optimality proof"
+            "compiled": false,
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -7705,6 +7714,7 @@
       },
       {
         "id": "dynamic-triangle-counting",
+        "problem_id": "dynamic-triangle-counting",
         "topic_id": "triangle_counting_listing",
         "family": "motifs",
         "title": "Update triangle counts after an edge batch",
@@ -7753,7 +7763,7 @@
           {
             "id": "edtc",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -7763,6 +7773,7 @@
       },
       {
         "id": "maximal-biclique-counting",
+        "problem_id": "maximal-biclique-counting",
         "topic_id": "maximal_biclique_enumeration",
         "family": "dense",
         "title": "Count all maximal bicliques",
@@ -7784,7 +7795,7 @@
           {
             "id": "mbe-gpu",
             "device": "gpu",
-            "compiled": true,
+            "compiled": false,
             "execution": "original native CUDA adapter; runtime profile and output checks"
           }
         ],
@@ -7793,13 +7804,13 @@
         "evidence_status": "requires_matching_validation_report"
       }
     ],
-    "abi_version": 1,
-    "implementation_sha256": "202c5c6189682ae44c352bc61ec66fd41c66ec1bd0e3cea1c1291547529584b1",
+    "abi_version": 2,
+    "implementation_sha256": "3ee0c28349b01d0f9c48b9c8d0ae6117188a0d277ccaaae37878a315e77ea526",
     "python_runtime_required": false,
     "file_readers": [
       {
         "id": "libcudf-csv",
-        "compiled": true,
+        "compiled": false,
         "device": "gpu"
       }
     ],
@@ -7807,7 +7818,7 @@
       "command": "project_graph",
       "profile": "native-table-projection-v1",
       "inline_tables": true,
-      "csv_files": true,
+      "csv_files": false,
       "joins": "explicit many-to-one; required, inner or left",
       "duplicates": [
         "preserve",

@@ -59,6 +59,16 @@ def build(native: dict) -> dict:
     research = [{**a, **public_links.get(a["paper_id"], {})} for a in research]
     families = {row["id"]: row for row in taxonomy["families"]}
     topics = {row["id"]: row for row in metadata["topics"]}
+    # Formal definitions are documentation inputs. The runnable catalog now
+    # carries topic text rather than paths to these historical contracts.
+    for path in sorted((ROOT / "problems").glob("*/problem.json")):
+        spec = json.loads(path.read_text())
+        topic = topics[spec["topic_id"]]
+        assert "contract" not in topic, f"Duplicate formal definition: {topic['id']}"
+        topic["contract"] = path.relative_to(ROOT).as_posix()
+    for topic in topics.values():
+        topic["name"] = topic["title"]
+        topic.setdefault("contract", None)
     problem_families = {
         problem: family["id"]
         for family in taxonomy["families"]
@@ -66,8 +76,8 @@ def build(native: dict) -> dict:
     }
     assert len(families) == len(taxonomy["families"]), "Duplicate family"
     assert len(topics) == len(metadata["topics"]), "Duplicate topic"
-    assert {p["id"]: p.get("contract") for p in native["topics"]} == {
-        p["id"]: p.get("contract") for p in topics.values()
+    assert {p["id"]: (p["title"], p["description"]) for p in native["topics"]} == {
+        p["id"]: (p["title"], p["description"]) for p in topics.values()
     }, "Rebuild the native runtime: its topic taxonomy is stale"
     assert native["families"] == taxonomy["families"], "Rebuild the native runtime: its family taxonomy is stale"
     problems = sorted(native["problems"], key=lambda row: row["id"])
@@ -86,9 +96,11 @@ def build(native: dict) -> dict:
     sources = [
         "catalog/family.json",
         "catalog/problems.json",
+        "catalog/topics.json",
         "catalog/algo.json",
         "catalog/artifact_sources.json",
         "catalog/site_reference_links.json",
+        "catalog/problem_reading_guide.json",
     ]
     for topic in topics.values():
         assert topic["family"] in families
@@ -98,7 +110,7 @@ def build(native: dict) -> dict:
             if contract
             else {
                 "name": topic["name"],
-                "problem_statement": "Look up, filter and summarize canonical vertex and edge records. These workflow utilities are listed separately from the formal research topic contracts.",
+                "problem_statement": topic["description"],
             }
         )
         if contract:
@@ -152,6 +164,27 @@ def build(native: dict) -> dict:
     }
 
 
+def public_document(document):
+    """Preserve the public explorer's v1 wire names while using runnable data.
+
+    The existing reader calls formal topics `problems` and runnable entries
+    `operations`. These are serialization names, not an execution taxonomy.
+    """
+    def renamed(row, before, after):
+        return {after if key == before else key: value for key, value in row.items()}
+
+    return {
+        **{key: value for key, value in document.items() if key not in {"topics", "problems", "families", "counts"}},
+        "counts": renamed(document["counts"], "problems", "operations"),
+        "families": [renamed(row, "problems", "operations") for row in document["families"]],
+        "problems": [renamed(row, "problem_ids", "operation_ids") for row in document["topics"]],
+        "operations": [
+            {**{key: value for key, value in row.items() if key != "topic_id"}, "problem_id": row["topic_id"]}
+            for row in document["problems"]
+        ],
+    }
+
+
 def vague_term_families():
     path = ROOT / "catalog/vague_terms.json"
     if not path.is_file():
@@ -176,7 +209,7 @@ def main():
     )
     args = parser.parse_args()
     document = build(native_catalog(args.binary, args.check))
-    encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+    encoded = json.dumps(public_document(document), ensure_ascii=False, indent=2) + "\n"
     outputs = {ROOT / "docs-src/catalog.json": encoded}
     outputs.update({ROOT / "docs-src" / path: content for path, content in generated_pages(document).items()})
     outputs.update(vague_term_families())

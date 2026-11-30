@@ -1,18 +1,18 @@
 # Communities & partitions
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.
 
 **Start with this question:** How should vertices be grouped or partitioned?
 
-[Explore these operations](../explorer.md#family/communities) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/communities) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Disjoint Community Detection](#community_detection)
 - [Seeded Local Community Detection](#seeded_local_community_detection)
@@ -39,30 +39,30 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 **Required outputs:** `community_by_vertex`, `community_count`, `quality_score`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp` | `gleiden`, `parallel-louvain`, `parallel-leiden`, `parallel-leiden-plus` | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp` | — | Parameter dependent |
 
 **`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run community-detection INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/16_community_detection/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - cuGraph Ensemble Clustering for Graphs — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Leiden community detection — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
@@ -88,9 +88,9 @@ S_0 is the seed set; a nontrivial feasible set is required and volume follows th
 
 **Required outputs:** `vertices`, `conductance`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp` | — | Heuristic |
 
@@ -98,20 +98,20 @@ S_0 is the seed set; a nontrivial feasible set is required and volume follows th
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run seeded-local-community INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/seeded_local_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/seeded_local_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/49_seeded_local_community_detection/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
@@ -135,9 +135,9 @@ Each C_i is a k-clique; connected components of this clique-adjacency graph indu
 
 **Required outputs:** `communities`, `community_ids_by_vertex`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp` | — | Exact |
 
@@ -145,20 +145,20 @@ Each C_i is a k-clique; connected components of this clique-adjacency graph indu
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run overlapping-communities INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/overlapping_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/overlapping_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/17_overlapping_community_detection/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 This utility group has no separate research-paper entry in the catalog.
 
@@ -180,9 +180,9 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 **Required outputs:** `partition_assignment`, `objective_value`, `part_sizes`, `balanced`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp` | — | Exact |
 
@@ -190,20 +190,20 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run balanced-partitioning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/balanced_graph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/balanced_graph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/30_balanced_graph_partitioning/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [G-kway: Multilevel GPU-Accelerated k-way Graph Partitioner using Task Graph Parallelism](https://doi.org/10.1145/3649329.3656238). ACM/IEEE DAC 2024 (journal version: ACM TODAES 2025), 2024.
 - [HyperG: Multilevel GPU-Accelerated k-way Hypergraph Partitioner](https://doi.org/10.1145/3658617.3697551). ACM/IEEE ICCAD 2024, 2024.
@@ -227,9 +227,9 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 **Required outputs:** `partition`, `objective_value`, `part_weights`, `feasible`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp` | — | Exact |
 
@@ -237,20 +237,20 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run hypergraph-partitioning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/hypergraph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/hypergraph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/54_hypergraph_partitioning/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [gHyPart: GPU-friendly End-to-End Hypergraph Partitioner](https://doi.org/10.1145/3711925). ACM TACO, 2025 · [Author code](https://github.com/zlwu92/gHyPart_TACO).
 - [Hypergraph Partitioning on GPU with Distinct Incident Hyperedges and Size Constraints](https://arxiv.org/abs/2605.20497). Research reference, 2026 · [Author code](https://github.com/EMJzero/AxonCUDA).
@@ -276,9 +276,9 @@ s is the edge sign. Zero disagreement certifies two-faction balance.
 
 **Required outputs:** `balanced`, `faction_assignment`, `frustrated_weight`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp` | — | Exact |
 
@@ -286,20 +286,20 @@ s is the edge sign. Zero disagreement certifies two-faction balance.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run signed-balance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/signed_network_structural_balance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/signed_network_structural_balance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/32_signed_network_structural_balance/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Discovering and Balancing Fundamental Cycles in Large Signed Graphs](https://doi.org/10.1145/3458817.3476153). ACM/IEEE SC 2021, 2021 · [Author code](https://github.com/burtscher/graphBplus).
 - [Signed Graph Balancing in Linear Time](https://doi.org/10.1145/3818671.3818675). ACM GPGPU 2026 (18th Workshop on General Purpose Processing Using GPU), 2026 · [Author code](https://github.com/burtscher/ECL-SGB).

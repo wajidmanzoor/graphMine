@@ -817,7 +817,7 @@
     "returns": "No value; mutates the typed options object.",
     "details": [
       "Part of the optional typed-library `graphmine` CLI, which is separate from the native-runtime `graphmine-native` CLI.",
-      "timeout-seconds must be a positive unsigned integer; worker-directory is passed as the local adapter output location."
+      "timeout-seconds must be an unsigned integer; zero disables the timeout. worker-directory selects the local directory containing adapter executables."
     ]
   },
   "namespaceanonymous__namespace_02graphmine_8cpp_03_1a9e68141a362d8d3a52c82405dd060c99": {
@@ -830,7 +830,7 @@
       "Part of the optional typed-library `graphmine` CLI, which is separate from the native-runtime `graphmine-native` CLI."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1aa5cbed7771550458f01af718c7403580": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a5214358d79368a7a88d909a57901cdd2": {
     "summary": "Dispatch the typed expansion problems and serialize their topic-specific outputs.",
     "parameters": {
       "problem": "connected-components, max-flow-min-cut, linear-assignment, transitive-closure, or butterfly-counting.",
@@ -843,7 +843,7 @@
       "Checks each problem's adapter name and projection contract. Connected components requires connectivity mode; flow requires source/sink; the final branch handles butterflies."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1aebf9c13856958dbc9cb33a5509d7c742": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a5fa93bee9bc625f35a2b5169f7d08ad3": {
     "summary": "Dispatch the typed repaired-adapter problems and serialize their selected outputs.",
     "parameters": {
       "problem": "k-truss, densest-subgraph, maximal-biclique-counting, personalized-pagerank, group-steiner-tree, or influence-maximization.",
@@ -856,7 +856,7 @@
       "Personalized PageRank requires explicit restart probability 0.2 and exposes approximate scores. Group Steiner reads inline JSON groups. Influence requires independent cascade and rejects a request for a certified approximation guarantee."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a2a3c719ad1c8d2f5dd6d59ed27bedd5d": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a6df41f451fffd60da43c3d28e2d11f98": {
     "summary": "Return the typed CLI's static problem registry.",
     "parameters": {},
     "returns": "Const reference to descriptors containing problem ID, research topic, usage, and backend provider.",
@@ -875,7 +875,7 @@
       "Part of the optional typed-library `graphmine` CLI, which is separate from the native-runtime `graphmine-native` CLI."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a3b45d20fe18b7edfe532ce077b7b5674": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a3943c545b09e3c201fb6fe89fc39e0d1": {
     "summary": "Serialize one problem and query its current backend metadata.",
     "parameters": {
       "problem": "Registry descriptor with a callable backend provider."
@@ -885,7 +885,7 @@
       "Part of the optional typed-library `graphmine` CLI, which is separate from the native-runtime `graphmine-native` CLI."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a557e27125947aa070ed20bbf32993c6f": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a1fa3b33009968913dfe63510861cd51d": {
     "summary": "Resolve a typed CLI problem name after underscore normalization.",
     "parameters": {
       "name": "Problem name; underscores are converted to hyphens before matching."
@@ -914,7 +914,7 @@
       "Part of the optional typed-library `graphmine` CLI, which is separate from the native-runtime `graphmine-native` CLI."
     ]
   },
-  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a6958ab676a41c9221aa6e1787de246a7": {
+  "namespaceanonymous__namespace_02graphmine_8cpp_03_1a91215ebb7a3cf964dfc5a92d23102ad3": {
     "summary": "Route a resolved typed CLI problem to its argument parser and execution wrapper.",
     "parameters": {
       "problem": "Canonical hyphenated problem ID, normally obtained from find_problem.",

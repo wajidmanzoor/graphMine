@@ -1,24 +1,24 @@
 # Look up records
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Which stored records or connections match my request? Look up, filter and summarize stored vertex and edge records, including bounded connection queries and extraction by record selectors. Path queries overlap with paths, and graph extraction overlaps with preparation; choose this family when the goal is retrieving records satisfying a request.
 
 **Start with this question:** Which stored records or connections match my request?
 
-[Explore these operations](../explorer.md#family/records) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/records) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Canonical graph record queries](#graph_record_queries)
 
 ## Canonical graph record queries {#graph_record_queries}
 
-Look up, filter and summarize canonical vertex and edge records. These workflow utilities are listed separately from the formal research problem contracts.
+Look up, filter and summarize stored vertex and edge records, query bounded paths, or extract selected graph records. query-paths returns all hop-shortest or all vertex-simple source-to-target paths up to a hop limit over filtered records; bounded-paths-cycles in paths enumerates directed simple paths or cycles, with optional chronological ordering. query-subgraph extracts vertex-induced, edge-induced or filtered-neighborhood records; induced-subgraph in preparation extracts an induced graph on selected vertices or an ego neighborhood around seeds.
 
 $$
 R' = \{r\in R : P_1(r)\land\cdots\land P_m(r)\}
@@ -28,9 +28,9 @@ R is a collection of original records; each P is a declared predicate.
 
 **Example question:** “Which records have at least ten connections?”
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`common-neighbors`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
 | [`edge-filter`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
@@ -56,17 +56,17 @@ R is a collection of original records; each P is a declared predicate.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run common-neighbors INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_record_queries) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_record_queries) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 This utility group has no separate research-paper entry in the catalog.

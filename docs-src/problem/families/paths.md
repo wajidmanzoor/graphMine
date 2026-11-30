@@ -1,18 +1,18 @@
 # Paths & reachability
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 How do I get from A to B, what can reach what, or in what order? Search, optimize or enumerate routes, compute reachability, or order dependencies. Bounded path queries also exist in records; choose this family when the goal is route analysis or dependency order.
 
 **Start with this question:** How do I get from A to B, what can reach what, or in what order?
 
-[Explore these operations](../explorer.md#family/paths) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/paths) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Breadth-First Search and Unweighted Shortest Paths](#breadth_first_search)
 - [Weighted Single-Source Shortest Paths](#single_source_shortest_paths)
@@ -42,30 +42,30 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 **Required outputs:** `distances`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp` | `libcugraph` | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp` | — | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run breadth-first-search INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/breadth_first_search) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/breadth_first_search) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/38_breadth_first_search/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GARDENIA: A Domain-specific Benchmark Suite for Next-generation Accelerators](https://arxiv.org/abs/1708.04567). arXiv; ACM JETC 2018, 2017 · [Author code](https://github.com/chenxuhao/gardenia).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
@@ -91,30 +91,30 @@ Edge weights w are nonnegative path costs.
 
 **Required outputs:** `distances`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp` | `libcugraph` | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp` | — | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run single-source-shortest-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/single_source_shortest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/single_source_shortest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/39_single_source_shortest_paths/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GARDENIA: A Domain-specific Benchmark Suite for Next-generation Accelerators](https://arxiv.org/abs/1708.04567). arXiv; ACM JETC 2018, 2017 · [Author code](https://github.com/chenxuhao/gardenia).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
@@ -140,30 +140,30 @@ D contains shortest-path costs for the requested origins and destinations.
 
 **Required outputs:** `distance_matrix`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp` | `libcugraph` | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp` | — | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run many-source-shortest-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/many_source_shortest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/many_source_shortest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/40_many_source_shortest_paths/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [A Multi-Stage CUDA Kernel for Floyd-Warshall](https://arxiv.org/abs/1001.4108). Research preprint, 2010 · [Author code](https://github.com/MTB90/cuda-floyd_warshall).
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
@@ -188,9 +188,9 @@ c is edge capacity; a path is only as wide as its smallest capacity.
 
 **Required outputs:** `bottleneck_capacity`, `reachable`, `is_source`, `predecessor`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`widest-paths`](../explorer.md#problem/widest_paths) | `cpp` | — | Exact |
 
@@ -198,20 +198,20 @@ c is edge capacity; a path is only as wide as its smallest capacity.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run widest-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/widest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/widest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/61_widest_paths/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - nvGRAPH max-min widest path — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/nvgraph).
 
@@ -233,9 +233,9 @@ The set of journeys J obeys edge times. Earliest-arrival mode minimizes arrival 
 
 **Required outputs:** `values`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`temporal-paths`](../explorer.md#problem/temporal_fastest_paths) | `cpp` | — | Exact |
 
@@ -243,23 +243,23 @@ The set of journeys J obeys edge times. Earliest-arrival mode minimizes arrival 
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run temporal-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/temporal_fastest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/temporal_fastest_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/57_temporal_fastest_paths/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-- [GPU Algorithm for Earliest Arrival Time Problem in Public Transport Networks](https://arxiv.org/abs/1912.00966). arXiv; HiPC 2020, 2019.
-- [GPU Algorithms for Fastest Path Problem in Temporal Graphs](https://doi.org/10.1145/3673038.3673105). ICPP 2024, 2024.
+- [GPU Algorithm for Earliest Arrival Time Topic in Public Transport Networks](https://arxiv.org/abs/1912.00966). arXiv; HiPC 2020, 2019.
+- [GPU Algorithms for Fastest Path Topic in Temporal Graphs](https://doi.org/10.1145/3673038.3673105). ICPP 2024, 2024.
 - [TempGraph: An Efficient Chain-driven Temporal Graph Computing Framework on the GPU](https://doi.org/10.1145/3676642.3736116). ASPLOS 2025, 2025.
 
 ## Top-k Critical Paths in DAGs {#top_k_critical_paths_dag}
@@ -280,9 +280,9 @@ Paths run from declared sources to sinks in a directed acyclic graph; w is delay
 
 **Required outputs:** `paths`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`top-k-critical-paths`](../explorer.md#problem/top_k_critical_paths_dag) | `cpp` | — | Exact |
 
@@ -290,20 +290,20 @@ Paths run from declared sources to sinks in a directed acyclic graph; w is delay
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run top-k-critical-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/top_k_critical_paths_dag) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/top_k_critical_paths_dag) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/58_top_k_critical_paths_dag/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU-accelerated Path-based Timing Analysis](https://doi.org/10.1109/DAC18074.2021.9586316). DAC 2021, 2021.
 - [HeteroCPPR: Accelerating Common Path Pessimism Removal with Heterogeneous CPU-GPU Parallelism](https://tsung-wei-huang.github.io/publications/). ICCAD 2021, 2021.
@@ -327,9 +327,9 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 **Required outputs:** `paths_or_cycles`, `result_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp` | — | Exact |
 
@@ -337,20 +337,20 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run bounded-paths-cycles INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/hop_constrained_cycle_path_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/hop_constrained_cycle_path_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/26_hop_constrained_cycle_path_enumeration/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [A GPU-based parallel algorithm for enumerating all chordless cycles in graphs](https://arxiv.org/abs/1410.4876). arXiv preprint, 2014.
 - [Fast parallel algorithms for finding elementary circuits of a directed graph: a GPU-based approach](https://link.springer.com/article/10.1007/s11227-022-04835-3). The Journal of Supercomputing, 2022.
@@ -374,30 +374,30 @@ The contract declares whether zero-length paths count as reachability.
 
 **Required outputs:** `reachability_results`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp` | `gdlog` | Exact |
+| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp` | — | Exact |
 
 **`transitive-closure`** — Exact reflexive reachability: every vertex reaches itself by a zero-length path. Preserve graph direction, ignore weights, loops and duplicates. Count-only closure has a complete scalar and incomplete pair-list port.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run transitive-closure INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/transitive_closure_reachability) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/transitive_closure_reachability) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/33_transitive_closure_reachability/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Anti-Section Transitive Closure](https://ieeexplore.ieee.org/document/9680370/). IEEE HiPC 2021, 2021.
 - [Optimizing Datalog for the GPU](https://doi.org/10.1145/3669940.3707274). ACM PPoPP 2025, 2024 · [Author code](https://github.com/harp-lab/gdlog).
@@ -421,9 +421,9 @@ pi is a vertex ordering; a directed cycle prevents such an ordering.
 
 **Required outputs:** `is_dag`, `order`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`topological-sort`](../explorer.md#problem/topological_sort) | `cpp` | — | Exact |
 
@@ -431,20 +431,20 @@ pi is a vertex ordering; a directed cycle prevents such an ordering.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run topological-sort INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/topological_sort) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/topological_sort) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/45_topological_sort/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Parallel Depth-First Search for Directed Acyclic Graphs](https://mgarland.org/papers/2017/dfs/). NVIDIA technical report; IA3 2017, 2017.
 - cuGraph frontier-based topological levels (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).

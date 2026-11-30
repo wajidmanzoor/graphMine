@@ -1,18 +1,18 @@
 # Statistics & anomalies
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Is this unusual compared with a baseline or a random graph? Detect graph anomalies under an explicit baseline or assess significance against a declared null-model ensemble.
 
 **Start with this question:** Is this unusual compared with a baseline or a random graph?
 
-[Explore these operations](../explorer.md#family/statistics) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/statistics) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Graph Anomaly Detection](#graph_anomaly_detection)
 - [Null-Model Significance Testing via Degree-Preserving Graph Randomization](#null_model_significance_testing)
@@ -35,9 +35,9 @@ phi is the declared feature vector and R the reference for normal behavior; a sc
 
 **Required outputs:** `ranked_anomalies`, `scored_entity_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-anomalies`](../explorer.md#problem/graph_anomaly_detection) | `cpp` | — | Numerical |
 
@@ -45,20 +45,20 @@ phi is the declared feature vector and R the reference for normal behavior; a sc
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-anomalies INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_anomaly_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_anomaly_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/20_graph_anomaly_detection/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [PyGOD: A Python Library for Graph Outlier Detection](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research 25(141), 2024 · [Author code](https://github.com/pygod-team/pygod).
 - [PyGOD: A Python Library for Graph Outlier Detection](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research 25(141), 2024 · [Author code](https://github.com/pygod-team/pygod).
@@ -82,9 +82,9 @@ This illustrates an upper-tail empirical test; the declared null model, tail, an
 
 **Required outputs:** `observed_value`, `null_distribution_summary`, `z_score`, `empirical_p_value`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp` | — | Statistical estimate |
 
@@ -92,19 +92,19 @@ This illustrates an upper-tail empirical test; the declared null model, tail, an
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run null-model-significance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/null_model_significance_testing) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/null_model_significance_testing) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/37_null_model_significance_testing/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 This utility group has no separate research-paper entry in the catalog.

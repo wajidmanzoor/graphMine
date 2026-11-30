@@ -1,18 +1,18 @@
 # Cliques & dense subgraphs
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
-Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These operations select subgraphs satisfying a structural definition; they do not require a partition of all vertices.
+Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.
 
 **Start with this question:** Which tightly connected groups exist?
 
-[Explore these operations](../explorer.md#family/dense) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/dense) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Maximal Clique Enumeration](#maximal_clique_enumeration)
 - [Maximum Clique](#maximum_clique)
@@ -42,30 +42,30 @@ Maximal means that no vertex can be added; it does not mean largest.
 
 **Required outputs:** `cliques`, `returned_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-cliques`](../explorer.md#problem/maximal_clique_enumeration) | `cpp` | `rdmce`, `mce-gpu`, `g2-aimd` | Exact |
+| [`maximal-cliques`](../explorer.md#problem/maximal_clique_enumeration) | `cpp` | — | Exact |
 
 **`maximal-cliques`** — Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run maximal-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/maximal_clique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal_clique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/01_maximal_clique_enumeration/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Parallelizing Maximal Clique Enumeration on GPUs](https://arxiv.org/abs/2212.01473). PACT 2023, 2023 · [Author code](https://github.com/yen-hsiang-chang/mce-gpu).
 - [G2-AIMD: A Memory-Efficient Subgraph-Centric Framework for Efficient Subgraph Finding on GPUs](https://doi.org/10.1109/ICDE60146.2024.00245). IEEE ICDE 2024, 2024 · [Author code](https://github.com/Pz1996/g2-aimd).
@@ -89,30 +89,30 @@ Every pair of selected vertices must be adjacent; the objective is group size.
 
 **Required outputs:** `maximum_size`, `cliques`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp` | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu` | Exact |
+| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp` | — | Exact |
 
 **`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run maximum-clique INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/maximum_clique) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximum_clique) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/02_maximum_clique/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Implementation of a Maximum Clique Search Procedure on CUDA](https://doi.org/10.1007/s10732-018-9393-x). Journal of Heuristics, 2019 · [Author code](https://github.com/pawelld/CUDA-MS).
 - [Maximum Clique Enumeration on the GPU](https://escholarship.org/uc/item/7j96s061). IPDPSW/GrAPL 2023, 2023 · [Author code](https://github.com/owensgroup/GPUMaximumClique).
@@ -136,30 +136,30 @@ k is the exact number of vertices in each clique.
 
 **Required outputs:** `count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-cliques`](../explorer.md#problem/k_clique_counting_enumeration) | `cpp` | `graphset`, `gamma`, `kcgpu` | Exact |
+| [`k-cliques`](../explorer.md#problem/k_clique_counting_enumeration) | `cpp` | — | Exact |
 
 **`k-cliques`** — Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run k-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/k_clique_counting_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k_clique_counting_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/03_k_clique_counting_enumeration/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Parallel K-Clique Counting on GPUs](https://arxiv.org/abs/2104.13209). ACM ICS 2022, 2022 · [Author code](https://github.com/ssmoha7/KCGPU).
 - [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
@@ -183,12 +183,12 @@ A and B form a complete two-sided group and neither side can be enlarged while p
 
 **Required outputs:** `bicliques`, `returned_count`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-biclique-counting`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | `mbe-gpu` | Exact |
-| [`maximal-bicliques`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | `cumbe` | Exact |
+| [`maximal-biclique-counting`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | — | Exact |
+| [`maximal-bicliques`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | — | Exact |
 
 **`maximal-biclique-counting`** — Count nonempty maximal bicliques with attributes.side=left|right on every vertex. Undirected simple projection. MBE-GPU count is checked against bounded native enumeration; no size filtering.
 
@@ -196,20 +196,20 @@ A and B form a complete two-sided group and neither side can be enlarged while p
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run maximal-biclique-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/maximal_biclique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal_biclique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/09_maximal_biclique_enumeration/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient Maximal Biclique Enumeration on GPUs](https://doi.org/10.1145/3581784.3607059). SC 2023, 2023 · [Author code](https://github.com/fhxu00/MBE-GPU).
 - [cuMBE: GPU-Accelerated Maximal Biclique Enumeration](https://arxiv.org/abs/2401.05039). arXiv preprint, 2024 · [Author code](https://github.com/NTUDDSNLab/cuMBE).
@@ -233,30 +233,30 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 **Required outputs:** `quasi_cliques`, `complete`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp` | `cuqc` | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp` | — | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run quasi-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/quasi_clique_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/quasi_clique_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/04_quasi_clique_mining/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU-Accelerated Maximal Quasi-Clique Mining](https://doi.org/10.1109/BigData66926.2025.11401709). IEEE BigData 2025, 2025 · [Author code](https://github.com/Mike12041204/cuQC).
 
@@ -278,30 +278,30 @@ C_k counts k-cliques. k=2 gives edges per vertex; weighted k=2 uses the sum of e
 
 **Required outputs:** `vertices`, `density`, `clique_order`, `clique_count`, `induced_edge_value`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp` | `cds` | Exact |
+| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp` | — | Exact |
 
 **`densest-subgraph`** — Exact induced k-clique count divided by vertex count. Weighted density is defined for clique_order=2, summing parallel weights. Undirected input; loops discarded. Native rational maximum-weight closure for minimum_vertices=1; bounded exhaustive cardinality search otherwise.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run densest-subgraph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/densest_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/densest_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/05_densest_subgraph/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Bound-Tightened Densest Subgraph Discovery on GPU](https://doi.org/10.1145/3802023). PACMMOD / SIGMOD 2026, 2026 · [Author code](https://github.com/wajidmanzoor/CDS).
 
@@ -323,9 +323,9 @@ Here k fixes the number of selected vertices; unweighted edges have unit value.
 
 **Required outputs:** `vertices`, `induced_edge_value`, `density`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`densest-k-subgraph`](../explorer.md#problem/densest_k_subgraph) | `cpp` | — | Exact |
 
@@ -333,20 +333,20 @@ Here k fixes the number of selected vertices; unweighted edges have unit value.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run densest-k-subgraph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/densest_k_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/densest_k_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/06_densest_k_subgraph/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 This utility group has no separate research-paper entry in the catalog.
 
@@ -368,30 +368,30 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 **Required outputs:** `core_number_by_vertex`, `degeneracy`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp` | `libcugraph`, `kcore-gpu` | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp` | — | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run k-core INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/k_core_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k_core_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/07_k_core_decomposition/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
@@ -416,30 +416,30 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 **Required outputs:** `truss_number_by_edge`, `maximum_truss_number`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp` | `libcugraph`, `acctd` | Exact |
+| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp` | — | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run k-truss INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/k_truss_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k_truss_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/08_k_truss_decomposition/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [Accelerating Truss Decomposition on Heterogeneous Processors](https://www.vldb.org/pvldb/vol13/p1751-che.pdf). PVLDB, 2020 · [Author code](https://github.com/RapidsAtHKUST/AccTrussDecomposition).

@@ -63,13 +63,13 @@
     ]
   },
   "namespaceanonymous__namespace_02cli_8cpp_03_1a9e819c1bc02ade3df8ef1265e5d17908": {
-    "summary": "Read an entire request or graph file with a fixed input-size bound.",
+    "summary": "Read an entire request or graph file into an owned string.",
     "parameters": {
       "path": "File path, or \"-\" to read standard input."
     },
     "returns": "Raw input bytes in an owned string.",
     "details": [
-      "Rejects inputs larger than 64 MiB and reports open or read failures with std::runtime_error."
+      "Reports open or read failures with std::runtime_error. No fixed byte ceiling is imposed here."
     ]
   },
   "namespaceanonymous__namespace_02cli_8cpp_03_1ab5bc8cfd74e5082628797129788fca15": {
@@ -136,9 +136,9 @@
     "parameters": {
       "amount": "Number of candidate/work units to charge; zero checks the deadline without adding units."
     },
-    "returns": "No value; increments the candidate counter when within budget.",
+    "returns": "No value; increments the candidate counter, saturating at UINT64_MAX when execution is unlimited.",
     "details": [
-      "Raises resource_limit if the charge would exceed max_candidates or elapsed time exceeds timeout_seconds."
+      "Raises resource_limit if the charge would exceed an enabled max_candidates limit or elapsed time exceeds an enabled timeout_seconds limit. Missing limits are unlimited."
     ]
   },
   "structgraphmine_1_1runtime_1_1Work_1a72d48734e0f2dff17ac8bbb97ce5cb9e": {
@@ -146,7 +146,7 @@
     "parameters": {
       "count": "Number of output items the caller intends to materialize."
     },
-    "returns": "No value when the count is within max_output_items.",
+    "returns": "No value when the count is within an enabled max_output_items limit, or that limit is absent.",
     "details": [
       "The count is checked directly; it is not accumulated across calls. Raises resource_limit on excess or expiry."
     ]
@@ -824,7 +824,7 @@
   "namespacegraphmine_1_1runtime_1a19235c001771a6172d7311eaada65e81": {
     "summary": "Return the version of the native JSON request ABI.",
     "parameters": {},
-    "returns": "The current ABI version, 1."
+    "returns": "The current ABI version, 2."
   },
   "namespacegraphmine_1_1runtime_1a1ed3cfd82aaacdd833668a33047d69f9": {
     "summary": "Execute one serialized native command and return a serialized success or error response.",
@@ -834,8 +834,9 @@
     "returns": "An owned JSON string; failures normally appear as an error object with code and message.",
     "details": [
       "Accepts catalog, run, backend_capabilities, validate, representation_cache, inspect_input, read_csv, read_graph, and project_graph.",
-      "Inputs over 64 MiB are rejected. Failure preserves its category; allocation failures become resource_limit and other std::exception failures become invalid_input.",
-      "Callers must inspect the JSON error field rather than assuming that receiving a string indicates a successful computation."
+      "Failure preserves its category; allocation failures become resource_limit and other std::exception failures become invalid_input.",
+      "Callers must inspect the JSON error field rather than assuming that receiving a string indicates a successful computation.",
+      "Accepts the former operation key at the request boundary when it agrees with any supplied problem key. Responses use problem for the runnable contract and topic_id for its formal topic."
     ]
   },
   "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02validation_8cpp_03_1a48ea595307e866bd557f299615bca735": {
@@ -909,12 +910,12 @@
       "Dependent inputs and constraints only known during execution remain execution-time checks."
     ]
   },
-  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1a97e5d6c3f307f79dc031acb2cf030fe9": {
+  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1addada9e50423c82e8aafa423843e4647": {
     "summary": "Build the immutable problem-to-family map from the compiled shared taxonomy.",
     "parameters": {},
     "returns": "A const reference with static lifetime.",
     "details": [
-      "Rejects an problem assigned to more than one family."
+      "Rejects a problem assigned to more than one family."
     ]
   },
   "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1aa1bac5a92bebd174ef727367133477f8": {
@@ -927,7 +928,7 @@
     },
     "returns": "A parameter-contract object; required parameters do not receive a default entry."
   },
-  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1ace4a3023a5fa4a755ed663e64ab7d2a1": {
+  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1a48ecf4999b9a5fb8910f3b36301e8878": {
     "summary": "Construct the common metadata for a graph problem.",
     "parameters": {
       "id": "Problem identifier.",
@@ -943,7 +944,7 @@
       "The problem must appear in the family taxonomy. Later registry construction can refine input kind, quality, schemas, and backend limitations."
     ]
   },
-  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1aac23cdf2aa45014ef1929aa0d628b1fc": {
+  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02registry_8cpp_03_1a5f7cfe3cf56f6ee6699f8dc1b9a8499d": {
     "summary": "Construct the static registry binding problem contracts to native handlers.",
     "parameters": {},
     "returns": "A const reference to problem metadata and graph/structured-input function pointers.",
@@ -951,12 +952,12 @@
       "Uses compile-time backend probes and augments individual problems with precise schemas, quality labels, and GPU restrictions."
     ]
   },
-  "namespacegraphmine_1_1runtime_1ae5275ef1f20fa204cd069fafaba656f0": {
+  "namespacegraphmine_1_1runtime_1ac0763839fa3f1ccb0cd6e757ba616fb9": {
     "summary": "Copy all native problem metadata out of the registry.",
     "parameters": {},
     "returns": "A JSON array of problem cards in registry order."
   },
-  "namespacegraphmine_1_1runtime_1a830485858575c6479a48bbe70c5f085e": {
+  "namespacegraphmine_1_1runtime_1ad31780b7a20f6f5533016159cddf04f4": {
     "summary": "Look up the metadata contract for a native problem.",
     "parameters": {
       "problem": "Problem identifier."
@@ -966,7 +967,7 @@
       "Raises unsupported_problem when the identifier is not registered."
     ]
   },
-  "namespacegraphmine_1_1runtime_1af69a66f973249035bfce496b513ca6c4": {
+  "namespacegraphmine_1_1runtime_1af55c4ac390ea3e9d4643dabd8cb20b15": {
     "summary": "Resolve the graph-input function pointer for a native problem.",
     "parameters": {
       "problem": "Problem identifier."
@@ -976,7 +977,7 @@
       "Raises unsupported_problem when no graph handler exists, including structured-input-only problems."
     ]
   },
-  "namespacegraphmine_1_1runtime_1ad37bb8cc8299259eb83db453370eaf6f": {
+  "namespacegraphmine_1_1runtime_1a89b111a713e67349ac206c86858efa8b": {
     "summary": "Resolve the structured-input function pointer for a native problem.",
     "parameters": {
       "problem": "Problem identifier."
@@ -1008,7 +1009,7 @@
     },
     "returns": "An owned matrix of r × c doubles.",
     "details": [
-      "Rejects a cell count exceeding the candidate budget before multiplying dimensions, then charges the allocation."
+      "Checks the requested dimensions against vector storage limits, then charges r × c through tick_product before allocating. A configured candidate limit still applies."
     ]
   },
   "structgraphmine_1_1runtime_1_1numeric_1_1Matrix_1adbb5fa4eabf3320e91ddc7e78afcc262": {
@@ -1287,7 +1288,7 @@
       "Records at most 32 representation observations per Work context."
     ]
   },
-  "structgraphmine_1_1runtime_1_1ViewProfile_1a77185edee9a95a8a6021aaa6897b2dbd": {
+  "structgraphmine_1_1runtime_1_1ViewProfile_1a68abd584766a309e1fcd68201115b897": {
     "summary": "Parse and register an immutable problem view declaration.",
     "parameters": {
       "id": "Unique profile identifier.",
@@ -1870,7 +1871,7 @@
   "namespacegraphmine_1_1anonymous__namespace_02views__input_8cpp_03_1adb0e00364e5f381de6554690ae35d737": {
     "summary": "Create a structural-parser work context without problem-specific limits.",
     "parameters": {},
-    "returns": "A Work value with maximal count bounds and an infinite timeout.",
+    "returns": "A default Work value with no count or elapsed-time limits.",
     "details": [
       "The surrounding view factory applies its own size limits and caller charging callbacks."
     ]
@@ -1976,7 +1977,7 @@
     },
     "returns": "An owned CsrGraph with offsets and concatenated neighbor indices."
   },
-  "namespacegraphmine_1_1runtime_1a17a0fdbe46c84e01b736ec1b8600ac37": {
+  "namespacegraphmine_1_1runtime_1a58a73642c2abfe00c1d65d400cc1317f": {
     "summary": "Describe integrated research mining backends and whether this build links them.",
     "parameters": {
       "problem": "Mining problem identifier."
@@ -2067,7 +2068,7 @@
       "Uses the remaining request deadline. Missing markers or malformed integers raise correctness_mismatch; process failures are mapped to runtime failure categories."
     ]
   },
-  "namespacegraphmine_1_1runtime_1a6d1cf3fb0995c0f0fd0266129e8c9395": {
+  "namespacegraphmine_1_1runtime_1a878f1a99eb015b21d438018a8a5fc8ae": {
     "summary": "Describe the native flow or assignment adapter available to this build.",
     "parameters": {
       "problem": "max-flow-min-cut selects the flow adapter; assignment callers select the assignment adapter."
@@ -2172,7 +2173,7 @@
     },
     "returns": "An owning unique_lock released on scope exit.",
     "details": [
-      "Waits at most the remaining request time, capped at one day; timeout or an expired deadline raises resource_limit."
+      "Waits until Work::deadline(); an enabled timeout or an already expired deadline raises resource_limit. Without a timeout, admission can wait indefinitely."
     ]
   },
   "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02original__extensions_8cpp_03_1af47183d6d2b4c15d28b5c8d86a97c847": {
@@ -2194,7 +2195,7 @@
     },
     "returns": "An options object of template type T with device selection and an integer timeout.",
     "details": [
-      "Rounds remaining time upward and clamps the timeout to one second through one day; Work still enforces the request deadline."
+      "With a finite request timeout, rounds the remaining time upward and clamps it to [1, UINT32_MAX] seconds; Work still enforces the request deadline. Otherwise the worker timeout is zero (unlimited)."
     ]
   },
   "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02original__extensions_8cpp_03_1adc160fef3ff7269e1f3754d31003771c": {
@@ -2317,15 +2318,15 @@
       "Each update must contain kind, source, and target only; identifiers retain their original type."
     ]
   },
-  "namespacegraphmine_1_1runtime_1a9246e9255490e2fb7db6f19940dcc0c4": {
-    "summary": "Check whether a backend identifier belongs to an problem’s extension registry. ",
+  "namespacegraphmine_1_1runtime_1ac5e6b32f93461d9e87be985d6e41c136": {
+    "summary": "Check whether a backend identifier belongs to a problem’s extension registry.",
     "parameters": {
       "problem": "Problem identifier.",
       "backend": "Backend identifier."
     },
     "returns": "True when the pair is registered, independently of compilation state."
   },
-  "namespacegraphmine_1_1runtime_1a426b6588e9902eeadef7fae4a3cb8fce": {
+  "namespacegraphmine_1_1runtime_1a8c859f92997d555b43c62d1b501c59af": {
     "summary": "Export registered extension adapters with their actual compilation flags. ",
     "parameters": {
       "problem": "Problem identifier."
@@ -2888,7 +2889,7 @@
     },
     "returns": "A table with string columns and rows, complete=true, and input/reader provenance.",
     "details": [
-      "Accepts nonempty regular files up to 64 MiB. Defaults to 100,000 data rows; the explicit limit must be between one and 1,000,000.",
+      "Accepts nonempty regular files. Defaults to 100,000 data rows; the explicit row limit must be between one and 1,000,000.",
       "CSV always uses its first record as the header. Edge lists accept source/src/from as a header marker and otherwise use source, target, weight, and timestamp column names.",
       "Checks unique nonempty headers, exact declared column sets, UTF-8, record shape, and full parser output. It never returns a silently truncated table."
     ]
@@ -3538,6 +3539,35 @@
       "Optimizes mean cross-entropy or half squared error plus L2/2 times all squared coefficients, including the intercept. Initialization uses NativeRandom.",
       "Classification returns class-ordered probabilities, accuracy, and macro F1; regression returns mean squared and absolute errors. Unlabeled evaluation splits have null metrics.",
       "prediction_split controls which predictions are returned. Nonconverged fits retain their stopping evidence and do not claim a global optimum."
+    ]
+  },
+  "structgraphmine_1_1runtime_1_1Work_1a644ae21507f732a50b5fb10724b20fc0": {
+    "summary": "Charge a product of work estimates without wrapping the candidate counter.",
+    "parameters": {
+      "factors": "Unsigned factors multiplied to obtain the charge; an empty list charges one unit, and any zero factor checks the deadline with no added units."
+    },
+    "returns": "No value; charges through tick and raises resource_limit when an enabled count or time limit is exceeded.",
+    "details": [
+      "Multiplication overflow raises resource_limit when max_candidates is set. With no count limit the charge saturates at UINT64_MAX."
+    ]
+  },
+  "structgraphmine_1_1runtime_1_1Work_1a2012e86feda86350d53055cc9b04cd27": {
+    "summary": "Convert an optional elapsed-time budget into an absolute steady-clock deadline.",
+    "parameters": {},
+    "returns": "started plus timeout_seconds, or time_point::max() when the timeout is absent or exceeds the remaining clock range.",
+    "details": [
+      "Does not wait or mutate accounting. Callers use this deadline for worker supervision and timed backend admission."
+    ]
+  },
+  "namespacegraphmine_1_1runtime_1_1anonymous__namespace_02runtime_8cpp_03_1a300aefb149163a2cc5c52f0884e22ec2": {
+    "summary": "Validate and copy explicitly enabled native request limits into a work context.",
+    "parameters": {
+      "value": "Budget object with optional max_candidates, max_output_items, and timeout_seconds; unknown fields are rejected.",
+      "work": "Work context receiving non-null limits. Missing and null fields leave its existing values unchanged; new contexts start without limits."
+    },
+    "returns": "No value; mutates work and raises invalid_input for invalid types, zero counts, or a nonpositive or nonfinite timeout.",
+    "details": [
+      "Count limits must be unsigned integers. This parser is shared by backend preflight and execution."
     ]
   }
 }

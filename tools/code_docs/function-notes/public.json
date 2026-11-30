@@ -2112,12 +2112,12 @@
   "namespacegraphmine_1_1view__json_1a946dcb3a9a112539bfdbe15f4afd7d1a": {
     "summary": "Validate original JSON tokens before constructing the Boost.JSON value tree.",
     "parameters": {
-      "raw": "Complete JSON document of at most 64 MiB."
+      "raw": "Complete JSON document."
     },
     "returns": "An owned json::value parsed from the validated document.",
     "details": [
       "Rejects duplicate object keys, nonfinite numbers, trailing text, malformed syntax, and integer literals that would overflow native JSON integer storage and otherwise become doubles.",
-      "Throws std::length_error for the size limit and std::invalid_argument for token or structural validation failures."
+      "Throws std::invalid_argument for token or structural validation failures; memory allocation may also fail."
     ]
   },
   "namespacegraphmine_1_1view__json_1a4fa85edf5d3ceebf209ca1a481237341": {

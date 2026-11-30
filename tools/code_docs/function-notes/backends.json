@@ -577,11 +577,11 @@
       "When this backend is disabled at build time, the linked stub returns backend_unavailable immediately, with empty or zero result fields and zero elapsed time; it does not attempt a CPU fallback."
     ]
   },
-  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02cumbe_8cu_03_1aacf537e528d2be5f3731400505f2e240": {
+  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02cumbe_8cu_03_1a65df944d171b1d14689ec246fb7691dd": {
     "summary": "Converts a failed CUDA runtime result into a C++ exception with the problem name and CUDA error description.",
     "parameters": {
       "code": "CUDA status code returned by the problem being checked.",
-      "problem": "Description of the failed problem; a C-string argument must be non-null."
+      "problem": "CUDA operation context included in an error message."
     },
     "returns": "Returns normally for cudaSuccess; otherwise throws std::runtime_error. It does not clear CUDA error state or release resources.",
     "details": [
@@ -703,11 +703,11 @@
       "The initialization flags are not reset. This helper does not independently establish that repeated cleanup is safe."
     ]
   },
-  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02gleiden_8cu_03_1a9fdc642a87d73b39a301ff64a6fb7d4d": {
+  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02gleiden_8cu_03_1ac3243c7c8056e71274c4b1768ba58198": {
     "summary": "Wraps a CUDA runtime result in the GraphMine Status type and adds the problem context on failure.",
     "parameters": {
       "code": "CUDA status code to translate.",
-      "problem": "Non-null problem description included in an error message."
+      "problem": "CUDA operation context included in an error message."
     },
     "returns": "Status::success() for cudaSuccess; otherwise execution_failed with the problem and CUDA error text.",
     "details": [
@@ -779,11 +779,11 @@
       "These arrays are allocated by run_kcgpu. This destructor does not release the separate algorithm object or its CUDA stream."
     ]
   },
-  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02kcore__gpu_8cu_03_1abdb46029fbb04434d756f1439d0c3d1d": {
+  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02kcore__gpu_8cu_03_1a3412c59993425c1717d7b9c6f7b5a93d": {
     "summary": "Wraps a CUDA runtime result in the GraphMine Status type and adds the problem context on failure.",
     "parameters": {
       "code": "CUDA status code to translate.",
-      "problem": "Non-null problem description included in an error message."
+      "problem": "CUDA operation context included in an error message."
     },
     "returns": "Status::success() for cudaSuccess; otherwise execution_failed with the problem and CUDA error text.",
     "details": [
@@ -898,11 +898,11 @@
       "The helper computes degrees in a host mirror and deep-copies them to the device. It does not read stored edge weights."
     ]
   },
-  "namespacegraphmine_1_1detail_1_1temporal__cuda_1a2e56bc0e7bee1ab3696a6223fb26eeba": {
-    "summary": "Converts a failed CUDA runtime result into a C++ exception with the problem name and CUDA error description.",
+  "namespacegraphmine_1_1detail_1_1temporal__cuda_1a2a2fadaff2d3f206ceea26d35425790e": {
+    "summary": "Convert a failed CUDA runtime result into a C++ exception with its operation context and error description.",
     "parameters": {
       "code": "CUDA status code returned by the problem being checked.",
-      "problem": "Description of the failed problem; a C-string argument must be non-null."
+      "problem": "CUDA operation context included in an error message."
     },
     "returns": "Returns normally for cudaSuccess; otherwise throws std::runtime_error. It does not clear CUDA error state or release resources.",
     "details": [
@@ -1031,11 +1031,11 @@
       "GraphMine keeps all supplied arrays alive throughout the call, then checks the return code and CUDA error state before exposing a result."
     ]
   },
-  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02turbobc_8cu_03_1a861d1b586fb77b8b7be669684d82910f": {
+  "namespacegraphmine_1_1detail_1_1anonymous__namespace_02turbobc_8cu_03_1a8c36f89fec7be518e0b7c90403591dd1": {
     "summary": "Wraps a CUDA runtime result in the GraphMine Status type and adds the problem context on failure.",
     "parameters": {
       "code": "CUDA status code to translate.",
-      "problem": "Non-null problem description included in an error message."
+      "problem": "CUDA operation context included in an error message."
     },
     "returns": "Status::success() for cudaSuccess; otherwise execution_failed with the problem and CUDA error text.",
     "details": [

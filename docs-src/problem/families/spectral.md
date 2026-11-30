@@ -1,18 +1,18 @@
 # Spectral & topology
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute Laplacian eigenpairs, denoise graph signals, or track topological features through a filtration.
 
 **Start with this question:** Eigenvectors, smoothing signals over the graph, or shape across thresholds.
 
-[Explore these operations](../explorer.md#family/spectral) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/spectral) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Graph Laplacian Eigenpairs](#graph_laplacian_eigenpairs)
 - [Graph Signal Denoising and Trend Filtering](#graph_signal_denoising)
@@ -36,9 +36,9 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 **Required outputs:** `eigenvalues`, `eigenvectors`, `vertex_order`, `residual_norms`, `converged`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp` | — | Numerical |
 
@@ -46,20 +46,20 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run laplacian-eigenpairs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_laplacian_eigenpairs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_laplacian_eigenpairs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/63_graph_laplacian_eigenpairs/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
@@ -83,9 +83,9 @@ y is the observed signal; R is the declared graph-difference regularizer.
 
 **Required outputs:** `estimated_signal`, `objective_value`, `converged`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp` | — | Numerical |
 
@@ -93,20 +93,20 @@ y is the observed signal; R is the declared graph-difference regularizer.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-signal-denoising INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_signal_denoising) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_signal_denoising) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/59_graph_signal_denoising/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Trend Filtering on Graphs](https://arxiv.org/abs/1410.7690). AISTATS 2015, 2014 · [Author code](https://cseweb.ucsd.edu/~yuxiangw/codes/gtf_code.zip).
 - [Trend Filtering on Graphs](https://arxiv.org/abs/1410.7690). AISTATS 2015, 2014 · [Author code](https://cseweb.ucsd.edu/~yuxiangw/codes/gtf_code.zip).
@@ -130,9 +130,9 @@ The flag-complex filtration yields birth/death intervals over the declared prime
 
 **Required outputs:** `intervals`, `essential_interval_convention`, `coefficient_field`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp` | — | Exact |
 
@@ -140,19 +140,19 @@ The flag-complex filtration yields birth/death intervals over the declared prime
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run persistent-homology INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/persistent_homology) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/persistent_homology) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/67_persistent_homology/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU-Accelerated Computation of Vietoris-Rips Persistence Barcodes](https://arxiv.org/abs/2003.07989). arXiv, revised 2026, 2020 · [Author code](https://github.com/simonzhang00/ripser-plusplus).

@@ -1,18 +1,18 @@
 # Connectivity, cuts & trees
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Is it connected, where does it break, or what is the cheapest way to connect it? Find components and biconnected blocks, identify capacity bottlenecks with flow and cuts, or connect vertices and required groups with trees.
 
 **Start with this question:** Is it connected, where does it break, or what is the cheapest way to connect it?
 
-[Explore these operations](../explorer.md#family/connectivity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/connectivity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Connected Components (Weakly and Strongly Connected)](#connected_components)
 - [Biconnected Components, Articulation Points and Bridges](#biconnected_components)
@@ -38,30 +38,30 @@ This defines strong components. Weak components ignore direction before testing 
 
 **Required outputs:** `component_assignment`, `component_count`, `component_sizes`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp` | `libcugraph`, `ecl-scc` | Exact |
+| [`connected-components`](../explorer.md#problem/connected_components) | `cpp` | — | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run connected-components INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/connected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/connected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/35_connected_components/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [A High-Performance Connected Components Implementation for GPUs](https://doi.org/10.1145/3208040.3208041). ACM HPDC 2018, 2018 · [Author code](https://cs.txstate.edu/~burtscher/research/ECL-CC/).
@@ -89,9 +89,9 @@ Blocks are maximal sets under this condition; bridges and isolated cases follow 
 
 **Required outputs:** `blocks`, `articulation_vertices`, `bridges`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`biconnected-components`](../explorer.md#problem/biconnected_components) | `cpp` | — | Exact |
 
@@ -99,20 +99,20 @@ Blocks are maximal sets under this condition; bridges and isolated cases follow 
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run biconnected-components INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/biconnected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/biconnected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/56_biconnected_components/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU Algorithms for Biconnected Components on Large Graphs](https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs). IPDPS 2026, 2026 · [Author code](https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs).
 - [GPU Algorithms for Biconnected Components on Large Graphs](https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs). IPDPS 2026, 2026 · [Author code](https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs).
@@ -136,33 +136,33 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 **Required outputs:** `max_flow_value`, `min_cut_value`, `min_cut_edges`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp` | `ecl-maxflow` | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp` | — | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run max-flow-min-cut INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/max_flow_min_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/max_flow_min_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/22_max_flow_min_cut/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [An Efficient Push-Relabel Implementation for Max-Flow Computations on GPUs](https://userweb.cs.txstate.edu/~mb92/papers/ipccc25a.pdf). IPCCC 2025, 2025 · [Author code](https://github.com/burtscher/ECL-MaxFlow).
-- [Novel GPU-Based Method for the Generalized Maximum Flow Problem](https://www.mdpi.com/2079-3197/13/2/40). Computation (MDPI) 13(2):40, 2025.
+- [Novel GPU-Based Method for the Generalized Maximum Flow Topic](https://www.mdpi.com/2079-3197/13/2/40). Computation (MDPI) 13(2):40, 2025.
 - [Accelerating Push-Relabel Algorithm on GPU via Two-Level Parallelism Paradigm and Efficient CSR Designs](https://github.com/NTUDDSNLab/WBPR). IEEE HPEC 2025, 2025 · [Author code](https://github.com/NTUDDSNLab/WBPR).
 
 ## Minimum and Maximum Spanning Trees and Forests {#spanning_tree_forest}
@@ -183,30 +183,30 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 **Required outputs:** `forest_edges`, `total_weight`, `component_count`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp` | `libcugraph` | Exact |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp` | — | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run spanning-tree-forest INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/spanning_tree_forest) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/spanning_tree_forest) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/41_spanning_tree_forest/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Lowering IrGL to CUDA](https://arxiv.org/abs/1607.05707). Research reference, 2016 · [Author code](https://github.com/IntelligentSoftwareSystems/Galois).
 - [GARDENIA: A Domain-specific Benchmark Suite for Next-generation Accelerators](https://arxiv.org/abs/1708.04567). arXiv; ACM JETC 2018, 2017 · [Author code](https://github.com/chenxuhao/gardenia).
@@ -230,30 +230,30 @@ T is a connected tree and each G_i is a required group.
 
 **Required outputs:** `tree_edges`, `tree_weight`, `selected_vertices`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`group-steiner-tree`](../explorer.md#problem/group_steiner_tree) | `cpp` | `gpu4gst` | Exact |
+| [`group-steiner-tree`](../explorer.md#problem/group_steiner_tree) | `cpp` | — | Exact |
 
 **`group-steiner-tree`** — Exact bounded vertex-subset optimization with a minimum spanning tree for each feasible induced subgraph. Covers every group and required vertex, allowing overlapping representatives. Undirected nonnegative weighted input, loops removed, cheapest original parallel edge retained. Reports exact rational cost or certified infeasibility.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run group-steiner-tree INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/group_steiner_tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/group_steiner_tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/27_group_steiner_tree/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Accelerating Computation of Steiner Trees on GPUs](https://doi.org/10.1007/s10766-021-00723-0). International Journal of Parallel Programming, 2021 · [Author code](https://github.com/mrprajesh/gpuSteiner).
 - [GPU-Accelerated VLSI Routing using Group Steiner Trees](https://jocse.org/articles/8/1/4/). Journal of Computational Science Education, 2022 · [Author code](https://github.com/yosephbasileal/group-steiner-vlsi-routing-gpu).

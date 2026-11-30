@@ -1,7 +1,7 @@
 name: Public documentation
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -31,14 +31,21 @@ jobs:
       - name: Check catalog and generate current references
         run: |
           python3 tools/build_site_catalog.py --check
+          python -m pytest -q deploy/tests/test_site_catalog.py
           node tools/build_code_docs.mjs
           python3 tools/build_public_note.py
       - name: Build and check public content
         run: |
           mkdocs build --strict
           python3 tools/check_public_site.py
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
+        with:
+          name: public-docs-preview
+          path: site
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
   deploy:

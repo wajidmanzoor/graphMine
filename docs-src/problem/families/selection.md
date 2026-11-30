@@ -1,18 +1,18 @@
 # Assignment & selection
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Pick non-conflicting pairs or items, cover every edge, or colour without conflicts. Match pairs or assign workers to tasks, select independent vertices, cover connections with vertices, or assign colours under the declared conflict rules.
 
 **Start with this question:** Pick non-conflicting pairs or items, cover every edge, or colour without conflicts.
 
-[Explore these operations](../explorer.md#family/selection) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/selection) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Bipartite Matching and Linear Assignment](#bipartite_matching_assignment)
 - [General-Graph Weighted Matching](#general_graph_weighted_matching)
@@ -39,30 +39,30 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 **Required outputs:** `matching_edges`, `matching_size`, `objective_value`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp` | `hungarian-cuda` | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp` | — | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run bipartite-matching INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/bipartite_matching_assignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/bipartite_matching_assignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/31_bipartite_matching_assignment/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU Accelerated Maximum Cardinality Matching Algorithms for Bipartite Graphs](https://doi.org/10.1007/978-3-642-40047-6_84). Euro-Par 2013, 2013 · [Author code](http://tda.gatech.edu/software/matchmaker2/index.html).
 - [Fast block distributed CUDA implementation of the Hungarian algorithm](https://github.com/paclopes/HungarianGPU). Journal of Parallel and Distributed Computing, 2019 · [Author code](https://github.com/paclopes/HungarianGPU).
@@ -86,9 +86,9 @@ No bipartite partition is assumed. A heuristic profile need not attain the maxim
 
 **Required outputs:** `matching_edges`, `total_weight`, `optimal`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`weighted-matching`](../explorer.md#problem/general_graph_weighted_matching) | `cpp` | — | Exact |
 
@@ -96,20 +96,20 @@ No bipartite partition is assumed. A heuristic profile need not attain the maxim
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run weighted-matching INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/general_graph_weighted_matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/general_graph_weighted_matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/44_general_graph_weighted_matching/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [A GPU Algorithm for Greedy Graph Matching](https://research-portal.uu.nl/en/publications/a-gpu-algorithm-for-greedy-graph-matching). Facing the Multicore-Challenge II, LNCS 7174, 2012 · [Author code](https://github.com/dmlc/dgl).
 - [A GPU Algorithm for Greedy Graph Matching](https://research-portal.uu.nl/en/publications/a-gpu-algorithm-for-greedy-graph-matching). Facing the Multicore-Challenge II, LNCS 7174, 2012 · [Author code](https://github.com/rusty1s/pytorch_cluster).
@@ -136,30 +136,30 @@ S is independent and cannot be enlarged by one vertex; it need not be largest.
 
 **Required outputs:** `vertices`, `size`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-independent-set`](../explorer.md#problem/maximal_independent_set) | `cpp` | `libcugraph` | Exact |
+| [`maximal-independent-set`](../explorer.md#problem/maximal_independent_set) | `cpp` | — | Exact |
 
 **`maximal-independent-set`** — Greedy maximal independent set with verified independence and maximality; no maximum-size claim. Undirected simple projection; discard loops and duplicate edges, ignore weights and preserve isolates.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run maximal-independent-set INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/maximal_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/42_maximal_independent_set/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Lowering IrGL to CUDA](https://arxiv.org/abs/1607.05707). Research reference, 2016 · [Author code](https://github.com/IntelligentSoftwareSystems/Galois).
 - [A High-Quality and Fast Maximal Independent Set Implementation for GPUs](https://userweb.cs.txstate.edu/~mb92/research/ECL-MIS/). ACM TOPC, 2018 · [Author code](https://userweb.cs.txstate.edu/~mb92/research/ECL-MIS/).
@@ -185,34 +185,34 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 **Required outputs:** `independent_set`, `cardinality`, `optimality_proven`, `termination_reason`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp` | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu` | Exact |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp` | — | Exact |
 
 **`maximum-independent-set`** — Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run maximum-independent-set INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/maximum_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximum_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/66_maximum_independent_set/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization](https://papers.nips.cc/paper_files/paper/2023/hash/0ba520d93c3df592c83a611961314c98-Abstract-Conference.html). NeurIPS 2023, 2023 · [Author code](https://github.com/Edward-Sun/DIFUSCO).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
-- [Differentiable Quadratic Optimization For the Maximum Independent Set Problem](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
+- [Differentiable Quadratic Optimization For the Maximum Independent Set Topic](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
 
 ## Minimum Vertex Cover {#minimum_vertex_cover}
 
@@ -232,30 +232,30 @@ Every edge must touch a selected vertex.
 
 **Required outputs:** `cover`, `cover_size`, `decision`, `optimality_proven`, `termination_reason`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp` | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu` | Exact |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp` | — | Exact |
 
 **`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run minimum-vertex-cover INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/minimum_vertex_cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/minimum_vertex_cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/69_minimum_vertex_cover/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Parallel Vertex Cover Algorithms on GPUs](https://arxiv.org/abs/2204.10402). Research preprint, 2022 · [Author code](https://github.com/pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
@@ -279,30 +279,30 @@ r is the declared conflict distance. A valid coloring need not use the fewest po
 
 **Required outputs:** `colors`, `color_count`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp` | `libcugraph` | Heuristic |
+| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp` | — | Heuristic |
 
 **`vertex-coloring`** — Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run vertex-coloring INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/vertex_coloring) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/vertex_coloring) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/43_vertex_coloring/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and High-quality Sparse Graph Coloring on the GPU](https://arxiv.org/abs/1606.06025). arXiv; Concurrency and Computation 2017, 2016 · [Author code](https://github.com/chenxuhao/gardenia).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).

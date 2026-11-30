@@ -1,18 +1,18 @@
 # Learning & embeddings
 
-Find the right problem in this family, understand its contract, and choose a compiled operation to run.
+Find the right topic in this family, understand its contract, and choose a compiled problem to run.
 
 Learn from features and labels, or learn vectors for vertices or triples. Train vertex, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.
 
 **Start with this question:** Learn from features and labels, or learn vectors for vertices or triples.
 
-[Explore these operations](../explorer.md#family/learning) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
+[Explore these problems](../explorer.md#family/learning) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal problems. Each operation implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
 
-Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each problem.
+Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
 
-## Problems in this family
+## Topics in this family
 
 - [Node Classification and Regression](#node_classification_regression)
 - [Graph Classification and Regression](#graph_classification_regression)
@@ -40,9 +40,9 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 **Required outputs:** `predictions`, `metrics`, `model_state`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp` | — | Learned estimate |
 
@@ -50,20 +50,20 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run node-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/node_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/node_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/52_node_classification_regression/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907). ICLR 2017, 2016 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Graph Attention Networks](https://arxiv.org/abs/1710.10903). ICLR 2018, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
@@ -87,9 +87,9 @@ Each graph receives a categorical or numerical prediction.
 
 **Required outputs:** `predictions`, `metrics`, `model_state`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-learning`](../explorer.md#problem/graph_classification_regression) | `cpp` | — | Learned estimate |
 
@@ -97,20 +97,20 @@ Each graph receives a categorical or numerical prediction.
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/53_graph_classification_regression/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Hierarchical Graph Representation Learning with Differentiable Pooling](https://arxiv.org/abs/1806.08804). NeurIPS 2018, 2018 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [How Powerful are Graph Neural Networks?](https://arxiv.org/abs/1810.00826). ICLR 2019, 2018 · [Author code](https://github.com/pyg-team/pytorch_geometric).
@@ -134,9 +134,9 @@ H preserves hyperedge incidence; predictions follow the declared hypergraph mode
 
 **Required outputs:** `predictions`, `model_artifact`, `split_metrics`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`hypergraph-node-learning`](../explorer.md#problem/hypergraph_node_learning) | `cpp` | — | Learned estimate |
 
@@ -144,20 +144,20 @@ H preserves hyperedge incidence; predictions follow the declared hypergraph mode
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run hypergraph-node-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/hypergraph_node_learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/hypergraph_node_learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/65_hypergraph_node_learning/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Hypergraph Neural Networks](https://arxiv.org/abs/1809.09401). AAAI 2019, 2018 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
 - [HNHN: Hypergraph Networks with Hyperedge Neurons](https://arxiv.org/abs/2006.12278). Research preprint, 2020 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
@@ -181,9 +181,9 @@ The smaller synthetic graph targets supervised utility; it is not an exact topol
 
 **Required outputs:** `synthetic_graph`, `training_metadata`, `utility_metrics`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-condensation`](../explorer.md#problem/graph_condensation) | `cpp` | — | Learned estimate |
 
@@ -191,20 +191,20 @@ The smaller synthetic graph targets supervised utility; it is not an exact topol
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-condensation INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_condensation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_condensation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/70_graph_condensation/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Condensing Graphs via One-Step Gradient Matching](https://arxiv.org/abs/2206.07746). ACM KDD 2022, 2022 · [Author code](https://github.com/Emory-Melody/GraphSlim).
 - [Graph Condensation via Receptive Field Distribution Matching](https://arxiv.org/abs/2206.13697). Research preprint, 2022 · [Author code](https://github.com/Emory-Melody/GraphSlim).
@@ -228,9 +228,9 @@ Coordinates are inferred from the declared graph model and known locations; they
 
 **Required outputs:** `locations`, `confidence`, `converged`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`graph-geolocation`](../explorer.md#problem/graph_based_geolocation) | `cpp` | — | Heuristic |
 
@@ -238,20 +238,20 @@ Coordinates are inferred from the declared graph model and known locations; they
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run graph-geolocation INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/graph_based_geolocation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph_based_geolocation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/60_graph_based_geolocation/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [Sparsity is not an obstacle: An accurate and efficient IP geolocation framework based on Graph Transformer](https://doi.org/10.1016/j.comnet.2026.112287). Computer Networks, 2026 · [Author code](https://github.com/LuckyBoy0517/GT-Geo).
@@ -275,9 +275,9 @@ Each row is a learned vertex representation under the declared embedding objecti
 
 **Required outputs:** `embeddings`, `training_summary`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`node-embedding`](../explorer.md#problem/node_embedding) | `cpp` | — | Learned estimate |
 
@@ -285,20 +285,20 @@ Each row is a learned vertex representation under the declared embedding objecti
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run node-embedding INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/node_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/node_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/50_node_embedding/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [DeepWalk: Online Learning of Social Representations](https://arxiv.org/abs/1403.6652). KDD 2014, 2014 · [Author code](https://github.com/DeepGraphLearning/graphvite).
 - [LINE: Large-scale Information Network Embedding](https://arxiv.org/abs/1503.03578). WWW 2015, 2015 · [Author code](https://github.com/DeepGraphLearning/graphvite).
@@ -322,9 +322,9 @@ The declared embedding model scores typed directed triples; a score is not a ver
 
 **Required outputs:** `entity_embeddings`, `relation_embeddings`, `training_summary`.
 
-### Available operations
+### Available problems
 
-| Operation | CPU | GPU | Quality |
+| Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`knowledge-graph-embedding`](../explorer.md#problem/knowledge_graph_embedding) | `cpp` | — | Learned estimate |
 
@@ -332,20 +332,20 @@ The declared embedding model scores typed directed triples; a score is not a ver
 
 ### Run it
 
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the operation's parameters in `PARAMETERS.json`.
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
 
 ```sh
 graphmine-native run knowledge-graph-embedding INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [operation details](../explorer.md#problem/knowledge_graph_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/knowledge_graph_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/51_knowledge_graph_embedding/problem.json) · [Native API and implementation](../../library/code-reference.md)
 
 ### Research references
 
-These papers study this problem. A paper or linked repository does not by itself establish support in the compiled runtime.
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Embedding Entities and Relations for Learning and Inference in Knowledge Bases](https://arxiv.org/abs/1412.6575). ICLR 2015, 2014 · [Author code](https://github.com/awslabs/dgl-ke).
 - [Complex Embeddings for Simple Link Prediction](https://arxiv.org/abs/1606.06357). ICML 2016, 2016 · [Author code](https://github.com/awslabs/dgl-ke).

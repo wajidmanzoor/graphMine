@@ -1,4 +1,4 @@
-"""Reader-facing pages generated from the same contracts as the runtime."""
+"""Reader-facing pages combining formal references with runnable native entries."""
 import json
 from pathlib import Path
 
@@ -51,13 +51,13 @@ def generated_pages(document):
             lines += ["### Available problems", "", "| Problem | CPU | GPU | Quality |", "| --- | --- | --- | --- |"]
             for oid in p["problem_ids"]:
                 op=problems[oid]
-                lines.append(f"| [`{oid}`](../explorer.md#topic/{p['id']}) | {devices(op, 'cpu')} | {devices(op, 'gpu')} | {quality(op)} |")
+                lines.append(f"| [`{oid}`](../explorer.md#problem/{p['id']}) | {devices(op, 'cpu')} | {devices(op, 'gpu')} | {quality(op)} |")
             for oid in p["problem_ids"]:
                 op=problems[oid]
                 lines += ["", f"**`{oid}`** — {op['description']}"]
             lines += ["", "### Run it", "", "After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.", "",
                       "```sh", f"graphmine-native run {p['problem_ids'][0]} INPUT.json \\", "  --parameters PARAMETERS.json --device cpu", "```", "",
-                      f"The [problem details](../explorer.md#topic/{p['id']}) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.", ""]
+                      f"The [problem details](../explorer.md#problem/{p['id']}) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.", ""]
             if p.get("contract"):
                 lines += [f"[Full formal contract]({REPO}{p['contract']}) · [Native API and implementation](../../library/code-reference.md)", ""]
             lines += ["### Research references", "", "These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.", ""]
@@ -68,17 +68,17 @@ def generated_pages(document):
                 lines.append(f"- {link}. {a.get('venue') or 'Research reference'}, {a.get('year') or 'date not recorded'}{code}.{(' ' + a['note']) if a.get('note') else ''}")
             if not p["research_algorithms"]:
                 lines.append("This utility group has no separate research-paper entry in the catalog.")
-        pages[f"topic/families/{family['id']}.md"] = "\n".join(lines) + "\n"
+        pages[f"problem/families/{family['id']}.md"] = "\n".join(lines) + "\n"
     lines=["# CPU and GPU backends", "", "Check which compiled implementations are recorded for each problem, and which guarantee the problem advertises.", "",
-           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include fewer backends. Run `graphmine-native catalog` to inspect it. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
+           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include different backends. Run `graphmine-native catalog` to inspect it. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
            "Quality can depend on parameters or the chosen backend. Read the actual result's guarantee and completeness fields. A CPU implementation is not automatically exact; a GPU implementation is not automatically approximate.", "",
            "| Problem | Topic | CPU | GPU | Quality | Supported profile / limitations |", "| --- | --- | --- | --- | --- | --- |"]
     for op in document["problems"]:
         p=next(p for p in document["topics"] if p["id"]==op["topic_id"])
-        lines.append(f"| `{op['id']}` | [{p['name']}](../topic/families/{p['family']}.md#{p['id']}) | {devices(op,'cpu')} | {devices(op,'gpu')} | {quality(op)} | {cell(op['description'])} |")
+        lines.append(f"| `{op['id']}` | [{p['name']}](../problem/families/{p['family']}.md#{p['id']}) | {devices(op,'cpu')} | {devices(op,'gpu')} | {quality(op)} | {cell(op['description'])} |")
     pages["library/backends.md"]="\n".join(lines)+"\n"
     anchors = [f'<span id="family/{f["id"]}"></span>' for f in document["families"]]
-    anchors += [f'<span id="topic/{p["id"]}"></span>' for p in document["topics"]]
-    explorer = (ROOT / "docs-src/topic/explorer.md").read_text().split("<!-- Generated catalog anchors -->")[0].rstrip()
-    pages["topic/explorer.md"] = explorer + "\n\n<!-- Generated catalog anchors -->\n<div hidden>\n" + "\n".join(anchors) + "\n</div>\n"
+    anchors += [f'<span id="problem/{p["id"]}"></span>' for p in document["topics"]]
+    explorer = (ROOT / "docs-src/problem/explorer.md").read_text().split("<!-- Generated catalog anchors -->")[0].rstrip()
+    pages["problem/explorer.md"] = explorer + "\n\n<!-- Generated catalog anchors -->\n<div hidden>\n" + "\n".join(anchors) + "\n</div>\n"
     return pages
