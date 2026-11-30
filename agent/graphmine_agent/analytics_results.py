@@ -127,6 +127,25 @@ class AnalyticsResults:
         with self._indexed(workflow_id, expected_revision=expected_revision) as index:
             return index.summary(limit)
 
+    def inspect_outputs(self, workflow_id, *, expected_revision):
+        from .result_queries import catalog
+        record = self.get(workflow_id)
+        with self._indexed(workflow_id, expected_revision=expected_revision) as index:
+            return catalog(index, record)
+
+    def inspect_output(self, workflow_id, query, *, expected_revision):
+        from .result_queries import ResultQuery, catalog, run
+        query = ResultQuery.model_validate(query)
+        record = self.get(workflow_id)
+        matches = []
+        if query.search:
+            labels = self._labels(record)
+            matches = [key for key, value in labels.items() if query.search.casefold() in value.casefold()]
+            if len(matches) > 100:
+                raise AnalyticsError("That name matches too many saved entities. Use a more specific search.", "invalid_filter")
+        with self._indexed(workflow_id, expected_revision=expected_revision) as index:
+            return run(index, catalog(index, record), query, label_matches=matches)
+
     def group_graph(
         self, workflow_id, step, port, index, *, vertex_limit=2000, edge_limit=10000, expected_revision=None
     ):

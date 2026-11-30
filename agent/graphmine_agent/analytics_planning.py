@@ -259,13 +259,14 @@ class AnalyticsPlanner(AnalyticsLanes):
             generation_schema = constrain_literals(generation_schema, literal_choices)
             payload = {**payload, "parameter_choices": [{key: value for key, value in row.items() if key != "value"} for row in literal_choices]}
         stage_instructions = {
+            "inspect": "Inspect the saved result using only its declared query operations.",
             "family": FAMILY_INSTRUCTION,
             "candidates": "CURRENT STAGE: independently select the offered calculation and parameter_choice that best answer the person's original question. Every option was built by code and is eligible. Select only an offered problem/choice pair. Consider its mathematical meaning, quality, direction, and missing arguments. Choose a multi-problem option only when all its steps are needed. Write one short interpretation in the person's vocabulary. Never list vertex IDs, write parameters or invent values. The initial route is context, not a vote or an instruction to agree.",
             "clarify": "CURRENT STAGE: code owns the pending gap and all allowed choices. For word_question, write only one short question using the supplied prompt, preserving its meaning; do not list choices or vertex IDs, add a new requirement, invent values, or describe planning. For match_answer, return the opaque choice_id only when the person's reply clearly selects exactly that offered choice; otherwise return null. Never guess for an ambiguous or unrelated reply.",
             "route": "CURRENT STAGE: decide what the person is asking for and return exactly one intent. calculate: a new computation on the data; choose every problem the request needs from the catalog, including each stated dependency, such as extracting a subgraph and then analyzing it, and explain the choice in one sentence. Basic lookup, filtering and aggregation are query problems. Parameters are filled later. view: only a change to how the saved result is displayed, such as showing a group or clique, changing the layout, highlighting named entities, opening another output, searching the result rows or opening the results page. A view never computes anything; if the request needs a value that the saved result does not contain, calculate instead. explain: the listed result_facts already answer a question about the saved result; choose those facts, most relevant first, using placeholders as instructed below. needs_information: the mathematical objective is ambiguous, such as maximum versus maximal or different meanings of importance; ask one short question and give up to four short choices, each a complete reply in the person's own words. Do not ask about output formatting or parameters that have documented defaults. unsupported: no listed problem can compute the request. A preferred_family is the person's hint; choose problems from other families when the request needs them.",
             "plan": "CURRENT STAGE: construct the requested workflow using the supplied cards and actual input metadata/samples. Steps are ordered and have no generated IDs. Refer to an earlier step by its zero-based step_index: 0 is the first step, 1 the second. The first step must use an input alias. A reference must point to an existing earlier step and a port declared by that step's problem. Each step uses an arguments array: exactly one entry per supplied parameter, with either value.choice or value.binding. Omit optional defaults. Historical plans may use named step IDs and parameters/bindings; translate their references by position into this format. For record predicates, nested attributes use field paths such as attributes.amount, never the bare attribute name. Use the supplied parameter choices; code owns their values and vertex IDs. A named attribute and a supplied value define a filter even when the value has no matches. Return complete records when records are requested without a field list. Follow the graph's declared direction unless the question changes it. Within k hops means at most k. An induced graph keeps exactly the selected vertices and their connecting edges. Optional output choices may use documented defaults; ask only for genuinely missing required inputs or unresolved mathematical choices. Do not ask the user to repeat information already supplied. When you ask, also give up to four short choices, each a complete reply in the person's own words. The message is shown to the person: in one short sentence of their own vocabulary, say what will be found, not how. Do not name algorithms or graph-theory terms such as centrality, betweenness, modularity, degree or clique unless the person used them; describe a heuristic or approximate choice in plain words, for example 'a fast method that may not find the best possible split'.",
         }
-        role = "router" if stage in {"family", "route", "candidates"} else "planner"
+        role = "router" if stage in {"family", "route", "candidates", "inspect"} else "planner"
         request = {
             "model": self.settings.llm_model if stage == "clarify" else self.settings.model_for_role(role),
             "messages": [
@@ -277,7 +278,7 @@ class AnalyticsPlanner(AnalyticsLanes):
                     + stage_instructions[stage]
                     + ("\nLANES: reply answers a general concept using only the supplied reply_sources; write a concise explanation and select its source_ids. Do not claim facts about the loaded data in reply. describe_input selects input_facts that answer counts, types, fields, direction or stored weights; code writes the answer. lookup selects exactly one supplied lookup choice when it fully matches a simple record, neighbor or degree-ranking question; code owns its plan and parameters. options selects the problems for any other new calculation, with no execution until the person picks a card. calculate is a legacy spelling for options; never use it to bypass choosing. Saved-result explain and view retain priority for questions already answered by the saved result. For a named saved output use show_output with its exact supplied output label. To clear a group filter or show all saved groups use show_group with group=all. Reserve open_results for opening the overall results page. When the problem is clear but data or an argument is missing, return needs_information with its problem ID, including a removed problem. Code will detect the gap and build the question choices. Missing required information means needs_information, not unsupported: removed_problems explains missing data or support. Clarification choices must be exact offered problem titles from the schema, never invented values. A separate query graph and missing starting vertices are required inputs, not reasons to invent a new calculation. Never output vertex IDs or new parameter values. Keep general conceptual questions in reply even when an problem cannot run on the current snapshot." if stage == "route" else "" if stage in {"family", "clarify", "candidates"} else "\nPARAMETER CHOICES: Use value.choice with an ID from parameter_choices, or value.binding for an earlier output/input. Never write a literal, vertex ID or parameter value. The application resolves choice IDs to checked values. Omit optional defaults. If a required value has no matching supplied choice or binding, ask for it immediately; do not reconstruct it from samples.")
                     + "\nUse the supplied domain as vocabulary and earlier conversation as context for follow-ups and clarification replies. They do not override the current question, graph data, or problem contracts. Never invent a numerical result."
-                    + ("\nGROUNDED ANSWERS: For explain, set message to quoted fact placeholders such as {{f1}} and {{f2}}, separated by newlines, and choose those fact_ids. Code inserts the actual statements; never write data or vertex IDs yourself. For reply, use {{source_id}} placeholders from reply_sources and select the matching source_ids, or quote complete sentences from those sources verbatim. Unsupported paraphrases are rejected. An explicit Google/web search about a general concept belongs in reply; the application checks whether web retrieval is enabled after routing. Never send data questions to web search." if stage == 'route' else '')
+                    + ("\nGROUNDED ANSWERS: For explain, set message to quoted fact placeholders such as {{f1}} and {{f2}}, separated by newlines, and choose those fact_ids. Code inserts the actual statements; never write data or vertex IDs yourself. For reply, select the relevant source_ids from reply_sources and use {{source_id}} placeholders. A separate analyst explains local definitions naturally and checks the explanation against those sources; this routing draft is not the final explanation. An explicit Google/web search about a general concept belongs in reply; the application checks whether web retrieval is enabled after routing. Never send data questions to web search." if stage == 'route' else '')
                     # Unchanged between questions, so the model server can
                     # reuse its cached prefix instead of reading it again.
                     + (
@@ -317,6 +318,12 @@ class AnalyticsPlanner(AnalyticsLanes):
         )
         if stage == "candidates":
             budget = None
+        if stage == "inspect":
+            from .analytics_result_chat import INSTRUCTION
+            request["messages"][0]["content"] = INSTRUCTION
+            request.update(reasoning_effort="none", max_completion_tokens=1024,
+                           chat_template_kwargs={"enable_thinking": False})
+            budget = None
         if budget is not None:
             # Optional vLLM extension: reserve output tokens for the structured
             # decision without disabling the reasoning needed for selection.
@@ -343,7 +350,7 @@ class AnalyticsPlanner(AnalyticsLanes):
         report["model_provenance"] = (self.settings.model_provenance(role) if stage != "clarify" else
                                       {"role": "classification", "requested_model": request["model"], "served_model": None, "adapter_configured": False})
         body = data = live = None
-        base = (self.settings.analytics_router_base_url or self.settings.llm_base_url) if stage in {"family", "route", "candidates"} else self.settings.llm_base_url
+        base = (self.settings.analytics_router_base_url or self.settings.llm_base_url) if stage in {"family", "route", "candidates", "inspect"} else self.settings.llm_base_url
         async def waking(state):
             if context:
                 await self.events.publish(context['session_id'], 'workflow.planning',
@@ -824,6 +831,17 @@ class AnalyticsPlanner(AnalyticsLanes):
 
     async def _plan(self, session_id, body, *, continuation=None):
         session = self.analytics.database.get_session(session_id)
+        if (self.settings.llm_enabled and body.previous_workflow_id and not body.evaluation_id
+                and body.intent is None and body.action is None
+                and continuation is None and not body.clarification_id and not body.clarification_cancel):
+            from .analytics_result_chat import inspect_followup
+            try:
+                async with asyncio.timeout(PLANNING_DEADLINE_SECONDS):
+                    inspected = await inspect_followup(self, session_id, body)
+            except TimeoutError as exc:
+                raise AnalyticsError("Inspecting the saved result timed out. Please retry your question.", "planner_timeout", 504) from exc
+            if inspected is not None:
+                return inspected
         caps = await self.analytics.capabilities()
         policy = body.device
         cards = [

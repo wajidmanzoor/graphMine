@@ -1134,7 +1134,7 @@ async def model_stream(client, path, *, json, on_reasoning, max_tokens=None):
 
 
 async def _collect_stream(response, on_reasoning):
-    choices, usage = {}, None
+    choices, usage, metadata = {}, None, {}
     async for line in response.aiter_lines():
         if not line.startswith("data:"):
             continue
@@ -1142,6 +1142,9 @@ async def _collect_stream(response, on_reasoning):
         if data == "[DONE]":
             break
         chunk = json_module.loads(data)
+        for key in ("id", "model", "created"):
+            if chunk.get(key) is not None:
+                metadata[key] = chunk[key]
         usage = chunk.get("usage") or usage
         from .admin_model_calls import usage as report_usage
         report_usage(usage)
@@ -1160,4 +1163,4 @@ async def _collect_stream(response, on_reasoning):
             if choice.get("logprobs") is not None:
                 probabilities = collected.setdefault("logprobs", {"content": []})
                 probabilities["content"].extend(choice["logprobs"].get("content") or [])
-    return {"choices": [choices[index] for index in sorted(choices)], "usage": usage}
+    return {**metadata, "choices": [choices[index] for index in sorted(choices)], "usage": usage}

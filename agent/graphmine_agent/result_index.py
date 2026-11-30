@@ -18,7 +18,7 @@ from threading import RLock
 from .analytics import AnalyticsError, _json, _key, _sort_key
 from .database import RecordNotFound
 
-VERSION = 2
+VERSION = 3
 _locks = [RLock() for _ in range(32)]
 
 
@@ -74,7 +74,7 @@ def open_index(path, stamp, build):
                           PRIMARY KEY(port,position));
                         CREATE TABLE fields(port TEXT NOT NULL,name TEXT NOT NULL,position INTEGER NOT NULL,exact TEXT NOT NULL,rank INTEGER,
                           PRIMARY KEY(port,name,position));
-                        CREATE TABLE members(port TEXT NOT NULL,vertex TEXT NOT NULL,position INTEGER NOT NULL,PRIMARY KEY(port,vertex,position));
+                        CREATE TABLE members(port TEXT NOT NULL,vertex TEXT NOT NULL,position INTEGER NOT NULL,ordinal INTEGER NOT NULL,PRIMARY KEY(port,vertex,position));
                     """)
                     header = build(db)
                     db.executescript("""
@@ -82,6 +82,7 @@ def open_index(path, stamp, build):
                         CREATE INDEX field_asc ON fields(port,name,rank,position) WHERE rank IS NOT NULL;
                         CREATE INDEX field_desc ON fields(port,name,rank DESC,position) WHERE rank IS NOT NULL;
                         CREATE INDEX group_size ON items(port,size,position);
+                        CREATE INDEX member_page ON members(port,position,ordinal);
                     """)
                     db.executemany("INSERT INTO meta VALUES (?,?)", [("stamp", expected), ("header", _json(header))])
                 if _json([VERSION, stamp()]) != expected:
@@ -100,9 +101,11 @@ def open_index(path, stamp, build):
         connection.close()
 
 
-def add_port(db, name, port, *, sort_key=_sort_key):
+def add_port(db, name, port, *, sort_key=_sort_key, quality=None):
     value = port.get("value")
     metadata = {k: v for k, v in port.items() if k != "value"}
+    if quality is not None:
+        metadata["query_quality"] = quality
     if port.get("type") in {"motif_instances", "graphlet_instances"} and isinstance(value, dict):
         from .result_views import view_items
 
@@ -113,14 +116,15 @@ def add_port(db, name, port, *, sort_key=_sort_key):
     group = port.get("type") == "vertex_groups"
     names = set()
     for position, row in enumerate(rows):
-        members = {_key(v) for v in row.get("vertices", [])} if group else set()
+        members = list(dict.fromkeys(_key(v) for v in row.get("vertices", []))) if group else []
         db.execute("INSERT INTO items VALUES (?,?,?,?,?)", (name, position, _json(row), json.dumps(row, ensure_ascii=False).casefold(), len(members) if group else None))
         if group:
-            db.executemany("INSERT INTO members VALUES (?,?,?)", ((name, vertex, position) for vertex in members))
+            db.executemany("INSERT INTO members VALUES (?,?,?,?)", ((name, vertex, position, ordinal) for ordinal, vertex in enumerate(members)))
         if isinstance(row, dict):
             names.update(row)
     # Rank with Python's exact integer/float comparisons. SQLite REAL would lose
     # integer identity above 2**53; INTEGER cannot hold every supported JSON ID.
+    field_summaries = []
     for field in sorted(names):
         present = [(sort_key(row[field]), position) for position, row in enumerate(rows) if isinstance(row, dict) and row.get(field) is not None]
         present.sort(key=lambda item: item[0])
@@ -131,10 +135,23 @@ def add_port(db, name, port, *, sort_key=_sort_key):
                 previous = key
             ranks[position] = rank
         db.executemany("INSERT INTO fields VALUES (?,?,?,?,?)", ((name, field, position, _key(row[field]), ranks.get(position)) for position, row in enumerate(rows) if isinstance(row, dict) and field in row))
+        values = [row[field] for row in rows if isinstance(row, dict) and field in row]
+        scalar = [value for value in values if value is None or type(value) in (bool, int, float, str)]
+        if len(scalar) == len(values) and len(field) <= 100:
+            numeric = [value for value in scalar if type(value) in (int, float)]
+            summary = {"name": field, "present": len(values), "types": sorted({type(value).__name__ for value in scalar})}
+            if numeric:
+                summary.update(numeric_count=len(numeric), minimum=min(numeric), maximum=max(numeric))
+            field_summaries.append(summary)
+    metadata["query_fields"] = field_summaries[:32]
+    metadata["query_fields_omitted"] = max(0, len(field_summaries) - 32)
     if group:
         counts = db.execute("SELECT count(*),coalesce(sum(n>1),0) FROM (SELECT count(*) n FROM members WHERE port=? GROUP BY vertex)", (name,)).fetchone()
         sizes = db.execute("SELECT coalesce(min(size),0),coalesce(max(size),0) FROM items WHERE port=?", (name,)).fetchone()
         metadata["group_summary"] = {"groups": len(rows), "unique_members": counts[0], "shared_members": counts[1], "smallest": sizes[0], "largest": sizes[1]}
+        histogram = db.execute("SELECT size,count(*) FROM items WHERE port=? GROUP BY size ORDER BY size DESC LIMIT 17", (name,)).fetchall()
+        metadata.update(query_size_counts=[{"size": size, "count": count} for size, count in histogram[:16]],
+                        query_size_counts_complete=len(histogram) <= 16)
     db.execute("INSERT INTO ports VALUES (?,?,?,?)", (name, _json(metadata), len(rows), is_list))
 
 
@@ -144,7 +161,7 @@ def build_workflow(db, saved):
         if not result:
             return step
         for name, port in (result.get("ports") or {}).items():
-            add_port(db, _json([prefix, name]), port)
+            add_port(db, _json([prefix, name]), port, quality=result.get("quality"))
         header = {**result, "ports": list((result.get("ports") or {}))}
         # Native payloads duplicate the port collections in result.result.
         # Keep bounded scalar metadata here; full values remain in the artifact
