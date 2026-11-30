@@ -358,7 +358,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       draftContext = selected ? {source: source.value, dataset: dataset.value} : null;
       const draft = useSaved && draftContext ? drafts.get(source.value, dataset.value) : null;
       const sameInput = provenance?.database_source?.id === source.value && (provenance?.database_dataset?.id || "default") === dataset.value;
-      editor.value = draft?.query ?? (sameInput ? provenance.query : null) ?? (selected?.default_query || defaultQuery(sources.find(s => s.id === source.value)));
+      editor.value = draft?.query ?? (sameInput ? provenance.query : null) ?? (selected?.default_query || defaultQuery());
       parameters.value = draft?.parameters ?? W.stringify(sameInput ? provenance.parameters || {} : selected?.default_parameters || {}, true);
       direction.value = draft?.direction ?? (sameInput ? currentFile?.metadata?.directed === false ? "undirected" : "directed" : selected?.default_direction || "undirected");
       projection.value = draft?.projection ?? (sameInput ? provenance.projection : null) ?? selected?.default_projection ?? "elements";
@@ -417,7 +417,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       const isImport = importing();
       queryTools.setVisible(!isImport);
       healthGeneration++; datasetGeneration++;
-      for (const element of [queryScope, hint, editor, draftStatus, options, jobsBox, discardDraft]) element.hidden = isImport;
+      for (const element of [queryScope, hint, editor, draftStatus, options, jobsBox, discardDraft, loadStarter, starterHint]) element.hidden = isImport;
       importDescription.hidden = !isImport;
       queryHeading.querySelector("h2").textContent = isImport ? "Import" : "Query";
       queryHeading.querySelector(".source-badge").textContent = isImport ? selected.type === "sqlite" ? "SQLite" : selected.type === "rest" ? "REST API" : "HTTP export" : "Cypher";
