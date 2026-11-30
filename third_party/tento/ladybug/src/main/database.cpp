@@ -1,6 +1,7 @@
 #include "main/database.h"
 
 #include <algorithm>
+#include <cstdlib>
 
 #include "extension/binder_extension.h"
 #include "extension/extension_manager.h"
@@ -190,7 +191,8 @@ std::shared_ptr<function::llm::LlmAnswerStore> Database::getLlmAnswerStore() {
     if (llmAnswers.store == nullptr) {
         auto inMemory = databasePath.empty() || databasePath == ":memory:";
         llmAnswers.store = std::make_shared<function::llm::LlmAnswerStore>(
-            inMemory ? "" : databasePath + ".llm_answers", isReadOnly());
+            inMemory ? (std::getenv("GRAPHMINE_TENTO_ANSWER_STORE") != nullptr ?
+                std::getenv("GRAPHMINE_TENTO_ANSWER_STORE") : "") : databasePath + ".llm_answers", isReadOnly());
     }
     return llmAnswers.store;
 }

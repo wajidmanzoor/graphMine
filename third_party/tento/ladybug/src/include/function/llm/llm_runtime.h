@@ -139,6 +139,8 @@ struct LlmModelConfig {
 // Process-wide counters reported (and reset) by CALL llm_usage().
 struct LlmUsageStats {
     std::atomic<uint64_t> calls{0};
+    std::atomic<uint64_t> httpRequests{0};
+    std::atomic<uint64_t> completedRows{0};
     std::atomic<uint64_t> inputRows{0};
     std::atomic<uint64_t> llmRows{0};
     std::atomic<uint64_t> failedRows{0};

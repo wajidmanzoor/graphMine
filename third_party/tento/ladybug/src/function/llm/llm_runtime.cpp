@@ -1,4 +1,5 @@
 #include "function/llm/llm_runtime.h"
+#include "function/llm/graphmine_contract.h"
 
 #include <algorithm>
 #include <chrono>
@@ -442,7 +443,7 @@ void LlmRuntime::setAnswerStore(std::shared_ptr<LlmAnswerStore> store, uint64_t 
     answerMaxAge = maxAgeSeconds;
     answerKeyPrefix = config.model + "\n" + config.baseURL + "\n" +
                       std::to_string(config.temperature) + "\n" +
-                      taskKindInfo(kind).key + "\n" + prompt.canonicalInstruction;
+                      taskKindInfo(kind).key + "\n" + prompt.canonicalInstruction + graphmineCacheIdentity();
     std::string outputs;
     for (auto& output : prompt.outputs) {
         answerKeyPrefix += "\n" + output.name + ":" + output.type.toString();
@@ -651,7 +652,7 @@ std::vector<std::unique_ptr<Value>> LlmRuntime::resolve(
                 }
             }
         }
-        if (answerStore != nullptr) {
+        if (answerStore != nullptr && !graphmineStrict()) {
             answerStore->put(answerQuestionID, answerQuestion, newAnswers);
         }
     }
@@ -921,6 +922,15 @@ std::vector<std::vector<std::unique_ptr<Value>>> LlmRuntime::callBatches(
     if (error != nullptr) {
         std::rethrow_exception(error);
     }
+    if (graphmineStrict()) {
+        for (const auto& batch : results) {
+            for (const auto& value : batch) {
+                if (value == nullptr || value->isNull()) {
+                    throw RuntimeException("graphmine_invalid_response");
+                }
+            }
+        }
+    }
     return results;
 }
 
@@ -1183,6 +1193,21 @@ std::vector<std::unique_ptr<Value>> LlmRuntime::requestBatch(const std::vector<R
         }
     }
     yyjson_doc_free(doc);
+    // Commit each validated batch before another request can fail or be killed.
+    if (graphmineStrict()) {
+        std::vector<std::pair<std::string, std::string>> completed;
+        for (size_t i = 0; i < results.size(); ++i) {
+            if (results[i] != nullptr && !results[i]->isNull()) {
+                LlmUsageStats::get().completedRows++;
+                usage.completedRows++;
+                if (answerStore != nullptr) {
+                    completed.emplace_back(LlmAnswerStore::makeKey(answerKeyPrefix, batch[i].key),
+                        outputsToJson(*results[i]));
+                }
+            }
+        }
+        if (answerStore != nullptr) { answerStore->put(answerQuestionID, answerQuestion, completed); }
+    }
     return results;
 }
 
@@ -1339,9 +1364,12 @@ std::string LlmRuntime::complete(const std::string& systemMessage, const std::st
     uint32_t attempt = 0;
     std::string lastError;
     const auto supportKey = schemaKey(config, responseSchema);
+    if (graphmineStrict() && responseSchema.empty()) {
+        throw RuntimeException("graphmine_schema_required");
+    }
     while (true) {
-        const bool withSchema = useResponseSchema.load() && !responseSchema.empty() &&
-                                getSchemaSupport(supportKey) != SchemaSupport::REJECTED;
+        const bool withSchema = graphmineStrict() || (useResponseSchema.load() && !responseSchema.empty() &&
+                                getSchemaSupport(supportKey) != SchemaSupport::REJECTED);
         std::string body =
             "{\"model\":" + jsonQuote(config.model) +
             ",\"temperature\":" + std::to_string(config.temperature) +
@@ -1352,10 +1380,26 @@ std::string LlmRuntime::complete(const std::string& systemMessage, const std::st
                 R"(,"response_format":{"type":"json_schema","json_schema":{"name":"llm_result","strict":true,"schema":)" +
                 responseSchema + "}}";
         }
+        if (graphmineStrict()) {
+            body += R"(,"chat_template_kwargs":{"enable_thinking":false},"max_tokens":4096)";
+            const auto priority = std::getenv("GRAPHMINE_TENTO_PRIORITY");
+            if (priority != nullptr) {
+                if (std::string(priority) != "5") {
+                    throw RuntimeException("graphmine_invalid_priority");
+                }
+                body += R"(,"priority":5)";
+            }
+        }
         body += "}";
+        graphmineReserveRequest();
+        GraphmineAdmission admission;
+        admission.begin(config.baseURL, body);
+        stats.httpRequests++;
+        usage.httpRequests++;
         stats.calls++;
         usage.calls++;
         auto res = client.Post(path, headers, body, "application/json");
+        admission.finish(res ? res->status : 0, res ? res->body : "");
         if (res && res->status == 200) {
             if (withSchema) {
                 setSchemaSupport(supportKey, SchemaSupport::ACCEPTED);
@@ -1364,6 +1408,9 @@ std::string LlmRuntime::complete(const std::string& systemMessage, const std::st
         }
         if (res) {
             const auto status = res->status;
+            if (status == 400 && withSchema && graphmineStrict()) {
+                throw RuntimeException("graphmine_schema_rejected");
+            }
             if (status == 400 && withSchema) {
                 // The model may not support structured outputs, or not a schema this large; the
                 // prompt itself asks for JSON.

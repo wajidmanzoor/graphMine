@@ -4,6 +4,9 @@
 #include <chrono>
 #include <cstdio>
 #include <fstream>
+#include <cerrno>
+#include "common/exception/runtime.h"
+#include "function/llm/graphmine_contract.h"
 
 #include "common/sha256.h"
 #include "llm_json.h"
@@ -144,6 +147,8 @@ void LlmAnswerStore::loadIfNeeded() {
 std::optional<std::string> LlmAnswerStore::get(const std::string& key, uint64_t maxAgeSeconds) {
     std::unique_lock lck{mtx};
     loadIfNeeded();
+    if (const auto* reuse = std::getenv("GRAPHMINE_TENTO_REUSE");
+        reuse != nullptr && std::string(reuse) == "0") { return std::nullopt; }
     auto it = answers.find(key);
     if (it == answers.end()) {
         return std::nullopt;
@@ -182,18 +187,26 @@ void LlmAnswerStore::put(const std::string& questionID, const LlmQuestionInfo& q
         return;
     }
 #ifndef _WIN32
-    auto fd = ::open(path.c_str(), O_WRONLY | O_APPEND | O_CREAT, 0644);
+    auto fd = ::open(path.c_str(), O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, 0600);
     if (fd < 0) {
-        // The answers stay in memory; a file that cannot be written only costs reuse later.
+        if (graphmineStrict()) { throw RuntimeException("graphmine_cache_write_failed"); }
         return;
     }
     if (::lseek(fd, 0, SEEK_END) == 0) {
         text = std::string(VERSION_LINE) + "\n" + text;
     }
     // One write, so that answers appended by several processes do not interleave.
-    auto written = ::write(fd, text.data(), text.size());
+    size_t written = 0;
+    while (written < text.size()) {
+        auto count = ::write(fd, text.data() + written, text.size() - written);
+        if (count < 0 && errno == EINTR) { continue; }
+        if (count <= 0) { break; }
+        written += count;
+    }
+    const bool durable = !graphmineStrict() || ::fsync(fd) == 0;
     ::close(fd);
-    if (written != static_cast<ssize_t>(text.size())) {
+    if (written != text.size() || !durable) {
+        if (graphmineStrict()) { throw RuntimeException("graphmine_cache_write_failed"); }
         return;
     }
 #else

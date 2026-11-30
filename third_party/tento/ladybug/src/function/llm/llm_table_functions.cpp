@@ -103,7 +103,7 @@ std::unique_ptr<TableFuncBindData> bindUsage(const main::ClientContext* /*contex
     const TableFuncBindInput* input) {
     std::vector<std::string> columnNames = {"calls", "input_rows", "llm_rows", "cache_hits",
         "failed_rows", "prompt_tokens", "completion_tokens", "stored_hits", "request_chars",
-        "request_images"};
+        "request_images", "http_requests", "completed_rows"};
     std::vector<LogicalType> columnTypes;
     for (auto i = 0u; i < columnNames.size(); ++i) {
         columnTypes.push_back(LogicalType::INT64());
@@ -123,7 +123,7 @@ offset_t usageTableFunc(const TableFuncMorsel& /*morsel*/, const TableFuncInput&
         inputRows >= llmRows ? inputRows - llmRows : 0, stats.failedRows.exchange(0),
         stats.promptTokens.exchange(0), stats.completionTokens.exchange(0),
         stats.storedHits.exchange(0), stats.requestChars.exchange(0),
-        stats.requestImages.exchange(0)};
+        stats.requestImages.exchange(0), stats.httpRequests.exchange(0), stats.completedRows.exchange(0)};
     for (auto c = 0u; c < values.size() && c < output.getNumValueVectors(); ++c) {
         output.getValueVectorMutable(c).setValue<int64_t>(0, static_cast<int64_t>(values[c]));
     }
