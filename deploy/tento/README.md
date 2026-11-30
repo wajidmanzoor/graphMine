@@ -129,7 +129,8 @@ including missing inputs, timeouts and failures. A partial report exits 2.
 `probe_phase0.py` is a historical diagnostic for the **unmodified** upstream
 commit, including behaviors intentionally fixed by GraphMine. It is not the
 acceptance suite for the vendored engine. To repeat that investigation, use a
-separate unmodified upstream export and its source-built binding, then pass it
-with `--source`. Do not overwrite the vendored source to reproduce old probes.
+separate unmodified upstream checkout (with its original Git metadata) and its
+source-built binding, then pass it with `--source`. Do not overwrite the vendored
+source to reproduce old probes.
 The historical phase reports live in the evidence archive; the unsent
 [author request draft](AUTHOR_REQUESTS.md) records the original gaps.

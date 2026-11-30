@@ -71,17 +71,19 @@ the test client's HTTP dependency and event-loop cleanup; no test failed.
 The catalog evidence was restored after that run as well. Local reports are in
 `/tmp/graphmine-review-checks/verification-summary.json` and its referenced logs.
 
-Private Tentō native tests run when the pinned source-built semantic wheel is
-installed. Public CI cannot fetch the private submodule without credentials;
-missing optional native/provider/GPU integrations remain explicitly skipped.
-Local native HTTP tests exercise filters, annotations, reuse and priority using
-a controlled provider. They establish integration behavior, not model accuracy.
+At the baseline above, Tentō native tests needed a wheel built from the private
+submodule. The [vendoring follow-up](../third_party/tento/SOURCE.md) now includes
+the required source publicly with permission, so builds no longer need private
+Git access. Native tests still require the source-built wheel; adding that build
+to CI is the next phase. Local native HTTP tests exercise filters, annotations,
+reuse and priority using a controlled provider. They establish integration
+behavior, not model accuracy.
 
 ## Deployment sequence
 
 1. Load the private endpoint/SSH migration variables into the service environment.
    Public defaults now contain placeholders; see [connectivity](IU_NEO4J.md).
-2. Build/install the pinned gm2 semantic wheel using the
+2. Build/install the currently pinned semantic wheel using the
    [engine build guide](../deploy/tento/README.md). Earlier wheel manifests are
    deliberately rejected by the updated semantic contract.
 3. Install current, evaluated role adapters. Configure

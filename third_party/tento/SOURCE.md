@@ -31,8 +31,10 @@ the unmodified export commit, `57487950`.
 | `ladybug/test/statements/` | 8 | Generated upstream test statements, including very large unions. |
 | `ladybug/test/test_files/` | 522 | Upstream C++ test query/data fixtures; GraphMine uses its own controlled fixtures. |
 
-The archive supplies no contents for the upstream `ladybug/benchmark/` and
-`ladybug/dataset/` submodules. These are not fetched or needed. The retained
+The obsolete upstream submodule metadata also names `ladybug/benchmark/`,
+`ladybug/dataset/`, `ladybug/tools/java_api/`, `ladybug/tools/rust_api/` and
+`ladybug/tools/wasm/`. Those paths have no files in the supplied archive and
+are not fetched or needed for the Python build. The retained
 `ladybug/scripts/paper/` contains small workload programs, not benchmark data;
 GraphMine's workload inventory uses them. Full upstream C++ test runs need the
 excluded fixtures restored separately. GraphMine's semantic tests do not.
