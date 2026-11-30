@@ -30,11 +30,10 @@ uv pip install --python .venv-semantic/bin/python \
   deploy/tests/test_tento*.py
 ```
 
-The exact extra is `graphmine-tento==0.1.0+62e124217e2c.gm3`, preserving the
+The exact extra is `graphmine-tento==0.1.0+62e124217e2c.gm4`, preserving the
 package/version scheme. It does not depend on a public Ladybug wheel. Use a
-fresh virtualenv: another distribution providing `ladybug` is refused. The
-`.gm3` revision carries the vendored content identity; `.gm2` manifests are
-incompatible and must be rebuilt when updating this application release.
+fresh virtualenv: another distribution providing `ladybug` is refused. The `.gm4` revision adds one strict, targeted retry for malformed answers and
+separate retry usage counters. Rebuild older wheels for this application release.
 
 The builder verifies the SHA-256 content identity in
 [`semantic_engine.lock.json`](../../agent/graphmine_agent/semantic_engine.lock.json),

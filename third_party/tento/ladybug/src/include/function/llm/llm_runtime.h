@@ -140,6 +140,8 @@ struct LlmModelConfig {
 struct LlmUsageStats {
     std::atomic<uint64_t> calls{0};
     std::atomic<uint64_t> httpRequests{0};
+    std::atomic<uint64_t> retryRequests{0};
+    std::atomic<uint64_t> retryRows{0};
     std::atomic<uint64_t> completedRows{0};
     std::atomic<uint64_t> inputRows{0};
     std::atomic<uint64_t> llmRows{0};
@@ -314,7 +316,8 @@ private:
     // (LlmRequestSlots); a request starts as soon as another one finishes.
     std::vector<std::vector<std::unique_ptr<common::Value>>> callBatches(
         const std::vector<std::vector<RowRequest>>& batches);
-    std::vector<std::unique_ptr<common::Value>> requestBatch(const std::vector<RowRequest>& batch);
+    std::vector<std::unique_ptr<common::Value>> requestBatch(const std::vector<RowRequest>& batch,
+        bool retry = false);
     // G4: the rows to ask, grouped into batches (indices into misses), in the order
     // config.batchOrder gives, cut at config.batchSize rows and config.batchTokens tokens.
     std::vector<std::vector<size_t>> makeBatches(const std::vector<RowRequest>& misses) const;
@@ -322,7 +325,7 @@ private:
     // by afterImages (appended to the message when there are no images).
     std::string complete(const std::string& systemMessage, const std::string& userMessage,
         const std::string& responseSchema, const RequestImages& images = {},
-        const std::string& afterImages = "");
+        const std::string& afterImages = "", uint64_t retryRows = 0);
     // The hashes of the image inputs of a row, in input order (empty for a prompt without any).
     std::vector<std::string> imageHashes(const std::vector<std::string>& inputs) const;
     void reserveCalls(uint64_t numCalls);

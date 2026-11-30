@@ -56,6 +56,11 @@ The build integration also changes four Python API CMake output paths from
 CMake/Ninja compile the vendored tree directly without writing into it. It does
 not change engine execution or model contracts.
 
+The `.gm4` adaptation retries only null or malformed model inputs once in strict
+mode, within the same request budget and admission controls. Successful inputs
+are never included in that retry. `llm_usage()` reports retry HTTP requests and
+retried input rows separately.
+
 The authoritative content identity is `source_tree` in
 [`semantic_engine.lock.json`](../../agent/graphmine_agent/semantic_engine.lock.json).
 Run `python3 deploy/tento/source_tree.py --check` from the repository root.
@@ -76,7 +81,7 @@ runtime loader use the same identity. Patch hashes and Git HEAD checks are gone.
    and size before adding them. Do not import a working tree with build outputs.
 2. Save the current adaptations before replacing source:
    `git diff 57487950 <current-vendor-revision> -- third_party/tento/ladybug > /tmp/tento-adaptations.patch`.
-   This includes the two original patches and the CMake output-path change.
+   This includes the two original patches, the CMake output-path change, and the strict retry changes.
 3. Replace the vendored files with the trimmed unmodified export and commit it.
    Apply the saved diff with `git apply --3way /tmp/tento-adaptations.patch`,
    review upstream overlaps and resolve conflicts, then commit adaptations

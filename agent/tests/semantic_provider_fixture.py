@@ -6,7 +6,7 @@ import json
 import threading
 
 @contextmanager
-def provider(status=200, *, usage=None):
+def provider(status=200, *, usage=None, answer=None):
     calls = []
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
@@ -17,7 +17,8 @@ def provider(status=200, *, usage=None):
             calls.append({"body": body, "authorization": self.headers.get("Authorization")})
             code = status(len(calls)) if callable(status) else status
             rows = [{"id": i, "answer": "negative", "keep": True} for i in range(16)]
-            data = {"choices": [{"message": {"content": json.dumps({"results": rows})}}],
+            reply = answer(len(calls), body) if answer else {"results": rows}
+            data = {"choices": [{"message": {"content": reply if isinstance(reply, str) else json.dumps(reply)}}],
                     "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120} if usage is None else usage}
             self.send_response(code); self.end_headers(); self.wfile.write(json.dumps(data).encode())
         def do_GET(self):

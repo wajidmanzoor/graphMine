@@ -36,7 +36,7 @@ def run(q):
     finally: r.close()
 args=json.loads(sys.argv[1]); out={}
 try:
-    for name,value in {'llm_base_url':json.dumps(args['url']), 'llm_threads':'1', 'llm_batch_size':'1',
+    for name,value in {'llm_base_url':json.dumps(args['url']), 'llm_threads':'1', 'llm_batch_size':str(args.get('batch_size',1)),
         'llm_max_calls':'1000000000','llm_answer_max_age':str(args.get('max_age',0)),'llm_persistent_cache':'true','semantic_selectivity_samples':'0',
         'semantic_path_decomposition':'false','semantic_join_decomposition':'false'}.items():run('CALL '+name+'='+value)
     run("CREATE MACRO qwen() AS {model:'fixture-model',temperature:0}")
@@ -49,7 +49,7 @@ print(json.dumps(out))
 '''
 
 
-def native(url, query, *, cache=None, limit=10, reuse=True, admission=None, started=False, max_age=0):
+def native(url, query, *, cache=None, limit=10, reuse=True, admission=None, started=False, max_age=0, batch_size=1):
     env = {key: value for key, value in os.environ.items() if not key.startswith(('GRAPHMINE_TENTO_', 'OPENROUTER_', 'LLM_API_'))}
     env.update(GRAPHMINE_TENTO_STRICT="1", GRAPHMINE_TENTO_REQUEST_LIMIT=str(limit),
                LLM_API_KEY="synthetic-native-key", GRAPHMINE_TENTO_REUSE="1" if reuse else "0")
@@ -60,7 +60,7 @@ def native(url, query, *, cache=None, limit=10, reuse=True, admission=None, star
     if started:
         return subprocess.Popen([sys.executable, "-c", SCRIPT, json.dumps({"url": url, "query": query})],
                                 env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    child = subprocess.run([sys.executable, '-c', SCRIPT, json.dumps({'url': url, 'query': query, 'max_age': max_age})],
+    child = subprocess.run([sys.executable, '-c', SCRIPT, json.dumps({'url': url, 'query': query, 'max_age': max_age, 'batch_size': batch_size})],
                            env=env, capture_output=True, text=True, timeout=20)
     assert child.returncode == 0, child.stderr
     value = json.loads(child.stdout)
@@ -250,3 +250,61 @@ def test_parent_settlement_failure_never_publishes_native_result(workspace, nati
         failed = wait_job(workspace.client, job['id'], 'failed')
         assert failed['error']['code'] == 'semantic_admission' and len(calls) == 1
         assert workspace.client.get(f"/api/database-jobs/{job['id']}/result").status_code == 409
+
+
+def request_rows(body):
+    return json.JSONDecoder().raw_decode(body['messages'][-1]['content'].split('Rows:\n', 1)[1])[0]
+
+
+@pytest.mark.parametrize('malformed', ['null', 'missing', 'type', 'json'])
+def test_strict_retry_only_malformed_inputs_once(native_engine, malformed):
+    def answer(number, body):
+        rows = request_rows(body)
+        if number == 1 and malformed == 'json':
+            return 'invalid JSON'
+        result = []
+        for row in rows:
+            item = {'id': row['id'], 'keep': True}
+            if number == 1 and row['text'] == 'two':
+                if malformed == 'missing':
+                    continue
+                item['keep'] = None if malformed == 'null' else {'invalid': 'boolean'}
+            result.append(item)
+        return {'results': result}
+    with provider(answer=answer) as (url, calls):
+        value = native(url, QUERY.replace('{answer STRING}', '{keep BOOLEAN}'), batch_size=16, limit=2)
+    assert 'error' not in value, value
+    assert value['result']['rows'] == [[True], [True]]
+    assert len(calls) == value['usage']['http_requests'] == 2
+    retried = request_rows(calls[1]['body'])
+    assert [r['text'] for r in retried] == (['one', 'two'] if malformed == 'json' else ['two'])
+    assert value['usage']['retry_requests'] == 1 and value['usage']['retry_rows'] == len(retried)
+    assert value['usage']['completed_rows'] == 2
+    for call in calls:
+        assert call['body']['temperature'] == 0
+        assert call['body']['response_format']['json_schema']['strict'] is True
+        assert call['body']['chat_template_kwargs']['enable_thinking'] is False
+
+
+@pytest.mark.parametrize('limit,error,requests,retries', [(2, 'graphmine_invalid_response', 2, 1), (1, 'graphmine_request_limit', 1, 0)])
+def test_retry_failure_and_budget_never_drop_inputs(native_engine, limit, error, requests, retries):
+    with provider(answer=lambda n, b: {'results': [{'id': r['id'], 'keep': None} for r in request_rows(b)]}) as (url, calls):
+        value = native(url, "RETURN llm('qwen','Select {keep BOOLEAN}')", limit=limit)
+    assert error in value['error'] and 'result' not in value
+    assert len(calls) == value['usage']['http_requests'] == requests
+    assert value['usage']['retry_requests'] == retries
+    assert value['usage']['completed_rows'] == 0
+
+
+def test_retry_shares_budget_across_expressions_and_keeps_valid_cache(native_engine, tmp_path):
+    def answer(number, body):
+        return {'results': [{'id': row['id'], 'answer': None if number == 1 and row.get('text') == 'two' else 'valid'} for row in request_rows(body)]}
+    with provider(answer=answer) as (url, calls):
+        cache = tmp_path / 'retry-answers'
+        query = [QUERY, "RETURN llm('qwen','Another {answer STRING}')"]
+        first = native(url, query, batch_size=16, limit=2, cache=cache)
+        assert 'graphmine_request_limit' in first['error']
+        assert first['usage']['retry_requests'] == 1 and len(calls) == 2
+        second = native(url, QUERY, batch_size=16, limit=1, cache=cache)
+        assert 'error' not in second and second['usage']['stored_hits'] == 2
+        assert second['usage']['http_requests'] == 0 and len(calls) == 2

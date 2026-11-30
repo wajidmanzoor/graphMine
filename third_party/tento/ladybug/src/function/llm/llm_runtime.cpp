@@ -936,6 +936,31 @@ std::vector<std::vector<std::unique_ptr<Value>>> LlmRuntime::callBatches(
 
 std::vector<std::unique_ptr<Value>> LlmRuntime::callBatch(const std::vector<RowRequest>& batch) {
     auto results = requestBatch(batch);
+    if (graphmineStrict()) {
+        // Retry only invalid inputs, once, including single-row requests and typed NULLs.
+        // requestBatch/complete retain strict JSON, admission and the process-wide budget.
+        std::vector<size_t> missing;
+        std::vector<RowRequest> retry;
+        for (size_t k = 0; k < batch.size(); ++k) {
+            if (results[k] == nullptr || results[k]->isNull()) {
+                missing.push_back(k);
+                retry.push_back(batch[k]);
+            }
+        }
+        if (!retry.empty()) {
+            reserveCalls(1);
+            auto retried = requestBatch(retry, true);
+            for (size_t i = 0; i < missing.size(); ++i) {
+                results[missing[i]] = std::move(retried[i]);
+            }
+        }
+        for (const auto& value : results) {
+            if (value == nullptr || value->isNull()) {
+                throw RuntimeException("graphmine_invalid_response");
+            }
+        }
+        return results;
+    }
     if (batch.size() <= 1) {
         return results;
     }
@@ -975,7 +1000,8 @@ std::vector<std::unique_ptr<Value>> LlmRuntime::callBatch(const std::vector<RowR
     return results;
 }
 
-std::vector<std::unique_ptr<Value>> LlmRuntime::requestBatch(const std::vector<RowRequest>& batch) {
+std::vector<std::unique_ptr<Value>> LlmRuntime::requestBatch(const std::vector<RowRequest>& batch,
+    bool retry) {
     const bool isAggregate = kind != LlmTaskKind::ROW;
     // The images of the request, each once, labelled "[image 1]", "[image 2]", ... in order of
     // first use; a row gives its image inputs as those labels.
@@ -1164,7 +1190,7 @@ std::vector<std::unique_ptr<Value>> LlmRuntime::requestBatch(const std::vector<R
             message += "\n\n" + replyFormat;
         }
         reply = complete(ROW_SYSTEM_MESSAGE, message, rowSchema(), requestImages,
-            requestImages.empty() ? "" : "\n" + replyFormat);
+            requestImages.empty() ? "" : "\n" + replyFormat, retry ? batch.size() : 0);
     }
 
     std::vector<std::unique_ptr<Value>> results(batch.size());
@@ -1226,6 +1252,9 @@ std::unique_ptr<Value> LlmRuntime::outputsFromJson(yyjson_val* object) const {
         auto field = yyjson_obj_get(object, output.name.c_str());
         hasAnyField |= field != nullptr;
         children.push_back(jsonToValue(field, output.type));
+        if (graphmineStrict() && (children.back() == nullptr || children.back()->isNull())) {
+            return nullptr;
+        }
     }
     if (!hasAnyField) {
         return nullptr;
@@ -1310,8 +1339,8 @@ std::vector<std::vector<std::unique_ptr<Value>>> LlmRuntime::generate() {
 }
 
 std::string LlmRuntime::complete(const std::string& systemMessage, const std::string& userMessage,
-    const std::string& responseSchema, const RequestImages& images,
-    const std::string& afterImages) {
+    const std::string& responseSchema, const RequestImages& images, const std::string& afterImages,
+    uint64_t retryRows) {
     // A plain message, or text, then each image after its label, then the text after the images.
     std::string userContent;
     if (images.empty()) {
@@ -1396,6 +1425,12 @@ std::string LlmRuntime::complete(const std::string& systemMessage, const std::st
         admission.begin(config.baseURL, body);
         stats.httpRequests++;
         usage.httpRequests++;
+        if (retryRows > 0) {
+            stats.retryRequests++;
+            usage.retryRequests++;
+            stats.retryRows += retryRows;
+            usage.retryRows += retryRows;
+        }
         stats.calls++;
         usage.calls++;
         auto res = client.Post(path, headers, body, "application/json");
