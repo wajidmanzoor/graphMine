@@ -126,6 +126,7 @@ class AlgorithmOutput:
     complete: bool = True
     quality: str = "exact"
     diagnostics: dict[str, Any] = field(default_factory=dict)
+    collection_layout: str | None = None
 
 
 @dataclass(frozen=True)

@@ -17,6 +17,30 @@ from test_native_extended import BINDING, canonical
 native = test_native_extended.native
 
 
+@pytest.mark.parametrize("problem,parameters,count", [
+    ("maximal-cliques", {"minimum_clique_size": 3}, 1),
+    ("maximum-clique", {}, 1),
+    ("k-cliques", {"k": 3, "mode": "enumerate"}, 35),
+])
+def test_clique_serialization_keeps_one_collection(native, problem, parameters, count):
+    from itertools import combinations
+    graph = canonical(7, [(a, b) for pair in combinations(range(7), 2) for a, b in (pair, pair[::-1])])
+    before = deepcopy(graph)
+    result = json.loads(json.dumps(native.run(problem, graph, device="cpu", parameters=parameters)))
+    rows = result["ports"]["groups"]["value"]
+    assert result["collection_layout"] == "group-port-reference-v1"
+    assert result["result"]["groups"] == {"$port": "groups"}
+    assert result["result"]["count"] == len(rows) == count
+    assert all(row["size"] == len(row["vertices"]) == (3 if problem == "k-cliques" else 7) for row in rows)
+    assert result["ports"]["groups"]["complete"]
+    assert graph == before
+    def collections(value):
+        if isinstance(value, list):
+            return int(value == rows) + sum(collections(item) for item in value)
+        return sum(collections(item) for item in value.values()) if isinstance(value, dict) else 0
+    assert collections(result) == 1
+
+
 def stable(result):
     return {
         key: value

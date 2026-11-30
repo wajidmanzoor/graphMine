@@ -18,7 +18,7 @@ from threading import RLock
 from .analytics import AnalyticsError, _json, _key, _sort_key
 from .database import RecordNotFound
 
-VERSION = 3
+VERSION = 4
 _locks = [RLock() for _ in range(32)]
 
 
@@ -157,22 +157,30 @@ def add_port(db, name, port, *, sort_key=_sort_key, quality=None):
 
 def build_workflow(db, saved):
     def step_index(step, prefix):
-        result = step.get("result")
-        if not result:
+        if not step.get("result"):
             return step
+        from .workflow_compat import saved_result
+        original = step
+        adapted = saved_result(step)
+        if adapted.get("result", {}).get("collection_layout") and not original.get("result", {}).get("collection_layout"):
+            step = adapted
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('collection_projection','1')")
+        result = step.get("result")
         for name, port in (result.get("ports") or {}).items():
             add_port(db, _json([prefix, name]), port, quality=result.get("quality"))
         header = {**result, "ports": list((result.get("ports") or {}))}
-        # Native payloads duplicate the port collections in result.result.
-        # Keep bounded scalar metadata here; full values remain in the artifact
-        # and indexed ports. Never hide a second, unpaged copy in the header.
+        # Keep bounded scalar metadata and the explicit group reference. Full
+        # values live in indexed ports, never a second unpaged header collection.
         if "result" in header:
             raw = header["result"]
             header["result"] = {
                 key: value for key, value in list(raw.items())[:64]
                 if value is None or isinstance(value, (bool, int, float))
                 or isinstance(value, str) and len(value) <= 1024
+                or key == "groups" and header.get("collection_layout") and value == {"$port": "groups"}
             } if isinstance(raw, dict) else {}
+            if header.get("collection_layout"):
+                header["result"]["groups"] = {"$port": "groups"}
             if header["result"] != raw:
                 header["raw_result_truncated"] = True
         return {**step, "result": header}
@@ -185,6 +193,9 @@ def build_workflow(db, saved):
 class RowIndex:
     def __init__(self, db):
         self.db = db
+
+    def needs_collection_projection(self):
+        return self.db.execute("SELECT 1 FROM meta WHERE key='collection_projection'").fetchone() is not None
 
     def metadata(self, name):
         port = self.db.execute("SELECT metadata,total,is_list FROM ports WHERE name=?", (name,)).fetchone()
@@ -213,7 +224,7 @@ class RowIndex:
     def summary(self, limit):
         from .workflow_compat import saved_result
 
-        saved = saved_result(json.loads(self.db.execute("SELECT value FROM meta WHERE key='header'").fetchone()[0]))
+        saved = json.loads(self.db.execute("SELECT value FROM meta WHERE key='header'").fetchone()[0])
         for step, value in saved.get("steps", {}).items():
             if not value.get("result"):
                 continue
@@ -227,7 +238,7 @@ class RowIndex:
                 if is_list and total > limit:
                     ports[name].update(value_truncated=True, total_items=total)
             value["result"]["ports"] = ports
-        return saved
+        return saved_result(saved)
 
     def memberships(self, name, vertices):
         metadata, total, _ = self.metadata(name)

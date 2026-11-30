@@ -59,7 +59,7 @@ def biconnected(graph, args, work, backend="networkx"):
         edges={"type": "edge_set", "value": bridges, "complete": True},
     )
     work.output(
-        sum(len(group["vertices"]) for group in result.data["groups"])
+        sum(len(group["vertices"]) for group in result.ports["groups"]["value"])
         + len(bridges)
         + len(articulation)
     )
@@ -281,7 +281,7 @@ def triangles(graph, args, work, backend="networkx"):
             work,
             backend,
         )
-        result.data["triangles"] = [row["vertices"] for row in listed.data["groups"]]
+        result.data["triangles"] = [row["vertices"] for row in listed.ports["groups"]["value"]]
         result.ports["groups"] = listed.ports["groups"]
         result.complete = listed.complete
     return result
@@ -307,7 +307,7 @@ def overlapping(graph, args, work, backend="networkx"):
     assigned = set().union(*communities) if communities else set()
     if args["include_unassigned_vertices"]:
         result.data["unassigned_vertices"] = vertex_set(graph, set(g) - assigned)
-    work.output(sum(len(g["vertices"]) for g in result.data["groups"]))
+    work.output(sum(len(g["vertices"]) for g in result.ports["groups"]["value"]))
     return result
 
 

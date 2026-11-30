@@ -21,6 +21,7 @@ from .exceptions import GraphMineError
 from .graph import external_id
 from .native_inputs import Graph, load_input
 from .registry import algorithm
+from .result_layout import compact_groups
 
 def prepare_inputs(inputs):
     return _prepare_inputs(inputs, load_input)
@@ -171,7 +172,11 @@ def _resolve(reference, inputs, results):
     source = results[reference["step"]]
     if source["status"] != "completed":
         raise GraphMineError("A required predecessor did not complete")
-    port = source["result"]["ports"].get(reference["port"])
+    try:
+        output = compact_groups(source["result"])
+    except ValueError as exc:
+        raise GraphMineError(str(exc)) from exc
+    port = output["ports"].get(reference["port"])
     if port is None:
         raise GraphMineError(
             "The selected problem variant did not produce the required port"
@@ -330,7 +335,11 @@ def execute_workflow(
                 and isinstance(cached.get("result"), dict)
                 and cached.get("result_sha256") == fingerprint(cached["result"])
             ):
-                result = deepcopy(cached["result"])
+                # Verify the stored hash above before adapting a legacy cache.
+                try:
+                    result = compact_groups(deepcopy(cached["result"]))
+                except ValueError as exc:
+                    raise GraphMineError(str(exc)) from exc
                 reused = True
             else:
                 result = run(

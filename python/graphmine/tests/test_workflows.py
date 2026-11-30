@@ -295,6 +295,31 @@ def test_resume_corruption_parameters_inputs_and_source_invalidation(monkeypatch
     assert not any(r["reused"] for r in result["steps"].values())
 
 
+def test_legacy_group_cache_checks_original_hash_then_chains_canonical_port():
+    from graphmine._workflow_common import fingerprint
+    plan = workflow()
+    plan["steps"][0].update(problem="maximal-cliques", parameters={"minimum_clique_size": 3})
+    plan["steps"][1]["bindings"]["vertices_or_seeds"] = {
+        "step": "core", "port": "groups", "select": {"kind": "group_vertices", "index": 0}}
+    data = inputs()
+    first = execute_workflow(plan, data)
+    assert first["status"] == "completed"
+    old = deepcopy(first["steps"])
+    old_result = old["core"]["result"]
+    old_result.pop("collection_layout")
+    old_result["result"]["groups"] = deepcopy(old_result["ports"]["groups"]["value"])
+    old["core"]["result_sha256"] = fingerprint(old_result)
+    original = deepcopy(old)
+    resumed = execute_workflow(plan, data, resume=old)
+    assert resumed["status"] == "completed" and all(r["reused"] for r in resumed["steps"].values())
+    assert resumed["steps"]["core"]["result"]["result"]["groups"] == {"$port": "groups"}
+    assert resumed["steps"]["core"]["result_sha256"] == fingerprint(resumed["steps"]["core"]["result"])
+    assert resumed["steps"]["sub"]["result"] == first["steps"]["sub"]["result"]
+    assert old == original
+    old_result["result"]["groups"][0]["vertices"].append(999)
+    assert not execute_workflow(plan, data, resume=old)["steps"]["core"]["reused"]
+
+
 def test_gpu_variant_and_edge_id_bindings_are_checked():
     plan = workflow()
     plan["device"] = "gpu"

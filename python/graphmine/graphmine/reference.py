@@ -19,6 +19,7 @@ from .exceptions import BackendUnavailable, GraphMineError, UnsupportedProblem
 from .graph import Graph
 from .inputs import FeatureVectors, GraphCollection, Hypergraph, load_input
 from .ports import validate_ports
+from .result_layout import compact_groups
 from .registry import reference_algorithm as algorithm
 
 _backend_configuration_lock = RLock()
@@ -152,8 +153,9 @@ def run(
             port.setdefault("input_fingerprint", graph.fingerprint)
             if graph.kind == "graph":
                 port.setdefault("graph_fingerprint", graph.fingerprint)
-    return {
+    return compact_groups({
         "schema_version": "2.0.0",
+        **({"collection_layout": output.collection_layout} if output.collection_layout else {}),
         "problem": problem,
         "topic_id": definition.topic_id,
         "parameters": args,
@@ -170,7 +172,7 @@ def run(
         "diagnostics": output.diagnostics,
         "budget": asdict(work.budget),
         "elapsed_seconds": time.monotonic() - started,
-    }
+    })
 
 
 from .registry import reference_algorithms as list_algorithms

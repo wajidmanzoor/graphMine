@@ -156,7 +156,7 @@ def test_against_independent_small_graph_oracle(problem, case):
     result = envelope["result"]
     if problem == "connected-components":
         assert {
-            frozenset(row["vertices"]) for row in result["groups"]
+            frozenset(row["vertices"]) for row in envelope["ports"]["groups"]["value"]
         } == component_sets(n, adjacent)
     elif problem in {
         "triangle-counting",
@@ -173,9 +173,9 @@ def test_against_independent_small_graph_oracle(problem, case):
             expected = {s for s in cliques if len(s) == 3}
             assert result["count"] == len(expected)
             if problem == "k-cliques":
-                assert {frozenset(g["vertices"]) for g in result["groups"]} == expected
+                assert {frozenset(g["vertices"]) for g in envelope["ports"]["groups"]["value"]} == expected
         elif problem == "maximal-cliques":
-            assert {frozenset(g["vertices"]) for g in result["groups"]} == {
+            assert {frozenset(g["vertices"]) for g in envelope["ports"]["groups"]["value"]} == {
                 s for s in cliques if not any(s < t for t in cliques)
             }
         else:
@@ -362,4 +362,4 @@ def test_against_independent_small_graph_oracle(problem, case):
                 triangles -= neighbors
                 frontier.extend(neighbors)
             expected.add(frozenset(members))
-        assert {frozenset(row["vertices"]) for row in result["groups"]} == expected
+        assert {frozenset(row["vertices"]) for row in envelope["ports"]["groups"]["value"]} == expected

@@ -118,7 +118,7 @@ def test_community_gpu_partition_and_modularity(native, backend):
             result = call(
                 native, "community-detection", backend, data, resolution=resolution
             )
-            groups = [set(row["vertices"]) for row in result["result"]["groups"]]
+            groups = [set(row["vertices"]) for row in result["ports"]["groups"]["value"]]
             assert set.union(*groups) == set(range(7))
             assert sum(map(len, groups)) == 7
             g = nx.Graph()

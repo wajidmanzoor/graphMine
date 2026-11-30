@@ -11,6 +11,7 @@ from pathlib import Path
 from .contracts import Budget
 from .exceptions import GraphMineError
 from .native import NativeError, NativeLibrary, library_path
+from .result_layout import compact_groups
 
 
 @lru_cache(maxsize=4)
@@ -55,6 +56,7 @@ def execution_environment():
         "workflows.py",
         "worker.py",
         "evidence.py",
+        "result_layout.py",
     ):
         source.update(name.encode())
         source.update((root / name).read_bytes())
@@ -94,4 +96,7 @@ def run(
     }
     if allowed_backends is not None:
         request["allowed_backends"] = allowed_backends
-    return native_request(request)
+    try:
+        return compact_groups(native_request(request))
+    except ValueError as exc:
+        raise GraphMineError(str(exc)) from exc

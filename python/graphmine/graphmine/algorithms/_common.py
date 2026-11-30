@@ -70,7 +70,8 @@ def groups(graph, sets, *, quality="exact"):
         for i, members in enumerate(ordered)
     ]
     return AlgorithmOutput(
-        {"groups": records, "count": len(records)},
+        {"groups": {"$port": "groups"}, "count": len(records)},
         {"groups": {"type": "vertex_groups", "value": records, "complete": True}},
         quality=quality,
+        collection_layout="group-port-reference-v1",
     )

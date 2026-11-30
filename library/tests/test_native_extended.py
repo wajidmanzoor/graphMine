@@ -1101,7 +1101,7 @@ def test_overlapping_exhaustive(native):
             expected = {frozenset(c) for c in nx.community.k_clique_communities(g, k)}
             result = run(native, "overlapping-communities", graph, k=k)
             assert {
-                frozenset(row["vertices"]) for row in result["result"]["groups"]
+                frozenset(row["vertices"]) for row in result["ports"]["groups"]["value"]
             } == expected
             assigned = set().union(*expected) if expected else set()
             assert set(result["result"]["unassigned_vertices"]) == set(g) - assigned
@@ -1159,7 +1159,7 @@ def test_community_exact_objectives(native):
             assert float(fraction(result["result"], "quality_score")) == pytest.approx(
                 expected
             )
-            parts = [set(row["vertices"]) for row in result["result"]["groups"]]
+            parts = [set(row["vertices"]) for row in result["ports"]["groups"]["value"]]
             assert score(parts) == pytest.approx(expected)
             assert result["quality"] == "exact"
             heuristic = run(
@@ -1170,7 +1170,7 @@ def test_community_exact_objectives(native):
                 resolution=0.75,
                 seed=19,
             )
-            parts = [set(row["vertices"]) for row in heuristic["result"]["groups"]]
+            parts = [set(row["vertices"]) for row in heuristic["ports"]["groups"]["value"]]
             assert float(
                 fraction(heuristic["result"], "quality_score")
             ) == pytest.approx(score(parts))

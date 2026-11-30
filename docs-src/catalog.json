@@ -1,7 +1,7 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Native problem profiles and research references, organized by the authoritative topic taxonomy. Compiled backends describe the documentation build; execution also requires compatible inputs, hardware and matching validation evidence.",
-  "native_implementation_sha256": "3ee0c28349b01d0f9c48b9c8d0ae6117188a0d277ccaaae37878a315e77ea526",
+  "native_implementation_sha256": "f990244a3802f074224ce364aab9bd1056faf1bff50f64555dc4b1a798775c2c",
   "source_sha256": {
     "catalog/algo.json": "6d7d2b5de55aac94062f3fa5443658b08ff505aee190a08bc42c24bcd51d500a",
     "catalog/artifact_sources.json": "bdb74bcd72a75bf0338e738423ee545244d0d7d985159ed71bf5bbac4462ca76",

@@ -55,7 +55,7 @@ def main():
         assert results[name]["backend"]["python_runtime_required"] is False
     cpp, c = results["cpp_consumer"], results["c_consumer"]
     assert cpp["result"]["maximum_size"] == 3
-    assert [row["vertices"] for row in cpp["result"]["groups"]] == [[0, 1, 2]]
+    assert [row["vertices"] for row in cpp["ports"]["groups"]["value"]] == [[0, 1, 2]]
     assert [row["core_number"] for row in c["result"]["vertices"]] == [2, 2, 2, 0]
     assert c["result"]["selected_vertices"] == [0, 1, 2]
     assert cpp["implementation_sha256"] == c["implementation_sha256"]

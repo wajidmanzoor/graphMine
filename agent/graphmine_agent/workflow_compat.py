@@ -1,6 +1,7 @@
 """Present saved runnable contracts without rewriting their immutable artifacts."""
 
 from .errors import AnalyticsError
+from .result_layout import compact_groups
 
 
 def _rename(value, old, new):
@@ -35,7 +36,7 @@ def saved_workflow(record):
 
 
 def saved_result(saved):
-    """Rename envelope fields only; user attributes and port values are opaque.
+    """Adapt envelope fields and proven duplicate groups; ports stay opaque.
 
     Approval hashes, result hashes and cache keys describe the original saved
     artifacts and remain unchanged. Re-execution still requires validation
@@ -43,10 +44,24 @@ def saved_result(saved):
     """
     def native(value):
         value = _rename(value, "operation", "problem")
-        return _rename(value, "problem_id", "topic_id")
+        value = _rename(value, "problem_id", "topic_id")
+        try:
+            return compact_groups(value)
+        except ValueError as exc:
+            raise AnalyticsError(str(exc), "data_integrity", 409) from exc
 
     def step(value):
-        return _replace(value, "result", native)
+        changed = _replace(value, "result", native)
+        if changed is not value and changed["result"].get("collection_layout") and not value["result"].get("collection_layout"):
+            # This hashes the complete compact native result, never the original
+            # immutable artifact (whose result_sha256 remains unchanged).
+            import hashlib
+            import json
+            digest = hashlib.sha256()
+            for part in json.JSONEncoder(sort_keys=True, separators=(",", ":"), allow_nan=False).iterencode(changed["result"]):
+                digest.update(part.encode())
+            changed = {**changed, "result_representation_sha256": digest.hexdigest()}
+        return changed
 
     def steps(values):
         if not isinstance(values, dict):

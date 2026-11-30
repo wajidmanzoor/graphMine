@@ -106,7 +106,8 @@ json::object group_output(const Graph& graph, Groups values, json::object parame
     rows.push_back(json::object{
         {"group", rows.size()}, {"vertices", external(graph, group)}, {"size", group.size()}});
   return {{"parameters", parameters},
-          {"result", {{"groups", rows}, {"count", rows.size()}}},
+          {"collection_layout", "group-port-reference-v1"},
+          {"result", {{"groups", {{"$port", "groups"}}}, {"count", rows.size()}}},
           {"ports", {{"groups", result_port("vertex_groups", rows, complete)}}},
           {"complete", complete},
           {"quality", "exact"}};

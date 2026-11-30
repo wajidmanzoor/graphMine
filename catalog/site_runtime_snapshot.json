@@ -56,7 +56,7 @@
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
     "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
     "library/runtime/families/centrality_measures.cpp": "01a88ec59720a1a872ca4fabec31596ac7e7bca96e2b3ba289b9cfd52d991253",
-    "library/runtime/families/cliques.cpp": "78f76b98ec141b56a0ca72cd06ac3c7b6ffa13db723298e651f387d490cbbe66",
+    "library/runtime/families/cliques.cpp": "b1a3fee801548f85de36318916ee53dc8c3902a42321ee7516ccb4cf6295b8a9",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
     "library/runtime/families/common.cpp": "2739bd25393c87f50e043e0189e8a5dba5ed5aacc496d94da40d8f35052d6627",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
@@ -145,7 +145,7 @@
     "library/runtime/tests/flow_test.cpp": "cfe627e38b23e1f0efe255d39fe2964e7ba90689cbca98b3c545af55c2b5bce0",
     "library/runtime/tests/legacy_normalizers.hpp": "afd4897cd03e8f7e7ef5d5587ef71950ce39b68ed9bbe6ec9876fa2384076852",
     "library/runtime/tests/matching_test.cpp": "247fa4b3766623c5558250432c7f406058a1288fb7c245569bbf46a6432634f1",
-    "library/runtime/tests/mining_test.cpp": "ab7bfb0a912351897d4027afa1e983a8019ece22d67b5923d3aa8ebdf57b0b75",
+    "library/runtime/tests/mining_test.cpp": "d1b8e75f53458a12442ca031fcb5b3a7831824d19eac7da7ccfaaecd7da7cc4e",
     "library/runtime/tests/normalizer_audit.cpp": "3459bdecfd58a81334cbafdc5b8fb785a5df2eaab4468b3402e399dbfce89867",
     "library/runtime/tests/normalizer_golden.cpp": "68467bebc5f8bb7ba03923b3f2022d5625c0fedf8a3ab0af5b9a0b044777af12",
     "library/runtime/tests/reference_test.cpp": "03ef0a3293094c9a861c6d1c9ece803cef0632540c9e848444feabb36a5f43d0",
@@ -7805,7 +7805,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "3ee0c28349b01d0f9c48b9c8d0ae6117188a0d277ccaaae37878a315e77ea526",
+    "implementation_sha256": "f990244a3802f074224ce364aab9bd1056faf1bff50f64555dc4b1a798775c2c",
     "python_runtime_required": false,
     "file_readers": [
       {

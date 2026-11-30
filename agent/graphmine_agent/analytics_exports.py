@@ -107,10 +107,14 @@ def export_json(service, workflow_id, *, step=None, expected_revision=None):
     try:
         # A warm index establishes validity without retaining another full
         # parsed result; its exit check pins owner, revision and file token.
-        with service._indexed(workflow_id, step=step, expected_revision=expected_revision):
+        with service._indexed(workflow_id, step=step, expected_revision=expected_revision) as index:
             path = service._result_path(workflow_id, step=step, expected_revision=expected_revision)
-            with path.open("rb") as source:
-                copy_chunks(source, output, service.settings.max_result_bytes)
+            if index.needs_collection_projection():
+                write_json(Writer(output, Budget(service.settings.max_result_bytes)),
+                           service._saved(workflow_id, step=step, expected_revision=expected_revision))
+            else:
+                with path.open("rb") as source:
+                    copy_chunks(source, output, service.settings.max_result_bytes)
         return output
     except BaseException:
         output.close(); raise
@@ -131,13 +135,16 @@ def export_partial_json(service, workflow_id, *, expected_revision=None):
         for step in order:
             if record.get("steps", {}).get(step, {}).get("status") != "completed":
                 continue
-            with service._indexed(workflow_id, step=step, expected_revision=record["revision"]):
+            with service._indexed(workflow_id, step=step, expected_revision=record["revision"]) as index:
                 path = service._result_path(workflow_id, step=step, expected_revision=record["revision"])
                 if not first:
                     writer.write(b',')
                 first = False; write_json(writer, step); writer.write(b':')
-                with path.open("rb") as source:
-                    copy_chunks(source, writer, service.settings.max_result_bytes)
+                if index.needs_collection_projection():
+                    write_json(writer, service._saved(workflow_id, step=step, expected_revision=record["revision"]))
+                else:
+                    with path.open("rb") as source:
+                        copy_chunks(source, writer, service.settings.max_result_bytes)
         writer.write(b'}}')
         if service.get(workflow_id)["revision"] != record["revision"]:
             raise AnalyticsError("This analysis revision changed. Reopen its results.", "revision_conflict", 409)

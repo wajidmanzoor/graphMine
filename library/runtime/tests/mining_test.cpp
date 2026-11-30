@@ -97,7 +97,7 @@ json::object invoke(json::object input, const char* expected_error = nullptr) {
 }
 std::set<unsigned> groups(const json::object& output, const Fixture& fixture) {
   std::set<unsigned> values;
-  const auto& rows = output.at("result").as_object().at("groups").as_array();
+  const auto& rows = output.at("ports").as_object().at("groups").as_object().at("value").as_array();
   for (const auto& value : rows) {
     const auto& row = value.as_object();
     const auto set = fixture.mask(row.at("vertices").as_array());
