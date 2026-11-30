@@ -140,3 +140,8 @@ extraction preserves all 31 moved function/method syntax trees unchanged and
 reduces the three original modules to 1,490, 1,400 and 1,164 lines respectively.
 The model-filter compiler and model-call executor also have separate modules
 and share one query budget.
+
+The [capacity measurement guide](LLM_CAPACITY_MEASUREMENT.md) describes the
+owner-run 4/8-slot and priority comparisons. The [evidence archive guide](evidence/README.md)
+covers private upload and authenticated, hash-verified restoration. Neither
+tool changes production configuration or publishes an archive.
