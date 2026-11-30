@@ -36,7 +36,7 @@ def test_exactly_two_backends_remote_default_is_private_and_has_no_network_side_
     assert set(backend_registry(backend_settings)) == {"local", "iu-remote"}
     backend = get_active_neo4j(backend_settings)
     assert backend.id == "iu-remote" and len(backend.endpoints) == 1
-    assert backend.connection.uri == "bolt://10.2.147.169:7689"
+    assert backend.connection.uri == "bolt://192.0.2.10:7689"
     assert backend.connection.auth is None
     state = backend_settings.data_root / "neo4j_backend.json"
     assert json.loads(state.read_text()) == {"version": 1, "active_backend": "iu-remote"}
@@ -171,7 +171,7 @@ def test_remote_connector_uses_direct_bolt_and_managed_read_transaction(backend_
             return [{"source": "a", "target": "b", "relationship": "R", "relationship_id": "r"}]
     monkeypatch.setattr("neo4j.GraphDatabase.driver", Driver)
     monkeypatch.setattr("graphmine_agent.connectors.rest_bytes", lambda *_a, **_k: pytest.fail("IU must use direct Bolt"))
-    connector = Connector(id="iu", name="IU", type="neo4j", users=["*"], url="http://10.2.147.169:7474")
+    connector = Connector(id="iu", name="IU", type="neo4j", users=["*"], url="http://192.0.2.10:7474")
     rows = neo4j_rows(SimpleNamespace(settings=backend_settings), connector, 4096)
     assert rows[0]["source"] == "a"
     assert events[0][0] == IU_URI and events[0][1]["auth"] is None

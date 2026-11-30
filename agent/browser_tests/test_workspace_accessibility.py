@@ -4,6 +4,8 @@ from pathlib import Path
 from copy import deepcopy
 from urllib.parse import parse_qs, urlsplit
 
+import os
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -20,7 +22,7 @@ from test_projects_and_connectors import collaboration_browser, login  # noqa: F
 
 @pytest.fixture
 def zoom_browser():
-    root = Path("/snap/firefox/current/usr/lib/firefox")
+    root = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
     if not (root / "firefox").is_file() or not (root / "geckodriver").is_file():
         pytest.skip("Firefox and geckodriver are required for the browser gate")
     options = Options()

@@ -53,7 +53,7 @@ def test_dataset_snapshot_and_import(loading_browser, loading_server, result):
     server.post_handler = post
     open_saved(browser, server, "results/saved-analysis" if result else "chat")
     if result:
-        browser.find_element(By.CSS_SELECTOR, "#result-actions-panel summary").click()
+        wait_for(browser, "document.getElementById('graph-group').options.length >= 3 && Boolean(GraphMineWorkspace.state.cy)")
         Select(browser.find_element(By.ID, "graph-group")).select_by_index(2)
         browser.find_element(By.ID, "save-dataset-result").click()
     else:

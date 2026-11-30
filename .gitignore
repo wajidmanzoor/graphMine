@@ -4,6 +4,16 @@
 .graphmine-usability/
 .graphmine-v1/
 .pytest_cache/
+.ci-evidence/
+*.log
+# Generated evidence belongs in the archive or CI artifacts. Existing tracked
+# runtime evidence remains available; new Markdown summaries may be committed.
+/validation/**
+!/validation/**/
+!/validation/**/*.md
+/agent/evaluation/reports/**
+!/agent/evaluation/reports/**/
+!/agent/evaluation/reports/**/*.md
 .venv/
 .venv-vllm/
 .venv-training/

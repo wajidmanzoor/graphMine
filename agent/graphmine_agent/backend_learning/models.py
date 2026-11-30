@@ -137,11 +137,11 @@ def live_permitted(model_dir, metadata, implementation, admission_fingerprint, *
 def train(rows, cards, *, model_dir, implementation, admission_fingerprint, options=None):
     options = options or {}
     accepted, skipped = admissible_rows(rows, cards, implementation)
-    cases, excluded = shared.paired_cases(accepted, failure_penalty=options.get('failure_penalty', 10.))
+    cases, excluded = shared.paired_cases(accepted, failure_penalty=options.get('failure_penalty', 10.), memory_weight=options.get('memory_weight', 0.))
     training, held = shared.split_graphs(cases, seed=options.get('seed', 1729))
     held_graphs = {c['context']['graph_features']['snapshot_fingerprint'] for c in held}
     feedback = [r for r in accepted if r['graph_features']['snapshot_fingerprint'] not in held_graphs]
-    kwargs = {k: v for k, v in options.items() if k in {'seed', 'epochs', 'learning_rate', 'ipw_clip', 'failure_penalty'}}
+    kwargs = {k: v for k, v in options.items() if k in {'seed', 'epochs', 'learning_rate', 'ipw_clip', 'failure_penalty', 'memory_weight'}}
     model = shared.train(training, cards, implementation, feedback=feedback, **kwargs)
     linear = shared.train(training, cards, implementation, feedback=feedback, architecture='shared_linear', **kwargs)
     comparison = evaluation.compare({'shared_nn': model, 'shared_linear': linear}, held, options=options)

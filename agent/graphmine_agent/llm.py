@@ -354,7 +354,7 @@ class OpenAICompatibleModel:
                 headers={"Authorization": f"Bearer {settings.llm_api_key}"},
                 timeout=httpx.Timeout(600.0, connect=5.0),
             )
-            if settings.llm_route_base_url and not settings.dual_adapters_active
+            if settings.routing_adapter_active
             else None
         )
         self._client = httpx.AsyncClient(
@@ -375,15 +375,12 @@ class OpenAICompatibleModel:
             response = await self._client.get("/models", timeout=3.0)
             if not response.is_success:
                 return False
-            if self.settings.dual_adapters_active:
+            roles = {self.settings.model_for_role(role) for role in ("planner", "analyst")}
+            if not self.settings.analytics_router_base_url or self.settings.analytics_router_base_url == self.settings.llm_base_url:
+                roles.add(self.settings.model_for_role("router"))
+            if roles != {self.settings.llm_model}:
                 available = {item["id"] for item in response.json().get("data", [])}
-                if (
-                    not {
-                        self.settings.llm_planner_model,
-                        self.settings.llm_analyst_model,
-                    }
-                    <= available
-                ):
+                if not (roles | {self.settings.llm_model}) <= available:
                     return False
             if self._route_client and self.settings.routing_adapter_active:
                 route = await self._route_client.get("/health", timeout=3.0)
@@ -543,12 +540,9 @@ class OpenAICompatibleModel:
             # same non-thinking chat template used by assistant_only_tokens.
             reasoning_effort = "none"
         request = {
-            "model": (
-                self.settings.llm_planner_model
-                if mode == LLMMode.planner
-                else self.settings.llm_analyst_model
-            )
-            or self.settings.llm_model,
+            "model": (self.settings.llm_model if schema is TurnDecision else
+                      self.settings.model_for_role("router" if schema is RouteDecision else
+                                                   "planner" if mode == LLMMode.planner else "analyst")),
             "messages": messages,
             "temperature": 0.0
             if schema in {RouteDecision, TurnDecision, GroundedNarrative, TemplateNarrative}
@@ -568,6 +562,8 @@ class OpenAICompatibleModel:
             },
         }
         from .admin_settings import thinking
+        if self.settings.llm_priority_enabled:
+            request["priority"] = 1 if mode == LLMMode.analyst else 0
         thinking(self.settings, "analyst" if mode == LLMMode.analyst else
                  "route" if schema is RouteDecision else "clarify" if schema is TurnDecision else "plan", request)
         response: httpx.Response | None = None

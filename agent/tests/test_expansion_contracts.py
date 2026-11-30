@@ -388,13 +388,13 @@ def test_expanded_routing_uses_base_model_and_keeps_legacy_prompt(settings, cata
         configured = replace(settings, llm_route_base_url="http://legacy.test")
         model = OpenAICompatibleModel(configured)
         await model._client.aclose()
-        await model._route_client.aclose()
+        assert model._route_client is None
         calls = []
 
         def base(request):
             calls.append(request.url.path)
             if request.url.path == "/models":
-                return httpx.Response(200, json={"data": []})
+                return httpx.Response(200, json={"data": [{"id": configured.llm_model}]})
             payload = json.loads(request.content)
             prompt = payload["messages"][0]["content"]
             assert "nonnegative integer edge capacities" in prompt

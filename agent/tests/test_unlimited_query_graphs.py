@@ -27,27 +27,24 @@ def chain(count):
     }
 
 
-def test_cypher_reads_past_source_row_and_byte_limits_without_a_timeout(source, monkeypatch):
-    records = [Record({"p": driver_path(source)})] * 100_001
+def test_cypher_has_a_default_timeout_and_respects_source_result_limits(source, monkeypatch):
+    records = [Record({"p": driver_path(source)})]
     transaction = read_transaction(monkeypatch, records)
-    graph, _lineage, _sample, count, table = execute_query(source.model_copy(update={"max_bytes": 1024}), CypherRequest(statement="MATCH p=()-[]->() UNWIND range(0,100000) AS value RETURN p"))
-    assert transaction.options == {"timeout": 0}
+    execute_query(source, CypherRequest(statement="MATCH p=()-[]->() RETURN p"))
+    assert transaction.options == {"timeout": 300}
     assert transaction.rolled_back
-    assert count == 100_001 and table is None
-    assert len(graph["vertices"]) == 2 and len(graph["edges"]) == 1
+    with pytest.raises(AnalyticsError, match="limit"):
+        execute_query(source.model_copy(update={"max_bytes": 1}), CypherRequest(statement="MATCH p=()-[]->() RETURN p"))
 
 
 @pytest.mark.parametrize("projection", ["elements", "rows"])
-def test_graph_elements_and_derived_edges_ignore_source_caps(source, monkeypatch, projection):
+def test_graph_elements_and_derived_edges_respect_source_caps(source, monkeypatch, projection):
     path = driver_path(source)
     record = Record({"p": path}) if projection == "elements" else Record({"source": path.nodes[0], "target": path.nodes[1]})
     read_transaction(monkeypatch, [record] * 501)
-    graph, _lineage, _sample, count, _table = execute_query(
-        source.model_copy(update={"max_rows": 1, "max_bytes": 1}),
-        CypherRequest(statement="MATCH p=()-[]->() RETURN p", projection=projection),
-    )
-    assert count == 501 and len(graph["vertices"]) == 2
-    assert len(graph["edges"]) == (1 if projection == "elements" else 501)
+    with pytest.raises(AnalyticsError, match="limit"):
+        execute_query(source.model_copy(update={"max_rows": 1, "max_bytes": 1}),
+                      CypherRequest(statement="MATCH p=()-[]->() RETURN p", projection=projection))
 
 
 @pytest.mark.parametrize("count,skipped", [(500, False), (501, True)])
@@ -69,7 +66,7 @@ def test_full_graph_survives_query_storage_promotion_chat_and_analysis(workspace
     graph = chain(501)
     calls = []
 
-    def execute(source, body, limit):
+    def execute(source, body, limit, **kwargs):
         calls.append(limit)
         return graph, {"vertices": {}, "edges": {}}, [], 501, None
 
@@ -99,7 +96,7 @@ def test_full_graph_survives_query_storage_promotion_chat_and_analysis(workspace
         preview = runtime.graph_store.graph_preview(file.id)
         assert preview["preview_skipped"] and preview["vertices"] == []
         assert preview["vertex_count"] == 501
-    assert calls == [None]
+    assert calls == [runtime.settings.query_result_bytes]
 
 
 def test_large_graph_snapshots_still_respect_account_storage(workspace):
@@ -130,7 +127,7 @@ async def test_worker_accepts_the_complete_validated_graph_request(workspace, mo
 
 def test_background_query_result_skips_large_preview_but_keeps_all_nodes(workspace, monkeypatch):
     graph = chain(501)
-    monkeypatch.setattr("graphmine_agent.database_queries.execute_query", lambda *_: (graph, {}, [], 501, None))
+    monkeypatch.setattr("graphmine_agent.database_queries.execute_query", lambda *_, **kwargs: (graph, {}, [], 501, None))
     job = submit(workspace, key="large-graph")
     wait_job(workspace.client, job["id"])
     response = workspace.client.get(f"/api/database-jobs/{job['id']}/result")

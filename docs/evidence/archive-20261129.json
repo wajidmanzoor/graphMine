@@ -1,0 +1,10 @@
+{
+  "archive": "graphmine-evidence-20261129.tar.gz",
+  "sha256": "57ceab978d7300446c94a05e44475cc5310b44fdc915185816dfc9499f1f282a",
+  "files": 12191,
+  "uncompressed_bytes": 388675764,
+  "archive_bytes": 72918431,
+  "source_commit": "739519e993cf78638a48980e601edf6069fd90b8",
+  "local_repository": "../graphmine-data/evidence-archive",
+  "scope": "Generated historical evidence; retained summaries, scripts, runtime catalog dependency closure and historical release fixtures. Infrastructure-bearing originals are separately preserved in private operator storage."
+}

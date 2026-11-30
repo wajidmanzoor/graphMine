@@ -61,6 +61,24 @@ def fitted():
     return model,training,held
 
 
+def test_measured_memory_changes_reward_and_missing_peaks_are_not_free():
+    rows = paired_rows(1)
+    for row in rows:
+        row['runtime_seconds'] = 1.
+        row['peak_memory'] = {'process_rss_bytes': GIB, 'gpu_bytes': 8 * GIB}
+    cases, excluded = shared.paired_cases(rows, memory_weight=.5)
+    assert not excluded and len(cases) == 2
+    assert cases[0]['costs']['cpp'] == 1.
+    assert cases[0]['costs']['gpu-first'] > 1.3
+    assert cases[0]['seconds']['cpp'] == cases[0]['seconds']['gpu-first'] == 1.
+    rows[1]['peak_memory']['gpu_bytes'] = None
+    cases, excluded = shared.paired_cases(rows, memory_weight=.5)
+    assert len(cases) == 1 and excluded['memory_unavailable'] == 1
+    rows[1]['outcome'] = 'oom'
+    cases, _ = shared.paired_cases(rows, memory_weight=.5)
+    assert cases[0]['costs']['gpu-first'] > 10.
+
+
 def test_shared_architecture_learns_load_reversal_and_has_no_auxiliary_heads(fitted):
     model,_,held=fitted
     assert set(model['weights']) == {'w1','b1','w2','b2','wo','bo'}

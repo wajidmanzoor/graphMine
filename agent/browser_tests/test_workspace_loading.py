@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import json
 import mimetypes
 import threading
@@ -302,7 +304,7 @@ def loading_server():
 
 @pytest.fixture
 def loading_browser():
-    root = Path("/snap/firefox/current/usr/lib/firefox")
+    root = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
     if not (root / "firefox").is_file() or not (root / "geckodriver").is_file():
         pytest.skip("Firefox and geckodriver are required for the browser gate")
     options = Options()

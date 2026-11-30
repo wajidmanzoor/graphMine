@@ -147,6 +147,15 @@ def test_vllm_sleep_flag_environment_and_unchanged_disabled_command(model_launch
     assert [arg for arg in enabled['args'] if arg != '--enable-sleep-mode'] == old['args']
 
 
+def test_vllm_priority_requires_explicit_valid_launch_setting(model_launcher):
+    result = launch_model(model_launcher, GRAPHMINE_LLM_PRIORITY_ENABLED='1')
+    assert result.returncode == 0, result.stderr
+    args = json.loads(result.stdout)['args']
+    assert args[args.index('--scheduling-policy') + 1] == 'priority'
+    invalid = launch_model(model_launcher, GRAPHMINE_LLM_PRIORITY_ENABLED='unknown')
+    assert invalid.returncode != 0 and not invalid.stdout
+
+
 @pytest.mark.parametrize('host', ['0.0.0.0', 'localhost', '::1', '192.0.2.1'])
 def test_vllm_sleep_refuses_every_non_literal_ipv4_loopback(model_launcher, host):
     result = launch_model(model_launcher, GRAPHMINE_LLM_HOST=host)

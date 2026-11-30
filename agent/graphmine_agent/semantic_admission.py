@@ -49,18 +49,20 @@ class Admission:
                 raise self.error
             request = json.loads(await reader.readline())
             body = request["body"]
+            settings = self.runtime.settings
+            priority = 5 if settings.llm_priority_enabled and self.provider["base_url"].rstrip("/") == settings.llm_base_url.rstrip("/") else None
             if (request["base_url"] != self.provider["base_url"] or
                     body.get("model") not in self.models or body.get("temperature") != 0 or
                     body.get("chat_template_kwargs") != {"enable_thinking": False} or
                     body.get("response_format", {}).get("type") != "json_schema" or
                     body["response_format"].get("json_schema", {}).get("strict") is not True or
-                    body.get("max_tokens") != 4096):
+                    body.get("max_tokens") != 4096 or body.get("priority") != priority):
                 raise AnalyticsError("The native request does not match its approved provider controls.", "semantic_controls", 503)
             headers = {"Authorization": "Bearer " + self.credential} if self.credential else {}
             async with httpx.AsyncClient(base_url=self.provider["base_url"], headers=headers,
                                         timeout=10, trust_env=False, follow_redirects=False) as client:
                 async with power_request(self.runtime.settings, base=self.provider["base_url"], registry=self.runtime.llm_power):
-                    async with _metered(client, "/chat/completions", body, 4096) as meter:
+                    async with _metered(client, "/chat/completions", body, 4096, work_class="semantic", priority=5) as meter:
                         writer.write(b"ok\n")
                         await writer.drain()
                         self.usage["http_requests"] += 1

@@ -5,6 +5,7 @@ from contextlib import ExitStack
 import hashlib
 from importlib import metadata as package_metadata
 import json
+import time
 from time import perf_counter
 from typing import Any, Literal
 
@@ -96,10 +97,10 @@ def snapshot_schema(runtime, identifier):
                              "blockers": engine_lock()["live_blockers"] + engine_lock()["integration_blockers"]}}
 
 
-def evaluate(runtime, graph, body):
+def evaluate(runtime, graph, body, *, deadline=None, progress=None):
     """Run model work through the shared admission, limits and worker contract."""
     from .semantic_policy import slot
-    with slot(runtime, body) as policy:
+    with slot(runtime, body, deadline=deadline) as policy:
         from .semantic_validation import validate_semantic
         from .semantic_providers import catalog, resolve
         from .semantic_admission import admit
@@ -115,18 +116,25 @@ def evaluate(runtime, graph, body):
                 path, gate = stack.enter_context(admit(runtime, provider, [selected["model_id"]], credential))
                 environment.update(GRAPHMINE_TENTO_STRICT="1", GRAPHMINE_TENTO_REQUEST_LIMIT=str(policy["call_limit"]),
                                    GRAPHMINE_TENTO_ADMISSION=path, LLM_API_KEY=credential or "graphmine-no-auth")
+                settings = runtime.settings  # Priority changes take effect after the required restart.
+                if settings.llm_priority_enabled and provider["base_url"].rstrip("/") == settings.llm_base_url.rstrip("/"):
+                    environment["GRAPHMINE_TENTO_PRIORITY"] = "5"
                 # A key rotation or alias/provider revision invalidates prior answers.
                 namespace = encoded({"provider": provider, "alias": selected, "graph": hashlib.sha256(encoded(graph).encode()).hexdigest(),
                                      "credential_digest": hashlib.sha256(credential.encode()).hexdigest()})
                 environment["GRAPHMINE_TENTO_CACHE_NAMESPACE"] = hashlib.sha256(namespace.encode()).hexdigest()
             cache_path = None
             if policy["cache_enabled"]:
-                cache_path = stack.enter_context(lease(runtime, timeout=policy["queue_seconds"]))
+                remaining = policy["queue_seconds"] if deadline is None else min(policy["queue_seconds"], max(0, deadline - time.monotonic()))
+                cache_path = stack.enter_context(lease(runtime, timeout=remaining))
                 environment.update(GRAPHMINE_TENTO_ANSWER_STORE=str(cache_path),
                                    GRAPHMINE_TENTO_REUSE="1" if body.get("reuse_answers", False) else "0")
             try:
+                remaining = policy["timeout_seconds"] if deadline is None else min(policy["timeout_seconds"], deadline - time.monotonic())
+                if remaining <= 0:
+                    raise AnalyticsError("The query exceeded its total model time budget. No result was published.", "semantic_timeout", 504)
                 output = run_worker(graph, {**body, "call_limit": policy["call_limit"]},
-                                    execution=policy, timeout=policy["timeout_seconds"], environment=environment)
+                                    execution=policy, timeout=remaining, environment=environment, progress=progress)
             except Exception:
                 if gate is not None and gate.error is not None:
                     raise gate.error from None
@@ -207,7 +215,9 @@ def register_semantic_routes(router):
                          "model_timeout_seconds": settings.semantic_timeout_seconds},
             "limits": {"call_limit": settings.semantic_max_calls, "batch_size": settings.semantic_batch_size,
                        "model_timeout_seconds": settings.semantic_timeout_seconds},
-            "temperature": 0, "thinking": "off", "reuse_answers": False,
+            "temperature": 0, "thinking": "off", "reuse_answers": settings.semantic_cache_enabled,
+            "query_limits": {"transaction_timeout_seconds": settings.query_timeout_seconds,
+                             "result_bytes": settings.query_result_bytes, "semantic_bytes": min(MAX_BYTES, settings.query_result_bytes)},
         })
 
     @router.get("/database-query-snapshots/{identifier}/semantic-schema")

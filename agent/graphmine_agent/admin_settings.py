@@ -9,11 +9,15 @@ from .identity import AccountError, current_principal
 
 THINKING_STAGES = ("family", "topic", "route", "clarify", "analyst")
 MODEL_KEYS = {
+    "GRAPHMINE_LLM_PRIORITY_ENABLED": ("llm_priority_enabled", "bool", None, None, True),
     "GRAPHMINE_LLM_SLEEP_MODE": ("llm_sleep_mode", "bool", None, None, True),
     "GRAPHMINE_LLM_IDLE_SLEEP_MINUTES": ("llm_idle_sleep_minutes", "minutes", 10, 60, False),
     "GRAPHMINE_LLM_THINKING_STAGES": ("llm_thinking_stages", "stages", None, None, False),
 }
 CAPACITY_DEFINITIONS = (
+    ("GRAPHMINE_LLM_CHAT_RESERVED_SLOTS", "llm_chat_reserved_slots", 0, 16, False, "Language model", "Slots reserved for chat", "Limits semantic calls across all accounts. The reservation is capped at total model slots minus one, so batch work can still run.", ""),
+    ("GRAPHMINE_QUERY_TIMEOUT_SECONDS", "query_timeout_seconds", 1, 21600, False, "Interactive queries", "Database transaction timeout", "Applies to plain and model-assisted Cypher. Model execution has its own time budget.", "s"),
+    ("GRAPHMINE_QUERY_RESULT_BYTES", "query_result_bytes", 1024, 2**53 - 1, False, "Interactive queries", "Maximum serialized result", "Bounds result bytes, not process RAM or Neo4j working memory. Source and semantic-worker limits may be smaller.", "bytes"),
     ("GRAPHMINE_MAX_MODEL_CALLS", "max_model_calls", 1, 16, False, "Language model", "Model calls at once", "How many model calls run together. Others wait in line.", ""),
     ("GRAPHMINE_LLM_MAX_NUM_SEQS", "llm_max_num_seqs", 1, 32, True, "Language model", "vLLM requests at once", "Must be at least Model calls at once. Needs a model restart.", ""),
     ("MODEL_QUEUE_SECONDS", "model_queue_seconds", 10, 600, False, "Language model", "Wait in line up to", "After this, the user is told the model is busy.", "s"),

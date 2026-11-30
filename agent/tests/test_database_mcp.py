@@ -190,7 +190,7 @@ async def test_private_database_jobs_and_snapshots_enforce_owner_and_token_revoc
     config.chmod(0o600)
     runtime.settings = replace(runtime.settings, database_sources_file=config)
     graph, lineage = documents(source)
-    monkeypatch.setattr("graphmine_agent.database_queries.execute_query", lambda *_: (graph, lineage, [], 1, None))
+    monkeypatch.setattr("graphmine_agent.database_queries.execute_query", lambda *_, **kwargs: (graph, lineage, [], 1, None))
     async with bridge_for(web, alice) as bridge:
         first = await value(bridge, "query_database", source_id="demo", statement="MATCH (n) RETURN n", request_key="private-query")
         identifier = first["job"]["id"]

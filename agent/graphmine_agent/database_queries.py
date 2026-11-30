@@ -45,6 +45,7 @@ class CypherRequest(Strict):
     call_limit: int | None = Field(default=None, ge=1, le=1000, strict=True)
     batch_size: int | None = Field(default=None, ge=1, le=128, strict=True)
     model_timeout_seconds: int | None = Field(default=None, ge=5, le=600, strict=True)
+    reuse_answers: bool = True
 
 
 class OpenChat(Strict):
@@ -313,16 +314,18 @@ class RowGraphCollector(GraphCollector):
         return {"source": {"node": source}, "target": {"node": target}, **properties}
 
 
-def execute_query(source, body, byte_limit=None, *, timeout_seconds=None, annotations=None):
-    # Source limits still govern SQL synchronization/enrichment. Interactive
-    # Cypher retains the whole result unless a caller explicitly supplies a cap.
+def execute_query(source, body, byte_limit=2 * 1024 * 1024 * 1024, *, timeout_seconds=300, annotations=None):
+    # Interactive queries always have an explicit result and transaction budget.
+    # SQL synchronization/enrichment retain their separate source timeout.
     checkpoint("validating")
     validate_cypher(body.statement)
-    if timeout_seconds is not None and (
+    if (
         type(timeout_seconds) not in (int, float)
-        or not 0 < timeout_seconds <= source.timeout_seconds
+        or not 0 < timeout_seconds <= 21600
     ):
-        raise AnalyticsError("Query timeout must fit the source timeout limit.", "resource_limit")
+        raise AnalyticsError("Query timeout must be between 1 and 21600 seconds.", "resource_limit")
+    if type(byte_limit) is not int or byte_limit < 1:
+        raise AnalyticsError("Query result byte limit must be positive.", "resource_limit")
     if body.weight_property and body.projection == "rows":
         raise AnalyticsError("For source/target rows, return the edge weight as the weight column.", "query_projection")
     try:
@@ -402,13 +405,17 @@ def execute_query(source, body, byte_limit=None, *, timeout_seconds=None, annota
         with neo4j_session(source) as session:
             collector, sample, rows, scalar_rows, columns = neo4j_read(
                 session, source, read,
-                # Zero disables the transaction timeout; None inherits the server's.
-                timeout=0 if timeout_seconds is None else timeout_seconds,
+                timeout=timeout_seconds,
             )
     except AnalyticsError:
         raise
     except Exception as exc:
         code = getattr(exc, "code", "") or ""
+        if "TransactionTimedOut" in code or "TransactionTimeout" in code:
+            raise AnalyticsError(
+                f"The database query exceeded its {timeout_seconds:g} second transaction limit. Narrow the query or ask an administrator to adjust the limit.",
+                "database_timeout", 504,
+            ) from exc
         if "SyntaxError" in code:
             message = str(getattr(exc, "message", "Invalid Cypher syntax"))[:1500]
             position = re.search(r"line (\d+), column (\d+) \(offset: (\d+)\)", message)
@@ -449,7 +456,10 @@ def run_query(runtime, source_id, body):
 
 def _run_query(runtime, source_id, body):
     from .query_annotations import prepare, annotate
+    from .admin_settings import load
     started = perf_counter()
+    settings = load(runtime.settings, runtime.database)
+    result_limit = settings.query_result_bytes
     source = get_source(runtime.settings, source_id)
     annotations = prepare(runtime, body)
     dataset = None
@@ -460,15 +470,23 @@ def _run_query(runtime, source_id, body):
         source = resolve_source(runtime.settings, source, dataset["id"])
     if annotations:
         from .semantic_worker import MAX_BYTES
+        result_limit = min(result_limit, MAX_BYTES)
         read_body = body.model_copy(update={"statement": annotations.statement})
-        graph, lineage, sample, rows, table = execute_query(source, read_body, MAX_BYTES, annotations=annotations)
+        graph, lineage, sample, rows, table = execute_query(source, read_body, result_limit,
+            timeout_seconds=settings.query_timeout_seconds, annotations=annotations)
         model_details = annotate(runtime, body, annotations, graph)
+        if annotations.filters:
+            sample, rows = annotations.selected_rows[:50], len(annotations.selected_rows)
+            retained = {kind: {_key(item["id"]) for item in graph[kind]} for kind in ("vertices", "edges")}
+            lineage = {kind: {identity: value for identity, value in lineage[kind].items() if identity in retained[kind]}
+                       for kind in ("vertices", "edges")}
         table = None  # An empty graph selection is still a graph query.
         runtime.graph_store._validate_graph(graph)
-        if len(_json(graph).encode()) > MAX_BYTES:
+        if len(_json(graph).encode()) > result_limit:
             raise AnalyticsError("Annotated graph exceeds the result byte limit.", "resource_limit")
     else:
-        graph, lineage, sample, rows, table = execute_query(source, body, None)
+        graph, lineage, sample, rows, table = execute_query(source, body, result_limit,
+            timeout_seconds=settings.query_timeout_seconds)
         model_details = {}
     checkpoint("validating", rows)
     if source.fingerprint() != resolve_source(runtime.settings, get_source(runtime.settings, source_id), body.dataset_id).fingerprint():
@@ -478,6 +496,9 @@ def _run_query(runtime, source_id, body):
     metadata = table_metadata = None
     provenance = {
         **model_details,
+        "query_limits": {"transaction_timeout_seconds": settings.query_timeout_seconds,
+                         "result_bytes": minimum_limit(result_limit, source.max_bytes),
+                         "source_max_rows": source.max_rows},
         "type": "database_query",
         "backend_id": source.backend_id,
         "database_dataset": {key: dataset[key] for key in ("id", "name", "registry", "workload_url", "load_finished_at", "load_seconds", "script_hashes")
@@ -490,7 +511,7 @@ def _run_query(runtime, source_id, body):
     }
     name = body.name or (dataset["name"] if dataset else source.name)
     begin_commit("saving")
-    if graph["vertices"]:
+    if graph["vertices"] or annotations:
         metadata = QueryPreviews(runtime).store(
             graph,
             name=name,
@@ -503,6 +524,7 @@ def _run_query(runtime, source_id, body):
     preview = graph_preview(graph)
     return {
         **({"usage": model_details["usage"]} if model_details else {}),
+        **({"filter_summary": model_details["filter_summary"]} if "filter_summary" in model_details else {}),
         "dataset": metadata,
         "table": table_metadata,
         "row_count": rows,

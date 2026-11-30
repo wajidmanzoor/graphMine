@@ -59,7 +59,7 @@ def test_probe_budget_includes_tcp_and_driver_verification(power):
     p = power
     remaining = []
     def tcp(address, timeout):
-        assert address == ("10.2.147.169", 7689) and timeout == 1
+        assert address == ("192.0.2.10", 7689) and timeout == 1
         p.clock.sleep(1)
         return True
     p.manager.tcp = tcp
@@ -133,6 +133,7 @@ def test_wake_timeout_and_following_request_do_not_repeat_start(power):
 def test_ssh_failure_backs_off_five_minutes_without_logging_secrets(power, monkeypatch, caplog, capsys):
     p = power
     password, private_key = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+    monkeypatch.setenv("GRAPHMINE_IU_SSH_USER", "test-operator")
     monkeypatch.setenv("GRAPHMINE_IU_SSH_PASSWORD", password)
     calls = []
     def fail(command):
@@ -289,13 +290,14 @@ def test_bad_state_fails_closed_without_revealing_contents(power):
 @pytest.fixture
 def ssh_double(settings, monkeypatch):
     password = secrets.token_urlsafe(32)
+    monkeypatch.setenv("GRAPHMINE_IU_SSH_USER", "test-operator")
     monkeypatch.setenv("GRAPHMINE_IU_SSH_PASSWORD", password)
     key = b"test public host key"
     monkeypatch.setattr(remote, "HOST_KEY", "SHA256:" + base64.b64encode(hashlib.sha256(key).digest()).decode().rstrip("="))
     calls, written = [], []
     channel = SimpleNamespace(done=False, exit_status_ready=lambda: channel.done,
         recv_exit_status=lambda: 0, shutdown_write=lambda: None,
-        recv_ready=lambda: True, recv=lambda _: b"[sudo] password for exouser: ", recv_stderr_ready=lambda: False)
+        recv_ready=lambda: True, recv=lambda _: b"[sudo] password for test-operator: ", recv_stderr_ready=lambda: False)
     def write(value):
         written.append(value)
         channel.done = True
@@ -303,7 +305,7 @@ def ssh_double(settings, monkeypatch):
         def set_missing_host_key_policy(self, policy):
             self.policy = policy
         def connect(self, host, **options):
-            assert host == "10.2.147.169" and options["username"] == "exouser"
+            assert host == "192.0.2.10" and options["username"] == "test-operator"
             assert options["password"] == password
             assert options["allow_agent"] is False and options["look_for_keys"] is False
             self.policy.missing_host_key(self, host, SimpleNamespace(asbytes=lambda: key))
@@ -329,6 +331,26 @@ def test_ssh_allows_only_three_exact_commands_and_passes_password_on_stdin(ssh_d
         with pytest.raises(ValueError, match="not allowed"):
             p.transport.run(command)
     assert len(p.calls) == 3
+
+
+def test_restricted_key_uses_no_pty_and_never_sends_a_password(settings, monkeypatch):
+    monkeypatch.setenv('GRAPHMINE_IU_SSH_USER', 'power-operator')
+    monkeypatch.setenv('GRAPHMINE_IU_SSH_KEY_FILE', '/private/power-key')
+    monkeypatch.setenv('GRAPHMINE_IU_SSH_PASSWORD', 'must-not-be-sent')
+    seen = []
+    class Client:
+        def set_missing_host_key_policy(self, policy): pass
+        def connect(self, host, **options):
+            assert options['key_filename'] == '/private/power-key' and 'password' not in options
+            assert options['allow_agent'] is False and options['look_for_keys'] is False
+        def exec_command(self, command, **options):
+            seen.append(command)
+            assert options == {'timeout': 15, 'get_pty': False}
+            return None, SimpleNamespace(channel=SimpleNamespace(exit_status_ready=lambda: True, recv_exit_status=lambda: 0)), None
+        def close(self): pass
+    transport = remote.PinnedSSH(replace(settings, iu_neo4j_autowake=True), client_factory=Client)
+    assert transport.run(remote.COMMANDS['start']) == 0
+    assert seen == [remote.COMMANDS['start']]
 
 
 def test_ssh_rejects_other_host_key_before_running_command(ssh_double, monkeypatch):

@@ -29,7 +29,7 @@ def comparison_report(rows, cards, model_dir, implementation, options=None):
     accepted, skipped = models.admissible_rows(rows, cards, implementation)
     try:
         model, metadata = models.load(model_dir, implementation)
-        cases, excluded = shared.paired_cases(accepted, failure_penalty=model['training']['failure_penalty'])
+        cases, excluded = shared.paired_cases(accepted, failure_penalty=model['training']['failure_penalty'], memory_weight=model['training'].get('memory_weight', 0.))
         held = [c for c in cases if c['context']['graph_features']['snapshot_fingerprint'] in model['held_out_graphs']]
         report = evaluation.compare({'shared_nn': model}, held, options=options)
         report.update(model_version=model['model_version'], shadow=evaluation.shadow_report(accepted, model),
@@ -83,7 +83,8 @@ def run_command(arguments, settings=None):
         exploration_budget=settings.backend_exploration_budget,
         temperature=settings.backend_temperature, floor=settings.backend_exploration_floor,
         exploration_enabled=settings.backend_exploration_enabled,
-        ipw_clip=settings.backend_ipw_clip, failure_penalty=settings.backend_failure_penalty)
+        ipw_clip=settings.backend_ipw_clip, failure_penalty=settings.backend_failure_penalty,
+        memory_weight=settings.backend_memory_reward_weight)
     rows = list(read_rows(data))
     if arguments.backend_model_command == 'rollback':
         report = models.rollback(model_dir)

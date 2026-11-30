@@ -48,7 +48,8 @@ def test_one_picker_routes_arbitrary_queries_and_keeps_drafts_separate(loading_b
         if width <= 800:
             click(browser, 'data-step-query')
         selected_name = Select(picker).first_selected_option.get_attribute('textContent')
-        assert browser.find_element(By.ID, 'database-query-scope').text == f'Queries run only on {selected_name}.'
+        assert not browser.find_element(By.ID, 'database-query-scope').is_displayed()
+        assert selected_name
         # Identical unqualified Cypher across every selection must count only
         # that instance. In particular the demo must not see the legacy store.
         browser.execute_script("const e=document.getElementById('cypher-editor'); e.value=arguments[0]; e.dispatchEvent(new Event('input',{bubbles:true}));",

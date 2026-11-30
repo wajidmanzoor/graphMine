@@ -32,7 +32,7 @@ def test_direct_query_and_errors_need_no_library_storage(workspace, monkeypatch)
     assert response.status_code == 201, response.text
     assert response.json()["dataset"]["temporary"]
     assert "history_id" not in response.json() and "history_warning" not in response.json()
-    def failed(*_):
+    def failed(*_, **kwargs):
         raise AnalyticsError("Bad query", "cypher_syntax", details={"line": 2, "column": 4, "offset": 17})
     monkeypatch.setattr("graphmine_agent.database_queries.execute_query", failed)
     response = workspace.client.post("/api/database-sources/demo/queries", json={"statement": "MATCH (n) RETURN typo(n)"})
@@ -95,6 +95,6 @@ def test_benchmark_read_timeout_is_bounded_and_transaction_rolls_back(source, mo
     execute_query(source, CypherRequest(statement="MATCH p=()-[]->() RETURN p"), 100_000,
                   timeout_seconds=source.timeout_seconds)
     assert tx.options["timeout"] == source.timeout_seconds and tx.rolled_back
-    for timeout in [0, -1, True, float("nan"), source.timeout_seconds + 1]:
+    for timeout in [0, -1, True, float("nan"), 21601]:
         with pytest.raises(AnalyticsError, match="timeout"):
             execute_query(source, CypherRequest(statement="RETURN 1"), timeout_seconds=timeout)

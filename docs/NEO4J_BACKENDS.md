@@ -1,8 +1,8 @@
 # Neo4j backends
 
 GraphMine has exactly two database backends. `iu-remote` is the default:
-`bolt://10.2.147.169:7689`, reached through WireGuard, with authentication disabled
-(`auth=None`). `local` contains the retained loopback instances in
+the direct endpoint configured by `GRAPHMINE_IU_NEO4J_URI` in the private
+service environment. See [private connectivity setup](IU_NEO4J.md). `local` contains the retained loopback instances in
 `deploy/neo4j-datasets/registry.json`. Local services are parked until activated;
 their code, units, imports and stores remain on disk.
 
@@ -84,7 +84,7 @@ benchmark instances use their own ports. Park again when manual access ends.
 ## IU connection
 
 Bring up `wg-iu` as described in [IU_NEO4J.md](IU_NEO4J.md). Use direct
-`bolt://10.2.147.169:7689`, with no authentication. Do not use `neo4j://` routing
+`bolt://neo4j.private.example:7689`, with no authentication. Do not use `neo4j://` routing
 or the advertised port 7687: the remote discovery document advertises the wrong
 port. HTTP 7474 is separate and is not the Bolt endpoint.
 
@@ -92,7 +92,7 @@ Merge the entry from
 [the configured-source example](../deploy/database-workspace/iu-source.json.example)
 into the environment's `GRAPHMINE_DATABASE_SOURCES_FILE`, mode 0600. Keep existing
 local entries for later switching. The file grants network access to exactly
-10.2.147.169:7689 for the listed users. It grants no general private-network
+the configured managed endpoint for the listed users. It grants no general private-network
 exemption. Only configured sources can use `auth_disabled`; user-created
 connections still require credentials. When using a curated dataset allowlist,
 `default` includes the configured `neo4j` database while IU is selected.

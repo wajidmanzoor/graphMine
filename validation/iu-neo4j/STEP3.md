@@ -9,7 +9,7 @@ production; their running application services still use the previous code.
 
 - `agent/graphmine_agent/neo4j_backend.py` defines exactly `local` and
   `iu-remote`. Local registry endpoints must be explicit loopback Bolt addresses;
-  IU is exactly `bolt://10.2.147.169:7689`, with `auth=None`.
+  IU is exactly `bolt://PRIVATE_ENDPOINT:7689`, with `auth=None`.
 - The active selection defaults to IU and is stored in
   `settings.data_root/neo4j_backend.json`, mode 0600. A file lock, temporary file,
   fsync and atomic replacement protect concurrent initialization and updates.

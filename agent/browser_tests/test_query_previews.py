@@ -53,6 +53,8 @@ def test_preview_is_saved_only_when_requested_and_can_be_discarded(loading_brows
     wait_for(browser, "document.getElementById('save-query-snapshot').textContent === 'Saved in datasets'")
     assert browser.execute_script("return previewActions") == ["query", "save"]
     assert not browser.find_element(By.ID, "discard-query-preview").is_displayed()
+    if browser.find_element(By.ID, "data-step-query").is_displayed():
+        browser.find_element(By.ID, "data-step-query").click()
     browser.find_element(By.ID, "preview-cypher").click()
     wait_for(browser, "document.getElementById('save-query-snapshot').disabled === false")
     discard = browser.find_element(By.ID, "discard-query-preview")

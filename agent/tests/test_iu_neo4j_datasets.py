@@ -33,7 +33,7 @@ def test_curated_picker_and_api_route_each_iu_database_independently(workspace, 
     assert inventory["dataset_picker_only"] and inventory["active_backend"] == "iu-remote"
     assert [(s["source_id"], s["name"]) for s in inventory["items"]] == [("iu-remote", "Neo4j"), ("iu-yelp", "Yelp"), ("iu-amazon", "Amazon")]
     calls = []
-    def execute(source, body, limit):
+    def execute(source, body, limit, **kwargs):
         calls.append(get_active_neo4j(source=source).connection.database)
         return {"vertices": [], "edges": []}, {"vertices": {}, "edges": {}}, [], 0, None
     monkeypatch.setattr("graphmine_agent.database_queries.execute_query", execute)

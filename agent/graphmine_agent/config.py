@@ -84,6 +84,8 @@ class Settings:
     max_result_bytes: int | None = None
     llm_planner_model: str | None = None
     llm_analyst_model: str | None = None
+    llm_router_model: str | None = None
+    llm_require_role_adapters: bool = False
     analytics_planner_model: str | None = None
     # Routing and conceptual replies can share a separate adapter/endpoint.
     analytics_router_model: str | None = None
@@ -119,6 +121,8 @@ class Settings:
     server_daily_jobs: int = 100
     max_model_calls: int = 2
     llm_max_num_seqs: int = 2
+    llm_chat_reserved_slots: int = 2
+    llm_priority_enabled: bool = False
     model_queue_seconds: int = 60
     semantic_mode: str = "live"
     semantic_max_concurrent_requests: int = 1
@@ -126,7 +130,7 @@ class Settings:
     semantic_default_call_limit: int = 100
     semantic_max_calls: int = 1000
     semantic_timeout_seconds: int = 120
-    semantic_cache_enabled: bool = False
+    semantic_cache_enabled: bool = True
     semantic_cache_max_age_days: int = 30
     semantic_access: str = "admins"
     semantic_accounts: tuple[str, ...] = ()
@@ -159,6 +163,8 @@ class Settings:
     database_pool_size: int = 4
     database_pool_wait_seconds: int = 10
     database_pool_idle_seconds: int = 300
+    query_timeout_seconds: int = 300
+    query_result_bytes: int = 2 * 1024 * 1024 * 1024
     benchmark_datasets_root: Path | None = None
     neo4j_datasets_registry: Path | None = None
     neo4j_instances_root: Path | None = None
@@ -176,6 +182,7 @@ class Settings:
     backend_exploration_floor: float = 0.02
     backend_ipw_clip: float = 20.0
     backend_failure_penalty: float = 10.0
+    backend_memory_reward_weight: float = 0.1
     backend_memory_safety: float = 0.8
     backend_default_timeout_seconds: float = DEFAULT_EXECUTION_TIMEOUT_SECONDS
 
@@ -192,7 +199,7 @@ class Settings:
     def routing_adapter_active(self) -> bool:
         return bool(
             self.llm_route_base_url
-            and not self.dual_adapters_active
+            and not (self.llm_router_model or self.analytics_router_model)
             and (
                 self.routing_contract_version == "legacy-20"
                 or self.llm_route_allow_expanded_catalog
@@ -207,11 +214,28 @@ class Settings:
 
     @property
     def active_routing_model(self) -> str:
-        if self.llm_planner_model:
-            return self.llm_planner_model
-        return self.llm_route_model if self.routing_adapter_active else self.llm_model
+        return self.llm_route_model if self.routing_adapter_active else self.model_for_role("router")
+
+    def model_for_role(self, role: str) -> str:
+        selected = {"router": self.analytics_router_model or self.llm_router_model,
+                    "planner": self.analytics_planner_model or self.llm_planner_model,
+                    "analyst": self.analytics_answer_model or self.llm_analyst_model}[role]
+        return selected or self.llm_model
+
+    def model_provenance(self, role: str, *, served_model=None) -> dict:
+        model = self.model_for_role(role)
+        return {"role": role, "requested_model": model, "served_model": served_model,
+                "adapter_configured": model != self.llm_model, "deployment_version": self.deployment_version}
 
     def __post_init__(self) -> None:
+        if self.llm_require_role_adapters and any(self.model_for_role(role) == self.llm_model for role in ("router", "planner", "analyst")):
+            raise ValueError("Strict adapter mode requires router, planner and analyst model aliases distinct from the base model")
+        if type(self.llm_chat_reserved_slots) is not int or not 0 <= self.llm_chat_reserved_slots <= 16:
+            raise ValueError("Chat reservations must be between 0 and 16 slots")
+        if type(self.query_timeout_seconds) is not int or not 1 <= self.query_timeout_seconds <= 21600:
+            raise ValueError("Query transaction timeout must be between 1 and 21600 seconds")
+        if type(self.query_result_bytes) is not int or not 1024 <= self.query_result_bytes <= 2**53 - 1:
+            raise ValueError("Query result limit must be a positive byte budget of at least 1024 bytes")
         if self.llm_thinking_stages is not None and set(self.llm_thinking_stages) - {"family", "topic", "route", "clarify", "analyst", "plan", "candidates"}:
             raise ValueError("Unknown GRAPHMINE_LLM_THINKING_STAGES value")
         if self.llm_sleep_level != 1:
@@ -228,6 +252,8 @@ class Settings:
             raise ValueError("Invalid shared-policy exploration controls")
         if not 1 <= self.backend_ipw_clip < float("inf") or not 1 < self.backend_failure_penalty < float("inf"):
             raise ValueError("Invalid shared-policy training controls")
+        if not 0 <= self.backend_memory_reward_weight <= 1:
+            raise ValueError("Backend memory reward weight must be between zero and one")
         if not 0 < self.backend_default_timeout_seconds < float("inf"):
             raise ValueError("Invalid backend attempt timeout")
         for name, maximum in (("database_pool_limit", 128), ("database_pool_size", 32),
@@ -387,6 +413,7 @@ class Settings:
             backend_exploration_floor=float(os.getenv("GRAPHMINE_BACKEND_EXPLORATION_FLOOR", "0.02")),
             backend_ipw_clip=float(os.getenv("GRAPHMINE_BACKEND_IPW_CLIP", "20")),
             backend_failure_penalty=float(os.getenv("GRAPHMINE_BACKEND_FAILURE_PENALTY", "10")),
+            backend_memory_reward_weight=float(os.getenv("GRAPHMINE_BACKEND_MEMORY_REWARD_WEIGHT", "0.1")),
             backend_memory_safety=float(os.getenv("GRAPHMINE_BACKEND_MEMORY_SAFETY", "0.8")),
             backend_default_timeout_seconds=float(os.getenv("GRAPHMINE_BACKEND_DEFAULT_TIMEOUT_SECONDS", str(DEFAULT_EXECUTION_TIMEOUT_SECONDS))),
             database_credentials_file=Path(os.environ["GRAPHMINE_DATABASE_CREDENTIALS_FILE"]).expanduser().absolute()
@@ -433,7 +460,14 @@ class Settings:
             account_daily_jobs=_integer("GRAPHMINE_ACCOUNT_DAILY_JOBS", 10),
             server_daily_jobs=_integer("GRAPHMINE_SERVER_DAILY_JOBS", 100),
             max_model_calls=_integer("GRAPHMINE_MAX_MODEL_CALLS", 2),
+            llm_router_model=os.getenv("GRAPHMINE_LLM_ROUTER_MODEL", "").strip() or None,
+            llm_require_role_adapters=_boolean("GRAPHMINE_LLM_REQUIRE_ROLE_ADAPTERS", False),
+            query_timeout_seconds=_integer("GRAPHMINE_QUERY_TIMEOUT_SECONDS", 300),
+            query_result_bytes=_integer("GRAPHMINE_QUERY_RESULT_BYTES", 2 * 1024 * 1024 * 1024),
             llm_max_num_seqs=_integer("GRAPHMINE_LLM_MAX_NUM_SEQS", 2),
+            llm_chat_reserved_slots=_integer("GRAPHMINE_LLM_CHAT_RESERVED_SLOTS", 2),
+            llm_priority_enabled=_boolean("GRAPHMINE_LLM_PRIORITY_ENABLED", False),
+            semantic_cache_enabled=_boolean("GRAPHMINE_SEMANTIC_CACHE_ENABLED", True),
             model_queue_seconds=_integer("GRAPHMINE_MODEL_QUEUE_SECONDS", _integer("MODEL_QUEUE_SECONDS", 60)),
             account_pending_jobs=_integer("GRAPHMINE_ACCOUNT_PENDING_JOBS", 8),
             account_running_jobs=_integer("GRAPHMINE_ACCOUNT_RUNNING_JOBS", 4),

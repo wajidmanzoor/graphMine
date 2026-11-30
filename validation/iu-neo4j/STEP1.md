@@ -7,8 +7,8 @@ produced no output before setup.
 The user ran a reviewed local setup helper with interactive sudo. The only
 WireGuard secret configuration is `/etc/wireguard/wg-iu.conf`, owned by root:root
 with mode 0600. `wg-iu` has a recent handshake and is enabled at boot. Only
-10.66.0.0/24 and 10.2.147.0/24 route through it. The default route and DNS are
-unchanged. TCP connectivity to 10.2.147.169:7689 passed and was independently
+PRIVATE_ENDPOINT/24 and PRIVATE_ENDPOINT/24 route through it. The default route and DNS are
+unchanged. TCP connectivity to PRIVATE_ENDPOINT:7689 passed and was independently
 rechecked. See [the command output](step1-verification.json).
 
 WireGuard tools installed successfully. An unrelated NVIDIA DKMS build for the

@@ -1,5 +1,7 @@
 """Real browser login against an isolated API, without model or GPU work."""
 
+import os
+
 import shutil
 import socket
 import threading
@@ -26,7 +28,7 @@ PASSWORD = "browser-test-password-42"
 
 
 def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
-    snap = Path("/snap/firefox/current/usr/lib/firefox")
+    snap = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
     firefox = (
         str(snap / "firefox")
         if (snap / "firefox").exists()
@@ -88,6 +90,7 @@ def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
             return httpx.Response(200, json={})
         power = runtime.llm_power.for_url()
         power.configured = power.enabled = True
+        power.sleeping = True
         power._directory = tmp_path / 'power-leases'
         power._transport = httpx.MockTransport(power_response)
         alice = runtime.accounts.create_user("alice", PASSWORD, admin=True)["id"]
@@ -171,76 +174,32 @@ def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
 
         driver.find_element(By.ID, "account-settings-button").click()
         driver.find_element(By.ID, "account-manage-users").click()
-        wait.until(
-            lambda d: "alice" in d.find_element(By.ID, "account-admin-users").text
-        )
-        wait.until(lambda d: 'Model: Sleeping' in d.find_element(By.ID, 'account-model-status').text)
-        assert '/wake_up' not in power_state['calls']
-        driver.find_element(By.ID, 'account-model-wake').click()
-        wait.until(lambda d: 'Model: Awake' in d.find_element(By.ID, 'account-model-status').text)
-        assert 'sleeps after 20 min idle' in driver.find_element(By.ID, 'account-model-status').text
-        driver.find_element(By.ID, 'account-model-sleep').click()
-        wait.until(lambda d: 'Model: Sleeping' in d.find_element(By.ID, 'account-model-status').text)
-        assert power_state['calls'].count('/wake_up') == power_state['calls'].count('/sleep') == 1
-        driver.find_element(By.ID, "account-create-toggle").click()
-        driver.find_element(By.ID, "account-new-username").send_keys("carol")
-        driver.find_element(By.ID, "account-new-password").send_keys(PASSWORD)
-        limit = driver.find_element(By.ID, "account-new-limit")
-        limit.clear()
-        limit.send_keys("25000")
-        driver.find_element(By.ID, "account-create-user").click()
-        wait.until(
-            lambda d: "carol" in d.find_element(By.ID, "account-admin-users").text
-        )
-        assert (
-            driver.find_element(By.ID, "account-new-password").get_attribute("value")
-            == ""
-        )
-        carol = next(
-            user
-            for user in runtime.accounts.list_users()
-            if user["username"] == "carol"
-        )
-        assert carol["quota"]["token_limit"] == 25000
-        runtime.accounts.settle_tokens(
-            runtime.accounts.reserve_tokens(carol["id"], 1400), 900
-        )
-        runtime.accounts.release(runtime.accounts.admit_jobs(carol["id"]))
-        driver.find_element(By.ID, "account-refresh-users").click()
-        wait.until(
-            lambda d: (
-                "900 of 25,000" in d.find_element(By.ID, "account-user-detail").text
-            )
-        )
-        limit = driver.find_element(By.ID, "account-user-token-limit")
-        limit.clear()
-        limit.send_keys("30000")
-        driver.find_element(By.ID, "account-save-limit").click()
-        wait.until(
-            lambda d: (
-                "limit updated" in d.find_element(By.ID, "account-admin-message").text
-            )
-        )
-        assert runtime.accounts.usage(carol["id"])["tokens_remaining"] == 29100
-        driver.save_screenshot(str(tmp_path / "administrator.png"))
+        # Administration now has a dedicated console. Its create/edit/delete
+        # flows are exercised in test_admin_browser.py; this test checks the
+        # authenticated hand-off and model controls from account settings.
+        driver.find_element(By.CSS_SELECTOR, '#account-panel-users a[href="/admin"]').click()
+        driver.get(base + "/admin#users")
+        wait.until(lambda d: d.find_element(By.XPATH, "//button[normalize-space()='alice']").is_displayed())
         driver.browsing_context.set_viewport(context=driver.current_window_handle, viewport={"width": 390, "height": 844})
-        assert driver.execute_script(
-            "return document.querySelector('.account-settings-content').scrollWidth <= document.querySelector('.account-settings-content').clientWidth"
-        )
+        assert driver.execute_script("return document.documentElement.scrollWidth <= innerWidth")
         driver.save_screenshot(str(tmp_path / "administrator-mobile.png"))
         driver.browsing_context.set_viewport(context=driver.current_window_handle, viewport={"width": 1400, "height": 1000})
-        reset = driver.find_element(By.ID, "account-reset-tokens")
-        assert reset.text == "Reset all usage"
-        reset.click()
-        wait.until(
-            lambda d: (
-                "All usage reset"
-                in d.find_element(By.ID, "account-admin-message").text
-            )
-        )
-        assert runtime.accounts.usage(carol["id"])["tokens_used"] == 0
-        assert runtime.accounts.usage(carol["id"])["jobs_used"] == 0
-        assert runtime.accounts.usage(carol["id"])["server_tokens_used"] == 13400
+        driver.get(base + "/admin#model")
+        model_status = driver.execute_async_script("""
+            const done = arguments[0];
+            fetch('/api/admin/model').then(async r => done({status:r.status, body:await r.text()}));
+        """)
+        assert model_status["status"] == 200, model_status
+        wait.until(lambda d: 'Asleep' in d.find_element(By.CSS_SELECTOR, '.model-strip').text)
+        assert '/wake_up' not in power_state['calls']
+        driver.find_element(By.XPATH, "//button[normalize-space()='Wake now']").click()
+        wait.until(lambda d: 'Awake' in d.find_element(By.CSS_SELECTOR, '.model-strip').text)
+        driver.find_element(By.XPATH, "//button[normalize-space()='Sleep now']").click()
+        wait.until(lambda d: 'Asleep' in d.find_element(By.CSS_SELECTOR, '.model-strip').text)
+        assert power_state['calls'].count('/wake_up') == power_state['calls'].count('/sleep') == 1
+        driver.get(base)
+        wait.until(lambda d: d.find_element(By.CSS_SELECTOR, '.account-name').text == 'alice')
+        driver.find_element(By.ID, "account-settings-button").click()
         driver.find_element(By.ID, "account-tab-profile").click()
 
         driver.find_element(By.ID, "account-sign-out").click()

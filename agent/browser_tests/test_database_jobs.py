@@ -80,6 +80,10 @@ def click(browser, selector):
     step = browser.execute_script("const pane=arguments[0].closest('.data-pane'); return pane?.hidden ? pane.getAttribute('aria-labelledby') : null;", button)
     if step:
         browser.find_element(By.ID, step).click()
+    for menu in button.find_elements(By.XPATH, "./ancestor::details[not(@open)]"):
+        if button.tag_name == "summary" and button.find_element(By.XPATH, "..").id == menu.id:
+            continue
+        menu.find_element(By.CSS_SELECTOR, "summary").click()
     browser.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
 

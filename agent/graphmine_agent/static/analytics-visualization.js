@@ -65,7 +65,9 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     const cy = state.cy; if (!cy || !state.resultView) return;
     const visible = cy.nodes().filter(n => !n.hasClass("view-hidden")), edges = cy.edges().filter(e => !e.hasClass("view-hidden"));
     const added = state.resultView.expanded_count || 0;
-    $("preview-scope").textContent = `${visible.length} vertices · ${edges.length} connections${added ? ` (${added} added by expanding)` : ""}`;
+    const computed = $("graph-layout").value === "computed" && state.port?.type === "vertex_positions";
+    const positionNote = computed ? `Computed coordinates${state.port.value[0]?.coordinates?.length === 3 ? " (XY projection of 3D)" : ""}; display scale is uniform.` : "Layout positions are for display only.";
+    $("preview-scope").textContent = `${visible.length} vertices · ${edges.length} connections${added ? ` (${added} added by expanding)` : ""}. ${positionNote}`;
     summary.textContent = `${visible.length} visible`;
     empty.hidden = visible.length > 0 || !state.resultView.graph_available || $("network").hidden;
     if (!empty.hidden) {
@@ -287,7 +289,13 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     $("results-question").textContent = answer.title; $("result-answer-sentence").textContent = answer.sentence;
     $("answer-metrics").replaceChildren();
     for (const metric of answer.metrics) {
-      const card = node("div", {class: "metric"}); card.append(node("span", {}, metric.label), node("strong", {}, String(metric.value)));
+      const rational = state.port?.type === "rational_scalar" && metric.value && typeof metric.value === "object" && "display" in metric.value;
+      const value = rational ? `${metric.value.display_is_exact ? "" : "≈ "}${metric.value.display}` : String(metric.value);
+      const card = node("div", {class: "metric"}); card.append(node("span", {}, metric.label), node("strong", {}, value));
+      if (rational) {
+        card.append(node("small", {}, metric.value.display_is_exact ? "Exact cost." : "Display rounded."));
+        const exact = node("details"); exact.append(node("summary", {}, "Exact value"), node("pre", {}, `${metric.value.numerator} / ${metric.value.denominator}`)); card.append(exact);
+      }
       if (metric.note) card.append(node("small", {}, metric.note)); $("answer-metrics").append(card);
     }
     $("result-answer").classList.toggle("count-only", answer.count_only);
@@ -336,6 +344,8 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     return true;
   }
   async function prepare(view) {
+    $("results-view").classList.toggle("has-recorded-view", Boolean(view?.view_spec));
+    $("result-actions-panel").hidden = Boolean(view?.view_spec);
     if (!view?.view_spec) { primaryGeneration++; toolbar.hidden = false; primary.hidden = search.hidden = true; toolbar.querySelectorAll("button[id^=view-]").forEach(b => { b.hidden = true; }); return; }
     toolbar.querySelectorAll("button[id^=view-]").forEach(b => { b.hidden = false; });
     for (const child of toolbar.children) child.hidden = false;
@@ -391,7 +401,7 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     }
     const finish = () => {
       if (cy !== state.cy || cy.destroyed()) return;
-      if (!state.incrementalLayout && name !== "bipartite" && cy.nodes().length <= 50 && !cy.nodes().some(n => n.locked())) compactLayout(cy);
+      if (!state.incrementalLayout && !["bipartite", "computed"].includes(name) && cy.nodes().length <= 50 && !cy.nodes().some(n => n.locked())) compactLayout(cy);
       S.fitAndClamp(cy); geometry?.draw(); updateCounts(); changed(); notice.clearError?.();
     };
     layoutWorker?.terminate(); layoutWorker = null;
@@ -405,28 +415,16 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
       return;
     }
     if (["force", "hierarchical"].includes(name)) { await window.GraphMineLayoutLibrary(); if (cy !== state.cy || cy.destroyed()) return; }
-    const pinned = cy.nodes().filter(n => n.locked());
     let options;
     if (name === "bipartite") {
-      const sides = state.resultView?.bipartite_sides || [], assigned = new Set(sides.flat().map(W.idKey));
-      const width = Math.max(300, cy.width() - 130);
-      cy.batch(() => sides.forEach((ids, side) => ids.forEach((id, i) => {
-        const n = cy.getElementById(W.idKey(id));
-        if (!n.locked()) n.position({x: (i - (ids.length - 1) / 2) * Math.min(135, width / Math.max(1, ids.length - 1)), y: side * 200});
-      })));
-      const context = cy.nodes().filter(n => !assigned.has(n.id()));
-      context.forEach((n, i) => { if (!n.locked() && !state.incrementalLayout) n.position({x: (i - (context.length - 1) / 2) * Math.min(110, width / Math.max(1, context.length - 1)), y: 100}); });
+      window.GraphMineLayouts.bipartite(cy, (state.resultView?.bipartite_sides || []).map(ids => ids.map(W.idKey)), state.incrementalLayout);
       options = null;
-    } else if (name === "hierarchical") options = {name: "elk", elk: {algorithm: "layered", "elk.direction": "RIGHT", "elk.randomSeed": 0, "elk.spacing.nodeNode": 50}, nodeDimensionsIncludeLabels: true, fit: false, animate: false};
-    else if (name === "force") options = cy.nodes().length > 500 ? null : {name: "fcose", quality: "proof", randomize: false, animate: false, fit: false, nodeDimensionsIncludeLabels: true, nodeRepulsion: () => 9000, idealEdgeLength: () => 110, numIter: 1000, fixedNodeConstraint: pinned.map(n => ({nodeId: n.id(), position: n.position()}))};
-    else if (name === "radial") options = {name: "breadthfirst", circle: true, directed: true, fit: false, animate: false};
-    else if (name === "concentric") options = {name: "concentric", concentric: n => n.data("size"), levelWidth: () => 5, minNodeSpacing: 60, fit: false, animate: false};
-    else if (["clustered", "groups"].includes(name)) {
+    } else if (["clustered", "groups"].includes(name)) {
       const groups = new Map(); cy.nodes().forEach(n => { const key = W.stringify(n.data("original").view?.group ?? "Ungrouped"); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(n); });
       const count = Math.ceil(Math.sqrt(groups.size)); [...groups.values()].forEach((nodes, group) => nodes.forEach((n, i) => { if (n.locked()) return; const angle = i * Math.PI * (3 - Math.sqrt(5)), radius = 40 * Math.sqrt(i); n.position({x: group % count * 340 + Math.cos(angle) * radius, y: Math.floor(group / count) * 300 + Math.sin(angle) * radius}); })); options = null;
     } else if (name === "computed") {
       const rows = state.port?.value || [], scale = rows.reduce((m, r) => Math.max(m, ...((r.coordinates || []).slice(0, 2).map(Math.abs))), 1); cy.batch(() => rows.forEach(r => { const n = cy.getElementById(W.idKey(r.vertex)); if (n.length && r.coordinates?.length >= 2 && !n.locked()) n.position({x: r.coordinates[0] / scale * 700, y: r.coordinates[1] / scale * 700}); })); options = null;
-    } else options = {name: name === "cose" ? "cose" : name, animate: false, fit: false, randomize: false, nodeDimensionsIncludeLabels: true, spacingFactor: 1.5};
+    } else options = window.GraphMineLayouts.options(name, cy);
     if (options) await new Promise(resolve => { cy.one("layoutstop", () => { finish(); resolve(); }); cy.layout(options).run(); });
     else finish();
   }
@@ -561,14 +559,14 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
       try {
         const name = view.view_spec.layout.name; cy.scratch("layoutName", name);
         cy.nodes().forEach((n, i) => n.position({x: i % 5 * 110, y: Math.floor(i / 5) * 80}));
-        if (name === "bipartite") (view.bipartite_sides || []).forEach((ids, side) => ids.forEach((id, i) => cy.getElementById(W.idKey(id)).position({x: (i - (ids.length - 1) / 2) * Math.min(135, 830 / Math.max(1, ids.length - 1)), y: side * 200})));
+        if (name === "bipartite") window.GraphMineLayouts.bipartite(cy, (view.bipartite_sides || []).map(ids => ids.map(W.idKey)));
         else if (name === "clustered") cy.nodes().forEach((n, i) => n.position({x: Math.cos(i * 2.399963) * 40 * Math.sqrt(i), y: Math.sin(i * 2.399963) * 40 * Math.sqrt(i)}));
         else {
           if (name === "force" || name === "hierarchical") await window.GraphMineLayoutLibrary();
-          const options = name === "force" ? {name: "fcose", quality: "proof", randomize: false, nodeRepulsion: () => 9000, idealEdgeLength: () => 110, numIter: 1000} : name === "hierarchical" ? {name: "elk", elk: {algorithm: "layered", "elk.direction": "RIGHT", "elk.randomSeed": 0, "elk.spacing.nodeNode": 50}} : {name: ["circle", "grid", "concentric"].includes(name) ? name : "grid"};
+          const options = window.GraphMineLayouts.options(["force", "hierarchical", "circle", "grid", "concentric", "radial"].includes(name) ? name : "grid", cy);
           await new Promise(resolve => { cy.one("layoutstop", resolve); cy.layout({...options, fit: false, animate: false, nodeDimensionsIncludeLabels: true}).run(); });
         }
-        if (name !== "bipartite" && cy.nodes().length <= 50) compactLayout(cy); S.fitAndClamp(cy); G.overlay(cy, () => {}).draw();
+        if (!["bipartite", "computed"].includes(name) && cy.nodes().length <= 50) compactLayout(cy); S.fitAndClamp(cy); G.overlay(cy, () => {}).draw();
         blob = await G.png(G.svg(cy, exportLegend(data)));
       } finally { cy.destroy(); host.remove(); }
     }
@@ -707,5 +705,5 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
   for (const child of [...resultCard.children]) if (!["chart", "result-building-block"].includes(child.id)) tablePanel.append(child);
   resultCard.append(tablePanel);
   toolbar.hidden = true; legend.hidden = true; accessible.hidden = true;
-  return {prepare, afterGraph, layout, updateCounts, resetDefault, renderItemTable, renderCharts, loadLabels, selectionChanged, restyle, label, applyFilters, exportDocument, currentSVG, pngExport, reportImage, fit: () => S.fit(state.cy), clear: () => { generation++; primaryGeneration++; mapInstance?.remove(); mapInstance = null; alternatives.clear(); layoutWorker?.terminate(); viewKey = contextKey = null; state.viewContext = null; state.displayProjection = null; state.storyFrames = []; labels.clear(); state.viewLabels = labels; state.resolvedViewSpec = null; state.visualOverrides = null; toolbar.hidden = legend.hidden = accessible.hidden = true; linkedHost.replaceChildren(); primaryHost.replaceChildren(); scope.textContent = ""; tooltip.hidden = true; $("network").hidden = false; $("chart").hidden = false; aggregateCy?.destroy(); }, action};
+  return {prepare, afterGraph, layout, updateCounts, resetDefault, renderItemTable, renderCharts, loadLabels, selectionChanged, restyle, label, applyFilters, exportDocument, currentSVG, pngExport, reportImage, fit: () => S.fit(state.cy), clear: () => { $("results-view").classList.remove("has-recorded-view"); $("result-actions-panel").hidden = false; $("clear-selection").hidden = false; generation++; primaryGeneration++; mapInstance?.remove(); mapInstance = null; alternatives.clear(); layoutWorker?.terminate(); viewKey = contextKey = null; state.viewContext = null; state.displayProjection = null; state.storyFrames = []; labels.clear(); state.viewLabels = labels; state.resolvedViewSpec = null; state.visualOverrides = null; toolbar.hidden = legend.hidden = accessible.hidden = true; linkedHost.replaceChildren(); primaryHost.replaceChildren(); scope.textContent = ""; tooltip.hidden = true; $("network").hidden = false; $("chart").hidden = false; aggregateCy?.destroy(); }, action};
 };

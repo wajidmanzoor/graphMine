@@ -1,5 +1,7 @@
 """Real account, sharing and connector browser workflows in a temporary store."""
 
+import os
+
 import json
 import socket
 import sqlite3
@@ -64,7 +66,13 @@ def collaboration_browser(tmp_path, monkeypatch):
         llm_gpu_uuid="",
         graphmine_binary=tmp_path / "no-binary",
         connectors_file=configuration,
+        database_dataset_allowlist=(),
     )
+    settings.data_root.mkdir(parents=True)
+    (settings.data_root / "neo4j_backend.json").write_text(
+        json.dumps({"version": 1, "active_backend": "local"})
+    )
+    (settings.data_root / "neo4j_backend.json").chmod(0o600)
     app = create_app(settings)
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))
@@ -111,11 +119,11 @@ def collaboration_browser(tmp_path, monkeypatch):
             options = Options()
             options.add_argument("-headless")
             options.enable_bidi = True
-            options.binary_location = "/snap/firefox/current/usr/lib/firefox/firefox"
+            options.binary_location = str(Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "firefox")
             driver = webdriver.Firefox(
                 options=options,
                 service=Service(
-                    executable_path="/snap/firefox/current/usr/lib/firefox/geckodriver"
+                    executable_path=str(Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "geckodriver")
                 ),
             )
             driver.set_window_size(1400, 1050)

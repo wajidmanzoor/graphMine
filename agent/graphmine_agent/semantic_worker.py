@@ -222,8 +222,9 @@ def run_worker(graph, body, *, progress=None, timeout=TIMEOUT_SECONDS, command=N
                         raise AnalyticsError("Semantic execution timed out. No result was published.", "semantic_timeout", 504, details={"usage": usage})
                     events = selector.select(0.1)
                     if not events:
-                        if process.poll() is not None:
-                            break
+                        # A child can finish between select timing out and
+                        # poll(). Drain its pipe through EOF even after exit;
+                        # otherwise its buffered terminal event can be lost.
                         continue
                     chunk = os.read(process.stdout.fileno(), 64 * 1024)
                     if not chunk:

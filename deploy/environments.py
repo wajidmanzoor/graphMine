@@ -52,7 +52,8 @@ def validate_config(config):
     roles = config["environments"]
     services, ports = [], []
     for name, role in roles.items():
-        if role["branch"] != name:
+        allowed_branches = {"development", "devlopment"} if name == "devlopment" else {name}
+        if role["branch"] not in allowed_branches:
             raise ValueError(f"{name}: branch must match its environment")
         for path in [role["code"], role["python"], *writable_paths(role)]:
             if not Path(path).is_absolute():
@@ -311,7 +312,8 @@ def promote(config, push=False):
     write_json(Path(config["state_directory"]) / "last-promotion.json", state)
     path.unlink()
     if push:
-        git(prod, "push", "--atomic", "origin", "main", "production", "testing", "devlopment")
+        git(prod, "push", "--atomic", "origin", "main", "production", "testing",
+            config["environments"]["devlopment"]["branch"])
     print("Production is running " + state["commit"])
 
 
@@ -340,7 +342,7 @@ def main(argv=None):
     commands.add_parser("start-dev")
     commands.add_parser("stop-dev")
     begin = commands.add_parser("begin-testing")
-    begin.add_argument("--commit", default="devlopment")
+    begin.add_argument("--commit", help="Candidate commit; defaults to the configured development branch")
     commands.add_parser("verify-testing")
     promotion = commands.add_parser("promote")
     promotion.add_argument("--push", action="store_true")
@@ -364,7 +366,7 @@ def main(argv=None):
             if args.command == "start-dev":
                 health(role)
         elif args.command == "begin-testing":
-            begin_testing(config, args.commit)
+            begin_testing(config, args.commit or config["environments"]["devlopment"]["branch"])
         elif args.command == "verify-testing":
             verify_testing(config)
         elif args.command == "promote":

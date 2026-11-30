@@ -16,7 +16,10 @@ LIMIT 10
 
 `SET` annotates the **result graph only**. The compiler sends Neo4j a read query
 with the same source selection and captures prompt inputs alongside those exact
-rows. Filters, ordering and the final LIMIT select rows before model calls.
+rows. Ordinary predicates and ordering run in Neo4j. With annotations alone,
+the final LIMIT selects rows before model calls. With model filters, final
+SKIP/LIMIT apply after filtering; a preceding WITH ... LIMIT can explicitly
+bound the candidate set.
 Generated attributes cannot be used to filter or order the source in that same
 query. No writes or model functions are sent to Neo4j, and no partial graph is
 published after failure or cancellation.
@@ -32,7 +35,12 @@ The legacy native read dialect remains available through its API below.
 
 The alias in each expression selects its configured provider/model. Different
 assignments may use different aliases; all share the query's HTTP request limit.
-Every run makes fresh calls; cross-run answer reuse is off for annotations.
+Answer reuse defaults on for filters and annotations, within the account's
+private answer store. The key includes the prompt, exact input, output schema,
+model/provider identity and revisions. Changing credentials also invalidates
+stored answers. Uncheck reuse to request fresh answers; an administrator can
+disable the store globally. A legacy snapshot API request still opts in with
+`reuse_answers: true`.
 Model configuration shows aliases and allows smaller request, batch and timeout
 limits within administrator limits. The admin link manages providers and model
 aliases. Strict structured output, temperature zero and thinking off remain
@@ -47,7 +55,8 @@ Save the complete graph to datasets or use it in chat through the existing
 immutable snapshot lifecycle. On mobile, Query and Graph preview are tabs;
 dataset selection remains at the top.
 
-Schema opens an interactive diagram for the selected database. Mapped sources
+Schema opens the published PropGBench diagram for benchmark datasets. Other
+sources have an interactive diagram and readable property cards. Mapped sources
 use their graph mappings. Unmapped sources use all Neo4j catalog labels with
 bounded property samples per label and relationship type. Neo4j infers possible
 relationship patterns, which the dialog explicitly explains. If catalog access
@@ -55,11 +64,47 @@ is unavailable, the diagram reports its bounded sample and possible omissions.
 
 `POST /api/database-sources/{source_id}/queries` accepts these queries using its
 normal sync/async job, cancellation, save and chat routes. Optional request
-fields are `call_limit`, `batch_size`, and `model_timeout_seconds`.
+fields are `call_limit`, `batch_size`, `model_timeout_seconds`, and `reuse_answers`.
 `GET /api/query-models` exposes non-secret aliases, defaults, limits and account
 availability. `GET /api/database-sources/{source_id}/schema?dataset_id=…&diagram=true`
 returns the diagram schema. A completed snapshot records the original query,
 model targets, effective model settings, source lineage and observed usage.
+
+### Model filters and query limits
+
+```cypher
+MATCH (r:Review)-[e:REVIEWS]->(b:Business)
+WHERE r.text IS NOT NULL
+  AND llm('qwen', 'Is this review positive? {{r.text}} {keep BOOLEAN}')
+SET r.summary = llm('qwen', 'Summarize {{r.text}} {summary STRING}')
+RETURN r, e, b
+LIMIT 100
+```
+
+`llm_score('qwen', 'Rate relevance: {{r.text}}') >= $minimum` is also supported.
+The first implementation accepts conjunctive model predicates in one terminal
+WHERE. OR, XOR, NOT around model predicates, aggregation in RETURN, later
+MATCH/WITH clauses, and model predicates attached directly to OPTIONAL MATCH
+are rejected with an explanation. Put grouping or optional matches in WITH
+before the terminal WHERE. Project named nodes/relationships, not scalar rows.
+Model outputs never enter the source query. Null, malformed or missing model
+answers fail the complete query rather than silently dropping uncertain rows.
+
+Ordinary predicates run first, then model filters, then the final row window,
+then annotations on surviving entities. The result reports candidate, kept,
+dropped and returned row counts; each predicate retains its prompt and counts
+in provenance. An entity survives if at least one returned row contains it;
+returned relationships retain their endpoints. An empty result still records
+the filtering provenance. All stages share one HTTP-request budget and one
+model deadline, including queue waits.
+
+Interactive database reads default to a **300-second transaction timeout** and
+**2 GiB of serialized result bytes**. Administrators can change both in Capacity;
+Model configuration shows them. This is not a process RAM limit or a Neo4j
+server memory setting. Smaller source row/byte limits still apply, and model
+queries retain the worker's stricter 64 MiB input/output bound. Timeout or
+overflow stops the job without publishing a partial snapshot. Source reads
+continue to require both lexical read-only validation and EXPLAIN query type r.
 
 ## Legacy snapshot API
 
@@ -275,7 +320,7 @@ publication. Queued work uses current limits; an active worker retains its
 recorded limits. Changing settings, providers or aliases does not rewrite saved
 provenance. Legacy operation without accounts retains its existing local access.
 
-Answer reuse defaults off. The maximum answer age is 30 days by default,
+The answer store defaults on. The maximum answer age is 30 days by default,
 configurable from 1 to 365 days. Thinking off, strict JSON and temperature zero
 are enforced on live requests. The page warns when semantic concurrency meets
 or exceeds `GRAPHMINE_LLM_MAX_NUM_SEQS`; it never raises planner/server capacity.

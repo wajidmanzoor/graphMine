@@ -51,11 +51,12 @@ def test_both_stage_adapters_use_one_client_and_require_both_names(
         settings,
         llm_planner_model="planner-v2",
         llm_analyst_model="analyst-v2",
+        llm_router_model="router-v2",
         llm_route_base_url=legacy_url,
         llm_route_allow_expanded_catalog=True,
     )
     requests = []
-    names = ["planner-v2", "analyst-v2"]
+    names = [settings.llm_model, "router-v2", "planner-v2", "analyst-v2"]
 
     def respond(request):
         if request.method == "GET":
@@ -68,7 +69,7 @@ def test_both_stage_adapters_use_one_client_and_require_both_names(
                 "confidence": 1,
                 "explanation": "Clarify the objective.",
             }
-            if body["model"] == "planner-v2"
+            if body["model"] == "router-v2"
             else {"fact_ids": ["count"]}
         )
         return httpx.Response(
@@ -83,6 +84,9 @@ def test_both_stage_adapters_use_one_client_and_require_both_names(
             base_url="http://shared/v1", transport=httpx.MockTransport(respond)
         )
         assert await model.available()
+        names.remove("router-v2")
+        assert not await model.available()
+        names.append("router-v2")
         names.remove("analyst-v2")
         assert not await model.available()
         for mode, schema in [
@@ -97,11 +101,11 @@ def test_both_stage_adapters_use_one_client_and_require_both_names(
             assert requests[-1]["response_format"]["json_schema"][
                 "schema"
             ] == decoder_schema(runtime_schema(schema, payload))
-        assert [body["model"] for body in requests] == ["planner-v2", "analyst-v2"]
+        assert [body["model"] for body in requests] == ["router-v2", "analyst-v2"]
         await model.close()
 
     asyncio.run(scenario())
-    assert selected.active_routing_model == "planner-v2"
+    assert selected.active_routing_model == "router-v2"
     assert not selected.routing_adapter_active
     with pytest.raises(ValueError, match="both"):
         replace(settings, llm_planner_model="planner-v2")

@@ -31,7 +31,7 @@ COMMANDS = {
     "stop": "sudo systemctl stop neo4j",
     "status": "sudo systemctl status neo4j",
 }
-HOST_KEY = "SHA256:/irl3Zjs7PpOCCtWsrt3tZsF65YSIcQFsuyja7Qa+r8"
+HOST_KEY = os.getenv("GRAPHMINE_IU_SSH_HOST_KEY", "")
 WAKE_MESSAGE = "Starting the database, about 40 seconds…"
 _guard = threading.Lock()
 _locks = {}
@@ -61,8 +61,10 @@ class PinnedSSH:
         if command != COMMANDS["status"] and not self.settings.iu_neo4j_autowake:
             raise error("Automatic database wake and sleep are disabled.", "database_autowake_disabled")
         password = os.environ.get("GRAPHMINE_IU_SSH_PASSWORD")
-        if not password:
-            raise error("Configure the database SSH password in the server environment.", "database_ssh_configuration")
+        key_file = os.environ.get("GRAPHMINE_IU_SSH_KEY_FILE")
+        username = os.environ.get("GRAPHMINE_IU_SSH_USER")
+        if not username or not (password or key_file):
+            raise error("Configure the database SSH user and restricted key or password in the private server environment.", "database_ssh_configuration")
         import paramiko
 
         class Pin(paramiko.MissingHostKeyPolicy):
@@ -74,11 +76,12 @@ class PinnedSSH:
         try:
             # The empty in-memory key stores force the pin check on every connection.
             client.set_missing_host_key_policy(Pin())
-            client.connect(host, port=22, username="exouser", password=password,
+            credentials = {"key_filename": key_file} if key_file else {"password": password}
+            client.connect(host, port=22, username=username, **credentials,
                            allow_agent=False, look_for_keys=False, timeout=5,
                            banner_timeout=5, auth_timeout=10, channel_timeout=10)
             # sudo reads its terminal when -S is not in the permitted command.
-            stdin, stdout, _ = client.exec_command(command, timeout=15, get_pty=True)
+            stdin, stdout, _ = client.exec_command(command, timeout=15, get_pty=not bool(key_file))
             channel = stdout.channel
             deadline = self.clock() + 15
             prompt, sent = b"", False
@@ -89,7 +92,7 @@ class PinnedSSH:
                     chunk = channel.recv(4096)
                     if not sent:
                         prompt = (prompt + chunk)[-1024:]
-                        if b"password" in prompt.lower() and prompt.rstrip().endswith(b":"):
+                        if not key_file and b"password" in prompt.lower() and prompt.rstrip().endswith(b":"):
                             stdin.write(password + "\n")
                             stdin.flush()
                             channel.shutdown_write()

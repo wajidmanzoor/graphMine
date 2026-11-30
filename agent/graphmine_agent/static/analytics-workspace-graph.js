@@ -1,14 +1,16 @@
 "use strict";
 window.GraphMineWorkspaceGraph = ({node, W, canvas, controls, details, schema = false}) => {
   const select = node("select", {"aria-label": schema ? "Schema layout" : "Graph layout"});
-  for (const [value, text] of [["cose", "Spread"], ["circle", "Circular"], ["bipartite", "Bipartite"], ["grid", "Grid"], ["concentric", "Concentric"], ["breadthfirst", "Hierarchy"]]) select.append(node("option", {value}, text));
+  for (const [value, text] of [["force", "Spread"], ["circle", "Circular"], ["bipartite", "Bipartite"], ["grid", "Grid"], ["concentric", "Concentric"], ["hierarchical", "Hierarchy"]]) select.append(node("option", {value}, text));
   const fit = node("button", {type: "button", class: "quiet"}, "Fit view");
   const note = node("span", {class: "source-hint", role: "status"});
   controls.append(select, fit, note);
   let cy = null, revision = 0, graph = null;
-  function arrange() {
+  async function arrange() {
     if (!cy) return;
+    const current = cy, name = select.value;
     note.textContent = "";
+    cy.nodes().forEach((n, i) => n.position({x: i % 5 * (schema ? 400 : 110), y: Math.floor(i / 5) * (schema ? 300 : 80)}));
     if (select.value === "bipartite") {
       const colors = new Map(), neighbors = new Map(cy.nodes().map(n => [n.id(), []]));
       for (const edge of cy.edges()) { neighbors.get(edge.source().id()).push(edge.target().id()); neighbors.get(edge.target().id()).push(edge.source().id()); }
@@ -18,17 +20,21 @@ window.GraphMineWorkspaceGraph = ({node, W, canvas, controls, details, schema = 
         for (let i = 0; i < queue.length; i++) for (const next of neighbors.get(queue[i])) {
           if (!colors.has(next)) { colors.set(next, 1 - colors.get(queue[i])); queue.push(next); }
           else if (colors.get(next) === colors.get(queue[i])) {
-            select.value = "cose"; arrange();
+            select.value = "force"; arrange();
             note.textContent = "This graph has an odd cycle; showing Spread instead of Bipartite."; return;
           }
         }
       }
-      const counts = [0, 0], gap = schema ? 145 : 70;
-      cy.nodes().positions(n => ({x: colors.get(n.id()) * (schema ? 500 : 340), y: counts[colors.get(n.id())]++ * gap}));
+      window.GraphMineLayouts.bipartite(cy, [0, 1].map(side => [...colors].filter(([, color]) => color === side).map(([id]) => id)));
       cy.fit(undefined, 40); return;
     }
-    cy.layout({name: select.value, animate: false, randomize: true, padding: 40, fit: true, nodeDimensionsIncludeLabels: true,
-      nodeRepulsion: () => schema ? 800000 : 12000, idealEdgeLength: () => schema ? 250 : 90, directed: Boolean(graph?.graph?.directed)}).run();
+    try {
+      if (["force", "hierarchical"].includes(name)) await window.GraphMineLayoutLibrary();
+      if (cy !== current || current.destroyed() || select.value !== name) return;
+      const options = window.GraphMineLayouts.options(name, cy);
+      if (schema && name === "force") Object.assign(options, {nodeRepulsion: () => 800000, idealEdgeLength: () => 350});
+      cy.layout({...options, padding: 40, fit: true}).run();
+    } catch (error) { if (cy === current) note.textContent = error.message; }
   }
   async function draw(value) {
     const current = ++revision; graph = value; cy?.destroy(); cy = null; canvas.replaceChildren(); details.replaceChildren();
@@ -41,9 +47,9 @@ window.GraphMineWorkspaceGraph = ({node, W, canvas, controls, details, schema = 
       ...value.vertices.map(v => ({data: {id: W.idKey(v.id), label: caption(v), original: v, color: palette[types.indexOf(v.type || "Node") % palette.length]}})),
       ...value.edges.map((e, i) => ({data: {id: `edge:${i}`, source: W.idKey(e.source), target: W.idKey(e.target), label: e.type || "", original: e}}))
     ], style: [
-      {selector: "node", style: {label: "data(label)", "background-color": "data(color)", color: schema ? "#fff" : "#234638", "font-size": schema ? 12 : 11,
-        "text-wrap": "wrap", "text-max-width": 190, "text-valign": schema ? "center" : "bottom", "text-margin-y": schema ? 0 : 6,
-        shape: schema ? "round-rectangle" : "ellipse", width: schema ? 200 : 28, height: schema ? 130 : 28}},
+      {selector: "node", style: {label: "data(label)", "background-color": "data(color)", color: schema ? "#fff" : "#234638", "font-size": schema ? 16 : 11,
+        "text-wrap": "wrap", "text-max-width": 240, "text-valign": schema ? "center" : "bottom", "text-margin-y": schema ? 0 : 6,
+        shape: schema ? "round-rectangle" : "ellipse", width: schema ? 260 : 28, height: schema ? 190 : 28}},
       {selector: "edge", style: {label: "data(label)", "font-size": 9, "text-background-color": "#fff", "text-background-opacity": .85, "text-background-padding": 2,
         "target-arrow-shape": value.graph.directed ? "triangle" : "none", "curve-style": "bezier", width: 1.5, "line-color": "#a4bdae", "target-arrow-color": "#809f8d"}},
       {selector: ":selected", style: {"border-width": 3, "border-color": "#d89532", "line-color": "#d89532", "target-arrow-color": "#d89532"}}

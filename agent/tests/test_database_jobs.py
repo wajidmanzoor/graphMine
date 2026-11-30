@@ -52,7 +52,7 @@ def hold_query(workspace, monkeypatch):
 
     original = database_queries.execute_query
     started, release = Event(), Event()
-    def execute(*args):
+    def execute(*args, **kwargs):
         started.set()
         while not release.wait(0.01):
             checkpoint("reading", 12)
@@ -66,7 +66,7 @@ def test_background_queries_use_their_runtime_pool_scope(workspace, monkeypatch)
     from graphmine_agent.database_pools import current_database_pools
     original = database_queries.execute_query
     observed = []
-    def execute(*args):
+    def execute(*args, **kwargs):
         observed.append(current_database_pools.get())
         return original(*args)
     monkeypatch.setattr(database_queries, "execute_query", execute)
@@ -314,7 +314,7 @@ def test_lost_or_disabled_owner_cannot_execute_private_work(workspace):
 
 
 def test_failure_details_survive_job_polling_for_inline_query_errors(workspace, monkeypatch):
-    def execute(*_):
+    def execute(*_, **kwargs):
         raise AnalyticsError("Invalid syntax", "cypher_syntax", details={"line": 2, "column": 3, "offset": 9})
     monkeypatch.setattr("graphmine_agent.database_queries.execute_query", execute)
     job = submit(workspace)
@@ -331,7 +331,7 @@ def test_account_queue_resumes_with_fresh_owner_identity_and_rejects_disabled_ow
     settings = replace(account_settings, database_sources_file=config)
     graph, lineage = documents(source)
     executions = []
-    def execute(*_):
+    def execute(*_, **kwargs):
         executions.append(current_principal.get().user_id)
         return graph, lineage, [], 1, None
     monkeypatch.setattr("graphmine_agent.database_queries.execute_query", execute)
@@ -433,7 +433,7 @@ def test_large_graph_row_sample_is_disclosed_without_truncating_snapshot(workspa
     from graphmine_agent import database_queries
 
     original = database_queries.execute_query
-    def execute(*args):
+    def execute(*args, **kwargs):
         graph, lineage, _, count, table = original(*args)
         return graph, lineage, [{"note": "x" * 300_000}], count, table
     monkeypatch.setattr(database_queries, "execute_query", execute)
@@ -450,7 +450,7 @@ def test_async_table_result_reloads_exact_typed_snapshot(workspace, monkeypatch)
     from graphmine_agent.table_artifacts import make_table
 
     original = database_queries.execute_query
-    def execute(*args):
+    def execute(*args, **kwargs):
         graph, _, _, _, _ = original(*args)
         graph = {**graph, "vertices": [], "edges": []}
         table = make_table(["id", "key"], [{"id": 9007199254740993, "key": "001"}])

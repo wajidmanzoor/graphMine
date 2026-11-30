@@ -450,7 +450,7 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
     generation_schema = deepcopy(schema)
     generation_schema['properties']['source_ids'].pop('uniqueItems')
     errors = evidence.check(first, turn_id=evidence.turn_id, data_answer=data_answer) if first is not None else []
-    if first is not None and not errors:
+    if first is not None and not errors and settings.model_for_role("analyst") == settings.llm_model:
         return {**first, 'source': 'model', 'grounding': {'checked': True, 'attempts': 1, 'fallback': False}}
     fallback_ids = default_ids or list(evidence.sources)[:4]
     fallback = {**evidence.facts(fallback_ids), 'source': 'facts', 'grounding': {'checked': True, 'attempts': 0, 'fallback': True}}
@@ -467,7 +467,7 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
            if data_answer else "For concepts prefer concise local docs. You may select complete source sentences or placeholders. Web excerpts are quotations, limited to 25 words per source. Do not make claims about loaded data.")
     )
     request = {
-        "model": settings.analytics_answer_model or settings.llm_model,
+        "model": settings.model_for_role("analyst"),
         "messages": [
             {"role": "system", "content": system},
             {
@@ -490,6 +490,8 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
         },
     }
     from .admin_settings import thinking
+    if settings.llm_priority_enabled:
+        request["priority"] = 1
     thinking(settings, "analyst", request)
     with power_notice(on_power):
         async with power_request(settings, registry=power, wake=wake):
@@ -519,7 +521,8 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
                     if errors:
                         raise ValueError(' '.join(errors))
                     outcome = 'ok'
-                    return {**answer, 'source': 'model', 'grounding': {'checked': True, 'attempts': attempt + 1 + (first is not None), 'fallback': False}}
+                    return {**answer, 'source': 'model', 'model_provenance': settings.model_provenance('analyst', served_model=body.get('model')),
+                            'grounding': {'checked': True, 'attempts': attempt + 1 + (first is not None), 'fallback': False}}
                 except (ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError) as exc:
                     outcome, error = 'grounding_failed', str(exc)[:1000]
                     errors = [error]
@@ -528,6 +531,9 @@ async def compose_sources(settings, question, evidence, *, data_answer=False, fi
                         outcome, error = 'admin_cancelled', str(exc)
                         raise
                     outcome, error = 'failed', f'{type(exc).__name__}: {exc}'[:1000]
+                    if settings.model_for_role('analyst') != settings.llm_model:
+                        from .errors import AnalyticsError
+                        raise AnalyticsError("The configured analyst adapter could not complete the request. Check the model deployment.", "adapter_unavailable", 503) from exc
                     break  # An unavailable service is not a factual correction attempt.
                 finally:
                     fallback['grounding']['attempts'] = attempt + 1 + (first is not None)
@@ -550,7 +556,7 @@ def writer_observers(settings, events, database, session_id, turn_id, *, power=N
     async def on_start():
         call.clear()
         call.update(turn_id=turn_id, call_id=str(uuid4()), stage='answer',
-                    model=settings.analytics_answer_model or settings.llm_model, **context)
+                    model=settings.model_for_role('analyst'), model_provenance=settings.model_provenance('analyst'), **context)
         await events.publish(session_id, 'workflow.model_call', dict(call))
     async def on_power(state):
         await events.publish(session_id, 'workflow.planning',

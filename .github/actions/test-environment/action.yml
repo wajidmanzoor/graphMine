@@ -1,0 +1,22 @@
+name: CPU test environment
+description: Install application, native CPU test dependencies and frontend tooling
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: agent/constraints-cpu.txt
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: agent/frontend/package-lock.json
+    - shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake libboost-json-dev libssl-dev liblapack-dev libicu-dev
+        python -m pip install -c agent/constraints-cpu.txt -e 'agent[test,databases]' -e 'python/graphmine[test]' networkx scipy rapidfuzz cvxpy gudhi
+        npm ci --prefix agent/frontend
+        npm ci --prefix agent/visualization

@@ -51,7 +51,7 @@ def test_inventory_has_only_curated_ready_datasets_and_cannot_query_hidden_sourc
 def test_query_uses_selected_instance_and_rejects_mismatched_dataset(workspace, tmp_path, monkeypatch):
     settings = curated(workspace, tmp_path)
     calls = []
-    def execute(source, body, limit):
+    def execute(source, body, limit, **kwargs):
         calls.append((source.id, source.neo4j_uri, body.statement))
         return {'vertices': [], 'edges': []}, {'vertices': {}, 'edges': {}}, [], 0, None
     monkeypatch.setattr('graphmine_agent.database_queries.execute_query', execute)

@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select
 
 from graphmine_agent.result_views import PROFILES, result_view
@@ -70,14 +71,15 @@ def test_biclique_columns_and_unloaded_item_keep_typed_members(
     assert plotted() == {"nodes": [[1, 0], [2, 280], [3, 280]], "edges": 2}
     wait_for(browser, "!GraphMineWorkspace.state.remoteLoading && document.querySelector('#result-table tbody button')")
     browser.find_element(By.CSS_SELECTOR, "#result-table tbody button").click()
-    assert browser.find_element(By.ID, "selection-detail").text.startswith("3 selected:")
+    assert browser.execute_script("return GraphMineWorkspace.state.selected.size") == 0
+    assert browser.execute_script("return GraphMineWorkspace.state.resultView.selected_vertices") == [1, 2, 3]
     item = browser.find_element(By.ID, "result-item-index")
     item.clear()
     item.send_keys("2")
-    browser.find_element(By.ID, "show-result-item").click()
+    item.send_keys(Keys.ENTER)
     wait_for(browser, "GraphMineWorkspace.state.resultView?.index === 1 && !GraphMineWorkspace.state.resultViewPending && GraphMineWorkspace.state.cy?.nodes()[0]?.data('entity') === '1'")
     assert plotted() == {"nodes": [["1", 0], [4, 280], [5, 280]], "edges": 2}
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+    browser.find_element(By.ID, "view-surrounding").click()
     wait_for(browser, "GraphMineWorkspace.state.resultView?.context && !GraphMineWorkspace.state.resultViewPending && GraphMineWorkspace.state.cy?.nodes().length === 6")
     assert len(plotted()["nodes"]) == 6 and plotted()["edges"] == 4
     assert browser.execute_script("return GraphMineWorkspace.state.resultView.selected_vertices") == ["1", 4, 5]

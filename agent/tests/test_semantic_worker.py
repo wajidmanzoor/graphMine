@@ -39,6 +39,39 @@ print(json.dumps({'type': 'result'}), flush=True)
     assert list(tmp_path.iterdir()) == []
 
 
+def test_finished_worker_output_is_drained_after_a_select_timeout(tmp_path, monkeypatch):
+    from graphmine_agent import semantic_worker
+
+    original_popen = subprocess.Popen
+    original_selector = semantic_worker.selectors.DefaultSelector
+    children = []
+
+    def start(*args, **kwargs):
+        child = original_popen(*args, **kwargs)
+        children.append(child)
+        return child
+
+    class CompletionBetweenPolls(original_selector):
+        first = True
+
+        def select(self, timeout=None):
+            if self.first:
+                self.first = False
+                children[0].wait(timeout=5)
+                return []
+            return super().select(timeout)
+
+    monkeypatch.setattr(semantic_worker.subprocess, "Popen", start)
+    monkeypatch.setattr(semantic_worker.selectors, "DefaultSelector", CompletionBetweenPolls)
+    script = """
+import json, pathlib, sys
+(pathlib.Path(sys.argv[-1]).parent / 'result.json').write_text('{"complete":true}')
+print(json.dumps({'type':'result'}), flush=True)
+"""
+    assert run_worker(GRAPH, BODY, command=[sys.executable, "-c", script], temporary_root=tmp_path) == {"complete": True}
+    assert list(tmp_path.iterdir()) == []
+
+
 @pytest.mark.parametrize("partial", [False, True])
 def test_timeout_kills_and_reaps_worker_even_with_incomplete_stdout(tmp_path, partial):
     pid_path = tmp_path / "pid"

@@ -46,7 +46,7 @@ def test_iu_database_choices_and_query_scope(loading_browser, loading_server, wi
     assert not browser.find_element(By.ID, "database-dataset").is_displayed()
     for database in ["yelp", "amazon"]:
         Select(picker).select_by_value("iu-" + database)
-        wait_for(browser, "document.getElementById('database-query-scope').textContent === 'Queries run only on " + database.title() + ".' && !document.getElementById('preview-cypher').disabled")
+        wait_for(browser, "document.getElementById('database-query-scope').hidden && !document.getElementById('preview-cypher').disabled")
         if browser.find_element(By.ID, "data-step-query").is_displayed():
             browser.find_element(By.ID, "data-step-query").click()
         preview = browser.find_element(By.ID, "preview-cypher")

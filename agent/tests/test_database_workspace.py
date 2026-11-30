@@ -109,7 +109,7 @@ def workspace(settings, source, tmp_path, monkeypatch):
     g["vertices"], g["edges"] = g["vertices"][:2], g["edges"][:1]
     calls = []
 
-    def execute(src, body, limit):
+    def execute(src, body, limit, **kwargs):
         calls.append(body.statement)
         return g, lineage, [], 1, None
 

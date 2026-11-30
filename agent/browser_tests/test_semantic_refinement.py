@@ -70,7 +70,7 @@ def test_single_query_node_attributes_layouts_save_and_fresh_rerun(query_page):
     assert result['usage']['http_requests']==1 and len(calls)==1
     pw.expect(page.locator('#database-query-status')).to_contain_text('1 HTTP requests')
     page.wait_for_function("() => document.querySelector('#database-query-graph')._cyreg?.cy?.nodes().length === 2")
-    for layout in ['circle','bipartite','grid','concentric','breadthfirst','cose']:
+    for layout in ['circle','bipartite','grid','concentric','hierarchical','force']:
         page.get_by_label('Graph layout',exact=True).select_option(layout)
     page.evaluate("() => document.querySelector('#database-query-graph')._cyreg.cy.nodes()[0].emit('tap')")
     pw.expect(page.locator('#query-element-details')).to_contain_text('negative')
@@ -145,6 +145,6 @@ def test_non_bipartite_graph_keeps_a_usable_layout_without_model_calls(query_pag
         {data:{id:'triangle-b',source:'triangle-node',target:nodes[1].id()}}]);
     }""")
     page.get_by_label('Graph layout',exact=True).select_option('bipartite')
-    pw.expect(page.get_by_label('Graph layout',exact=True)).to_have_value('cose')
+    pw.expect(page.get_by_label('Graph layout',exact=True)).to_have_value('force')
     pw.expect(page.get_by_text('This graph has an odd cycle; showing Spread instead of Bipartite.')).to_be_visible()
     assert len(calls)==1

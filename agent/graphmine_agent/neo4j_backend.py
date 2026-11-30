@@ -21,9 +21,11 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 BACKENDS = ("local", "iu-remote")
-IU_HOST = "10.2.147.169"
-IU_PORT = 7689
-IU_URI = "bolt://10.2.147.169:7689"
+# RFC 5737 documentation address: a syntactically valid placeholder, never the
+# deployment endpoint. Private service configuration supplies the real URI.
+IU_URI = os.getenv("GRAPHMINE_IU_NEO4J_URI", "bolt://192.0.2.10:7689")
+IU_HOST = urlsplit(IU_URI).hostname
+IU_PORT = urlsplit(IU_URI).port or 7687
 LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost"}
 
 

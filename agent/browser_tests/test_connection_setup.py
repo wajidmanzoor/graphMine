@@ -11,6 +11,12 @@ from test_projects_and_connectors import (
 from test_projects_and_connectors import login
 
 
+def connection_menu(driver):
+    menu = driver.find_element(By.CSS_SELECTOR, ".workspace-connection-menu")
+    if not menu.get_attribute("open"):
+        menu.find_element(By.CSS_SELECTOR, "summary").click()
+
+
 def open_connections(browser):
     driver, base, sid, *_ = browser
     wait = login(driver, base, f"/#workspace/{sid}/chat")
@@ -21,6 +27,7 @@ def open_connections(browser):
     )
     driver.find_element(By.ID, "data-page-link").click()
     wait.until(lambda d: d.find_element(By.ID, "database-workspace").is_displayed())
+    connection_menu(driver)
     wait.until(lambda d: d.find_element(By.ID, 'add-connection').is_enabled())
     driver.find_element(By.ID, "add-connection").click()
     wait.until(lambda d: d.find_element(By.ID, "connection-editor").is_displayed())
@@ -50,6 +57,8 @@ def test_add_sqlite_map_preview_import_and_remove(collaboration_browser):
     wait.until(lambda d: not d.find_elements(By.ID, 'database-workspace') and d.execute_script('return GraphMineWorkspace.state.view') == 'chat')
     assert driver.execute_script('return GraphMineWorkspace.state.session.id') == sid
     driver.find_element(By.ID, 'data-page-link').click()
+    wait.until(lambda d: d.find_element(By.ID, 'database-workspace').is_displayed())
+    connection_menu(driver)
     wait.until(lambda d: d.find_element(By.ID, 'edit-connection').is_displayed())
     driver.find_element(By.ID, 'edit-connection').click()
     wait.until(lambda d: d.find_element(By.ID, 'delete-connection').is_displayed())
@@ -114,7 +123,9 @@ def test_add_api_or_neo4j_connection_in_browser(network_browser, kind):
     })
     assert created.status_code == 201, created.text
     identifier = created.json()["id"]
-    preview = client.post(f"/api/connectors/{identifier}/preview", headers=headers).json()
+    response = client.post(f"/api/connectors/{identifier}/preview", headers=headers)
+    assert response.status_code == 200, response.text
+    preview = response.json()
     assert preview["metadata"]["vertex_count"] == 2
     saved = client.post(f"/api/connectors/{identifier}/import", headers=headers, json={
         "name": f"My {kind} source", "expected_sha256": preview["sha256"],
@@ -136,6 +147,8 @@ def test_create_rest_connection_preview_and_use_graph_in_browser(network_browser
     wait = open_connections(browser)
     if destination == 'new':
         driver.get(base + '/#data')
+        wait.until(lambda d: d.find_element(By.ID, "database-workspace").is_displayed())
+        connection_menu(driver)
         wait.until(lambda d: d.find_element(By.ID, 'add-connection').is_enabled())
         driver.find_element(By.ID, 'add-connection').click()
         wait.until(lambda d: d.find_element(By.ID, 'connection-editor').is_displayed())

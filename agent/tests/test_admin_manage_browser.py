@@ -35,7 +35,10 @@ def test_capacity_storage_and_performance_pages(browser_app, triangle_graph, mon
     assert unchanged["daily_token_limit"] is None and unchanged["storage_limit"] is None
     page.goto(base + "/admin#capacity")
     pw.expect(page.get_by_role("heading", name="Capacity settings", exact=True)).to_be_visible()
-    pw.expect(page.locator(".capacity-row")).to_have_count(14)
+    pw.expect(page.locator(".capacity-row")).to_have_count(17)
+    pw.expect(page.locator("#capacity-GRAPHMINE_QUERY_TIMEOUT_SECONDS")).to_have_value("300")
+    pw.expect(page.locator("#capacity-GRAPHMINE_QUERY_RESULT_BYTES")).to_have_value("2147483648")
+    pw.expect(page.locator("#capacity-GRAPHMINE_LLM_CHAT_RESERVED_SLOTS")).to_have_value("2")
     screenshot(page, "capacity")
     queue = page.locator("#capacity-MODEL_QUEUE_SECONDS")
     queue.fill("45")

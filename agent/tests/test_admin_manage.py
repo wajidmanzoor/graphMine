@@ -48,7 +48,9 @@ def test_capacity_ranges_conflicts_live_consumers_and_restart(console):
     client, accounts, admin, _ = console
     runtime = client.app.state.runtime
     data = client.get("/api/admin/capacity", headers=admin).json()
-    assert len(data["rows"]) == 14
+    keys = {row['key'] for row in data['rows']}
+    assert len(keys) == len(data['rows'])
+    assert {'GRAPHMINE_QUERY_TIMEOUT_SECONDS', 'GRAPHMINE_QUERY_RESULT_BYTES', 'GRAPHMINE_LLM_CHAT_RESERVED_SLOTS'} <= keys
     for row in data["rows"]:
         for invalid in (row["minimum"] - 1, row["maximum"] + 1, True, 1.5):
             response = client.patch("/api/admin/capacity", headers=admin, json={"values": {row["key"]: invalid}, "confirm": True})

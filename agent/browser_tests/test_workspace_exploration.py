@@ -4,25 +4,33 @@ import json
 import threading
 from copy import deepcopy
 from urllib.parse import parse_qs, urlsplit
+from types import SimpleNamespace
 
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from graphmine_agent.exploration import SaveExploration
+from graphmine_agent.result_views import PROFILES, result_view
 from test_workspace_conversation_graph import open_saved, saved_network
 from test_workspace_loading import CAPABILITIES, loading_browser, loading_server, wait_for  # noqa: F401
 
 
 @pytest.fixture
-def exploration_server(loading_server):
+def exploration_server(loading_server, monkeypatch):
     server = loading_server
     saved_network(server)
     server.preferences = {"revision": 0, "state": None, "warnings": [], "storage_key": "test-owner-saved-session"}
     server.save_requests, server.overlay_requests, server.result_view_requests = [], [], []
     server.fail_reads = server.fail_writes = server.fail_overlays = False
     server.exploration_hook = None
-    server.visualization = False
+    server.visualization = True
+    service = SimpleNamespace(
+        get=lambda identifier: next(row for row in server.workflows if row["id"] == identifier),
+        _saved=lambda identifier, step, **kwargs: {"result": server.results[identifier]["steps"][step]["result"]},
+    )
+    monkeypatch.setattr("graphmine_agent.result_views.input_graph", lambda *args: server.graph)
     server.overlay = {"file_id": "enriched", "fetched_at": "2026-10-21T10:00:00Z", "fields": {"vertices": ["risk"], "edges": []},
                       "vertices": [{"id": 1, "attributes": {"risk": 7}}, {"id": "1", "attributes": {"risk": 2}}], "edges": []}
     server.files.append({**server.files[0], "id": "enriched", "original_name": "enriched.json"})
@@ -59,7 +67,7 @@ def exploration_server(loading_server):
             return True
         if method == "GET" and path == "/api/analytics/capabilities" and server.visualization:
             capabilities = deepcopy(CAPABILITIES)
-            capabilities["problems"].append({"id": "community-detection", "title": "Communities", "input_kind": "graph", "execution": {"cpu": True, "gpu": False}, "parameters": {}, "visualization": {"kind": "subgraph", "title": "Community"}})
+            capabilities["problems"].append({"id": "community-detection", "title": "Communities", "input_kind": "graph", "execution": {"cpu": True, "gpu": False}, "parameters": {}, "visualization": PROFILES["community-detection"]})
             handler.respond(capabilities)
             return True
         if method == "GET" and path.endswith("/view"):
@@ -67,20 +75,21 @@ def exploration_server(loading_server):
             server.result_view_requests.append(params)
             index = int(params["index"][0]) if "index" in params else None
             context = params.get("context", ["false"])[0] == "true"
-            ids = [1, 2, 3] if index == 0 else ["1", 4, 5] if index == 1 else []
-            graph = deepcopy(server.graph)
-            if index is not None and not context:
-                graph["vertices"] = [v for v in graph["vertices"] if v["id"] in ids]
-                graph["edges"] = [e for e in graph["edges"] if e["source"] in ids and e["target"] in ids]
-            graph.update(vertex_count=len(graph["vertices"]), edge_count=len(graph["edges"]), graph_available=True, enrichable=True,
-                         index=index, context=context, step="core", port=path.split("/")[-2], item_count=2, selected_vertices=ids, selected_edges=[],
-                         profile={"kind": "subgraph", "title": "Community"}, complete=True, note="Recorded community")
-            handler.respond(graph)
+            handler.respond(result_view(service, "saved-analysis", "core", path.split("/")[-2],
+                                        index=index, context=context))
             return True
         return False
 
     server.route_handler = route
     return server
+
+
+def open_result(browser, server, *, context=True):
+    open_saved(browser, server, "results")
+    wait_for(browser, "Boolean(GraphMineWorkspace.state.resultView?.view_spec) && !GraphMineWorkspace.state.resultViewPending")
+    if context:
+        browser.find_element(By.ID, "view-surrounding").click()
+        wait_for(browser, "GraphMineWorkspace.state.resultView?.context && !GraphMineWorkspace.state.resultViewPending")
 
 
 def saved(browser, predicate=None):
@@ -106,7 +115,7 @@ def test_active_version_viewport_filters_and_typed_selection_survive_reload(load
     for index, edge in enumerate(server.graph["edges"][:-1]):
         edge["timestamp"] = 100 + index
     original = deepcopy(server.results)
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     wait_for(browser, "GraphMineWorkspace.state.cy?.nodes().length === 6")
     set_control(browser, "active-input", "network-new", "change")
     set_control(browser, "graph-layout", "circle", "change")
@@ -143,7 +152,7 @@ def test_active_version_viewport_filters_and_typed_selection_survive_reload(load
 @pytest.mark.parametrize("resolution", ["keep", "reload"])
 def test_conflict_requires_explicit_choice(loading_browser, exploration_server, resolution):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     server.preferences["revision"] += 1
     server.preferences["state"]["views"][-1]["filters"]["search"] = "remote choice"
@@ -158,7 +167,7 @@ def test_conflict_requires_explicit_choice(loading_browser, exploration_server, 
 
 def test_failed_save_recovers_from_browser_journal_on_reload(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     server.fail_writes = True
     set_control(browser, "table-search", "keep offline work")
@@ -176,7 +185,7 @@ def test_failed_save_recovers_from_browser_journal_on_reload(loading_browser, ex
 
 def test_corrupt_recovery_data_does_not_block_saved_results(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     browser.execute_script("""
         window.addEventListener('pagehide', () => {
@@ -193,7 +202,7 @@ def test_corrupt_recovery_data_does_not_block_saved_results(loading_browser, exp
 def test_unavailable_preferences_can_reconnect_without_losing_tab_changes(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
     server.fail_reads = True
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     set_control(browser, "table-search", "work during outage")
     wait_for(browser, "document.getElementById('exploration-status').textContent.includes('kept in this tab')")
     server.fail_reads = False
@@ -204,7 +213,7 @@ def test_unavailable_preferences_can_reconnect_without_losing_tab_changes(loadin
 
 def test_source_overlay_labels_and_colors_restore_from_saved_attributes(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     view = server.preferences["state"]["views"][-1]
     view.update(overlay_file_id="enriched", label_attribute="risk", color_attribute="risk")
@@ -224,7 +233,7 @@ def test_source_overlay_labels_and_colors_restore_from_saved_attributes(loading_
 
 def test_saved_overlay_failure_has_retry_and_preserves_style_choice(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     server.preferences["state"]["views"][-1].update(overlay_file_id="enriched", label_attribute="risk", color_attribute="risk")
     server.preferences["revision"] += 1
@@ -241,12 +250,12 @@ def test_result_item_and_context_restore_on_small_screen(loading_browser, explor
     browser, server = loading_browser, exploration_server
     browser.set_window_size(320, 700)
     server.visualization = True
-    open_saved(browser, server, "results")
+    open_result(browser, server, context=False)
     wait_for(browser, "Boolean(GraphMineWorkspace.state.resultView && GraphMineWorkspace.state.cy)")
     set_control(browser, "result-item-index", "2")
-    browser.find_element(By.ID, "show-result-item").click()
+    browser.find_element(By.ID, "result-item-index").send_keys(Keys.ENTER)
     wait_for(browser, "GraphMineWorkspace.state.resultView?.index === 1")
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+    browser.find_element(By.ID, "view-surrounding").click()
     wait_for(browser, "GraphMineWorkspace.state.resultView?.context && GraphMineWorkspace.state.cy.nodes().length === 6")
     saved(browser, lambda: server.preferences["state"]["view"]["result"]["index"] == 1)
     browser.refresh()
@@ -257,7 +266,7 @@ def test_result_item_and_context_restore_on_small_screen(loading_browser, explor
 
 def test_delayed_overlay_cannot_repaint_another_result_port(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     server.preferences["state"]["views"][-1].update(overlay_file_id="enriched", label_attribute="risk", color_attribute="risk")
     server.preferences["revision"] += 1
@@ -278,8 +287,8 @@ def test_delayed_overlay_cannot_repaint_another_result_port(loading_browser, exp
         browser.refresh()
         assert started.wait(3)
         wait_for(browser, "Boolean(GraphMineWorkspace.state.cy) && !GraphMineWorkspace.state.busy")
-        Select(browser.find_element(By.ID, "result-port")).select_by_value("partition")
-        wait_for(browser, "GraphMineWorkspace.state.port?.type === 'vertex_partition' && Boolean(GraphMineWorkspace.state.cy)")
+        Select(browser.find_element(By.ID, "result-port")).select_by_value("groups")
+        wait_for(browser, "GraphMineWorkspace.state.port?.type === 'vertex_groups' && Boolean(GraphMineWorkspace.state.cy)")
         release.set()
         assert finished.wait(3)
         browser.execute_async_script("setTimeout(arguments[0], 150)")
@@ -292,13 +301,12 @@ def test_delayed_overlay_cannot_repaint_another_result_port(loading_browser, exp
 def test_switching_focus_while_attributes_load_still_restores_current_view(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
     server.visualization = True
-    open_saved(browser, server, "results")
+    open_result(browser, server, context=False)
     saved(browser)
     view = server.preferences["state"]["views"][-1]
     view.update(overlay_file_id="enriched", label_attribute="risk", color_attribute="risk")
-    other = deepcopy(view)
-    other["scope"]["result"]["context"] = True
-    server.preferences["state"]["views"].append(other)
+    # One persisted preference covers this output; requests must still use
+    # the current focused/surrounding scope when restoring its attributes.
     server.preferences["revision"] += 1
     started, release = threading.Event(), threading.Event()
 
@@ -317,7 +325,7 @@ def test_switching_focus_while_attributes_load_still_restores_current_view(loadi
         browser.refresh()
         assert started.wait(3)
         wait_for(browser, "Boolean(GraphMineWorkspace.state.resultView && GraphMineWorkspace.state.cy) && !GraphMineWorkspace.state.busy")
-        Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+        browser.find_element(By.ID, "view-surrounding").click()
         wait_for(browser, "GraphMineWorkspace.state.resultView?.context && document.getElementById('attribute-label').value === 'risk'")
         release.set()
         assert browser.execute_script("return GraphMineWorkspace.state.cy.nodes().find(n => n.data('entity') === 1).data('label')") == "7"
@@ -327,7 +335,7 @@ def test_switching_focus_while_attributes_load_still_restores_current_view(loadi
 
 def test_lost_save_acknowledgement_reconciles_without_false_conflict(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
 
     def lose_reply(handler, method):
@@ -351,7 +359,7 @@ def test_lost_save_acknowledgement_reconciles_without_false_conflict(loading_bro
 
 def test_server_saves_work_without_browser_storage(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     saved(browser)
     browser.execute_script("Storage.prototype.setItem = Storage.prototype.getItem = Storage.prototype.removeItem = () => { throw new Error('Storage unavailable'); };")
     set_control(browser, "table-search", "server saved work")
@@ -362,7 +370,7 @@ def test_server_saves_work_without_browser_storage(loading_browser, exploration_
 
 def test_recovered_local_journal_prunes_deleted_files_and_changed_revisions(loading_browser, exploration_server):
     browser, server = loading_browser, exploration_server
-    open_saved(browser, server, "results")
+    open_result(browser, server)
     set_control(browser, "active-input", "enriched", "change")
     saved(browser, lambda: server.preferences["state"]["active_file_id"] == "enriched")
     server.fail_writes = True

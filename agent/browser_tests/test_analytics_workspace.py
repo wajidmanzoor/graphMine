@@ -74,11 +74,22 @@ def authored_model_transport():
     payloads = []
 
     class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            value = ({"is_sleeping": False} if self.path == "/is_sleeping" else
+                     {"data": [{"id": "Qwen/Qwen3.8-27B-FP8"}]})
+            raw = json.dumps(value).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             is_writer = body.get('response_format', {}).get('json_schema', {}).get('name') == 'AnalyticsAnswer'
             payload = json.loads(body["messages"][1 if is_writer else -1]["content"])
-            problem = "maximal-bicliques" if "biclique" in payload.get("question", "").lower() else "triangle-counting"
+            question = payload.get("question", "").lower()
+            problem = ("maximal-biclique-counting" if question.startswith("count") else "maximal-bicliques") if "biclique" in question else "triangle-counting"
             if "k-cliques" in payload.get("question", ""):
                 problem = "k-cliques"
             elif "subgraph-isomorphism" in payload.get("question", ""):
@@ -182,7 +193,9 @@ def server(tmp_path_factory, authored_model_transport):
     # Native evidence inspects ELF dependencies; table construction queries
     # physical GPU memory. Neither utility introduces a Node runtime.
     for utility in ("ldd", "nvidia-smi"):
-        (executables / utility).symlink_to(shutil.which(utility))
+        executable = shutil.which(utility)
+        if executable:
+            (executables / utility).symlink_to(executable)
     assert shutil.which("node", path=str(executables)) is None
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -251,8 +264,8 @@ def server(tmp_path_factory, authored_model_transport):
 
 @pytest.fixture
 def browser(server, tmp_path):
-    firefox = Path("/snap/firefox/current/usr/lib/firefox/firefox")
-    driver_path = Path("/snap/firefox/current/usr/lib/firefox/geckodriver")
+    firefox = (Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "firefox")
+    driver_path = (Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "geckodriver")
     assert firefox.is_file() and driver_path.is_file(), (
         "The browser gate requires Firefox and geckodriver"
     )
@@ -493,21 +506,19 @@ def test_two_preparations_keep_the_saved_analysis_inputs(browser, tmp_path):
     upload(browser, tmp_path, graph)
     chat(browser)
     original = browser.execute_script("return window.GraphMineWorkspace.state.active")
-    browser.find_element(By.ID, "question").send_keys("Find all maximal bicliques.", Keys.ENTER)
-    WebDriverWait(browser, 30).until(lambda d: d.find_element(By.CSS_SELECTOR, '[data-choice^="Treat these connections"]')).click()
-    WebDriverWait(browser, 30).until(lambda d: len(d.find_elements(By.CSS_SELECTOR, '[data-pick-option]')) == 2)
-    assert browser.execute_script("return window.GraphMineWorkspace.state.workflows.length") == 0
-    browser.find_elements(By.CSS_SELECTOR, '[data-pick-option]')[1].click()
-    button = WebDriverWait(browser, 30).until(lambda d: d.find_element(By.CSS_SELECTOR, '[data-choice*="as the two sides"]'))
-    assert browser.execute_script("return window.GraphMineWorkspace.state.workflows.length") == 0
-    button.click()
+    browser.find_element(By.ID, "question").send_keys("Count all maximal bicliques.", Keys.ENTER)
+    WebDriverWait(browser, 30).until(lambda d: d.find_element(By.CSS_SELECTOR, '[data-choice^="Use an undirected copy"]')).click()
+    WebDriverWait(browser, 30).until(lambda d: d.find_element(By.CSS_SELECTOR, '[data-choice*="as the two sides"]')).click()
+    assert browser.execute_script("return GraphMineWorkspace.state.workflows.length") == 0
+    pick_first_option(browser)
     done(browser)
     record = browser.execute_script("return window.GraphMineWorkspace.state.record")
-    assert record["validation"]["plan"]["steps"][0]["problem"] == "maximal-biclique-counting"
+    steps = {step["problem"]: step for step in record["validation"]["plan"]["steps"]}
+    assert set(steps) == {"maximal-biclique-counting"}
     assert record["input_files"]["main"]["file_id"] == original
-    alias = record["validation"]["plan"]["steps"][0]["input"]["input"]
+    alias = steps["maximal-biclique-counting"]["input"]["input"]
     assert alias == "prepared_2" and record["input_files"][alias]["file_id"] != original
-    assert browser.execute_script("return window.GraphMineWorkspace.state.result.steps.answer.result.ports.count.value") == 1
+    assert browser.execute_script("return window.GraphMineWorkspace.state.result.steps[arguments[0]].result.ports.count.value", steps["maximal-biclique-counting"]["id"]) == 1
 
 
 def test_clarification_at_composer_survives_reload_accepts_text_and_tracks_each_call(browser, tmp_path, authored_model_transport):
@@ -597,11 +608,13 @@ def test_lookup_family_filters_and_links_original_ids(browser, tmp_path):
         By.CSS_SELECTOR, '#result-table tr[data-result-row="0"] button'
     ).click()
     WebDriverWait(browser, 15).until(lambda d: d.execute_script(
-        "return GraphMineWorkspace.state.resultView?.index === 0 && GraphMineWorkspace.state.cy?.nodes('.chosen').length === 1"
+        "return GraphMineWorkspace.state.resultView?.index === 0 && GraphMineWorkspace.state.cy?.nodes().length === 1"
     ))
     assert browser.execute_script(
-        "return window.GraphMineWorkspace.state.cy.nodes('.chosen').map(n=>n.id())"
+        "return window.GraphMineWorkspace.state.cy.nodes().map(n=>n.id())"
     ) == ["s:0"]
+    # Viewing an item does not select its entities for follow-up work.
+    assert browser.execute_script("return GraphMineWorkspace.state.selected.size") == 0
     capture(browser, "query-lookup-linked.png")
 
 
@@ -625,7 +638,7 @@ def test_aggregate_exact_values_and_query_truncation_views(browser, tmp_path):
     done(browser)
     assert "≈" in browser.find_element(By.ID, "result-table").text
     assert (
-        "numerators and denominators" in browser.find_element(By.ID, "table-scope").text
+        "numerators and denominators" in browser.find_element(By.ID, "table-scope").get_attribute("textContent")
     )
     assert (
         browser.execute_script(
@@ -695,13 +708,15 @@ def test_expert_review_edit_linked_views_and_large_ids(browser, tmp_path):
         By.CSS_SELECTOR, '#result-table tr[data-result-row="2"] button'
     )
     target.send_keys(Keys.ENTER)
+    WebDriverWait(browser, 15).until(lambda d: d.execute_script("return GraphMineWorkspace.state.resultView?.index === 2 && !GraphMineWorkspace.state.resultViewPending"))
     assert browser.execute_script(
-        "return window.GraphMineWorkspace.state.cy.nodes('.chosen').map(n=>n.id())"
-    ) == ["i:9007199254740993"]
+        "return GraphMineWorkspace.state.resultView.selected_vertices.map(v => [typeof v, String(v)])"
+    ) == [["bigint", "9007199254740993"]]
     browser.find_element(By.CSS_SELECTOR, '#chart [data-result-row="1"]').click()
+    WebDriverWait(browser, 15).until(lambda d: d.execute_script("return GraphMineWorkspace.state.resultView?.index === 1 && !GraphMineWorkspace.state.resultViewPending"))
     assert browser.execute_script(
-        "return window.GraphMineWorkspace.state.cy.nodes('.chosen').map(n=>n.id())"
-    ) == ["s:0"]
+        "return GraphMineWorkspace.state.resultView.selected_vertices.map(v => [typeof v, String(v)])"
+    ) == [["string", "0"]]
     browser.execute_script("document.getElementById('evidence-panel').scrollIntoView()")
     capture(browser, "linked-results-desktop.png")
     chat(browser)
@@ -725,6 +740,7 @@ def test_expert_review_edit_linked_views_and_large_ids(browser, tmp_path):
     browser.find_element(By.ID, "approve-plan").click()
     done(browser)
     assert [r[2] for r in values(browser)] == [2, 2, 3, 1, 0]
+    browser.find_element(By.CSS_SELECTOR, "#result-download-menu > summary").click()
     browser.find_element(By.ID, "download-result").click()
     WebDriverWait(browser, 10).until(
         lambda _: bool(list(tmp_path.glob("graphmine-*.json")))
@@ -797,7 +813,7 @@ def test_expert_dependent_plan_and_incomplete_output(browser, tmp_path):
     browser.find_element(By.ID, "approve-plan").click()
     done(browser)
     assert [r[2] for r in values(browser)] == pytest.approx([1 / 3] * 3)
-    assert "3 of 3 vertices" in browser.find_element(
+    assert "3 vertices" in browser.find_element(
         By.ID, "preview-scope"
     ).get_attribute("textContent")
     assert browser.execute_script(
@@ -833,7 +849,7 @@ def test_expert_dependent_plan_and_incomplete_output(browser, tmp_path):
         browser.execute_script("return window.GraphMineWorkspace.state.result.complete")
         is False
     )
-    assert "1 of 1 retained rows" in browser.find_element(By.ID, "table-count").text
+    assert "1 of 1 items" in browser.find_element(By.ID, "table-count").text
 
 
 def test_normal_mode_paging_and_complete_saved_view_fixed_renderers(browser, tmp_path):
@@ -859,11 +875,11 @@ def test_normal_mode_paging_and_complete_saved_view_fixed_renderers(browser, tmp
         == "normal"
     )
     Select(browser.find_element(By.ID, "graph-layout")).select_by_value("circle")
-    assert "502 of 502 vertices" in browser.find_element(
+    assert "502 vertices" in browser.find_element(
         By.ID, "preview-scope"
     ).get_attribute("textContent")
     browser.find_element(By.CSS_SELECTOR, '#chart [data-result-row="501"]').click()
-    WebDriverWait(browser, 10).until(lambda d: d.execute_script("return GraphMineWorkspace.state.selected.has('i:501') && !GraphMineWorkspace.state.resultViewPending"))
+    WebDriverWait(browser, 10).until(lambda d: d.execute_script("return GraphMineWorkspace.state.resultView?.index === 501 && !GraphMineWorkspace.state.resultViewPending"))
     assert browser.execute_script("return GraphMineWorkspace.state.cy.getElementById('i:501').length") == 1
     browser.find_element(By.ID, "table-next").click()
     assert browser.find_element(By.ID, "table-page").text == "2 / 17"
@@ -959,9 +975,7 @@ def test_collection_patterns_have_independent_graph_views_and_can_feed_workflow(
         "return window.GraphMineWorkspace.state.rows.map(r=>[r.vertex_count,r.edge_count,r.support_graph_count,r.support_fraction])"
     )
     assert sorted(rows) == [[2, 1, 2, 1], [3, 1, 2, 1], [3, 2, 2, 1]]
-    assert "vertex IDs are local to this pattern" in browser.find_element(
-        By.ID, "preview-scope"
-    ).get_attribute("textContent")
+    assert "Pattern-local IDs" in browser.execute_script("return GraphMineWorkspace.state.resultView.note")
     for index in range(3):
         browser.find_element(
             By.CSS_SELECTOR, f'#result-table [data-result-row="{index}"] button'
@@ -1007,7 +1021,7 @@ def test_collection_patterns_have_independent_graph_views_and_can_feed_workflow(
     browser.find_element(By.ID, "approve-plan").click()
     done(browser)
     assert sorted(row[2] for row in values(browser)) == [0.5, 0.5, 1]
-    assert "3 of 3 vertices" in browser.find_element(
+    assert "3 vertices" in browser.find_element(
         By.ID, "preview-scope"
     ).get_attribute("textContent")
 
@@ -1065,7 +1079,7 @@ def test_mni_pattern_images_and_count_only_output(browser, tmp_path):
         option.get_attribute("value")
         for option in browser.find_elements(By.CSS_SELECTOR, "#result-port option")
     ] == ["count"]
-    assert browser.find_element(By.CSS_SELECTOR, "#metrics strong").text == "3"
+    assert browser.find_element(By.CSS_SELECTOR, "#metrics strong").get_attribute("textContent") == "3"
     assert "Canonical pattern" not in browser.find_element(
         By.ID, "preview-scope"
     ).get_attribute("textContent")
@@ -1127,8 +1141,8 @@ def test_graph_comparison_exact_cost_and_edit_script_views(browser, tmp_path):
     status(browser, "ready")
     browser.find_element(By.ID, "approve-plan").click()
     done(browser)
-    assert browser.find_element(By.CSS_SELECTOR, "#metrics strong").text == "≈ 1"
-    assert "Display rounded" in browser.find_element(By.ID, "metrics").text
+    assert browser.find_element(By.CSS_SELECTOR, "#answer-metrics strong").text == "≈ 1"
+    assert "Display rounded" in browser.find_element(By.ID, "answer-metrics").text
     assert browser.execute_script(
         "const v=window.GraphMineWorkspace.state.port.value;return [typeof v.numerator,String(v.numerator),String(v.denominator)]"
     ) == ["string", str(10**200 + 1), str(10**200)]
@@ -1171,7 +1185,7 @@ def test_graph_comparison_exact_cost_and_edit_script_views(browser, tmp_path):
     status(browser, "ready")
     browser.find_element(By.ID, "approve-plan").click()
     done(browser)
-    assert "2 of 2 vertices" in browser.find_element(
+    assert "2 vertices" in browser.find_element(
         By.ID, "preview-scope"
     ).get_attribute("textContent")
     assert len(values(browser)) == 2
@@ -1356,7 +1370,7 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
     status(browser, "completed")
     browser.find_element(By.ID, "toggle-activity").click()
     WebDriverWait(browser, 15).until(
-        lambda d: d.find_element(By.ID, "reasoning-count").text == "4"
+        lambda d: d.find_element(By.ID, "reasoning-count").text == "2"
     )
     assert browser.find_element(By.ID, "workspace-view").is_displayed()
     assert not browser.find_element(By.ID, "results-view").is_displayed()
@@ -1365,7 +1379,7 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
         text in d.find_element(By.ID, "messages").text.casefold()
         for text in ("count: 1", "count is 1")
     ))
-    assert len(authored_model_transport[2][start:]) == 4
+    assert len(authored_model_transport[2][start:]) == 2
     assert (
         browser.execute_script(
             "return window.GraphMineWorkspace.state.workflows.length"
@@ -1398,7 +1412,7 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
         )
     )
     assert browser.current_url == url
-    assert "1" in browser.find_element(By.ID, "metrics").text
+    assert "1" in browser.find_element(By.ID, "answer-metrics").text
     browser.find_element(By.ID, "back-to-chat").click()
     WebDriverWait(browser, 10).until(
         lambda d: d.find_element(By.ID, "workspace-view").is_displayed()

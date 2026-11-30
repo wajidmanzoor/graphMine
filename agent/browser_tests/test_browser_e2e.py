@@ -101,8 +101,8 @@ def _wait_for_server(url: str, process: subprocess.Popen[str]) -> None:
 def test_complete_browser_upload_chat_result_and_followup(
     tmp_path: Path, rich_graph: bool
 ) -> None:
-    snap_firefox = Path("/snap/firefox/current/usr/lib/firefox/firefox")
-    snap_geckodriver = Path("/snap/firefox/current/usr/lib/firefox/geckodriver")
+    snap_firefox = (Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "firefox")
+    snap_geckodriver = (Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox")) / "geckodriver")
     firefox = str(snap_firefox) if snap_firefox.is_file() else shutil.which("firefox")
     geckodriver = (
         str(snap_geckodriver)

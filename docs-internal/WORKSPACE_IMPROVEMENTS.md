@@ -466,7 +466,7 @@ Do not copy fresh static files into a process that imported older backend code.
 ### Validation and deployment record
 
 The final application runs under the existing `graphmine-agent.service` user
-service at `https://10.33.76.25:18000/`, with account authentication enabled.
+service at `https://PRIVATE_ENDPOINT:18000/`, with account authentication enabled.
 The same service serves the frontend and backend. Existing accounts and saved
 data were preserved. A verified 3,068-file snapshot was taken before deployment
 under `.database-workspace/backups/before-review-fixes-20261022T214023Z`.

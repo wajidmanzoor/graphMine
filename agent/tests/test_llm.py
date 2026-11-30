@@ -125,6 +125,9 @@ def test_deployed_adapter_is_routing_only_and_checks_its_fingerprint(settings):
             llm_route_base_url="http://router.test",
             llm_route_model="business-v1",
             llm_route_adapter_sha256="verified-hash",
+            # Explicitly enable this legacy protocol fixture on the expanded
+            # catalog; production keeps the compatibility guard by default.
+            llm_route_allow_expanded_catalog=True,
         )
         model = OpenAICompatibleModel(configured)
         await model._client.aclose()

@@ -6,7 +6,7 @@ window.GraphMineDatabaseWorkspace = argumentsForSource => {
   const context = node("details", {id: "database-context", class: "database-context", hidden: true});
   $("messages").before(context);
   const overlays = new Map();
-  const viewKey = (scope = viewScope()) => scope?.result ? [scope.result.workflow_id, scope.result.revision, scope.result.step, scope.result.port, scope.result.index].join("/") : scope?.file_id || "";
+  const viewKey = (scope = viewScope()) => scope?.result ? [scope.result.workflow_id, scope.result.revision, scope.result.step, scope.result.port, scope.result.index, Boolean(scope.result.context)].join("/") : scope?.file_id || "";
   const restoring = new Map();
   const sourceFile = () => {
     const enriched = overlays.get(viewKey())?.file_id;

@@ -258,14 +258,14 @@ def test_read_verification_uses_execute_read_and_none_auth(control, monkeypatch)
             return SimpleNamespace(single=lambda **_: {"connected": 1})
     monkeypatch.setattr("neo4j.GraphDatabase.driver", lambda uri, **kwargs: calls.append((uri, kwargs)) or Driver())
     def address(_, host, port):
-        assert (host, port) == ("10.2.147.169", 7689)
+        assert (host, port) == ("192.0.2.10", 7689)
         return host
     monkeypatch.setattr("graphmine_agent.database_connections.network_address", address)
     # Fixture replaces the class method; call the unpatched module implementation below.
     from graphmine_agent.admin_neo4j import BackendSwitch as Controller
     verifier = _read_verify
     verifier(Controller(p.runtime), "iu-remote")
-    assert calls[0][0] == "bolt://10.2.147.169:7689" and calls[0][1]["auth"] is None
+    assert calls[0][0] == "bolt://192.0.2.10:7689" and calls[0][1]["auth"] is None
 
 
 _read_verify = BackendSwitch._verify

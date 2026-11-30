@@ -108,7 +108,7 @@ def test_health_hanging_services_timeout_in_parallel_and_cache(console, monkeypa
 
 @pytest.mark.parametrize("backend, expected", [
     ("local", {("bolt://127.0.0.1:17701", 17701), ("bolt://127.0.0.1:17700", 17700)}),
-    ("iu-remote", {("bolt://10.2.147.169:7689", 7689)}),
+    ("iu-remote", {("bolt://192.0.2.10:7689", 7689)}),
 ])
 def test_health_probes_only_active_backend_and_keeps_configured_local_demo(console, tmp_path, monkeypatch, backend, expected):
     from graphmine_agent.neo4j_backend import set_active_backend

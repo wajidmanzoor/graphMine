@@ -94,7 +94,7 @@ def test_password_file_is_private_and_values_are_not_evaluated(settings, tmp_pat
 
 def test_snapshot_provenance_and_enrichment_capabilities(workspace, tmp_path, monkeypatch):
     workspace.runtime.settings = registry_setup(workspace.runtime.settings, tmp_path / "registry")
-    def execute(source, body, limit):
+    def execute(source, body, limit, **kwargs):
         collector = GraphCollector(source, limit)
         collector.node(Node(Graph(), "n1", 1, {"User"}, {"name": "Ada"}))
         return collector.graph(), collector.lineage, [], 1, None
@@ -122,7 +122,7 @@ def test_two_users_select_different_instances_and_cannot_open_each_others_result
     client, runtime, alice, bob, *_ = sources
     runtime.settings = registry_setup(runtime.settings, tmp_path / "registry")
     calls = []
-    def execute(source, body, limit):
+    def execute(source, body, limit, **kwargs):
         calls.append((current_principal.get().username, source.neo4j_uri))
         collector = GraphCollector(source, limit)
         collector.node(Node(Graph(), "n1", 1, {"User"}, {"dataset": source._catalog["id"]}))

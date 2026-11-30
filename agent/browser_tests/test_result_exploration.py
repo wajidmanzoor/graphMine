@@ -37,7 +37,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 @pytest.fixture
 def browser():
-    root = Path("/snap/firefox/current/usr/lib/firefox")
+    root = Path(os.getenv("GRAPHMINE_TEST_BROWSER_ROOT", "/snap/firefox/current/usr/lib/firefox"))
     firefox = (
         str(root / "firefox")
         if (root / "firefox").is_file()

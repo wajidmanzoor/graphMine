@@ -72,12 +72,12 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     const connectionHeading = node("h2", {id: "data-connection-heading"}, "Connection & schema");
     const connectionMenu = node("details", {class: "workspace-connection-menu"});
     const connectionPopup = node("div", {class: "workspace-connection-content"});
-    connectionPopup.append(connectionActions, discoveryWarning, connectionDetails, reloadDatasets, schema);
+    connectionPopup.append(connectionActions, connectionDetails, reloadDatasets, schema);
     const connectionToggle = node("summary", {"aria-label": "Connection settings"});
     connectionToggle.append(node("span", {class: "workspace-connection-title"}, "Connection"), node("span", {class: "workspace-connection-more", "aria-hidden": "true"}, "⋯"));
     connectionMenu.append(connectionToggle, connectionPopup);
     connectionHeading.hidden = true;
-    sidebar.append(connectionHeading, sourceLabel, datasetLabel, connectionMenu, datasetStatus);
+    sidebar.append(connectionHeading, sourceLabel, datasetLabel, connectionMenu, datasetStatus, discoveryWarning);
     const work = node("section", {class: "source-work data-pane", id: "data-query-pane", "data-heading": "data-query-heading", tabindex: "0"});
     const schemaBox = node("details", {class: "source-dataset-schema"}), schemaView = node("div");
     schemaBox.open = !window.matchMedia("(max-width: 600px)").matches;
@@ -151,7 +151,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     nodeLabels.append(node("option", {value: ""}, "Default labels"));
     nodeLabels.onchange = () => graphView.label(nodeLabels.value);
     options.append(label("Node labels", nodeLabels));
-    const modelHint = node("p", {class: "source-hint workspace-model-hint"}, "Add attributes with SET r.summary = llm('qwen', 'Summarize {{r.text}} {summary STRING}'). SET applies to the returned graph. Source filters, ordering and LIMIT run before model calls.");
+    const modelHint = node("p", {class: "source-hint workspace-model-hint"}, "Add attributes with SET r.summary = llm('qwen', 'Summarize {{r.text}} {summary STRING}'). SET applies to the returned graph. A Boolean WHERE llm(...) keeps matching rows. Ordinary conditions run first, then model filters, final SKIP/LIMIT, and annotations.");
     work.append(modelHint);
     const grid = node("div", {class: "database-grid"}); grid.append(work, previewPane);
     const stepControls = node("div");
@@ -202,7 +202,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     };
     const invalidate = () => { resetPreview(); draftDirty = true; remember(); status.textContent = "Query changed. Preview it to update the graph."; };
     const workspaceTools = window.GraphMineWorkspaceTools({api, W, node, host: sidebar,
-      context: () => ({source: source.value, dataset: dataset.value}), onChange: invalidate});
+      context: () => ({source: source.value, dataset: dataset.value, info: datasets.find(item => item.id === dataset.value)}), onChange: invalidate});
     const queryTools = window.GraphMineQueryEditor({api, node, W, editor, parameters, parameterBox, onChange: invalidate});
     const jobs = window.GraphMineQueryProgress({api, W, node, container: jobsBox});
     const finish = () => {
@@ -342,14 +342,20 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     const defaultQuery = item => item?.entities?.length
       ? `MATCH p = (a:${item.entities[0].label})-[r${item.relationships?.length ? ":" + item.relationships[0].label : ""}]->(b)\nRETURN p\nLIMIT 1000`
       : "MATCH p = (a)-[r]->(b)\nRETURN p\nLIMIT 1000";
-    const modelExample = item => /yelp/i.test(`${selectedSource()?.name || ""} ${item?.name || ""}`)
-      ? "MATCH (r:Review)-[e:REVIEWS]->(b:Business)\nWHERE r.text IS NOT NULL\nSET r.summary = llm('qwen', 'Summarize the main praise or complaint: {{r.text}} {summary STRING}')\nRETURN r, e, b\nLIMIT 10" : null;
+    const modelExample = () => "MATCH (n)\nWITH n LIMIT 10\nSET n.summary = llm('qwen', 'Summarize this record using only its properties: {{properties(n)}} {summary STRING}')\nRETURN n";
+    const annotationExample = node("button", {type: "button", class: "quiet", id: "query-model-example"}, "Model annotation example");
+    sidebar.append(annotationExample);
+    annotationExample.onclick = () => {
+      if (busy || !dataset.value) return;
+      editor.value = modelExample(); parameters.value = "{}"; projection.value = "elements";
+      editor.dispatchEvent(new Event("input", {bubbles: true})); queryTools.sync();
+    };
     function restoreDraft(useSaved = true) {
       const selected = datasets.find(d => d.id === dataset.value);
       draftContext = selected ? {source: source.value, dataset: dataset.value} : null;
       const draft = useSaved && draftContext ? drafts.get(source.value, dataset.value) : null;
       const sameInput = provenance?.database_source?.id === source.value && (provenance?.database_dataset?.id || "default") === dataset.value;
-      editor.value = draft?.query ?? (sameInput ? provenance.query : null) ?? modelExample(selected) ?? selected?.default_query ?? defaultQuery(sources.find(s => s.id === source.value));
+      editor.value = draft?.query ?? (sameInput ? provenance.query : null) ?? (selected?.default_query || defaultQuery(sources.find(s => s.id === source.value)));
       parameters.value = draft?.parameters ?? W.stringify(sameInput ? provenance.parameters || {} : {}, true);
       direction.value = draft?.direction ?? (sameInput && currentFile?.metadata?.directed === false ? "undirected" : "directed");
       projection.value = draft?.projection ?? (sameInput ? provenance.projection : null) ?? "elements";
@@ -367,7 +373,8 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     function describeDataset(preserve = false) {
       resetPreview(); workspaceTools.contextChanged(); benchmarks?.destroy();
       const selected = datasets.find(d => d.id === dataset.value);
-      queryScope.textContent = selected?.status === "ready" ? `Queries run only on ${selected.name}.` : "Choose a ready dataset to run a query.";
+      queryScope.textContent = selected?.status === "ready" ? "" : "Choose a ready dataset to run a query.";
+      queryScope.hidden = !queryScope.textContent;
       schemaView.replaceChildren();
       schemaBox.hidden = !selected;
       if (!preserve || draftContext?.source !== source.value || draftContext?.dataset !== dataset.value) restoreDraft();
@@ -378,7 +385,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       datasetStatus.textContent = !selected ? datasetPickerOnly ? "Choose an available dataset." : "No datasets are available in this connection."
         : selected.status === "ready" ? selected.node_count != null
           ? `${selected.node_count.toLocaleString()} nodes · ${selected.relationship_count.toLocaleString()} relationships`
-          : "Ready to query"
+          : ""
         : selected.status === "mapping_needed" ? "SQL tables found. Add their graph mapping to this connection."
         : selected.status === "preparing_graph" ? "Tables imported. Preparing the Neo4j graph…"
         : "Importing this dataset…";
@@ -492,6 +499,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
           ? {...await api(`/api/connectors/${encodeURIComponent(selected.connector_id)}`, {signal: readController.signal}), source_kind: "connector"}
           : await api(`/api/database-sources/${encodeURIComponent(source.value)}/settings`, {signal: readController.signal}) : null;
         if (!dialog.isConnected || existing && source.value !== selectedId) return;
+        connectionMenu.open = false;
         layout.active(false); grid.hidden = footer.hidden = stepControls.hidden = true; connectionEditor.hidden = false;
         window.GraphMineConnectionSettings({api, W, node, container: connectionEditor, source: detail, canManageImports,
           onCancel: () => { connectionEditor.replaceChildren(); connectionEditor.hidden = true; grid.hidden = footer.hidden = false; layout.active(true); layout.select("connection"); },
@@ -531,6 +539,10 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       previewActions.hidden = !snapshot;
       discardPreview.hidden = !snapshot?.temporary;
       count.textContent = response.table ? `Query: ${response.row_count.toLocaleString()} rows · ${response.table.table.columns.length} columns` : `Query: ${response.row_count.toLocaleString()} rows · ${response.vertex_count.toLocaleString()} nodes · ${response.edge_count.toLocaleString()} relationships`;
+      if (response.filter_summary) {
+        const {kept, candidates, skipped_by_window: skipped} = response.filter_summary;
+        count.textContent += ` · Model filters kept ${kept.toLocaleString()} of ${candidates.toLocaleString()}${skipped ? ` · ${skipped.toLocaleString()} excluded by SKIP/LIMIT` : ""}`;
+      }
       status.textContent = response.dataset ? `${response.row_count.toLocaleString()} rows returned${response.elapsed_ms != null ? ` in ${(response.elapsed_ms / 1000).toFixed(2)}s` : ""}. Ready to use in chat.` : response.message;
       if (snapshot?.temporary) status.textContent += " This preview expires in 24 hours. Save it or use it in analysis to keep it.";
       if (response.row_sample_warning) status.textContent += " " + response.row_sample_warning;
@@ -636,6 +648,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       else { $("question").focus(); notice("Your graph is ready. Ask what you want to discover."); }
     });
     sync.onclick = () => action(async () => {
+      connectionMenu.open = false;
       resetPreview(); status.textContent = "Refreshing the graph from your database tables…";
       const result = await jobs.execute(`/api/database-sources/${encodeURIComponent(source.value)}/sync`);
       if (dialog.isConnected) status.textContent = `Graph refreshed: ${jobs.synchronizationSummary(result)}. Preview your query to see the updated graph.`;

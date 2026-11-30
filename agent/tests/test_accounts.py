@@ -1000,6 +1000,30 @@ async def test_slots_are_taken_in_arrival_order_without_head_of_line_blocking(
     accounts.release(busy)
 
 
+@pytest.mark.asyncio
+async def test_chat_reservations_priorities_and_cancelled_waiters(account_settings):
+    accounts, _ = store(replace(account_settings, llm_chat_reserved_slots=2))
+    held = [accounts.acquire(user, "model", 4, work_class="semantic") for user in ("a", "b")]
+    with pytest.raises(AccountError):
+        accounts.acquire("c", "model", 4, work_class="semantic")
+    # The same account can chat while its semantic request remains active.
+    chat = accounts.acquire("a", "model", 4)
+    other = accounts.acquire("d", "model", 4)
+    batch = asyncio.create_task(accounts.wait_slot("c", "model", 4, 1, 60, 10, work_class="semantic", priority=5))
+    await asyncio.sleep(.25)
+    interactive = asyncio.create_task(accounts.wait_slot("e", "model", 4, 1, 60, 10, priority=0))
+    await asyncio.sleep(.25)
+    accounts.release(held.pop())
+    winner = await asyncio.wait_for(interactive, 3)
+    assert not batch.done()
+    batch.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await batch
+    assert not accounts.waiting["model"] and not accounts.wait_classes and not accounts.wait_priorities
+    for lease in [*held, chat, other, winner]:
+        accounts.release(lease)
+
+
 def test_account_cli_prompts_for_password_and_uses_selected_store(
     account_settings, monkeypatch, capsys
 ):

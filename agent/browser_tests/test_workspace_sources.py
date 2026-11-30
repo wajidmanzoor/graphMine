@@ -59,6 +59,8 @@ def open_sources(browser, server, width=1440):
 
 def click(browser, identifier):
     element = browser.find_element(By.ID, identifier)
+    for menu in element.find_elements(By.XPATH, "./ancestor::details[not(@open)]"):
+        menu.find_element(By.CSS_SELECTOR, "summary").click()
     browser.execute_script("arguments[0].scrollIntoView({block:'center'})", element); element.click()
 
 
@@ -106,8 +108,8 @@ def test_rest_discovery_and_preview_have_import_controls_and_honest_scope(loadin
     assert not browser.find_element(By.CSS_SELECTOR, '.query-editor-tools').is_displayed()
     assert not browser.find_element(By.ID, 'sync-database').is_displayed()
     if width == 320: click(browser, 'data-step-query')
-    # Load the deferred renderer before wrapping it for geometry assertions.
-    assert browser.execute_async_script("const done = arguments[arguments.length - 1]; GraphMineGraphLibrary().then(() => done(null), error => done(error.message));") is None
+    # Load the renderer and its extensions before wrapping its constructor.
+    assert browser.execute_async_script("const done = arguments[arguments.length - 1]; GraphMineLayoutLibrary().then(() => done(null), error => done(error.message));") is None
     browser.execute_script("""
         const create = window.cytoscape;
         window.cytoscape = options => {

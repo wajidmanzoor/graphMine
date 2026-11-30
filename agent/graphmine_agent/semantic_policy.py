@@ -43,13 +43,13 @@ def execution_policy(runtime, body):
             "timeout_seconds": min(body.get("timeout_seconds") or settings.semantic_timeout_seconds, settings.semantic_timeout_seconds),
             "max_concurrent_requests": settings.semantic_max_concurrent_requests,
             "queue_seconds": settings.model_queue_seconds, "mode": settings.semantic_mode,
-            "cache_enabled": bool(steps) and settings.semantic_cache_enabled,
+            "cache_enabled": bool(steps) and body["model"] != "mock" and settings.semantic_cache_enabled,
             "cache_max_age_seconds": settings.semantic_cache_max_age_days * 86400,
             "thinking": "off", "strict_json": True, "temperature": 0}
 
 
 @contextmanager
-def slot(runtime, body):
+def slot(runtime, body, *, deadline=None):
     """Kernel locks coordinate jobs/admin tests across processes and release on exit.
 
     Lock the gate while checking every slot, so lowering the configured limit
@@ -61,6 +61,8 @@ def slot(runtime, body):
     try:
         while held is None:
             checkpoint("waiting_for_semantic_slot")
+            if deadline is not None and time.monotonic() >= deadline:
+                raise AnalyticsError("The query exceeded its total model time budget. No result was published.", "semantic_timeout", 504)
             policy = execution_policy(runtime, body)
             free = []
             with (directory / "gate.lock").open("a+b") as gate:

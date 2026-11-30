@@ -54,33 +54,33 @@ def test_configured_iu_driver_uses_no_credentials_and_pins_only_exact_address(iu
     uri, options = calls[0]
     assert uri == IU_URI and options["auth"] is None
     resolver = options["resolver"]
-    assert resolver(SimpleNamespace(host="10.2.147.169", port=7689)) == [("10.2.147.169", 7689)]
+    assert resolver(SimpleNamespace(host="192.0.2.10", port=7689)) == [("192.0.2.10", 7689)]
     with pytest.raises(AnalyticsError, match="private database address"):
-        resolver(SimpleNamespace(host="10.2.147.169", port=7687))
+        resolver(SimpleNamespace(host="192.0.2.10", port=7687))
 
 
 @pytest.mark.parametrize("host, port", [
-    ("10.2.147.169", 7687), ("10.2.147.169", 7474), ("10.2.147.170", 7689),
-    ("10.66.0.1", 7689), ("127.0.0.1", 7689),
+    ("192.0.2.10", 7687), ("192.0.2.10", 7474), ("192.0.2.11", 7689),
+    ("198.51.100.10", 7689), ("127.0.0.1", 7689),
 ])
 def test_iu_allowance_does_not_allow_other_private_destinations(iu_settings, host, port):
-    assert network_address(iu_settings, "10.2.147.169", 7689) == "10.2.147.169"
+    assert network_address(iu_settings, "192.0.2.10", 7689) == "192.0.2.10"
     with pytest.raises(AnalyticsError, match="private database address"):
         network_address(iu_settings, host, port)
 
 
 def test_iu_address_requires_configured_file_and_source_access(iu_settings):
     with pytest.raises(AnalyticsError, match="private database address"):
-        network_address(replace(iu_settings, database_sources_file=None), "10.2.147.169", 7689)
+        network_address(replace(iu_settings, database_sources_file=None), "192.0.2.10", 7689)
     data = json.loads(iu_settings.database_sources_file.read_text())
     data[0]["users"] = ["another-user"]
     iu_settings.database_sources_file.write_text(json.dumps(data))
     with pytest.raises(AnalyticsError, match="private database address"):
-        network_address(iu_settings, "10.2.147.169", 7689)
+        network_address(iu_settings, "192.0.2.10", 7689)
 
 
 @pytest.mark.parametrize("uri, flag", [
-    ("bolt://10.2.147.169:7687", True), ("neo4j://10.2.147.169:7689", True),
+    ("bolt://192.0.2.10:7687", True), ("neo4j://192.0.2.10:7689", True),
     ("bolt://127.0.0.1:17701", True), ("bolt://10.0.0.1:7689", True),
     (IU_URI, False), (IU_URI, "true"),
 ])
@@ -122,7 +122,7 @@ def test_registry_accepts_iu_without_adding_it_to_local_backend(iu_settings, tmp
         get_active_neo4j(settings, target="local", local_record=entry)
 
 
-@pytest.mark.parametrize("uri", ["bolt://10.2.147.169:7687", "neo4j://10.2.147.169:7689", "bolt://10.0.0.8:7689"])
+@pytest.mark.parametrize("uri", ["bolt://192.0.2.10:7687", "neo4j://192.0.2.10:7689", "bolt://10.0.0.8:7689"])
 def test_registry_rejects_other_remote_destinations(iu_settings, tmp_path, uri):
     settings = registry_setup(iu_settings, tmp_path / "registry", ("yelp",))
     document = json.loads(settings.neo4j_datasets_registry.read_text())

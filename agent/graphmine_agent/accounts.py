@@ -72,6 +72,8 @@ class Accounts(AdminAccounts):
         # Process-local arrival order for each kind of slot; leases stay in SQLite.
         self.waiting = defaultdict(list)
         self.wait_started = {}
+        self.wait_classes = {}
+        self.wait_priorities = {}
         self.model_calls = {}
         database.path.chmod(0o600)
         with database._connect() as db:
@@ -107,6 +109,9 @@ class Accounts(AdminAccounts):
                 );
             """)
             columns = {row[1] for row in db.execute("PRAGMA table_info(accounts)")}
+            lease_columns = {row[1] for row in db.execute("PRAGMA table_info(account_leases)")}
+            if "work_class" not in lease_columns:
+                db.execute("ALTER TABLE account_leases ADD COLUMN work_class TEXT NOT NULL DEFAULT 'chat'")
             if "role" not in columns:
                 db.execute(
                     "ALTER TABLE accounts ADD COLUMN role TEXT NOT NULL DEFAULT 'user'"
@@ -693,14 +698,19 @@ class Accounts(AdminAccounts):
             "window_seconds": DAY,
         }
 
-    def _slot(self, db, user_id, kind, total, per_user, ttl):
+    def _slot(self, db, user_id, kind, total, per_user, ttl, *, work_class="chat"):
         now = self.clock()
         db.execute("DELETE FROM account_leases WHERE expires_at<=?", (now,))
         counts = db.execute(
-            "SELECT count(*),coalesce(sum(user_id=?),0) FROM account_leases WHERE kind=?",
-            (user_id, kind),
+            "SELECT count(*),coalesce(sum(user_id=? AND (?!='model' OR work_class=?)),0) FROM account_leases WHERE kind=?",
+            (user_id, kind, work_class, kind),
         ).fetchone()
-        if counts[0] >= total or counts[1] >= per_user:
+        semantic_full = False
+        if kind == "model" and work_class == "semantic":
+            reserved = min(self.settings.llm_chat_reserved_slots, max(0, total - 1))
+            semantic = db.execute("SELECT count(*) FROM account_leases WHERE kind='model' AND work_class='semantic'").fetchone()[0]
+            semantic_full = semantic >= total - reserved
+        if counts[0] >= total or counts[1] >= per_user or semantic_full:
             raise AccountError(
                 "Your request or the server is already busy. Please wait for current work to finish.",
                 "concurrency_limit",
@@ -708,15 +718,15 @@ class Accounts(AdminAccounts):
             )
         lease = secrets.token_hex(16)
         db.execute(
-            "INSERT INTO account_leases(id,user_id,kind,expires_at) VALUES (?,?,?,?)",
-            (lease, user_id, kind, now + ttl),
+            "INSERT INTO account_leases(id,user_id,kind,expires_at,work_class) VALUES (?,?,?,?,?)",
+            (lease, user_id, kind, now + ttl, work_class),
         )
         return lease
 
-    def acquire(self, user_id, kind, total, per_user=1, ttl=600):
+    def acquire(self, user_id, kind, total, per_user=1, ttl=600, *, work_class="chat"):
         with self.database._connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            return self._slot(db, user_id, kind, total, per_user, ttl)
+            return self._slot(db, user_id, kind, total, per_user, ttl, work_class=work_class)
 
     def release(self, lease):
         with self.database._connect() as db:
@@ -857,17 +867,17 @@ class Accounts(AdminAccounts):
         """Return one daily job that never started; its pending slot stays held."""
         self._refund_jobs(lease, 1)
 
-    def _users_at_limit(self, kind, per_user):
+    def _users_at_limit(self, kind, per_user, work_class="chat"):
         with self.database._connect() as db:
             rows = db.execute(
-                "SELECT user_id FROM account_leases WHERE kind=? AND expires_at>? "
+                "SELECT user_id FROM account_leases WHERE kind=? AND expires_at>? AND (?!='model' OR work_class=?) "
                 "GROUP BY user_id HAVING count(*)>=?",
-                (kind, self.clock(), per_user),
+                (kind, self.clock(), kind, work_class, per_user),
             ).fetchall()
         return {row[0] for row in rows}
 
-    async def wait_slot(self, user_id, kind, total, per_user, ttl, timeout):
-        """Take a slot in arrival order.
+    async def wait_slot(self, user_id, kind, total, per_user, ttl, timeout, *, work_class="chat", priority=0):
+        """Take a slot by priority, retaining arrival order within each priority.
 
         Someone already at their own limit does not hold up the people behind
         them. Raises TimeoutError when no slot frees up in time.
@@ -876,13 +886,18 @@ class Accounts(AdminAccounts):
         waiting = self.waiting[kind]
         waiting.append(ticket)
         self.wait_started[ticket[1]] = self.clock()
+        self.wait_classes[ticket[1]] = work_class
+        self.wait_priorities[ticket[1]] = priority
         try:
             async with asyncio.timeout(timeout):
                 while True:
-                    busy = self._users_at_limit(kind, per_user)
-                    if next((t for t in waiting if t[0] not in busy), None) is ticket:
+                    busy = {lane: self._users_at_limit(kind, per_user, lane)
+                            for lane in {self.wait_classes[t[1]] for t in waiting}}
+                    eligible = [t for t in waiting if t[0] not in busy[self.wait_classes[t[1]]]]
+                    first = min(eligible, key=lambda t: self.wait_priorities[t[1]], default=None)
+                    if first is ticket:
                         try:
-                            return self.acquire(user_id, kind, total, per_user, ttl)
+                            return self.acquire(user_id, kind, total, per_user, ttl, work_class=work_class)
                         except AccountError as error:
                             if error.code != "concurrency_limit":
                                 raise
@@ -890,6 +905,8 @@ class Accounts(AdminAccounts):
         finally:
             waiting.remove(ticket)
             self.wait_started.pop(ticket[1], None)
+            self.wait_classes.pop(ticket[1], None)
+            self.wait_priorities.pop(ticket[1], None)
 
     @asynccontextmanager
     async def execution_slot(self, user_id, admission=None, *, already_refunded=None):
@@ -999,7 +1016,7 @@ def _reported_usage(usage):
 
 
 @asynccontextmanager
-async def _quota_metered(client, path, payload, max_tokens):
+async def _quota_metered(client, path, payload, max_tokens, *, work_class="chat", priority=0):
     """Reserve before inference; settle what the caller records in meter["used"].
 
     The caller sets used=0 for a model-server error and the reported usage on
@@ -1024,6 +1041,7 @@ async def _quota_metered(client, path, payload, max_tokens):
             1,
             240,
             principal.accounts.settings.model_queue_seconds,
+            work_class=work_class, priority=priority,
         )
     except TimeoutError as error:
         raise AccountError(
@@ -1066,10 +1084,12 @@ async def _quota_metered(client, path, payload, max_tokens):
 
 
 @asynccontextmanager
-async def _metered(client, path, payload, max_tokens):
+async def _metered(client, path, payload, max_tokens, *, work_class="chat", priority=None):
     from .admin_model_calls import observe
+    if priority is None:
+        priority = payload.get("priority", 0)
     async with observe(payload):
-        async with _quota_metered(client, path, payload, max_tokens) as meter:
+        async with _quota_metered(client, path, payload, max_tokens, work_class=work_class, priority=priority) as meter:
             yield meter
 
 

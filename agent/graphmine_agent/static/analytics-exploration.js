@@ -217,7 +217,7 @@ window.GraphMineExploration = ({state, api, W, node, scope, database, applySelec
     if (current.result && (!state.resultView?.view_spec || state.resultViewPending)) return;
     if (saved?.overlay_file_id) {
       const ctx = context;
-      void database()?.restoreOverlay(saved, () => context === ctx && state.epoch === epoch && key(scope()) === key(current)).catch(() => { /* The source-attribute panel owns its recovery message. */ });
+      void database()?.restoreOverlay({...saved, scope: clone(current)}, () => context === ctx && state.epoch === epoch && W.stringify(scope()) === W.stringify(current)).catch(() => { /* The source-attribute panel owns its recovery message. */ });
     }
     if (!cy || hidden) return;
     applying = true;

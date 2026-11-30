@@ -68,6 +68,23 @@ def source_records(source, monkeypatch, two=False):
     return tx
 
 
+def test_filter_and_annotation_reuse_native_answers_and_send_batch_priority(workspace, source, monkeypatch, native_engine):
+    path = driver_path(source); a, b = path.nodes; edge = path.relationships[0]
+    read_transaction(monkeypatch, [Record({'r': a, 'e': edge, 'b': b, '__gm_filter_0_0': 'Ada', '__gm_input_0_0': 'Ada'})])
+    monkeypatch.setattr('graphmine_agent.database_queries.execute_query', execute_query)
+    query = QUERY.replace('WHERE r.name IS NOT NULL', "WHERE r.name IS NOT NULL AND llm('qwen', 'Keep {{r.name}} {keep BOOLEAN}')")
+    with provider() as (url, calls):
+        workspace.runtime.settings = replace(workspace.runtime.settings, semantic_mode='live', semantic_cache_enabled=True,
+                                             llm_base_url=url, llm_model='fixture-model', llm_priority_enabled=True)
+        for reuse, expected_calls in [(True, 2), (True, 2), (False, 4)]:
+            response = workspace.client.post('/api/database-sources/demo/queries', json={'statement': query, 'call_limit': 2, 'reuse_answers': reuse})
+            assert response.status_code == 201, response.text
+            result = response.json()
+            assert result['filter_summary']['kept'] == 1 and result['edge_count'] == 1 and result['vertex_count'] == 2
+            assert len(calls) == expected_calls
+            assert all(call['body']['priority'] == 5 for call in calls)
+
+
 def test_captured_rows_keep_real_graph_identity_and_detect_conflicting_inputs(source, monkeypatch):
     path = driver_path(source); a,b = path.nodes; e = path.relationships[0]
     record = {'r':a, 'e':e, 'b':b, '__gm_input_0_0':'Ada'}

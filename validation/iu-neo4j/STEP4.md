@@ -28,8 +28,8 @@ feature was exercised against IU.
 `step4-connection.json` records a successful driver connectivity check and
 `RETURN 1 AS connected` through GraphMine's connection and query functions:
 
-- Route: `10.2.147.169 dev wg-iu src 10.66.0.8`.
-- Endpoint: `bolt://10.2.147.169:7689`, direct scheme, `auth=None`.
+- Route: `PRIVATE_ENDPOINT dev wg-iu src PRIVATE_ENDPOINT`.
+- Endpoint: `bolt://PRIVATE_ENDPOINT:7689`, direct scheme, `auth=None`.
 - Result: one row, `connected=1`, using `session.execute_read`.
 - No SSH command, remote configuration change or database write.
 

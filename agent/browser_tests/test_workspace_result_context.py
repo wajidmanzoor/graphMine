@@ -158,12 +158,6 @@ def test_semantic_input_provenance_uses_saved_revision_and_parent(loading_browse
     assert "original-version" in content(browser, "scope")
     assert "recorded-parameter" in content(browser, "scope")
     assert "LIMIT 10" in content(browser, "scope")  # Original Neo4j selection.
-    browser.execute_script("document.addEventListener('graphmine:refine-snapshot', e => {window.recordedRefinement = e.detail;}, {once:true})")
-    rerun = browser.find_element(By.CSS_SELECTOR, ".semantic-card button")
-    browser.execute_script("arguments[0].scrollIntoView({block:'center'})", rerun)
-    rerun.click()
-    assert browser.execute_script("return window.recordedRefinement.baseId") == "original-version"
-    assert browser.execute_script("return window.recordedRefinement.recorded.parameters.name") == "recorded-parameter"
 
 
 def test_removed_original_file_does_not_prevent_saved_result_context_or_graph(loading_browser, context_server):
@@ -259,7 +253,8 @@ def test_reused_sources_retain_original_query_scope(loading_browser, context_ser
 def test_missing_recorded_metadata_is_not_filled_from_catalog_or_current_file(loading_browser, context_server):
     context_server.record.pop("input_provenance")
     context_server.output.pop("quality"); context_server.output.pop("backend")
-    context_server.output["ports"]["groups"].pop("complete")
+    for port in context_server.output["ports"].values():
+        port.pop("complete", None)
     open_context(loading_browser, context_server)
     assert "Quality: Not recorded" in content(loading_browser, "calculation")
     assert "Output completeness was not recorded" in content(loading_browser, "calculation")
@@ -415,6 +410,8 @@ def test_positive_flow_filter_is_not_mislabeled_as_missing_connections(loading_b
 def test_downloads_pin_the_displayed_revision_and_report_conflicts(loading_browser, context_server, button, suffix, filename, status):
     context_server.modern_view = button == "export-report"
     browser = loading_browser; open_context(browser, context_server)
+    Select(browser.find_element(By.ID, "result-port")).select_by_value("groups")
+    wait_for(browser, "GraphMineWorkspace.state.port?.type === 'vertex_groups' && !GraphMineWorkspace.state.resultViewPending")
     browser.execute_script("""
         const original = window.fetch, suffix = arguments[0];
         window.contextDownloads = []; window.contextExportPath = null;

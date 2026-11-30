@@ -36,15 +36,21 @@ SSH. From the checkout, build into a new directory when changing patches:
 git submodule update --init third_party/tento
 uv venv --python /usr/bin/python3 .venv-semantic
 deploy/tento/build.sh --python "$PWD/.venv-semantic/bin/python" \
-  --build-dir "$PWD/build/tento-gm1" --install
+  --build-dir "$PWD/build/tento-gm2" --install
 uv pip install --python .venv-semantic/bin/python \
-  --find-links build/tento-gm1/wheels -e 'agent[semantic]'
+  --find-links build/tento-gm2/wheels -e 'agent[semantic]'
 .venv-semantic/bin/python deploy/tento/smoke.py
 ```
 
-The extra requires `graphmine-tento==0.1.0+62e124217e2c.gm1` from the local wheel
+The extra requires `graphmine-tento==0.1.0+62e124217e2c.gm2` from the local wheel
 directory. It does not depend on the public `ladybug` distribution. Do not install
 both into one environment. Ordinary application startup needs no native import.
+
+The second reviewed patch adds `priority: 5` only when the supervisor enables
+priority scheduling for its own vLLM endpoint. Other providers receive no
+priority extension. The admission socket checks this field alongside the strict
+schema and token controls. Install this wheel before enabling the updated query
+workspace; older wheel manifests fail the existing compatibility check.
 
 The builder verifies the unchanged pin and patch hashes, exports the tracked
 source into `<build-dir>/source`, applies the patches, and builds its

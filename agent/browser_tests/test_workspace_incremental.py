@@ -44,7 +44,7 @@ def test_new_reasoning_preserves_other_turn_dom_focus_and_expanded_details(loadi
     """)
     event(server, "reasoning.delta", "second", stage="planning", text="Additional live detail")
     browser.execute_script("window.dispatchEvent(new Event('online'))")
-    wait_for(browser, "GraphMineWorkspace.state.events.length===7 && document.querySelector('#activity-list [data-turn=\"second\"] [data-live]')")
+    wait_for(browser, "GraphMineWorkspace.state.events.length===7 && [...document.querySelectorAll('#activity-list [data-turn=\"second\"] .activity-model-call')].some(call => call.textContent.includes('Additional live detail'))")
     assert browser.execute_script("""return originalUser===document.querySelector('#messages .user[data-turn="first"]')
       && originalAnswer===document.querySelector('#messages .assistant[data-turn="first"]')
       && originalActivity===document.querySelector('#activity-list [data-turn="first"]')

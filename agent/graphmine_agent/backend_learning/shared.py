@@ -113,6 +113,9 @@ def validate(model, *, serving=True):
         raise ValueError("Invalid normalization values")
     if not finite(model['training']['failure_penalty']) or model['training']['failure_penalty'] <= 1:
         raise ValueError('Invalid failure penalty')
+    memory_weight = model['training'].get('memory_weight', 0.)
+    if not finite(memory_weight) or not 0 <= memory_weight <= 1:
+        raise ValueError('Invalid memory reward weight')
     for ranges in model.get('controls', {}).values():
         for bounds in ranges:
             if (not all(finite(bounds.get(k)) and bounds[k] > 0 for k in ('slowest_seconds', 'fastest_seconds'))
@@ -179,7 +182,29 @@ def split_graphs(cases, fraction=.2, seed=1729):
             [c for c in cases if c["context"]["graph_features"]["snapshot_fingerprint"] in held])
 
 
-def paired_cases(rows, *, failure_penalty=10.):
+def memory_pressure(row):
+    """Measured peak allocation relative to available memory before the run.
+
+    Missing telemetry remains unknown. It must never reward an unmeasured
+    backend as if it used zero memory.
+    """
+    peak, hardware = row.get("peak_memory") or {}, row.get("hardware") or {}
+    rss, free = peak.get("process_rss_bytes"), hardware.get("free_ram_bytes")
+    if not finite(rss) or rss < 0 or not finite(free) or free <= 0:
+        return None
+    fractions = [rss / free]
+    backend = row.get("chosen_backend") or row.get("requested_backend")
+    candidate = next((c for c in row.get("candidates", []) if c.get("id") == backend), {})
+    if candidate.get("device") == "gpu":
+        gpu = next((g for g in hardware.get("gpus", []) if g.get("index") == hardware.get("leased_gpu_index")), {})
+        used, available = peak.get("gpu_bytes"), gpu.get("free_memory_bytes")
+        if not finite(used) or used < 0 or not finite(available) or available <= 0:
+            return None
+        fractions.append(used / available)
+    return max(fractions)
+
+
+def paired_cases(rows, *, failure_penalty=10., memory_weight=0.):
     """Keep full timings; penalize failure above the slowest completed choice.
 
     Missing counterfactual measurements are excluded, never imputed as wins.
@@ -187,6 +212,8 @@ def paired_cases(rows, *, failure_penalty=10.):
     """
     if not finite(failure_penalty) or failure_penalty <= 1:
         raise ValueError("Failure penalty must exceed one")
+    if not finite(memory_weight) or not 0 <= memory_weight <= 1:
+        raise ValueError("Memory weight must be between zero and one")
     groups = defaultdict(list)
     for row in rows:
         if row.get("source") == "benchmark" and row.get("comparison_id") and row.get("is_evaluation") is False:
@@ -231,8 +258,21 @@ def paired_cases(rows, *, failure_penalty=10.):
                    for b, rs in measurements.items()}
         seconds = {b: float(np.mean(values)) for b, values in timings.items()}
         best = min(seconds.values())
+        pressure = {b: [memory_pressure(r) for r in rs if r['outcome'] == 'completed'] for b, rs in measurements.items()}
+        if memory_weight and any(p is None for values in pressure.values() for p in values):
+            excluded['memory_unavailable'] += 1
+            continue
+        # Keep physical runtimes for reports; only the training cost changes.
+        adjusted = {b: seconds[b] * (1 + memory_weight * (float(np.mean(values)) if values and all(v is not None for v in values) else 0)) for b, values in pressure.items()}
+        if memory_weight:
+            worst = max(adjusted.values())
+            for b, rs in measurements.items():
+                if any(r['outcome'] != 'completed' for r in rs):
+                    adjusted[b] = max(adjusted[b], worst * failure_penalty)
+        oracle_cost = min(adjusted.values())
         cases.append(dict(comparison_id=comparison, context=context, eligible_backends=eligible,
-            costs={b: seconds[b] / best for b in eligible}, seconds=seconds, timings=timings,
+            costs={b: adjusted[b] / oracle_cost for b in eligible}, seconds=seconds, timings=timings,
+            memory_pressure=pressure, memory_weight=memory_weight,
             outcomes={b: [r["outcome"] for r in measurements[b]] for b in eligible},
             observed_seconds={b: [r.get('runtime_seconds') for r in measurements[b]] for b in eligible},
             load_regime=regime, oracle_seconds=best,
@@ -261,7 +301,7 @@ def empirical_controls(cases):
 
 
 def train(cases, cards, implementation, *, feedback=(), architecture="shared_nn", seed=1729,
-          epochs=400, learning_rate=.003, ipw_clip=20., failure_penalty=10.):
+          epochs=400, learning_rate=.003, ipw_clip=20., failure_penalty=10., memory_weight=0.):
     if architecture not in {"shared_nn", "shared_linear"} or not cases:
         raise ValueError("Invalid shared training request")
     if not any(len(c["eligible_backends"]) > 1 for c in cases):
@@ -295,10 +335,13 @@ def train(cases, cards, implementation, *, feedback=(), architecture="shared_nn"
               and finite(r.get("cost_scale_seconds")) and r["cost_scale_seconds"] > 0
               and (r["outcome"] != "completed" or finite(r.get("runtime_seconds")) and r["runtime_seconds"] > 0)]
     if online:
+        if memory_weight:
+            online = [r for r in online if r['outcome'] != 'completed' or memory_pressure(r) is not None]
+    if online:
         ox = matrix(online, model)
         omask = np.asarray([[b in r["eligible_backends"] for b in backend_ids] for r in online])
         chosen = np.asarray([backend_ids.index(r["chosen_backend"]) for r in online])
-        ocost = np.asarray([r["runtime_seconds"] / r["cost_scale_seconds"] if r["outcome"] == "completed"
+        ocost = np.asarray([r["runtime_seconds"] / r["cost_scale_seconds"] * (1 + memory_weight * (memory_pressure(r) or 0)) if r["outcome"] == "completed"
                             else max(failure_penalty, r.get("failure_cost", failure_penalty)) for r in online])
         importance = np.asarray([min(ipw_clip, 1 / r["selection_probability"]) for r in online])
     moment, variance = ({k: np.zeros_like(v) for k, v in weights.items()} for _ in range(2))
@@ -328,7 +371,7 @@ def train(cases, cards, implementation, *, feedback=(), architecture="shared_nn"
             losses.append(loss)
     model.update(weights={k: v.tolist() for k, v in weights.items()}, training=dict(
         paired_cases=len(cases), feedback_rows=len(online), epochs=epochs, seed=seed,
-        ipw_clip=ipw_clip, failure_penalty=failure_penalty, losses=losses,
+        ipw_clip=ipw_clip, failure_penalty=failure_penalty, memory_weight=memory_weight, losses=losses,
         graphs=sorted({r["graph_features"]["snapshot_fingerprint"] for r in rows}),
         data_sha256=digest(cases)))
     validate(model, serving=False)

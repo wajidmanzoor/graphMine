@@ -24,7 +24,7 @@ def driver(monkeypatch):
     calls = []
     class Driver:
         def __init__(self, uri, **options):
-            assert uri == "bolt://10.2.147.169:7689" and options["auth"] is None
+            assert uri == "bolt://192.0.2.10:7689" and options["auth"] is None
         def __enter__(self): return self
         def __exit__(self, *_): pass
         @contextmanager

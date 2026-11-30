@@ -40,6 +40,18 @@ def test_independent_configuration_is_valid(config):
     controller.validate_config(config)
 
 
+def test_renamed_development_branch_keeps_existing_service_role(config):
+    config["environments"]["devlopment"]["branch"] = "development"
+    controller.validate_config(config)
+
+
+@pytest.mark.parametrize("role", ["production", "testing"])
+def test_development_alias_cannot_replace_release_branch(config, role):
+    config["environments"][role]["branch"] = "development"
+    with pytest.raises(ValueError, match="branch"):
+        controller.validate_config(config)
+
+
 @pytest.mark.parametrize("field", ["GRAPHMINE_AGENT_DATA_ROOT", "GRAPHMINE_BACKUP_DIR", "GRAPHMINE_CAPTURE_ROOT"])
 def test_testing_cannot_write_any_production_store(config, field):
     roles = config["environments"]

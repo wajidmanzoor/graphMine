@@ -18,7 +18,7 @@ fi
 admin_model_values="$(python3 "${repo_dir}/deploy/admin-model-settings.py")"
 while IFS='=' read -r setting_name setting_value; do
   case "${setting_name}" in
-    GRAPHMINE_LLM_SLEEP_MODE|GRAPHMINE_LLM_MAX_NUM_SEQS) export "${setting_name}=${setting_value}" ;;
+    GRAPHMINE_LLM_SLEEP_MODE|GRAPHMINE_LLM_MAX_NUM_SEQS|GRAPHMINE_LLM_PRIORITY_ENABLED) export "${setting_name}=${setting_value}" ;;
   esac
 done <<< "${admin_model_values}"
 
@@ -32,6 +32,13 @@ gpu_memory_utilization="${GRAPHMINE_LLM_GPU_MEMORY_UTILIZATION:-0.88}"
 host="${GRAPHMINE_LLM_HOST:-127.0.0.1}"
 sleep_mode="${GRAPHMINE_LLM_SLEEP_MODE:-1}"
 sleep_level="${GRAPHMINE_LLM_SLEEP_LEVEL:-1}"
+priority_enabled="${GRAPHMINE_LLM_PRIORITY_ENABLED:-0}"
+scheduling_args=()
+case "${priority_enabled}" in
+  1|true|True) scheduling_args=(--scheduling-policy priority) ;;
+  0|false|False) ;;
+  *) echo "GRAPHMINE_LLM_PRIORITY_ENABLED must be 0 or 1." >&2; exit 1 ;;
+esac
 if [[ "${sleep_mode}" != 0 && "${sleep_mode}" != 1 ]]; then
   echo "GRAPHMINE_LLM_SLEEP_MODE must be 0 or 1." >&2
   exit 1
@@ -63,7 +70,7 @@ if [[ -n "${GRAPHMINE_LLM_REVISION:-}" ]]; then
   revision_args=(--revision "${GRAPHMINE_LLM_REVISION}" --tokenizer-revision "${GRAPHMINE_LLM_REVISION}")
 fi
 adapter_args=()
-if [[ -n "${GRAPHMINE_LLM_PLANNER_MODEL:-}${GRAPHMINE_LLM_ANALYST_MODEL:-}" ]]; then
+if [[ -n "${GRAPHMINE_LLM_ROUTER_MODEL:-}${GRAPHMINE_LLM_PLANNER_MODEL:-}${GRAPHMINE_LLM_ANALYST_MODEL:-}" ]]; then
   : "${GRAPHMINE_LLM_PLANNER_MODEL:?Set the planner adapter alias}"
   : "${GRAPHMINE_LLM_ANALYST_MODEL:?Set the analyst adapter alias}"
   : "${GRAPHMINE_LLM_PLANNER_ADAPTER_PATH:?Set the trained planner adapter path}"
@@ -78,8 +85,10 @@ import struct
 from pathlib import Path
 
 aliases = []
-for stage in ("PLANNER", "ANALYST"):
+for stage in ("ROUTER", "PLANNER", "ANALYST"):
     prefix = "GRAPHMINE_LLM_" + stage
+    if stage == "ROUTER" and not os.environ.get(prefix + "_MODEL"):
+        continue
     aliases.append(os.environ[prefix + "_MODEL"])
     directory = Path(os.environ[prefix + "_ADAPTER_PATH"])
     config = json.loads((directory / "adapter_config.json").read_text())
@@ -98,15 +107,18 @@ for stage in ("PLANNER", "ANALYST"):
         tensors = [name for name in names if name != "__metadata__"]
         if not tensors or any(not name.startswith("base_model.model.model.language_model.layers.") for name in tensors):
             raise SystemExit("Export text-only Qwen adapters with graphmine_agent.learning.serving_adapter before serving the conditional-generation wrapper.")
-if len(set(aliases)) != 2:
-    raise SystemExit("Planner and analyst aliases must differ")
+if len(set(aliases)) != len(aliases) or os.environ.get("GRAPHMINE_LLM_MODEL", "Qwen/Qwen3.8-27B-FP8") in aliases:
+    raise SystemExit("Role adapter aliases must differ from each other and the base model")
 PY
+  lora_modules=("${GRAPHMINE_LLM_PLANNER_MODEL}=${GRAPHMINE_LLM_PLANNER_ADAPTER_PATH}" "${GRAPHMINE_LLM_ANALYST_MODEL}=${GRAPHMINE_LLM_ANALYST_ADAPTER_PATH}")
+  if [[ -n "${GRAPHMINE_LLM_ROUTER_MODEL:-}" ]]; then
+    lora_modules+=("${GRAPHMINE_LLM_ROUTER_MODEL}=${GRAPHMINE_LLM_ROUTER_ADAPTER_PATH}")
+  fi
   adapter_args=(
     --enable-lora
     --lora-modules
-    "${GRAPHMINE_LLM_PLANNER_MODEL}=${GRAPHMINE_LLM_PLANNER_ADAPTER_PATH}"
-    "${GRAPHMINE_LLM_ANALYST_MODEL}=${GRAPHMINE_LLM_ANALYST_ADAPTER_PATH}"
-    --max-loras 2 --max-cpu-loras 2 --max-lora-rank 16 --lora-dtype bfloat16
+    "${lora_modules[@]}"
+    --max-loras "${#lora_modules[@]}" --max-cpu-loras "${#lora_modules[@]}" --max-lora-rank 16 --lora-dtype bfloat16
   )
 fi
 
@@ -143,5 +155,6 @@ exec "${vllm_executable}" serve "${model}" \
   --language-model-only \
   --enable-prefix-caching \
   "${revision_args[@]}" \
+  "${scheduling_args[@]}" \
   "${sleep_args[@]}" \
   "${adapter_args[@]}"
