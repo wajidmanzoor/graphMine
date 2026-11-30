@@ -671,7 +671,7 @@
     "count": {
       "spec": {
         "schema_version": "1.0.0",
-        "rules_version": "2026-11-18.3",
+        "rules_version": "2026-11-30.1",
         "profile": "scalar",
         "view": "metric",
         "title": "Count",
@@ -806,7 +806,7 @@
           "port": "count",
           "input_fingerprint": "509bc751db7e3f286e598d8b40b8be9cbf5f9dd21d4110e0b1c9502402eebce4",
           "result_fingerprint": "5876baad4a79ac5208696b0b8d061833eaf78188223065f343ede29b21334756",
-          "recorded_rules_version": "2026-11-18.3"
+          "recorded_rules_version": "2026-11-30.1"
         },
         "notes": [],
         "renderer": "cytoscape",

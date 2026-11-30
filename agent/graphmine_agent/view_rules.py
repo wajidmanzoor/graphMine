@@ -7,7 +7,7 @@ import json
 
 from .models import ViewSpec
 
-RULES_VERSION = "2026-11-18.3"
+RULES_VERSION = "2026-11-30.1"
 COLORS = ("#0072b2", "#d55e00", "#009e73", "#cc79a7", "#e69f00", "#56b4e9", "#7465a8", "#76722e")
 
 

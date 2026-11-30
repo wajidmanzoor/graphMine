@@ -67,7 +67,8 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     const added = state.resultView.expanded_count || 0;
     const computed = $("graph-layout").value === "computed" && state.port?.type === "vertex_positions";
     const positionNote = computed ? `Computed coordinates${state.port.value[0]?.coordinates?.length === 3 ? " (XY projection of 3D)" : ""}; display scale is uniform.` : "Layout positions are for display only.";
-    $("preview-scope").textContent = `${visible.length} vertices · ${edges.length} connections${added ? ` (${added} added by expanding)` : ""}. ${positionNote}`;
+    const sourceCount = state.resultView.projection ? edges.reduce((total, edge) => total + (edge.data("original").source_relationship_count || 1), 0) : null;
+    $("preview-scope").textContent = `${visible.length} vertices · ${edges.length} connections${sourceCount !== null ? ` (${sourceCount} source relationships)` : ""}${added ? ` (${added} added by expanding)` : ""}. ${positionNote}`;
     summary.textContent = `${visible.length} visible`;
     empty.hidden = visible.length > 0 || !state.resultView.graph_available || $("network").hidden;
     if (!empty.hidden) {
@@ -190,10 +191,17 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
   }
   function tooltipFor(element, event = null) {
     clearTimeout(hoverTimer); tooltip.replaceChildren(); const record = element.data("original"), isNode = element.isNode();
-    tooltip.append(node("strong", {}, isNode ? element.data("fullLabel") || element.data("label") : `${label(record.source)} → ${label(record.target)}`));
+    tooltip.append(node("strong", {}, isNode ? element.data("fullLabel") || element.data("label") : S.edgeLabel(record, Boolean(state.graph.graph?.directed || state.flowRows), label)));
     const dl = node("dl");
     for (const meta of fieldsFor(isNode ? "node" : "edge").filter(p => p.group === "Result fields" || ["degree", "vertex_type"].includes(p.field)).slice(0, 10)) { const value = S.field(record, meta.field); if (value !== null && value !== undefined) dl.append(node("dt", {}, meta.label), node("dd", {}, String(value))); }
-    tooltip.append(dl, node("code", {}, String(record.id))); button("copy-entity-id", "Copy ID", async () => { await navigator.clipboard.writeText(W.stringify(record.id)); }, tooltip); button("close-entity-details", "Close", () => { tooltip.hidden = true; }, tooltip);
+    tooltip.append(dl, node("code", {}, String(record.id)));
+    if (!isNode && record.source_relationships) {
+      const details = node("details");
+      details.append(node("summary", {}, `${record.source_relationship_count} source relationships`), node("pre", {}, W.stringify(record.source_relationships, true)));
+      if (record.source_relationships_truncated) details.append(node("p", {}, "Showing the first source records. Export the report to inspect all records in inputs.json."));
+      tooltip.append(details);
+    }
+    button("copy-entity-id", "Copy ID", async () => { await navigator.clipboard.writeText(W.stringify(record.id)); }, tooltip); button("close-entity-details", "Close", () => { tooltip.hidden = true; }, tooltip);
     const bounds = $("network").getBoundingClientRect(), position = isNode ? element.renderedPosition() : {x: bounds.width / 2, y: bounds.height / 2};
     const x = event?.clientX ?? bounds.left + position.x, y = event?.clientY ?? bounds.top + position.y;
     tooltip.style.left = `${Math.min(innerWidth - 330, Math.max(8, x + 24))}px`; tooltip.style.top = `${Math.min(innerHeight - 280, Math.max(8, y + 20))}px`; tooltip.hidden = false;
@@ -500,7 +508,8 @@ window.GraphMineVisualization = ({state, api, W, node, notice, renderGraph, rend
     const vertices = new Map(view.vertices.map(v => [W.idKey(v.id), v])), edges = new Map(view.edges.map(e => [W.idKey(e.id), e]));
     for (const v of response.vertices) if (!vertices.has(W.idKey(v.id))) vertices.set(W.idKey(v.id), {...v, view: {...v.view, display_name: v.view?.display_name || v.label || v.attributes?.name || String(v.id), vertex_type: v.view?.vertex_type || v.type || v.attributes?.type || "Entity", result: false, role: "context", expanded: true}});
     for (const e of response.edges) if (!edges.has(W.idKey(e.id))) edges.set(W.idKey(e.id), {...e, view: {edge_role: "context", result: false}});
-    return {...view, vertices: [...vertices.values()], edges: [...edges.values()], vertex_count: vertices.size, edge_count: edges.size};
+    const projection = view.projection ? {...view.projection, connection_count: edges.size, source_relationship_count: [...edges.values()].reduce((total, edge) => total + edge.source_relationship_count, 0)} : null;
+    return {...view, ...(projection ? {projection} : {}), vertices: [...vertices.values()], edges: [...edges.values()], vertex_count: vertices.size, edge_count: edges.size};
   }
   function rememberContext(response) {
     const context = state.viewContext || {vertices: [], edges: []};

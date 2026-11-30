@@ -7,6 +7,17 @@ const context = vm.createContext({window: {}, TextEncoder, TextDecoder});
 for (const name of ['analytics-wire.js', 'analytics-view-style.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../../graphmine_agent/static', name), 'utf8'), context);
 const S = context.window.GraphMineViewStyle, W = context.window.AnalyticsWire;
 
+test('connection labels and arrowheads follow the displayed graph direction', () => {
+  const edge = {id: 'ab', source: 'A', target: 'B'};
+  assert.equal(S.edgeLabel(edge, false), 'A — B');
+  assert.equal(S.edgeLabel(edge, true), 'A → B');
+  for (const directed of [false, true]) {
+    assert.equal(S.stylesheet(directed).find(s => s.selector === 'edge').style['target-arrow-shape'], directed ? 'triangle' : 'none');
+    const source = {graph: {directed}, vertices: [{id: 'A'}, {id: 'B'}], edges: [edge, {...edge, id: 'parallel', weight: 5}]};
+    assert.equal(S.renderData(W, source, {}).elements.length, 4); // No global endpoint merging.
+  }
+});
+
 test('score ramps stay finite with extreme values and distinguish negative, zero, positive', () => {
   assert.equal(S.fraction(0, -1e308, 1e308), .5);
   const source = {vertices: [-1, 0, 1].map((v, i) => ({id: i, view: {score: v, display_name: 'Entity ' + i}})), edges: []};

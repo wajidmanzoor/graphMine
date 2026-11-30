@@ -1135,7 +1135,7 @@
     "bicliques": {
       "spec": {
         "schema_version": "1.0.0",
-        "rules_version": "2026-11-18.3",
+        "rules_version": "2026-11-30.1",
         "profile": "bipartite",
         "view": "graph",
         "title": "Returned biclique",
@@ -1301,7 +1301,7 @@
           "port": "bicliques",
           "input_fingerprint": "4bfa527f7698db12edd3ec1da97256dab92228c0e3cd9cdd25dd9bcca05f6695",
           "result_fingerprint": "d5f9bf485d670e7cc634b9de8cd5f8492bc67adac11438c2a131254fda3cb25a",
-          "recorded_rules_version": "2026-11-18.3"
+          "recorded_rules_version": "2026-11-30.1"
         },
         "notes": [],
         "renderer": "cytoscape",

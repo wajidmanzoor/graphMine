@@ -78,6 +78,8 @@ def graph_facts(graph):
     denominator = n * (n - 1) / (1 if directed else 2)
     return {
         "vertices": n, "edges": m, "directed": directed,
+        **({"projection": graph["projection"]["kind"],
+            "source_relationship_count": graph["projection"]["source_relationship_count"]} if graph.get("projection") else {}),
         "density": len(unique) / denominator if m <= GRAPH_BUDGET and denominator else (0 if n < 2 else None),
         "density_definition": "distinct non-loop connections / possible connections",
         "parallel_edges": len(set(pairs)) < len(pairs),

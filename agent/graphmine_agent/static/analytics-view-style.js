@@ -4,6 +4,7 @@ window.GraphMineViewStyle = (() => {
   const token = (name, fallback) => typeof getComputedStyle === "function" ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback : fallback;
   const palette = () => Array.from({length: 8}, (_, i) => token(`--graph-category-${i + 1}`, ["#0072b2", "#d55e00", "#009e73", "#cc79a7", "#e69f00", "#56b4e9", "#7465a8", "#76722e"][i]));
   const finite = value => typeof value === "number" && Number.isFinite(value);
+  const edgeLabel = (edge, directed, label = String) => `${label(edge.source)} ${directed ? "→" : "—"} ${label(edge.target)}`;
   const field = (record, path) => {
     if (!path) return null;
     if (Object.hasOwn(record?.view || {}, path)) return record.view[path];
@@ -125,5 +126,5 @@ window.GraphMineViewStyle = (() => {
   }
   function webGLAvailable() { if (graphics !== undefined) return graphics; try { const canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2"); graphics = Boolean(gl); gl?.getExtension("WEBGL_lose_context")?.loseContext(); } catch { graphics = false; } return graphics; }
   function canWebGL(graph) { return webGLAvailable() && (graph.edges || []).every(e => !e.view?.cut && !["derived", "context"].includes(e.view?.edge_role)); }
-  return {palette, field, fraction, categories, renderData, stylesheet, screenSizes, fitAndClamp, fit: fitAndClamp, passes, webGLAvailable, canWebGL};
+  return {palette, field, fraction, categories, edgeLabel, renderData, stylesheet, screenSizes, fitAndClamp, fit: fitAndClamp, passes, webGLAvailable, canWebGL};
 })();

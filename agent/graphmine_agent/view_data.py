@@ -123,6 +123,11 @@ def display_positions(vertices, layout="force", groups=None):
 
 def enrich_view(view, saved, port_name, original, focused=None, *, provenance=None, cached_profile=None):
     """Never mutate saved inputs, native outputs, IDs, or witness membership."""
+    from .clique_projection import project
+    original = project(original, saved.get("problem"))
+    focused = project(focused, saved.get("problem"))
+    if focused and focused.get("projection") and not view.get("context"):
+        view["projection"] = focused["projection"]
     port = saved["ports"][port_name]
     rows, total = rows_for(port)
     facts = copy.deepcopy(cached_profile) if cached_profile else profile_result(saved.get("problem"), port, original, focused)
@@ -249,6 +254,8 @@ def saved_view_manifest(service, record, step, saved):
     original = input_graph(service, record, step)
     provenance = {"workflow_id": record["id"], "revision": record["revision"], "step": step,
                   "input_fingerprint": fingerprint(original), "result_fingerprint": fingerprint(result)}
+    from .clique_projection import project
+    original = project(original, result.get("problem"))
     views = {}
     for name, port in result["ports"].items():
         index = default_index(port, None)

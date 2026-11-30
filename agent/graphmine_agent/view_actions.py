@@ -68,6 +68,12 @@ def restore_context(service, workflow_id, step, port, body):
     found_vertices = [v for v in graph["vertices"] if _key(v["id"]) in vertices]
     if len(found_vertices) != len(vertices) or len(found_edges) != len(edges):
         raise AnalyticsError("Saved context refers to records outside this input snapshot.", "invalid_view")
+    from .clique_projection import project, pair
+    projected = project(graph, saved.get("problem"))
+    if projected is not graph:
+        pairs = {pair(edge) for edge in found_edges}
+        found_edges = [edge for edge in projected["edges"] if pair(edge) in pairs]
+        graph = projected
     return {"vertices": context_vertices(graph, found_vertices), "edges": found_edges,
             "provenance": {"kind": "saved_input_context", "changes_result": False}}
 
@@ -79,7 +85,11 @@ def merge_context(view, context):
         vertices.setdefault(_key(vertex["id"]), {**vertex, "view": {"display_name": vertex.get("label", str(vertex["id"])), "role": "context", "result": False}})
     for edge in context["edges"]:
         edges.setdefault(_key(edge["id"]), {**edge, "view": {"edge_role": "context", "result": False}})
-    return {**view, "vertices": list(vertices.values()), "edges": list(edges.values()), "exploration_context": context["provenance"]}
+    result = {**view, "vertices": list(vertices.values()), "edges": list(edges.values()), "exploration_context": context["provenance"]}
+    if view.get("projection"):
+        from .clique_projection import metadata
+        result.update(vertex_count=len(vertices), edge_count=len(edges), projection=metadata(result["edges"]))
+    return result
 
 
 class SelectionRequest(ViewRequest):
@@ -143,6 +153,8 @@ def expand(service, workflow_id, step, port, body):
     _, saved, graph = snapshot(service, workflow_id, step, port, body)
     require_input_namespace(saved, port)
     require_graph(graph)
+    from .clique_projection import project
+    graph = project(graph, saved.get("problem"))
     seeds, visible = {_key(v) for v in body.vertices}, {_key(v) for v in body.visible}
     available = {_key(v["id"]): v for v in graph["vertices"]}
     if not seeds <= available.keys():
@@ -170,6 +182,8 @@ def shortest_connection(service, workflow_id, step, port, body):
     _, saved, graph = snapshot(service, workflow_id, step, port, body)
     require_input_namespace(saved, port)
     require_graph(graph)
+    from .clique_projection import project
+    graph = project(graph, saved.get("problem"))
     vertices = {_key(v["id"]): v for v in graph["vertices"]}
     source, target = _key(body.source), _key(body.target)
     if source not in vertices or target not in vertices:

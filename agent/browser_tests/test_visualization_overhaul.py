@@ -20,6 +20,7 @@ from test_analytics_workspace import ROOT, authored_model_transport, browser, br
 sys.path.insert(0, str(ROOT / "agent/tests"))
 from test_view_overhaul import CASES, GOLDENS, Service
 from graphmine_agent.result_views import result_view
+from test_clique_projection import reciprocal_clique
 
 
 @pytest.fixture(scope="module")
@@ -158,3 +159,40 @@ def test_view_styles_selection_exports_and_named_restore(browser, tmp_path):
     wait.until(lambda d: d.execute_script("return GraphMineWorkspace?.state.cy?.nodes().length===3 && !GraphMineWorkspace.state.resultViewPending"))
     assert browser.execute_script("return GraphMineWorkspace.state.viewContext.vertices.length") == 2
     capture(browser, "expanded-context-restored.png")
+
+
+def test_clique_projection_and_relationship_inspection_in_workspace(browser, tmp_path):
+    upload(browser, tmp_path, graph=reciprocal_clique())
+    manual(browser)
+    Select(browser.find_element(By.ID, "problem-select")).select_by_value("maximal-cliques")
+    browser.find_element(By.ID, "use-problem").click()
+    done(browser)
+    wait = WebDriverWait(browser, 20)
+    wait.until(lambda d: d.execute_script("return !GraphMineWorkspace.state.resultViewPending && GraphMineWorkspace.state.cy?.nodes().length===7"))
+    assert browser.execute_script("return GraphMineWorkspace.state.cy.edges().length") == 21
+    assert "21 connections (42 source relationships)" in browser.find_element(By.ID, "preview-scope").text
+    assert browser.execute_script("return GraphMineWorkspace.state.cy.edges().every(e=>e.style('target-arrow-shape')==='none')")
+    browser.execute_script("GraphMineWorkspace.state.cy.edges()[0].emit('mouseover')")
+    tip = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".view-tooltip")))
+    assert tip.find_element(By.TAG_NAME, "strong").text == "A — B"
+    tip.find_element(By.TAG_NAME, "summary").click()
+    records = json.loads(tip.find_element(By.TAG_NAME, "pre").text)
+    assert [r["id"] for r in records] == ["0-1", "1-0"]
+    assert all(r["attributes"]["note"] == "source record" for r in records)
+    capture(browser, "clique-21-connections.png")
+    browser.find_element(By.ID, "close-entity-details").click()
+
+    # A directed multigraph in another problem must still show both records.
+    directed = {"graph": {"id": "directed-parallels", "directed": True, "allows_self_loops": False, "allows_parallel_edges": True}, "vertices": [{"id": 0, "label": "A"}, {"id": 1, "label": "B"}],
+                "edges": [{"id": "first", "source": 0, "target": 1}, {"id": "second", "source": 0, "target": 1, "weight": 5}]}
+    upload(browser, tmp_path, graph=directed)
+    manual(browser)
+    Select(browser.find_element(By.ID, "problem-select")).select_by_value("degree-centrality")
+    browser.find_element(By.ID, "use-problem").click()
+    done(browser)
+    wait.until(lambda d: d.execute_script("return !GraphMineWorkspace.state.resultViewPending && GraphMineWorkspace.state.cy?.nodes().length===2"))
+    assert browser.execute_script("return GraphMineWorkspace.state.cy.edges().length") == 2
+    assert browser.execute_script("return GraphMineWorkspace.state.cy.edges().every(e=>e.style('target-arrow-shape')==='triangle')")
+    browser.execute_script("GraphMineWorkspace.state.cy.edges()[0].emit('mouseover')")
+    tip = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".view-tooltip")))
+    assert tip.find_element(By.TAG_NAME, "strong").text == "A → B"

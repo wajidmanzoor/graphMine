@@ -379,6 +379,8 @@ def _edge_witness(graph, rows, *, maximize=False):
 
 def focus_graph(graph, result, port_name, index=None):
     """Return a full witness graph and presentation note before UI truncation."""
+    from .clique_projection import project
+    graph = project(graph, result.get("problem"))
     spec = profile(result.get("problem"))
     kind = spec["kind"]
     ports = result.get("ports", {})
@@ -636,6 +638,9 @@ def focus_graph(graph, result, port_name, index=None):
         ]
     kept = [v for v in graph["vertices"] if _key(v["id"]) in vertex_keys]
     focused = {"graph": copy.deepcopy(graph["graph"]), "vertices": kept, "edges": edges}
+    if graph.get("projection"):
+        from .clique_projection import metadata
+        focused["projection"] = metadata(edges)
     return focused, note, [v["id"] for v in kept], [e["id"] for e in edges]
 
 
@@ -658,7 +663,8 @@ def result_view(
     if port not in saved.get("ports", {}):
         raise RecordNotFound("No such output port")
     index = default_index(saved["ports"][port], index)
-    original = input_graph(service, record, step)
+    from .clique_projection import project
+    original = project(input_graph(service, record, step), saved.get("problem"))
     focused, note, selected, selected_edges = focus_graph(original, saved, port, index)
     from .view_data import enrich_view
     frozen_spec = cached_profile = None
@@ -709,6 +715,7 @@ def result_view(
             "vertex_count": len(original["vertices"]),
             "edge_count": len(original["edges"]),
             "directed": original["graph"].get("directed", False),
+            **({"source_relationship_count": original["projection"]["source_relationship_count"]} if original.get("projection") else {}),
         },
         "item_count": len(view_items(saved["ports"][port])),
         "complete": saved["ports"][port].get("complete", False),
@@ -784,6 +791,7 @@ def result_view(
         metadata["flow_rows_truncated"] = len(flows) > edge_limit
     return present({
         **metadata,
+        **({"projection": graph["projection"]} if graph.get("projection") else {}),
         "graph": graph["graph"],
         "graph_available": True,
         "vertices": vertices,

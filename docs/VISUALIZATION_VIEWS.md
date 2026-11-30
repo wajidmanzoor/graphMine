@@ -1,6 +1,27 @@
 Saved calculation views
 ======================
 
+Undirected `maximal-cliques`, `maximum-clique` and `k-cliques` views use the
+`simple-undirected-clique-v1` projection: one unweighted connection per unordered
+vertex pair, with self-loops removed, matching solver normalization. Seven clique
+members therefore have 21 connections even if the source contains 42 reciprocal
+relationship records. Counts, density and degree describe that projection;
+source relationship counts are reported separately. Undirected labels use
+`A — B`; directed graphs retain `A → B` and arrowheads.
+
+The first relationship ID identifies each connection. Its inspector shows the
+source records, including their IDs, types, weights and attributes (up to 32 per
+connection, with explicit truncation). Complete records remain in the immutable
+saved input and exported report's `inputs.json`. Context expansion, shortest-hop
+exploration and old saved context identities use the same clique projection.
+Creating an input from a selection still copies the original relationships.
+Other problem views and directed graphs keep their original edge semantics.
+Old view sidecars retain their hashes and recorded rule version; current rules
+recompute projection statistics when the saved version is older.
+
+The [collection format](RESULT_COLLECTIONS.md) describes canonical group ports
+and the compatibility representation for older saved results.
+
 Results open with a deterministic view of the retained calculation. The 82
 problem contracts map to 25 presentation profiles. Normal and Expert are the
 only calculation modes; visualization actions do not add another mode or change

@@ -566,7 +566,7 @@
     "vertices": {
       "spec": {
         "schema_version": "1.0.0",
-        "rules_version": "2026-11-18.3",
+        "rules_version": "2026-11-30.1",
         "profile": "subgraph",
         "view": "graph",
         "title": "Returned subgraph",
@@ -723,7 +723,7 @@
           "port": "vertices",
           "input_fingerprint": "46d813323b82c457756e2de82ea6cc9bf5ff040cebf95299ada2af71fd951a02",
           "result_fingerprint": "7338ef147f3cafc0fe175f8c114fa1f29f0252fc00f243fede69961af349f9d6",
-          "recorded_rules_version": "2026-11-18.3"
+          "recorded_rules_version": "2026-11-30.1"
         },
         "notes": [
           "The returned vertices cover most of the saved input."

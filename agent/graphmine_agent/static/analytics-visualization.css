@@ -44,6 +44,7 @@
 .view-tooltip { position:fixed; z-index:50; max-width:320px; max-height:260px; overflow:auto; background:var(--graph-paper); color:var(--graph-ink); border:1px solid var(--line); box-shadow:0 4px 24px #0003; border-radius:8px; padding:12px; font-size:13px; }
 .view-tooltip dl { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; margin:8px 0; }
 .view-tooltip dd { margin:0; overflow-wrap:anywhere; }
+.view-tooltip pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 .view-minimap { position:absolute; bottom:90px; right:24px; width:150px; height:100px; border:1px solid var(--line); border-radius:6px; background:var(--graph-paper); z-index:3; }
 .view-accessible { margin-top:10px; }
 .view-accessible ul { max-height:220px; overflow:auto; padding-left:22px; }

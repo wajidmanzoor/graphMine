@@ -146,7 +146,7 @@
     "vertices": {
       "spec": {
         "schema_version": "1.0.0",
-        "rules_version": "2026-11-18.3",
+        "rules_version": "2026-11-30.1",
         "profile": "subgraph",
         "view": "graph",
         "title": "Returned subgraph",
@@ -302,7 +302,7 @@
           "port": "vertices",
           "input_fingerprint": "9d275e7124ef4bca90df25b60ed1e36047cc6fc23936cc7839c820ab1e53db86",
           "result_fingerprint": "57a9efe9f08fa2466463a531406fca94cfc684f243b2976ce315d284c412a3fc",
-          "recorded_rules_version": "2026-11-18.3"
+          "recorded_rules_version": "2026-11-30.1"
         },
         "notes": [],
         "renderer": "cytoscape",
