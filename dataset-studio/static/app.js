@@ -94,7 +94,7 @@ const S = {
   examples: [], byId: new Map(),
   facetSel: {}, facetShowAll: {}, facetFilter: {},
   query: "", parsed: { terms: [], filters: [] },
-  sort: store.get("sort", "file"), showDeleted: store.get("showDeleted", false),
+  sort: store.get("sort", "feedback"), showLegacy: false, showDeleted: store.get("showDeleted", false),
   // "conv": one list entry per conversation (all stages of one case); "rows": one entry per training row
   mode: store.get("mode", "conv") === "rows" ? "rows" : "conv",
   selected: new Set(), currentId: null,
@@ -301,8 +301,12 @@ const currentConv = () => S.convs.get(S.convKey);
 const filtersActive = () => !!S.query.trim() || Object.values(S.facetSel).some((s) => s?.size);
 
 // ------------------------------------------------------------------ facets & search
-const FEEDBACK_ORDER = ["correction", "low rating", "rating", "feedback", "note", "no feedback"];
-const FEEDBACK_LABEL = { correction: "Correction", rating: "Rating", feedback: "Feedback", note: "Note" };
+const FEEDBACK_ORDER = ["correction", "wrong analysis", "low quality", "failure tag", "feedback", "note", "no feedback"];
+const FEEDBACK_LABEL = { correction: "Correction", rating: "Answer quality", feedback: "Feedback", note: "Note" };
+const FAILURE_TAGS = ["misunderstood_question", "wrong_problem", "wrong_parameters", "bad_explanation", "query_or_graph_wrong", "too_slow", "other"];
+const failureTags = e => [...new Set((e.capture?.feedback || []).flatMap(f => f.failure_tags || []))];
+const skippedTop = e => (e.capture?.calculation_choices || []).some(c => c.chosen && c.chose_top_ranked === false);
+const feedbackPriority = e => Math.min(...feedbackValues(e.capture?.feedback).map(v => FEEDBACK_ORDER.indexOf(v)));
 const FACETS = [
   { key: "adapter", label: "Model", get: (e) => [e.adapter], fmt: (v) => (v === "planner" ? "Planner" : v === "analyst" ? "Analyst" : v) },
   { key: "split", label: "Split", get: (e) => [e.split] },
@@ -324,12 +328,18 @@ const FACETS = [
   // Only rows captured in GraphMine have one, so other datasets hide this facet.
   { key: "feedback", label: "User feedback", get: (e) => (e.capture ? feedbackValues(e.capture.feedback) : []), order: FEEDBACK_ORDER },
 ];
+// Separate facets keep diagnostic tags and calculation choices easy to combine.
+FACETS.push(
+  {key: "failure_tag", label: "Failure tag", get: failureTags, order: FAILURE_TAGS, fmt: v => v.replace(/_/g, " ")},
+  {key: "right_analysis", label: "Right analysis?", get: e => (e.capture?.feedback || []).some(f => f.right_analysis === false) ? ["false"] : [], fmt: () => "No"},
+  {key: "calculation_choice", label: "Calculation choice", get: e => skippedTop(e) ? ["user skipped top card"] : []},
+);
 const FACET_BY_KEY = Object.fromEntries(FACETS.map((f) => [f.key, f]));
 const FIELD_ALIASES = {
   op: "problem", problem: "problem", topic: "topic", family: "family", impl: "backend", backend: "backend", implementation: "backend",
   stage: "schema", schema: "schema", split: "split", model: "adapter", adapter: "adapter", review: "review",
   label: "labels", labels: "labels", status: "outcome", outcome: "outcome", lineage: "lineage", source: "lineage",
-  kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
+  feedback: "feedback", failure_tag: "failure_tag", right_analysis: "right_analysis", calculation_choice: "calculation_choice", kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
 };
 
 function parseQuery(q) {
@@ -434,6 +444,7 @@ function sortExamples(list) {
   const idx = new Map(S.examples.map((e, i) => [e.id, i]));
   const sev = { error: 2, warning: 1, "": 0 };
   const cmp = {
+    feedback: (a, b) => feedbackPriority(a) - feedbackPriority(b) || idx.get(a.id) - idx.get(b.id),
     file: (a, b) => idx.get(a.id) - idx.get(b.id),
     question: (a, b) => a._q.localeCompare(b._q) || STAGES.indexOf(a.schema) - STAGES.indexOf(b.schema),
     problem: (a, b) => (a.tags.problem_id || "").localeCompare(b.tags.problem_id || ""),
@@ -529,6 +540,14 @@ function rowHtml(e) {
   if (e.tags.problem_id) pills.push(`<span class="tag-pill${e.manual_tags.problem_id ? " manual" : ""}" title="Problem">${esc(e.tags.problem_id)}</span>`);
   if (e.tags.backend) pills.push(`<span class="tag-pill${e.manual_tags.backend ? " manual" : ""}" title="Implementation">⚙ ${esc(e.tags.backend)}</span>`);
   for (const l of e.labels.slice(0, 3)) pills.push(`<span class="label-chip ro">${esc(l)}</span>`);
+  if (e.capture) {
+    const feedback = e.capture.feedback || [];
+    for (const right of new Set(feedback.map(f => f.right_analysis).filter(v => v != null)))
+      pills.push(`<span class="chip">Right analysis: ${right ? "Yes" : "No"}</span>`);
+    for (const quality of new Set(feedback.map(f => f.answer_quality ?? f.rating).filter(v => v != null)))
+      pills.push(`<span class="chip">Answer quality: ${esc(quality)}/5</span>`);
+    for (const tag of failureTags(e)) pills.push(`<span class="chip">${esc(tag)}</span>`);
+  }
   return `<div class="row${cur ? " current" : ""}${e.deleted ? " deleted" : ""}" data-id="${esc(e.id)}">
     <input type="checkbox" data-sel="${esc(e.id)}"${S.selected.has(e.id) ? " checked" : ""} aria-label="Select">
     <div>
@@ -603,7 +622,7 @@ function renderList(keepScroll = true) {
   const target = keepScroll ? Math.max(S.rendered, PAGE) : PAGE;
   S.rendered = Math.min(items.length, target);
   if (!S.examples.length) {
-    list.innerHTML = `<div class="empty-list">This dataset has no conversations yet.<br><button class="btn primary small" data-empty-add>＋ Add conversation</button></div>`;
+    list.innerHTML = `<div class="empty-list">This dataset has no visible conversations yet.${isAdmin() && S.showLegacy ? '<br><button class="btn primary small" data-empty-add>＋ Add conversation</button>' : '<p>Your GraphMine captures appear here automatically when available.</p>'}</div>`;
   } else if (!items.length) {
     list.innerHTML = `<div class="empty-list">No ${conv ? "conversations" : "examples"} match.<br><button class="link-btn" id="empty-clear">Clear filters and search</button></div>`;
   } else {
@@ -656,6 +675,8 @@ function renderStatus() {
     `<span title="${esc(S.meta.strict_schema_error || "")}">Schema check: <b>${S.meta.strict_schema ? "strict (agent schemas)" : "agent unavailable; training export blocked"}</b></span>`,
     `<span>${changes ? `<b>${changes}</b> pending change${changes > 1 ? "s" : ""} (saved; written on export)` : "No changes"}</span>`,
   ].join('<span class="sep">|</span>');
+  const counts = Object.fromEntries(FAILURE_TAGS.map(tag => [tag, ex.filter(e => failureTags(e).includes(tag)).length]));
+  if (ex.some(e => e.capture)) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Rows by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")}</span>`);
   const pill = $("#changes-count");
   pill.hidden = !changes;
   pill.textContent = changes;
@@ -672,8 +693,7 @@ function renderDetail() {
   const e = current();
   if (!e && !S.examples.length) {
     host.innerHTML = `<div class="empty-detail"><div class="empty-art" aria-hidden="true"></div>
-      <p>This dataset is empty.</p><p class="muted">Add a conversation: the question, then each Qwen step in chat order.</p>
-      <p><button class="btn primary" data-empty-add>＋ Add conversation</button></p></div>`;
+      <p>No visible conversations.</p>${isAdmin() && S.showLegacy ? '<p><button class="btn primary" data-empty-add>＋ Add conversation</button></p>' : '<p>Your GraphMine captures appear here automatically when available.</p>'}</div>`;
     return;
   }
   if (!e) {
@@ -829,7 +849,7 @@ function conversationHtml(e) {
 
   return `
     ${issuesHtml(e.issues)}
-    ${evidenceHtml(e)}${tagCardHtml(e)}
+    ${evidenceHtml(e)}${rowFeedbackHtml(e)}${tagCardHtml(e)}
     <div class="card"><div class="card-head">Conversation
         <span class="muted" style="font-weight:400">${e.turns.length ? `${e.turns.length} earlier turn${e.turns.length > 1 ? "s" : ""} (context, not trained; other steps share them, so edit them in the conversation view)` : "single turn"}</span></div>
       <div class="card-body thread">
@@ -851,7 +871,39 @@ function conversationHtml(e) {
 // ------------------------------------------------------------------ GraphMine conversations
 function feedbackValues(items) {
   if (!items?.length) return ["no feedback"];
-  return [...new Set(items.map((f) => (f.category === "rating" && f.rating <= 2 ? "low rating" : f.category || "feedback")))];
+  const values = new Set();
+  for (const f of items) {
+    const quality = f.answer_quality ?? f.rating;
+    if (f.category === "correction" || f.expected_behavior) values.add("correction");
+    if (f.right_analysis === false) values.add("wrong analysis");
+    if (quality != null && quality <= 2) values.add("low quality");
+    if (f.failure_tags?.length) values.add("failure tag");
+    values.add(f.category === "note" && f.right_analysis == null && quality == null && !f.failure_tags?.length ? "note" : "feedback");
+  }
+  return [...values];
+}
+function feedbackHtml(items) {
+  return (items || []).map(f => {
+    const quality = f.answer_quality ?? f.rating;
+    return `<li class="feedback-item"><span class="chip">${esc(FEEDBACK_LABEL[f.category] || "Feedback")}</span>
+      <span>Right analysis: ${f.right_analysis == null ? "Unknown" : f.right_analysis ? "Yes" : "No"}</span>
+      ${quality != null ? `<span class="chip">Answer quality: ${esc(quality)} / 5</span>` : ""}
+      ${(f.failure_tags || []).map(tag => `<span class="chip">${esc(tag)}</span>`).join("")}
+      ${f.right_analysis === false && !f.failure_tags?.includes("wrong_problem") ? '<span class="muted">Suggested tag: wrong_problem (not selected)</span>' : ""}
+      ${f.what_went_wrong ? `<span>${esc(f.what_went_wrong)}</span>` : ""}
+      ${f.expected_behavior ? `<div class="expected"><b>Expected:</b> ${esc(f.expected_behavior)}</div>` : ""}</li>`;
+  }).join("");
+}
+function choiceHtml(cap) {
+  const choices = (cap?.calculation_choices || []).map(c => `<div class="capture-choice"><b>Calculations shown · ${esc(c.mode)}</b>
+    <ol>${(c.shown || []).map(card => `<li value="${Number(card.rank)}">${esc(card.problem)} (${esc(card.card_id)})${card.score_if_available != null ? ` · score ${esc(card.score_if_available)}` : ""}${c.chosen?.card_id === card.card_id ? " · chosen" : ""}</li>`).join("")}</ol>
+    <p>${c.chosen ? `Chosen: #${esc(c.chosen.rank)} ${esc(c.chosen.problem)}${c.chose_top_ranked === false ? " · user skipped top card" : ""}` : "No choice recorded"}${c.edited_parameters ? " · parameters edited" : ""}</p></div>`).join("");
+  const approvals = (cap?.plan_approvals || []).map(p => `<details><summary>Expert plan approval${p.proposed_plan_hash && p.proposed_plan_hash !== p.approved_plan_hash ? " · plan edited" : ""}</summary><p>Proposed: <code>${esc(p.proposed_plan_hash || "Unknown")}</code></p><p>Approved: <code>${esc(p.approved_plan_hash)}</code></p></details>`).join("");
+  return choices + approvals;
+}
+function rowFeedbackHtml(e) {
+  if (!e.capture) return "";
+  return `<div class="capture-review"><ul class="feedback-list">${feedbackHtml(e.capture.feedback)}</ul>${choiceHtml(e.capture)}</div>`;
 }
 // What the person asked, saw and said in GraphMine; the steps below are the model's part.
 function captureCardHtml(c) {
@@ -860,11 +912,7 @@ function captureCardHtml(c) {
   const recorded = cap.workflow?.problems || cap.workflow?.operations || [];
   const ops = recorded.join(" → ");
   const facts = (cap.answer?.facts || []).map((f) => `<li>${esc(f.statement || f.text || f.id)}</li>`).join("");
-  const feedback = (cap.feedback || []).map((f) => `<li class="feedback-item">
-      <span class="chip">${esc(FEEDBACK_LABEL[f.category] || f.category || "Feedback")}</span>
-      ${f.rating ? `<span class="stars" title="${f.rating} of 5">${"★".repeat(f.rating)}${"☆".repeat(5 - f.rating)}</span>` : ""}
-      <span>${esc(f.what_went_wrong)}</span>
-      ${f.expected_behavior ? `<div class="expected"><b>Expected:</b> ${esc(f.expected_behavior)}</div>` : ""}</li>`).join("");
+  const feedback = feedbackHtml(cap.feedback);
   return `<div class="card capture"><div class="card-head">From GraphMine <span class="muted" style="font-weight:400">· asked ${esc(asked)}${cap.conversation_deleted ? " · the conversation was later deleted in GraphMine" : ""}</span></div>
     <div class="card-body">
       <div class="replay-line">${cap.dataset?.name ? `<span class="tag-pill" title="Data the question ran on">⌗ ${esc(cap.dataset.name)}</span>` : ""}
@@ -901,7 +949,7 @@ function renderConvDetail(host) {
           <button class="icon-btn" data-act="prev" title="Previous conversation (k)">↑</button>
           <button class="icon-btn" data-act="next" title="Next conversation (j)">↓</button>
           ${captured ? "" : `<button class="btn small" data-act="duplicate" title="Copy every step into a new conversation, keeping their model context (c)">Duplicate</button>
-          <button class="btn small" data-act="add-to-conv" title="Add missing steps or follow-up messages">+ Add steps</button>`}
+          ${isAdmin() && S.showLegacy ? '<button class="btn small" data-act="add-to-conv" title="Add missing steps or follow-up messages">+ Add steps</button>' : ""}`}
           ${removeBtn}
         </div>
       </div>
@@ -1051,7 +1099,7 @@ function stepHtml(e, n) {
         <span class="tag-pill" title="Expected outcome">${esc(e._outcome.replace(/_/g, " "))}</span>
         <span class="spacer"></span>${issueBadge(e)}${reviewMini(e)}</div>
       ${issuesHtml(shownIssues)}
-      ${body}${foot}
+      ${rowFeedbackHtml(e)}${body}${foot}
     </div></div>`;
 }
 
@@ -1180,6 +1228,7 @@ function derivedClarification(output) {
   return output?.explanation || "";
 }
 function nextStepHtml(c, plan, runDivider) {
+  if (!isAdmin() || !S.showLegacy) return "";
   if (c.live.some((e) => e.capture)) {
     const end = { waiting_reply: "GraphMine asked the person for more information here; their reply, if any, is the next question.",
       refused: "GraphMine could not compute this request, so the question ends with this step." }[c.progress];
@@ -1982,7 +2031,7 @@ function renderCoverage() {
 async function renderChanges() {
   const host = $("#changes-view");
   try {
-    const { changes } = await api("/api/changes");
+    const { changes } = await api(`/api/changes?show_legacy=${S.showLegacy ? 1 : 0}`);
     host.innerHTML = `<div class="cov-head"><h1>Changes</h1><span class="muted">${plural(changes.length, "changed example")} · saved in the workspace journal, written out on export</span>
       <span style="flex:1"></span><button class="btn primary" id="changes-export">Export new version</button></div>
       ${changes.length ? `<div class="cov-section"><table class="plain"><thead><tr><th>When</th><th>By</th><th>Change</th><th>Stage</th><th>Split</th><th>Question</th><th>Fields</th><th></th></tr></thead><tbody>
@@ -2113,6 +2162,7 @@ const newFollowup = () => ({ msg: "", check: "", route: "", plan: "", answer: ""
 const engineOn = () => !!S.meta?.engine?.available;
 
 function openAdd(c = null) {
+  if (!isAdmin() || !S.showLegacy) return toast("Legacy authoring is available to admins with Show legacy steps enabled.", true);
   if (S.editing && !confirm("Discard unsaved edits?")) return;
   S.editing = null;
   const live = c ? convSteps(c).filter((e) => !e.deleted) : [];
@@ -2413,6 +2463,9 @@ async function deleteDataset() {
 // ------------------------------------------------------------------ account: menu, password, users (admins)
 const isAdmin = () => S.me?.role === "admin";
 function renderAccount() {
+  $("#import-analytics-btn").hidden = !isAdmin();
+  $("#legacy-toggle-label").hidden = !isAdmin();
+  $("#add-btn").hidden = !isAdmin() || !S.showLegacy;
   $("#account-name").textContent = S.me ? S.me.username : "";
   $("#account-who").innerHTML = S.me ? `Signed in as <b>${esc(S.me.username)}</b> · ${esc(S.me.role)}` : "";
   $("#account-users").hidden = !isAdmin();
@@ -2446,7 +2499,7 @@ async function openUsers() {
     if (!$("#users-dialog").open) $("#users-dialog").showModal();
   } catch (err) { fail(err); }
 }
-function datasetChecks(prefix, selected) {
+function datasetChecks(prefix, selected, legacy = []) {
   const groups = new Map();
   for (const d of usersData.datasets) {
     const g = d.group || (d.layout === "studio" ? "Created in the studio" : "Other datasets");
@@ -2454,7 +2507,7 @@ function datasetChecks(prefix, selected) {
     groups.get(g).push(d);
   }
   return `<div class="ds-checks">${[...groups].map(([g, items]) => `<fieldset><legend>${esc(g)}</legend>${items.map((d) =>
-    `<label class="check"><input type="checkbox" data-${prefix}-ds="${esc(d.key)}"${selected.includes(d.key) ? " checked" : ""}> ${esc(d.name)}${d.created_by ? ` <span class="muted">· by ${esc(d.created_by)}</span>` : ""}</label>`).join("")}</fieldset>`).join("")}</div>`;
+    `<label class="check"><input type="checkbox" data-${prefix}-ds="${esc(d.key)}"${selected.includes(d.key) ? " checked" : ""}> ${esc(d.name)}${d.created_by ? ` <span class="muted">· by ${esc(d.created_by)}</span>` : ""}</label>${prefix === "u" ? `<label class="check"><input type="checkbox" data-u-legacy="${esc(d.key)}"${legacy.includes(d.key) ? " checked" : ""}> Allow legacy steps in ${esc(d.name)}</label>` : ""}`).join("")}</fieldset>`).join("")}</div>`;
 }
 function renderUsers() {
   const name = (key) => usersData.datasets.find((d) => d.key === key)?.name || key;
@@ -2465,7 +2518,7 @@ function renderUsers() {
     return `<tr data-user="${esc(u.username)}">
       <td><b>${esc(u.username)}</b>${self ? ' <span class="muted">(you)</span>' : ""}${u.disabled ? ' <span class="chip kind-deleted">disabled</span>' : ""}</td>
       <td><select data-uact="role"${self ? " disabled" : ""}>${["user", "admin"].map((r) => `<option${r === u.role ? " selected" : ""}>${r}</option>`).join("")}</select></td>
-      <td class="u-access">${access}${u.role === "admin" ? "" : `<details class="u-edit"><summary>Change access</summary>${datasetChecks("u", u.datasets)}
+      <td class="u-access">${access}${u.role === "admin" ? "" : `<details class="u-edit"><summary>Change access</summary>${datasetChecks("u", u.datasets, u.legacy_datasets || [])}
         <button type="button" class="btn small" data-uact="save-access">Save access</button></details>`}</td>
       <td class="muted">${u.last_login ? esc(new Date(u.last_login).toLocaleString()) : "never"}</td>
       <td><div class="u-actions"><button type="button" class="link-btn" data-uact="password">Reset password</button>
@@ -2502,7 +2555,8 @@ async function usersAction(ev) {
   if (act === "role") return call("/api/users/update", { username, role: ev.target.value }, `${username} is now ${ev.target.value === "admin" ? "an admin" : "a user"}`);
   if (act === "save-access") {
     const datasets = $$("[data-u-ds]:checked", row).map((c) => c.dataset.uDs);
-    return call("/api/users/update", { username, datasets }, `Access updated for ${username}`);
+    const legacy_datasets = $$("[data-u-legacy]:checked", row).map(c => c.dataset.uLegacy);
+    return call("/api/users/update", { username, datasets, legacy_datasets }, `Access updated for ${username}`);
   }
   if (act === "password") {
     const password = prompt(`New password for ${username} (at least 8 characters):`);
@@ -2612,6 +2666,11 @@ function bind() {
     if (ev.target.closest("[data-new-dataset]")) openNewDataset();
   });
   $$(".views button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+  $("#legacy-toggle").addEventListener("change", async event => {
+    S.showLegacy = event.target.checked;
+    S.meta = await api(`/api/meta?show_legacy=${S.showLegacy ? 1 : 0}`);
+    resetForDataset(); renderAccount(); if (S.dataset) await loadExamples();
+  });
   $("#add-btn").addEventListener("click", () => openAdd());
   $("#export-btn").addEventListener("click", openExport);
   $("#import-analytics-btn").addEventListener("click", () => $("#import-analytics-file").click());
@@ -2622,8 +2681,11 @@ function bind() {
       if (!window.AnalyticsWire) throw new Error("Start Studio with the current GraphMine repository to preserve exact identifiers");
       if (file.size > 4 * 1024 * 1024) throw new Error("Studio exchange files must be at most 4 MiB");
       const result = await api("/api/import-analytics", {content: await file.text()});
+      if (result.already_captured && result.dataset_key !== S.dataset?.key) {
+        await api("/api/open", {key: result.dataset_key}); resetForDataset();
+      }
       await loadExamples(); select(result.example.id, {rowView: true, scroll: true});
-      toast(result.reused ? "This workflow is already imported" : "Workflow imported. Review its evidence before export.");
+      toast(result.already_captured ? "already in your captures dataset" : result.reused ? "This workflow is already imported" : "Workflow imported. Review its evidence before export.");
     } catch (error) { fail(error); } finally { event.target.value = ""; }
   });
   $("#theme-btn").addEventListener("click", toggleTheme);
@@ -3072,8 +3134,9 @@ function resetForDataset() {
 }
 
 async function loadExamples() {
-  const d = await api("/api/examples");
+  const d = await api(`/api/examples?show_legacy=${S.showLegacy ? 1 : 0}`);
   S.dataset = d.dataset;
+  $("#sort-select").value = S.sort;
   S.examples = d.examples.map(prepare);
   S.byId = new Map(S.examples.map((e) => [e.id, e]));
   S.conversations = d.conversations || {};

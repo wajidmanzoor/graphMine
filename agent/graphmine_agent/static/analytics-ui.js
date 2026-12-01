@@ -1864,6 +1864,24 @@
   window.GraphMineProjects({state, api, W, node, runAction, notice, renderFiles, previewActive});
   templates = window.GraphMineTemplates({state, api, W, node, runAction, notice, card, parameterControl, parametersFrom, onCreated: async record => { state.record = record; loadEditor(); setMode("expert"); clearResults(); renderWorkflow(); await loadSaved(); go("chat"); }});
   setMode("normal"); renderOutput();
+  const studioDownload = node("button", {id: "legacy-studio-export", type: "button", class: "quiet", hidden: true}, "Download for Dataset Studio");
+  $("conversation-export").after(studioDownload);
+  const showStudioDownload = enabled => {
+    studioDownload.hidden = window.GraphMineAccount?.user?.role !== "admin" || !enabled;
+  };
+  window.addEventListener("graphmine:studio-export-setting", event => showStudioDownload(event.detail));
+  studioDownload.addEventListener("click", () => runAction(async () => {
+    if (window.GraphMineAccount?.user?.role !== "admin") return;
+    const record = state.record;
+    if (!record) throw new Error("Open a previously reviewed workflow to download its legacy exchange.");
+    const examples = await api(`/api/sessions/${record.session_id}/analytics/examples`);
+    const review = examples.find(row => row.status === "approved" && row.provenance.workflow_id === record.id && row.provenance.expected_revision === record.revision);
+    if (!review) throw new Error("This workflow has no approved legacy review. Its conversation syncs to Studio automatically.");
+    const bundle = await api(`/api/workflows/${record.id}/studio-export?example_id=${encodeURIComponent(review.id)}&expected_revision=${record.revision}`);
+    const url = URL.createObjectURL(new Blob([W.stringify(bundle)], {type: "application/json"}));
+    const link = node("a", {href: url, download: `graphmine-${record.id}-studio.json`});
+    document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }));
   window.addEventListener("storage", event => {
     if (event.key === "graphmine-backend-changed") runAction(async () => {
       databaseWorkspace?.close();
@@ -1872,6 +1890,7 @@
     });
   });
   (window.GraphMineAccount?.ready || Promise.resolve(false)).then(enabled => {
+    showStudioDownload(read("graphmine.legacyStudioExport") === "true");
     // Signed-in accounts use this server; there is no connection to configure.
     if (enabled) { state.base = ""; state.token = ""; $("connection-button").hidden = true; }
     runAction(connect);

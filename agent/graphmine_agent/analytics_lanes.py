@@ -42,7 +42,7 @@ class AnalyticsLanes(Clarifications):
         if context and context["problems"] != choice["problems"]:
             context = None
         return {**choice, "question": saved["question"], "parameters": deepcopy(body.parameters),
-                "clarification": context}
+                "clarification": context, "shown_options": saved.get("options", [])}
 
     async def _offer_options(self, body, inputs, cards, problems, values, alias, entities, context):
         profiles = self._profiles(inputs)

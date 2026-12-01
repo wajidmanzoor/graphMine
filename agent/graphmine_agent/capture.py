@@ -404,6 +404,9 @@ class TrainingCapture:
                 {
                     "revision": revision,
                     "sha256": hashlib.sha256(raw).hexdigest(),
+                    "result_sha256": hashlib.sha256(json.dumps(
+                        saved, default=_json_value, sort_keys=True, ensure_ascii=False,
+                        separators=(",", ":"), allow_nan=False).encode()).hexdigest(),
                     "size_bytes": len(raw),
                     "path": str(path.relative_to(self._owner_root(owner))),
                 },

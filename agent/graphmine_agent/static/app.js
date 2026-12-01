@@ -14,6 +14,8 @@
     reasoningRefresh: 0,
   };
 
+  const feedbackFields = window.GraphMineFeedback("feedback");
+
   const domainGlyphs = ["◇", "⌁", "✣", "⌾", "◎", "▦", "◈", "⌬", "↝"];
 
   function headers(json = true) {
@@ -173,21 +175,18 @@
   function openFeedback(target = {}) {
     state.feedbackTarget = {turn_id:target.turn_id || null, job_id:target.job_id || null, result_id:target.result_id || null};
     if (!Object.values(state.feedbackTarget).some(Boolean)) state.feedbackTarget.turn_id = state.lastTurnId;
-    $("#feedback-form").reset();
+    $("#feedback-form").reset(); feedbackFields.reset();
     $("#feedback-target").textContent = target.result_id ? "Reviewing this saved result. Your note and the full conversation are stored without calling the model." : "Reviewing this turn. Your note and the full conversation are stored without calling the model.";
     $("#feedback-dialog").showModal(); $("#feedback-note").focus();
   }
 
   async function saveFeedback(event) {
     event.preventDefault(); if (!state.session) return;
-    const category = $("#feedback-kind").value;
-    const expected = $("#feedback-expected").value.trim() || null;
-    const rating = $("#feedback-rating").value ? Number($("#feedback-rating").value) : null;
-    if (category === "rating" && !rating) { toast("Choose a rating from 1 to 5.", true); return; }
-    if (category === "correction" && !expected) { toast("Add the corrected answer in Expected answer.", true); return; }
+    let values;
+    try { values = feedbackFields.read(); } catch (error) { toast(error.message, true); return; }
     $("#save-feedback").disabled = true;
     try {
-      await api(`/api/sessions/${state.session.id}/feedback`, {method:"POST", body:JSON.stringify({...state.feedbackTarget, category, rating, what_went_wrong:$("#feedback-note").value.trim(), expected_behavior:expected})});
+      await api(`/api/sessions/${state.session.id}/feedback`, {method:"POST", body:JSON.stringify({...state.feedbackTarget, ...values})});
       state.feedbackCount++; renderFeedbackCount(); $("#feedback-dialog").close(); toast("Feedback saved with the conversation. No model call was made.");
     } catch (error) { toast(error.message, true); }
     finally { $("#save-feedback").disabled = false; }

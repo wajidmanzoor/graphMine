@@ -54,6 +54,7 @@
   <script src="/analytics-workspace-tools.js" defer></script>
   <script src="/analytics-data-source.js" defer></script>
   <script src="/analytics-shell.js" defer></script>
+  <script src="/feedback-fields.js" defer></script>
   <script src="/analytics-commands.js" defer></script>
   <script src="/analytics-result-views.js" defer></script>
   <script src="/analytics-view-style.js" defer></script>
@@ -190,10 +191,7 @@
   <dialog id="conversation-feedback-dialog" aria-labelledby="conversation-feedback-heading"><form id="conversation-feedback-form">
     <div class="section-heading"><h2 id="conversation-feedback-heading">Leave feedback</h2><button id="close-conversation-feedback" type="button" class="quiet">Close</button></div>
     <p id="conversation-feedback-target" class="muted"></p>
-    <label>Type<select id="conversation-feedback-kind"><option value="feedback">Something could be better</option><option value="correction">Corrected answer</option><option value="rating">Rating</option><option value="note">Research note</option></select></label>
-    <label>Your note<textarea id="conversation-feedback-note" rows="3" maxlength="20000" required placeholder="What worked, or what could be better?"></textarea></label>
-    <label>Expected answer<textarea id="conversation-feedback-expected" rows="3" maxlength="20000" placeholder="A correction or the answer you expected (optional)"></textarea></label>
-    <label>Rating<select id="conversation-feedback-rating"><option value="">Not rated</option><option value="1">1 — Not useful</option><option value="2">2 — Needs major changes</option><option value="3">3 — Partly useful</option><option value="4">4 — Useful with small changes</option><option value="5">5 — Useful and correct</option></select></label>
+    <div id="conversation-feedback-fields"></div>
     <p class="muted">Saved locally for review. Feedback does not call the model or train it automatically.</p>
     <button id="save-conversation-feedback" type="submit" class="primary">Save feedback</button>
   </form></dialog>

@@ -34,7 +34,49 @@ STAGE_SCHEMAS = {"route": "AnalyticsRoute", "plan": "AnalyticsPlan", "answer": "
 # Planning stages run on the planner model; the answer is the analyst's.
 ADAPTERS = {"route": "planner", "plan": "planner", "answer": "analyst"}
 STAGE_ORDER = ("route", "plan", "answer")
-FEEDBACK_FIELDS = ("id", "category", "rating", "what_went_wrong", "expected_behavior", "source", "created_at")
+FEEDBACK_FIELDS = ("id", "category", "rating", "right_analysis", "answer_quality", "failure_tags",
+                   "what_went_wrong", "expected_behavior", "source", "created_at")
+REVIEW_VERSION = 2
+
+
+def feedback_values(items):
+    values = set()
+    for item in items or []:
+        quality = item.get("answer_quality") if item.get("answer_quality") is not None else item.get("rating")
+        if item.get("category") == "correction" or item.get("expected_behavior"):
+            values.add("correction")
+        if item.get("right_analysis") is False:
+            values.add("wrong analysis")
+        if isinstance(quality, int) and 1 <= quality <= 2:
+            values.add("low quality")
+        if item.get("failure_tags"):
+            values.add("failure tag")
+        values.add("note" if item.get("category") == "note" and item.get("right_analysis") is None
+                   and quality is None and not item.get("failure_tags") else "feedback")
+    return values or {"no feedback"}
+
+
+def feedback_priority(items):
+    order = ("correction", "wrong analysis", "low quality", "failure tag", "feedback", "note", "no feedback")
+    return min(order.index(value) for value in feedback_values(items))
+
+
+def skipped_top_card(capture):
+    return any(choice.get("chosen") and choice.get("chose_top_ranked") is False
+               for choice in capture.get("calculation_choices", []))
+
+
+def matches_exchange(capture, row):
+    evidence = row.get("evidence") or {}
+    provenance = (row.get("source_review") or {}).get("provenance") or {}
+    identity = {**provenance, **evidence}
+    workflow = (capture.get("workflow") or {}).get("id")
+    return bool(
+        (identity.get("workflow_id") and identity["workflow_id"] == workflow)
+        or (identity.get("session_id") and identity.get("turn_id")
+            and identity["session_id"] == capture.get("session_id") and identity["turn_id"] == capture.get("turn_id"))
+        or (identity.get("result_sha256") and identity["result_sha256"] in capture.get("result_hashes", []))
+    )
 
 
 def _safe(value: str) -> str:
@@ -143,15 +185,19 @@ def _turns(records: list[dict]) -> dict[str, dict]:
 
     def turn(turn_id):
         return turns.setdefault(turn_id, {"calls": [], "feedback": [], "question": None, "asked_at": None,
-                                          "answer": None, "workflow": None, "dataset": None})
+                                          "answer": None, "workflow": None, "dataset": None,
+                                          "calculation_choices": [], "plan_approvals": [], "result_hashes": []})
 
-    datasets, workflows, inputs = {}, {}, {}
+    datasets, workflows, inputs, choices, results = {}, {}, {}, {}, {}
     for record in records:
         kind, data, turn_id = record.get("kind"), record.get("data") or {}, record.get("turn_id")
         if kind == "dataset.used":
             datasets[data.get("file_id")] = {k: data.get(k) for k in ("name", "sha256", "file_id")}
         elif kind == "workflow.saved" and turn_id:
             workflows[turn_id] = data
+        elif kind == "result.saved":
+            results.setdefault(record.get("workflow_id"), []).extend(
+                value for value in (data.get("sha256"), data.get("result_sha256")) if value)
         if not turn_id:
             continue
         if kind == "workflow.chat" and data.get("role") == "user" and turn(turn_id)["question"] is None:
@@ -166,15 +212,45 @@ def _turns(records: list[dict]) -> dict[str, dict]:
                                        "facts": [f for f in data.get("facts") or []
                                                  if f.get("id") in (data.get("fact_ids") or [])]}
         elif kind == "feedback.saved":
-            turn(turn_id)["feedback"].append({k: data.get(k) for k in FEEDBACK_FIELDS})
+            feedback = {k: data.get(k) for k in FEEDBACK_FIELDS}
+            if feedback["answer_quality"] is None:
+                feedback["answer_quality"] = feedback["rating"]
+            feedback["failure_tags"] = feedback["failure_tags"] or []
+            turn(turn_id)["feedback"].append(feedback)
+        elif kind == "calculation_choice":
+            # An offer is an immutable snapshot; a later choice replaces that
+            # snapshot in the review view, preserving the displayed order.
+            origin = data.get("option_turn_id") or turn_id
+            choices[(origin, turn_id if data.get("chosen") else None)] = data
+            turn(origin)
+            turn(turn_id)
+        elif kind == "plan_approved":
+            turn(turn_id)["plan_approvals"].append(data)
     for turn_id, value in turns.items():
         workflow = workflows.get(turn_id)
         if workflow:
             plan = (workflow.get("validation") or {}).get("plan") or {}
             value["workflow"] = {"id": workflow.get("id"), "status": workflow.get("status"),
                                  "problems": [s.get("problem", s.get("operation")) for s in plan.get("steps") or []]}
+            value["result_hashes"] = results.get(workflow.get("id"), [])
         used = [datasets[f] for f in inputs.get(turn_id, []) if f in datasets]
         value["dataset"] = used[0] if used else None
+    chosen_origins = {origin for (origin, chosen_turn) in choices if chosen_turn}
+    for (origin, chosen_turn), choice in choices.items():
+        if chosen_turn is None and origin in chosen_origins:
+            continue
+        turns[origin]["calculation_choices"].append(choice)
+        if chosen_turn and chosen_turn != origin:
+            selected = turns[chosen_turn]
+            selected["calculation_choices"].append(choice)
+            # A deterministic selection may have no model call of its own.
+            # Its answer/feedback still belongs beside the originating route.
+            turns[origin]["feedback"].extend(selected["feedback"])
+            for key in ("workflow", "answer"):
+                if selected[key]:
+                    turns[origin][key] = selected[key]
+            turns[origin]["result_hashes"].extend(selected["result_hashes"])
+            turns[origin]["plan_approvals"].extend(selected["plan_approvals"])
     return turns
 
 
@@ -192,7 +268,8 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
         state = json.loads(state_path.read_text())
     except (OSError, ValueError):
         state = {}
-    if state.get("fingerprint") == fingerprint and state.get("format") == FORMAT and (dest / "sft-index.jsonl").is_file():
+    if (state.get("fingerprint") == fingerprint and state.get("format") == FORMAT
+            and state.get("review_version") == REVIEW_VERSION and (dest / "sft-index.jsonl").is_file()):
         return state
     dest.mkdir(parents=True, exist_ok=True, mode=0o700)
     dest.chmod(0o700)
@@ -209,6 +286,17 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
     index, skipped = [], 0
     for log in logs:
         records = _read_jsonl(log)
+        # Older result captures kept only a hash of the file's byte order.
+        # Bounded legacy exchanges use the canonical result hash instead.
+        for record in records:
+            data = record.get("data") or {}
+            if record.get("kind") == "result.saved" and not data.get("result_sha256") and data.get("path"):
+                path = (accounts.account_dir(account_id) / data["path"]).resolve()
+                try:
+                    if path.is_relative_to(accounts.account_dir(account_id).resolve()) and path.stat().st_size <= 4 * 1024 * 1024:
+                        data["result_sha256"] = _digest(json.loads(path.read_text()))
+                except (OSError, ValueError):
+                    pass
         deleted = any(r.get("kind") == "session.deleted" for r in records)
         title = next((((r.get("data") or {}).get("title")) for r in records if r.get("kind") == "session.deleted"), None)
         for turn_id, turn in _turns(records).items():
@@ -258,6 +346,10 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "deployment_id": call.get("deployment_id"),
                         "reasoning": _reasoning(data),
                         "feedback": turn["feedback"],
+                        "feedback_priority": feedback_priority(turn["feedback"]),
+                        "calculation_choices": turn["calculation_choices"] if stage in {"route", "plan"} else [],
+                        "plan_approvals": turn["plan_approvals"] if stage in {"route", "plan"} else [],
+                        "result_hashes": turn["result_hashes"],
                         "answer": turn["answer"],
                         "workflow": turn["workflow"],
                         "dataset": turn["dataset"],
@@ -272,7 +364,12 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
     temporary = index_path.with_suffix(".tmp")
     temporary.write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in index), encoding="utf-8")
     temporary.replace(index_path)
-    state = {"format": FORMAT, "fingerprint": fingerprint, "rows": len(index), "skipped_calls": skipped,
+    tag_counts = {}
+    for item in index:
+        for tag in {tag for feedback in item["capture"]["feedback"] for tag in feedback.get("failure_tags", [])}:
+            tag_counts[tag] = tag_counts.get(tag, 0) + 1
+    state = {"format": FORMAT, "review_version": REVIEW_VERSION, "fingerprint": fingerprint,
+             "failure_tag_counts": tag_counts, "rows": len(index), "skipped_calls": skipped,
              "questions": len({i["group"] for i in index}),
              "synced_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     state_path.write_text(json.dumps(state) + "\n")

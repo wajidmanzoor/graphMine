@@ -179,10 +179,7 @@
     <form id="feedback-form" class="dialog-card">
       <div class="dialog-heading"><h2>Review this answer</h2><button id="close-feedback" type="button" class="icon-button" aria-label="Close feedback">×</button></div>
       <p id="feedback-target" class="muted">Saved with the conversation and model version. This does not call the model.</p>
-      <label>Type<select id="feedback-kind"><option value="feedback">Something could be better</option><option value="correction">Corrected answer</option><option value="rating">Rating</option><option value="note">Research note</option></select></label>
-      <label>Your note<textarea id="feedback-note" rows="4" maxlength="20000" required placeholder="What worked, what went wrong, or what did you expect?"></textarea></label>
-      <label>Expected answer (optional)<textarea id="feedback-expected" rows="3" maxlength="20000" placeholder="A correction or example of the answer you wanted"></textarea></label>
-      <label>Rating (optional)<select id="feedback-rating"><option value="">Not rated</option><option value="1">1 — Not useful</option><option value="2">2 — Needs major changes</option><option value="3">3 — Partly useful</option><option value="4">4 — Useful with small changes</option><option value="5">5 — Useful and correct</option></select></label>
+    <div id="feedback-fields"></div>
       <button id="save-feedback" class="primary-button" type="submit">Save feedback</button>
       <p class="muted">Saved for human review; never used for training automatically.</p>
     </form>
@@ -195,6 +192,7 @@
   <script src="/vendor/vega-embed.min.js" defer></script>
   <script src="/account.js" defer></script>
   <script src="/analytics-view-style.js" defer></script>
+  <script src="/feedback-fields.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

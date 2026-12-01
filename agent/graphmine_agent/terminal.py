@@ -35,8 +35,8 @@ HELP = """Ask a question in your own domain's language.
 /view [FILE.html]                   Export the answer as an offline interactive report
 /wait [JOB_ID]                      Wait for a pending job
 /cancel [JOB_ID]                    Cancel a queued or running job
-/feedback                           Describe the problem and expected behavior
-/feedback WRONG | EXPECTED          Save feedback in one line
+/feedback                           Review analysis, quality, tags or a note
+/feedback NOTE [| EXPECTED]          Save a note and optional expected answer
 /history [FILE.zip]                 Show saved history; optionally export it
 /sessions                           List saved sessions
 /resume SESSION_ID                  Resume a saved session
@@ -437,14 +437,18 @@ class Terminal:
         self.emit("computed_result", text, preview)
 
     async def feedback(
-        self, wrong: str, expected: str, *, source: str = "user"
+        self, wrong: str | None = None, expected: str | None = None, *, source: str = "user",
+        right_analysis: bool | None = None, answer_quality: int | None = None, failure_tags=None,
     ) -> dict[str, Any]:
         record = await self.request(
             "POST",
             f"/api/sessions/{self.session_id}/feedback",
             json={
-                "what_went_wrong": wrong,
-                "expected_behavior": expected,
+                "what_went_wrong": wrong.strip() or None if wrong else None,
+                "expected_behavior": expected.strip() or None if expected else None,
+                "right_analysis": right_analysis,
+                "answer_quality": answer_quality,
+                "failure_tags": failure_tags or [],
                 "source": source,
                 "turn_id": self.turn_id,
                 "job_id": self.job_id,
@@ -528,16 +532,25 @@ class Terminal:
                     raise ClientError(f"Unknown or incomplete upload option: {flag}")
             await self.load(Path(path), role=role, directed=directed, **columns)
         elif command == "/feedback":
+            values = {}
             if argument:
                 wrong, separator, expected = argument.partition("|")
-                if not separator:
-                    raise ClientError(
-                        "Use /feedback what went wrong | what you expected."
-                    )
             else:
-                wrong = await self.prompt("What went wrong? ")
-                expected = await self.prompt("What did you expect? ")
-            await self.feedback(wrong, expected)
+                right = (await self.prompt("Right analysis? (yes/no, optional) ")).strip().lower()
+                if right not in {"", "yes", "no"}:
+                    raise ClientError("Choose yes or no, or leave it blank.")
+                quality = (await self.prompt("Answer quality (1–5, optional) ")).strip()
+                if quality and quality not in {"1", "2", "3", "4", "5"}:
+                    raise ClientError("Answer quality must be 1 to 5.")
+                if right == "no":
+                    self.emit("feedback", "Suggested tag: wrong_problem (optional).")
+                tags = await self.prompt("Failure tags (comma-separated, optional): misunderstood_question, wrong_problem, wrong_parameters, bad_explanation, query_or_graph_wrong, too_slow, other: ")
+                values = {"right_analysis": None if not right else right == "yes",
+                          "answer_quality": int(quality) if quality else None,
+                          "failure_tags": [tag.strip() for tag in tags.split(",") if tag.strip()]}
+                wrong = await self.prompt("Your note (optional): ")
+                expected = await self.prompt("Expected answer (optional): ")
+            await self.feedback(wrong, expected, **values)
         elif command == "/view":
             if not self.result_id:
                 raise ClientError("There is no result to export yet.")

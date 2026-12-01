@@ -195,7 +195,7 @@ def test_feedback_validation_and_slash_command_skip_llm(settings: Settings):
         for values in (
             {"turn_id": turn},
             {"turn_id": "../../escape"},
-            {"what_went_wrong": "   "},
+            {"what_went_wrong": "   ", "expected_behavior": None},
         ):
             response = client.post(
                 f"/api/sessions/{two}/feedback",
@@ -348,7 +348,7 @@ def test_real_cli_entrypoint_batch_and_interactive_feedback(
     interactive = subprocess.run(
         command[:8],
         env=environment,
-        input="/feedback\nNo explanation\nExplain the groups\n/quit\n",
+        input="/feedback\n\n\n\nNo explanation\nExplain the groups\n/quit\n",
         text=True,
         capture_output=True,
         timeout=20,

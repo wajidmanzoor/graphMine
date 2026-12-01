@@ -2,12 +2,15 @@
 "use strict";
 window.GraphMineCommands = ({state, api, W, node, notice, runAction, ensureSession, renderConversation, updateControls, mergeHistory, problems, onProblem, onTemplates, quality}) => {
   const $ = id => document.getElementById(id);
+  const feedbackFields = window.GraphMineFeedback("conversation-feedback");
   const input = $("question"), menu = $("command-menu"), list = $("command-options");
   const catalog = [
     {name: "help", usage: "", description: "Show all commands"},
     {name: "feedback", usage: "note [| expected answer]", description: "Flag an issue with an answer"},
     {name: "correct", usage: "expected answer", description: "Save a corrected answer"},
     {name: "rate", usage: "1–5 [note]", description: "Rate the last answer"},
+    {name: "analysis", usage: "yes|no", description: "Was the right analysis run?"},
+    {name: "tag", usage: "tag[,tag]", description: "Tag a failure, e.g. wrong_problem"},
     {name: "note", usage: "observation", description: "Save a research note"},
     {name: "export", usage: "", description: "Download this conversation and its evidence"},
     {name: "status", usage: "", description: "Show the model and app version"},
@@ -116,16 +119,10 @@ window.GraphMineCommands = ({state, api, W, node, notice, runAction, ensureSessi
     if (!state.session) return;
     window.GraphMineShell.setPanel("data", false);
     feedbackTarget = target;
-    $("conversation-feedback-form").reset();
+    $("conversation-feedback-form").reset(); feedbackFields.reset();
     $("conversation-feedback-dialog").querySelector(".dialog-notice")?.remove();
     $("conversation-feedback-target").textContent = target?.turn_id ? "Your feedback will be saved with this answer and its conversation." : "Your feedback will be saved with the latest answer and its conversation.";
-    fields(); $("conversation-feedback-dialog").showModal(); $("conversation-feedback-note").focus();
-  }
-  function fields() {
-    const category = $("conversation-feedback-kind").value;
-    $("conversation-feedback-expected").required = category === "correction";
-    $("conversation-feedback-rating").required = category === "rating";
-    $("conversation-feedback-note").required = !["rating", "correction"].includes(category);
+    $("conversation-feedback-dialog").showModal(); $("conversation-feedback-note").focus();
   }
   function decorate(item, row) {
     const local = row.kind?.startsWith("feedback_command");
@@ -143,18 +140,14 @@ window.GraphMineCommands = ({state, api, W, node, notice, runAction, ensureSessi
   }
   $("conversation-help").addEventListener("click", () => { window.GraphMineShell.setPanel("data", false); runAction(() => send("/help")); });
   $("conversation-feedback").addEventListener("click", () => openFeedback());
-  $("conversation-feedback-kind").addEventListener("change", fields);
   $("close-conversation-feedback").addEventListener("click", () => $("conversation-feedback-dialog").close());
   $("conversation-export").addEventListener("click", () => runAction(() => download(`/api/sessions/${state.session.id}/history/archive`, `${state.session.id}.zip`)));
   $("conversation-export-feedback").addEventListener("click", () => runAction(() => download(`/api/sessions/${state.session.id}/feedback/export`, `${state.session.id}-feedback.jsonl`)));
   $("conversation-feedback-form").addEventListener("submit", event => {
     event.preventDefault(); runAction(async () => {
       await ensureSession();
-      const category = $("conversation-feedback-kind").value;
-      const expected = $("conversation-feedback-expected").value.trim() || null;
-      const rating = $("conversation-feedback-rating").value ? Number($("conversation-feedback-rating").value) : null;
-      const note = $("conversation-feedback-note").value.trim() || (category === "rating" ? `User rated this answer ${rating}/5` : "User supplied a corrected answer");
-      await api(`/api/sessions/${state.session.id}/feedback`, {method: "POST", body: W.stringify({...feedbackTarget, category, what_went_wrong: note, expected_behavior: expected, rating})});
+      const values = feedbackFields.read();
+      await api(`/api/sessions/${state.session.id}/feedback`, {method: "POST", body: W.stringify({...feedbackTarget, ...values})});
       state.feedbackCount = (state.feedbackCount || 0) + 1;
       $("conversation-feedback-dialog").close(); update(); notice("Feedback saved with the conversation. No model call was made.");
     });

@@ -188,3 +188,87 @@ def test_deployment_records_the_commit_and_every_uncommitted_change(settings, tm
         assert archive.extractfile("catalog.py").read() == b"CARDS = []\n"
     assert [item["path"] for item in source["untracked"]] == ["catalog.py"]
     assert "test-secret" not in json.dumps(deployment)
+
+
+@pytest.mark.asyncio
+async def test_ranked_card_offer_and_second_choice_are_recorded(settings, database, graph_store, session, tmp_path):
+    from graphmine_agent.analytics_planning import PlanningRequest
+    from graphmine_agent.analytics_choice_capture import publish
+
+    database.capture = TrainingCapture(tmp_path / "captures", owner_of=database.session_owner)
+    events = EventBus(database)
+    service = AnalyticsService(settings, database, graph_store, events)
+    options = [{"id": "option_1", "problems": ["triangle-counting"], "parameters": {}, "score": .9},
+               {"id": "option_2", "problems": ["k-core"], "parameters": {"requested_k": 2}, "score": .6,
+                "parameter_fields": [{"name": "requested_k", "schema": {"type": "integer", "minimum": 1}, "problem": "k-core"}]}]
+
+    class ScriptedPlanner(AnalyticsPlanner):
+        async def _plan(self, session_id, body):
+            if body.intent == "calculate":
+                self._picked_option(session_id, body)  # Real persisted-choice validation.
+                return {"status": "ready", "plan": None, "message": "Selected."}
+            return {"status": "options", "message": "Choose.", "question": body.message, "options": options}
+
+    planner = ScriptedPlanner(settings, service, events)
+    offered = await planner.plan(session.id, PlanningRequest(message="Find groups", mode="normal"))
+    ready = await planner.plan(session.id, PlanningRequest(message="Use the second card", mode="normal", intent="calculate",
+        problems=["k-core"], parameters={"requested_k": 3}, option_id="option_2", option_turn_id=offered["turn_id"]))
+    choices = [e.payload for e in database.events(session.id, types=("calculation_choice",))]
+    assert len(choices) == 2 and choices[0]["chosen"] is None
+    chosen = [c for c in choices if c["chosen"]]
+    assert len(chosen) == 1
+    picked = chosen[0]
+    assert picked["turn_id"] == ready["turn_id"] and picked["option_turn_id"] == offered["turn_id"]
+    assert [(c["card_id"], c["problem"], c["rank"], c["score_if_available"]) for c in picked["shown"]] == [
+        ("option_1", "triangle-counting", 1, .9), ("option_2", "k-core", 2, .6)]
+    assert picked["chosen"] == {"card_id": "option_2", "problem": "k-core", "rank": 2}
+    assert picked["chose_top_ranked"] is False and picked["edited_parameters"] is True
+    captured = [r for r in lines(tmp_path / f"captures/users/local/sessions/{session.id}.jsonl") if r["kind"] == "calculation_choice"]
+    assert [r["data"] for r in captured] == choices
+    # An arbitrary capture implementation failure stays outside request behavior.
+    def broken(*args, **kwargs):
+        raise OSError("capture unavailable")
+    database.capture.event = broken
+    await publish(events, session.id, "calculation_choice", picked)
+    await service.close()
+
+
+@pytest.mark.asyncio
+async def test_expert_approval_records_model_proposal_and_edited_plan_hash(settings, database, graph_store, session, monkeypatch, tmp_path):
+    import asyncio
+    from copy import deepcopy
+    from graphmine_agent.analytics import WorkflowRequest, WorkflowRevision
+    from graphmine_agent.analytics_choice_capture import plan_hash
+
+    database.capture = TrainingCapture(tmp_path / "captures", owner_of=database.session_owner)
+    events = EventBus(database)
+    service = AnalyticsService(settings, database, graph_store, events)
+    proposal = {"version": 1, "device": "cpu", "steps": [{"id": "core", "problem": "k-core",
+                "input": {"input": "main"}, "parameters": {"requested_k": 2}, "bindings": {}}]}
+    async def validate(_session, _refs, plan, _inputs):
+        return {"plan": deepcopy(plan), "workflow_hash": plan_hash(plan)}
+    async def inputs(*_args):
+        return {}
+    async def preview(*_args):
+        return {}
+    async def execute(*_args):
+        pass  # Capture/approval test: no native execution or backend writes.
+    monkeypatch.setattr(service, "validate", validate)
+    monkeypatch.setattr(service, "load_inputs", inputs)
+    monkeypatch.setattr(service, "_preview", preview)
+    monkeypatch.setattr(service, "_execute", execute)
+    await events.publish(session.id, "workflow.chat", {"turn_id": "plan-turn", "role": "assistant",
+        "status": "ready", "message": "Proposed plan", "plan": proposal})
+    created = await service.create(session.id, WorkflowRequest(plan=proposal, inputs={}, mode="expert", planning_turn_id="plan-turn"))
+    edited = deepcopy(proposal)
+    edited["steps"][0]["parameters"]["requested_k"] = 3
+    revised = await service.revise(created["id"], WorkflowRevision(plan=edited, inputs={}, mode="expert", expected_revision=1))
+    await service.start(revised["id"], revised["validation"]["workflow_hash"], revised["revision"])
+    await asyncio.gather(*list(service.tasks.values()))
+    [approval] = database.events(session.id, types=("plan_approved",))
+    assert approval.payload["proposed_plan_hash"] == plan_hash(proposal)
+    assert approval.payload["approved_plan_hash"] == plan_hash(edited)
+    assert approval.payload["proposed_plan_hash"] != approval.payload["approved_plan_hash"]
+    captured = next(r for r in lines(tmp_path / f"captures/users/local/sessions/{session.id}.jsonl") if r["kind"] == "plan_approved")
+    assert captured["data"] == approval.payload and captured["turn_id"] == "plan-turn"
+    await service.close()

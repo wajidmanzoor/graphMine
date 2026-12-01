@@ -228,3 +228,47 @@ def test_public_activity_is_parsed_stage_evidence_and_survives_resume(
                 ).status_code
                 == 422
             )
+
+
+def test_optional_structured_feedback_and_legacy_payloads(settings):
+    import pytest
+    from pydantic import ValidationError
+    from graphmine_agent.models import FeedbackCreate
+
+    for values in ({"right_analysis": False}, {"answer_quality": 1}, {"failure_tags": ["too_slow"]},
+                   {"expected_behavior": "The corrected answer"}, {"what_went_wrong": "A note"}):
+        assert FeedbackCreate(**values)
+    assert FeedbackCreate(failure_tags=["other"] * 12).failure_tags == ["other"]
+    for invalid in ({}, {"what_went_wrong": " "}, {"answer_quality": True}, {"answer_quality": 0},
+                    {"answer_quality": 6}, {"right_analysis": "no"}, {"failure_tags": ["invented"]},
+                    {"failure_tags": ["misunderstood_question", "wrong_problem", "wrong_parameters",
+                                      "bad_explanation", "query_or_graph_wrong", "too_slow", "other"]}):
+        with pytest.raises(ValidationError):
+            FeedbackCreate(**invalid)
+    configured = replace(settings, capture_enabled=True)
+    with TestClient(create_app(configured)) as client:
+        session = client.post("/api/sessions", headers=AUTH, json={}).json()["id"]
+        runtime = client.app.state.runtime
+        client.portal.call(runtime.events.publish, session, "workflow.chat", {"turn_id": "t1", "role": "assistant", "message": "Answer"})
+        saved = client.post(f"/api/sessions/{session}/feedback", headers=AUTH, json={"right_analysis": False, "turn_id": "t1"})
+        assert saved.status_code == 201, saved.text
+        record = saved.json()
+        assert record["right_analysis"] is False and record["what_went_wrong"] is None
+        assert record["failure_tags"] == []  # The suggestion is not forced.
+        capture = [json.loads(line) for line in (configured.capture_root / f"users/local/sessions/{session}.jsonl").read_text().splitlines()]
+        assert next(row["data"] for row in capture if row["kind"] == "feedback.saved") == record
+        with runtime.database._connect() as db:
+            raw = json.loads(db.execute("SELECT payload FROM feedback WHERE id=?", (record["id"],)).fetchone()[0])
+            assert raw == record
+            for field in ("right_analysis", "answer_quality", "failure_tags"):
+                raw.pop(field)
+            raw.update(category="rating", rating=2, what_went_wrong="Old client")
+            legacy = json.dumps(raw)
+            db.execute("UPDATE feedback SET payload=? WHERE id=?", (legacy, record["id"]))
+        loaded = client.get(f"/api/sessions/{session}/feedback", headers=AUTH).json()[0]
+        assert loaded["answer_quality"] == 2 and loaded["right_analysis"] is None
+        with runtime.database._connect() as db:
+            assert db.execute("SELECT payload FROM feedback WHERE id=?", (record["id"],)).fetchone()[0] == legacy
+        for command in ("/analysis no", "/tag wrong_problem,too_slow", "/rate 3"):
+            response = client.post(f"/api/sessions/{session}/chat", headers=AUTH, json={"message": command})
+            assert response.json()["feedback_id"], response.text

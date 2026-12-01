@@ -145,6 +145,9 @@ def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
         assert meter.get_attribute("value") == "12500"
         assert meter.get_attribute("max") == "50000"
         assert "37,500" in driver.find_element(By.ID, "account-quota").text
+        assert driver.execute_script("return document.getElementById('legacy-studio-export').hidden")
+        driver.find_element(By.ID, "account-legacy-studio-export").click()
+        assert not driver.execute_script("return document.getElementById('legacy-studio-export').hidden")
         driver.save_screenshot(str(tmp_path / "usage.png"))
         driver.browsing_context.set_viewport(context=driver.current_window_handle, viewport={"width": 390, "height": 844})
         assert driver.execute_script(
@@ -171,6 +174,7 @@ def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
         wait.until(
             lambda d: d.find_element(By.CSS_SELECTOR, ".account-name").text == "alice"
         )
+        wait.until(lambda d: not d.execute_script("return document.getElementById('legacy-studio-export').hidden"))
 
         driver.find_element(By.ID, "account-settings-button").click()
         driver.find_element(By.ID, "account-manage-users").click()
@@ -212,6 +216,8 @@ def test_account_login_logout_and_private_workspaces(tmp_path, monkeypatch):
         )
         driver.find_element(By.ID, "account-settings-button").click()
         assert not driver.find_element(By.ID, "account-manage-users").is_displayed()
+        assert not driver.find_elements(By.ID, "account-legacy-studio-export")
+        assert driver.execute_script("return document.getElementById('legacy-studio-export').hidden")
         driver.find_element(By.ID, "account-close-settings").click()
         wait.until(
             lambda d: (

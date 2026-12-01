@@ -29,7 +29,7 @@ def test_slash_menu_keyboard_filter_and_pointer(
     assert question.get_attribute("aria-expanded") == "true"
     assert (
         len(browser.find_elements(By.CSS_SELECTOR, "#command-options [role=option]"))
-        == 10  # Seven local commands, templates, calculation picker, and one problem.
+        == 12  # Nine local commands, templates, calculation picker, and one problem.
     )
     question.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
     assert question.get_attribute("value") == "/feedback "
@@ -152,7 +152,8 @@ def test_commands_without_data_or_planner_survive_reload(
     assert not any(path.endswith("/analytics/plan") for _, path, _ in server.requests)
 
 
-def test_answer_feedback_dialog_and_restored_controls(loading_browser, loading_server):
+@pytest.mark.parametrize("field", ["quality", "wrong_analysis", "tag", "note", "expected"])
+def test_answer_feedback_dialog_and_restored_controls(loading_browser, loading_server, field):
     browser, server = loading_browser, loading_server
     server.events = [
         {
@@ -168,8 +169,19 @@ def test_answer_feedback_dialog_and_restored_controls(loading_browser, loading_s
     server.post_handler = lambda path, body: {"id": "saved-feedback", **body}
     open_chat(browser, server)
     browser.find_element(By.CSS_SELECTOR, ".answer-feedback").click()
-    browser.find_element(By.ID, "conversation-feedback-kind").send_keys("Rating")
-    browser.find_element(By.ID, "conversation-feedback-rating").send_keys("5")
+    if field == "quality":
+        browser.find_element(By.ID, "conversation-feedback-rating").send_keys("5")
+    elif field == "wrong_analysis":
+        browser.find_element(By.CSS_SELECTOR, '[data-right="false"]').click()
+        assert browser.find_element(By.CSS_SELECTOR, '[data-suggestion]').is_displayed()
+        assert "wrong_problem" in browser.find_element(By.CSS_SELECTOR, '[data-suggestion]').text
+        assert browser.find_element(By.CSS_SELECTOR, '[data-tag="wrong_problem"]').get_attribute("aria-pressed") == "false"
+    elif field == "tag":
+        browser.find_element(By.CSS_SELECTOR, '[data-tag="too_slow"]').click()
+    elif field == "note":
+        browser.find_element(By.ID, "conversation-feedback-note").send_keys("Helpful")
+    else:
+        browser.find_element(By.ID, "conversation-feedback-expected").send_keys("Expected answer")
     browser.find_element(By.ID, "save-conversation-feedback").click()
     wait_for(
         browser,
@@ -177,11 +189,12 @@ def test_answer_feedback_dialog_and_restored_controls(loading_browser, loading_s
     )
     method, path, body = server.requests[-1]
     assert (method, path) == ("POST", "/api/sessions/saved-session/feedback")
-    assert (
-        body["turn_id"] == "answer-1"
-        and body["rating"] == 5
-        and body["category"] == "rating"
-    )
+    assert body["turn_id"] == "answer-1"
+    assert body["answer_quality"] == (5 if field == "quality" else None)
+    assert body["right_analysis"] is (False if field == "wrong_analysis" else None)
+    assert body["failure_tags"] == (["too_slow"] if field == "tag" else [])
+    assert body["category"] == ("correction" if field == "expected" else "feedback")
+    assert not browser.find_element(By.ID, "legacy-studio-export").is_displayed()
     browser.find_element(By.ID, "data-page-link").click()
     wait_for(browser, "document.getElementById('source-files-tab') !== null")
     browser.find_element(By.ID, "source-files-tab").click()

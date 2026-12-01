@@ -532,10 +532,16 @@ class ChatResponse(StrictModel):
 
 
 class FeedbackCreate(StrictModel):
-    what_went_wrong: str = Field(min_length=1, max_length=20_000)
+    what_went_wrong: str | None = Field(default=None, max_length=20_000)
     expected_behavior: str | None = Field(default=None, min_length=1, max_length=20_000)
     category: Literal["feedback", "correction", "rating", "note"] = "feedback"
     rating: int | None = Field(default=None, ge=1, le=5, strict=True)
+    right_analysis: bool | None = Field(default=None, strict=True)
+    answer_quality: int | None = Field(default=None, ge=1, le=5, strict=True)
+    failure_tags: list[Literal[
+        "misunderstood_question", "wrong_problem", "wrong_parameters",
+        "bad_explanation", "query_or_graph_wrong", "too_slow", "other",
+    ]] = Field(default_factory=list, max_length=6)
     turn_id: str | None = None
     job_id: str | None = None
     result_id: str | None = None
@@ -543,20 +549,30 @@ class FeedbackCreate(StrictModel):
 
     @model_validator(mode="after")
     def required_annotation_fields(self):
-        if self.category == "rating" and self.rating is None:
+        # Read old payloads without changing the stored record. New clients use
+        # answer_quality; an explicitly supplied quality takes precedence.
+        if self.answer_quality is None and self.rating is not None:
+            object.__setattr__(self, "answer_quality", self.rating)
+        if self.category == "rating" and self.answer_quality is None:
             raise ValueError("rating annotations require a score from 1 to 5")
         if self.category == "correction" and not self.expected_behavior:
             raise ValueError("corrections require the expected answer")
+        if (self.right_analysis is None and self.answer_quality is None
+                and not self.failure_tags and not self.what_went_wrong and not self.expected_behavior):
+            raise ValueError("Give at least one rating, failure tag, note or expected answer")
         return self
+
+    @field_validator("failure_tags", mode="before")
+    @classmethod
+    def unique_tags(cls, value):
+        return list(dict.fromkeys(value)) if isinstance(value, list) and all(isinstance(v, str) for v in value) else value
 
     @field_validator("what_went_wrong", "expected_behavior")
     @classmethod
     def nonblank(cls, value: str | None) -> str | None:
         if value is None:
             return None
-        if not value.strip():
-            raise ValueError("feedback must not be blank")
-        return value.strip()
+        return value.strip() or None
 
 
 class FeedbackRecord(FeedbackCreate):

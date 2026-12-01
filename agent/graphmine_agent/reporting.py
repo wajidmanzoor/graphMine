@@ -20,6 +20,7 @@ def iter_report(result: ResultRecord):
         '<link rel="stylesheet" href="/styles.css">': "styles.css",
         **{f'<script src="/vendor/{name}" defer></script>': f"vendor/{name}"
            for name in ("cytoscape.min.js", "vega.min.js", "vega-lite.min.js", "vega-embed.min.js")},
+        '<script src="/feedback-fields.js" defer></script>': "feedback-fields.js",
         '<script src="/app.js" defer></script>': "app.js",
     }
     # These three fields are stored JSON. Reuse their objects instead of making

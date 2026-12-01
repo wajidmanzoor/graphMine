@@ -1,11 +1,13 @@
 # Dataset Studio
 
-A local web app for the GraphMine fine-tuning datasets. It does two jobs:
+A local web app for reviewing GraphMine datasets. Student reviewers normally
+open their automatically synced **My GraphMine conversations** dataset.
+It retains two workflows:
 
 - **Review** end-to-end conversations: every training row generated for one
   question on one graph, shown in the order a live GraphMine chat happens, where
   you can review, tag, edit and delete each step.
-- **Write** new conversations step by step, in a dataset of your own: write
+- **Legacy authoring (admins)** writes new conversations step by step, in a dataset of your own: write
   Understanding and Planning, run GraphMine to get the facts, then write the
   analyst answer against them. The studio replays each conversation through the
   real GraphMine agent, so every step you write gets the exact model input
@@ -52,17 +54,42 @@ Options: `--repo` (default the containing GraphMine repository), `--data-root` (
 The default data root is created on first startup. An explicitly supplied
 `--data-root` must already exist.
 
-## Reviewed analytics workflow handoff
+## GraphMine conversations: automatic capture sync
 
-1. In the analytics workspace, complete a workflow, open **Review this example**,
-   review its question, plan and result, and select **Download this reviewed
-   workflow for Dataset Studio** before saving.
-2. In Studio, open or create an authorized dataset and select **Import analytics**.
-   Choose the downloaded JSON file (at most 4 MiB). Reimporting the same exchange
-   returns its existing row.
-3. Inspect **Review & evidence**, including the source reviewer, workflow revision,
-   result hash and implementation hash. Approve the imported row locally, then
-   export a new dataset version.
+Sign in with your GraphMine account and open **My GraphMine conversations**.
+Studio reads your capture files automatically on each request. Each successful
+model call retains its exact input and output, along with the answer, feedback,
+calculation cards shown and chosen, and expert plan approval hashes. Feedback
+arriving later updates the review context without replacing edits or reviews.
+Studio does not call GraphMine to run or rerun captured conversations.
+Only the owner can open a captures dataset; admins have no override.
+
+The default review queue puts corrections first, then wrong analyses, low answer
+quality (including legacy ratings), failure tags, other feedback, notes, and
+unannotated rows. Filters include each failure tag, **Right analysis? No**, and
+**user skipped top card**. Dataset counts report rows with each failure tag.
+
+Students see current analytics contracts. Admins can enable **Show legacy steps**
+to view old contracts and their authoring tools. Legacy-only datasets stay out of
+students' pickers unless an admin explicitly enables **Allow legacy steps** for
+that dataset under **Users and access → Change access**. Existing legacy data,
+reviews, and export formats are retained.
+
+## Admin import for outside or legacy files
+
+Automatic capture sync is the normal path. **Import analytics** is admin-only
+and accepts existing GraphMine exchange JSON files of at most 4 MiB. Before
+creating a row, Studio checks the admin's own synced captures by workflow ID,
+session/turn identity, or result hash. A match opens the existing row with
+**already in your captures dataset**; it creates no duplicate or replacement
+review. Other accounts' captures are never searched.
+
+The current GraphMine UI has no standard handoff action. An admin can enable
+**Enable legacy Dataset Studio download for outside files** in account settings
+and download an already-reviewed workflow using **Download for Dataset Studio**.
+For outside files, open or create an authorized Studio dataset, import the file,
+and inspect **Review & evidence**. Reimporting an identical outside exchange
+returns its existing row.
 
 The handoff exports `AnalyticsPlanNormalized` rows under `sft/workflow/`. These
 contain the normalized named-step workflow and a prompt derived from the reviewed

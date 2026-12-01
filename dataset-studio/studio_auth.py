@@ -161,6 +161,7 @@ class Auth:
     def public(self, username: str) -> dict:
         user = self.users[username]
         return {"username": username, "role": user["role"], "datasets": sorted(user.get("datasets", [])),
+                "legacy_datasets": sorted(user.get("legacy_datasets", [])),
                 "disabled": bool(user.get("disabled")), "created_at": user.get("created_at"),
                 "created_by": user.get("created_by"), "last_login": user.get("last_login"),
                 "graphmine": (user.get("graphmine") or {}).get("username")}
@@ -189,7 +190,7 @@ class Auth:
     def _admins(self) -> list[str]:
         return [n for n, u in self.users.items() if u["role"] == "admin" and not u.get("disabled")]
 
-    def update_user(self, username: str, *, role=None, datasets=None, password=None, disabled=None) -> dict:
+    def update_user(self, username: str, *, role=None, datasets=None, password=None, disabled=None, legacy_datasets=None) -> dict:
         with self.lock:
             if username not in self.users:
                 raise KeyError(f"user {username}")
@@ -204,6 +205,8 @@ class Auth:
                 user["role"] = role
             if datasets is not None:
                 user["datasets"] = sorted(k for k in set(datasets) if key_owner(k) is None)
+            if legacy_datasets is not None:
+                user["legacy_datasets"] = sorted(set(legacy_datasets) & set(user.get("datasets", [])))
             if password:
                 if self._graphmine_only(user):
                     # A studio password would let someone else sign in to this

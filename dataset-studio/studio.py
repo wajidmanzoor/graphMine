@@ -30,7 +30,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from studio_auth import Auth, AuthError, Forbidden
-from studio_captures import GraphMineAccounts, SchemaCache, check_output, dataset_key, materialize
+from studio_captures import GraphMineAccounts, SchemaCache, check_output, dataset_key, key_owner, materialize
 from studio_reviews import Reviews
 
 APP_DIR = Path(__file__).resolve().parent
@@ -855,6 +855,7 @@ class Studio:
                 "description": f"{state['questions']} question(s) you asked in GraphMine, with the exact model "
                                "inputs and your feedback. Only you can open this dataset.",
                 "capture_owner": link.get("username"),
+                "failure_tag_counts": state.get("failure_tag_counts", {}),
             }
             previous = self._capture_states.get(key)
             if previous is not None and previous != state["fingerprint"]:
@@ -2189,10 +2190,47 @@ class Handler(BaseHTTPRequestHandler):
         return self.user
 
     def _allowed(self) -> set[str]:
-        return {d["key"] for d in self.auth.visible(self._require_user(), self.studio.datasets)}
+        return {d["key"] for d in self._visible()}
+
+    def _legacy_access(self, key=None) -> bool:
+        return self.auth.is_admin(self.user) or bool(key and key in self.auth.users[self.user].get("legacy_datasets", []))
+
+    def _show_legacy(self, query, key) -> bool:
+        if self.auth.is_admin(self.user):
+            return query.get("show_legacy") == "1"
+        return self._legacy_access(key)
+
+    def _check_rows(self, store, ids=(), schema=None, group=None):
+        if self._legacy_access(store.current["key"]):
+            return
+        if schema in LEGACY_SCHEMAS:
+            raise Forbidden("Legacy steps require an admin grant")
+        rows = [store.effective(rid) for rid in ids]
+        if group:
+            rows.extend(ex for ex in store.all_effective() if ex["group"] == group)
+        if any(ex.get("schema") in LEGACY_SCHEMAS for ex in rows):
+            raise Forbidden("Legacy steps require an admin grant")
 
     def _visible(self) -> list[dict]:
-        return self.auth.visible(self._require_user(), self.studio.datasets)
+        datasets = self.auth.visible(self._require_user(), self.studio.datasets)
+        if self.auth.is_admin(self.user):
+            return datasets
+        visible = []
+        for info in datasets:
+            if self._legacy_access(info["key"]) or key_owner(info["key"]) is not None:
+                visible.append(info)
+                continue
+            store = self.studio.store_for(info["key"])
+            with store.lock:
+                rows = []
+                for rid in store.ids():
+                    state = store.overlay.get(rid) or {}
+                    base = store.base.get(rid) or store.base.get(state.get("clone_of")) or {}
+                    if not state.get("deleted"):
+                        rows.append(state.get("schema") or base.get("schema"))
+            if not rows or any(schema not in LEGACY_SCHEMAS for schema in rows):
+                visible.append(info)
+        return visible
 
     def _current_key(self) -> str | None:
         """This person's open dataset; the first one they may see when theirs is gone."""
@@ -2225,14 +2263,16 @@ class Handler(BaseHTTPRequestHandler):
         me = self.auth.public(self.user)
         return {"username": me["username"], "role": me["role"], "graphmine": me["graphmine"]}
 
-    @staticmethod
-    def _with_summaries(store: Store, result: dict) -> dict:
+    def _with_summaries(self, store: Store, result: dict) -> dict:
         """Mutations also report where their conversations now stand (progress, rebuild needed)."""
         examples = result.get("examples") or ([result["example"]] if result.get("example") else [])
         groups = {ex["group"] for ex in examples}
         if result.get("group"):
             groups.add(result["group"])
         result["conversations"] = {g: store.conversation_summary(g) for g in groups}
+        if not self._legacy_access(store.current["key"]):
+            result["issues"] = {rid: issues for rid, issues in result.get("issues", {}).items()
+                                if store.effective(rid).get("schema") not in LEGACY_SCHEMAS}
         return result
 
     # ---------------- requests ----------------
@@ -2260,7 +2300,7 @@ class Handler(BaseHTTPRequestHandler):
                     "strict_schema": s.schemas.strict,
                     "strict_schema_error": s.schemas.error,
                     "engine": s.engine.status() if s.engine else {"available": False, "error": "not loaded"},
-                    "schemas": list(SCHEMAS),
+                    "schemas": list(SCHEMAS if self.auth.is_admin(self.user) and q.get("show_legacy") == "1" else ANALYTICS_SCHEMAS),
                     "review_states": list(REVIEW_STATES),
                     "data_root": str(s.data_root),
                     "me": self._me(),
@@ -2274,8 +2314,11 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/examples":
                 with store.lock:
                     examples = store.all_effective()
+                    if not self._show_legacy(q, store.current["key"]):
+                        examples = [ex for ex in examples if ex.get("schema") not in LEGACY_SCHEMAS]
                     return self._json({"dataset": store.current, "examples": examples,
                                        "conversations": store.conversation_summaries(examples)})
+            self._check_rows(store, [q["id"]] if q.get("id") else (), group=q.get("group"))
             if url.path == "/api/original":
                 return self._json({"original": store.original(q["id"])})
             if url.path == "/api/context":
@@ -2287,7 +2330,7 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/history":
                 return self._json({"history": store.history(q["id"])})
             if url.path == "/api/changes":
-                return self._json({"changes": store.changes()})
+                return self._json({"changes": [ex for ex in store.changes() if self._show_legacy(q, store.current["key"]) or ex["schema"] not in LEGACY_SCHEMAS]})
             return self._error("Unknown endpoint", HTTPStatus.NOT_FOUND)
         except NotSignedIn as error:
             return self._error(str(error), HTTPStatus.UNAUTHORIZED)
@@ -2335,6 +2378,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._require_admin()
                 return self._json({"user": a.update_user(body["username"], role=body.get("role"),
                                                          datasets=body.get("datasets"), password=body.get("password") or None,
+                                                         legacy_datasets=body.get("legacy_datasets"),
                                                          disabled=body.get("disabled"))})
             if url.path == "/api/users/delete":
                 self._require_admin()
@@ -2364,6 +2408,12 @@ class Handler(BaseHTTPRequestHandler):
                 a.forget_dataset(body["key"])
                 return self._json({"moved_to": moved, "datasets": self._visible(), "current": self._current_key()})
             store = self._store()
+            self._check_rows(store, ([body["id"]] if body.get("id") and url.path not in {"/api/graphs/use"} else body.get("ids", [])),
+                             schema=body.get("schema") or (body.get("patch") or {}).get("schema"), group=body.get("group"))
+            for patch in body.get("patches", []):
+                self._check_rows(store, [patch["id"]], schema=(patch.get("patch") or {}).get("schema"))
+            for step in body.get("steps", []):
+                self._check_rows(store, schema=step.get("schema"))
             if url.path == "/api/template":
                 return self._json(st.template(body.get("schema"), body.get("want") or "any",
                                               body.get("problem") or None, store, self._allowed()))
@@ -2372,7 +2422,13 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/bulk":
                 return self._json(self._with_summaries(store, store.bulk(body["ids"], body.get("patch") or {}, body.get("expected_revisions"))))
             if url.path == "/api/import-analytics":
-                return self._json(self._with_summaries(store, store.import_analytics(body.get("content"))))
+                self._require_admin()
+                link = (a.users.get(user) or {}).get("graphmine") or {}
+                key = dataset_key(link["id"]) if link.get("id") else None
+                captures = st.store_for(key) if key and key in self._allowed() else None
+                result = store.import_analytics(body.get("content"), capture_store=captures)
+                target = st.store_for(result["dataset_key"]) if result.get("already_captured") else store
+                return self._json(self._with_summaries(target, result))
             if url.path == "/api/update-many":
                 return self._json(self._with_summaries(store, store.update_many(body["patches"])))
             if url.path == "/api/create-conversation":

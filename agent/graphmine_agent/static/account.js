@@ -93,6 +93,15 @@
     details.append(jobs, reset, ...(q.storage ? [storage] : []));
     usagePanel.replaceChildren(make("h3", {class: "account-section-title"}, "Usage"), hint("See what you have used and when your allowance renews."), card, details);
     if (data.user.role === "admin") {
+      const legacy = make("input", {id: "account-legacy-studio-export", type: "checkbox"});
+      try { legacy.checked = localStorage.getItem("graphmine.legacyStudioExport") === "true"; } catch { /* private browsing */ }
+      legacy.addEventListener("change", () => {
+        try { localStorage.setItem("graphmine.legacyStudioExport", String(legacy.checked)); } catch { /* private browsing */ }
+        window.dispatchEvent(new CustomEvent("graphmine:studio-export-setting", {detail: legacy.checked}));
+      });
+      const legacyLabel = make("label", {class: "check"});
+      legacyLabel.append(legacy, make("span", {}, "Enable legacy Dataset Studio download for outside files"));
+      usagePanel.append(legacyLabel);
       const server = make("section", {class: "account-card account-server-usage"});
       server.append(make("h3", {}, "Shared server allowance"), tokenMeter({tokens_used: q.server_tokens_used, token_limit: q.server_token_limit, tokens_remaining: q.server_tokens_remaining, resets_at: q.server_resets_at}, {compact: true}), hint(resetText(q.server_resets_at)), hint("Shared by all accounts. Changing a user's limit or resetting their usage keeps this server cap in place."));
       usagePanel.append(server);

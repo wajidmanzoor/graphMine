@@ -44,7 +44,7 @@ class Reviews:
             return f"Analytics evidence could not be verified: {exc}"
         return None
 
-    def import_analytics(self, raw):
+    def import_analytics(self, raw, capture_store=None):
         ACTOR, utc_now = self._host().ACTOR, self._host().utc_now
         from graphmine_agent.analytics_studio import MAX_BYTES, validate_bundle
         if not isinstance(raw, str) or len(raw.encode()) > MAX_BYTES:
@@ -54,6 +54,14 @@ class Reviews:
             row = validate_bundle(bundle)
         except Exception as exc:
             raise ValueError(f"Invalid analytics exchange: {exc}") from exc
+        from studio_captures import matches_exchange
+        captures = capture_store or self
+        with captures.lock:
+            matches = [ex for ex in captures.all_effective() if matches_exchange(ex.get("capture") or {}, row)]
+            if matches:
+                ex = next((ex for ex in matches if ex["schema"] == "AnalyticsPlan"), matches[0])
+                return {"example": ex, "issues": {}, "reused": True, "already_captured": True,
+                        "dataset_key": captures.current["key"], "message": "already in your captures dataset"}
         with self.lock:
             for ex in self.all_effective():
                 if (ex.get("analytics") or {}).get("sha256") == bundle["sha256"]:

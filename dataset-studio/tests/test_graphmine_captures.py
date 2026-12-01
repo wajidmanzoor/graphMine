@@ -14,6 +14,7 @@ from graphmine_agent.analytics_planning import generation_plan_schema, plan_sche
 from graphmine_agent.capture import TrainingCapture
 from studio_auth import Auth, AuthError
 from studio_captures import GraphMineAccounts, dataset_key
+from test_analytics_integration import bundle  # noqa: F401
 
 REPO = Path(__file__).resolve().parents[2]
 PASSWORD = "graphmine-password"
@@ -200,3 +201,124 @@ def test_new_questions_and_late_feedback_arrive_without_losing_edits(mine, graph
     # Rows indexed before the sync still read their own messages.
     assert fresh.context(route["id"])["system"] == "SYSTEM route"
     assert store.context(route["id"])["system"] == "SYSTEM route"
+
+
+def test_structured_feedback_priorities_tags_and_selection_follow_the_route(mine, graphmine):
+    from studio_captures import feedback_priority, skipped_top_card
+    app, key = mine
+    _, capture = graphmine
+    ask(capture, "s_ana", "offer", "Which calculation?")
+    call(capture, "s_ana", "offer", "route", ROUTE, route_schema(CARDS))
+    shown = [{"card_id": "option_1", "problem": "triangle-counting", "rank": 1, "score_if_available": 0.9},
+             {"card_id": "option_2", "problem": "k-core", "rank": 2, "score_if_available": 0.7}]
+    capture.event("s_ana", "calculation_choice", {"turn_id": "offer", "shown": shown, "chosen": None})
+    capture.event("s_ana", "calculation_choice", {"turn_id": "pick", "option_turn_id": "offer", "shown": shown,
+        "chosen": {"card_id": "option_2", "problem": "k-core", "rank": 2}, "chose_top_ranked": False,
+        "mode": "normal", "edited_parameters": True})
+    capture.event("s_ana", "plan_approved", {"turn_id": "pick", "proposed_plan_hash": "proposed", "approved_plan_hash": "edited"})
+    feedback(capture, "s_ana", "pick", right_analysis=False)
+    feedback(capture, "s_ana", "pick", failure_tags=["misunderstood_question"])
+    app.sync_captures({"id": "acct_ana", "username": "ana"})
+    row = next(ex for ex in app.store_for(key).all_effective() if ex["group"] == "offer")
+    assert row["capture"]["feedback"][0]["right_analysis"] is False
+    assert row["capture"]["feedback_priority"] == 1
+    assert row["capture"]["calculation_choices"][0]["shown"] == shown
+    assert row["capture"]["plan_approvals"][0]["approved_plan_hash"] == "edited"
+    assert len(row["capture"]["calculation_choices"]) == 1 and skipped_top_card(row["capture"])
+    assert app.dataset(key)["failure_tag_counts"]["misunderstood_question"] == 1
+    groups = [[{"category": "correction"}], [{"right_analysis": False}], [{"rating": 2}],
+              [{"answer_quality": 2}], [{"failure_tags": ["too_slow"]}], [{"right_analysis": True}],
+              [{"category": "note"}], []]
+    assert [feedback_priority(group) for group in groups] == [0, 1, 2, 2, 3, 4, 5, 6]
+    feedback(capture, "s_ana", "offer", category="rating", rating=2)
+    app.sync_captures({"id": "acct_ana", "username": "ana"})
+    row = next(ex for ex in app.store_for(key).all_effective() if ex["group"] == "offer")
+    old = next(f for f in row["capture"]["feedback"] if f["rating"] == 2)
+    assert old["answer_quality"] == 2 and old["right_analysis"] is None
+
+
+def test_review_ui_sort_filter_and_wrong_problem_suggestion(tmp_path):
+    import subprocess
+    source = (REPO / "dataset-studio/static/app.js").read_text().removesuffix("init();\n")
+    # Exercise the actual no-build renderer/facets with only browser boot disabled.
+    script = 'global.window = {}; global.document = {querySelector: () => null};\n' + source + '''
+const assert = require("node:assert/strict");
+const rows = [[], [{category: "note"}], [{right_analysis: true}], [{failure_tags: ["too_slow"]}],
+  [{rating: 2}], [{right_analysis: false}], [{category: "correction"}]].map((feedback, id) => ({id, capture: {feedback}}));
+S.examples = rows.slice(); S.sort = "feedback"; sortExamples(rows);
+assert.deepEqual(rows.map(r => r.id), [6, 5, 4, 3, 2, 1, 0]);
+assert.match(feedbackHtml([{right_analysis: false}]), /Suggested tag: wrong_problem/);
+assert.match(feedbackHtml([{rating: 2}]), /Answer quality: 2/);
+assert.deepEqual(FACET_BY_KEY.right_analysis.get(rows[1]), ["false"]);
+assert.deepEqual(FACET_BY_KEY.failure_tag.get(rows[3]), ["too_slow"]);
+const skipped = {capture: {calculation_choices: [{shown: [], chosen: {rank: 2}, chose_top_ranked: false}]}};
+assert.deepEqual(FACET_BY_KEY.calculation_choice.get(skipped), ["user skipped top card"]);
+assert.deepEqual(FACET_BY_KEY.calculation_choice.get({capture: {calculation_choices: [{chosen: null, chose_top_ranked: false}]}}), []);
+'''
+    path = tmp_path / "review.cjs"
+    path.write_text(script)
+    subprocess.run(["node", str(path)], check=True, capture_output=True, text=True)
+
+
+def test_legacy_permissions_and_capture_dedup_over_http(mine, graphmine, tmp_path, bundle):
+    import threading
+    from http.server import ThreadingHTTPServer
+    import httpx
+    from graphmine_agent.analytics_examples import digest
+
+    app, key = mine
+    accounts, capture = graphmine
+    auth = Auth(tmp_path / "auth", graphmine=accounts)
+    auth.login("ana", PASSWORD)
+    auth.create_user("root", PASSWORD, role="admin")
+    legacy = app.create_dataset("Old contracts", created_by="root")
+    mixed = app.create_dataset("Mixed contracts", created_by="root")
+    for info in (legacy, mixed):
+        app.store_for(info["key"]).create_conversation({"steps": [{"schema": "RouteDecision", "output": {}, "question": "Old"}]})
+        auth.grant("ana", info["key"])
+    app.store_for(mixed["key"]).create_conversation({"steps": [{"schema": "AnalyticsRoute", "output": {}, "question": "Current"}]})
+    old = app.store_for(mixed["key"]).all_effective()[0]
+    handler = type("ReviewHandler", (studio.Handler,), {"studio": app, "auth": auth})
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with httpx.Client(base_url=f"http://127.0.0.1:{server.server_port}", cookies={studio.COOKIE: auth.login("ana", PASSWORD)}) as client:
+            visible = client.get("/api/datasets").json()["datasets"]
+            assert legacy["key"] not in {d["key"] for d in visible}
+            assert mixed["key"] in {d["key"] for d in visible}
+            assert "RouteDecision" not in client.get("/api/meta?show_legacy=1").json()["schemas"]
+            assert client.post("/api/open", json={"key": mixed["key"]}).status_code == 200
+            assert {ex["schema"] for ex in client.get("/api/examples?show_legacy=1").json()["examples"]} == {"AnalyticsRoute"}
+            assert {ex["schema"] for ex in client.get("/api/changes?show_legacy=1").json()["changes"]} == {"AnalyticsRoute"}
+            assert client.get("/api/context", params={"id": old["id"]}).status_code == 403
+            assert client.post("/api/create-conversation", json={"steps": [{"schema": "PlanDraft", "output": {}}]}).status_code == 403
+            assert client.post("/api/import-analytics", json={"content": "{}"}).status_code == 403
+            # An explicit admin grant is separate from ordinary dataset access.
+            auth.update_user("ana", legacy_datasets=[legacy["key"]])
+            assert legacy["key"] in {d["key"] for d in client.get("/api/datasets").json()["datasets"]}
+            assert client.post("/api/open", json={"key": legacy["key"]}).status_code == 200
+            assert client.get("/api/examples").json()["examples"][0]["schema"] == "RouteDecision"
+            # Promote the owner for an admin-only outside-file import; ownership remains fixed.
+            auth.update_user("ana", role="admin")
+            assert client.get("/api/examples").json()["examples"] == []
+            assert client.get("/api/examples?show_legacy=1").json()["examples"][0]["schema"] == "RouteDecision"
+            assert client.get("/api/changes").json()["changes"] == []
+            assert client.get("/api/changes?show_legacy=1").json()["changes"][0]["schema"] == "RouteDecision"
+            capture.workflow({"id": "w1", "session_id": "s_ana", "planning_turn_id": "t1", "status": "completed"})
+            capture.result("s_ana", "w1", 3, bundle["example"]["evidence"]["result"])
+            before = len(app.store_for(legacy["key"]).ids())
+            response = client.post("/api/import-analytics", json={"content": json.dumps(bundle)})
+            assert response.status_code == 200, response.text
+            assert response.json()["already_captured"] and response.json()["dataset_key"] == key
+            assert response.json()["message"] == "already in your captures dataset"
+            assert response.json()["example"]["schema"] == "AnalyticsPlan"
+            assert len(app.store_for(legacy["key"]).ids()) == before
+            # A different workflow ID still matches an identical result.
+            bundle["example"]["evidence"]["workflow_id"] = "outside-id"
+            bundle["sha256"] = digest({k: v for k, v in bundle.items() if k != "sha256"})
+            assert client.post("/api/import-analytics", json={"content": json.dumps(bundle)}).json()["already_captured"]
+        with httpx.Client(base_url=f"http://127.0.0.1:{server.server_port}", cookies={studio.COOKIE: auth.login("root", PASSWORD)}) as client:
+            assert key not in {d["key"] for d in client.get("/api/datasets").json()["datasets"]}
+    finally:
+        server.shutdown(); server.server_close(); thread.join(timeout=5)

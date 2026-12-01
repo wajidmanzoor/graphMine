@@ -208,3 +208,9 @@ button:disabled { opacity:.5; cursor:wait; }
 .vega-chart svg { max-width: none; height: auto; }
 .chart-scroll-hint { font-size: 12px; margin: 8px 0; }
 .chart-selection-status { margin: .6rem 0 .1rem; font-size: .85rem; }
+
+/* Optional feedback controls shared by both conversation screens. */
+.feedback-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.feedback-chips button { border: 1px solid currentColor; border-radius: 1rem; padding: .4rem .75rem; }
+.feedback-chips button[aria-pressed="true"] { background: #245da8; color: white; }
+[data-suggestion] { font-size: .9rem; }

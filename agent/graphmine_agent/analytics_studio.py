@@ -136,6 +136,7 @@ async def export_reviewed(analytics, workflow_id, example_id, expected_revision)
                "authorship": review.get("authorship", {"target_author": None, "reviewer": None}),
                "source_review": deepcopy(review),
                "evidence": {**{k: v for k, v in candidate.items() if k != "plan"},
+                            "session_id": record["session_id"], "turn_id": record.get("planning_turn_id"),
                             "result": analytics.result(workflow_id)}}
         row["messages"] = [
             {"role": "system", "content": "Return a normalized GraphMine workflow matching the supplied problem contracts. Use named step references and parameters/bindings."},

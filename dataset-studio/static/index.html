@@ -29,9 +29,9 @@
       <button role="tab" data-view="changes">Changes <span id="changes-count" class="count-pill" hidden></span></button>
     </nav>
     <div class="top-actions">
-      <button class="btn primary" id="add-btn" title="Add a conversation (n)"><span aria-hidden="true">＋</span> Add</button>
+      <button class="btn primary" id="add-btn" hidden title="Add a conversation (n)"><span aria-hidden="true">＋</span> Add</button>
       <button class="btn" id="export-btn" title="Export a new dataset version">Export</button>
-      <button class="btn" id="import-analytics-btn">Import analytics</button>
+      <button class="btn" id="import-analytics-btn" hidden>Import analytics</button>
       <input type="file" id="import-analytics-file" accept="application/json,.json" hidden aria-label="Import reviewed analytics exchange">
       <button class="icon-btn" id="theme-btn" title="Toggle light / dark" aria-label="Toggle theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none"/></svg></button>
       <button class="icon-btn" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Help">?</button>
@@ -68,7 +68,9 @@
           <button type="button" data-mode="rows" title="One entry per training row">Rows</button>
         </span>
         <label class="toggle"><input type="checkbox" id="deleted-toggle"> Show deleted</label>
+        <label class="toggle" id="legacy-toggle-label" hidden><input type="checkbox" id="legacy-toggle"> Show legacy steps</label>
         <select id="sort-select" title="Sort">
+          <option value="feedback">Feedback priority</option>
           <option value="file">File order</option>
           <option value="question">Question A–Z</option>
           <option value="problem">Problem</option>

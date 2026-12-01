@@ -606,6 +606,8 @@ class AnalyticsPlanner(AnalyticsLanes):
                     "device": body.device,
                 },
             )
+            from .analytics_choice_capture import record_turn
+            await record_turn(self, session_id, body, response, turn_id)
             return {**response, "turn_id": turn_id,
                     **({"session_title": title} if title else {})}
         except asyncio.CancelledError:

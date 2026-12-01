@@ -1075,6 +1075,21 @@ class AnalyticsService(AnalyticsResults):
             record.pop("error", None)
             try:
                 self._save(record)
+                if saved_mode(record).get("mode", "expert") == "expert":
+                    from .analytics_choice_capture import plan_hash, publish
+                    try:
+                        proposal = next((event.payload.get("plan") for event in self.database.events(
+                            record["session_id"], types=("workflow.chat",))
+                            if event.payload.get("turn_id") == record.get("planning_turn_id")
+                            and event.payload.get("role") == "assistant" and event.payload.get("status") == "ready"), None)
+                        await publish(self.events, record["session_id"], "plan_approved", {
+                            "turn_id": record.get("planning_turn_id"), "workflow_id": workflow_id,
+                            "revision": record["revision"], "mode": "expert", "timestamp": _now(),
+                            "proposed_plan_hash": plan_hash(proposal),
+                            "approved_plan_hash": plan_hash(record["validation"]["plan"]),
+                        })
+                    except Exception:
+                        _logger.exception("Could not record plan approval evidence")
                 task = asyncio.create_task(self._execute(workflow_id, admission))
             except BaseException:
                 if admission:

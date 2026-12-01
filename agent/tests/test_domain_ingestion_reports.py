@@ -139,6 +139,7 @@ def test_cli_exports_safe_offline_report_without_overwriting(
             assert "<script>window.injected=true</script>" not in html
             assert "\\u003c/script>" in html
             assert 'src="/app.js"' not in html and 'src="/vendor/' not in html
+            assert 'src="/feedback-fields.js"' not in html
             assert 'id="graphmine-report"' in html
             assert target.stat().st_mode & 0o777 == 0o600
             saved = (

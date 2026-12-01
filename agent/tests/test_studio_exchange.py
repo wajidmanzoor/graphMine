@@ -27,6 +27,10 @@ def exchange(recipes, monkeypatch):
     assert reviewed.status_code == 201, reviewed.text
     example = reviewed.json()
     url = f"/api/workflows/original/studio-export?example_id={example['id']}&expected_revision=1"
+    # The legacy handoff is now admin-only, including for its owner.
+    assert client.get(url, headers=alice).status_code == 403
+    with runtime.database._connect() as db:
+        db.execute("UPDATE accounts SET role='admin' WHERE username='alice'")
     return client, runtime, alice, bob, record, result, caps, example, url
 
 
@@ -40,7 +44,7 @@ def test_exchange_retains_attribution_schema_and_exact_execution_evidence(exchan
     assert row["source_review"] == example
     assert row["authorship"]["reviewer"]["name"] == "alice"
     assert row["context_origin"] == "derived_from_reviewed_workflow"
-    assert client.get(url, headers=bob).status_code == 404
+    assert client.get(url, headers=bob).status_code == 403
     assert client.get(url.replace("expected_revision=1", "expected_revision=2"), headers=alice).status_code == 409
     assert client.get(url.replace("expected_revision=1", "expected_revision=0"), headers=alice).status_code == 422
 

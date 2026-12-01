@@ -7,6 +7,8 @@ HELP = (
     "/feedback note [| expected answer] — flag an issue\n"
     "/correct expected answer — save a correction\n"
     "/rate 1–5 [note] — rate the last answer\n"
+    "/analysis yes|no — was the right analysis run?\n"
+    "/tag tag[,tag] — tag a failure (e.g. wrong_problem,too_slow)\n"
     "/note observation — save a research note\n"
     "/export — download this session and its evidence\n"
     "/status — show the model version\n"
@@ -45,7 +47,7 @@ def dispatch(database, settings, session_id, request, previous):
         return reply(
             f"Version: {settings.deployment_version}\nAnalysis selection: {router}\nPlanning and answers: {settings.llm_model}"
         )
-    if command not in {"feedback", "correct", "rate", "note"}:
+    if command not in {"feedback", "correct", "rate", "note", "analysis", "tag"}:
         return reply("Unknown local command. Nothing was sent to the model.\n" + HELP)
     if not text:
         return reply("Add a note after the command.\n" + HELP)
@@ -74,7 +76,21 @@ def dispatch(database, settings, session_id, request, previous):
             expected_behavior=None,
             category="rating",
             rating=int(score),
+            answer_quality=int(score),
         )
+    elif command == "analysis":
+        if text.lower() not in {"yes", "no"}:
+            return reply("Use /analysis yes or /analysis no.")
+        values.update(what_went_wrong=None, expected_behavior=None, right_analysis=text.lower() == "yes")
+    elif command == "tag":
+        from pydantic import ValidationError
+        values.update(what_went_wrong=None, expected_behavior=None,
+                      failure_tags=[tag.strip() for tag in text.split(",")])
+        try:
+            FeedbackCreate(**values)
+        except ValidationError:
+            return reply("Choose up to 6 tags: misunderstood_question, wrong_problem, wrong_parameters, "
+                         "bad_explanation, query_or_graph_wrong, too_slow, other.")
     elif not wrong.strip() or (separator and not expected.strip()):
         return reply(
             "Use /feedback your note, optionally followed by | what you expected."

@@ -230,6 +230,8 @@ class ReviewedExamples:
 def register_example_routes(router):
     @router.get("/workflows/{workflow_id}/studio-export")
     async def studio_export(workflow_id: str, request: Request, example_id: str = Query(min_length=1), expected_revision: int = Query(ge=1)):
+        from .account_api import administrator
+        administrator()
         from .analytics_studio import export_reviewed
         return await export_reviewed(request.app.state.runtime.analytics, workflow_id, example_id, expected_revision)
 
