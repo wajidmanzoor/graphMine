@@ -98,7 +98,9 @@ def test_template_use_validates_real_native_inputs_and_waits_for_review(recipes)
     assert record["validation"]["plan"]["steps"][0]["parameters"]["requested_k"] == 2
     assert record["source_template"]["id"] == template["id"]
     assert not runtime.analytics.tasks
-    assert runtime.analytics.get("original")["validation"] == original["validation"]
+    saved_validation = runtime.analytics.get("original")["validation"]
+    assert {k: v for k, v in saved_validation.items() if k != "workflow_plan"} == original["validation"]
+    assert saved_validation["workflow_plan"] == original["validation"]["plan"]
     assert client.get("/api/workflow-templates", headers=alice).json() == [template]
     # The reused recipe actually runs through the verified CPU engine after approval.
     response = client.post(

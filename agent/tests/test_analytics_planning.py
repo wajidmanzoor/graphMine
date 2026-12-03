@@ -523,7 +523,9 @@ async def test_explicit_count_waits_for_a_card_then_uses_native_validation(setup
     chosen = body.model_copy(update={"intent": "calculate", "problems": option["problems"], "parameters": option["parameters"],
                                     "option_id": option["id"], "option_turn_id": result["turn_id"]})
     ready = await planner.plan(session, chosen)
-    assert ready["status"] == "ready" and ready["validation"]["plan"] == ready["plan"]
+    from graphmine_agent.analytics_plan_schema import validate_workflow_plan
+    assert ready["status"] == "ready" and ready["validation"]["workflow_plan"] == ready["plan"]
+    validate_workflow_plan(ready["plan"], ["main"])
     assert ready["plan"]["steps"][0]["problem"] == "triangle-counting"
     assert len(planner.candidate_calls) == 0
 
@@ -546,7 +548,9 @@ async def test_planner_preserves_device_policy_through_native_validation(setup, 
     result = await planner.plan(session, body)
     assert result["status"] == "ready"
     assert result["plan"]["device"] == device
-    assert result["plan"]["steps"][0]["device"] == device
+    from graphmine_agent.analytics_plan_schema import validate_workflow_plan
+    validate_workflow_plan(result["plan"], ["main"])
+    assert result["validation"]["plan"]["steps"][0]["device"] == device
     assert all(payload["device_policy"] == device for _, payload, _ in planner.calls)
 
 
@@ -611,7 +615,7 @@ async def test_restored_gpu_community_profiles_reach_the_planner(setup):
     )
     result = await planner.plan(session, body)
     assert result["status"] == "ready"
-    assert result["plan"]["steps"][0]["device"] == "gpu"
+    assert result["validation"]["plan"]["steps"][0]["device"] == "gpu"
     card = next(
         row
         for row in planner.calls[-1][1]["problems"]

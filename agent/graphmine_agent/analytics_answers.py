@@ -569,7 +569,8 @@ def writer_observers(settings, events, database, session_id, turn_id, *, power=N
     async def on_call(**observation):
         if database.capture:
             database.capture.model_call(session_id, stage=call.get('stage', 'answer'), turn_id=turn_id,
-                                        workflow_id=context.get('workflow_id'), **observation)
+                                        workflow_id=context.get('workflow_id'), revision=context.get('revision'),
+                                        mode=context.get('mode'), **observation)
         response = observation.get('response')
         response = response if isinstance(response, dict) else {}
         call['model_provenance'] = settings.model_provenance('analyst', served_model=response.get('model'))

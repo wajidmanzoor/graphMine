@@ -7,9 +7,11 @@ SameSite=Strict cookie; only their SHA-256 is written to
 signed in without storing anything that works as a login.
 
 Roles:
-- ``admin`` sees every dataset and manages users (create users and admins,
+- ``admin`` sees every ordinary dataset and manages users (create users and admins,
   grant dataset access, reset passwords, remove users).
 - ``user`` sees only the datasets granted to them, plus datasets they create.
+Capture datasets require ownership or an explicit reviewer/editor grant for
+either role.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from copy import deepcopy
 
 from studio_captures import dataset_key, key_owner
 
@@ -81,6 +84,7 @@ class AccountFileLock:
                 fcntl.flock(self.file, fcntl.LOCK_EX)
                 self.auth.users = self.auth._load(self.auth.users_path).get("users", {})
                 self.auth.sessions = self.auth._load(self.auth.sessions_path).get("sessions", {})
+                self.auth.shares = self.auth._load(self.auth.folder / "capture-sharing.json").get("datasets", {})
             self.depth += 1
             return self
         except BaseException:
@@ -228,6 +232,9 @@ class Auth:
             if self._admins() == [username]:
                 raise AuthError("Keep at least one active admin")
             del self.users[username]
+            for grants in self.shares.values():
+                grants.pop(username, None)
+            self._save(self.folder / "capture-sharing.json", "datasets", self.shares)
             self._end_sessions_of(username)
             self._save_users()
 
@@ -270,11 +277,52 @@ class Auth:
         if not user or user.get("disabled"):
             return False
         if key_owner(key) is not None:
-            # Captured conversations: their own account only, admins included.
-            link = user.get("graphmine") or {}
-            return (bool(link.get("id")) and dataset_key(link["id"]) == key
-                    and bool(self.graphmine) and self.graphmine.active(link["id"]))
+            return self.capture_role(username, key) is not None
         return user["role"] == "admin" or key in user.get("datasets", [])
+
+    def capture_role(self, username, key):
+        user = self.users.get(username) or {}
+        owner = key_owner(key)
+        if not owner or not user or user.get("disabled") or not self.graphmine or not self.graphmine.active(owner):
+            return None
+        if (user.get("graphmine") or {}).get("id") == owner:
+            return "owner"
+        return (self.shares.get(key, {}).get(username) or {}).get("role")
+
+    def capture_links(self, username):
+        """Only owners and explicitly shared accounts cause capture materialization."""
+        links = [u["graphmine"] for u in self.users.values() if u.get("graphmine")]
+        return [link for link in links if self.can_access(username, dataset_key(link["id"]))]
+
+    def capture_access(self, actor, key):
+        with self.lock:
+            if self.capture_role(actor, key) != "owner" and not self.is_admin(actor):
+                raise Forbidden("Only the owner or an admin can manage capture sharing")
+            if not key_owner(key):
+                raise ValueError("Sharing is for capture datasets")
+            return {"key": key, "grants": deepcopy(self.shares.get(key, {})),
+                    "accounts": sorted(n for n, u in self.users.items() if not u.get("disabled"))}
+
+    def share_capture(self, actor, key, username, role):
+        with self.lock:
+            self.capture_access(actor, key)
+            if username not in self.users:
+                raise ValueError("Choose an existing named account")
+            if role not in (None, "reviewer", "editor"):
+                raise ValueError("Choose reviewer or editor")
+            if (self.users[username].get("graphmine") or {}).get("id") == key_owner(key):
+                raise ValueError("The owner already has access")
+            grants = self.shares.setdefault(key, {})
+            before = deepcopy(grants.get(username))
+            if role is None:
+                grants.pop(username, None)
+            else:
+                grants[username] = {"role": role, "by": actor, "at": _iso(_now())}
+            self._save(self.folder / "capture-sharing.json", "datasets", self.shares)
+            with (self.folder / "capture-sharing-history.jsonl").open("a") as stream:
+                stream.write(json.dumps({"key": key, "account": username, "before": before,
+                    "after": grants.get(username), "by": actor, "at": _iso(_now())}) + "\n")
+            return self.capture_access(actor, key)
 
     def visible(self, username: str, datasets: list[dict]) -> list[dict]:
         return [d for d in datasets if self.can_access(username, d["key"])]

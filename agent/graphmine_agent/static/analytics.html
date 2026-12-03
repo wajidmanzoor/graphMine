@@ -155,6 +155,9 @@
       <section id="expert-panel" class="panel" hidden aria-labelledby="expert-heading">
         <div class="section-heading"><div><p class="eyebrow">Explicit plan</p><h2 id="expert-heading">Workflow editor</h2></div><button id="load-editor" class="quiet">Load current plan</button></div>
         <p class="muted">Use registered problems and the saved inputs in Data. Validation checks parameters, dependencies and output types.</p>
+        <p class="muted">Use workflow plan v1: <code>{version, device, steps: [{id, problem, input, parameters, bindings}]}</code>. Copy it from Dataset Studio with <b>Copy plan</b>; status and message belong outside the plan. Load the same graph inputs first.</p>
+        <p class="muted">To correct a run, choose <b>Edit plan</b>, change the problem or parameters, validate, approve and run. This creates the next revision in this conversation. In Dataset Studio’s Chat view, choose <b>Use this plan as the correction</b>, check and save the original model step, then review and approve step by step. Earlier answers become stale. Owners can share their capture dataset with named reviewers or editors under <b>Users and access</b>.</p>
+        <p class="muted">Studio’s structured Route and Plan editors use the same format as Advanced JSON. Students approve each step. Admins retain tag, deletion and bulk tools, and can explicitly override stale reviews.</p>
         <label class="visually-hidden" for="plan-editor">Structured workflow JSON</label><textarea id="plan-editor" rows="16" spellcheck="false" class="code-editor"></textarea><div class="form-actions"><button id="save-editor" class="primary">Validate and save plan</button></div>
       </section>
       <section id="workflow-panel" class="panel" hidden aria-labelledby="workflow-heading">

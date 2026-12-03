@@ -131,6 +131,23 @@ window.GraphMineActivity = ({state, api, node, W, methodName, qualityDescription
     const checks = node("ul", {class: "activity-checks"});
     checks.append(node("li", {}, `${record.validation?.workflow_hash ? "✓" : "—"} Plan and input validation${record.validation?.workflow_hash ? " passed" : " not recorded"}`));
     checks.append(node("li", {}, record.approved_hash ? (record.approved_hash === record.validation?.workflow_hash ? "✓ Approved plan matches saved validation" : "✗ Approved plan does not match saved validation") : "— Plan approval not recorded"));
+    if (record.approved_plan) {
+      const approval = node("details", {class: "activity-plan-approval"});
+      approval.append(node("summary", {}, `Plan approval · revision ${record.revision} · ${record.approved_by?.name || "approver not recorded"}`));
+      const before = record.proposed_plan || record.loaded_plan, after = record.approved_plan;
+      if (before) {
+        const left = W.stringify(before, true).split("\n"), right = W.stringify(after, true).split("\n");
+        const diff = [];
+        for (let i = 0; i < Math.max(left.length, right.length); i++) {
+          if (left[i] === right[i]) { if (left[i] !== undefined) diff.push(`  ${left[i]}`); }
+          else { if (left[i] !== undefined) diff.push(`− ${left[i]}`); if (right[i] !== undefined) diff.push(`+ ${right[i]}`); }
+        }
+        approval.append(node("h4", {}, "Proposed → approved plan"), node("pre", {}, diff.join("\n")));
+      } else approval.append(node("h4", {}, "Approved plan"), node("pre", {}, W.stringify(after, true)));
+      const hashes = node("details");
+      hashes.append(node("summary", {}, "Hash details"), node("pre", {}, W.stringify({proposed: record.proposed_plan_hash, approved: record.approved_plan_hash}, true)));
+      approval.append(hashes); parent.append(approval);
+    }
     for (const step of record.validation?.plan?.steps || []) {
       const result = record.steps?.[step.id] || {};
       checks.append(node("li", {}, `${result.status === "completed" ? "✓" : result.status === "failed" ? "✗" : "—"} ${methodName(step.problem)}: ${result.status || "pending"}${result.complete === false ? " · incomplete output" : ""}`));
@@ -170,7 +187,7 @@ window.GraphMineActivity = ({state, api, node, W, methodName, qualityDescription
       for (const sentence of sentences) {
         const matches = sources.filter(source => (source.text || source.statement || "").includes(sentence) || sentence.includes(source.text || source.statement || "\0"));
         if (!matches.length) continue;
-        const mapping = node("section", {class: "grounding-evidence"}); mapping.append(md(formatAnswer({...answer, text: sentence}, record), answer));
+        const mapping = node("section", {class: "grounding-evidence"}); mapping.append(md(formatAnswer({...answer, display_snapshot: null, text: sentence}, record), answer));
         for (const source of matches) mapping.append(node("small", {}, `Supported by ${source.title || "recorded fact"}`), copyId(source.ref || source.id));
         body.append(mapping);
       }

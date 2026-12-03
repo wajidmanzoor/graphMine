@@ -20,7 +20,7 @@
     </label>
     <div class="search">
       <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
-      <input id="search" type="search" placeholder="Search questions, outputs, notes…  try  op:k-core stage:PlanDraft has:clarify" autocomplete="off" spellcheck="false">
+      <input id="search" type="search" placeholder="Search questions, outputs, notes…  try  problem:maximum-clique failure_tag:wrong_problem right_analysis:no" autocomplete="off" spellcheck="false">
       <kbd class="search-kbd">/</kbd>
     </div>
     <nav class="views" role="tablist" aria-label="Views">
@@ -267,7 +267,7 @@
           </dl>
           <dl>
             <dt><code>op:k-core</code></dt><dd>Problem (also <code>problem:</code>, <code>impl:</code>)</dd>
-            <dt><code>stage:PlanDraft</code></dt><dd>Output schema</dd>
+            <dt><code>stage:AnalyticsPlan</code></dt><dd>Output schema</dd>
             <dt><code>split:validation</code></dt><dd>Split (also <code>model:analyst</code>)</dd>
             <dt><code>review:needs_fix</code></dt><dd>Review state</dd>
             <dt><code>label:checked</code></dt><dd>Your labels</dd>
@@ -285,6 +285,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="analytics-wire.js"></script>
+  <script src="analytics-markdown.js"></script>
+  <script src="review.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

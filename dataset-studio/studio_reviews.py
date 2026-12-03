@@ -81,7 +81,14 @@ class Reviews:
         ACTOR, utc_now = self._host().ACTOR, self._host().utc_now
         ex = self.effective(rid, state_override=state)
         if patch.get("review") == "approved":
+            stale = self.stale_reason(ex)
+            override = bool(patch.get("stale_override") and getattr(ACTOR, "admin", False))
+            if stale and not override:
+                raise ValueError(stale)
             issues = self.validate(ex)
+            if override:
+                state["stale_override"] = self.stale_signature(ex)
+                issues = [i for i in issues if i["field"] != "stale"]
             error = next((i["message"] for i in issues if i["level"] == "error"), None)
             if error:
                 raise ValueError(f"Fix this example before approving: {error}")

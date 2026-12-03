@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
 from .analytics import AnalyticsError, InputReference, WorkflowRequest, _json, _seconds
+from .workflow_plan import public_workflow_plan
 from .analytics_answers import build_facts
 from .database import RecordNotFound
 from .datasets import _owner
@@ -73,7 +74,7 @@ class WorkflowTemplates:
             "id": new_id("template"),
             "name": body.name.strip(),
             "created_at": utc_now().isoformat(),
-            "plan": record["validation"]["plan"],
+            "plan": public_workflow_plan(record["validation"]["plan"]),
             "input_kinds": {
                 alias: ref["kind"] for alias, ref in record["input_files"].items()
             },
@@ -108,7 +109,7 @@ class WorkflowTemplates:
             raise AnalyticsError(
                 "Bind every template input to a file of its declared kind"
             )
-        plan = copy.deepcopy(template["plan"])
+        plan = public_workflow_plan(template["plan"])
         steps = {step["id"]: step for step in plan["steps"]}
         for step_id, values in body.parameters.items():
             if step_id not in steps:

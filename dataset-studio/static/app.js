@@ -59,7 +59,7 @@ const hideTip = () => (tip.hidden = true);
 // ------------------------------------------------------------------ constants
 // In the order GraphMine runs them in a chat; labels follow the agent's own progress messages.
 const STAGES = ["AnalyticsRoute", "AnalyticsPlan", "AnalyticsPlanNormalized", "AnalyticsAnswer", "RouteDecision", "PlanDraft", "GroundedNarrative", "TurnDecision"];
-const STAGE_LABEL = { AnalyticsRoute: "Analytics routing", AnalyticsPlan: "Analytics planning", AnalyticsPlanNormalized: "Reviewed workflow", AnalyticsAnswer: "Analytics answer", RouteDecision: "Understanding", PlanDraft: "Planning", GroundedNarrative: "Analyst answer", TurnDecision: "Follow-up check" };
+const STAGE_LABEL = { AnalyticsRoute: "Route", AnalyticsPlan: "Plan", AnalyticsPlanNormalized: "Plan", AnalyticsAnswer: "Answer", RouteDecision: "Understanding", PlanDraft: "Planning", GroundedNarrative: "Analyst answer", TurnDecision: "Follow-up check" };
 const STAGE_HELP = {
   RouteDecision: "RouteDecision (planner): which problem/problem answers the question, or what to ask the user",
   PlanDraft: "PlanDraft (planner): concrete plan with parameters, outputs and backend",
@@ -99,7 +99,7 @@ const S = {
   mode: store.get("mode", "conv") === "rows" ? "rows" : "conv",
   selected: new Set(), currentId: null,
   convs: new Map(), convOrder: [], convKey: null, rowView: false,
-  view: "browse", tab: "conversation", outputMode: store.get("outputMode", "tree"),
+  view: "browse", tab: "conversation", outputMode: "chat",
   editing: null,
   visible: [], flatOrder: [], rendered: 0,
   families: new Map(), topics: new Map(), problems: new Map(),
@@ -265,8 +265,8 @@ function buildConvs() {
   const idx = new Map(S.examples.map((e, i) => [e.id, i]));
   const map = new Map();
   for (const e of S.examples) {
-    if (!map.has(e.group)) map.set(e.group, { key: e.group, steps: [] });
-    map.get(e.group).steps.push(e);
+    if (!map.has(convKeyOf(e))) map.set(convKeyOf(e), { key: convKeyOf(e), steps: [] });
+    map.get(convKeyOf(e)).steps.push(e);
   }
   for (const c of map.values()) {
     const branchStart = new Map();
@@ -311,7 +311,7 @@ const FACETS = [
   { key: "adapter", label: "Model", get: (e) => [e.adapter], fmt: (v) => (v === "planner" ? "Planner" : v === "analyst" ? "Analyst" : v) },
   { key: "split", label: "Split", get: (e) => [e.split] },
   { key: "schema", label: "Stage", get: (e) => [e.schema || NONE], fmt: (v) => (v === NONE ? "(unknown)" : `${STAGE_LABEL[v] || v}`), dot: true },
-  { key: "outcome", label: "Expected outcome", get: (e) => [e._outcome], fmt: (v) => v.replace(/_/g, " ") },
+  { key: "outcome", label: "Expected outcome", get: (e) => [e._outcome], fmt: outcomeLabel },
   { key: "conv", label: "Conversation", get: (e) => [e.turns.length ? "multi-turn" : "single turn", ...(e._clarify ? ["asks for more info"] : [])] },
   { key: "progress", label: "Progress", get: (e) => [e._progress], fmt: (v) => PROGRESS[v] || v, order: PROGRESS_ORDER },
   { key: "family", label: "Family", get: (e) => [S.problems.get(e.tags.problem_id)?.family || NONE], fmt: (v) => S.families.get(v)?.title || (v === NONE ? "(untagged)" : v), search: true },
@@ -330,8 +330,9 @@ const FACETS = [
 ];
 // Separate facets keep diagnostic tags and calculation choices easy to combine.
 FACETS.push(
+  {key: "expert_revision", label: "Has expert revision", get: e => e.capture?.has_expert_revision ? ["yes"] : []},
   {key: "failure_tag", label: "Failure tag", get: failureTags, order: FAILURE_TAGS, fmt: v => v.replace(/_/g, " ")},
-  {key: "right_analysis", label: "Right analysis?", get: e => (e.capture?.feedback || []).some(f => f.right_analysis === false) ? ["false"] : [], fmt: () => "No"},
+  {key: "right_analysis", label: "Right analysis?", get: e => (e.capture?.feedback || []).some(f => f.right_analysis === false) ? ["no"] : [], fmt: () => "No"},
   {key: "calculation_choice", label: "Calculation choice", get: e => skippedTop(e) ? ["user skipped top card"] : []},
 );
 const FACET_BY_KEY = Object.fromEntries(FACETS.map((f) => [f.key, f]));
@@ -339,7 +340,7 @@ const FIELD_ALIASES = {
   op: "problem", problem: "problem", topic: "topic", family: "family", impl: "backend", backend: "backend", implementation: "backend",
   stage: "schema", schema: "schema", split: "split", model: "adapter", adapter: "adapter", review: "review",
   label: "labels", labels: "labels", status: "outcome", outcome: "outcome", lineage: "lineage", source: "lineage",
-  feedback: "feedback", failure_tag: "failure_tag", right_analysis: "right_analysis", calculation_choice: "calculation_choice", kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
+  expert_revision: "expert_revision", feedback: "feedback", failure_tag: "failure_tag", right_analysis: "right_analysis", calculation_choice: "calculation_choice", kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
 };
 
 function parseQuery(q) {
@@ -423,7 +424,7 @@ function computeVisible() {
         for (const v of new Set(f.get(e))) {
           if (!byConv) { m.set(v, (m.get(v) || 0) + 1); continue; }
           if (!m.has(v)) m.set(v, new Set());
-          m.get(v).add(e.group);
+          m.get(v).add(convKeyOf(e));
         }
       }
     }
@@ -437,7 +438,7 @@ function computeVisible() {
   // Conversations keep the position of their first matching row.
   const seen = new Set();
   S.convOrder = [];
-  if (byConv) for (const e of visible) if (!seen.has(e.group)) { seen.add(e.group); S.convOrder.push(e.group); }
+  if (byConv) for (const e of visible) if (!seen.has(convKeyOf(e))) { seen.add(convKeyOf(e)); S.convOrder.push(convKeyOf(e)); }
 }
 
 function sortExamples(list) {
@@ -540,15 +541,7 @@ function rowHtml(e) {
   if (e.tags.problem_id) pills.push(`<span class="tag-pill${e.manual_tags.problem_id ? " manual" : ""}" title="Problem">${esc(e.tags.problem_id)}</span>`);
   if (e.tags.backend) pills.push(`<span class="tag-pill${e.manual_tags.backend ? " manual" : ""}" title="Implementation">⚙ ${esc(e.tags.backend)}</span>`);
   for (const l of e.labels.slice(0, 3)) pills.push(`<span class="label-chip ro">${esc(l)}</span>`);
-  if (e.capture) {
-    const feedback = e.capture.feedback || [];
-    for (const right of new Set(feedback.map(f => f.right_analysis).filter(v => v != null)))
-      pills.push(`<span class="chip">Right analysis: ${right ? "Yes" : "No"}</span>`);
-    for (const quality of new Set(feedback.map(f => f.answer_quality ?? f.rating).filter(v => v != null)))
-      pills.push(`<span class="chip">Answer quality: ${esc(quality)}/5</span>`);
-    for (const tag of failureTags(e)) pills.push(`<span class="chip">${esc(tag)}</span>`);
-  }
-  return `<div class="row${cur ? " current" : ""}${e.deleted ? " deleted" : ""}" data-id="${esc(e.id)}">
+  return `<div class="row${cur ? " current" : ""}${e.deleted ? " deleted" : ""}" data-id="${esc(e.id)}" title="${esc(e.plan_summary || "")}">
     <input type="checkbox" data-sel="${esc(e.id)}"${S.selected.has(e.id) ? " checked" : ""} aria-label="Select">
     <div>
       <div class="row-top">${stageChip(e.schema)}<span class="chip split ${e.split}">${esc(e.split)}</span>${kindChip}
@@ -556,7 +549,7 @@ function rowHtml(e) {
         ${e.turns.length ? `<span class="chip" title="Earlier conversation turns">↩ ${e.turns.length} turns</span>` : ""}
         ${e.review !== "unreviewed" ? reviewBadge(e.review) : ""}${issueBadge(e)}</div>
       <div class="row-q">${esc(e._q) || '<span class="muted">(empty question)</span>'}</div>
-      <div class="row-meta">${pills.join("")}</div>
+      <div class="row-meta">${pills.join("")}${reviewBadges([e])}</div>
     </div></div>`;
 }
 
@@ -598,7 +591,7 @@ function convRowHtml(key) {
   if (c.lineage) pills.push(`<span class="tag-pill" title="Graph source">${esc(c.lineage)}</span>`);
   const matched = steps.filter((e) => S.visibleSet.has(e.id)).length;
   const changed = steps.filter((e) => e.kind !== "original" || e.deleted).length;
-  return `<div class="row conv${key === S.convKey ? " current" : ""}${c.live.length ? "" : " deleted"}" data-conv="${esc(key)}">
+  return `<div class="row conv${key === S.convKey ? " current" : ""}${c.live.length ? "" : " deleted"}" data-conv="${esc(key)}" title="${esc(steps.map(e => e.plan_summary).filter(Boolean).join("; "))}">
     <input type="checkbox" data-csel="${esc(key)}"${nSel && nSel === ids.length ? " checked" : ""}${nSel && nSel < ids.length ? " data-partial" : ""} aria-label="Select conversation">
     <div>
       <div class="row-top"><span class="chip split ${c.split}">${esc(c.split)}</span>${stageSummary(steps)}
@@ -606,7 +599,7 @@ function convRowHtml(key) {
         ${changed ? `<span class="chip kind-edited" title="Steps with pending changes">${changed} changed</span>` : ""}
         ${reviewSummary(steps.filter((e) => !e.deleted))}${issueSummary(steps.filter((e) => !e.deleted))}</div>
       <div class="row-q">${esc(c.question) || '<span class="muted">(empty question)</span>'}</div>
-      <div class="row-meta">${pills.join("")}</div>
+      <div class="row-meta">${pills.join("")}${reviewBadges(steps)}</div>
     </div></div>`;
 }
 
@@ -658,7 +651,7 @@ function renderBulkbar() {
   const n = S.selected.size;
   $("#bulkbar").hidden = n === 0;
   if (S.mode === "conv") {
-    const convs = new Set([...S.selected].map((id) => S.byId.get(id)?.group));
+    const convs = new Set([...S.selected].map((id) => (S.byId.has(id) ? convKeyOf(S.byId.get(id)) : null)));
     $("#bulk-count").textContent = `${plural(convs.size, "conversation")} (${plural(n, "row")}) selected`;
   } else $("#bulk-count").textContent = `${n} selected`;
 }
@@ -670,13 +663,22 @@ function renderStatus() {
   const d = S.dataset || {};
   $("#status-strip").innerHTML = [
     `<span title="${esc(d.description || "")}"><b>${esc(d.name || d.path || "")}</b> <span class="muted">${esc(d.path || "")} (${esc(d.layout || "")})</span></span>`,
-    `<span>${new Set(ex.map((e) => e.group)).size.toLocaleString()} conversations · ${ex.length.toLocaleString()} training rows (${train.toLocaleString()} train · ${(ex.length - train).toLocaleString()} validation)</span>`,
+    `<span>${new Set(ex.map((e) => convKeyOf(e))).size.toLocaleString()} conversations · ${ex.length.toLocaleString()} training rows (${train.toLocaleString()} train · ${(ex.length - train).toLocaleString()} validation)</span>`,
     `<span>${new Set(ex.map((e) => norm(e._q))).size.toLocaleString()} distinct questions</span>`,
     `<span title="${esc(S.meta.strict_schema_error || "")}">Schema check: <b>${S.meta.strict_schema ? "strict (agent schemas)" : "agent unavailable; training export blocked"}</b></span>`,
     `<span>${changes ? `<b>${changes}</b> pending change${changes > 1 ? "s" : ""} (saved; written on export)` : "No changes"}</span>`,
   ].join('<span class="sep">|</span>');
+  if (!isAdmin()) {
+    const groups = [...S.convs.values()].filter(c => c.live.length);
+    const approved = groups.filter(c => c.live.every(e => e.review === "approved")).length;
+    const needsFix = groups.filter(c => c.live.some(e => e.review === "needs_fix")).length;
+    const toReview = groups.filter(c => c.live.some(e => e.review === "unreviewed")).length;
+    $("#status-strip").textContent = `${groups.length} conversations · ${toReview} to review · ${approved} approved · ${needsFix} needs fix`;
+  }
   const counts = Object.fromEntries(FAILURE_TAGS.map(tag => [tag, ex.filter(e => failureTags(e).includes(tag)).length]));
-  if (ex.some(e => e.capture)) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Rows by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")}</span>`);
+  const turns = [...new Map(ex.filter(e => e.capture).map(e => [`${e.capture.session_id}:${e.capture.turn_id}`, e.capture])).values()];
+  const untagged = turns.filter(cap => cap.feedback?.length && !cap.feedback.some(f => f.failure_tags?.length)).length;
+  if (turns.length) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Rows by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")} · ${untagged} with feedback but no tags (legacy or untagged)</span>`);
   const pill = $("#changes-count");
   pill.hidden = !changes;
   pill.textContent = changes;
@@ -784,6 +786,7 @@ function backendOptions(selected, auto, op) {
 }
 
 function tagCardHtml(e) {
+  if (!isAdmin()) return `<div class="card"><div class="card-head">Review this step</div><div class="card-body"><div class="review-seg">${REVIEW_ORDER.map(r => `<button data-review="${r}" ${r === "approved" && e.stale ? "disabled" : ""}>${REVIEW[r].label}</button>`).join("")}</div><textarea id="notes-input" placeholder="Reviewer notes">${esc(e.notes)}</textarea></div></div>`;
   const a = e.auto_tags || {};
   const m = e.manual_tags || {};
   const refs = (a.reference_backends || []).join(", ");
@@ -822,7 +825,7 @@ function conversationHtml(e) {
   const ed = S.editing?.id === e.id ? S.editing : null;
   const editingPrompts = ed?.kind === "prompts";
   const editingOutput = ed?.kind === "output";
-  const conv = S.convs.get(e.group);
+  const conv = S.convs.get(convKeyOf(e));
   const siblings = conv ? conv.live : [];
   const sibHtml = siblings.length > 1 ? `<div class="siblings"><span class="muted">${S.mode === "conv" ? "Steps in this conversation:" : "Same conversation:"}</span>${siblings
     .map((x) => `<button class="chip stage-${esc(x.schema)}${x.id === e.id ? " current" : ""}" data-goto="${esc(x.id)}" title="${esc(x.id)}"><span class="dot"></span>${esc(STAGE_LABEL[x.schema] || x.schema)}${x.variant && !HIDDEN_VARIANTS.includes(x.variant) ? ` · ${esc(x.variant.replace(/_/g, " "))}` : ""}${x.kind === "clone" ? " · duplicated" : ""}</button>`).join("")}
@@ -837,19 +840,14 @@ function conversationHtml(e) {
 
   let outputBody;
   if (editingOutput) {
-    outputBody = `<textarea class="json-edit" id="output-editor" spellcheck="false">${esc(ed.text)}</textarea>
-      <div class="editor-actions"><span class="state" id="editor-state"></span>
-        <button class="btn small ghost" data-act="format-json">Format</button>
-        <button class="btn small ghost" data-act="cancel-edit">Cancel</button>
-        <button class="btn small primary" data-act="save-output" id="save-output">Save output</button></div>
-      <div id="editor-issues" class="issues" style="margin-top:8px"></div>`;
+    outputBody = outputEditorHtml();
   } else {
-    outputBody = S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.output)}</div>` : `<pre class="json-pretty">${highlightJson(e.output)}</pre>`;
+    outputBody = isPlan(e) ? planDisplayHtml(e) : S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.output)}</div>` : `<pre class="json-pretty">${highlightJson(e.output)}</pre>`;
   }
 
   return `
-    ${issuesHtml(e.issues)}
-    ${evidenceHtml(e)}${rowFeedbackHtml(e)}${tagCardHtml(e)}
+    ${issuesHtml(e.issues)}${e.stale && isAdmin() ? `<button class="btn" data-override-stale="${esc(e.id)}">Override stale input and approve</button>` : ""}
+    ${evidenceHtml(e)}${rowFeedbackHtml(e)}${e.schema === "AnalyticsAnswer" ? answerEvidenceHtml(e.capture?.answer, e.output) : ""}${tagCardHtml(e)}
     <div class="card"><div class="card-head">Conversation
         <span class="muted" style="font-weight:400">${e.turns.length ? `${e.turns.length} earlier turn${e.turns.length > 1 ? "s" : ""} (context, not trained; other steps share them, so edit them in the conversation view)` : "single turn"}</span></div>
       <div class="card-body thread">
@@ -861,7 +859,7 @@ function conversationHtml(e) {
           <div class="bubble-head"><span class="target-tag">TRAINING TARGET</span> Expected output · ${esc(e.schema || "")}
             <span class="spacer"></span>
             ${editingOutput ? "" : `<span class="seg"><button data-omode="tree" class="${S.outputMode === "tree" ? "on" : ""}">Tree</button><button data-omode="pretty" class="${S.outputMode === "pretty" ? "on" : ""}">JSON</button></span>
-            <button class="link-btn" data-act="copy-output">copy</button><button class="btn small" data-act="edit-output">Edit (e)</button>`}</div>
+            <button class="link-btn" data-act="copy-output">${isPlan(e) ? "Copy plan" : "copy"}</button><button class="btn small" data-act="edit-output">Edit (e)</button>`}</div>
           ${outputBody}</div></div>
       </div></div>
     ${sibHtml}`;
@@ -898,30 +896,22 @@ function choiceHtml(cap) {
   const choices = (cap?.calculation_choices || []).map(c => `<div class="capture-choice"><b>Calculations shown · ${esc(c.mode)}</b>
     <ol>${(c.shown || []).map(card => `<li value="${Number(card.rank)}">${esc(card.problem)} (${esc(card.card_id)})${card.score_if_available != null ? ` · score ${esc(card.score_if_available)}` : ""}${c.chosen?.card_id === card.card_id ? " · chosen" : ""}</li>`).join("")}</ol>
     <p>${c.chosen ? `Chosen: #${esc(c.chosen.rank)} ${esc(c.chosen.problem)}${c.chose_top_ranked === false ? " · user skipped top card" : ""}` : "No choice recorded"}${c.edited_parameters ? " · parameters edited" : ""}</p></div>`).join("");
-  const approvals = (cap?.plan_approvals || []).map(p => `<details><summary>Expert plan approval${p.proposed_plan_hash && p.proposed_plan_hash !== p.approved_plan_hash ? " · plan edited" : ""}</summary><p>Proposed: <code>${esc(p.proposed_plan_hash || "Unknown")}</code></p><p>Approved: <code>${esc(p.approved_plan_hash)}</code></p></details>`).join("");
+  const approvals = (cap?.plan_approvals || []).map(p => approvalHtml(p)).join("");
   return choices + approvals;
 }
 function rowFeedbackHtml(e) {
-  if (!e.capture) return "";
+  if (!e.capture || (S.mode === "conv" && !S.rowView)) return "";
   return `<div class="capture-review"><ul class="feedback-list">${feedbackHtml(e.capture.feedback)}</ul>${choiceHtml(e.capture)}</div>`;
 }
 // What the person asked, saw and said in GraphMine; the steps below are the model's part.
 function captureCardHtml(c) {
-  const cap = c.live.find((e) => e.capture)?.capture || {};
-  const asked = cap.asked_at ? new Date(cap.asked_at).toLocaleString() : "";
-  const recorded = cap.workflow?.problems || cap.workflow?.operations || [];
-  const ops = recorded.join(" → ");
-  const facts = (cap.answer?.facts || []).map((f) => `<li>${esc(f.statement || f.text || f.id)}</li>`).join("");
-  const feedback = feedbackHtml(cap.feedback);
-  return `<div class="card capture"><div class="card-head">From GraphMine <span class="muted" style="font-weight:400">· asked ${esc(asked)}${cap.conversation_deleted ? " · the conversation was later deleted in GraphMine" : ""}</span></div>
-    <div class="card-body">
-      <div class="replay-line">${cap.dataset?.name ? `<span class="tag-pill" title="Data the question ran on">⌗ ${esc(cap.dataset.name)}</span>` : ""}
-        ${ops ? `<span class="tag-pill" title="What GraphMine computed">${esc(ops)}${cap.workflow.status ? ` · ${esc(cap.workflow.status)}` : ""}</span>` : ""}</div>
-      ${cap.answer?.lead || facts ? `<div class="capture-answer"><div class="muted">The answer they saw</div>${cap.answer?.lead ? `<p>${esc(cap.answer.lead)}</p>` : ""}${facts ? `<ul>${facts}</ul>` : ""}</div>` : ""}
-      <div class="muted">Their feedback</div>
-      ${feedback ? `<ul class="feedback-list">${feedback}</ul>` : '<p class="muted" style="margin:4px 0">No feedback on this question.</p>'}
-      <p class="muted" style="margin:8px 0 0">Correct a step with <b>Edit output</b>: it is saved as that step's training target. The model input stays exactly what GraphMine sent, so editing a step holds back the steps after it, whose input came from it.</p>
+  return captureTurns(c).map((rows, index) => {
+    const cap = rows[0].capture;
+    return `<div class="card capture"><div class="card-head">Turn ${index + 1} · ${esc(cap.question || primaryQ(rows[0]))}</div><div class="card-body">
+      ${graphContextHtml(cap)}${choiceHtml(cap)}${answerEvidenceHtml(cap.answer)}
+      <div class="turn-feedback"><b>Feedback for this turn</b><ul class="feedback-list">${feedbackHtml(cap.feedback) || '<li>No feedback recorded</li>'}</ul></div>
     </div></div>`;
+  }).join("");
 }
 
 function renderConvDetail(host) {
@@ -933,7 +923,7 @@ function renderConvDetail(host) {
   const captured = c.live.some((e) => e.capture);
   // Only steps written here can be discarded for good; anything else is soft-deleted.
   const allAdded = c.live.length && c.live.every((e) => e.kind === "new" || e.kind === "clone");
-  const removeBtn = !c.live.length ? '<button class="btn small" data-act="conv-restore">Restore conversation</button>'
+  const removeBtn = captured && !isAdmin() ? "" : !c.live.length ? '<button class="btn small" data-act="conv-restore">Restore conversation</button>'
     : allAdded ? '<button class="btn small danger-ghost" data-act="conv-discard" title="Remove every step permanently">Discard conversation</button>'
       : '<button class="btn small danger-ghost" data-act="conv-delete" title="Delete every step (restorable until export)">Delete conversation</button>';
   host.innerHTML = `
@@ -956,10 +946,10 @@ function renderConvDetail(host) {
       <div class="detail-id"><span title="${esc(c.key)}">${esc(c.key)}</span><button class="link-btn" data-act="copy-conv">copy</button>
         ${teachers.length ? `<span>· teacher ${esc(teachers.join(", "))}</span>` : ""}</div>
     </div>
-    <div class="detail-body" id="detail-body">${replayCardHtml(c)}${convTagCardHtml(c, steps)}${convThreadHtml(c, steps)}</div>`;
+    <div class="detail-body" id="detail-body">${captured && S.outputMode === "chat" ? captureChatHtml(c) : `${captured ? '<button class="btn" data-omode="chat">Chat</button>' : ""}${replayCardHtml(c)}${convTagCardHtml(c, steps)}${convThreadHtml(c, steps)}`}</div>`;
   if (S.editing?.kind === "output") initOutputEditor();
   if (S.editing?.kind === "next") initNextEditor();
-  loadConversationContext(c.key);
+  if (!captured) loadConversationContext(c.key);
 }
 
 // The replay card: which graph and domain the agent runs on, whether the model
@@ -1008,6 +998,7 @@ function mixedNote(pool, key, fmt) {
   return { mixed: true, value: "", text };
 }
 function convTagCardHtml(c, steps) {
+  if (!isAdmin()) return "";
   const pool = steps.filter((e) => !e.deleted).length ? steps.filter((e) => !e.deleted) : steps;
   const n = pool.length;
   // A manual tag is shown as selected only when every step carries the same one.
@@ -1060,11 +1051,12 @@ function evidenceHtml(e) {
 
 function reviewMini(e) {
   return `<span class="review-mini" role="group" aria-label="Review this step">${REVIEW_ORDER.map((r, i) =>
-    `<button data-sreview="${r}" class="${e.review === r ? "on" : ""}" title="${REVIEW[r].label} (${i + 1} when focused)" aria-pressed="${e.review === r}">${reviewIcon(r)}</button>`).join("")}</span>`;
+    `<button data-sreview="${r}" ${r === "approved" && e.stale && !isAdmin() ? "disabled" : ""} class="${e.review === r ? "on" : ""}" title="${REVIEW[r].label} (${i + 1} when focused)" aria-pressed="${e.review === r}">${reviewIcon(r)}</button>`).join("")}</span>`;
 }
 
 function outputEditorHtml() {
-  return `<textarea class="json-edit" id="output-editor" spellcheck="false">${esc(S.editing.text)}</textarea>
+  const e = S.byId.get(S.editing.id), structured = isPlan(e) || e?.schema === "AnalyticsRoute";
+  return `${structured ? correctionControlsHtml(e) + '<details class="advanced-editor"><summary>Advanced · raw JSON</summary>' : ""}<textarea class="json-edit" id="output-editor" spellcheck="false">${esc(S.editing.text)}</textarea>${structured ? "</details>" : ""}
     <div class="editor-actions"><span class="state" id="editor-state"></span>
       <button class="btn small ghost" data-act="format-json">Format</button>
       <button class="btn small ghost" data-act="cancel-edit">Cancel</button>
@@ -1077,18 +1069,18 @@ function stepHtml(e, n) {
   const variant = e.variant && !HIDDEN_VARIANTS.includes(e.variant) ? `<span class="chip" title="Variant">${esc(e.variant.replace(/_/g, " "))}</span>` : "";
   const kindChip = kindChipHtml(e);
   const body = ed?.kind === "output" ? outputEditorHtml()
-    : S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.output)}</div>` : `<pre class="json-pretty">${highlightJson(e.output)}</pre>`;
+    : isPlan(e) ? planDisplayHtml(e) : S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.output)}</div>` : `<pre class="json-pretty">${highlightJson(e.output)}</pre>`;
   const shownIssues = e.issues.filter((i) => i.level !== "info");
   const added = e.kind === "new" || e.kind === "clone";
-  const remove = e.deleted ? '<button class="link-btn" data-sact="restore">Restore</button>'
+  const remove = !canDeleteStep(e) ? "" : e.deleted ? '<button class="link-btn" data-sact="restore">Restore</button>'
     : added ? '<button class="link-btn danger" data-sact="discard" title="Remove this step permanently">Discard</button>'
       : '<button class="link-btn danger" data-sact="delete" title="Delete this step (restorable until export)">Delete</button>';
   const foot = ed?.kind === "output" ? "" : `<div class="step-foot">
       ${e.notes ? `<span class="step-note" title="${esc(e.notes)}">✎ ${esc(e.notes)}</span>` : ""}
       ${e.labels.map((l) => `<span class="label-chip ro">${esc(l)}</span>`).join("")}
       <span class="spacer"></span>
-      <button class="link-btn" data-sact="copy">copy</button>
-      <button class="link-btn" data-sact="edit">Edit output</button>
+      <button class="link-btn" data-sact="copy">${isPlan(e) ? "Copy plan" : "copy"}</button>
+      ${canEditTargets() ? '<button class="link-btn" data-sact="edit">Edit output</button>' : ""}
       ${remove}
       <button class="link-btn" data-sact="details" title="Model context, diff, history and notes for this step">Details →</button></div>`;
   return `<div class="turn step${e.id === S.currentId ? " focused" : ""}${e.deleted ? " deleted" : ""}" data-step="${esc(e.id)}">
@@ -1096,10 +1088,10 @@ function stepHtml(e, n) {
     <div class="bubble target">
       <div class="bubble-head"><span class="step-no" title="Step ${n}">${n}</span>${stageChip(e.schema)}
         <span class="muted">${e.adapter === "workflow" ? "normalized workflow" : e.adapter === "analyst" ? "analyst model" : "planner model"}</span>${variant}${kindChip}
-        <span class="tag-pill" title="Expected outcome">${esc(e._outcome.replace(/_/g, " "))}</span>
+        <span class="tag-pill" title="Expected outcome">${esc(outcomeLabel(e._outcome))}</span>
         <span class="spacer"></span>${issueBadge(e)}${reviewMini(e)}</div>
       ${issuesHtml(shownIssues)}
-      ${rowFeedbackHtml(e)}${body}${foot}
+      ${e.schema === "AnalyticsAnswer" ? answerEvidenceHtml(e.capture?.answer, e.output) : ""}${body}${foot}
     </div></div>`;
 }
 
@@ -1470,7 +1462,7 @@ async function loadDiff(e, body) {
     const tb = original.turns.map((t) => `${t.role}${t.status ? ` [${t.status}]` : ""}: ${t.text}`).join("\n");
     const ta = e.turns.map((t) => `${t.role}${t.status ? ` [${t.status}]` : ""}: ${t.text}`).join("\n");
     if (tb !== ta) parts.push(`<div class="card"><div class="card-head">Earlier turns</div><div class="card-body">${diffHtml(tb, ta)}</div></div>`);
-    if (J.stringify(original.output) !== J.stringify(e.output)) parts.push(`<div class="card"><div class="card-head">Expected output</div><div class="card-body">${diffHtml(J.stringify(original.output, null, 2), J.stringify(e.output, null, 2))}</div></div>`);
+    if (J.stringify(original.output) !== J.stringify(e.output)) parts.push(`<div class="card"><div class="card-head">Expected output</div><div class="card-body">${diffHtml(J.stringify(isPlan(e) ? e.original_workflow_plan : original.output, null, 2), J.stringify(humanOutput(e), null, 2))}</div></div>`);
     if (original.split !== e.split) parts.push(`<div class="card"><div class="card-head">Split</div><div class="card-body">${esc(original.split)} → <b>${esc(e.split)}</b></div></div>`);
     body.innerHTML = parts.join("") || '<div class="muted">Content is identical to the original; only tags, review, labels or notes changed.</div>';
   } catch (err) { fail(err); }
@@ -1498,15 +1490,16 @@ async function loadHistory(e, body) {
 // kind: "output" | "prompts" | "turns" edit one row (S.editing.id); "convq" edits the
 // opening question of the current conversation in every step that uses it.
 function startEdit(kind, id = S.currentId, extra = null) {
+  if (!canEditTargets()) return toast("Editor access is required to correct targets", true);
   const e = S.byId.get(id);
   if (!e) return;
-  const same = S.editing && S.editing.kind === kind && (kind === "convq" || kind === "ctx" ? S.editing.key === e.group && S.editing.old === extra : S.editing.id === id);
+  const same = S.editing && S.editing.kind === kind && (kind === "convq" || kind === "ctx" ? S.editing.key === convKeyOf(e) && S.editing.old === extra : S.editing.id === id);
   if (S.editing && !same && !confirm("Discard unsaved edits?")) return;
   if (S.tab !== "conversation") S.tab = "conversation";
-  if (kind === "output") S.editing = { kind, id, text: J.stringify(e.output, null, 2) };
+  if (kind === "output") S.editing = { kind, id, text: J.stringify(humanOutput(e), null, 2), status: e.output?.status, message: e.output?.message };
   if (kind === "prompts") S.editing = { kind, id, draft: Object.fromEntries(e.prompts.map((p) => [p.path, p.value])) };
-  if (kind === "ctx") S.editing = { kind, key: e.group, old: extra, text: extra };
-  if (kind === "convq") S.editing = { kind, key: e.group, text: S.convs.get(e.group).question };
+  if (kind === "ctx") S.editing = { kind, key: convKeyOf(e), old: extra, text: extra };
+  if (kind === "convq") S.editing = { kind, key: convKeyOf(e), text: S.convs.get(convKeyOf(e)).question };
   renderDetail();
   const el = kind === "prompts" ? $(`[data-ustep="${CSS.escape(id)}"] [data-prompt]`) || $("[data-prompt]")
     : kind === "output" ? $("#output-editor") : kind === "convq" ? $("#convq-editor") : $("#ctx-editor");
@@ -1529,10 +1522,12 @@ function syncDrafts() {
 
 const validateDraft = debounce(async (id, output, schema) => {
   try {
-    const { issues } = await api("/api/validate", { id, output, schema });
+    const signature = J.stringify(correctionPatch(S.editing, output));
+    const { issues } = await api("/api/validate", { id, ...correctionPatch(S.editing, output), schema });
     if (S.editing?.kind !== "output" || S.editing.id !== id) return;
-    S.editing.issues = issues;
-    $("#editor-issues").innerHTML = issuesHtml(issues.filter((i) => i.field !== "split" && i.field !== "context"));
+    if (signature !== J.stringify(correctionPatch(S.editing, J.parse(S.editing.text)))) return;
+    S.editing.issues = issues.filter(i => i.field !== "stale");
+    $("#editor-issues").innerHTML = issuesHtml(S.editing.issues.filter((i) => i.field !== "split" && i.field !== "context"));
     updateEditorState();
   } catch (err) { fail(err); }
 }, 350);
@@ -1545,7 +1540,7 @@ function updateEditorState() {
   else if (ed.issues?.some((i) => i.level === "error")) st.innerHTML = `<span class="ic critical">✕</span> Valid JSON, but fails validation`;
   else if (ed.issues) st.innerHTML = `<span class="ic good">✓</span> Valid ${esc(S.byId.get(ed.id)?.schema || "")}`;
   else st.innerHTML = '<span class="muted">Checking…</span>';
-  $("#save-output").disabled = !!ed.parseError;
+  $("#save-output").disabled = !!ed.parseError || !ed.issues || ed.issues.some(i => i.level === "error");
 }
 
 function initOutputEditor() {
@@ -1574,6 +1569,7 @@ function initOutputEditor() {
       onInput();
     }
   });
+  initCorrectionEditor(e);
   ta.style.height = Math.min(Math.max(260, ta.scrollHeight + 4), innerHeight * 0.65) + "px";
   onInput();
 }
@@ -1582,16 +1578,27 @@ async function saveOutput() {
   const ed = S.editing;
   let obj;
   try { obj = J.parse(ed.text); } catch { return toast("Fix the JSON first", true); }
-  if (ed.issues?.some((i) => i.level === "error") && !confirm("This output fails validation and would train Qwen on an invalid target. Save anyway?")) return;
+  if (!ed.issues || ed.issues.some(i => i.level === "error")) return toast("Fix validation errors before saving", true);
   const before = S.byId.get(ed.id);
   const oldAsk = before?.schema === "RouteDecision" && before._phase === 0 && asksForInfo(before.output) ? derivedClarification(before.output) : null;
-  if (!(await update(ed.id, { output: obj }, "Output saved"))) return;
+  if (ed.applyRoutePlan && before?.schema === "AnalyticsRoute") {
+    const problem = (obj.problems || obj.operations || [])[0];
+    const planRow = S.examples.find(e => e.capture?.turn_id === before.capture?.turn_id && e.capture?.session_id === before.capture?.session_id && e.schema === "AnalyticsPlan");
+    if (planRow?.workflow_plan) {
+      const plan = J.parse(planJson(planRow.workflow_plan));
+      plan.steps[0].problem = problem;
+      try {
+        const r = await api("/api/update-many", {patches: [{id: ed.id, patch: {output: obj}}, {id: planRow.id, patch: {workflow_plan: plan}}]});
+        r.examples.forEach(applyExample); applyIssues(r.issues); refreshAll();
+      } catch (err) { fail(err); return; }
+    } else return toast("No model plan step was recorded for this turn", true);
+  } else if (!(await update(ed.id, correctionPatch(ed, obj), "Output saved"))) return;
   S.editing = null;
   renderDetail();
   // The question GraphMine shows the user is derived from this output; keep the replies' copy in step.
   const newAsk = asksForInfo(obj) ? derivedClarification(obj) : null;
   if (oldAsk && newAsk && newAsk !== oldAsk) {
-    const c = S.convs.get(before.group);
+    const c = S.convs.get(convKeyOf(before));
     const replies = c.live.filter((e) => e._phase === 1 && e.turns.some((t) => t.role === "assistant" && t.text === oldAsk));
     if (replies.length) {
       try {
@@ -1657,7 +1664,7 @@ function applyExample(ex) {
 function applyIssues(map) {
   for (const [id, issues] of Object.entries(map || {})) {
     const e = S.byId.get(id);
-    if (e) { e.issues = issues; e._issue = issueLevel(e); }
+    if (e) { e.issues = issues; e._issue = issueLevel(e); e.stale = issues.find(i => i.field === "stale")?.message; e.review = e.stale ? "needs_fix" : e.recorded_review || e.review; }
   }
 }
 // Server summaries arrive with every change; a stale summary means the cached build report is too.
@@ -1685,9 +1692,9 @@ async function update(id, patch, msg) {
     applyIssues(r.issues);
     applyConversations(r.conversations);
     refreshAll();
-    if (id === S.currentId || (S.mode === "conv" && r.example.group === S.convKey)) { syncDrafts(); renderDetail(); }
+    if (id === S.currentId || (S.mode === "conv" && convKeyOf(r.example) === S.convKey)) { syncDrafts(); renderDetail(); }
     if (msg) toast(msg);
-    if (CONTENT_FIELDS.some((k) => k in patch)) autoBuild(r.example.group);
+    if (CONTENT_FIELDS.some((k) => k in patch)) autoBuild(convKeyOf(r.example));
     return r.example;
   } catch (err) { fail(err); return null; }
 }
@@ -1702,7 +1709,7 @@ async function bulk(patch, msg, ids = [...S.selected]) {
     syncDrafts();
     renderDetail();
     toast(`${msg} · ${plural(ids.length, S.mode === "conv" ? "step" : "example")}`);
-    if ("deleted" in patch) new Set(r.examples.map((e) => e.group)).forEach(autoBuild);
+    if ("deleted" in patch) new Set(r.examples.map((e) => convKeyOf(e))).forEach(autoBuild);
   } catch (err) { fail(err); }
 }
 async function revert(ids, msg) {
@@ -1792,7 +1799,7 @@ async function loadConversationContext(group) {
 function select(id, { scroll = false, rowView = false } = {}) {
   if (S.mode === "conv") {
     const e = S.byId.get(id);
-    if (e) selectConv(e.group, { stepId: id, scroll, rowView, reveal: true });
+    if (e) selectConv(convKeyOf(e), { stepId: id, scroll, rowView, reveal: true });
     return;
   }
   if (S.editing && S.currentId !== id) {
@@ -1909,7 +1916,7 @@ function renderCoverage() {
   const train = base.filter((e) => e.split === "train").length;
   const val = n - train;
   const distinct = new Set(base.map((e) => norm(e._q))).size;
-  const nConv = new Set(base.map((e) => e.group)).size;
+  const nConv = new Set(base.map((e) => convKeyOf(e))).size;
   const rev = Object.fromEntries(REVIEW_ORDER.map((r) => [r, base.filter((e) => e.review === r).length]));
   const reviewed = n - rev.unreviewed;
   const clarify = base.filter((e) => e._clarify).length;
@@ -2468,7 +2475,12 @@ function renderAccount() {
   $("#add-btn").hidden = !isAdmin() || !S.showLegacy;
   $("#account-name").textContent = S.me ? S.me.username : "";
   $("#account-who").innerHTML = S.me ? `Signed in as <b>${esc(S.me.username)}</b> · ${esc(S.me.role)}` : "";
-  $("#account-users").hidden = !isAdmin();
+  document.body.classList.toggle("student", !isAdmin());
+  document.body.classList.toggle("reviewer", !canEditTargets());
+  document.body.classList.toggle("captured-dataset", !!S.captureRole);
+  $("#account-users").hidden = !isAdmin() && S.captureRole !== "owner";
+  $("#bulk-review option[value=approved]").disabled = !isAdmin();
+  $("#bulk-review option[value=approved]").hidden = !isAdmin();
 }
 function toggleAccountMenu(open = $("#account-menu").hidden) {
   $("#account-menu").hidden = !open;
@@ -2492,7 +2504,8 @@ async function changePassword(ev) {
 
 // Admins create users and admins and decide which datasets each user may open.
 let usersData = null;
-async function openUsers() {
+async function openUsers(allAccounts = false) {
+  if (!allAccounts && (S.captureRole === "owner" || (isAdmin() && S.dataset?.key?.startsWith("graphmine-captures__")))) return openCaptureAccess().catch(fail);
   try {
     usersData = await api("/api/users");
     renderUsers();
@@ -2580,9 +2593,9 @@ function openExport() {
   $("#export-name").value = `studio-${stamp}`;
   $("#export-result").innerHTML = "";
   // A step written here becomes a training row once its conversation's build is current.
-  const replayed = (e) => e.kind === "new" && S.conversations[e.group]?.fresh && S.conversations[e.group]?.captured?.includes(e.id);
+  const replayed = (e) => e.kind === "new" && S.conversations[convKeyOf(e)]?.fresh && S.conversations[convKeyOf(e)]?.captured?.includes(e.id);
   const written = c((e) => e.kind === "new");
-  $("#export-summary").innerHTML = `${plural(new Set(live.map((e) => e.group)).size, "conversation")}, ${plural(live.length, "step")} (each step is its own row) · ${c((e) => e.kind === "edited")} edited · ${c((e) => e.kind === "annotated")} annotated only · ${c((e) => e.kind === "clone")} duplicated
+  $("#export-summary").innerHTML = `${plural(new Set(live.map((e) => convKeyOf(e))).size, "conversation")}, ${plural(live.length, "step")} (each step is its own row) · ${c((e) => e.kind === "edited")} edited · ${c((e) => e.kind === "annotated")} annotated only · ${c((e) => e.kind === "clone")} duplicated
     · ${written} written here: ${c(replayed)} with current model input (training rows), ${written - c(replayed)} without (needs-context.jsonl)
     · ${S.examples.filter((e) => e.deleted).length} deleted · ${c((e) => e.review === "approved")} approved · ${c((e) => e.review === "rejected")} rejected
     ${c((e) => e._issue === "error") ? `<br><span class="status-badge"><span class="ic critical">✕</span>${c((e) => e._issue === "error")} examples have validation errors and will be excluded from training export.</span>` : ""}`;
@@ -2779,6 +2792,20 @@ function bind() {
     if (tab) { S.tab = tab.dataset.tab; renderDetail(); return; }
     const go = t.closest("[data-goto]");
     if (go) { select(go.dataset.goto, { scroll: true, rowView: S.rowView }); return; }
+    if (t.closest("[data-copy-plan]")) { const e = S.byId.get(t.closest("[data-copy-plan]").dataset.copyPlan); copyText(planJson(e.workflow_plan), "Workflow plan copied"); return; }
+    const turn = t.closest("[data-turn]");
+    if (turn) { if (S.editing) return toast("Save or cancel this edit first", true); S.chatTurns[S.convKey] += +turn.dataset.turn; renderDetail(); return; }
+    const override = t.closest("[data-override-stale]");
+    if (override) { update(override.dataset.overrideStale, {review: "approved", stale_override: true}, "Approved with admin override"); return; }
+    const reviewStep = t.closest("[data-review-step]");
+    if (reviewStep) { S.currentId = reviewStep.dataset.reviewStep; S.rowView = true; S.tab = "conversation"; renderDetail(); return; }
+    const correction = t.closest("[data-use-revision]");
+    if (correction) {
+      const row = S.byId.get(correction.dataset.originalPlan);
+      const run = row.capture.runs.find(r => r.workflow_id === correction.dataset.useRevision && r.revision === +correction.dataset.revision);
+      if (run?.approved_plan) { S.currentId = row.id; S.rowView = true; startEdit("output", row.id); S.editing.text = planJson(run.approved_plan); renderDetail(); }
+      return;
+    }
     const om = t.closest("[data-omode]");
     if (om) { S.outputMode = om.dataset.omode; store.set("outputMode", S.outputMode); syncDrafts(); renderDetail(); return; }
     // conversation view: steps, per-step actions, conversation-wide review and labels
@@ -2794,7 +2821,7 @@ function bind() {
       switch (sact.dataset.sact) {
         case "edit": startEdit("output", id); break;
         case "edit-prompt": focusStep(id); startEdit("prompts", id); break;
-        case "copy": copyText(J.stringify(se.output, null, 2), "Output JSON copied"); break;
+        case "copy": copyText(J.stringify(humanOutput(se), null, 2), isPlan(se) ? "Workflow plan copied" : "Output JSON copied"); break;
         case "restore": update(id, { deleted: false }, "Step restored"); break;
         case "delete": update(id, { deleted: true }, "Step deleted (restorable until export)"); break;
         case "discard": if (confirm("Discard this step? It was written here, so this cannot be undone.")) revert([id], "Step discarded"); break;
@@ -2857,13 +2884,13 @@ function bind() {
       }
       case "conv-restore": bulk({ deleted: false }, "Conversation restored", currentConv().steps.map((x) => x.id)); break;
       case "conv-reset-tags": bulk({ tags: { topic_id: null, problem_id: null, backend: null } }, "Tags reset to auto", convLiveIds()); break;
-      case "duplicate": duplicateConversation(e.group); break;
+      case "duplicate": duplicateConversation(convKeyOf(e)); break;
       case "delete": update(e.id, { deleted: true }, "Deleted (restorable until export)"); break;
       case "restore": update(e.id, { deleted: false }, "Restored"); break;
       case "revert": if (confirm("Revert all edits to this example?")) revert([e.id], "Reverted to original"); break;
       case "discard": if (confirm("Discard this added example?")) revert([e.id], "Discarded"); break;
       case "copy-id": copyText(e.id, "ID copied"); break;
-      case "copy-output": copyText(J.stringify(e.output, null, 2), "Output JSON copied"); break;
+      case "copy-output": copyText(J.stringify(humanOutput(e), null, 2), "Output JSON copied"); break;
       case "reset-tags": update(e.id, { tags: { topic_id: null, problem_id: null, backend: null } }, "Tags reset to auto"); break;
       case "edit-output": startEdit("output"); break;
       case "edit-prompts": startEdit("prompts"); break;
@@ -3079,7 +3106,7 @@ function bind() {
         break;
       case "e": if (e) { ev.preventDefault(); startEdit("output"); } break;
       case "q": if (e) { ev.preventDefault(); startEdit(S.mode === "conv" && !S.rowView ? "convq" : "prompts"); } break;
-      case "c": if (e) duplicateConversation(e.group); break;
+      case "c": if (e) duplicateConversation(convKeyOf(e)); break;
       case "n": ev.preventDefault(); openAdd(); break;
       case "1": case "2": case "3": case "4": if (e) update(e.id, { review: REVIEW_ORDER[+ev.key - 1] }, `Review → ${REVIEW[REVIEW_ORDER[+ev.key - 1]].label}`); break;
       case "Delete": if (e) update(e.id, e.deleted ? { deleted: false } : { deleted: true }, e.deleted ? "Restored" : "Deleted (restorable until export)"); break;
@@ -3136,6 +3163,9 @@ function resetForDataset() {
 async function loadExamples() {
   const d = await api(`/api/examples?show_legacy=${S.showLegacy ? 1 : 0}`);
   S.dataset = d.dataset;
+  if (!!S.captureRole !== !!d.capture_role || (!d.capture_role && S.outputMode === "chat")) S.outputMode = d.capture_role ? "chat" : "tree";
+  S.captureRole = d.capture_role;
+  renderAccount();
   $("#sort-select").value = S.sort;
   S.examples = d.examples.map(prepare);
   S.byId = new Map(S.examples.map((e) => [e.id, e]));

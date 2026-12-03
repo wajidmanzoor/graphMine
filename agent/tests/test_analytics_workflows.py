@@ -80,6 +80,7 @@ def plan():
                 "problem": "k-core",
                 "input": {"input": "main"},
                 "parameters": {"requested_k": 2},
+                "bindings": {},
             },
             {
                 "id": "sub",
@@ -92,6 +93,8 @@ def plan():
                 "id": "rank",
                 "problem": "pagerank",
                 "input": {"step": "sub", "port": "graph"},
+                "parameters": {},
+                "bindings": {},
             },
         ],
     }
@@ -542,6 +545,7 @@ def test_live_record_query_to_filtered_graph_to_count(settings, triangle_graph, 
                 "parameters": {
                     "edge_filters": [{"field": "id", "op": "in", "value": ["01", "12"]}]
                 },
+                "bindings": {},
             },
             {
                 "id": "sub",
@@ -554,6 +558,8 @@ def test_live_record_query_to_filtered_graph_to_count(settings, triangle_graph, 
                 "id": "count",
                 "problem": "triangle-counting",
                 "input": {"step": "sub", "port": "graph"},
+                "parameters": {},
+                "bindings": {},
             },
         ]
         response = client.post(
@@ -962,12 +968,14 @@ def test_live_failed_step_recovery_reuses_only_valid_steps(settings, triangle_gr
             ).status_code
             == 401
         )
-        request.update(mode="expert", expected_revision=1)
+        # Native resource budgets are not part of the public Expert plan.
+        # This fault-injection test exercises internal Normal-mode recovery.
+        request.update(mode="normal", expected_revision=1)
         request["plan"]["steps"][0]["budget"] = {"max_output_items": 100}
         revised = client.post(
             f"/api/workflows/{record['id']}/revise", headers=AUTH, json=request
-        ).json()
-        approve(client, revised)
+        )
+        assert revised.status_code == 200, revised.text
         final = wait(client, record["id"])
         assert final["status"] == "completed", final
         assert final["steps"]["independent"]["reused"]

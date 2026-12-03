@@ -589,3 +589,38 @@ body.login-page { display: grid; place-items: center; min-height: 100vh; padding
 .feedback-item .expected { flex-basis: 100%; }
 .stars { color: #c98a00; letter-spacing: 1px; }
 
+
+/* Student review keeps authoring and dataset administration out of the way. */
+.student .split, .student .tag-grid, .student #bulk-topic, .student #bulk-problem,
+.student #bulk-backend, .student #bulk-split, .student #bulk-delete, .student #bulk-restore,
+.student [data-creview="approved"] { display: none !important; }
+.reviewer [data-act="edit-output"], .reviewer [data-act="edit-prompts"],
+.reviewer [data-sact="edit"], .reviewer [data-sact="edit-prompt"], .reviewer #bulk-label,
+.reviewer .labels-box { display: none !important; }
+.chat-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.chat-navigation .seg { margin-left: auto; }
+.plan-summary { font-weight: 600; overflow-wrap: anywhere; }
+.graph-context dd, .plan-approval, .answer-text { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.plan-comparison, .answer-evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.plan-comparison pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.answer-evidence h4 { margin: 12px 0 6px; }
+.answer-table { overflow: auto; max-width: 100%; }
+.answer-chart { margin: 12px 0; color: var(--accent); }
+.answer-chart svg { display: block; width: 100%; }
+.answer-chart figcaption, .answer-chart details { color: var(--text-primary); }
+.answer-table th, .answer-table td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+.chat-review-step { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.correction-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.correction-meta label { display: grid; gap: 4px; flex: 1; min-width: 150px; }
+#structured-plan fieldset { margin: 12px 0; min-width: 0; border: 1px solid var(--border); border-radius: 6px; }
+.problem-picker { width: 100%; min-width: 0; margin-bottom: 8px; }
+.parameter-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.parameter-field > span { flex: 1; min-width: 140px; overflow-wrap: anywhere; }
+.parameter-field small { display: block; color: var(--text-secondary); }
+.parameter-field input, .parameter-field select { max-width: 100%; flex: 1; min-width: 120px; }
+.advanced-editor { margin-top: 12px; }
+.advanced-editor summary, .plan-diff summary { cursor: pointer; padding: 8px 0; }
+@media (max-width: 700px) { .plan-comparison, .answer-evidence { grid-template-columns: minmax(0, 1fr); } }
+
+.student.captured-dataset [data-act="delete"], .student.captured-dataset [data-act="restore"],
+.student.captured-dataset [data-act="conv-delete"] { display: none !important; }

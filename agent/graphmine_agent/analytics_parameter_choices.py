@@ -92,15 +92,5 @@ def constrain_literals(wire, choices):
     return wire
 
 
-def resolve_literals(proposal, choices):
-    proposal = deepcopy(proposal)
-    by_id = {row["id"]: row for row in choices}
-    for step in (proposal.get("plan") or {}).get("steps", []):
-        for argument in step["arguments"]:
-            if "choice" not in argument["value"]:
-                continue
-            selected = by_id[argument["value"]["choice"]]
-            if selected["problem"] != step["problem"] or selected["parameter"] != argument["name"]:
-                raise ValueError("A parameter choice belongs to another problem or argument")
-            argument["value"] = {"literal": deepcopy(selected["value"])}
-    return proposal
+# Compatibility import; all conversion lives in workflow_plan.
+from .workflow_plan import resolve_literals  # noqa: E402,F401

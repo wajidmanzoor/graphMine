@@ -1,12 +1,129 @@
 # Dataset Studio
 
+## Student capture review and Expert corrections
+
+Students (`user`) open **My GraphMine conversations**, or a capture dataset
+explicitly shared with them. Captured conversations open in **Chat**: Previous /
+Next turn walks the question, ranked calculation cards and the chosen card,
+each workflow revision, result facts and values, the answer actually displayed,
+and feedback once per turn. Tree and JSON views remain available. The graph
+context card records dataset, Cypher query when applicable, counts, direction,
+weights and attribute names; older missing fields say **not recorded**.
+
+Review **Route → Plan → Answer** and correct the first wrong step. **Review this
+step** opens its target and review controls. The structured problem picker shows
+catalog families and supports search. Plan parameter controls use the recorded
+production schema, including types, bounds, enums and recorded defaults. Status and message are
+separate fields. **Advanced** edits the same workflow plan JSON. Validation runs
+while editing, and a failed conversion or invalid target blocks saving.
+
+There is one human plan format, **workflow plan v1**, defined in the agent's
+`analytics_plan_schema.workflow_plan_schema` and shared with Expert mode:
+
+```json
+{"version":1,"device":"auto","steps":[{"id":"step_1","problem":"maximum-clique","input":{"input":"main"},"parameters":{},"bindings":{}}]}
+```
+
+**Copy plan** copies only this plan as pretty JSON. Expert mode rejects response
+wrappers (`status`, `message`, `plan`) and model transport keys such as
+`operation`, `arguments` and `literal`. Load the graph with the same input names
+before validating. Studio stores and exports corrections in the row's original
+model generation format using `graphmine_agent.workflow_plan`; it never changes
+the model's grammar. Unedited row message content remains unchanged. Corrections
+must be expressible in the recorded problem/parameter choices. Positional model
+rows require `step_1`, `step_2`, … ids; arbitrary names must be renamed together
+with their references. Old opaque-choice captures can recover selected values
+from their decoded output, but unrecorded alternatives cannot be invented.
+
+Native validation also records per-step execution device, backend and budget.
+Those remain in the internal execution record with its original workflow hash;
+the shared converter supplies a separate public plan for editors, planning
+responses, templates and readable capture evidence. They are not extra fields
+accepted by the Expert editor.
+
+To repair a wrong run:
+
+1. In GraphMine, open the run and choose **Edit plan**. Change the problem or
+   parameters in Expert mode, validate, approve and run. This creates revision
+   n+1 of the same workflow in the same conversation and generates its answer.
+2. In Studio's Chat view, find **Expert revision · plan edited**. Compare the
+   original model plan with the approved expert plan. Approval hashes are under
+   Details. **Has expert revision** filters the list.
+3. Choose **Use this plan as the correction**. Check the plan in the original
+   model step's editor, then save it. This action does not save automatically.
+4. Review and approve each step individually. Later steps whose inputs are no
+   longer valid show **Stale: input changed by an earlier correction**, become
+   Needs fix, and cannot be approved by students. Earlier answers also become
+   stale when a newer revision exists. Admins may explicitly override staleness;
+   ordinary review cannot clear it. Edited outputs show an original/edited diff.
+
+Studio never calls the GraphMine API or runs captured conversations. GraphMine
+never calls Studio. They exchange append-only captures; there is no rerun button
+in Studio. Revision-only model calls carry `expert-revision` attribution, and
+are grouped under their original turn, not counted as new questions.
+
+Student screens show conversation review counts, readable stage names, feedback
+badges, failures, skipped top cards, revisions and edited/stale state. They hide
+server paths, schema/pending-export diagnostics, captured-step deletion,
+Topic/Problem/Implementation tag dropdowns, split controls and conversation/bulk
+approval. Admins retain these controls, legacy authoring, and export capabilities.
+
+Under **Users and access**, the capture owner or an admin can explicitly grant a
+named existing account **reviewer** (read, review state, notes) or **editor**
+(also correct targets). Grants list who granted access and can be revoked there.
+An admin has no automatic access to another person's captures. Sharing is stored
+separately from ordinary dataset permissions; each review and change records its
+actor. Revocation applies on the next request, including already-open tabs.
+
+Capture additions are best effort: graph context (B2), display snapshots (C1),
+readable proposed/loaded/approved plans and approval identity per revision (E1),
+and revision/mode on analyst calls (E2). The execution path already generated
+answers for revisions in this checkout; Studio previously retained only the
+latest answer and now retains each run separately. New captures also retain the
+literal-choice values needed to reverse model plan decoding.
+
+This checkout's generation format uses `problem`; older captures may use
+`operation`. Conversion preserves the recorded contract of each row. Some
+calculation selections build a plan deterministically and have no model plan
+row. Studio shows their run evidence without inventing a training target.
+
+Run the focused checks from the repository root (use an environment with the
+agent dependencies, pytest, and Selenium; browser cases use local Firefox):
+
+```bash
+PYTHONPATH=agent:python/graphmine python -m pytest -q agent/tests/test_workflow_plan.py agent/tests/test_training_capture.py agent/tests/test_studio_exchange.py agent/tests/test_analytics_answers.py agent/tests/test_analytics_parameter_choices.py agent/tests/test_expert_correction_browser.py
+PYTHONPATH=agent:python/graphmine python -m pytest -q dataset-studio/tests
+```
+
+Tests use temporary datasets and local test servers. They need local sockets;
+no production database, model server or GPU is required for the focused capture
+and Studio cases. The Expert browser test uses deterministic execution to check
+the real UI, API, approval and answer lifecycle. Native algorithm tests also need
+a matching Python runtime, library and validation evidence:
+
+```bash
+GRAPHMINE_RUNTIME_REPOSITORY=/path/to/certified-runtime \
+GRAPHMINE_ANALYTICS_PYTHON=/path/to/runtime-venv/bin/python \
+GRAPHMINE_NATIVE_LIBRARY=/path/to/libgraphmine_runtime.so \
+PYTHONPATH=agent:python/graphmine python -m pytest -q agent/tests/test_analytics_workflows.py agent/tests/test_analytics_planning.py agent/tests/test_workflow_templates.py
+```
+
+This workspace's development checkout has no built runtime, and using the
+available evidence against its existing `tools/validate_families.py` fails the
+source-hash check. Verification used the existing sibling
+`graphMine-runnable-problems-20261124` runtime, whose CPU evidence validates all
+82 operations, with the current development agent source. The verification gate,
+runtime, backend policy and evidence were not changed. GPU-specific cases still
+require their configured hardware and verified runtime.
+
+
 A local web app for reviewing GraphMine datasets. Student reviewers normally
 open their automatically synced **My GraphMine conversations** dataset.
 It retains two workflows:
 
 - **Review** end-to-end conversations: every training row generated for one
   question on one graph, shown in the order a live GraphMine chat happens, where
-  you can review, tag, edit and delete each step.
+  you can review and correct each step. Admins can also tag and delete steps.
 - **Legacy authoring (admins)** writes new conversations step by step, in a dataset of your own: write
   Understanding and Planning, run GraphMine to get the facts, then write the
   analyst answer against them. The studio replays each conversation through the
@@ -20,8 +137,9 @@ Legacy planner steps are `RouteDecision` (**Understanding**), `PlanDraft`
 `AnalyticsAnswer`; validation uses the selected repository's production schema
 builders with the example's runnable problem, input and fact context.
 
-There is no build step and no CDN: a standard-library Python server and three
-static files.
+There is no build step and no CDN: a standard-library Python server and static
+files. Exact-integer JSON and answer Markdown rendering share local agent assets;
+neither application calls the other's API.
 
 For the installed shared server, use the [environment workflow](../docs/ENVIRONMENTS.md).
 It supplies separate storage and ports for production, development, and testing.
@@ -59,10 +177,11 @@ The default data root is created on first startup. An explicitly supplied
 Sign in with your GraphMine account and open **My GraphMine conversations**.
 Studio reads your capture files automatically on each request. Each successful
 model call retains its exact input and output, along with the answer, feedback,
-calculation cards shown and chosen, and expert plan approval hashes. Feedback
+calculation cards shown and chosen, and readable plan approvals for every revision. Feedback
 arriving later updates the review context without replacing edits or reviews.
 Studio does not call GraphMine to run or rerun captured conversations.
-Only the owner can open a captures dataset; admins have no override.
+The owner and explicitly named reviewers/editors can open a captures dataset;
+admins have no automatic access.
 
 The default review queue puts corrections first, then wrong analyses, low answer
 quality (including legacy ratings), failure tags, other feedback, notes, and
@@ -189,22 +308,22 @@ GRAPHMINE_AGENT_DATA_ROOT=... ./run.sh --host 0.0.0.0 --tls-certfile graphmine.c
   password or disabled account applies here too. A GraphMine password never
   signs in to a studio account of the same name; a studio account is linked
   only when both passwords match.
-- **Only you** can open **My GraphMine conversations**. There is no admin
-  override: admins cannot see, be granted or set a password for someone
-  else's captured conversations.
-- **One conversation per question**, in the order GraphMine ran it:
-  Analytics routing → Analytics planning → GraphMine runs → Analytics answer.
-  The **From GraphMine** card shows the data it ran on, what was computed, the
-  answer the person saw and their feedback. Filter by **User feedback**
+- Capture datasets are private until an owner or admin explicitly grants a
+  named reviewer or editor. There is no automatic admin access or password
+  takeover; permissions are listed and revocable under **Users and access**.
+- **One conversation per GraphMine session**, with a Chat page for each question:
+  Route → Plan → GraphMine runs → Answer. Expert revisions stay on that turn.
+  Chat shows the graph, calculations, answer the person saw and feedback.
+  Filter by **User feedback**
   (corrections, low ratings) to review the questions that went wrong first.
 - **Each step is one training row**: the system and user messages exactly as
   GraphMine sent them, and the model's raw output (for plans, the positional
-  format the model emits) as the target. **Edit output** changes only the target.
+  format the model emits) as the stored target. Human plan views use workflow plan v1. **Edit output** changes only the target.
   An edit is checked against the contract GraphMine held the model to, so a
   plan naming an unknown problem or missing argument cannot be approved.
 - **Edits flow forward.** A step's input came from the steps before it, so
   editing an earlier step holds back the later ones from training export.
-  Delete them, or revert the edit.
+  Review the stale inputs before an admin override, or revert the earlier edit.
 - **New questions appear** on your next request. Captures are append-only, so
   your reviews and edits are kept; the studio copies them into its workspace
   (`workspace/graphmine-captures/`, owner-only) and keeps edits in the journal.
@@ -254,7 +373,8 @@ a routing-only dataset is complete after Understanding. A dataset made in the
 studio expects every stage. The end of the main path shows the matching
 **Next** card, described below.
 
-Each step has its own review buttons, **Edit output**, **Delete** (restorable
+Each step has its own review buttons and **Edit output** (editors and owners).
+Admins also have **Delete** (restorable
 until export) or **Discard** (steps written here), and **Details →** with its
 model input, diff and history. Tags, review and labels at the top apply to every
 step. Editing the question (`q`) updates it in every step that uses that

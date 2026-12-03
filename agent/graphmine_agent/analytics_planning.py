@@ -44,7 +44,8 @@ from .analytics_route_schema import (
 from .analytics_modes import AnalysisMode
 from .analytics_clarification import detect_gap, explicit_problem, gap as clarification_gap, validator_gap
 from .analytics_lane_choices import explicit_parameters
-from .analytics_parameter_choices import constrain_literals, parameter_choices, resolve_literals
+from .analytics_parameter_choices import constrain_literals, parameter_choices
+from .workflow_plan import to_workflow_plan, public_workflow_plan
 from .database import RecordNotFound
 from .identity import AccountError
 from .models import FileRole
@@ -423,7 +424,7 @@ class AnalyticsPlanner(AnalyticsLanes):
             if entity_choices and data.get("intent") == "view" and data["view"]["kind"] == "highlight":
                 data["view"]["vertices"] = [entity_choices[key] for key in data["view"]["vertices"]]
             if stage == "plan":
-                data = decoded_plan(resolve_literals(data, literal_choices))
+                data = {**data, "plan": to_workflow_plan(data.get("plan"), {"parameter_choices": literal_choices})}
             jsonschema.Draft202012Validator(schema).validate(data)
             # Older router contracts used calculate for proposals. Normalize
             # at the model boundary; only an explicit picked card may run.
@@ -480,6 +481,8 @@ class AnalyticsPlanner(AnalyticsLanes):
                     outcome=report["outcome"], seconds=time.monotonic() - started,
                     error=report.get("error"), turn_id=context["turn_id"],
                     target_schema=generation_schema, output_schema=schema,
+                    conversion_context={"parameter_choices": literal_choices,
+                                        "cards": payload.get("problems", [])} if stage == "plan" else None,
                 )
             if context:
                 await self.events.publish(
@@ -747,7 +750,7 @@ class AnalyticsPlanner(AnalyticsLanes):
             await self.events.publish(session_id, "workflow.planning", {**row, "turn_id": current})
         return {
             "status": "ready", "message": "Find the maximal bicliques using the confirmed undirected copy.",
-            "plan": checked["plan"], "validation": checked, "inputs": refs, "trace": trace,
+            "plan": public_workflow_plan(checked["plan"]), "validation": checked, "inputs": refs, "trace": trace,
         }
 
     async def _route_problems(self, body, routing, cards, eligible_cards, *, facts, targets,
@@ -1123,7 +1126,7 @@ class AnalyticsPlanner(AnalyticsLanes):
                     else:
                         await remember("route", {"status": "calculate", "message": "Recognized an explicit graph calculation.", "problems": [direct["steps"][0]["problem"]], "source": "direct"})
                         await remember("validation", {"status": "passed", "message": "The plan and its input bindings passed validation."})
-                        return {"status": "ready", "message": "The calculation is ready.", "plan": checked["plan"], "validation": checked, "trace": trace}
+                        return {"status": "ready", "message": "The calculation is ready.", "plan": public_workflow_plan(checked["plan"]), "validation": checked, "trace": trace}
                 candidate_ids = None
                 # Confirmed choices and saved UI actions already name their task.
                 if picked is not None:
@@ -1259,7 +1262,7 @@ class AnalyticsPlanner(AnalyticsLanes):
                     checked = await self.analytics.validate(session_id, body.inputs, choice["plan"], inputs)
                     await remember("route", {**step, "problems": [choice["problem"]], "source": "code"})
                     return {"status": "ready", "lane": "lookup", "message": choice["description"],
-                            "plan": checked["plan"], "validation": checked, "trace": trace}
+                            "plan": public_workflow_plan(checked["plan"]), "validation": checked, "trace": trace}
                 await remember("route", step)
                 if intent == "options" or intent == "calculate" and body.mode == "normal" and picked is None:
                     response = await self._problem_lane(session_id, body, inputs, cards,
@@ -1459,7 +1462,7 @@ class AnalyticsPlanner(AnalyticsLanes):
                         )
                         return {
                             **proposal,
-                            "plan": checked["plan"],
+                            "plan": public_workflow_plan(checked["plan"]),
                             "validation": checked,
                             "trace": trace,
                         }

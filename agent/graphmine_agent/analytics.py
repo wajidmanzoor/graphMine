@@ -26,6 +26,8 @@ from .analytics_scheduler import (
     execution_admission,
 )
 from .analytics_modes import AnalysisMode, saved_mode
+from .analytics_plan_schema import validate_workflow_plan
+from .workflow_plan import public_workflow_plan
 # Keep the shared JSON helpers available at their existing import paths.
 from .analytics_results import AnalyticsResults, SUMMARY_ITEMS, _json, _key, _matches, _sort_key
 from .database import RecordNotFound
@@ -363,11 +365,15 @@ class AnalyticsService(AnalyticsResults):
         if cached and cached[0] > now:
             return copy.deepcopy(cached[1])
         checked = await self._call({"command": "validate", "plan": plan, "inputs": inputs})
-        # The browser saves the normalized plan this returns. Validating that
-        # plan gives this identical result, so it is remembered under both.
+        checked["workflow_plan"] = public_workflow_plan(checked["plan"])
+        # Reuse normalization for the original/native plans. Only alias the
+        # public editor view when the request itself was public: otherwise a
+        # custom native budget/backend could leak into a later plain plan.
         keys = {key, await asyncio.to_thread(
             self._validation_key, session_id, references, checked["plan"]
         )}
+        if "device" in plan and plan == public_workflow_plan(plan):
+            keys.add(await asyncio.to_thread(self._validation_key, session_id, references, checked["workflow_plan"]))
         self.validations = {k: v for k, v in self.validations.items() if v[0] > now}
         while len(self.validations) > VALIDATION_CACHE_ENTRIES - len(keys):
             self.validations.pop(next(iter(self.validations)))
@@ -732,6 +738,14 @@ class AnalyticsService(AnalyticsResults):
         }
         return result
 
+    @staticmethod
+    def _check_expert_plan(body):
+        if body.mode == "expert":
+            try:
+                validate_workflow_plan(body.plan, body.inputs)
+            except ValueError as exc:
+                raise AnalyticsError(str(exc), "workflow_plan_format", 422) from exc
+
     async def create(self, session_id, body):
         async with self.edit_lock:
             record = await self._create(session_id, body)
@@ -740,6 +754,7 @@ class AnalyticsService(AnalyticsResults):
         return record
 
     async def _create(self, session_id, body):
+        self._check_expert_plan(body)
         if body.planning_turn_id and not self.database.chat_turn_exists(
             session_id, body.planning_turn_id, role="assistant", status="ready"
         ):
@@ -759,6 +774,8 @@ class AnalyticsService(AnalyticsResults):
             "input_files": {k: v.model_dump() for k, v in body.inputs.items()},
             "input_provenance": self._input_provenance(body.inputs),
             "validation": checked,
+            "proposed_plan": copy.deepcopy(body.plan),
+            "loaded_plan": copy.deepcopy(body.plan),
             "steps": {},
         }
         await asyncio.to_thread(self._write, self._directory(record) / "inputs.json", inputs, input_snapshot=True)
@@ -997,6 +1014,7 @@ class AnalyticsService(AnalyticsResults):
         )
 
     async def revise(self, workflow_id, body):
+        self._check_expert_plan(body)
         async with self.edit_lock:
             previous = self.get(workflow_id)
             if previous["revision"] != body.expected_revision or previous["status"] in (
@@ -1022,6 +1040,10 @@ class AnalyticsService(AnalyticsResults):
                 "input_files": {k: v.model_dump() for k, v in body.inputs.items()},
                 "input_provenance": self._input_provenance(body.inputs),
                 "validation": checked,
+                "proposed_plan": public_workflow_plan(previous["validation"]["plan"]),
+                "loaded_plan": public_workflow_plan(previous["validation"]["plan"]),
+                "approved_plan": None,
+                "approved_by": None,
                 "steps": {},
             }
             record.pop("error", None)
@@ -1075,21 +1097,25 @@ class AnalyticsService(AnalyticsResults):
             record.pop("error", None)
             try:
                 self._save(record)
-                if saved_mode(record).get("mode", "expert") == "expert":
-                    from .analytics_choice_capture import plan_hash, publish
-                    try:
+                from .analytics_choice_capture import approval_data, publish
+                try:
+                    if record["revision"] == 1 and record.get("mode") == "expert" and record.get("planning_turn_id"):
+                        # The user may edit the first proposal before saving
+                        # it. Retain what the editor originally loaded too.
                         proposal = next((event.payload.get("plan") for event in self.database.events(
                             record["session_id"], types=("workflow.chat",))
-                            if event.payload.get("turn_id") == record.get("planning_turn_id")
+                            if event.payload.get("turn_id") == record["planning_turn_id"]
                             and event.payload.get("role") == "assistant" and event.payload.get("status") == "ready"), None)
-                        await publish(self.events, record["session_id"], "plan_approved", {
-                            "turn_id": record.get("planning_turn_id"), "workflow_id": workflow_id,
-                            "revision": record["revision"], "mode": "expert", "timestamp": _now(),
-                            "proposed_plan_hash": plan_hash(proposal),
-                            "approved_plan_hash": plan_hash(record["validation"]["plan"]),
-                        })
-                    except Exception:
-                        _logger.exception("Could not record plan approval evidence")
+                        if proposal:
+                            record["proposed_plan"] = public_workflow_plan(proposal)
+                            record["loaded_plan"] = public_workflow_plan(proposal)
+                    evidence = approval_data(record, principal)
+                    record.update({key: evidence[key] for key in (
+                        "proposed_plan", "proposed_plan_hash", "approved_plan", "approved_plan_hash", "approved_by")})
+                    self._save(record)
+                    await publish(self.events, record["session_id"], "plan_approved", evidence)
+                except Exception:
+                    _logger.exception("Could not record plan approval evidence")
                 task = asyncio.create_task(self._execute(workflow_id, admission))
             except BaseException:
                 if admission:
@@ -1332,6 +1358,7 @@ class AnalyticsService(AnalyticsResults):
             writer_observers,
         )
         from .answer_grounding import Evidence, fact_sources
+        from .analytics_choice_capture import display_snapshot, review_facts, review_turn_id
 
         try:
             caps = await self.capabilities()
@@ -1348,7 +1375,7 @@ class AnalyticsService(AnalyticsResults):
             facts = build_facts(saved, titles, labels, input_context)
             if not facts:
                 return
-            turn_id = record.get('planning_turn_id') or f"workflow:{record['id']}:{record['revision']}"
+            turn_id = review_turn_id(record)
             evidence = Evidence(turn_id).record('build_facts', fact_sources(facts, workflow_id=record['id'], revision=record['revision']))
             await self.events.publish(record['session_id'], 'workflow.evidence',
                 {'turn_id': turn_id, 'tool': 'build_facts', 'sources': list(evidence.sources.values())})
@@ -1360,7 +1387,8 @@ class AnalyticsService(AnalyticsResults):
             answer = {
                 "workflow_id": record["id"],
                 "revision": record["revision"],
-                "turn_id": record.get("planning_turn_id"),
+                "mode": record.get("mode", "expert"),
+                "turn_id": turn_id,
                 "lead": "",
                 "fact_ids": default_fact_ids(facts),
                 "facts": facts,
@@ -1373,6 +1401,11 @@ class AnalyticsService(AnalyticsResults):
                 'grounding': {'checked': True, 'fallback': False, 'attempts': 0},
             }
             assert not evidence.check(answer, turn_id=turn_id, data_answer=True)
+            try:
+                answer["facts"] = review_facts(facts, saved)
+                answer["display_snapshot"] = display_snapshot(answer, record.get("validation", {}).get("plan"))
+            except Exception:
+                _logger.exception("Could not assemble answer display evidence")
             await self.events.publish(record["session_id"], "workflow.answer", answer)
             if not composing:
                 return
@@ -1380,7 +1413,7 @@ class AnalyticsService(AnalyticsResults):
                 choice = await compose(
                     self.settings, question, facts, evidence=evidence, wake=False,
                     **writer_observers(self.settings, self.events, self.database, record['session_id'], turn_id,
-                                       power=self.llm_power, workflow_id=record['id'], revision=record['revision']),
+                                       power=self.llm_power, workflow_id=record['id'], revision=record['revision'], mode=record.get("mode", "expert")),
                 )
                 if not evidence.check(choice, turn_id=turn_id, data_answer=True):
                     answer.update(choice)
@@ -1390,6 +1423,11 @@ class AnalyticsService(AnalyticsResults):
                     answer["notice"] = "Cancelled by an administrator"
                 _logger.info("answer composition skipped: %s", exc)
             answer["pending"] = False
+            try:
+                answer["facts"] = review_facts(facts, saved)
+                answer["display_snapshot"] = display_snapshot(answer, record.get("validation", {}).get("plan"))
+            except Exception:
+                _logger.exception("Could not assemble answer display evidence")
             await self.events.publish(record["session_id"], "workflow.answer", answer)
         except asyncio.CancelledError:
             raise

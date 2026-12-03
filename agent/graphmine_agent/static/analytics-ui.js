@@ -342,6 +342,7 @@
   }
   function answerText(answer, record) {
     if (!answer) return "";
+    if (answer.display_snapshot) return answer.display_snapshot.text;
     let text = answer.text || [answer.lead, ...(answer.facts || []).filter(fact => !answer.fact_ids?.length || answer.fact_ids.includes(fact.id)).map(fact => fact.text || fact.statement)].filter(Boolean).join(" ");
     const problems = record?.validation?.plan?.steps?.map(step => step.problem) || [];
     for (const fact of answer.facts || []) {
@@ -382,6 +383,11 @@
     else if (record?.validation?.workflow_hash || answer?.grounding?.checked) checks.push("Validated ✓");
     if (checks.length) footer.append(node("small", {class: "answer-validation"}, checks.join(" · ")));
     if (record?.status === "completed" || results.some(result => result.status === "completed")) footer.append(node("a", {class: "result-link", href: route("results", record.id)}, "View results →"));
+    if (record && !["queued", "running"].includes(record.status)) {
+      const edit = node("button", {class: "quiet", type: "button", "data-edit-workflow": record.id}, "Edit plan");
+      edit.addEventListener("click", () => runAction(() => editWorkflowPlan(record)));
+      footer.append(edit);
+    }
     if (turn) { const details = node("button", {class: "quiet answer-details", type: "button", "data-activity-turn": turn}, "Details"); details.addEventListener("click", () => activity.open(turn, null, null, details)); footer.append(details); }
     bubble.append(footer);
   }
@@ -695,8 +701,15 @@
     return {version: 1, device: $("device").value, steps: [{id: "analysis", problem: selected.id, input: {input: "main"}, parameters: parametersFrom($("problem-parameters"), selected), bindings: bindingsFrom($("problem-parameters"))}]};
   }
   function loadEditor() {
-    const plan = state.record?.validation.plan || (state.problem ? planFromProblem() : {version: 1, device: $("device").value, steps: [{id: "groups", problem: "connected-components", input: {input: "main"}, parameters: {}}]});
+    const plan = state.record?.validation.workflow_plan || state.record?.validation.plan || (state.problem ? planFromProblem() : {version: 1, device: $("device").value, steps: [{id: "groups", problem: "connected-components", input: {input: "main"}, parameters: {}, bindings: {}}]});
     $("plan-editor").value = W.stringify(plan, true);
+  }
+  async function editWorkflowPlan(record = state.record) {
+    if (!record) return;
+    if ((state.record?.id !== record.id || state.record?.revision !== record.revision) && !await openWorkflow(record.id)) return;
+    setMode("expert"); loadEditor();
+    $("expert-panel").scrollIntoView({block: "start", behavior: "smooth"});
+    $("plan-editor").focus();
   }
   async function submitPlan(plan, revise = false, turnId = null, inputFiles = null, requestedMode = null) {
     requireCapabilities();
@@ -917,7 +930,7 @@
     $("recovery-hint").textContent = record.status === "completed" ? "This analysis returned incomplete results. Adjust its settings or choose a smaller input, then review the revised plan." : "Adjust the settings or choose a smaller input before trying again. Changes are saved for review.";
     $("narrow-input").disabled = !Object.values(record.input_files).some(input => input.kind === "graph");
     $("adjust-parameters").disabled = !record.validation.plan.steps.some(step => card(step.problem));
-    $("plan-details").textContent = W.stringify({plan: record.validation.plan, input_fingerprints: record.validation.inputs, workflow_hash: record.validation.workflow_hash, approved_hash: record.approved_hash}, true);
+    $("plan-details").textContent = W.stringify({plan: record.validation.workflow_plan || record.validation.plan, input_fingerprints: record.validation.inputs, workflow_hash: record.validation.workflow_hash, approved_hash: record.approved_hash}, true);
     $("workflow-steps").replaceChildren();
     for (const id of record.validation.order) {
       const step = record.validation.plan.steps.find(s => s.id === id), status = record.steps[id]?.status || "pending";
@@ -947,7 +960,7 @@
           form.append(parameterControl(key, spec, Object.hasOwn(step.parameters, key) ? step.parameters[key] : spec.default, `edit-${id}`));
         }
         form.append(node("button", {type: "submit", class: "secondary"}, record.mode === "normal" && !recovering ? "Save and run changes" : "Save for review"));
-        form.addEventListener("submit", event => { event.preventDefault(); runAction(async () => { const plan = W.parse(W.stringify(record.validation.plan)), edited = plan.steps.find(s => s.id === id); edited.parameters = parametersFrom(form, selected, step.parameters); edited.bindings = bindingsFrom(form, step.bindings); await submitPlan(plan, true, null, null, recovering ? "expert" : record.mode); }); });
+        form.addEventListener("submit", event => { event.preventDefault(); runAction(async () => { const plan = W.parse(W.stringify(record.validation.workflow_plan || record.validation.plan)), edited = plan.steps.find(s => s.id === id); edited.parameters = parametersFrom(form, selected, step.parameters); edited.bindings = bindingsFrom(form, step.bindings); await submitPlan(plan, true, null, null, recovering ? "expert" : record.mode); }); });
         edit.append(form); li.append(edit);
       }
     }
@@ -1702,7 +1715,7 @@
         if (!recovery || recovery.id !== state.record?.id || recovery.revision !== state.record?.revision) throw new Error("This analysis changed. Close this dialog and open Narrow input again.");
         if (!file) throw new Error("Choose a smaller graph first.");
         const inputs = {...recovery.inputs, [$("narrow-alias").value]: {file_id: file, kind: "graph"}};
-        await submitPlan(state.record.validation.plan, true, null, inputs, "expert");
+        await submitPlan(state.record.validation.workflow_plan || state.record.validation.plan, true, null, inputs, "expert");
         $("narrow-dialog").close();
       } catch (error) { $("narrow-feedback").textContent = error.message; }
     });
@@ -1793,7 +1806,7 @@
   $("question-form").addEventListener("submit", askQuestion);
   $("question").addEventListener("keydown", event => { if (!event.defaultPrevented && event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!state.busy) $("question-form").requestSubmit(); } });
   $("load-editor").addEventListener("click", () => { try { loadEditor(); } catch (error) { notice(error.message, true); } });
-  $("edit-plan").addEventListener("click", () => { setMode("expert"); loadEditor(); $("expert-panel").scrollIntoView({block: "start", behavior: "smooth"}); $("plan-editor").focus(); });
+  $("edit-plan").addEventListener("click", () => runAction(() => editWorkflowPlan()));
   $("save-editor").addEventListener("click", () => runAction(() => submitPlan(W.parse($("plan-editor").value), Boolean(state.record))));
   $("approve-plan").addEventListener("click", () => runAction(async () => { const record = state.record; state.record = await api(`/api/workflows/${record.id}/run`, {method: "POST", body: W.stringify({workflow_hash: record.validation.workflow_hash, expected_revision: record.revision})}); clearResults(); renderWorkflow(); pollWorkflow(); }));
   $("cancel-workflow").addEventListener("click", async () => { try { clearTimeout(state.poll); state.epoch++; state.record = await api(`/api/workflows/${state.record.id}`, {method: "DELETE"}); renderWorkflow(); await loadSaved(); await loadResults(); notice("Execution cancelled. Completed step artifacts remain saved."); } catch (error) { notice(error.message, true); } });

@@ -32,6 +32,7 @@ from urllib.parse import parse_qs, urlparse
 from studio_auth import Auth, AuthError, Forbidden
 from studio_captures import GraphMineAccounts, SchemaCache, check_output, dataset_key, key_owner, materialize
 from studio_reviews import Reviews
+from studio_plans import PlanEdits, PLAN_SCHEMAS
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
@@ -853,7 +854,7 @@ class Studio:
                 "key": key, "path": str(folder), "layout": "reusable", "rows": state["rows"],
                 "modified": state["synced_at"], "name": "My GraphMine conversations", "group": "GraphMine",
                 "description": f"{state['questions']} question(s) you asked in GraphMine, with the exact model "
-                               "inputs and your feedback. Only you can open this dataset.",
+                               "inputs and feedback. Access is limited to the owner and named reviewers or editors.",
                 "capture_owner": link.get("username"),
                 "failure_tag_counts": state.get("failure_tag_counts", {}),
             }
@@ -1030,7 +1031,7 @@ class Studio:
             return [g for g in self._library if g["_dataset_key"] in allowed]
 
 
-class Store(Reviews):
+class Store(Reviews, PlanEdits):
     """One open dataset: its base rows, the journal overlay and the replay files."""
 
     def __init__(self, studio: "Studio", info: dict):
@@ -1488,6 +1489,7 @@ class Store(Reviews):
             "tags": tags,
             "labels": state.get("labels", []),
             "review": state.get("review", "unreviewed"),
+            "recorded_review": state.get("review", "unreviewed"),
             "notes": state.get("notes", ""),
             "deleted": bool(state.get("deleted")),
             "changed": changed,
@@ -1498,6 +1500,7 @@ class Store(Reviews):
             "created_at": state.get("created_at"),
             "revision": self._revisions.get(rid, 0),
             "review_proof": state.get("review_proof"),
+            "stale_override": state.get("stale_override"),
             "source_authorship": state.get("source_authorship") or base.get("source_authorship"),
             "source_studio": state.get("source_studio") or base.get("source_studio"),
             "analytics": state.get("analytics") or base.get("analytics"),
@@ -1505,7 +1508,12 @@ class Store(Reviews):
             "integrity": base.get("integrity"),
             "issues": self._issues.get(rid, []),
         }
-        return ex
+        stale = self.stale_reason(ex)
+        if stale:
+            ex["stale"] = stale
+            if not self.stale_overridden(ex):
+                ex["review"] = "needs_fix"
+        return self.add_plan_view(ex)
 
     def all_effective(self) -> list[dict]:
         with self.lock:
@@ -1609,13 +1617,9 @@ class Store(Reviews):
                     problem = narrative_problem(self.engine.m, None, output, payload)
                     if problem and not any(i["message"].endswith(problem) for i in issues):
                         add("error", "output", f"The agent would reject this answer: {problem}")
-        capture = ex.get("capture")
-        if capture and context and not ex.get("deleted"):
-            earliest = (context.get("capture_edits") or {}).get(ex["group"])
-            if earliest is not None and earliest < capture["stage_index"]:
-                add("error", "context", "An earlier step of this question was edited, so this step's model input no "
-                                        "longer matches it and it is left out of training export. Delete this step "
-                                        "or revert the earlier edit.")
+        stale = self.stale_reason(ex)
+        if stale and not self.stale_overridden(ex):
+            add("error", "stale", stale)
         if ex.get("integrity"):
             add("warning", "integrity", ex["integrity"])
         if ex.get("review") == "approved" and not self._review_current(ex):
@@ -1632,13 +1636,15 @@ class Store(Reviews):
 
     def _capture_error(self, ex: dict) -> str | None:
         schemas = ex["capture"].get("schemas") or {}
-        key = ("capture", ex["capture"]["stage"], json.dumps([ex["output"], schemas], sort_keys=True, ensure_ascii=False))
+        context = self.plan_context(ex)
+        key = ("capture", ex["capture"]["stage"], json.dumps([ex["output"], schemas, context.get("parameter_choices")], sort_keys=True, ensure_ascii=False))
         if key not in self._strict_cache:
             folder = self.data_root / self.current["path"]
             cache = self.studio.schema_cache
             self._strict_cache[key] = check_output(
                 ex["capture"]["stage"], ex["output"],
-                cache.get(folder, schemas.get("target_schema")), cache.get(folder, schemas.get("output_schema")))
+                cache.get(folder, schemas.get("target_schema")), cache.get(folder, schemas.get("output_schema")),
+                context)
         return self._strict_cache[key]
 
     def _recompute_issues(self) -> None:
@@ -1652,15 +1658,8 @@ class Store(Reviews):
                 lineage_splits[ex["lineage"]].add(ex["split"])
             if ex["prompts"]:
                 question_splits[norm_text(ex["prompts"][0]["value"])].add(ex["split"])
-        # A captured step's input came from the steps before it in its question.
-        capture_edits = {}
-        for ex in exs:
-            capture = ex.get("capture")
-            base = self.base.get(ex["id"]) or {}
-            if capture and not ex["deleted"] and ex["kind"] == "edited" and ex["output"] != base.get("output"):
-                capture_edits[ex["group"]] = min(capture_edits.get(ex["group"], 99), capture["stage_index"])
         context = {"lineage_splits": lineage_splits, "question_splits": question_splits,
-                   "replay": self._freshness(), "capture_edits": capture_edits}
+                   "replay": self._freshness()}
         self._issues = {ex["id"]: self.validate(ex, context) for ex in exs}
 
 
@@ -1691,6 +1690,9 @@ class Store(Reviews):
         return {i: v for i, v in self._issues.items() if before.get(i) != v}
 
     def _normalize_patch(self, rid: str, patch: dict) -> dict:
+        ex = self.effective(rid)
+        if ex["schema"] in PLAN_SCHEMAS and any(k in patch for k in ("workflow_plan", "status", "message", "choices")):
+            patch = {**patch, "output": self.correction_output(ex, patch)}
         # Bookkeeping is re-added on write; it must not keep an undone edit alive.
         state = {k: v for k, v in (self.overlay.get(rid) or {}).items() if k not in ("updated_at", "updated_by")}
         base = self.base.get(rid)
@@ -2174,6 +2176,7 @@ class Handler(BaseHTTPRequestHandler):
         self.session = self.auth.session(self._token())
         self.user = self.session["username"] if self.session else None
         ACTOR.name = self.user
+        ACTOR.admin = bool(self.user and self.auth.is_admin(self.user))
 
     def _require_user(self) -> str:
         if not self.user:
@@ -2181,7 +2184,8 @@ class Handler(BaseHTTPRequestHandler):
         if getattr(self, "_synced_for", None) != self.user:
             # New questions asked in GraphMine appear on the next request.
             self._synced_for = self.user
-            self.studio.sync_captures((self.auth.users.get(self.user) or {}).get("graphmine"))
+            for link in self.auth.capture_links(self.user):
+                self.studio.sync_captures(link)
         return self.user
 
     def _require_admin(self) -> str:
@@ -2251,6 +2255,29 @@ class Handler(BaseHTTPRequestHandler):
             raise LookupError("No dataset is open")
         return self.studio.store_for(key)
 
+    def _capture_mutation(self, store, path, body):
+        key = store.current["key"]
+        if key_owner(key) is None:
+            return
+        role = self.auth.capture_role(self.user, key)
+        if path in {"/api/conversation/build", "/api/conversation/settings", "/api/create-conversation", "/api/preview-understanding"}:
+            raise Forbidden("Captured conversations are corrected through Expert mode in GraphMine")
+        patches = body.get("patches") or [{"patch": body.get("patch") or {}}]
+        if role == "reviewer":
+            if path not in {"/api/update", "/api/update-many", "/api/bulk", "/api/validate", "/api/template"}:
+                raise Forbidden("Reviewer access permits reading, review state and notes only")
+            if any(set(item.get("patch", {})) - {"review", "notes"} for item in patches):
+                raise Forbidden("Reviewer access permits review state and notes only; editing targets requires editor access")
+        if not self.auth.is_admin(self.user):
+            for item in patches:
+                patch = item.get("patch") or {}
+                if set(patch) & {"deleted", "split", "tags"}:
+                    raise Forbidden("Only admins can delete or relabel captured steps")
+                if patch.get("review") == "approved" and (path == "/api/bulk" or len(patches) > 1):
+                    raise Forbidden("Approve captured steps one at a time")
+                if patch.get("stale_override"):
+                    raise Forbidden("Only an admin may override a stale step")
+
     def _may_manage(self, key: str) -> None:
         """Renaming or deleting a dataset: admins, or whoever created it."""
         if key not in self._allowed():
@@ -2305,6 +2332,8 @@ class Handler(BaseHTTPRequestHandler):
                     "data_root": str(s.data_root),
                     "me": self._me(),
                 })
+            if url.path == "/api/capture-access":
+                return self._json(self.auth.capture_access(self.user, q["key"]))
             if url.path == "/api/users":
                 self._require_admin()
                 return self._json({"users": self.auth.list_users(),
@@ -2317,8 +2346,11 @@ class Handler(BaseHTTPRequestHandler):
                     if not self._show_legacy(q, store.current["key"]):
                         examples = [ex for ex in examples if ex.get("schema") not in LEGACY_SCHEMAS]
                     return self._json({"dataset": store.current, "examples": examples,
-                                       "conversations": store.conversation_summaries(examples)})
+                                       "conversations": store.conversation_summaries(examples),
+                                       "capture_role": self.auth.capture_role(self.user, store.current["key"])})
             self._check_rows(store, [q["id"]] if q.get("id") else (), group=q.get("group"))
+            if url.path == "/api/editor":
+                return self._json(store.editor_contract(q["id"]))
             if url.path == "/api/original":
                 return self._json({"original": store.original(q["id"])})
             if url.path == "/api/context":
@@ -2386,6 +2418,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise AuthError("You cannot remove your own account")
                 a.delete_user(body["username"])
                 return self._json({"ok": True})
+            if url.path == "/api/capture-access":
+                return self._json(a.share_capture(user, body["key"], body["username"], body.get("role")))
             if url.path == "/api/open":
                 if body["key"] not in self._allowed():
                     raise Forbidden("You do not have access to that dataset")
@@ -2408,6 +2442,7 @@ class Handler(BaseHTTPRequestHandler):
                 a.forget_dataset(body["key"])
                 return self._json({"moved_to": moved, "datasets": self._visible(), "current": self._current_key()})
             store = self._store()
+            self._capture_mutation(store, url.path, body)
             self._check_rows(store, ([body["id"]] if body.get("id") and url.path not in {"/api/graphs/use"} else body.get("ids", [])),
                              schema=body.get("schema") or (body.get("patch") or {}).get("schema"), group=body.get("group"))
             for patch in body.get("patches", []):
@@ -2463,6 +2498,11 @@ class Handler(BaseHTTPRequestHandler):
                     ex = store.effective(draft["id"]) if known else None
                     if ex is None:
                         ex = {"tags": {}, "manual_tags": {}, "prompts": draft.get("prompts") or [{"value": "x"}]}
+                    if ex and ex.get("schema") in PLAN_SCHEMAS and "workflow_plan" in draft:
+                        try:
+                            draft = {**draft, "output": store.correction_output(ex, draft)}
+                        except ValueError as error:
+                            return self._json({"issues": [{"level": "error", "field": "output", "message": str(error)}]})
                     ex = {**ex, **{k: v for k, v in draft.items() if k in ("output", "schema", "prompts")}}
                     ex.setdefault("tags", {})
                     ex.setdefault("manual_tags", {})
@@ -2494,8 +2534,8 @@ class Handler(BaseHTTPRequestHandler):
             ACTOR.name = None
 
     def _static(self, path: str):
-        if path == "/analytics-wire.js" and self.studio.schemas.agent_src:
-            wire = self.studio.schemas.agent_src / "graphmine_agent" / "static" / "analytics-wire.js"
+        if path in {"/analytics-wire.js", "/analytics-markdown.js"} and self.studio.schemas.agent_src:
+            wire = self.studio.schemas.agent_src / "graphmine_agent" / "static" / path.lstrip("/")
             if wire.is_file():
                 return self._send(HTTPStatus.OK, wire.read_bytes(), "application/javascript; charset=utf-8")
         if path in ("", "/"):

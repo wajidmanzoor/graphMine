@@ -2,6 +2,7 @@
 
 import asyncio
 from copy import deepcopy
+from .workflow_plan import public_workflow_plan
 import json
 
 from .analytics import AnalyticsError, InputReference
@@ -274,7 +275,7 @@ class AnalyticsLanes(Clarifications):
             return {"status": "unsupported", "lane": "unsupported", "plan": None,
                     "message": f"This calculation cannot run on these inputs: {error}"}
         return {"status": "ready", "lane": context.get("lane", "calculate"), "message": "The selected calculation is ready.",
-                "plan": checked["plan"], "validation": checked}
+                "plan": public_workflow_plan(checked["plan"]), "validation": checked}
 
     @staticmethod
     def _closest(primary, cards):

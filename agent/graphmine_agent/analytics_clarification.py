@@ -8,6 +8,7 @@ an explicitly typed, checked answer.
 import asyncio
 from collections import defaultdict
 from copy import deepcopy
+from .workflow_plan import public_workflow_plan
 import json
 import re
 from uuid import uuid4
@@ -245,7 +246,7 @@ class Clarifications:
             return missing or {"status": "unsupported", "lane": "unsupported", "plan": None,
                                "message": f"This calculation cannot run on these inputs: {error}"}
         return {"status": "ready", "lane": "calculate", "message": "The selected calculation is ready.",
-                "plan": checked["plan"], "validation": checked}
+                "plan": public_workflow_plan(checked["plan"]), "validation": checked}
 
     async def _ask_gap(self, body, context, missing, *, sentence=None):
         context = deepcopy(context)

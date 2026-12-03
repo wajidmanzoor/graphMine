@@ -8,6 +8,7 @@ import json
 import subprocess
 import tarfile
 from dataclasses import replace
+from pathlib import Path
 
 import httpx
 import pytest
@@ -70,6 +71,10 @@ def test_inputs_are_kept_once_per_owner_by_content(
         if record["kind"] == "dataset.used"
     ]
     assert [record["data"]["sha256"] for record in used] == [file.sha256]
+    graph = used[0]["data"]["graph_context"]
+    assert graph["dataset"] == "triangle.json" and graph["vertex_count"] == 3 and graph["edge_count"] == 3
+    assert isinstance(graph["directed"], bool) and isinstance(graph["weighted"], bool)
+    assert graph["vertex_attributes"] == [] and graph["edge_attributes"] == []
 
 
 @pytest.mark.asyncio
@@ -234,7 +239,7 @@ async def test_ranked_card_offer_and_second_choice_are_recorded(settings, databa
 
 
 @pytest.mark.asyncio
-async def test_expert_approval_records_model_proposal_and_edited_plan_hash(settings, database, graph_store, session, monkeypatch, tmp_path):
+async def test_expert_approval_records_model_proposal_and_edited_plan_hash(settings, database, graph_store, session, monkeypatch, tmp_path, triangle_graph):
     import asyncio
     from copy import deepcopy
     from graphmine_agent.analytics import WorkflowRequest, WorkflowRevision
@@ -251,24 +256,79 @@ async def test_expert_approval_records_model_proposal_and_edited_plan_hash(setti
         return {}
     async def preview(*_args):
         return {}
-    async def execute(*_args):
-        pass  # Capture/approval test: no native execution or backend writes.
+    async def capabilities():
+        return {"problems": [{"id": "k-core", "title": "K core"}]}
+    async def execute(workflow_id, _admission):
+        # Exercise revision/answer lifecycle with a deterministic result; no
+        # native execution or backend writes are needed for capture verification.
+        record = service.get(workflow_id)
+        record["status"] = "completed"
+        service._save(record)
+        await service._answer(record)
+    def result(workflow_id, **_kwargs):
+        record = service.get(workflow_id)
+        return {"order": ["core"], "steps": {"core": {"status": "completed", "result": {
+            "problem": "k-core", "quality": "exact", "complete": True,
+            "ports": {"count": {"type": "scalar", "value": record["revision"]}}}}}}
     monkeypatch.setattr(service, "validate", validate)
     monkeypatch.setattr(service, "load_inputs", inputs)
     monkeypatch.setattr(service, "_preview", preview)
     monkeypatch.setattr(service, "_execute", execute)
+    monkeypatch.setattr(service, "capabilities", capabilities)
+    monkeypatch.setattr(service, "result", result)
+    await events.publish(session.id, "workflow.chat", {"turn_id": "plan-turn", "role": "user",
+        "message": "Who belongs in the core?"})
     await events.publish(session.id, "workflow.chat", {"turn_id": "plan-turn", "role": "assistant",
         "status": "ready", "message": "Proposed plan", "plan": proposal})
-    created = await service.create(session.id, WorkflowRequest(plan=proposal, inputs={}, mode="expert", planning_turn_id="plan-turn"))
+    file = graph_store.ingest(session_id=session.id, role=FileRole.graph, filename="triangle.json", content=triangle_graph)
+    references = {"main": InputReference(file_id=file.id)}
+    created = await service.create(session.id, WorkflowRequest(plan=proposal, inputs=references, mode="normal", planning_turn_id="plan-turn"))
+    await asyncio.gather(*list(service.tasks.values()))
     edited = deepcopy(proposal)
     edited["steps"][0]["parameters"]["requested_k"] = 3
-    revised = await service.revise(created["id"], WorkflowRevision(plan=edited, inputs={}, mode="expert", expected_revision=1))
+    revised = await service.revise(created["id"], WorkflowRevision(plan=edited, inputs=references, mode="expert", expected_revision=1))
     await service.start(revised["id"], revised["validation"]["workflow_hash"], revised["revision"])
     await asyncio.gather(*list(service.tasks.values()))
-    [approval] = database.events(session.id, types=("plan_approved",))
+    first_approval, approval = database.events(session.id, types=("plan_approved",))
+    assert first_approval.payload["mode"] == "normal"
+    assert revised["id"] == created["id"] and revised["session_id"] == session.id
+    assert revised["revision"] == 2 and revised["mode"] == "expert"
+    assert revised["planning_turn_id"] == "plan-turn"
+    assert approval.payload["proposed_plan"] == proposal
+    assert approval.payload["approved_plan"] == edited
+    assert "approved_by" in approval.payload
     assert approval.payload["proposed_plan_hash"] == plan_hash(proposal)
     assert approval.payload["approved_plan_hash"] == plan_hash(edited)
     assert approval.payload["proposed_plan_hash"] != approval.payload["approved_plan_hash"]
-    captured = next(r for r in lines(tmp_path / f"captures/users/local/sessions/{session.id}.jsonl") if r["kind"] == "plan_approved")
+    captured = next(r for r in lines(tmp_path / f"captures/users/local/sessions/{session.id}.jsonl") if r["kind"] == "plan_approved" and r["data"]["revision"] == 2)
     assert captured["data"] == approval.payload and captured["turn_id"] == "plan-turn"
+    answers = [e.payload for e in database.events(session.id, types=("workflow.answer",)) if not e.payload.get("pending")]
+    assert [a["revision"] for a in answers] == [1, 2]
+    assert {a["turn_id"] for a in answers} == {"plan-turn"}
+    assert answers[0]["display_snapshot"]["text"] != answers[1]["display_snapshot"]["text"]
+    assert service._question(revised) == "Who belongs in the core?"
+    # Editing the very first proposal before saving it also retains what was
+    # originally shown, rather than recording the edited plan twice.
+    first_edit = await service.create(session.id, WorkflowRequest(plan=edited, inputs=references,
+        mode="expert", planning_turn_id="plan-turn"))
+    await service.start(first_edit["id"], first_edit["validation"]["workflow_hash"], 1)
+    await asyncio.gather(*list(service.tasks.values()))
+    evidence = database.events(session.id, types=("plan_approved",))[-1].payload
+    assert evidence["proposed_plan"] == evidence["loaded_plan"] == proposal
+    assert evidence["approved_plan"] == edited
     await service.close()
+
+
+def test_graph_context_records_query_attributes_and_weights(settings, database, graph_store, session, triangle_graph, tmp_path):
+    graph = json.loads(triangle_graph)
+    graph["graph"]["directed"] = True
+    graph["vertices"][0]["attributes"] = {"name": "Ada"}
+    graph["edges"][0]["attributes"] = {"relationship": "knows"}
+    graph["edges"][0]["weight"] = 2
+    file = graph_store.ingest(session_id=session.id, role=FileRole.graph, filename="people.json",
+        content=json.dumps(graph).encode(), directed=True, provenance={"source": {"query": "MATCH (n)-[r]->(m) RETURN n,r,m"}})
+    context = TrainingCapture.graph_context(file, Path(file.canonical_path))
+    assert context["query"] == "MATCH (n)-[r]->(m) RETURN n,r,m"
+    assert context["weighted"] and context["directed"]
+    assert context["vertex_attributes"] == ["name"]
+    assert context["edge_attributes"] == ["relationship"]

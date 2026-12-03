@@ -313,6 +313,9 @@ class TrainingCapture:
         workflow_id: str | None = None,
         target_schema: dict[str, Any] | None = None,
         output_schema: dict[str, Any] | None = None,
+        conversion_context: dict[str, Any] | None = None,
+        revision: int | None = None,
+        mode: str | None = None,
     ) -> None:
         """The exact request sent and the raw response, before any parsing.
 
@@ -333,6 +336,10 @@ class TrainingCapture:
                 "seconds": round(seconds, 3),
                 "target_schema": target_schema,
                 "output_schema": output_schema,
+                "conversion_context": conversion_context,
+                "revision": revision,
+                "mode": mode,
+                "origin": "expert-revision" if mode == "expert" and (revision or 1) > 1 else None,
             },
             turn_id=turn_id,
             workflow_id=workflow_id,
@@ -341,13 +348,20 @@ class TrainingCapture:
     def workflow(self, record: dict[str, Any]) -> None:
         if record.get("status") not in CAPTURED_WORKFLOW_STATES:
             return
-        self.record(
-            record["session_id"],
-            "workflow.saved",
-            record,
-            turn_id=record.get("planning_turn_id"),
-            workflow_id=record.get("id"),
-        )
+        with self.best_effort("workflow revision"):
+            from .analytics_choice_capture import plan_hash, review_turn_id
+            from .workflow_plan import public_workflow_plan
+            proposed = public_workflow_plan(record.get("proposed_plan") or (record.get("validation") or {}).get("plan"))
+            approved = public_workflow_plan(record.get("approved_plan"))
+            self.record(
+                record["session_id"], "workflow.saved",
+                {**record, "proposed_plan": proposed, "proposed_plan_hash": plan_hash(proposed),
+                 "loaded_plan": public_workflow_plan(record.get("loaded_plan")),
+                 "approved_plan": approved,
+                 "approved_plan_hash": plan_hash(approved),
+                 "approved_by": record.get("approved_by")},
+                turn_id=review_turn_id(record), workflow_id=record.get("id"),
+            )
 
     def dataset(self, session_id: str, file: Any, path: Path) -> None:
         """Keep the exact input once per owner, addressed by its content hash."""
@@ -385,8 +399,29 @@ class TrainingCapture:
                     "sha256": file.sha256,
                     "name": file.original_name,
                     "provenance": file.provenance,
+                    "graph_context": self.graph_context(file, path),
                 },
             )
+
+    @staticmethod
+    def graph_context(file, path):
+        """Review metadata only; failure never prevents the dataset capture."""
+        try:
+            metadata = file.metadata.model_dump() if hasattr(file.metadata, "model_dump") else (file.metadata or {})
+            graph = json.loads(path.read_text())
+            vertices, edges = graph.get("vertices", []), graph.get("edges", [])
+            def attributes(rows):
+                return sorted({key for row in rows if isinstance(row, dict) for key in (row.get("attributes") or {})})
+            provenance = file.provenance or {}
+            source = provenance.get("source") or {}
+            return {"dataset": file.original_name, "query": provenance.get("query") or provenance.get("cypher") or source.get("query") or source.get("cypher"),
+                    "vertex_count": metadata.get("vertex_count", len(vertices)),
+                    "edge_count": metadata.get("edge_count", len(edges)),
+                    "directed": metadata.get("directed", graph.get("directed", (graph.get("graph") or {}).get("directed"))),
+                    "weighted": metadata.get("has_weights", any(isinstance(e, dict) and e.get("weight") is not None for e in edges)),
+                    "vertex_attributes": attributes(vertices), "edge_attributes": attributes(edges)}
+        except Exception:
+            return None
 
     def result(self, session_id: str, workflow_id: str, revision: int, saved: Any) -> None:
         with self.best_effort("result"):

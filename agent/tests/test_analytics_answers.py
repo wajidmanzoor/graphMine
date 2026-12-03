@@ -225,9 +225,12 @@ async def test_model_selects_facts_and_code_renders_cited_numbers(settings, monk
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("model_works", [True, False])
+@pytest.mark.parametrize("revision", [1, 2])
 async def test_completed_workflow_publishes_an_answer(
-    settings, database, graph_store, session, monkeypatch, model_works
+    settings, database, graph_store, session, monkeypatch, model_works, revision, tmp_path
 ):
+    from graphmine_agent.capture import TrainingCapture
+    database.capture = TrainingCapture(tmp_path / "captures", owner_of=database.session_owner)
     service = AnalyticsService(
         replace(settings, llm_enabled=True), database, graph_store, EventBus(database)
     )
@@ -257,7 +260,8 @@ async def test_completed_workflow_publishes_an_answer(
     record = {
         "id": "w1",
         "session_id": session.id,
-        "revision": 1,
+        "revision": revision,
+        "mode": "expert" if revision > 1 else "normal",
         "planning_turn_id": "t1",
     }
     await service._answer(record)
@@ -283,6 +287,15 @@ async def test_completed_workflow_publishes_an_answer(
     assert started[0]["call_id"] == diagnostics[0]["call_id"]
     assert diagnostics[0]["stage"] == "answer" and diagnostics[0]["turn_id"] == "t1"
     assert diagnostics[0]["outcome"] == ("ok" if model_works else "failed")
+
+    captured = [json.loads(line) for line in (tmp_path / "captures/users/local/sessions" / f"{session.id}.jsonl").read_text().splitlines()]
+    calls = [entry for entry in captured if entry["kind"] == "model.call"]
+    assert len(calls) == 1 and calls[0]["turn_id"] == "t1"
+    assert calls[0]["data"]["revision"] == revision
+    assert calls[0]["data"]["origin"] == ("expert-revision" if revision > 1 else None)
+    assert answer["revision"] == revision and answer["display_snapshot"]["text"]
+    assert any("value" in fact for fact in answer["facts"])
+    await service.close()
 
 
 @pytest.mark.asyncio

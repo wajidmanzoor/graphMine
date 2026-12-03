@@ -44,7 +44,7 @@ def parameter_schema(spec):
     return value
 
 
-def plan_schema(cards, aliases, device):
+def _workflow_plan_schema(cards, aliases, device):
     name = {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"}
     ports = sorted({port for card in cards for port in card["output_ports"]})
     selector = {
@@ -110,6 +110,57 @@ def plan_schema(cards, aliases, device):
             },
         }
     )
+    return plan
+
+
+WORKFLOW_PLAN_VERSION = 1
+WORKFLOW_PLAN_NAME = "workflow plan v1"
+EXPERT_FORMAT_MESSAGE = ("Expert mode accepts the workflow plan format only (problem, "
+                         "parameters, bindings). Copy the plan from Studio with 'Copy plan'.")
+
+
+def workflow_plan_schema(cards=None, aliases=None, device=None):
+    """The one human-facing workflow plan v1 contract.
+
+    Without a catalog, check the public shape before loading inputs or running
+    native validation. With a catalog, use production parameter contracts.
+    """
+    if cards is not None:
+        schema = _workflow_plan_schema(cards, aliases, device)
+    else:
+        # Reuse the exact reference/step structure; generic parameter maps are
+        # refined by the catalog/native validator after the format check.
+        schema = _workflow_plan_schema(
+            [{"id": "placeholder", "parameters": {}, "output_ports": {"port": {}}}],
+            ["input"], "auto")
+        step = schema["properties"]["steps"]["items"]["oneOf"][0]
+        step["properties"]["problem"] = {"type": "string", "minLength": 1}
+        ref = step["properties"]["input"]
+        ref["oneOf"][0]["properties"]["input"] = {"type": "string", "minLength": 1}
+        ref["oneOf"][1]["properties"]["port"] = {"type": "string", "minLength": 1}
+        step["properties"]["parameters"] = {"type": "object"}
+        step["properties"]["bindings"] = {"type": "object", "additionalProperties": deepcopy(ref)}
+        schema["properties"]["device"] = {"enum": ["auto", "cpu", "gpu"]}
+    return {"$id": "urn:graphmine:workflow-plan:v1", "title": WORKFLOW_PLAN_NAME, **schema}
+
+
+def validate_workflow_plan(plan, aliases=None):
+    """Expert boundary: format first, then missing conversation inputs."""
+    import jsonschema
+    if not jsonschema.Draft202012Validator(workflow_plan_schema()).is_valid(plan):
+        raise ValueError(EXPERT_FORMAT_MESSAGE)
+    if aliases is not None:
+        for step in plan["steps"]:
+            for reference in [step["input"], *step["bindings"].values()]:
+                if "input" in reference and reference["input"] not in aliases:
+                    raise ValueError(f"Load the graph this plan was made for: input '{reference['input']}' is missing.")
+    return plan
+
+
+def plan_schema(cards, aliases, device):
+    # Keep the model's generation contract byte-for-byte unchanged. The public
+    # schema adds its name/version only at the standalone human boundary.
+    plan = _workflow_plan_schema(cards, aliases, device)
     return _object(
         {
             "status": {"enum": ["ready", "needs_information", "unsupported"]},
@@ -212,31 +263,5 @@ def generation_plan_schema(schema):
     return wire
 
 
-def decoded_plan(proposal):
-    result = deepcopy(proposal)
-    if result.get("plan") is None:
-        return result
-
-    def reference(value):
-        value.pop("source", None)
-        if "step_index" in value:
-            value["step"] = f"step_{value.pop('step_index') + 1}"
-        return value
-
-    for index, step in enumerate(result["plan"]["steps"]):
-        step["id"] = f"step_{index + 1}"
-        step["input"] = reference(step["input"])
-        step["parameters"], step["bindings"] = {}, {}
-        seen = set()
-        for argument in step.pop("arguments"):
-            name, value = argument["name"], argument["value"]
-            if name in seen:
-                raise ValueError("A workflow argument was supplied more than once")
-            seen.add(name)
-            target = "parameters" if "literal" in value else "bindings"
-            step[target][name] = value[
-                "literal" if target == "parameters" else "binding"
-            ]
-            if target == "bindings":
-                step[target][name] = reference(step[target][name])
-    return result
+# Compatibility import; all conversion lives in workflow_plan.
+from .workflow_plan import decoded_plan  # noqa: E402,F401
