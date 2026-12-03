@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import errno
 import fcntl
 import hashlib
@@ -21,6 +21,7 @@ import subprocess
 import threading
 import time
 import uuid
+from types import SimpleNamespace
 
 from .database_job_context import checkpoint
 from .errors import AnalyticsError
@@ -48,6 +49,29 @@ def verify_host_key(key):
         raise error("The database SSH host key does not match the pinned key.", "database_host_key")
 
 
+def ssh_password():
+    """Read an operator-managed secret without exposing its path or contents."""
+    filename = os.environ.get("GRAPHMINE_IU_SSH_PASSWORD_FILE")
+    if not filename:
+        return os.environ.get("GRAPHMINE_IU_SSH_PASSWORD")
+    try:
+        if not Path(filename).is_absolute():
+            raise ValueError
+        fd = os.open(filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd) as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_size > 16384):
+                raise ValueError
+            password = stream.read(16385).rstrip("\r\n")
+            if not password or "\n" in password or "\r" in password:
+                raise ValueError
+            return password
+    except (OSError, ValueError, UnicodeError):
+        raise error("The private database SSH password file is unavailable or has unsafe permissions.",
+                    "database_ssh_configuration") from None
+
+
 class PinnedSSH:
     """No shell, files, agent keys or host-key persistence; only three exact commands."""
 
@@ -55,13 +79,21 @@ class PinnedSSH:
         self.settings, self.client_factory = settings, client_factory
         self.clock, self.sleep = clock, sleep
 
-    def run(self, command):
+    @staticmethod
+    def configured():
+        try:
+            return bool(HOST_KEY and os.environ.get("GRAPHMINE_IU_SSH_USER")
+                        and (os.environ.get("GRAPHMINE_IU_SSH_KEY_FILE") or ssh_password()))
+        except AnalyticsError:
+            return False
+
+    def run(self, command, *, manual=False):
         if command not in COMMANDS.values():
             raise ValueError("Remote Neo4j command is not allowed")
-        if command != COMMANDS["status"] and not self.settings.iu_neo4j_autowake:
+        if command != COMMANDS["status"] and not manual and not self.settings.iu_neo4j_autowake:
             raise error("Automatic database wake and sleep are disabled.", "database_autowake_disabled")
-        password = os.environ.get("GRAPHMINE_IU_SSH_PASSWORD")
         key_file = os.environ.get("GRAPHMINE_IU_SSH_KEY_FILE")
+        password = None if key_file else ssh_password()
         username = os.environ.get("GRAPHMINE_IU_SSH_USER")
         if not username or not (password or key_file):
             raise error("Configure the database SSH user and restricted key or password in the private server environment.", "database_ssh_configuration")
@@ -81,9 +113,10 @@ class PinnedSSH:
                            allow_agent=False, look_for_keys=False, timeout=5,
                            banner_timeout=5, auth_timeout=10, channel_timeout=10)
             # sudo reads its terminal when -S is not in the permitted command.
-            stdin, stdout, _ = client.exec_command(command, timeout=15, get_pty=not bool(key_file))
+            command_seconds = 60 if manual else 15
+            stdin, stdout, _ = client.exec_command(command, timeout=command_seconds, get_pty=not bool(key_file))
             channel = stdout.channel
-            deadline = self.clock() + 15
+            deadline = self.clock() + command_seconds
             prompt, sent = b"", False
             while not channel.exit_status_ready():
                 # Wait until sudo has disabled terminal echo and requested its
@@ -293,13 +326,13 @@ class RemoteNeo4j:
             state.update(last_used=self.clock(), phase="up")
             self._save(state)
 
-    def ensure_awake(self):
-        if self.is_up():
+    def ensure_awake(self, *, manual=False):
+        if self.is_up(refresh=manual):
             self.touch()
             return
         if not self.reachable():
             raise error("VPN tunnel is down", "database_vpn_down")
-        if not self.settings.iu_neo4j_autowake:
+        if not manual and not self.settings.iu_neo4j_autowake:
             raise error("The database is unavailable and automatic wake is disabled.", "database_autowake_disabled")
         self._emit("waking", WAKE_MESSAGE)
         with self._locked():
@@ -315,7 +348,7 @@ class RemoteNeo4j:
             state.update(phase="waking")
             self._save(state)
             try:
-                self.ssh(COMMANDS["start"])
+                self.ssh(COMMANDS["start"], **({"manual": True} if manual else {}))
             except Exception:
                 state.update(retry_after=self.clock() + 300, last_failure="ssh", phase="failed")
                 self._save(state)
@@ -335,6 +368,38 @@ class RemoteNeo4j:
             state.update(phase="failed", last_failure="wake_timeout", retry_after=self.clock() + 300)
             self._save(state)
             raise error("The database did not become ready within 120 seconds.", "database_wake_timeout")
+
+    def sleep_database(self):
+        """Explicit administrator stop, fenced across all registered app stores."""
+        from .neo4j_access import admission, drained
+
+        if not self.reachable():
+            raise error("VPN tunnel is down", "database_vpn_down")
+        with self._locked(), ExitStack() as stack:
+            state = self._load()
+            roots = {Path(name).parent for name in state["stores"]} | {Path(self.settings.data_root)}
+            for root in sorted(roots):
+                scope = SimpleNamespace(data_root=root)
+                stack.enter_context(admission(scope, switching=True))
+                stack.enter_context(drained(scope, timeout=0))
+            state["leases"] = self._live_leases(state)
+            if state["leases"] or self.jobs_running():
+                raise AnalyticsError("Database work is active. Wait for it to finish before choosing Sleep.",
+                                     "database_jobs_busy", 409)
+            self._emit("sleeping", "Stopping the IU database…")
+            try:
+                self.ssh(COMMANDS["stop"], manual=True)
+                if self.tcp(self.endpoint.address, 2):
+                    raise RuntimeError("Database port is still open")
+            except Exception:
+                raise error("The database could not be put to sleep. Check its status before retrying.",
+                            "database_sleep_failed") from None
+            state.update(started_by_graphmine=False, phase="asleep", released_at=self.clock(),
+                         retry_after=None, last_failure=None)
+            self._save(state)
+            with self._cache_lock:
+                self._cached_at, self._cached_up = self.monotonic(), False
+            self._emit("asleep", "The IU database is asleep.")
 
     @staticmethod
     def _live_leases(state):
@@ -418,6 +483,7 @@ class RemoteNeo4j:
                 "started_by_graphmine": state["started_by_graphmine"], "started_at": state.get("started_at"),
                 "last_used": state.get("last_used"), "released_at": state.get("released_at"),
                 "phase": state.get("phase"), "active_sessions": len(self._live_leases(state)),
+                "active_jobs": self.jobs_running(), "power_configured": self.transport.configured(),
                 "autowake": self.settings.iu_neo4j_autowake, "idle_minutes": self.settings.iu_neo4j_idle_minutes,
                 "retry_after": state.get("retry_after")}
 

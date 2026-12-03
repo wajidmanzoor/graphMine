@@ -133,6 +133,24 @@ unavailable. Local provisioning/loaders are explicitly pinned to `local`.
 
 ## Wake and idle sleep
 
+Administrators can open **Admin → Data & storage → Neo4j backend** and use
+**Wake**, **Sleep**, and **Refresh status** on the Indiana University card.
+These actions control the remote Neo4j service. Sleep requires confirmation and
+refuses while any registered GraphMine environment has database jobs or sessions
+in use. Both actions are audited and keep the selected backend and automatic
+wake setting unchanged. The admin API is
+`POST /api/admin/neo4j/power/{wake,sleep}` with `{"confirm": true}`.
+
+Configure the SSH username, pinned host fingerprint, and either a restricted
+key or `GRAPHMINE_IU_SSH_PASSWORD_FILE` in the private service environment.
+The password file must be an absolute path to a regular file owned by the
+service user, with no group or other permissions (for example, mode `0600`).
+It contains only the SSH password, optionally followed by a newline. Its
+contents are read when a power command runs and never returned to the browser
+or audit log. The file and its contents must stay outside Git. A restricted key
+takes precedence; the existing password environment variable remains supported
+when no password file is configured.
+
 `GRAPHMINE_IU_NEO4J_AUTOWAKE=false` is the default. Set it to `true` only in the
 application service environment when enabling remote power control. Supply
 `GRAPHMINE_IU_SSH_PASSWORD` privately, for example via the operator's `agent/.env`

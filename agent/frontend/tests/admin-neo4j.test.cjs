@@ -14,15 +14,20 @@ class Element {
   click() { assert.equal(this.disabled, false); return this.action?.(); }
 }
 
-function fixture({running = false, failed = false} = {}) {
+function fixture({running = false, failed = false, awake = false, configured = true, activeSessions = 0} = {}) {
   const el = (tag, attrs = {}, ...children) => new Element(tag, attrs, children);
-  const f = {mutations: [], active: "local", events: [], intervals: [], dialogs: [], storage: []};
+  const f = {mutations: [], active: "local", awake, events: [], intervals: [], dialogs: [], storage: []};
   const counts = {connections: 1, snapshots: 2};
   const status = () => ({active_backend: f.active, switching: false, record_counts: {local: counts, "iu-remote": counts},
     running_jobs: running ? [{id: "job"}] : [], local: {rss_bytes: 1000, units: [{unit: "demo", active: "active", enabled: "enabled", rss_bytes: 1000}]},
-    remote: {vpn_reachable: true, is_up: false, started_by_graphmine: false, last_used: null, autowake: true, idle_minutes: 30}});
+    remote: {vpn_reachable: true, is_up: f.awake, started_by_graphmine: false, last_used: null, autowake: false, idle_minutes: 30,
+      power_configured: configured, active_sessions: activeSessions, active_jobs: running}});
   const A = {el, api: async path => path === "/api/admin/neo4j" ? status() : {after: f.events.length, events: f.events},
-    mutate: (path, body) => { f.mutations.push({path, body}); return new Promise((resolve, reject) => { f.finish = () => failed ? reject(new Error("Target verification failed")) : (f.active = body.target, resolve({})); }); },
+    mutate: (path, body) => { f.mutations.push({path, body}); return new Promise((resolve, reject) => { f.finish = () => {
+      if (failed) return reject(new Error("Target verification failed"));
+      if (path.includes("/power/")) f.awake = path.endsWith("/wake"); else f.active = body.target;
+      resolve({});
+    }; }); },
     hint: text => el("p", {}, text), badge: text => el("span", {}, text), details: rows => el("dl", {}, rows.flat()),
     bytes: String, stamp: String, n: String,
     button: (label, action) => { const node = el("button", {}, label); node.action = action; return node; },
@@ -71,4 +76,49 @@ test("failed switch displays the error and keeps the previous backend selected",
   assert.equal(card.all("button")[0].disabled, true);
   assert.equal(card.all("button")[1].disabled, false);
   assert.equal(f.storage.length, 0);
+});
+
+test("admin can wake then confirm sleep without switching backend or enabling automatic wake", async () => {
+  const f = fixture(), card = await f.mount();
+  const find = label => card.all("button").find(b => b.textContent === label);
+  assert.equal(find("Sleep…").disabled, true);
+  const wake = find("Wake").click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(card.all("button").every(b => b.disabled));
+  assert.equal(f.mutations[0].path, "/api/admin/neo4j/power/wake");
+  assert.equal(f.mutations[0].body.confirm, true);
+  f.finish(); await wake;
+  assert.equal(f.active, "local");
+  assert.equal(find("Wake").disabled, true);
+  assert.equal(find("Sleep…").disabled, false);
+  assert.match(card.textContent, /running and ready for queries/);
+  find("Sleep…").click();
+  assert.equal(f.mutations.length, 1);
+  assert.match(f.dialogs[0].node.textContent, /everyone using it/);
+  const sleep = f.dialogs[0].node.all("button")[0].click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.mutations[1].path, "/api/admin/neo4j/power/sleep");
+  f.finish(); await sleep;
+  assert.match(card.textContent, /database is asleep/);
+  assert.equal(find("Wake").disabled, false);
+  assert.equal(f.active, "local");
+});
+
+test("sleep stays disabled during work and missing private credentials disable both power buttons", async () => {
+  for (const options of [{awake: true, running: true}, {awake: true, activeSessions: 1}, {configured: false}]) {
+    const f = fixture(options), card = await f.mount();
+    assert.equal(card.all("button").find(b => b.textContent === "Sleep…").disabled, true);
+    if (options.configured === false) assert.equal(card.all("button").find(b => b.textContent === "Wake").disabled, true);
+    assert.equal(f.mutations.length, 0);
+  }
+});
+
+test("power failure leaves the backend unchanged and re-enables retry", async () => {
+  const f = fixture({failed: true}), card = await f.mount();
+  const pending = card.all("button").find(b => b.textContent === "Wake").click();
+  await new Promise(resolve => setImmediate(resolve));
+  f.finish(); await pending;
+  assert.match(card.textContent, /Target verification failed/);
+  assert.equal(card.all("button").find(b => b.textContent === "Wake").disabled, false);
+  assert.equal(f.active, "local");
 });

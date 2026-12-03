@@ -33,7 +33,7 @@ def power(settings):
     settings = replace(settings, iu_neo4j_autowake=True)
     clock, commands, events = Clock(), [], []
     up, reachable, busy = [False], [True], [False]
-    def ssh(command):
+    def ssh(command, **options):
         commands.append(command)
         up[0] = command == remote.COMMANDS["start"]
     manager = remote.RemoteNeo4j(settings, tcp=lambda *_: up[0], verify=lambda _: up[0],
@@ -312,7 +312,7 @@ def ssh_double(settings, monkeypatch):
         def exec_command(self, command, **options):
             calls.append(command)
             channel.done = False
-            assert options == {"timeout": 15, "get_pty": True}
+            assert options["timeout"] in (15, 60) and options["get_pty"] is True
             return SimpleNamespace(write=write, flush=lambda: None), SimpleNamespace(channel=channel), None
         def close(self):
             pass
@@ -389,3 +389,98 @@ def test_ssh_command_timeout_does_not_expose_output_or_credentials(ssh_double, c
     output = capsys.readouterr()
     assert p.password not in str(caught.value) + caplog.text + output.out + output.err
     assert clock.now >= 1015 and not p.written
+
+
+def test_manual_wake_and_sleep_work_without_enabling_automatic_power(power):
+    p = power
+    p.manager.settings = replace(p.manager.settings, iu_neo4j_autowake=False)
+    p.manager.ensure_awake(manual=True)
+    assert p.up[0] and p.commands == [remote.COMMANDS["start"]]
+    p.clock.sleep(2000)
+    assert not p.manager.idle_once()
+    p.manager.sleep_database()
+    assert not p.up[0] and p.commands[-1] == remote.COMMANDS["stop"]
+    assert p.manager._load()["phase"] == "asleep"
+    assert not p.manager.settings.iu_neo4j_autowake
+
+
+def test_manual_sleep_refuses_live_leases_and_queued_work(power):
+    p = power
+    with p.manager.request():
+        with pytest.raises(AnalyticsError) as caught:
+            p.manager.sleep_database()
+        assert caught.value.code == "database_jobs_busy"
+    p.busy[0] = True
+    with pytest.raises(AnalyticsError) as caught:
+        p.manager.sleep_database()
+    assert caught.value.code == "database_jobs_busy"
+    assert p.commands == [remote.COMMANDS["start"]]
+
+
+def test_manual_sleep_fences_other_environments_and_refuses_their_sessions(power, tmp_path):
+    from graphmine_agent.neo4j_access import session
+    p = power
+    other = replace(p.manager.settings, data_root=tmp_path / "second-store")
+    other.data_root.mkdir()
+    state = p.manager._load()
+    state["stores"].append(str(other.database_path))
+    p.manager._save(state)
+    with session(other):
+        with pytest.raises(AnalyticsError) as caught:
+            p.manager.sleep_database()
+        assert caught.value.code == "database_sessions_busy"
+    with sqlite3.connect(other.database_path) as db:
+        db.execute("CREATE TABLE database_jobs(status TEXT)")
+        db.execute("INSERT INTO database_jobs VALUES ('queued')")
+    p.manager.jobs_running = p.manager._jobs_running
+    with pytest.raises(AnalyticsError) as caught:
+        p.manager.sleep_database()
+    assert caught.value.code == "database_jobs_busy" and not p.commands
+
+
+def test_failed_manual_sleep_preserves_running_state_and_hides_transport_error(power):
+    p = power
+    p.manager.ensure_awake()
+    before = p.manager.path.read_bytes()
+    def fail(*_, **__):
+        raise RuntimeError("private transport diagnostic")
+    p.manager.ssh = fail
+    with pytest.raises(AnalyticsError) as caught:
+        p.manager.sleep_database()
+    assert caught.value.code == "database_sleep_failed"
+    assert "private transport diagnostic" not in str(caught.value)
+    assert p.manager.path.read_bytes() == before
+
+
+def test_private_password_file_is_used_without_exposing_credentials(ssh_double, monkeypatch, tmp_path, caplog, capsys):
+    p = ssh_double
+    path = tmp_path / "password"
+    path.write_text(p.password + "\n")
+    path.chmod(0o600)
+    monkeypatch.delenv("GRAPHMINE_IU_SSH_PASSWORD")
+    monkeypatch.setenv("GRAPHMINE_IU_SSH_PASSWORD_FILE", str(path))
+    p.transport.settings = replace(p.transport.settings, iu_neo4j_autowake=False)
+    assert p.transport.configured()
+    assert p.transport.run(remote.COMMANDS["start"], manual=True) == 0
+    assert p.written == [p.password + "\n"]
+    output = capsys.readouterr()
+    assert p.password not in caplog.text + output.out + output.err
+    path.chmod(0o644)
+    assert not p.transport.configured()
+    with pytest.raises(AnalyticsError) as caught:
+        p.transport.run(remote.COMMANDS["stop"], manual=True)
+    assert caught.value.code == "database_ssh_configuration"
+    assert p.password not in str(caught.value) and str(path) not in str(caught.value)
+
+
+def test_password_file_rejects_symlinks_and_does_not_fall_back_to_environment(monkeypatch, tmp_path):
+    actual = tmp_path / "actual"
+    actual.write_text("private-password\n")
+    actual.chmod(0o600)
+    link = tmp_path / "link"
+    link.symlink_to(actual)
+    monkeypatch.setenv("GRAPHMINE_IU_SSH_PASSWORD", "fallback-must-not-be-used")
+    monkeypatch.setenv("GRAPHMINE_IU_SSH_PASSWORD_FILE", str(link))
+    with pytest.raises(AnalyticsError) as caught:
+        remote.ssh_password()
+    assert caught.value.code == "database_ssh_configuration"

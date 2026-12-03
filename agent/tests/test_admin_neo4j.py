@@ -269,3 +269,50 @@ def test_read_verification_uses_execute_read_and_none_auth(control, monkeypatch)
 
 
 _read_verify = BackendSwitch._verify
+
+
+def test_manual_power_requires_admin_confirmation_and_audits(control, monkeypatch):
+    p = control
+    actions = []
+    monkeypatch.setattr(p.runtime.remote_neo4j, "ensure_awake", lambda **kwargs: actions.append(("wake", kwargs)))
+    monkeypatch.setattr(p.runtime.remote_neo4j, "sleep_database", lambda: actions.append(("sleep", {})))
+    member = login(p.client, "member")
+    path = "/api/admin/neo4j/power/"
+    for action in ("wake", "sleep"):
+        assert p.client.post(path + action, headers=member, json={"confirm": True}).status_code == 403
+        assert p.client.post(path + action, headers=p.admin, json={"confirm": False}).status_code == 400
+        assert p.client.post(path + action, headers=p.admin, json={"confirm": "true"}).status_code == 422
+        assert p.client.post(path + action, headers=p.admin, json={"confirm": True, "command": "id"}).status_code == 422
+    assert not actions
+    assert p.client.post(path + "restart", headers=p.admin, json={"confirm": True}).status_code == 422
+    for action in ("wake", "sleep"):
+        response = p.client.post(path + action, headers=p.admin, json={"confirm": True})
+        assert response.status_code == 200, response.text
+    assert actions == [("wake", {"manual": True}), ("sleep", {})]
+    assert active_backend_id(p.runtime.settings) == "local"
+    with p.runtime.database._connect() as db:
+        rows = db.execute('SELECT actor,action,"after" FROM admin_activity WHERE action IN (\'neo4j.wake\',\'neo4j.sleep\') ORDER BY rowid').fetchall()
+    assert [row[1] for row in rows] == ["neo4j.wake", "neo4j.sleep"]
+    assert all(row[0] == "owner" and json.loads(row[2])["result"] == "completed" for row in rows)
+
+
+def test_manual_sleep_rejects_pending_jobs_and_records_failure(control, monkeypatch):
+    p = control
+    monkeypatch.setattr(p.runtime.remote_neo4j, "reachable", lambda: True)
+    job(p)
+    response = p.client.post("/api/admin/neo4j/power/sleep", headers=p.admin, json={"confirm": True})
+    assert response.status_code == 409, response.text
+    assert response.json()["error"]["code"] == "database_jobs_busy"
+    assert not p.calls
+    with p.runtime.database._connect() as db:
+        row = db.execute('SELECT "after" FROM admin_activity WHERE action=\'neo4j.sleep\'').fetchone()
+    assert json.loads(row[0]) == {"result": "failed", "error": "database_jobs_busy"}
+
+
+def test_manual_power_cannot_overlap_a_backend_switch(control, monkeypatch):
+    p = control
+    monkeypatch.setattr(p.runtime.remote_neo4j, "ensure_awake", lambda **_: pytest.fail("Power ran during switch"))
+    controller = BackendSwitch(p.runtime)
+    with admission(controller._shared_settings(), switching=True):
+        response = p.client.post("/api/admin/neo4j/power/wake", headers=p.admin, json={"confirm": True})
+    assert response.status_code == 409

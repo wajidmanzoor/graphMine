@@ -29,6 +29,11 @@ class Switch(BaseModel):
     force: bool = Field(default=False, strict=True)
 
 
+class PowerControl(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    confirm: bool = Field(strict=True)
+
+
 class BackendSwitch:
     def __init__(self, runtime, *, local=None, verify=None):
         self.runtime, self.settings = runtime, runtime.settings
@@ -50,6 +55,30 @@ class BackendSwitch:
 
     def _shared_settings(self):
         return SimpleNamespace(data_root=self.remote.path.parent)
+
+    def power(self, action):
+        if action not in {"wake", "sleep"}:
+            raise ValueError("Unknown database power action")
+        outcome, failure = "failed", None
+        try:
+            with admission(self._shared_settings(), switching=True):
+                if action == "wake":
+                    self.remote.ensure_awake(manual=True)
+                else:
+                    self.remote.sleep_database()
+                outcome = "completed"
+                return self.remote.status()
+        except AnalyticsError as exc:
+            failure = exc.code
+            raise
+        except Exception:
+            failure = "database_power_failed"
+            raise AnalyticsError("The database power action failed. Check its status before retrying.",
+                                 failure, 503) from None
+        finally:
+            with self.runtime.database._connect() as db:
+                self.runtime.accounts._audit(db, "neo4j." + action, "iu-remote",
+                    after={"result": outcome, "error": failure})
 
     def _other_local_workspace(self):
         for name in self.remote._load()["stores"]:
@@ -211,6 +240,18 @@ def register(router):
     @router.get("/neo4j")
     async def status(request: Request):
         return await run_in_threadpool(BackendSwitch(request.app.state.runtime).status)
+
+    @router.post("/neo4j/power/{action}")
+    async def power(action: Literal["wake", "sleep"], body: PowerControl, request: Request):
+        if not body.confirm:
+            raise AnalyticsError("Confirm the database power action.", "confirmation_required", 400)
+        controller = BackendSwitch(request.app.state.runtime)
+        work = asyncio.create_task(run_in_threadpool(controller.power, action))
+        try:
+            return await asyncio.shield(work)
+        except asyncio.CancelledError:
+            await work
+            raise
 
     @router.post("/neo4j/switch")
     async def switch(body: Switch, request: Request):
