@@ -87,10 +87,10 @@ def test_revision_capture_has_same_turn_answers_and_stale_original(review_web):
     store = review_web.app.store_for(review_web.key)
     rows = store.all_effective()
     for row in rows:
-        if row["schema"] == "AnalyticsPlan":
-            context, plan = store.plan_context(row), row["workflow_plan"]
-            assert to_workflow_plan(to_model_plan(plan, context), context) == plan
-            assert to_model_plan(to_workflow_plan(row["output"]["plan"], context), context) == row["output"]["plan"]
+        if row["schema"] == "AnalyticsPlanNormalized":
+            from graphmine_agent.analytics_plan_schema import validate_workflow_plan
+            validate_workflow_plan(row["workflow_plan"], ["main"])
+            assert row["workflow_plan"] == row["output"]["plan"]
     answers = [e for e in rows if e["schema"] == "AnalyticsAnswer"]
     assert len(answers) == 2 and len({e["capture"]["turn_id"] for e in answers}) == 1
     assert answers[0]["stale"] and answers[0]["review"] == "needs_fix"
@@ -105,7 +105,7 @@ def test_shared_reviewer_http_cannot_edit_and_revocation_applies(review_web):
     with httpx.Client(base_url=web.url, cookies={studio.COOKIE: web.auth.login("ben", PASSWORD)}) as client:
         assert client.post("/api/open", json={"key": web.key}).status_code == 200
         rows = client.get("/api/examples").json()["examples"]
-        row = next(e for e in rows if e["schema"] == "AnalyticsPlan")
+        row = next(e for e in rows if e["schema"] == "AnalyticsPlanNormalized")
         body = {"id": row["id"], "expected_revision": row["revision"]}
         denied = client.post("/api/update", json={**body, "patch": {"workflow_plan": web.edited}})
         assert denied.status_code == 403
@@ -120,36 +120,45 @@ def test_shared_reviewer_http_cannot_edit_and_revocation_applies(review_web):
         assert client.post("/api/update", json={**body, "expected_revision": 2, "patch": {"notes": "after revocation"}}).status_code != 200
 
 
+def test_student_can_review_one_whole_turn_but_not_bulk_approve_conversations(review_web):
+    web = review_web
+    with httpx.Client(base_url=web.url, cookies={studio.COOKIE: web.token}) as client:
+        client.post("/api/open", json={"key": web.key}).raise_for_status()
+        rows = client.get("/api/examples").json()["examples"]
+        def patches(targets):
+            return [{"id": r["id"], "expected_revision": r["revision"], "patch": {"review": "approved"}} for r in targets]
+        refused = client.post("/api/update-many", json={"patches": patches(rows)})
+        assert refused.status_code == 403
+        accepted = client.post("/api/update-many", json={"patches": patches([r for r in rows if r["capture"]["turn_id"] == "t2"])})
+        assert accepted.status_code == 200, accepted.text
+        assert all(r["review"] == "approved" for r in accepted.json()["examples"])
+
+
 def test_chat_student_controls_and_expert_correction_editor(review_browser, review_web):
     driver = review_browser
     wait = WebDriverWait(driver, 10)
-    wait.until(lambda d: "Turn 1 of 2" in d.find_element(By.ID, "detail-body").text)
+    wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, ".turn-review-card")) == 2)
     text = driver.find_element(By.ID, "detail-body").text
-    assert "Expert revision · plan edited" in text and "user skipped top card" in text
-    assert "Numbers not found in cited facts: 9" in text
-    assert text.count("Feedback for this turn") == 1
-    assert "not recorded" in text  # Older graph capture.
+    assert "Expert revision 2" in text and "Student picked card 2 of 2" in text
+    assert text.count("Student feedback for this turn") == 2
+    assert "not recorded" in text.lower()
     assert "Schema check" not in driver.find_element(By.ID, "status-strip").text
     assert review_web.app.workspace.as_posix() not in driver.find_element(By.TAG_NAME, "body").text
-    for selector in (".split", '[data-act="conv-delete"]', '[data-sact="delete"]', '[data-creview="approved"]', '#bulk-topic'):
+    for selector in (".capture-audit", '[data-act="conv-delete"]', '[data-sact="delete"]', '[data-creview="approved"]', '#bulk-topic'):
         assert not any(el.is_displayed() for el in driver.find_elements(By.CSS_SELECTOR, selector))
-    driver.find_element(By.CSS_SELECTOR, '[data-turn="1"]').click()
-    assert "Turn 2 of 2" in driver.find_element(By.ID, "detail-body").text
-    driver.find_element(By.CSS_SELECTOR, '[data-turn="-1"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-use-revision]').click()
-    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-plan-param="requested_k"]'))
-    assert driver.find_element(By.CSS_SELECTOR, '[data-plan-param="requested_k"]').get_attribute('value') == '3'
-    raw = json.loads(driver.find_element(By.ID, "output-editor").get_attribute("value"))
-    assert raw == review_web.edited and "status" not in raw
-    wait.until(lambda d: d.find_element(By.ID, "save-output").is_enabled())
-    button = driver.find_element(By.ID, "save-output")
+    driver.find_element(By.CSS_SELECTOR, '.training-targets > summary').click()
+    button = driver.find_element(By.CSS_SELECTOR, '[data-use-revision]')
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
     button.click()
-    wait.until(lambda d: not d.find_elements(By.ID, "output-editor"))
     store = review_web.app.store_for(review_web.key)
-    plan = next(e for e in store.all_effective() if e["schema"] == "AnalyticsPlan")
-    assert plan["output"]["plan"]["steps"][0]["arguments"][0]["value"] == {"literal": 3}
-    assert "Original vs edited plan" in driver.find_element(By.ID, "detail-body").text
+    wait.until(lambda _d: next(e for e in store.all_effective() if e["schema"] == "AnalyticsPlanNormalized")["output"]["plan"] == review_web.edited)
+    plan = next(e for e in store.all_effective() if e["schema"] == "AnalyticsPlanNormalized")
+    assert plan["review"] == "needs_fix" and "corrected" in plan["labels"]
+    assert not driver.find_elements(By.ID, "output-editor")
+    edit = driver.find_element(By.CSS_SELECTOR, f'[data-sact="edit"][data-for="{plan["id"]}"]')
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", edit); edit.click()
+    editor = wait.until(lambda d: d.find_element(By.ID, "output-editor"))
+    assert json.loads(editor.get_attribute("value")) == review_web.edited
 
 
 def test_answer_display_preserves_markdown_fact_values_and_read_only_charts(review_browser):
@@ -170,11 +179,11 @@ def test_answer_display_preserves_markdown_fact_values_and_read_only_charts(revi
 def test_structured_problem_correction_updates_route_and_plan(review_browser, review_web):
     driver = review_browser
     wait = WebDriverWait(driver, 10)
-    driver.find_element(By.CSS_SELECTOR, '[data-turn="1"]').click()
+    driver.find_elements(By.CSS_SELECTOR, ".training-targets > summary")[1].click()
     route = next(e for e in review_web.app.store_for(review_web.key).all_effective()
                  if e["capture"]["turn_id"] == "t2" and e["schema"] == "AnalyticsRoute")
-    driver.find_element(By.CSS_SELECTOR, f'[data-review-step="{route["id"]}"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-act="edit-output"]').click()
+    edit = driver.find_element(By.CSS_SELECTOR, f'[data-sact="edit"][data-for="{route["id"]}"]')
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'})", edit); edit.click()
     picker = wait.until(lambda d: d.find_element(By.ID, "route-problem"))
     picker.clear(); picker.send_keys("maximum-clique")
     driver.find_element(By.ID, "apply-route-plan").click()
@@ -184,7 +193,7 @@ def test_structured_problem_correction_updates_route_and_plan(review_browser, re
     store = review_web.app.store_for(review_web.key)
     rows = [e for e in store.all_effective() if e["capture"]["turn_id"] == "t2"]
     assert next(e for e in rows if e["schema"] == "AnalyticsRoute")["output"]["problems"] == ["maximum-clique"]
-    plan = next(e for e in rows if e["schema"] == "AnalyticsPlan")
+    plan = next(e for e in rows if e["schema"] == "AnalyticsPlanNormalized")
     assert plan["output"]["plan"]["steps"][0]["problem"] == "maximum-clique"
     assert not store._capture_error(plan)
     assert all(issue["field"] == "stale" for issue in store.validate(plan) if issue["level"] == "error")

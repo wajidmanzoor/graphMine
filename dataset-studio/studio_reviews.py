@@ -59,7 +59,7 @@ class Reviews:
         with captures.lock:
             matches = [ex for ex in captures.all_effective() if matches_exchange(ex.get("capture") or {}, row)]
             if matches:
-                ex = next((ex for ex in matches if ex["schema"] == "AnalyticsPlan"), matches[0])
+                ex = next((ex for ex in matches if ex["schema"] in {"AnalyticsPlan", "AnalyticsPlanNormalized"}), matches[0])
                 return {"example": ex, "issues": {}, "reused": True, "already_captured": True,
                         "dataset_key": captures.current["key"], "message": "already in your captures dataset"}
         with self.lock:

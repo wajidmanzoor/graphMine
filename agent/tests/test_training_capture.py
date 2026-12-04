@@ -290,7 +290,7 @@ async def test_expert_approval_records_model_proposal_and_edited_plan_hash(setti
     await service.start(revised["id"], revised["validation"]["workflow_hash"], revised["revision"])
     await asyncio.gather(*list(service.tasks.values()))
     first_approval, approval = database.events(session.id, types=("plan_approved",))
-    assert first_approval.payload["mode"] == "normal"
+    assert first_approval.payload["mode"] == "model"
     assert revised["id"] == created["id"] and revised["session_id"] == session.id
     assert revised["revision"] == 2 and revised["mode"] == "expert"
     assert revised["planning_turn_id"] == "plan-turn"

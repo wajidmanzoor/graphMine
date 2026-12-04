@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from copy import deepcopy
 import mimetypes
 import os
 import re
@@ -506,6 +507,8 @@ def _index_reusable(ds: Path) -> list[dict]:
                 rec["integrity"] = "row hash differs from sft-index"
             if item.get("capture"):
                 rec["capture"] = item["capture"]
+                if item["capture"].get("review_output") is not None:
+                    rec["output"] = deepcopy(item["capture"]["review_output"])
             annotation = annotations.get(rec["id"], {})
             rec["analytics"] = annotation.get("analytics")
             rec["source_authorship"] = annotation.get("source_authorship") or {"created_by": annotation.get("created_by"), "updated_by": annotation.get("updated_by")}
@@ -854,7 +857,7 @@ class Studio:
                 "key": key, "path": str(folder), "layout": "reusable", "rows": state["rows"],
                 "modified": state["synced_at"], "name": "My GraphMine conversations", "group": "GraphMine",
                 "description": f"{state['questions']} question(s) you asked in GraphMine, with the exact model "
-                               "inputs and feedback. Access is limited to the owner and named reviewers or editors.",
+                               "inputs and feedback. Students see their own captures; supervisors see all captures.",
                 "capture_owner": link.get("username"),
                 "failure_tag_counts": state.get("failure_tag_counts", {}),
             }
@@ -1235,7 +1238,7 @@ class Store(Reviews, PlanEdits):
             return {"group": group, "replayable": False, "settings": None, "built": False, "fresh": False,
                     "analytics": True, "notes": ["Analytics examples retain imported execution evidence. Re-execute changed plans in the analytics workspace."]}
         settings = self.conversation_settings(group)
-        engine_ok = bool(self.engine and self.engine.available)
+        engine_ok = False
         out = {"group": group, "replayable": bool(settings) and engine_ok, "settings": settings,
                "built": False, "fresh": False}
         report = self._context(group)
@@ -1266,45 +1269,12 @@ class Store(Reviews, PlanEdits):
             cases = self._case_map()
             for g in groups:
                 if g not in out and g in cases:
-                    out[g] = {"group": g, "replayable": bool(self.engine and self.engine.available),
+                    out[g] = {"group": g, "replayable": False,
                               "settings": None, "built": False, "fresh": False, "case": True}
         return out
 
     def build_context(self, group: str, *, run: bool = False) -> dict:
-        if not self.engine or not self.engine.available:
-            raise ValueError("The replay engine is not available: "
-                             + ((self.engine and self.engine.error) or "start the studio with the repository's .venv"))
-        with self.lock:
-            rows = [r for r in self._group_rows(group) if not r["deleted"]]
-            if not rows:
-                raise KeyError(f"conversation {group}")
-            if any(r["schema"] in ANALYTICS_SCHEMAS for r in rows):
-                raise ValueError("Execute analytics plans in the analytics workspace and import their reviewed evidence")
-            settings = self.conversation_settings(group)
-            if not settings:
-                raise ValueError("Choose a graph and domain for this conversation first")
-            script, notes = conversation_script(rows)
-            graph, attachments = self._graph_input(settings, group)
-            engine_dir = self.engine_dir(self.current)
-            fingerprint = script_fingerprint(script, settings)
-            dataset_key = self.current["key"]
-        # The engine has its own lock; a GraphMine run must not block browsing.
-        report = self.engine.build({**script, "graph": graph, "attachments": attachments,
-                                    "domain_id": settings["domain_id"]},
-                                   run=run, run_dir=engine_dir / "runs", tmp_root=engine_dir / "tmp")
-        report.update({"group": group, "fingerprint": fingerprint, "notes": notes, "question": script["question"]})
-        with self.lock:
-            if not self.current or self.current["key"] != dataset_key:
-                raise LookupError("The open dataset changed while the conversation was being built")
-            path = self._context_path(group)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(report, ensure_ascii=False))
-            self._contexts[group] = report
-            before = dict(self._issues)
-            changed = self._apply_context(group, report)
-            self._recompute_issues()
-            return {"summary": self.conversation_summary(group), "context": self._public_context(report),
-                    "examples": [self.effective(i) for i in changed], "issues": self._changed_issue_map(before)}
+        raise ValueError("Studio does not execute GraphMine. Use Edit plan in the original GraphMine conversation.")
 
     def _apply_context(self, group: str, report: dict) -> list[str]:
         """Show a step written here with the history and request the agent actually sends."""
@@ -1342,19 +1312,7 @@ class Store(Reviews, PlanEdits):
                     "context": self._public_context(report) if report else None}
 
     def preview_understanding(self, *, question: str, domain_id: str, graph_id: str) -> dict:
-        """The Understanding input for a question that has no steps yet."""
-        if not self.engine or not self.engine.available:
-            raise ValueError("The replay engine is not available")
-        with self.lock:
-            settings = {"domain_id": domain_id, "graph": self._graph_meta(graph_id), "source": "studio"}
-            graph, attachments = self._graph_input(settings, "")
-            engine_dir = self.engine_dir(self.current)
-        script = {"question": question, "clarify": None, "reply": None, "route": None, "plan": None,
-                  "answer": None, "followups": [], "graph": graph, "attachments": attachments,
-                  "domain_id": domain_id}
-        report = self.engine.build(script, run=False, run_dir=engine_dir / "runs", tmp_root=engine_dir / "tmp")
-        first = next((n for n in report["next"] if n.get("messages")), None)
-        return {"messages": first["messages"] if first else None, "events": report["events"]}
+        raise ValueError("Studio reviews captured model inputs. Ask the question in GraphMine first.")
 
     def _freshness(self) -> dict:
         """group -> (fresh, captured row ids) for every conversation that was built."""
@@ -1451,6 +1409,12 @@ class Store(Reviews, PlanEdits):
         auto = current_tags(base.get("auto") or {"topic_id": None, "problem_id": None, "backend": None,
                                          "reference_backends": [], "planned_backend": None}, self.catalog)
         output = state["output"] if "output" in state else base.get("output")
+        # Keep corrections made before v2 without rewriting the review journal.
+        if base.get("capture") and base.get("schema") == "AnalyticsPlanNormalized" and isinstance(output, dict):
+            plan = output.get("plan")
+            if plan and any("arguments" in step for step in plan.get("steps", [])):
+                from graphmine_agent.workflow_plan import to_workflow_plan
+                output = {**output, "plan": to_workflow_plan(plan, self.plan_context(base))}
         if kind != "original" and isinstance(output, dict):
             # Tags derived from an edited output should follow the edit.
             if output.get("problem_id"):
@@ -1594,8 +1558,8 @@ class Store(Reviews, PlanEdits):
         if ex.get("needs_context"):
             replay = (context or {}).get("replay", {}).get(ex.get("group"))
             if replay is None:
-                add("info", "context", "Written here, so it has no model input yet. Choose a graph and build the "
-                                       "conversation to export it as a training row; until then it goes to "
+                add("info", "context", "Written here, so it has no captured model input. Capture the "
+                                       "conversation in GraphMine to export it as a training row; until then it goes to "
                                        "needs-context.jsonl.")
             elif ex["id"] not in replay[1]:
                 add("warning", "context", "The last build of this conversation did not reach this step, so it has no "
@@ -1607,16 +1571,6 @@ class Store(Reviews, PlanEdits):
                 problem = ((self._contexts.get(ex["group"]) or {}).get("checks") or {}).get(ex["id"])
                 if problem:
                     add("error", "output", f"The agent rejects this answer: {problem}")
-            if replay is not None and ex["id"] in replay[1] and schema == "GroundedNarrative" \
-                    and isinstance(output, dict) and self.engine and self.engine.available:
-                # Cited facts can be checked at once against the last analyst input.
-                capture = ((self._contexts.get(ex["group"]) or {}).get("steps") or {}).get(ex["id"])
-                payload = _payload(capture)
-                if payload:
-                    from studio_engine import narrative_problem
-                    problem = narrative_problem(self.engine.m, None, output, payload)
-                    if problem and not any(i["message"].endswith(problem) for i in issues):
-                        add("error", "output", f"The agent would reject this answer: {problem}")
         stale = self.stale_reason(ex)
         if stale and not self.stale_overridden(ex):
             add("error", "stale", stale)
@@ -1912,7 +1866,7 @@ class Store(Reviews, PlanEdits):
             ex = self.effective(rid)
             messages, fresh = self.captured_messages(ex)
             if not messages:
-                return {"available": False, "replayable": bool(self.conversation_settings(ex["group"]))}
+                return {"available": False, "replayable": False}
             return {"available": True, "captured": True, "fresh": fresh,
                     "built_at": (self._context(ex["group"]) or {}).get("built_at"),
                     "system": messages[0]["content"] if messages[0]["role"] == "system" else "",
@@ -2091,7 +2045,7 @@ class Store(Reviews, PlanEdits):
                 set_path(payload, path, value)
             messages[-2] = {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
         # Final assistant target
-        if ex["output"] != base["output"]:
+        if ex["output"] != base["output"] or (ex.get("capture") or {}).get("review_output") is not None:
             canonical, _ = self._strict(ex["schema"], ex["output"]) if self.schemas.strict else (None, None)
             content = canonical or json.dumps(ex["output"], ensure_ascii=False, separators=(",", ":"))
             messages[-1] = {"role": "assistant", "content": content}
@@ -2263,6 +2217,12 @@ class Handler(BaseHTTPRequestHandler):
         if path in {"/api/conversation/build", "/api/conversation/settings", "/api/create-conversation", "/api/preview-understanding"}:
             raise Forbidden("Captured conversations are corrected through Expert mode in GraphMine")
         patches = body.get("patches") or [{"patch": body.get("patch") or {}}]
+        turn_review = False
+        if path == "/api/update-many" and all(
+                item.get("id") and not (set(item.get("patch", {})) - {"review", "notes"}) for item in patches):
+            captures = [store.effective(item["id"]).get("capture") or {} for item in patches]
+            turns = {(cap.get("session_id"), cap.get("turn_id")) for cap in captures}
+            turn_review = len(turns) == 1 and all(cap.get("session_id") and cap.get("turn_id") for cap in captures)
         if role == "reviewer":
             if path not in {"/api/update", "/api/update-many", "/api/bulk", "/api/validate", "/api/template"}:
                 raise Forbidden("Reviewer access permits reading, review state and notes only")
@@ -2273,8 +2233,8 @@ class Handler(BaseHTTPRequestHandler):
                 patch = item.get("patch") or {}
                 if set(patch) & {"deleted", "split", "tags"}:
                     raise Forbidden("Only admins can delete or relabel captured steps")
-                if patch.get("review") == "approved" and (path == "/api/bulk" or len(patches) > 1):
-                    raise Forbidden("Approve captured steps one at a time")
+                if patch.get("review") == "approved" and (path == "/api/bulk" or (len(patches) > 1 and not turn_review)):
+                    raise Forbidden("Approve one captured turn at a time")
                 if patch.get("stale_override"):
                     raise Forbidden("Only an admin may override a stale step")
 
@@ -2645,7 +2605,7 @@ def main(argv=None):
         context.load_cert_chain(args.tls_certfile, args.tls_keyfile)
         server.socket = context.wrap_socket(server.socket, server_side=True)
     print(f"[studio] strict schema validation: {'on' if schemas.strict else 'off (' + str(schemas.error) + ')'}", flush=True)
-    print(f"[studio] replay engine: {'on' if engine.available else 'off (' + str(engine.error) + ')'}", flush=True)
+    print("[studio] offline capture review; execution stays in GraphMine", flush=True)
     print(f"[studio] {len(Handler.studio.datasets)} dataset(s) under {data_root}", flush=True)
     print(f"[studio] GraphMine sign-in: {'on, conversations from ' + str(graphmine.captures) if graphmine else 'off (pass --graphmine-data)'}", flush=True)
     if not Handler.auth.has_users:

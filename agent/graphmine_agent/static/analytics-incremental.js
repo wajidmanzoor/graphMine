@@ -18,7 +18,7 @@ window.GraphMineEventIndex = () => {
       if (turn) { append(turns, turn, event); touchedTurns.add(turn); versions.set(turn, (versions.get(turn) || 0) + 1); }
       if (event.type === "workflow.chat" && !event.payload.evaluation_id) chats.push(event);
       if (event.type === "workflow.answer") {
-        const key = JSON.stringify([event.payload.workflow_id, event.payload.revision]), previous = answers.get(key);
+        const key = JSON.stringify([event.payload.workflow_id, event.payload.revision, event.payload.turn_id]), previous = answers.get(key);
         if (!previous || compare(event, previous) > 0) answers.set(key, event);
       }
     }
@@ -35,7 +35,8 @@ window.GraphMineEventIndex = () => {
   }
   return {add, reset, all: () => rows, chats: () => chats, type: type => types.get(type) || [],
     turn: turn => turns.get(turn) || [], version: turn => versions.get(turn) || 0,
-    answer: record => answers.get(JSON.stringify([record.id, record.revision]))?.payload};
+    answer: record => answers.get(JSON.stringify([record.id, record.revision, record.planning_turn_id || `workflow:${record.id}`]))?.payload
+      || [...answers.values()].findLast(e => e.payload.workflow_id === record.id && e.payload.revision === record.revision && e.payload.answer_source !== "saved_facts")?.payload};
 };
 
 // One entry per actual model-call attempt, including calls without reasoning.

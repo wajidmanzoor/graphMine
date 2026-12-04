@@ -18,10 +18,10 @@ function reviewBadges(rows) {
   const labels = new Set();
   for (const e of rows) {
     for (const f of e.capture?.feedback || []) {
-      if (f.right_analysis === false) labels.add("Right analysis: No");
+      if (f.right_analysis === false) labels.add("Needs fix");
       const quality = f.answer_quality ?? f.rating;
       if (quality != null) labels.add(`Quality ${quality}/5`);
-      for (const tag of f.failure_tags || []) labels.add(tag.replace(/_/g, " "));
+      for (const tag of f.failure_tags || []) labels.add(tag);
     }
     if (skippedTop(e)) labels.add("skipped top card");
     if (e.capture?.has_expert_revision) labels.add("Expert revision");
@@ -115,37 +115,10 @@ function captureTurns(c) {
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(e);
   }
-  return [...map.values()].sort((a, b) => (a[0].capture?.asked_at || "").localeCompare(b[0].capture?.asked_at || ""));
+  return [...map.values()].sort((a, b) => (a[0].capture?.turn_index || 0) - (b[0].capture?.turn_index || 0) || (a[0].capture?.asked_at || "").localeCompare(b[0].capture?.asked_at || ""));
 }
 
-function captureChatHtml(c) {
-  const turns = captureTurns(c);
-  S.chatTurns ||= {};
-  const index = Math.min(S.chatTurns[c.key] || 0, turns.length - 1);
-  S.chatTurns[c.key] = index;
-  const rows = turns[index], cap = rows[0].capture;
-  const planRow = rows.find(e => e.schema === "AnalyticsPlan") || rows.find(isPlan);
-  const runs = cap.runs?.length ? cap.runs : [{revision: 1, mode: "normal", approved_plan: planRow?.workflow_plan}];
-  const card = e => `<div class="chat-review-step" data-step="${esc(e.id)}"><b>${esc(STAGE_LABEL[e.schema])}</b> ${reviewBadge(e.review)} ${e.stale ? `<p class="callout">${esc(e.stale)}</p>` : ""}
-    <button class="btn small" data-review-step="${esc(e.id)}">Review this step</button>
-    ${S.editing?.id === e.id ? outputEditorHtml() : ""}</div>`;
-  return `<div class="chat-navigation"><button class="btn" data-turn="-1" ${index === 0 ? "disabled" : ""}>Previous turn</button><b>Turn ${index + 1} of ${turns.length}</b><button class="btn" data-turn="1" ${index === turns.length - 1 ? "disabled" : ""}>Next turn</button>
-    <span class="seg">${["chat", "tree", "pretty"].map(mode => `<button data-omode="${mode}" class="${S.outputMode === mode ? "on" : ""}">${{chat: "Chat", tree: "Tree", pretty: "JSON"}[mode]}</button>`).join("")}</span></div>
-    ${graphContextHtml(cap)}<div class="card"><div class="card-head">Question</div><div class="card-body">${esc(cap.question || primaryQ(rows[0]))}</div></div>
-    ${rows.filter(e => e.schema === "AnalyticsRoute").map(e => `<div class="card"><div class="card-body">${card(e)}<p>${esc(e.output?.message || "")}</p><p>${esc((e.output?.problems || e.output?.operations || []).join(" → "))}</p></div></div>`).join("")}
-    ${choiceHtml({...cap, plan_approvals: []})}
-    ${runs.map(run => {
-      const answers = rows.filter(e => e.schema === "AnalyticsAnswer" && (e.capture.revision || 1) === run.revision);
-      const saved = (cap.answers || []).find(a => (a.revision || 1) === run.revision && (!run.workflow_id || a.workflow_id === run.workflow_id)) || answers[0]?.capture.answer || (runs.length === 1 ? cap.answer : null);
-      const expert = run.mode === "expert" && run.revision > 1;
-      return `<div class="card revision-card"><div class="card-head">Run · revision ${esc(run.revision)} ${expert ? '<span class="chip">Expert revision · plan edited</span>' : ""}</div><div class="card-body">
-        <p class="plan-summary">${esc(planSummary(run.approved_plan || run.proposed_plan || planRow?.workflow_plan))}</p>
-        ${expert ? approvalHtml(run, planRow?.original_workflow_plan) : planRow ? card(planRow) + planDisplayHtml(planRow) : '<p>Model plan step not recorded</p>'}
-        ${expert && run.approved_plan && planRow && canEditTargets() ? `<button class="btn primary" data-use-revision="${esc(run.workflow_id)}" data-revision="${run.revision}" data-original-plan="${esc(planRow.id)}">Use this plan as the correction</button>` : ""}
-        ${answerEvidenceHtml(saved, answers[0]?.output)}${answers.map(card).join("")}</div></div>`;
-    }).join("")}
-    <div class="card turn-feedback"><div class="card-head">Feedback for this turn</div><ul class="card-body feedback-list">${feedbackHtml(cap.feedback) || '<li>No feedback recorded</li>'}</ul></div>`;
-}
+function captureChatHtml(c) { return captureCardHtml(c); }
 
 function correctionPatch(ed, value) {
   const e = S.byId.get(ed.id);

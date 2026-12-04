@@ -94,7 +94,15 @@ def result_text(result, labels):
             text += f"\nShowing {len(result['items'])} items from offset {query['offset']}; more are available."
     parameters = output.get("parameters") or {}
     if parameters:
-        text += "\nSaved calculation settings: " + encoded(parameters) + "."
+        def setting(value):
+            if isinstance(value, bool):
+                return "yes" if value else "no"
+            if isinstance(value, dict):
+                return ", ".join(f"{key.replace('_', ' ')}: {setting(item)}" for key, item in value.items())
+            if isinstance(value, list):
+                return ", ".join(setting(item) for item in value)
+            return str(labels.get(json.dumps(value), value)) if isinstance(value, str) else str(value)
+        text += "\nSaved calculation settings: " + "; ".join(f"{key.replace('_', ' ')} = {setting(value)}" for key, value in parameters.items()) + "."
     text += "\nThe saved output is complete." if output["complete"] else "\nThis output is incomplete; these figures describe retained rows only, not the full result."
     from .analytics_answers import QUALITY
     if output.get("quality") in QUALITY:

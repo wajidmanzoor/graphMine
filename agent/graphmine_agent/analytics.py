@@ -1026,12 +1026,27 @@ class AnalyticsService(AnalyticsResults):
                     "revision_conflict",
                     409,
                 )
+            target_turn = body.planning_turn_id or previous.get("planning_turn_id")
+            if not previous.get("planning_turn_id") and target_turn in {f"workflow:{previous['id']}", f"saved-{previous['id']}"}:
+                target_turn = None  # The UI's synthetic anchor for a manual plan.
+            fork = target_turn != previous.get("planning_turn_id")
+            if fork and not any(
+                event.payload.get("turn_id") == target_turn
+                and event.payload.get("role") == "assistant"
+                and (event.payload.get("answer") or {}).get("workflow_id") == workflow_id
+                for event in self.database.events(previous["session_id"], types=("workflow.chat",))
+            ):
+                raise AnalyticsError("The correction must belong to a turn that used this workflow", "invalid_turn", 400)
             inputs = await self.load_inputs(previous["session_id"], body.inputs)
             checked = await self.validate(
                 previous["session_id"], body.inputs, body.plan, inputs
             )
             record = {
                 **previous,
+                "id": str(uuid4()) if fork else previous["id"],
+                "planning_turn_id": target_turn,
+                "has_completed_result": not fork and (previous["status"] == "completed" or previous.get("has_completed_result", False)),
+                **({"source_workflow_id": previous["id"], "source_revision": previous["revision"], "created_at": _now()} if fork else {}),
                 "revision": previous["revision"] + 1,
                 "mode": body.mode,
                 "evaluation_id": previous.get("evaluation_id") or body.evaluation_id,
@@ -1057,7 +1072,7 @@ class AnalyticsService(AnalyticsResults):
             self._save(record)
         if body.mode == "normal":
             return await self.start(
-                workflow_id, checked["workflow_hash"], record["revision"]
+                record["id"], checked["workflow_hash"], record["revision"]
             )
         return record
 
@@ -1387,8 +1402,9 @@ class AnalyticsService(AnalyticsResults):
             answer = {
                 "workflow_id": record["id"],
                 "revision": record["revision"],
-                "mode": record.get("mode", "expert"),
+                "mode": "expert" if record.get("mode") == "expert" else "model",
                 "turn_id": turn_id,
+                "answer_source": "calculation",
                 "lead": "",
                 "fact_ids": default_fact_ids(facts),
                 "facts": facts,
@@ -1402,7 +1418,7 @@ class AnalyticsService(AnalyticsResults):
             }
             assert not evidence.check(answer, turn_id=turn_id, data_answer=True)
             try:
-                answer["facts"] = review_facts(facts, saved)
+                answer["facts"] = review_facts(facts, saved, labels)
                 answer["display_snapshot"] = display_snapshot(answer, record.get("validation", {}).get("plan"))
             except Exception:
                 _logger.exception("Could not assemble answer display evidence")
@@ -1424,7 +1440,7 @@ class AnalyticsService(AnalyticsResults):
                 _logger.info("answer composition skipped: %s", exc)
             answer["pending"] = False
             try:
-                answer["facts"] = review_facts(facts, saved)
+                answer["facts"] = review_facts(facts, saved, labels)
                 answer["display_snapshot"] = display_snapshot(answer, record.get("validation", {}).get("plan"))
             except Exception:
                 _logger.exception("Could not assemble answer display evidence")

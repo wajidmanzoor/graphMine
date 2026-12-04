@@ -89,6 +89,15 @@ def test_supported_different_objective_remains_a_second_choice():
     assert all(o["match"] == "Medium" for o in options)
 
 
+def test_ambiguous_clique_choices_use_distinct_business_wording():
+    cards = [card("maximum-clique"), card("maximal-cliques")]
+    menu = candidate_menu(cards, {"main": PROFILE}, "Find tight-knit friend groups")
+    options = make_cards(rank_candidates(menu, samples(menu, [3, 2])), cards, {"main": PROFILE}, "Find tight-knit friend groups")
+    assert len(options) == 2
+    assert options[0]["title"] == "The single biggest tight-knit group"
+    assert options[1]["title"] == "Every tight-knit group that cannot grow"
+
+
 def test_a_low_match_with_high_token_likelihood_cannot_displace_a_supported_choice():
     cards = [card(op) for op in ["pagerank", "degree-centrality", "other-a", "other-b"]]
     menu = candidate_menu(cards, {"main": PROFILE}, "Rank people")

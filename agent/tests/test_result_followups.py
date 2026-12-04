@@ -78,7 +78,7 @@ async def test_size_six_count_then_those_groups_then_members_preserves_scope(sav
         replies.append(await planner.plan(session, body))
     assert '9 saved maximal cliques' in replies[0]['message']
     assert replies[0]['answer']['inspection']['matched_items'] == 9
-    assert 'minimum_clique_size' in replies[0]['message'] and 'Method: exact' in replies[0]['message']
+    assert 'minimum clique size' in replies[0]['message'] and 'Method: exact' in replies[0]['message']
     assert len(replies[1]['answer']['inspection']['items']) == 9
     assert replies[2]['answer']['inspection']['query']['position'] == 3
     assert 'Person 19' in replies[2]['message'] and 'Person 24' in replies[2]['message']

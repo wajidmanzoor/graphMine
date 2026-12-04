@@ -792,8 +792,17 @@ class Database:
         """Local commands never become the target of the next annotation."""
         self.get_session(session_id)
         previous = self.history.last_chat(session_id)
+        latest_reply = None
         for event in self.events(session_id):
-            if event.type != "workflow.chat" or event.payload.get("evaluation_id"):
+            if event.payload.get("evaluation_id"):
+                continue
+            reply = event.type == "workflow.chat" and event.payload.get("role") == "assistant"
+            if reply:
+                latest_reply = {"type": event.type, "turn_id": event.payload.get("turn_id"),
+                                "timestamp": event.created_at.isoformat(), "data": event.payload}
+            answered = event.type == "workflow.answer" and not event.payload.get("pending")
+            answered |= reply and event.payload.get("status") in {None, "answered", "ready"}
+            if not answered:
                 continue
             timestamp = event.created_at.isoformat()
             if previous is None or timestamp >= previous["timestamp"]:
@@ -803,7 +812,7 @@ class Database:
                     "timestamp": timestamp,
                     "data": event.payload,
                 }
-        return previous
+        return previous or latest_reply
 
     def add_event(self, event: ConversationEvent) -> ConversationEvent:
         with self._lock, self._connect() as connection:
@@ -1043,6 +1052,11 @@ class Database:
             session = self._touch_session(connection, session_id)
         self.history.snapshot(session_id, f"feedback/{record.id}.json", record)
         self.history.record(session_id, "feedback.saved", record)
+        from .commands import feedback_summary
+        self.history.record(session_id, "feedback.summary", {
+            "turn_id": record.turn_id,
+            "message": feedback_summary([item for item in self.feedback(session_id) if item.turn_id == record.turn_id]),
+        })
         if self.capture:
             self.capture.record(
                 session_id, "feedback.saved", record,

@@ -518,8 +518,13 @@ class AnalyticsPlanner(AnalyticsLanes):
 
     async def plan(self, session_id, body):
         session = self.analytics.database.get_session(session_id)
-        turn_id = str(body.request_id or uuid4())
-        if body.request_id and self.analytics.database.chat_turn_exists(
+        choice = self._picked_option(session_id, body) if body.option_id else None
+        # Selecting a displayed calculation continues the question that offered
+        # it. The browser's button label is not another user question.
+        turn_id = body.option_turn_id if choice else str(body.request_id or uuid4())
+        if choice:
+            body = body.model_copy(update={"message": choice["question"]})
+        if not choice and body.request_id and self.analytics.database.chat_turn_exists(
             session_id, turn_id
         ):
             raise AnalyticsError(
@@ -531,41 +536,42 @@ class AnalyticsPlanner(AnalyticsLanes):
         token = self.conversation.set(context)
         key = (session_id, turn_id)
         try:
-            await self.events.publish(
-                session_id,
-                "workflow.chat",
-                {
-                    "turn_id": turn_id,
-                    "role": "user",
-                    "message": body.message,
-                    "deployment": {
-                        "version": self.settings.deployment_version,
-                        "planner_model": self.settings.analytics_planner_model
-                        or self.settings.llm_model,
-                        "answer_model": self.settings.analytics_answer_model
-                        or self.settings.llm_model,
-                        "router_model": self.settings.analytics_router_model or self.settings.llm_model,
+            if not choice:
+                await self.events.publish(
+                    session_id,
+                    "workflow.chat",
+                    {
+                        "turn_id": turn_id,
+                        "role": "user",
+                        "message": body.message,
+                        "deployment": {
+                            "version": self.settings.deployment_version,
+                            "planner_model": self.settings.analytics_planner_model
+                            or self.settings.llm_model,
+                            "answer_model": self.settings.analytics_answer_model
+                            or self.settings.llm_model,
+                            "router_model": self.settings.analytics_router_model or self.settings.llm_model,
+                        },
+                        "mode": body.mode,
+                        "evaluation_id": body.evaluation_id,
+                        # Saved so a failed question can be retried as it was asked.
+                        "inputs": {
+                            key: ref.model_dump() for key, ref in body.inputs.items()
+                        },
+                        "device": body.device,
+                        "previous_workflow_id": body.previous_workflow_id,
+                        "selection": body.selection.model_dump()
+                        if body.selection
+                        else None,
+                        "intent": body.intent, "problems": body.problems, "parameters": body.parameters,
+                        "option_id": body.option_id, "option_turn_id": body.option_turn_id,
+                        "clarification_id": body.clarification_id, "clarification_choice": body.clarification_choice,
+                        "clarification_cancel": body.clarification_cancel,
                     },
-                    "mode": body.mode,
-                    "evaluation_id": body.evaluation_id,
-                    # Saved so a failed question can be retried as it was asked.
-                    "inputs": {
-                        key: ref.model_dump() for key, ref in body.inputs.items()
-                    },
-                    "device": body.device,
-                    "previous_workflow_id": body.previous_workflow_id,
-                    "selection": body.selection.model_dump()
-                    if body.selection
-                    else None,
-                    "intent": body.intent, "problems": body.problems, "parameters": body.parameters,
-                    "option_id": body.option_id, "option_turn_id": body.option_turn_id,
-                    "clarification_id": body.clarification_id, "clarification_choice": body.clarification_choice,
-                    "clarification_cancel": body.clarification_cancel,
-                },
-            )
-            self.analytics.database.touch_session(session_id)
+                )
+                self.analytics.database.touch_session(session_id)
             title = None
-            if not body.evaluation_id and self._untitled(session):
+            if not choice and not body.evaluation_id and self._untitled(session):
                 title = conversation_title(body.message)
                 self.analytics.database.update_session(session_id, {"title": title})
             # A separate task, so a person can stop planning without their
@@ -780,14 +786,18 @@ class AnalyticsPlanner(AnalyticsLanes):
                 "dependency_catalog": route_catalog(dependencies, family_catalog(dependencies)),
                 "routing_constraints": (
                     "The catalog contains every eligible runnable problem in the selected family. "
-                    "Rank at most three calculations in ranked_calculations; each calculation's problems "
+                    "For an ambiguous objective with two or three eligible interpretations, offer those "
+                    "calculations in ranked_calculations, describing the result in the person's business wording "
+                    "(for example, the single biggest tight-knit group versus every tight-knit group). "
+                    "For an explicit objective offer only the matching calculation. Rank at most three; each calculation's problems "
                     "are required workflow steps, never alternatives. The top-level problems must equal "
                     "the first calculation. Every calculation must include a primary problem. "
                     "Other families may appear only as dependencies explicitly requested in the question: "
                     "provide cross_family_steps with the problem ID and an exact quote from the question "
                     "requiring that step. Never use another family as an alternative main objective. "
                     "Topic hints are documentation, not runnable choices. If a mathematical criterion is "
-                    "unspecified, return needs_information with a complete deciding question and concrete choices. "
+                    "unspecified and cannot be resolved by offering two or three runnable calculations, return "
+                    "needs_information with a complete deciding question and concrete choices. "
                     "Examples: grouping can mean natural communities or balanced partitions; similarity can "
                     "mean edit cost, shared structure or alignment; importance can mean connections, bridges "
                     "or global influence. Do not silently select a criterion or combine alternative metrics. "

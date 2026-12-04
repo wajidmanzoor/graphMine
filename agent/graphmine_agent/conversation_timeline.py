@@ -90,7 +90,12 @@ def archive_entry(event):
     kind, data = event["type"], event["data"]
     row = {"id": "history_" + event["id"], "turn_id": event.get("turn_id"), "created_at": event["timestamp"], "kind": kind}
     key = row["id"]
-    if kind in {"chat.request", "feedback_command.request"}:
+    if kind == "feedback_command.request" or (kind == "feedback_command.response" and data.get("feedback_id")):
+        return None
+    if kind == "feedback.summary":
+        row.update(role="annotation", message=data["message"], turn_id=data.get("turn_id"))
+        key = "feedback:" + str(data.get("turn_id"))
+    elif kind == "chat.request":
         row.update(role="user", message=data["message"])
     elif kind in {"chat.response", "feedback_command.response"}:
         row.update({"role": "assistant", **data})

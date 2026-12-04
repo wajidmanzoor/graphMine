@@ -100,7 +100,7 @@ def test_classic_archives_are_indexed_once_and_keep_latest_result_and_legacy_bou
     history.record(session.id, "result.saved", {"id": "r", "job_id": "j", "interpretation": {"summary": "Old interpretation"}})
     history.record(session.id, "result.saved", {"id": "r", "job_id": "j", "interpretation": {"summary": "New interpretation"}})
     first = conversation_page(database, session.id)
-    assert [row["message"] for row in first["messages"]] == ["Before archival chat", "/note retained note", "Note saved", "New interpretation"]
+    assert [row["message"] for row in first["messages"]] == ["Before archival chat", "Note saved", "New interpretation"]
     assert "PRIVATE_MODEL_PROMPT" not in json.dumps(first)
     with database._connect() as db:
         assert db.execute("SELECT count(*) FROM conversation_entries WHERE document LIKE '%PRIVATE_MODEL_PROMPT%'").fetchone()[0] == 0

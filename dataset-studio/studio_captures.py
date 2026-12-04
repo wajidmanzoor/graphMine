@@ -37,7 +37,7 @@ ADAPTERS = {"route": "planner", "plan": "planner", "answer": "analyst"}
 STAGE_ORDER = ("route", "plan", "answer")
 FEEDBACK_FIELDS = ("id", "category", "rating", "right_analysis", "answer_quality", "failure_tags",
                    "what_went_wrong", "expected_behavior", "source", "created_at")
-REVIEW_VERSION = 4
+REVIEW_VERSION = 5
 
 
 def feedback_values(items):
@@ -151,6 +151,19 @@ class GraphMineAccounts:
     def account_dir(self, account_id: str) -> Path:
         return self.captures / "users" / _safe(account_id)
 
+    def capture_owners(self) -> list[dict]:
+        """Read the local capture owners, including former and disabled accounts."""
+        names = {}
+        if self.available:
+            with closing(sqlite3.connect(f"file:{self.database}?mode=ro", uri=True, timeout=10)) as db:
+                try:
+                    names = dict(db.execute("SELECT id, username FROM accounts"))
+                except sqlite3.OperationalError:
+                    pass
+        root = self.captures / "users"
+        return [{"id": folder.name, "username": names.get(folder.name, folder.name)}
+                for folder in sorted(root.iterdir()) if folder.is_dir()] if root.is_dir() else []
+
 
 def _read_jsonl(path: Path) -> list[dict]:
     rows = []
@@ -196,112 +209,7 @@ def _conversion_context(call):
     return context
 
 
-def _turns(records: list[dict]) -> dict[str, dict]:
-    """Everything one question produced, keyed by its turn."""
-    from graphmine_agent.workflow_plan import public_workflow_plan
-
-    turns: dict[str, dict] = {}
-
-    def turn(turn_id):
-        return turns.setdefault(turn_id, {"calls": [], "feedback": [], "question": None, "asked_at": None,
-                                          "answer": None, "workflow": None, "dataset": None,
-                                          "calculation_choices": [], "plan_approvals": [], "result_hashes": [], "runs": [], "answers": []})
-
-    datasets, workflows, inputs, choices, results, revisions = {}, {}, {}, {}, {}, {}
-    for record in records:
-        kind, data, turn_id = record.get("kind"), record.get("data") or {}, record.get("turn_id")
-        if kind == "dataset.used":
-            datasets[data.get("file_id")] = {k: data.get(k) for k in ("name", "sha256", "file_id", "graph_context", "provenance")}
-        elif kind == "workflow.saved" and turn_id:
-            workflows[turn_id] = data
-            revisions.setdefault(turn_id, {})[(data.get("id"), data.get("revision", 1))] = data
-            turn(turn_id)
-            inputs.setdefault(turn_id, [ref.get("file_id") for ref in (data.get("input_files") or {}).values() if isinstance(ref, dict)])
-        elif kind == "result.saved":
-            results.setdefault(record.get("workflow_id"), []).extend(
-                value for value in (data.get("sha256"), data.get("result_sha256")) if value)
-        if not turn_id:
-            continue
-        if kind == "workflow.chat" and data.get("role") == "user" and turn(turn_id)["question"] is None:
-            turn(turn_id)["question"] = data.get("message")
-            turn(turn_id)["asked_at"] = record.get("at")
-            inputs[turn_id] = [ref.get("file_id") for ref in (data.get("inputs") or {}).values()
-                               if isinstance(ref, dict)]
-        elif kind == "model.call":
-            turn(turn_id)["calls"].append(record)
-        elif kind == "workflow.answer" and not data.get("pending"):
-            answer = {k: data.get(k) for k in ("lead", "text", "source", "fact_ids", "sources", "citations",
-                      "display_snapshot", "table", "chart", "tables", "charts", "workflow_id", "revision", "mode", "facts")}
-            answer["revision"] = data.get("revision") or 1
-            turn(turn_id)["answer"] = answer
-            answers = turn(turn_id)["answers"]
-            answers[:] = [a for a in answers if (a.get("workflow_id"), a.get("revision")) != (answer.get("workflow_id"), answer.get("revision"))]
-            answers.append(answer)
-        elif kind == "feedback.saved":
-            feedback = {k: data.get(k) for k in FEEDBACK_FIELDS}
-            if feedback["answer_quality"] is None:
-                feedback["answer_quality"] = feedback["rating"]
-            feedback["failure_tags"] = feedback["failure_tags"] or []
-            turn(turn_id)["feedback"].append(feedback)
-        elif kind == "calculation_choice":
-            # An offer is an immutable snapshot; a later choice replaces that
-            # snapshot in the review view, preserving the displayed order.
-            origin = data.get("option_turn_id") or turn_id
-            choices[(origin, turn_id if data.get("chosen") else None)] = data
-            turn(origin)
-            turn(turn_id)
-        elif kind == "plan_approved":
-            turn(turn_id)["plan_approvals"].append(dict(data))
-    for turn_id, value in turns.items():
-        workflow = workflows.get(turn_id)
-        for (_, revision), saved in sorted(revisions.get(turn_id, {}).items(), key=lambda pair: pair[0][1]):
-            approved = next((p for p in value["plan_approvals"] if p.get("workflow_id") == saved.get("id") and p.get("revision") == revision), {})
-            value["runs"].append({"workflow_id": saved.get("id"), "revision": revision,
-                "mode": saved.get("mode", "expert"), "status": saved.get("status"),
-                "proposed_plan": saved.get("proposed_plan"), "loaded_plan": saved.get("loaded_plan"),
-                "proposed_plan_hash": saved.get("proposed_plan_hash"), "approved_plan_hash": saved.get("approved_plan_hash"),
-                "approved_by": saved.get("approved_by"),
-                "approved_plan": saved.get("approved_plan") or ((saved.get("validation") or {}).get("plan") if saved.get("approved_hash") else None),
-                **approved})
-        for approved in value["plan_approvals"]:
-            if not any((run.get("workflow_id"), run.get("revision")) == (approved.get("workflow_id"), approved.get("revision")) for run in value["runs"]):
-                value["runs"].append(dict(approved))
-        for run in [*value["runs"], *value["plan_approvals"]]:
-            run["revision"] = run.get("revision") or 1
-            for key in ("proposed_plan", "loaded_plan", "approved_plan"):
-                # Old captures embedded native execution fields. Keep their
-                # hashes as evidence while presenting only the public plan.
-                try:
-                    run[key] = public_workflow_plan(run.get(key))
-                except (KeyError, TypeError):
-                    pass  # Partial historical evidence must remain readable.
-        value["runs"].sort(key=lambda run: run["revision"])
-        if workflow:
-            plan = (workflow.get("validation") or {}).get("plan") or {}
-            value["workflow"] = {"id": workflow.get("id"), "status": workflow.get("status"),
-                                 "problems": [s.get("problem", s.get("operation")) for s in plan.get("steps") or []]}
-            value["result_hashes"] = results.get(workflow.get("id"), [])
-        used = [datasets[f] for f in inputs.get(turn_id, []) if f in datasets]
-        value["dataset"] = used[0] if used else None
-    chosen_origins = {origin for (origin, chosen_turn) in choices if chosen_turn}
-    for (origin, chosen_turn), choice in choices.items():
-        if chosen_turn is None and origin in chosen_origins:
-            continue
-        turns[origin]["calculation_choices"].append(choice)
-        if chosen_turn and chosen_turn != origin:
-            selected = turns[chosen_turn]
-            selected["calculation_choices"].append(choice)
-            # A deterministic selection may have no model call of its own.
-            # Its answer/feedback still belongs beside the originating route.
-            turns[origin]["feedback"].extend(selected["feedback"])
-            for key in ("workflow", "answer"):
-                if selected[key]:
-                    turns[origin][key] = selected[key]
-            turns[origin]["result_hashes"].extend(selected["result_hashes"])
-            turns[origin]["plan_approvals"].extend(selected["plan_approvals"])
-            turns[origin]["runs"].extend(selected["runs"])
-            turns[origin]["answers"].extend(selected["answers"])
-    return turns
+from studio_capture_turns import turns as _turns, review_calls
 
 
 def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, owner_name: str | None = None) -> dict:
@@ -333,7 +241,9 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
     counts: dict[str, int] = {}
     for item in known.values():
         counts[item["file"]] = max(counts.get(item["file"], 0), item["row"] + 1)
-    index, skipped = [], 0
+    # A disappearing source (reset, interrupted mount or partial resync) must
+    # never erase already imported captures. Only explicit deletion may do so.
+    merged, skipped = dict(known), 0
     for log in logs:
         records = _read_jsonl(log)
         # Older result captures kept only a hash of the file's byte order.
@@ -350,7 +260,7 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
         deleted = any(r.get("kind") == "session.deleted" for r in records)
         title = next((((r.get("data") or {}).get("title")) for r in records if r.get("kind") == "session.deleted"), None)
         for turn_id, turn in _turns(records).items():
-            calls = [c for c in turn["calls"] if (c.get("data") or {}).get("stage") in STAGE_SCHEMAS]
+            calls = review_calls(turn_id, turn)
             for call in calls:
                 data = call["data"]
                 content = _content(data)
@@ -380,12 +290,13 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                     item = {"id": call["id"], "file": file, "row": counts.get(file, 0), "row_sha256": _digest(row)}
                     counts[file] = item["row"] + 1
                 item.update(
-                    schema=STAGE_SCHEMAS[stage],
+                    schema=data.get("review_schema", STAGE_SCHEMAS[stage]),
                     group=turn_id,
                     source=(turn["dataset"] or {}).get("name"),
                     capture={
                         "session_id": call.get("session_id"),
                         "turn_id": turn_id,
+                        "turn_index": turn["turn_index"],
                         "stage": stage,
                         "stage_index": STAGE_ORDER.index(stage),
                         "recorded_at": call.get("at"),
@@ -398,6 +309,10 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "has_expert_revision": any(r.get("mode") == "expert" and r.get("revision", 1) > 1 for r in turn["runs"]),
                         "conversion_context": _conversion_context(data) if stage == "plan" else None,
                         "decoded_output": data.get("output") if stage == "plan" else None,
+                        "review_output": data.get("review_output"),
+                        "model_output": data.get("model_output", json.loads(content)),
+                        "plan": turn["plan"],
+                        "answer_source": (turn["answer"] or {}).get("answer_source"),
                         "question": turn["question"],
                         "asked_at": turn["asked_at"],
                         "owner": owner_name or (call.get("owner") or {}).get("username"),
@@ -418,19 +333,26 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "schemas": schemas,
                     },
                 )
-                index.append(item)
+                merged[item["id"]] = item
+    index = list(merged.values())
     # Rows of a question are listed together, in the order the stages ran.
     index.sort(key=lambda i: (i["capture"]["asked_at"] or "", i["group"], i["capture"]["stage_index"], i["row"]))
     temporary = index_path.with_suffix(".tmp")
     temporary.write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in index), encoding="utf-8")
     temporary.replace(index_path)
     tag_counts = {}
+    counted = set()
     for item in index:
+        turn_key = (item["capture"].get("session_id"), item["group"])
+        if turn_key in counted:
+            continue
+        counted.add(turn_key)
         for tag in {tag for feedback in item["capture"]["feedback"] for tag in feedback.get("failure_tags", [])}:
             tag_counts[tag] = tag_counts.get(tag, 0) + 1
     state = {"format": FORMAT, "review_version": REVIEW_VERSION, "fingerprint": fingerprint,
              "failure_tag_counts": tag_counts, "rows": len(index), "skipped_calls": skipped,
              "questions": len({i["group"] for i in index}),
+             "conversations": len({i["capture"].get("session_id") for i in index}),
              "synced_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     state_path.write_text(json.dumps(state) + "\n")
     return state
@@ -474,6 +396,13 @@ def check_output(stage: str, output, target_schema: dict | None, output_schema: 
         found = problem(target_schema, output)
         if found or stage != "plan":
             return found
+        if (context or {}).get("public_plan"):
+            from graphmine_agent.analytics_plan_schema import validate_workflow_plan
+            if output.get("plan") is not None:
+                validate_workflow_plan(output["plan"])
+            if (output.get("status") == "ready") != (output.get("plan") is not None):
+                return "Only a ready plan may contain executable steps"
+            return None
         from graphmine_agent.workflow_plan import to_workflow_plan, workflow_output_schema
         decoded = {**output, "plan": to_workflow_plan(output.get("plan"), context or {})}
         return problem(workflow_output_schema(output_schema), decoded) if output_schema is not None else None

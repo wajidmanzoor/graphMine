@@ -335,8 +335,10 @@ def make_cards(ranked, cards, profiles, question):
         values = candidate["parameters"] if len(problems) == 1 else candidate["parameters"].get(problems[0], {})
         qualities = {op: effective_quality(by_id[op], values if len(problems) == 1 else candidate["parameters"].get(op, {})) for op in problems}
         quality = next(iter(qualities.values())) if len(set(qualities.values())) == 1 else "mixed"
+        business_titles = {"maximum-clique": "The single biggest tight-knit group",
+                           "maximal-cliques": "Every tight-knit group that cannot grow"}
         result.append({"id": f"option_{index + 1}", "problems": problems,
-            "parameters": candidate["parameters"], "input": candidate["input"], "title": " → ".join(by_id[op]["title"] for op in problems),
+            "parameters": candidate["parameters"], "input": candidate["input"], "title": " → ".join(business_titles.get(op, by_id[op]["title"]) for op in problems),
             "quality": quality, "problem_qualities": qualities,
             "quality_guarantees": {op: quality_guarantees(by_id[op]) for op in problems},
             "description": " ".join(by_id[op]["description"] for op in problems), "rank": index + 1,

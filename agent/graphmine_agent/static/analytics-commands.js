@@ -149,7 +149,9 @@ window.GraphMineCommands = ({state, api, W, node, notice, runAction, ensureSessi
       const values = feedbackFields.read();
       await api(`/api/sessions/${state.session.id}/feedback`, {method: "POST", body: W.stringify({...feedbackTarget, ...values})});
       state.feedbackCount = (state.feedbackCount || 0) + 1;
-      $("conversation-feedback-dialog").close(); update(); notice("Feedback saved with the conversation. No model call was made.");
+      const workspace = await api(`/api/sessions/${state.session.id}/workspace?history_limit=30`);
+      mergeHistory(workspace); renderConversation();
+      $("conversation-feedback-dialog").close(); update(); notice("Feedback saved.");
     });
   });
   return {isCommand, send, decorate, update, close};

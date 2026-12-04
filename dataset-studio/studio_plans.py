@@ -120,7 +120,6 @@ class PlanEdits:
         revision = capture.get("revision") or 1
         if capture.get("stage") == "answer" and any(
             run.get("revision", 1) > revision for run in capture.get("runs", [])
-            if not capture.get("workflow_id") or run.get("workflow_id") == capture["workflow_id"]
         ):
             return STALE_MESSAGE
         for rid, state in self.overlay.items():

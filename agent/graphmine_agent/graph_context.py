@@ -42,12 +42,16 @@ def fields(record: dict[str, Any]) -> dict[str, Any]:
 
 def display_name(record: dict[str, Any]) -> str:
     attrs = record.get("attributes", {})
-    return str(
-        record.get("label")
-        or attrs.get("name")
-        or attrs.get("display_name")
-        or record["id"]
-    )
+    for key in ("display_name", "label", "name", "title"):
+        for values in (record, attrs):
+            value = values.get(key)
+            if isinstance(value, str) and value.strip() and value != str(record.get("id")):
+                return value
+    for values in (attrs, record):
+        for key, value in values.items():
+            if key not in {"id", "element_id", "elementId"} and isinstance(value, str) and value.strip() and value != str(record.get("id")):
+                return value
+    return str(record["id"])
 
 
 def bounded_value(value: Any, limit: int = 240) -> Any:

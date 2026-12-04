@@ -385,7 +385,7 @@
     if (record?.status === "completed" || results.some(result => result.status === "completed")) footer.append(node("a", {class: "result-link", href: route("results", record.id)}, "View results →"));
     if (record && !["queued", "running"].includes(record.status)) {
       const edit = node("button", {class: "quiet", type: "button", "data-edit-workflow": record.id}, "Edit plan");
-      edit.addEventListener("click", () => runAction(() => editWorkflowPlan(record)));
+      edit.addEventListener("click", () => runAction(() => editWorkflowPlan(record, turn)));
       footer.append(edit);
     }
     if (turn) { const details = node("button", {class: "quiet answer-details", type: "button", "data-activity-turn": turn}, "Details"); details.addEventListener("click", () => activity.open(turn, null, null, details)); footer.append(details); }
@@ -455,7 +455,9 @@
     const atBottom = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 90 || messageBottom >= viewport.top && messageBottom <= viewport.bottom + 90;
     const container = $("messages"), records = workflowIndex();
     const ordered = [];
+    const annotations = new Map(state.legacyMessages.filter(row => row.kind === "feedback.summary").map(row => [row.turn_id, row.message]));
     for (const [index, row] of state.legacyMessages.entries()) if (row.message && row.kind !== "workflow.chat") {
+      if (row.kind === "feedback.summary" || row.kind === "feedback_command.request" || row.kind === "feedback_command.response" && row.feedback_id) continue;
       const article = messageNodes.item(`legacy:${legacyKey(row)}`, W.stringify(row), () => {
       const item = messageElement(row.role === "user" ? "user" : "assistant", row.message, row.kind?.startsWith("feedback_command") ? "Local command" : undefined);
       item.article.dataset.turn = row.turn_id || "";
@@ -464,23 +466,33 @@
       });
       ordered.push({article, time: row.created_at || ""});
     }
-    const chats = eventIndex.chats();
+    const allChats = eventIndex.chats();
+    const latestReply = new Map(allChats.filter(e => e.payload.role === "assistant").map(e => [e.payload.turn_id, e]));
+    const chats = allChats.filter(e => e.payload.role === "user" ? !e.payload.option_id : latestReply.get(e.payload.turn_id) === e);
     renderClarification(chats);
     for (const event of chats) {
       const row = event.payload, record = records.get(row.turn_id);
+      const answers = new Map();
+      if (row.answer) answers.set(`${row.answer.workflow_id}:1`, {...row.answer, turn_id: row.turn_id, revision: 1});
+      for (const e of eventIndex.turn(row.turn_id)) if (e.type === "workflow.answer") answers.set(`${e.payload.workflow_id}:${e.payload.revision || 1}`, e.payload);
+      const answerHistory = [...answers.values()].sort((a, b) => (a.revision || 1) - (b.revision || 1));
       // The active question lives next to its answer box. Once answered it
       // remains in chat history like every earlier question.
       if (row === clarificationRow) continue;
       const signature = W.stringify([event.sequence, row.role === "assistant" ? capabilityVersion : 0,
         row.role === "assistant" ? outcomeKey(record) : null, row.role === "assistant" && event === chats.findLast(event => event.payload.role === "assistant"),
-        row.role === "assistant" && state.startingTurn === row.turn_id]);
+        row.role === "assistant" && state.startingTurn === row.turn_id, row.role === "assistant" && answerHistory]);
       const article = messageNodes.item(`event:${event.sequence}`, signature, () => {
       const hasOutcome = row.role === "assistant" && record;
       const item = messageElement(row.role, hasOutcome || row.role === "assistant" && row.answer ? "" : row.message, row.role === "user" ? `${title(analysisMode(row.mode || "normal"))} mode` : "GraphMine");
       if (row.role === "assistant" && !hasOutcome && !row.answer) item.bubble.querySelector("p")?.replaceWith(activity.markdown(row.message));
       item.article.dataset.turn = row.turn_id;
       if (row.role === "assistant") {
-        if (!record && row.answer) appendAnswer(item.bubble, {...row.answer, turn_id: row.turn_id}, null);
+        for (const answer of answerHistory) {
+          if ((answer.revision || 1) > 1) item.bubble.append(node("h4", {class: "expert-revision"}, `${answer.mode === "expert" ? "Expert revision" : "Revision"} ${answer.revision}`));
+          appendAnswer(item.bubble, answer, record);
+          if (answer.pending) item.bubble.append(node("small", {class: "answer-pending", role: "status"}, "Writing a summary…"));
+        }
         if (row.status === "options" && row.options?.length) {
           const options = node("div", {class: "calculation-options", "aria-label": "Calculation choices"});
           for (const option of window.GraphMineDistinctOptions(row.options, state.caps, W)) {
@@ -493,11 +505,12 @@
           button.addEventListener("click", () => runAction(() => applyView(row.view)));
           item.bubble.append(button);
         }
-        if (record) appendOutcome(item.bubble, record, row.message);
+        if (record && !answerHistory.length) appendOutcome(item.bubble, record, row.message);
+        else if (record && ["ready", "awaiting_review", "queued", "running"].includes(record.status)) item.bubble.append(node("p", {class: "workflow-outcome"}, `Revision ${record.revision} · ${title(record.status)}`));
         else if (row.plan && row.status === "ready" && state.startingTurn === row.turn_id) {
           // The plan is being saved (and in Normal mode started); its outcome follows.
           item.bubble.append(node("p", {class: "workflow-outcome"}, row.mode === "normal" ? "Starting the calculation…" : "Saving the plan for your review…"));
-        } else if (row.plan && row.status === "ready") {
+        } else if (!record && row.plan && row.status === "ready") {
           const button = node("button", {class: "quiet"}, "Continue with this plan");
           button.addEventListener("click", () => runAction(() => submitPlan(row.plan, false, row.turn_id, row.inputs, row.mode)));
           item.bubble.append(button);
@@ -519,11 +532,16 @@
     for (const record of state.workflows.filter(record => !record.planning_turn_id && (!manualWorkflows || manualWorkflows.has(record.id)))) {
       const article = messageNodes.item(`workflow:${record.id}`, W.stringify(outcomeKey(record)), () => {
         const item = messageElement("assistant", "", "Saved analysis");
-        appendOutcome(item.bubble, record); appendFooter(item.bubble, record, `saved-${record.id}`, eventIndex.answer(record)); return item.article;
+        appendOutcome(item.bubble, record); appendFooter(item.bubble, record, `workflow:${record.id}`, eventIndex.answer(record)); return item.article;
       });
       ordered.push({article, time: record.created_at || ordered.at(-1)?.time || ""});
     }
     const rendered = ordered.sort((a, b) => a.time.localeCompare(b.time)).map(item => item.article);
+    for (const article of rendered) article.querySelector(".feedback-summary")?.remove();
+    for (const [turn, message] of annotations) {
+      const article = rendered.findLast(item => item.dataset.turn === turn);
+      if (article) article.append(node("small", {class: "feedback-summary", role: "status"}, message));
+    }
     if (state.pendingQuestion) {
       rendered.push(messageNodes.item(`pending:${state.pendingQuestion.id}`, W.stringify(state.pendingQuestion), () => {
       const item = messageElement("user", state.pendingQuestion.message, `${title(state.pendingQuestion.mode)} mode`);
@@ -704,9 +722,10 @@
     const plan = state.record?.validation.workflow_plan || state.record?.validation.plan || (state.problem ? planFromProblem() : {version: 1, device: $("device").value, steps: [{id: "groups", problem: "connected-components", input: {input: "main"}, parameters: {}, bindings: {}}]});
     $("plan-editor").value = W.stringify(plan, true);
   }
-  async function editWorkflowPlan(record = state.record) {
+  async function editWorkflowPlan(record = state.record, turn = record?.planning_turn_id) {
     if (!record) return;
     if ((state.record?.id !== record.id || state.record?.revision !== record.revision) && !await openWorkflow(record.id)) return;
+    state.editTurnId = turn;
     setMode("expert"); loadEditor();
     $("expert-panel").scrollIntoView({block: "start", behavior: "smooth"});
     $("plan-editor").focus();
@@ -716,10 +735,12 @@
     await ensureSession();
     if (!state.active) throw new Error("Choose an input before saving the plan.");
     const body = {mode: analysisMode(requestedMode || state.mode), plan, inputs: inputFiles || (revise && state.record ? state.record.input_files : refs())};
+    if (revise) turnId ||= state.editTurnId || state.record?.planning_turn_id;
     if (turnId) body.planning_turn_id = turnId;
     let path = `/api/sessions/${state.session.id}/workflows`;
     if (revise && state.record) { path = `/api/workflows/${state.record.id}/revise`; body.expected_revision = state.record.revision; }
     const result = await api(path, {method: "POST", body: W.stringify(body)});
+    state.editTurnId = null;
     setDataOpen(false);
     $("problem-dialog").close();
     state.record = result; loadEditor(); setMode(result.mode); if (result.input_files.main) { state.active = result.input_files.main.file_id; renderFiles(); } clearResults(result.status === "queued" ? "The calculation is queued; no new result has been produced." : "This plan is awaiting execution; no new result has been produced."); renderWorkflow(); await loadSaved();
@@ -814,7 +835,7 @@
   async function sendQuestion({message, inputs, mode, previous, device, selection = null, action = null, choice = null, clarification = null}) {
     mode = analysisMode(mode);
     const id = requestId();
-    state.pendingQuestion = {id, message, mode, startedAt: Date.now()}; state.planning = true;
+    state.pendingQuestion = choice ? null : {id, message, mode, startedAt: Date.now()}; state.planning = true;
     notice(""); renderConversation(); renderActivity(); pollConversation();
     try {
       let response;
@@ -822,7 +843,7 @@
         response = await api(`/api/sessions/${state.session.id}/analytics/plan`, {method: "POST", body: W.stringify({message, mode, inputs, device, previous_workflow_id: previous, request_id: id, ...(selection ? {selection} : {}), ...(action ? {action} : {}), ...(choice || {}), ...(clarification || {})})});
       } catch (error) {
         if (!["TypeError", "NetworkError"].includes(error?.name)) throw error;
-        response = await savedPlanningResponse(id, error);
+        response = await savedPlanningResponse(choice?.option_turn_id || id, error);
       }
       // Set before the reply renders, so its plan never offers a manual Continue.
       if (response.status === "ready" && response.plan) state.startingTurn = response.turn_id;
@@ -872,7 +893,7 @@
     if (savedLoaded && manualWorkflows) for (const record of state.workflows) if (!record.planning_turn_id && !previous.has(record.id)) manualWorkflows.add(record.id);
     savedLoaded = true;
     $("result-select").replaceChildren(node("option", {value: ""}, "Choose a saved analysis"));
-    $("result-count").textContent = String(state.workflows.filter(record => record.status === "completed").length);
+    $("result-count").textContent = String(state.workflows.filter(record => record.status === "completed" || record.has_completed_result).length);
     for (const record of state.workflows.slice().reverse()) {
       const label = record.validation.plan.steps.map(step => methodName(step.problem)).join(" → ");
       const button = node("button", {"data-workflow": record.id, "aria-current": String(record.id === state.record?.id)}, label);

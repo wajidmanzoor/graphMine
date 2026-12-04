@@ -11,6 +11,8 @@ import studio
 from graphmine_agent.accounts import password_hash
 from graphmine_agent.analytics_answers import choice_schema
 from graphmine_agent.analytics_planning import generation_plan_schema, plan_schema, route_schema
+from graphmine_agent.workflow_plan import to_workflow_plan
+from graphmine_agent.analytics_plan_schema import validate_workflow_plan
 from graphmine_agent.capture import TrainingCapture
 from studio_auth import Auth, AuthError
 from studio_captures import GraphMineAccounts, dataset_key
@@ -131,22 +133,42 @@ def test_graphmine_sign_in_links_the_account_and_never_takes_over_a_studio_accou
         auth.change_password("ana", PASSWORD, "another-password")
 
 
-def test_each_account_sees_only_its_own_conversations_admins_included(tmp_path, graphmine):
+def test_students_see_own_captures_and_supervisor_sees_every_student(tmp_path, graphmine):
     accounts, _ = graphmine
     auth = Auth(tmp_path / "auth", graphmine=accounts)
     auth.create_user("root", "studio-admin-password", role="admin")
+    assert {link["id"] for link in auth.capture_links("root")} == {"acct_ana", "acct_ben"}
     auth.login("ana", PASSWORD)
     auth.login("ben", PASSWORD)
     ana, ben = dataset_key("acct_ana"), dataset_key("acct_ben")
     assert auth.can_access("ana", ana) and not auth.can_access("ana", ben)
     assert auth.can_access("ben", ben) and not auth.can_access("ben", ana)
-    assert not auth.can_access("root", ana)
+    assert auth.can_access("root", ana) and auth.can_access("root", ben)
+    assert {link["id"] for link in auth.capture_links("root")} == {"acct_ana", "acct_ben"}
     auth.grant("ben", ana)
     auth.update_user("ben", datasets=[ana])
     assert not auth.can_access("ben", ana)
     with closing(sqlite3.connect(accounts.database)) as db, db:
         db.execute("UPDATE accounts SET disabled=1 WHERE id='acct_ana'")
     assert not auth.can_access("ana", ana)
+    assert auth.can_access("root", ana)
+
+
+def test_studio_cannot_replay_even_if_an_executor_is_injected(mine):
+    from types import SimpleNamespace
+    from studio_engine import Engine, EngineUnavailable
+    engine = Engine(REPO)
+    assert engine.status()["available"] is False
+    with pytest.raises(EngineUnavailable):
+        engine.build({}, run=True, run_dir=None, tmp_root=None)
+    def forbidden(*args, **kwargs):
+        pytest.fail("Studio attempted to run GraphMine")
+    store = mine[0].store_for(mine[1])
+    store.engine = SimpleNamespace(available=True, build=forbidden)
+    with pytest.raises(ValueError, match="does not execute"):
+        store.build_context("t1", run=True)
+    with pytest.raises(ValueError, match="captured model inputs"):
+        store.preview_understanding(question="Q", domain_id="general", graph_id="main")
 
 
 def test_each_model_call_is_a_row_with_its_exact_input_and_the_feedback(mine):
@@ -154,10 +176,10 @@ def test_each_model_call_is_a_row_with_its_exact_input_and_the_feedback(mine):
     store = app.store_for(key)
     rows = by_stage(store)
     assert {stage: (ex["schema"], ex["adapter"]) for stage, ex in rows.items()} == {
-        "route": ("AnalyticsRoute", "planner"), "plan": ("AnalyticsPlan", "planner"),
+        "route": ("AnalyticsRoute", "planner"), "plan": ("AnalyticsPlanNormalized", "planner"),
         "answer": ("AnalyticsAnswer", "analyst")}
     assert {ex["group"] for ex in rows.values()} == {"t1"}
-    assert rows["plan"]["output"] == PLAN and rows["plan"]["prompts"][0]["value"] == "Who is in the core?"
+    assert rows["plan"]["output"] == {**PLAN, "plan": to_workflow_plan(PLAN["plan"], {})} and rows["plan"]["prompts"][0]["value"] == "Who is in the core?"
     assert store.context(rows["plan"]["id"])["system"] == "SYSTEM plan"
     capture = rows["answer"]["capture"]
     assert capture["feedback"][0]["expected_behavior"] == "The 3-core."
@@ -174,14 +196,14 @@ def test_edits_are_checked_as_graphmine_checks_the_model_and_later_steps_are_hel
     app, key = mine
     store = app.store_for(key)
     rows = by_stage(store)
-    invented = json.loads(json.dumps(PLAN))
+    invented = json.loads(json.dumps(rows["plan"]["output"]))
     invented["plan"]["steps"][0]["problem"] = "made-up-operation"
     result = store.update(rows["plan"]["id"], {"output": invented}, rows["plan"]["revision"])
     rejected = [i["message"] for i in result["example"]["issues"] if "GraphMine would reject" in i["message"]]
     # The reason names the wrong field, not the whole plan.
     assert rejected and "'k-core' was expected (at plan/steps/0/problem)" in rejected[0]
-    corrected = json.loads(json.dumps(PLAN))
-    corrected["plan"]["steps"][0]["arguments"][0]["value"]["literal"] = 3
+    corrected = json.loads(json.dumps(rows["plan"]["output"]))
+    corrected["plan"]["steps"][0]["parameters"]["requested_k"] = 3
     plan = store.update(rows["plan"]["id"], {"output": corrected}, store.effective(rows["plan"]["id"])["revision"])
     assert not [i for i in plan["example"]["issues"] if i["level"] == "error"]
     rows = by_stage(store)
@@ -264,8 +286,8 @@ const rows = [[], [{category: "note"}], [{right_analysis: true}], [{failure_tags
   [{rating: 2}], [{right_analysis: false}], [{category: "correction"}]].map((feedback, id) => ({id, capture: {feedback}}));
 S.examples = rows.slice(); S.sort = "feedback"; sortExamples(rows);
 assert.deepEqual(rows.map(r => r.id), [6, 5, 4, 3, 2, 1, 0]);
-assert.match(feedbackHtml([{right_analysis: false}]), /Suggested tag: wrong_problem/);
-assert.match(feedbackHtml([{rating: 2}]), /Answer quality: 2/);
+assert.match(feedbackHtml([{right_analysis: false}]), /Right analysis: <b>No/);
+assert.match(feedbackHtml([{rating: 2}]), /Quality 2 of 5/);
 assert.deepEqual(FACET_BY_KEY.right_analysis.get(rows[1]), ["no"]);
 assert.deepEqual(FACET_BY_KEY.failure_tag.get(rows[3]), ["too_slow"]);
 const skipped = {capture: {calculation_choices: [{shown: [], chosen: {rank: 2}, chose_top_ranked: false}]}};
@@ -329,14 +351,14 @@ def test_legacy_permissions_and_capture_dedup_over_http(mine, graphmine, tmp_pat
             assert response.status_code == 200, response.text
             assert response.json()["already_captured"] and response.json()["dataset_key"] == key
             assert response.json()["message"] == "already in your captures dataset"
-            assert response.json()["example"]["schema"] == "AnalyticsPlan"
+            assert response.json()["example"]["schema"] == "AnalyticsPlanNormalized"
             assert len(app.store_for(legacy["key"]).ids()) == before
             # A different workflow ID still matches an identical result.
             bundle["example"]["evidence"]["workflow_id"] = "outside-id"
             bundle["sha256"] = digest({k: v for k, v in bundle.items() if k != "sha256"})
             assert client.post("/api/import-analytics", json={"content": json.dumps(bundle)}).json()["already_captured"]
         with httpx.Client(base_url=f"http://127.0.0.1:{server.server_port}", cookies={studio.COOKIE: auth.login("root", PASSWORD)}) as client:
-            assert key not in {d["key"] for d in client.get("/api/datasets").json()["datasets"]}
+            assert key in {d["key"] for d in client.get("/api/datasets").json()["datasets"]}
     finally:
         server.shutdown(); server.server_close(); thread.join(timeout=5)
 
@@ -345,24 +367,27 @@ def test_every_materialized_analytics_plan_roundtrips_and_exports_unchanged(mine
     from graphmine_agent.workflow_plan import to_model_plan, to_workflow_plan
     app, key = mine
     store = app.store_for(key)
-    plans = [ex for ex in store.all_effective() if ex['schema'] == 'AnalyticsPlan']
+    plans = [ex for ex in store.all_effective() if ex['schema'] == 'AnalyticsPlanNormalized']
     assert plans
     for ex in plans:
         context = store.plan_context(ex)
         model, plan = ex['output']['plan'], ex['workflow_plan']
-        assert to_model_plan(to_workflow_plan(model, context), context) == model
-        assert to_workflow_plan(to_model_plan(plan, context), context) == plan
+        assert model == plan
+        validate_workflow_plan(plan, ["main"])
+        assert store.raw_row(ex["id"])["messages"][-1]["content"] == json.dumps(PLAN)
         editor = store.editor_contract(ex["id"])
         parameter = editor["plan_schema"]["properties"]["steps"]["items"]["oneOf"][0]["properties"]["parameters"]["properties"]["requested_k"]
         assert parameter["default"] == 1 and parameter["minimum"] == 1
         assert '"default"' not in json.dumps(context["target_schema"])
-    before = {ex['id']: store.raw_row(ex['id'])['messages'] for ex in store.all_effective()}
+    before = {ex['id']: [*store.raw_row(ex['id'])['messages'][:-1], {'role': 'assistant', 'content': json.dumps(ex['output'], ensure_ascii=False)}] for ex in store.all_effective()}
     for ex in store.all_effective():
         store.update(ex['id'], {'review': 'approved'}, ex['revision'])
     result = store.export('unchanged', expected_revisions=revisions(store))
     for item in [json.loads(line) for line in (Path(result['path']) / 'sft-index.jsonl').read_text().splitlines()]:
         rows = (Path(result['path']) / item['file']).read_text().splitlines()
-        assert json.loads(rows[item['row']])['messages'] == before[item['id']]
+        actual, expected = json.loads(rows[item['row']])['messages'], before[item['id']]
+        assert actual[:-1] == expected[:-1]
+        assert json.loads(actual[-1]['content']) == json.loads(expected[-1]['content'])
 
 
 def test_workflow_corrections_store_model_targets_and_block_unrepresentable_edits(mine):
@@ -374,14 +399,14 @@ def test_workflow_corrections_store_model_targets_and_block_unrepresentable_edit
     plan['steps'][0]['parameters']['requested_k'] = 3
     saved = store.update(row['id'], {'workflow_plan': plan, 'message': 'Find the corrected core.'}, row['revision'])['example']
     assert saved['workflow_plan'] == plan
-    assert saved['output']['plan']['steps'][0]['arguments'] == [{'name': 'requested_k', 'value': {'literal': 3}}]
+    assert saved['output']['plan']['steps'][0]['parameters'] == {'requested_k': 3}
     assert saved['output']['message'] == 'Find the corrected core.'
     answer = by_stage(store)['answer']
     assert answer['review'] == 'needs_fix' and answer['stale']
     with pytest.raises(ValueError, match='Stale'):
         store.update(answer['id'], {'review': 'approved'}, answer['revision'])
     plan['steps'][0]['problem'] = 'unknown'
-    with pytest.raises(ValueError, match='not available'):
+    with pytest.raises(ValueError, match='expected'):
         store.update(row['id'], {'workflow_plan': plan}, saved['revision'])
     assert store.effective(row['id'])['revision'] == saved['revision']
 
@@ -397,12 +422,12 @@ def test_legacy_operation_capture_uses_workflow_views_and_retains_its_target(min
     call(capture, "s_ana", "legacy", "plan", legacy(PLAN), target, decoded)
     app.sync_captures({"id": "acct_ana", "username": "ana"})
     store = app.store_for(key)
-    row = next(row for row in store.all_effective() if row["capture"]["turn_id"] == "legacy")
+    row = next(row for row in store.all_effective() if row["capture"]["turn_id"] == "legacy" and row["capture"]["stage"] == "plan")
     assert row["workflow_plan"]["steps"][0]["problem"] == "k-core"
     assert not store._capture_error(row)
     context = store.plan_context(row)
-    assert to_model_plan(to_workflow_plan(row["output"]["plan"], context), context) == row["output"]["plan"]
-    assert "operation" in row["output"]["plan"]["steps"][0]
+    validate_workflow_plan(row["output"]["plan"], ["main"])
+    assert "operation" in row["capture"]["model_output"]["plan"]["steps"][0]
 
 
 def test_explicit_capture_sharing_persists_limits_and_revokes(tmp_path, graphmine):
@@ -417,7 +442,7 @@ def test_explicit_capture_sharing_persists_limits_and_revokes(tmp_path, graphmin
         auth.share_capture('ben', key, 'ben', 'editor')
     auth.share_capture('ana', key, 'ben', 'reviewer')
     assert auth.can_access('ben', key) and auth.capture_role('ben', key) == 'reviewer'
-    assert not auth.can_access('root', key)
+    assert auth.can_access('root', key)
     auth = Auth(tmp_path / 'auth', graphmine=accounts)
     assert auth.capture_access('ana', key)['grants']['ben']['by'] == 'ana'
     auth.share_capture('root', key, 'ben', 'editor')

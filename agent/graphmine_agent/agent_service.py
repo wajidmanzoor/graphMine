@@ -975,7 +975,7 @@ class AgentService(AgentInterpretation):
                            duration_ms=(time.monotonic() - started) * 1000, correlation=turn_id,
                            details={"conversation_id": session_id, "turn_id": turn_id})
                     raise
-            response = response.model_copy(update={"turn_id": turn_id})
+            response = response.model_copy(update={"turn_id": response.turn_id or turn_id})
             history.current(f"{kind}.response", response)
             if not is_command:
                 from .admin_events import record

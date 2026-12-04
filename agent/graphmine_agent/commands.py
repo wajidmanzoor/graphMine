@@ -23,6 +23,23 @@ def command_name(message):
     return first[1:].lower() if first.startswith(("/", "\\")) else None
 
 
+def feedback_summary(records):
+    values, tags = {}, []
+    for record in records:
+        data = record.model_dump() if hasattr(record, "model_dump") else record
+        quality = data.get("answer_quality") or data.get("rating")
+        if quality is not None:
+            values["rating"] = f"rating {quality}"
+        if data.get("right_analysis") is not None:
+            values["analysis"] = "right analysis " + ("yes" if data["right_analysis"] else "no")
+        tags.extend(tag for tag in data.get("failure_tags", []) if tag not in tags)
+        if data.get("expected_behavior"):
+            values["correction"] = "expected answer"
+        elif data.get("what_went_wrong") and not quality:
+            values["note"] = "note"
+    return "Saved: " + ", ".join([*values.values(), *(f"tag {tag}" for tag in tags)])
+
+
 def dispatch(database, settings, session_id, request, previous):
     command = command_name(request.message)
     parts = request.message.strip().split(maxsplit=1)
@@ -111,6 +128,7 @@ def dispatch(database, settings, session_id, request, previous):
         ),
     )
     return reply(
-        "Saved with this conversation for later review. No model call was made.",
+        feedback_summary([f for f in database.feedback(session_id) if f.turn_id == feedback.turn_id]),
         feedback_id=feedback.id,
+        turn_id=feedback.turn_id,
     )

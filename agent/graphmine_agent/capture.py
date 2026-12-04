@@ -40,7 +40,7 @@ from typing import Any
 
 from .models import new_id, utc_now
 
-SCHEMA_VERSION = "graphmine-capture-v1"
+SCHEMA_VERSION = "graphmine-capture-v2"
 # Streaming fragments are reassembled in the full reasoning event.
 SKIPPED_EVENT_SUFFIXES = (".delta",)
 # Saved again on every step change; only these states are worth keeping.
@@ -355,7 +355,9 @@ class TrainingCapture:
             approved = public_workflow_plan(record.get("approved_plan"))
             self.record(
                 record["session_id"], "workflow.saved",
-                {**record, "proposed_plan": proposed, "proposed_plan_hash": plan_hash(proposed),
+                {**record, "turn_id": review_turn_id(record),
+                 "mode": "expert" if record.get("mode") == "expert" else "model",
+                 "proposed_plan": proposed, "proposed_plan_hash": plan_hash(proposed),
                  "loaded_plan": public_workflow_plan(record.get("loaded_plan")),
                  "approved_plan": approved,
                  "approved_plan_hash": plan_hash(approved),

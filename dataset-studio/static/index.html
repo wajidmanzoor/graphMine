@@ -205,10 +205,9 @@
         <button class="icon-btn" value="cancel" formnovalidate aria-label="Close">✕</button>
       </header>
       <div class="dialog-body">
-        <div class="callout">Starts with no conversations; add them with <b>＋ Add</b>. Give each conversation a graph and
-          domain and the studio replays it through the GraphMine agent: every step gets the model input production would
-          send, and GraphMine computes the facts for the analyst answer. Everything is saved in one folder,
-          <code id="dataset-location">studio-datasets/</code>.</div>
+        <div class="callout">Starts with no conversations; add examples with <b>＋ Add</b> or review captures from GraphMine.
+          Studio validates and saves expected outputs. Run corrected plans with Edit plan in the original GraphMine conversation.
+          <span hidden id="dataset-location"></span></div>
         <label class="block">Name<input id="dataset-name" maxlength="80" required placeholder="e.g. Hand-written fraud questions" autocomplete="off"></label>
         <label class="block">Description (optional)<textarea id="dataset-description" rows="2" placeholder="What goes in this dataset"></textarea></label>
       </div>

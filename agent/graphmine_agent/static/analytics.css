@@ -12,3 +12,5 @@ section[id],main[id]{scroll-margin-top:84px}.step-state{display:block}.bar-fill{
 /* Keep full collection names visible when a narrow select clips its option. */
 .dataset-choice { overflow-wrap: anywhere; }
 #dataset-form { margin-bottom: 1rem; }
+
+.feedback-summary { display: block; margin-top: 10px; color: var(--muted); font-size: var(--text-small); }

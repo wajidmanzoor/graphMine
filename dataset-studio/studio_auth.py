@@ -10,8 +10,7 @@ Roles:
 - ``admin`` sees every ordinary dataset and manages users (create users and admins,
   grant dataset access, reset passwords, remove users).
 - ``user`` sees only the datasets granted to them, plus datasets they create.
-Capture datasets require ownership or an explicit reviewer/editor grant for
-either role.
+Students see their own captures and explicit shares. Admins supervise all captures.
 """
 
 from __future__ import annotations
@@ -283,16 +282,22 @@ class Auth:
     def capture_role(self, username, key):
         user = self.users.get(username) or {}
         owner = key_owner(key)
-        if not owner or not user or user.get("disabled") or not self.graphmine or not self.graphmine.active(owner):
+        if not owner or not user or user.get("disabled"):
+            return None
+        if user["role"] == "admin":
+            return "editor"
+        if not self.graphmine or not self.graphmine.active(owner):
             return None
         if (user.get("graphmine") or {}).get("id") == owner:
             return "owner"
         return (self.shares.get(key, {}).get(username) or {}).get("role")
 
     def capture_links(self, username):
-        """Only owners and explicitly shared accounts cause capture materialization."""
-        links = [u["graphmine"] for u in self.users.values() if u.get("graphmine")]
-        return [link for link in links if self.can_access(username, dataset_key(link["id"]))]
+        """Supervisors can review students who have never signed in to Studio."""
+        links = {u["graphmine"]["id"]: u["graphmine"] for u in self.users.values() if u.get("graphmine")}
+        if self.is_admin(username) and self.graphmine:
+            links.update({link["id"]: link for link in self.graphmine.capture_owners()})
+        return [link for link in links.values() if self.can_access(username, dataset_key(link["id"]))]
 
     def capture_access(self, actor, key):
         with self.lock:

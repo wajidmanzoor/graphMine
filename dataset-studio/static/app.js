@@ -292,7 +292,8 @@ function buildConvs() {
     c.lineage = c.opener.lineage;
     // A conversation-level fact on every step, so it filters like any row facet.
     c.progress = progressOf(c);
-    for (const e of c.steps) e._progress = c.progress;
+    c.turnCount = c.steps.some(e => e.capture) ? new Set(c.steps.map(e => e.capture?.turn_id || e.group)).size : 1 + Math.max(0, ...c.steps.map(e => e.turns.length));
+    for (const e of c.steps) { e._progress = c.progress; e._turnCount = c.turnCount; }
   }
   S.convs = map;
 }
@@ -312,7 +313,7 @@ const FACETS = [
   { key: "split", label: "Split", get: (e) => [e.split] },
   { key: "schema", label: "Stage", get: (e) => [e.schema || NONE], fmt: (v) => (v === NONE ? "(unknown)" : `${STAGE_LABEL[v] || v}`), dot: true },
   { key: "outcome", label: "Expected outcome", get: (e) => [e._outcome], fmt: outcomeLabel },
-  { key: "conv", label: "Conversation", get: (e) => [e.turns.length ? "multi-turn" : "single turn", ...(e._clarify ? ["asks for more info"] : [])] },
+  { key: "conv", label: "Conversation", get: (e) => [(e.capture ? e._turnCount > 1 : e.turns.length) ? "multi-turn" : "single turn", ...(e._clarify ? ["asks for more info"] : [])] },
   { key: "progress", label: "Progress", get: (e) => [e._progress], fmt: (v) => PROGRESS[v] || v, order: PROGRESS_ORDER },
   { key: "family", label: "Family", get: (e) => [S.problems.get(e.tags.problem_id)?.family || NONE], fmt: (v) => S.families.get(v)?.title || (v === NONE ? "(untagged)" : v), search: true },
   { key: "topic", label: "Topic", get: (e) => [e.tags.topic_id || NONE], fmt: (v) => (v === NONE ? "(untagged)" : topicName(v)), search: true, grouped: true },
@@ -585,6 +586,7 @@ function convRowHtml(key) {
   const t = c.tagged.tags;
   const m = c.tagged.manual_tags;
   const pills = [];
+  if (steps.some(e => e.capture)) pills.push(`<span class="chip">${plural(c.turnCount, "turn")}</span>`);
   if (t.topic_id) pills.push(`<span class="tag-pill${m.topic_id ? " manual" : ""}" title="Topic">${esc(topicName(t.topic_id))}</span>`);
   if (t.problem_id) pills.push(`<span class="tag-pill${m.problem_id ? " manual" : ""}" title="Problem">${esc(t.problem_id)}</span>`);
   if (t.backend) pills.push(`<span class="tag-pill${m.backend ? " manual" : ""}" title="Implementation">⚙ ${esc(t.backend)}</span>`);
@@ -597,7 +599,7 @@ function convRowHtml(key) {
       <div class="row-top"><span class="chip split ${c.split}">${esc(c.split)}</span>${stageSummary(steps)}
         ${filtersActive() && matched < steps.length ? `<span class="chip" title="Steps that match the current filters">${matched} of ${steps.length} match</span>` : ""}
         ${changed ? `<span class="chip kind-edited" title="Steps with pending changes">${changed} changed</span>` : ""}
-        ${reviewSummary(steps.filter((e) => !e.deleted))}${issueSummary(steps.filter((e) => !e.deleted))}</div>
+        ${steps.some(e => e.capture) ? reviewBadge(turnReview(c.live)) : reviewSummary(c.live)}${issueSummary(c.live)}</div>
       <div class="row-q">${esc(c.question) || '<span class="muted">(empty question)</span>'}</div>
       <div class="row-meta">${pills.join("")}${reviewBadges(steps)}</div>
     </div></div>`;
@@ -675,10 +677,10 @@ function renderStatus() {
     const toReview = groups.filter(c => c.live.some(e => e.review === "unreviewed")).length;
     $("#status-strip").textContent = `${groups.length} conversations · ${toReview} to review · ${approved} approved · ${needsFix} needs fix`;
   }
-  const counts = Object.fromEntries(FAILURE_TAGS.map(tag => [tag, ex.filter(e => failureTags(e).includes(tag)).length]));
   const turns = [...new Map(ex.filter(e => e.capture).map(e => [`${e.capture.session_id}:${e.capture.turn_id}`, e.capture])).values()];
+  const counts = Object.fromEntries(FAILURE_TAGS.map(tag => [tag, turns.filter(cap => cap.feedback?.some(f => f.failure_tags?.includes(tag))).length]));
   const untagged = turns.filter(cap => cap.feedback?.length && !cap.feedback.some(f => f.failure_tags?.length)).length;
-  if (turns.length) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Rows by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")} · ${untagged} with feedback but no tags (legacy or untagged)</span>`);
+  if (turns.length) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Turns by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")} · ${untagged} with feedback but no tags (legacy or untagged)</span>`);
   const pill = $("#changes-count");
   pill.hidden = !changes;
   pill.textContent = changes;
@@ -719,8 +721,7 @@ function renderDetail() {
       <div class="detail-title">
         ${inConv ? '<button class="btn small" data-act="to-conv" title="Back to the whole conversation (Esc)">← Conversation</button>'
           : '<button class="icon-btn only-mobile" data-act="back" aria-label="Back to list">←</button>'}
-        ${stageChip(e.schema)}<span class="chip split ${e.split}">${esc(e.split)}</span>
-        <span class="chip">${e.adapter === "workflow" ? "Workflow" : e.adapter === "analyst" ? "Analyst" : "Planner"}</span>
+        ${e.capture ? `<span>Turn ${e.capture.turn_index || 1} · ${esc(STAGE_LABEL[e.schema])} row · ${esc(e.split)} split</span>` : `${stageChip(e.schema)}<span class="chip split ${e.split}">${esc(e.split)}</span><span class="chip">${e.adapter === "workflow" ? "Workflow" : e.adapter === "analyst" ? "Analyst" : "Planner"}</span>`}
         ${e.variant && !HIDDEN_VARIANTS.includes(e.variant) ? `<span class="chip" title="Variant">${esc(String(e.variant).replace(/_/g, " "))}</span>` : ""}${kindChip}
         <div class="detail-actions">
           <span class="muted" style="font-size:12px">${posText}</span>
@@ -881,37 +882,144 @@ function feedbackValues(items) {
   return [...values];
 }
 function feedbackHtml(items) {
-  return (items || []).map(f => {
-    const quality = f.answer_quality ?? f.rating;
-    return `<li class="feedback-item"><span class="chip">${esc(FEEDBACK_LABEL[f.category] || "Feedback")}</span>
-      <span>Right analysis: ${f.right_analysis == null ? "Unknown" : f.right_analysis ? "Yes" : "No"}</span>
-      ${quality != null ? `<span class="chip">Answer quality: ${esc(quality)} / 5</span>` : ""}
-      ${(f.failure_tags || []).map(tag => `<span class="chip">${esc(tag)}</span>`).join("")}
-      ${f.right_analysis === false && !f.failure_tags?.includes("wrong_problem") ? '<span class="muted">Suggested tag: wrong_problem (not selected)</span>' : ""}
-      ${f.what_went_wrong ? `<span>${esc(f.what_went_wrong)}</span>` : ""}
-      ${f.expected_behavior ? `<div class="expected"><b>Expected:</b> ${esc(f.expected_behavior)}</div>` : ""}</li>`;
-  }).join("");
+  if (!items?.length) return '<li class="muted">No student feedback recorded.</li>';
+  const analysis = items.findLast(f => f.right_analysis != null)?.right_analysis;
+  const quality = items.findLast(f => (f.answer_quality ?? f.rating) != null);
+  const score = quality?.answer_quality ?? quality?.rating;
+  const tags = [...new Set(items.flatMap(f => f.failure_tags || []))];
+  const notes = [...new Set(items.filter(f => f.what_went_wrong && !/^User rated this answer/.test(f.what_went_wrong)).map(f => f.what_went_wrong))];
+  const expected = [...new Set(items.map(f => f.expected_behavior).filter(Boolean))];
+  return `<li class="feedback-item">${analysis == null ? "" : `<span>Right analysis: <b>${analysis ? "Yes" : "No"}</b></span>`}
+    ${score == null ? "" : `<span class="quality-stars" aria-label="Quality ${score} of 5">${"★".repeat(score)}${"☆".repeat(5 - score)}</span>`}
+    ${tags.map(tag => `<span class="chip attention">${esc(tag)}</span>`).join("")}</li>
+    ${notes.map(note => `<li>${esc(note)}</li>`).join("")}${expected.map(value => `<li class="expected"><b>Expected:</b> ${esc(value)}</li>`).join("")}`;
 }
 function choiceHtml(cap) {
-  const choices = (cap?.calculation_choices || []).map(c => `<div class="capture-choice"><b>Calculations shown · ${esc(c.mode)}</b>
-    <ol>${(c.shown || []).map(card => `<li value="${Number(card.rank)}">${esc(card.problem)} (${esc(card.card_id)})${card.score_if_available != null ? ` · score ${esc(card.score_if_available)}` : ""}${c.chosen?.card_id === card.card_id ? " · chosen" : ""}</li>`).join("")}</ol>
-    <p>${c.chosen ? `Chosen: #${esc(c.chosen.rank)} ${esc(c.chosen.problem)}${c.chose_top_ranked === false ? " · user skipped top card" : ""}` : "No choice recorded"}${c.edited_parameters ? " · parameters edited" : ""}</p></div>`).join("");
-  const approvals = (cap?.plan_approvals || []).map(p => approvalHtml(p)).join("");
-  return choices + approvals;
+  return (cap?.calculation_choices || []).map(c => `<p class="capture-choice">${c.chosen ? `Student picked card ${esc(c.chosen.rank)} of ${c.shown.length}${c.chose_top_ranked === false ? " · skipped the top card" : ""}` : `${c.shown.length} calculation cards shown`}${c.edited_parameters ? " · parameters edited" : ""}</p>`).join("");
 }
 function rowFeedbackHtml(e) {
   if (!e.capture || (S.mode === "conv" && !S.rowView)) return "";
   return `<div class="capture-review"><ul class="feedback-list">${feedbackHtml(e.capture.feedback)}</ul>${choiceHtml(e.capture)}</div>`;
 }
 // What the person asked, saw and said in GraphMine; the steps below are the model's part.
+function turnReview(rows) {
+  return ["rejected", "needs_fix", "unreviewed", "approved"].find(status => rows.some(e => e.review === status)) || "unreviewed";
+}
+function readableValue(value) {
+  if (value == null) return "—";
+  if (Array.isArray(value)) return value.map(readableValue).join(", ");
+  if (typeof value === "object") return Object.entries(value).map(([key, val]) => `${key.replaceAll("_", " ")}: ${readableValue(val)}`).join("; ");
+  return String(value);
+}
+function readablePlan(plan, graph = "graph") {
+  return (plan?.steps || []).map(step => `${step.problem} on ${graph}${Object.entries(step.parameters || {}).map(([key, value]) => `, ${key} = ${readableValue(value)}`).join("")}`).join("; ") || "No calculation in this turn";
+}
+function changedPlanHtml(before, after) {
+  const changes = [];
+  if (before?.device !== after?.device) changes.push(["Device", before?.device, after?.device]);
+  const count = Math.max(before?.steps?.length || 0, after?.steps?.length || 0);
+  for (let i = 0; i < count; i++) {
+    const a = before?.steps?.[i] || {}, b = after?.steps?.[i] || {};
+    for (const field of ["problem", "input", "parameters", "bindings"]) {
+      if (field === "parameters") {
+        for (const key of new Set([...Object.keys(a.parameters || {}), ...Object.keys(b.parameters || {})])) if (J.stringify(a.parameters?.[key]) !== J.stringify(b.parameters?.[key])) changes.push([`${count > 1 ? `Step ${i + 1} · ` : ""}${key}`, a.parameters?.[key], b.parameters?.[key]]);
+      } else if (J.stringify(a[field]) !== J.stringify(b[field])) changes.push([`${count > 1 ? `Step ${i + 1} · ` : ""}${field}`, a[field], b[field]]);
+    }
+  }
+  return changes.length ? `<table class="changed-plan"><thead><tr><th>Changed field</th><th>Original plan</th><th>Expert plan</th></tr></thead><tbody>${changes.map(([field, a, b]) => `<tr><th>${esc(field)}</th><td>${esc(readableValue(a))}</td><td><mark>${esc(readableValue(b))}</mark></td></tr>`).join("")}</tbody></table>` : '<p class="muted">The plan fields are unchanged.</p>';
+}
+function capturedAnswerHtml(answer) {
+  if (!answer) return '<p class="muted">No answer recorded yet.</p>';
+  const text = answer.display_snapshot?.text || answer.text || [answer.lead, ...(answer.facts || []).map(f => f.text || f.statement)].filter(Boolean).join(" ");
+  const node = (tag, attrs = {}, value) => { const el = document.createElement(tag); for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val); if (value != null) el.textContent = value; return el; };
+  const rendered = window.GraphMineMarkdown ? window.GraphMineMarkdown(text, node).outerHTML : `<p>${esc(text)}</p>`;
+  const selected = new Set(answer.fact_ids || answer.citations?.map(f => f.id) || []);
+  const facts = (answer.facts?.length ? answer.facts : answer.sources || []).filter(f => !selected.size || selected.has(f.id));
+  const display = answer.display_snapshot || answer;
+  return `<div class="answer-text">${rendered}</div><div class="fact-chips" aria-label="Cited facts">${facts.map(f => `<span class="chip fact-chip" title="${esc(f.text || f.statement)}">${esc(f.text || f.statement || f.title || "Recorded fact")}${f.value == null ? "" : ` · ${esc(readableValue(f.value))}`}</span>`).join("")}</div>${[display.table, display.chart, ...(display.tables || []), ...(display.charts || [])].map(displaySpecHtml).join("")}`;
+}
+function captureDetailsOpen(key) { return S.captureDetails?.[key] ? "open" : ""; }
+function trainingTargetHtml(e, index) {
+  const cap = e.capture, model = isPlan(e) ? e.original_workflow_plan : cap.model_output ?? e.output;
+  const expected = humanOutput(e);
+  const revision = cap.runs?.findLast(run => run.mode === "expert" && run.revision > 1 && run.approved_plan);
+  const expectedRoute = cap.feedback?.map(f => f.expected_behavior).find(value => S.problems.has(value?.trim()));
+  const output = value => S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(value)}</div>` : `<pre class="json-pretty">${highlightJson(value)}</pre>`;
+  return `<section class="training-target" data-step="${esc(e.id)}"><header><b>Turn ${index + 1} · ${esc(STAGE_LABEL[e.schema])} row · ${esc(e.split)} split</b> ${reviewBadge(e.review)}${e.labels.includes("corrected") ? '<span class="chip">Corrected</span>' : ""}
+    <span class="spacer"></span>${canEditTargets() ? `<button class="btn small" data-sact="edit" data-for="${esc(e.id)}">Edit</button>` : ""}<button class="btn small" data-sact="copy" data-for="${esc(e.id)}">${isPlan(e) ? "Copy plan" : "Copy JSON"}</button></header>
+    ${isPlan(e) && revision && canEditTargets() ? `<button class="btn small" data-use-revision="${esc(revision.workflow_id)}" data-revision="${revision.revision}" data-original-plan="${esc(e.id)}">Use approved plan as expected output</button>` : ""}
+    ${e.schema === "AnalyticsRoute" && expectedRoute && canEditTargets() ? `<button class="btn small" data-use-expected-route="${esc(e.id)}" data-expected-problem="${esc(expectedRoute.trim())}">Use expected route from feedback</button>` : ""}
+    ${e.stale ? `<p class="attention">${esc(e.stale)}</p>` : ""}
+    ${S.editing?.id === e.id ? outputEditorHtml() : `<details class="target-output" data-capture-details="target-${esc(e.id)}" ${captureDetailsOpen(`target-${e.id}`)}><summary>Model output and expected output</summary><div class="target-view"><button class="btn small" data-omode="tree">Tree</button><button class="btn small" data-omode="pretty">JSON</button></div><div class="target-comparison"><section><h5>Model output${cap.origin && cap.origin !== "model" ? " · recorded outcome" : ""}</h5>${output(model)}</section><section><h5>Expected output</h5>${output(expected)}</section></div></details>`}</section>`;
+}
 function captureCardHtml(c) {
-  return captureTurns(c).map((rows, index) => {
-    const cap = rows[0].capture;
-    return `<div class="card capture"><div class="card-head">Turn ${index + 1} · ${esc(cap.question || primaryQ(rows[0]))}</div><div class="card-body">
-      ${graphContextHtml(cap)}${choiceHtml(cap)}${answerEvidenceHtml(cap.answer)}
-      <div class="turn-feedback"><b>Feedback for this turn</b><ul class="feedback-list">${feedbackHtml(cap.feedback) || '<li>No feedback recorded</li>'}</ul></div>
-    </div></div>`;
+  const turns = captureTurns(c);
+  S.chatTurns ||= {};
+  const focused = Math.min(S.chatTurns[c.key] || 0, turns.length - 1);
+  return turns.map((rows, index) => {
+    const cap = rows[0].capture, key = cap.turn_id || rows[0].group;
+    const planRow = rows.find(isPlan), routeRow = rows.find(e => e.schema === "AnalyticsRoute");
+    const plan = planRow?.original_workflow_plan || cap.plan;
+    const originalRoute = routeRow?.capture.model_output || routeRow?.output || {};
+    const problems = originalRoute.problems || originalRoute.operations || (plan?.steps || []).map(step => step.problem) || [];
+    const route = problems.map(id => { const p = S.problems.get(id); return `${p?.name || id.replaceAll("-", " ")}${p?.family ? ` (${p.family} family)` : ""}`; }).join(" → ") || (cap.answer_source === "concept" ? "Concept answer" : "Saved facts");
+    const workflow = cap.workflow || {}, seconds = workflow.started_at && workflow.finished_at ? (Date.parse(workflow.finished_at) - Date.parse(workflow.started_at)) / 1000 : null;
+    const original = cap.answers?.find(answer => (answer.revision || 1) === 1) || cap.answer;
+    const revisions = (cap.runs || []).filter(run => run.mode === "expert" && run.revision > 1);
+    const targets = rows.filter(e => !e.deleted);
+    return `<article class="turn-review-card${index === focused ? " focused-turn" : ""}" data-review-turn="${esc(key)}" data-turn-index="${index}" tabindex="0" aria-label="Turn ${index + 1}">
+      <header><span class="turn-number">Turn ${index + 1}</span>${reviewBadge(turnReview(targets))}${reviewBadges(rows)}</header>
+      <h2 class="turn-question">${esc(cap.question || primaryQ(rows[0]))}</h2>
+      <section class="system-summary"><h3>What the system did</h3><p><b>Route:</b> ${esc(route)}</p><p><b>Plan:</b> ${esc(readablePlan(plan, cap.dataset?.name || "the graph"))}${cap.answer_source === "saved_facts" ? " · used saved facts; no new run" : ""}</p>
+        ${planRow ? `<button class="btn small" data-copy-original-plan="${esc(planRow.id)}">Copy plan</button>` : ""}
+        <p><b>Backend:</b> ${esc(workflow.backends?.join(", ") || (cap.answer_source === "saved_facts" ? "Saved result" : "Not recorded"))}${seconds == null ? "" : ` · ${seconds.toFixed(2)} seconds`}</p>${choiceHtml(cap)}</section>
+      <section class="turn-answer"><h3>Answer</h3>${capturedAnswerHtml(original)}</section>
+      <section class="turn-feedback"><h3>Student feedback for this turn</h3><ul class="feedback-list">${feedbackHtml(cap.feedback)}</ul></section>
+      ${revisions.map(run => `<section class="expert-revision"><h3>Expert revision ${run.revision}</h3>${changedPlanHtml(run.proposed_plan || plan, run.approved_plan || run.loaded_plan)}
+        ${run.approved_plan ? `<button class="btn small" data-copy-revision="${run.revision}" data-copy-workflow="${esc(run.workflow_id)}" data-copy-from="${esc(rows[0].id)}">Copy plan</button>` : ""}
+        ${capturedAnswerHtml(cap.answers?.find(answer => answer.revision === run.revision && answer.workflow_id === run.workflow_id))}</section>`).join("")}
+      <section class="turn-review-bar" aria-label="Review turn ${index + 1}"><div class="review-seg">${REVIEW_ORDER.map(status => `<button class="btn small${turnReview(targets) === status ? " on" : ""}" data-turn-review="${status}" data-review-key="${esc(key)}">${REVIEW[status].label}</button>`).join("")}</div>
+        <label>Reviewer note<textarea rows="2" data-turn-note="${esc(key)}" placeholder="Add a note for this turn">${esc(targets[0]?.notes || "")}</textarea></label></section>
+      <details class="training-targets" data-capture-details="training-${esc(key)}" ${S.editing && targets.some(e => e.id === S.editing.id) ? "open" : captureDetailsOpen(`training-${key}`)}><summary>Training rows: ${[...new Set(targets.map(e => STAGE_LABEL[e.schema]))].join(" · ")}</summary>${targets.map(e => trainingTargetHtml(e, index)).join("")}</details>
+      ${isAdmin() ? `<details class="capture-audit" data-capture-details="audit-${esc(key)}" ${captureDetailsOpen(`audit-${key}`)}><summary>Audit</summary><pre>${esc(planJson({turn_id: key, runs: cap.runs, result_hashes: cap.result_hashes}))}</pre></details>` : ""}
+    </article>`;
   }).join("");
+}
+
+function captureHeaderHtml(c) {
+  const cap = captureTurns(c)[0][0].capture, graph = cap.dataset?.graph_context || {};
+  const date = cap.asked_at ? new Date(cap.asked_at).toLocaleString() : "Date not recorded";
+  return `<div class="capture-page-header"><div><h1>${esc(graph.dataset || cap.dataset?.name || "Conversation review")}</h1><p>Dataset: ${esc(cap.dataset?.name || "Not recorded")} · ${plural(c.turnCount, "turn")}</p></div>${reviewBadge(turnReview(c.live))}
+    <p>${esc(cap.owner || "Student not recorded")} · ${esc(date)} · ${graph.vertex_count ?? "?"} nodes · ${graph.edge_count ?? "?"} edges</p>
+    ${graph.query ? `<details data-capture-details="cypher-${esc(c.key)}" ${captureDetailsOpen(`cypher-${c.key}`)}><summary>Cypher query</summary><pre>${esc(graph.query)}</pre><button class="btn small" data-copy-cypher="${esc(c.opener.id)}">Copy Cypher</button></details>` : '<p class="muted">Cypher not recorded for this graph.</p>'}
+    <p class="review-keyboard">j / k: next / previous turn · a: approve · f: needs fix · r: reject · e: edit target</p></div>`;
+}
+
+function focusCaptureTurn(index) {
+  const c = currentConv();
+  if (!c || S.editing) return;
+  const turns = captureTurns(c);
+  index = Math.max(0, Math.min(index, turns.length - 1));
+  S.chatTurns ||= {}; S.chatTurns[c.key] = index;
+  S.currentId = (turns[index].find(isPlan) || turns[index][0]).id;
+  for (const card of $$("[data-review-turn]")) card.classList.toggle("focused-turn", Number(card.dataset.turnIndex) === index);
+  const card = $(`[data-turn-index="${index}"]`);
+  card?.focus({preventScroll: true}); card?.scrollIntoView({block: "nearest"});
+}
+async function reviewCaptureTurn(key, patch) {
+  const rows = captureTurns(currentConv()).find(rows => (rows[0].capture.turn_id || rows[0].group) === key);
+  if (!rows) return;
+  try {
+    const r = await api("/api/update-many", {patches: rows.filter(e => !e.deleted).map(e => ({id: e.id, patch}))});
+    r.examples.forEach(applyExample); applyIssues(r.issues); applyConversations(r.conversations);
+    refreshAll(); renderDetail(); toast(patch.review ? `Turn review: ${REVIEW[patch.review].label}` : "Reviewer note saved");
+  } catch (error) { fail(error); }
+}
+async function useExpectedTarget(row, patch) {
+  const {issues} = await api("/api/validate", {id: row.id, ...patch});
+  const errors = issues.filter(issue => issue.level === "error" && issue.field !== "stale");
+  if (errors.length) throw new Error(errors.map(issue => issue.message).join(" "));
+  await update(row.id, {...patch, review: "needs_fix", labels: [...new Set([...row.labels, "corrected"])]}, "Expected output validated and corrected");
 }
 
 function renderConvDetail(host) {
@@ -921,6 +1029,11 @@ function renderConvDetail(host) {
   const teachers = [...new Set(steps.map((e) => e.teacher).filter(Boolean))];
   // A question captured in GraphMine keeps exactly the steps GraphMine ran.
   const captured = c.live.some((e) => e.capture);
+  if (captured) {
+    host.innerHTML = `<div class="detail-body capture-review-page" id="detail-body">${captureHeaderHtml(c)}${captureCardHtml(c)}</div>`;
+    if (S.editing?.kind === "output") initOutputEditor();
+    return;
+  }
   // Only steps written here can be discarded for good; anything else is soft-deleted.
   const allAdded = c.live.length && c.live.every((e) => e.kind === "new" || e.kind === "clone");
   const removeBtn = captured && !isAdmin() ? "" : !c.live.length ? '<button class="btn small" data-act="conv-restore">Restore conversation</button>'
@@ -955,39 +1068,7 @@ function renderConvDetail(host) {
 // The replay card: which graph and domain the agent runs on, whether the model
 // inputs are current, and what the last build reported.
 function replayCardHtml(c) {
-  if (c.live.some((e) => e.capture)) return captureCardHtml(c);
-  if (c.live.some(e => e.analytics)) return '<div class="callout">Imported analytics workflows retain their original result evidence. Execute changed plans in the analytics workspace and import the newly reviewed version.</div>';
-  const engine = S.meta?.engine || {};
-  const sum = S.conversations[c.key];
-  if (!engine.available) {
-    return c.live.some((e) => e.kind === "new") ? `<div class="callout">Steps written here get their model input from the GraphMine agent, which this studio cannot load (${esc(engine.error || "start it with the repository's .venv")}). They export to <code>needs-context.jsonl</code>.</div>` : "";
-  }
-  const settings = sum?.settings;
-  const caseNote = sum?.case && !settings ? " (the case's own graph)" : "";
-  if (!settings && !sum?.case) {
-    if (!c.live.some((e) => e.kind === "new")) return "";
-    return `<div class="card replay"><div class="card-head">Model inputs<span class="spacer"></span></div>
-      <div class="card-body"><p class="muted" style="margin:0 0 8px">This conversation has no graph yet. With a graph and domain, the agent replays it: every step gets the model input production would send, and GraphMine computes the facts for the analyst answer.</p>
-      <button class="btn small primary" data-act="choose-graph">Choose graph and domain…</button></div></div>`;
-  }
-  const building = S.building?.group === c.key;
-  const status = building ? (S.building.run ? "Running GraphMine…" : "Building…")
-    : !sum?.built ? "not built yet" : sum.fresh ? "up to date" : "out of date: the conversation changed after the last build";
-  const ctx = S.convContext.get(c.key);
-  const events = (ctx?.events || []).filter((e) => e.level !== "info" || /GraphMine ran/.test(e.message));
-  const g = settings?.graph;
-  const domain = settings ? (S.meta.catalog.domains.find((d) => d.id === settings.domain_id)?.name || settings.domain_id) : "";
-  const canRun = c.progress === "ready_to_run" || sum?.needs_run;
-  return `<div class="card replay"><div class="card-head">Model inputs <span class="muted" style="font-weight:400">· ${esc(status)}${sum?.built_at && !building ? ` · built ${esc(new Date(sum.built_at).toLocaleString())}` : ""}</span><span class="spacer"></span>
-      <button class="btn small" data-act="build" ${building ? "disabled" : ""} title="Replay the conversation through the agent (does not run GraphMine)">${sum?.built ? "Rebuild" : "Build"}</button>
-      ${canRun ? `<button class="btn small primary" data-act="run" ${building ? "disabled" : ""} title="Run the ready plan with GraphMine, then rebuild">▶ Run GraphMine</button>` : ""}</div>
-    <div class="card-body">
-      <div class="replay-line">${g ? `<span class="tag-pill" title="Graph">⌗ ${esc(g.name || g.id)}${g.vertices != null ? ` · ${g.vertices} records · ${g.edges} links` : ""}</span>` : `<span class="tag-pill">⌗ case graph${esc(caseNote)}</span>`}
-        ${domain ? `<span class="tag-pill" title="Domain">${esc(domain)}</span>` : ""}
-        ${settings && sum?.case !== true ? '<button class="link-btn" data-act="choose-graph">change</button>' : ""}
-        ${ctx?.facts?.length ? `<span class="muted">· ${plural(ctx.facts.length, "computed fact")}</span>` : ""}</div>
-      ${events.length ? `<ul class="replay-events">${events.map((e) => `<li class="ev-${esc(e.level)}"><b>${esc(e.stage)}</b>${e.branch && e.branch !== "main" ? ' <span class="muted">(follow-up)</span>' : ""}: ${esc(e.message)}</li>`).join("")}</ul>` : ""}
-    </div></div>`;
+  return "";
 }
 
 function mixedNote(pool, key, fmt) {
@@ -1234,11 +1315,7 @@ function nextStepHtml(c, plan, runDivider) {
   const ctx = S.convContext.get(c.key);
   const sum = S.conversations[c.key];
   const fresh = sum?.built && sum?.fresh;
-  if (c.progress === "ready_to_run") {
-    const building = S.building?.group === c.key;
-    return `${runDivider("")}<div class="next-step"><div class="ns-head"><b>Next: run GraphMine</b><span class="muted">The plan is ready. Running it computes the facts the analyst answer must cite.</span></div>
-      <button class="btn primary small" data-act="run" ${building ? "disabled" : ""}>${building ? "Running…" : "▶ Run GraphMine"}</button></div>`;
-  }
+  if (c.progress === "ready_to_run") return '<p class="muted">Run the plan in GraphMine and import its captured answer.</p>';
   const schema = NEXT_SCHEMA[c.progress];
   if (!schema) return "";
   const ed = S.editing?.kind === "next" && S.editing.key === c.key ? S.editing : null;
@@ -1583,7 +1660,7 @@ async function saveOutput() {
   const oldAsk = before?.schema === "RouteDecision" && before._phase === 0 && asksForInfo(before.output) ? derivedClarification(before.output) : null;
   if (ed.applyRoutePlan && before?.schema === "AnalyticsRoute") {
     const problem = (obj.problems || obj.operations || [])[0];
-    const planRow = S.examples.find(e => e.capture?.turn_id === before.capture?.turn_id && e.capture?.session_id === before.capture?.session_id && e.schema === "AnalyticsPlan");
+    const planRow = S.examples.find(e => e.capture?.turn_id === before.capture?.turn_id && e.capture?.session_id === before.capture?.session_id && isPlan(e));
     if (planRow?.workflow_plan) {
       const plan = J.parse(planJson(planRow.workflow_plan));
       plan.steps[0].problem = problem;
@@ -1591,7 +1668,7 @@ async function saveOutput() {
         const r = await api("/api/update-many", {patches: [{id: ed.id, patch: {output: obj}}, {id: planRow.id, patch: {workflow_plan: plan}}]});
         r.examples.forEach(applyExample); applyIssues(r.issues); refreshAll();
       } catch (err) { fail(err); return; }
-    } else return toast("No model plan step was recorded for this turn", true);
+    } else return toast("No calculation in this turn", true);
   } else if (!(await update(ed.id, correctionPatch(ed, obj), "Output saved"))) return;
   S.editing = null;
   renderDetail();
@@ -2437,7 +2514,7 @@ function openDatasetSettings() {
   if (d?.layout !== "studio") return;
   $("#ds-name").value = d.name || "";
   $("#ds-description").value = d.description || "";
-  $("#ds-location").textContent = `Folder: ${S.meta.data_root}/${d.path}`;
+  $("#ds-location").textContent = isAdmin() ? `Folder: ${S.meta.data_root}/${d.path}` : "";
   $("#dataset-settings-dialog").showModal();
 }
 async function saveDatasetSettings(ev) {
@@ -2788,6 +2865,24 @@ function bind() {
   // detail
   $("#detail").addEventListener("click", async (ev) => {
     const t = ev.target;
+    const reviewCard = t.closest("[data-review-turn]");
+    if (reviewCard) {
+      S.chatTurns ||= {}; S.chatTurns[S.convKey] = +reviewCard.dataset.turnIndex;
+      $$("[data-review-turn]").forEach(card => card.classList.toggle("focused-turn", card === reviewCard));
+    }
+    const reviewTurn = t.closest("[data-turn-review]");
+    if (reviewTurn) { await reviewCaptureTurn(reviewTurn.dataset.reviewKey, {review: reviewTurn.dataset.turnReview}); return; }
+    const originalCopy = t.closest("[data-copy-original-plan]");
+    if (originalCopy) { copyText(planJson(S.byId.get(originalCopy.dataset.copyOriginalPlan).original_workflow_plan), "Workflow plan copied"); return; }
+    const revisionCopy = t.closest("[data-copy-revision]");
+    if (revisionCopy) { const run = S.byId.get(revisionCopy.dataset.copyFrom).capture.runs.find(run => run.workflow_id === revisionCopy.dataset.copyWorkflow && run.revision === +revisionCopy.dataset.copyRevision); copyText(planJson(run.approved_plan), "Workflow plan copied"); return; }
+    const cypherCopy = t.closest("[data-copy-cypher]");
+    if (cypherCopy) { copyText(S.byId.get(cypherCopy.dataset.copyCypher).capture.dataset.graph_context.query, "Cypher copied"); return; }
+    const expectedRoute = t.closest("[data-use-expected-route]");
+    if (expectedRoute) {
+      try { await useExpectedTarget(S.byId.get(expectedRoute.dataset.useExpectedRoute), {output: {intent: "options", problems: [expectedRoute.dataset.expectedProblem], message: "Use the expected calculation from student feedback."}}); } catch (error) { fail(error); }
+      return;
+    }
     const tab = t.closest("[data-tab]");
     if (tab) { S.tab = tab.dataset.tab; renderDetail(); return; }
     const go = t.closest("[data-goto]");
@@ -2803,7 +2898,9 @@ function bind() {
     if (correction) {
       const row = S.byId.get(correction.dataset.originalPlan);
       const run = row.capture.runs.find(r => r.workflow_id === correction.dataset.useRevision && r.revision === +correction.dataset.revision);
-      if (run?.approved_plan) { S.currentId = row.id; S.rowView = true; startEdit("output", row.id); S.editing.text = planJson(run.approved_plan); renderDetail(); }
+      if (run?.approved_plan) {
+        try { await useExpectedTarget(row, {workflow_plan: run.approved_plan, status: "ready", message: row.output?.message || ""}); } catch (error) { fail(error); }
+      }
       return;
     }
     const om = t.closest("[data-omode]");
@@ -2905,7 +3002,13 @@ function bind() {
       }
     }
   });
+  $("#detail").addEventListener("toggle", ev => {
+    if (!ev.target.dataset.captureDetails) return;
+    S.captureDetails ||= {};
+    S.captureDetails[ev.target.dataset.captureDetails] = ev.target.open;
+  }, true);
   $("#detail").addEventListener("change", async (ev) => {
+    if (ev.target.matches("[data-turn-note]")) { await reviewCaptureTurn(ev.target.dataset.turnNote, {notes: ev.target.value}); return; }
     const csel = ev.target.closest("[data-ctag]");
     if (csel) {
       // Same cascade as a single row, applied to every step of the conversation.
@@ -2945,6 +3048,7 @@ function bind() {
     }
   });
   $("#detail").addEventListener("focusout", (ev) => {
+    if (ev.target.dataset.turnNote) { reviewCaptureTurn(ev.target.dataset.turnNote, {notes: ev.target.value}); return; }
     if (ev.target.id === "notes-input") {
       const e = current();
       if (e && ev.target.value !== e.notes) update(e.id, { notes: ev.target.value }, "Notes saved");
@@ -3089,6 +3193,14 @@ function bind() {
       return;
     }
     if (typing || ev.ctrlKey || ev.metaKey || ev.altKey || $("dialog[open]")) return;
+    const conversation = currentConv();
+    if (S.mode === "conv" && !S.rowView && S.view === "browse" && conversation?.live.some(e => e.capture)) {
+      const turns = captureTurns(conversation), index = S.chatTurns?.[conversation.key] || 0;
+      const key = turns[index][0].capture.turn_id || turns[index][0].group;
+      if (["j", "k"].includes(ev.key)) { ev.preventDefault(); focusCaptureTurn(index + (ev.key === "j" ? 1 : -1)); return; }
+      if (["a", "f", "r"].includes(ev.key)) { ev.preventDefault(); reviewCaptureTurn(key, {review: {a: "approved", f: "needs_fix", r: "rejected"}[ev.key]}); return; }
+      if (ev.key === "e") { ev.preventDefault(); const row = turns[index].find(isPlan) || turns[index][0]; S.currentId = row.id; startEdit("output", row.id); return; }
+    }
     const e = current();
     switch (ev.key) {
       case "/": ev.preventDefault(); $("#search").focus(); $("#search").select(); break;
@@ -3120,7 +3232,7 @@ function bind() {
 // ------------------------------------------------------------------ boot
 // Display names and groups come from dataset-names.json; the path stays in the tooltip.
 function datasetOptions(list) {
-  const option = (d) => `<option value="${esc(d.key)}" title="${esc([d.description, d.path].filter(Boolean).join("\n"))}">${esc(d.name || d.path)} · ${d.rows.toLocaleString()} rows</option>`;
+  const option = (d) => `<option value="${esc(d.key)}" title="${esc([d.description, isAdmin() ? d.path : null].filter(Boolean).join("\n"))}">${esc(d.name || (isAdmin() ? d.path : "Dataset"))} · ${d.rows.toLocaleString()} rows</option>`;
   const groups = new Map();
   for (const d of list) {
     if (!groups.has(d.group || "")) groups.set(d.group || "", []);

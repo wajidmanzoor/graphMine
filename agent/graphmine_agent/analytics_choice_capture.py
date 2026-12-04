@@ -30,7 +30,7 @@ def approval_data(record, principal=None):
     approved = public_workflow_plan(record["validation"]["plan"])
     proposed = public_workflow_plan(record.get("proposed_plan") or approved)
     return {"turn_id": review_turn_id(record), "workflow_id": record["id"],
-            "revision": record["revision"], "mode": record.get("mode", "expert"),
+            "revision": record["revision"], "mode": "expert" if record.get("mode") == "expert" else "model",
             "timestamp": utc_now().isoformat(), "proposed_plan": proposed,
             "loaded_plan": public_workflow_plan(record.get("loaded_plan")), "approved_plan": approved,
             "proposed_plan_hash": plan_hash(proposed), "approved_plan_hash": plan_hash(approved),
@@ -67,9 +67,16 @@ def display_snapshot(answer, plan=None):
     return {"text": text, **{key: deepcopy(answer[key]) for key in ("table", "chart", "tables", "charts") if key in answer}}
 
 
-def review_facts(facts, saved):
+def review_facts(facts, saved, labels=None):
     """Bounded result values beside each displayed fact, outside model prompts."""
     result = deepcopy(facts)
+    labels = labels or {}
+    def named(value):
+        if isinstance(value, list):
+            return [named(item) for item in value]
+        if isinstance(value, dict):
+            return {key: named(item) for key, item in value.items()}
+        return labels.get(json.dumps(value, sort_keys=True), value)
     for fact in result:
         ports = ((saved.get("steps", {}).get(fact.get("step")) or {}).get("result") or {}).get("ports", {})
         values = {}
@@ -85,11 +92,13 @@ def review_facts(facts, saved):
                     values[name]["largest_sizes"] = sorted((len(g.get("vertices", [])) for g in value), reverse=True)[:5]
             elif kind in {"vertex_scores", "edge_scores"} and fact.get("kind") == "ranking" and isinstance(value, list):
                 field = port.get("score_field", "score")
-                values[name] = sorted((row for row in value if isinstance(row.get(field), (int, float))), key=lambda row: -row[field])[:5]
+                values[name] = [{key: named(item) if key in {"vertex", "source", "target", "entity", "id"} else item
+                                 for key, item in row.items()} for row in sorted(
+                    (row for row in value if isinstance(row.get(field), (int, float))), key=lambda row: -row[field])[:5]]
             elif kind == "graph" and fact.get("kind") == "value" and isinstance(value, dict):
                 values[name] = {"vertices": len(value.get("vertices", [])), "edges": len(value.get("edges", []))}
             elif kind == "vertex_set" and fact.get("kind") == "members" and isinstance(value, list):
-                values[name] = {"count": len(value), "first_members": value[:10]}
+                values[name] = {"count": len(value), "first_members": named(value[:10])}
         if values:
             fact["value"] = next(iter(values.values())) if len(values) == 1 else values
     return result
@@ -105,7 +114,7 @@ def choice_data(options, *, turn_id, mode, chosen_id=None, parameters=None, opti
             "shown": shown, "chosen": {k: chosen[k] for k in ("card_id", "problem", "rank")} if chosen else None,
             "chose_top_ranked": bool(chosen and chosen["rank"] == 1),
             "edited_parameters": bool(chosen and (parameters or {}) != (original.get("parameters") or {})),
-            "mode": mode, "timestamp": utc_now().isoformat()}
+            "mode": "expert" if mode == "expert" else "model", "timestamp": utc_now().isoformat()}
 
 
 async def publish(events, session_id, kind, payload):
@@ -126,5 +135,37 @@ async def record_turn(planner, session_id, body, response, turn_id):
             await publish(planner.events, session_id, "calculation_choice", choice_data(
                 picked["shown_options"], turn_id=turn_id, mode=body.mode,
                 chosen_id=body.option_id, parameters=body.parameters, option_turn_id=body.option_turn_id))
+        plan = response.get("plan")
+        answer = response.get("answer")
+        saved = None
+        if answer and answer.get("workflow_id"):
+            saved = planner.analytics.get(answer["workflow_id"])
+            if plan is None:
+                try:
+                    plan = (saved.get("validation") or {}).get("workflow_plan") or public_workflow_plan((saved.get("validation") or {}).get("plan"))
+                except (KeyError, TypeError):
+                    plan = None  # Historical partial plans must not suppress the answer.
+        if plan:
+            try:
+                caps = await planner.analytics.capabilities()
+            except Exception:
+                caps = {"problems": []}  # Capture the plan even if the catalog is offline.
+            await publish(planner.events, session_id, "workflow.plan", {
+                "turn_id": turn_id, "plan": public_workflow_plan(plan), "revision": 1,
+                "mode": "model", "source": "saved_facts" if saved else "calculation_choice" if body.option_id else "model",
+                "workflow_id": saved["id"] if saved else None,
+                "source_revision": saved["revision"] if saved else None,
+                "cards": caps["problems"], "aliases": list(body.inputs),
+                "proposed_plan_hash": plan_hash(public_workflow_plan(plan)), "timestamp": utc_now().isoformat(),
+            })
+        if answer and response.get("status") == "answered":
+            evidence = {**deepcopy(answer), "turn_id": turn_id, "revision": 1, "mode": "model", "pending": False,
+                        "answer_source": "saved_facts" if saved else "calculation" if plan else "concept"}
+            if saved:
+                evidence["source_revision"] = saved["revision"]
+            evidence.setdefault("facts", [{"id": source["id"], "text": source.get("text", ""),
+                                          "statement": source.get("text", "")} for source in evidence.get("sources", [])])
+            evidence["display_snapshot"] = display_snapshot(evidence, plan)
+            await publish(planner.events, session_id, "workflow.answer", evidence)
     except Exception:
         _logger.exception("Could not assemble calculation choice evidence")
