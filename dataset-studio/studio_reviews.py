@@ -19,6 +19,8 @@ def canonical(value):
 
 
 EDIT_SOURCES = {"manual", "approved_plan", "feedback_route", "chosen_option"}
+EDITOR_CONFLICT = "This row was changed after you opened the editor. Reload to see the latest."
+TARGET_FIELDS = {"output", "expected_output", "workflow_plan", "status", "message", "choices"}
 
 
 def content_of(ex):
@@ -89,12 +91,26 @@ class Reviews:
             value = None
         state.pop("output", None)
         state.update(expected_output=value, target_version=1)
+        if canonical(value) != canonical(ex.get("expected_output")):
+            state.pop("needs_fix_after_correction", None)
         state["labels"] = sorted(set(state.get("labels", [])) - {"corrected"} | ({"corrected"} if value is not None else set()))
         if value is None:
             for key in ("edited_by", "edited_at", "edit_source"):
                 state.pop(key, None)
         elif canonical(value) != canonical(ex.get("expected_output")):
             state.update(edited_by=getattr(self._host().ACTOR, "name", None), edited_at=self._host().utc_now(), edit_source=source)
+
+    def _check_target_revision(self, rid, patch, expected):
+        if TARGET_FIELDS.intersection(patch) and (type(expected) is not int or expected != self._revisions.get(rid, 0)):
+            raise LookupError(EDITOR_CONFLICT)
+
+    @staticmethod
+    def review_status(ex):
+        if ex.get("recorded_review") == "rejected":
+            return "rejected"
+        if ex.get("corrected") and not ex.get("needs_fix_after_correction"):
+            return "corrected"
+        return ex.get("review", "unreviewed")
 
     def _check_revisions(self, ids, expected):
         if not isinstance(expected, dict) or set(expected) != set(ids):
@@ -164,6 +180,14 @@ class Reviews:
     def _prepare_review(self, rid, state, patch):
         ACTOR, utc_now = self._host().ACTOR, self._host().utc_now
         ex = self.effective(rid, state_override=state)
+        # A correction resolves the earlier Needs fix label. Only a subsequent
+        # explicit review can request another fix for that corrected target.
+        if "review" in patch:
+            unchanged = canonical(ex.get("expected_output")) == canonical(self.effective(rid).get("expected_output"))
+            if patch["review"] == "needs_fix" and ex.get("corrected") and unchanged:
+                state["needs_fix_after_correction"] = True
+            else:
+                state.pop("needs_fix_after_correction", None)
         if patch.get("review") == "approved":
             stale = self.stale_reason(ex)
             override = bool(patch.get("stale_override") and getattr(ACTOR, "admin", False))

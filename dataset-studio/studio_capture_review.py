@@ -96,6 +96,41 @@ def readable_value(value, names, hidden):
     return value
 
 
+def fact_values(fact):
+    """Turn known recorded aggregates into chips without interpreting arbitrary IDs."""
+    statement = fact.get('text') or fact.get('statement') or ''
+    label = fact.get('label') or fact.get('title') or fact.get('name')
+    value = fact.get('value')
+    pieces = []
+    def counts(raw, name=None):
+        if not isinstance(raw, dict):
+            return
+        for key, item in raw.items():
+            normalized = key.replace('_', ' ').lower()
+            if normalized in {'partition', 'groups', 'communities', 'vertices'} and isinstance(item, dict):
+                counts(item, normalized)
+            elif normalized in {'returned count', 'count'} and isinstance(item, (int, float)) and not isinstance(item, bool):
+                if name in {'partition', 'vertices'}:
+                    pieces.append(('Vertices', item))
+                elif name in {'groups', 'communities'}:
+                    pieces.append(('Groups', item))
+            elif normalized == 'largest sizes' and isinstance(item, list):
+                pieces.append(('Largest sizes', item))
+    counts(value, (label or fact.get('id') or '').lower())
+    raw = statement or (value if isinstance(value, str) else '')
+    for name, number in re.findall(r'\b(partition|groups|communities|vertices)\s*:\s*returned[ _]count\s*[:=]?\s*([\d,]+)', raw, re.I):
+        pieces.append(('Vertices' if name.lower() in {'partition', 'vertices'} else 'Groups', int(number.replace(',', ''))))
+    sizes = re.search(r'largest[ _]sizes\s*[:=]\s*\[?([\d, ]+)', raw, re.I)
+    if sizes:
+        pieces.append(('Largest sizes', [int(part.strip()) for part in sizes[1].strip().rstrip(',').split(',') if part.strip()]))
+    if pieces:
+        return pieces
+    label = label or (statement.split(':', 1)[0] if ':' in statement else fact.get('id')) or 'Fact'
+    if value is None:
+        value = statement.split(':', 1)[-1].strip() if ':' in statement else statement or 'not recorded'
+    return [(str(label).replace('_', ' '), value)]
+
+
 def answer_view(answer, names=None):
     if not answer:
         return None
@@ -104,32 +139,50 @@ def answer_view(answer, names=None):
     selected = set(answer.get('fact_ids') or [f.get('id') for f in answer.get('citations') or []])
     selected_facts = [f for f in facts if not selected or f.get('id') in selected]
     snapshot = answer.get('display_snapshot') or {}
-    text = answer.get('lead') or answer.get('text') or snapshot.get('text') or ''
-    lines, seen = [], set()
-    statements = {str(f.get('text') or f.get('statement') or '').strip() for f in facts}
-    for line in text.splitlines():
-        clean = line.strip().lstrip('-* ').strip()
-        if not clean or clean in seen:
-            continue
-        seen.add(clean)
-        raw_fact = re.match(r'(partition|score[ _]exact|numerator|denominator|returned[ _]count|saved calculation settings)\s*:', clean, re.I)
-        if raw_fact or (len(text.splitlines()) > 1 and clean in statements):
-            continue
-        lines.append(line)
-    text = '\n'.join(lines) or ('Calculation completed. See Facts used for details.' if facts else 'Answer text not recorded.')
-    text = readable_value(text, names, hidden)
-    chips = []
+    raw_fact = re.compile(r'^(?:(?:partition|groups|communities|vertices)\s*:\s*returned[ _]count\b|(?:score[ _]exact|numerator|denominator|returned[ _]count|saved calculation settings)\s*:)', re.I)
+    def readable_text(raw):
+        lines, seen = [], set()
+        for line in str(raw or '').splitlines():
+            clean = line.strip().lstrip('-* ').strip()
+            if not clean or clean in seen or raw_fact.match(clean) or clean == 'Calculation completed. See Facts used for details.':
+                continue
+            seen.add(clean); lines.append(line)
+        return '\n'.join(lines)
+    # display_snapshot is the exact text shown for this execution revision.
+    text = next((clean for raw in (snapshot.get('text'), answer.get('text'), answer.get('lead')) if (clean := readable_text(raw))), '')
+    chips, seen_facts, seen_chips = [], set(), set()
     for fact in selected_facts:
-        statement = fact.get('text') or fact.get('statement') or ''
-        label = fact.get('label') or fact.get('title') or fact.get('name') or (statement.split(':', 1)[0] if ':' in statement else fact.get('id')) or 'Fact'
-        value = fact.get('value')
-        if value is None:
-            value = statement.split(':', 1)[-1].strip() if ':' in statement else statement or 'not recorded'
-        fact_hidden = set()
-        label = readable_value(str(label).replace('_', ' '), names, fact_hidden)
-        value = readable_value(value, names, fact_hidden)
-        hidden.update(fact_hidden)
-        chips.append({'label': label, 'value': value, 'hidden_ids': sorted(fact_hidden)})
+        content = {key: fact[key] for key in ('text', 'statement', 'value', 'label', 'title', 'name') if key in fact}
+        signature = json.dumps(content, sort_keys=True, ensure_ascii=False)
+        if signature in seen_facts:
+            continue
+        seen_facts.add(signature)
+        for label, value in fact_values(fact):
+            fact_hidden = set()
+            label = readable_value(label, names, fact_hidden)
+            value = readable_value(value, names, fact_hidden)
+            hidden.update(fact_hidden)
+            signature = json.dumps([label, value], sort_keys=True, ensure_ascii=False)
+            if signature in seen_chips:
+                continue
+            seen_chips.add(signature)
+            chips.append({'label': label, 'value': value, 'hidden_ids': sorted(fact_hidden)})
+    if not text:
+        statements = list(dict.fromkeys(clean for fact in selected_facts if (clean := readable_text(fact.get('text') or fact.get('statement')))))
+        if statements:
+            text = ' '.join(statements)
+        else:
+            metrics = {chip['label']: chip['value'] for chip in chips}
+            parts = []
+            if 'Groups' in metrics:
+                parts.append(f"Found {metrics['Groups']} groups.")
+            if isinstance(metrics.get('Largest sizes'), list) and metrics['Largest sizes']:
+                parts.append(f"The largest has {metrics['Largest sizes'][0]} members.")
+                parts.append('Largest sizes: ' + ', '.join(map(str, metrics['Largest sizes'])) + '.')
+            if 'Vertices' in metrics:
+                parts.append(f"Vertices: {metrics['Vertices']}.")
+            text = ' '.join(parts) or ' '.join(f"{chip['label']}: {chip['value']}." for chip in chips) or 'Answer text not recorded.'
+    text = readable_value(text, names, hidden)
     displays = [snapshot.get('table'), snapshot.get('chart'), *snapshot.get('tables', []), *snapshot.get('charts', [])]
     displays = [readable_value(spec, names, hidden) for spec in displays if spec]
     return {'text': text, 'facts': chips, 'displays': displays, 'hidden_ids': sorted(hidden)}

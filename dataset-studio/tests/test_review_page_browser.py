@@ -116,7 +116,7 @@ def test_options_facts_and_corrections_in_the_review_page(review_page):
     assert 'Student chose option 2 of 3 (not the top pick)' in body
     assert 'parameters edited' in body and 'No option chosen, replaced by expert plan (revision 2)' in body
     assert 'Only one option was shown' in body and 'Legacy capture' in body
-    assert 'louvain → Divide a network into communities (community-detection)' in body
+    assert 'Expected problem: Divide a network into communities (community-detection)' in body
     assert 'Answered from old result' in body
     summary = driver.find_element(By.CSS_SELECTOR, '.capture-page-header .capture-counts').text
     assert '1 turn with only one option' in summary and '1 turn chose a non-top option' in summary and '1 answered from old result' in summary
@@ -182,11 +182,15 @@ def test_facets_manual_picker_copy_and_legacy_export_control(review_page):
     row = next(r for r in driver.find_elements(By.CSS_SELECTOR, '.row.conv') if 'Who is in the core?' in r.text)
     row.click()
     click(driver, '.training-targets > summary')
-    picker = driver.find_element(By.CSS_SELECTOR, '[data-feedback-problem]')
-    picker.send_keys('louvain')
+    route = next(e for e in web.app.store_for(web.key).all_effective() if e['schema'] == 'AnalyticsRoute' and 'Who is in the core?' in e['capture']['question'])
+    click(driver, f'[data-sact="edit"][data-for="{route["id"]}"]')
+    web.wait.until(lambda d: d.find_elements(By.ID, 'route-problem'))
+    click(driver, '#route-problem')
+    driver.find_element(By.CSS_SELECTOR, '.problem-search').send_keys('louvain')
+    click(driver, '.problem-option[data-problem-id="community-detection"]')
     click(driver, '[data-use-picked-route]')
     store = web.app.store_for(web.key)
-    web.wait.until(lambda _: any(e['edit_source'] == 'feedback_route' and e['expected_output']['problems'] == ['community-detection'] for e in store.all_effective()))
+    web.wait.until(lambda _: any(e['edit_source'] == 'manual' and e['expected_output']['problems'] == ['community-detection'] for e in store.all_effective()))
     assert driver.find_elements(By.CSS_SELECTOR, '[data-facet="correction"][value="Corrected"]')
     click(driver, '#export-btn')
     assert not driver.find_element(By.ID, 'export-include-legacy').is_selected()

@@ -208,7 +208,7 @@ def test_edits_are_checked_as_graphmine_checks_the_model_and_later_steps_are_hel
     assert not [i for i in plan["example"]["issues"] if i["level"] == "error"]
     rows = by_stage(store)
     # The answer was written from facts of the original plan's result.
-    assert any("Stale: input changed by an earlier correction" in i["message"] for i in rows["answer"]["issues"])
+    assert any(i["level"] == "warning" and i["message"] == "Stale: the answer was produced from the uncorrected plan" for i in rows["answer"]["issues"])
     assert not [i for i in rows["route"]["issues"] if i["level"] == "error"]
     for stage in ("route", "plan"):
         ex = store.effective(rows[stage]["id"])
@@ -286,8 +286,9 @@ const rows = [[], [{category: "note"}], [{right_analysis: true}], [{failure_tags
   [{rating: 2}], [{right_analysis: false}], [{category: "correction"}]].map((feedback, id) => ({id, capture: {feedback}}));
 S.examples = rows.slice(); S.sort = "feedback"; sortExamples(rows);
 assert.deepEqual(rows.map(r => r.id), [6, 5, 4, 3, 2, 1, 0]);
-assert.match(feedbackHtml([{right_analysis: false}]), /Right analysis: <b>No/);
-assert.match(feedbackHtml([{rating: 2}]), /Quality 2 of 5/);
+assert.deepEqual(feedbackEntries([{right_analysis: false}]).map(e => [e.label, e.value]), [["Right analysis", false]]);
+assert.match(feedbackHtml([{right_analysis: false}]), /feedback-negative">No/);
+assert.ok(feedbackHtml([{rating: 2}]).includes('Rating:</b> <span>2/5'));
 assert.deepEqual(FACET_BY_KEY.right_analysis.get(rows[1]), ["no"]);
 assert.deepEqual(FACET_BY_KEY.failure_tag.get(rows[3]), ["too_slow"]);
 const skipped = {capture: {calculation_choices: [{shown: [], chosen: {rank: 2}, chose_top_ranked: false}]}};

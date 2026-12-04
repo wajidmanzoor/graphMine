@@ -3,6 +3,7 @@ from copy import deepcopy
 
 PLAN_SCHEMAS = {"AnalyticsPlan", "AnalyticsPlanNormalized"}
 STALE_MESSAGE = "Stale: input changed by an earlier correction"
+STALE_ANSWER = "Stale: the answer was produced from the uncorrected plan"
 
 
 def summary(plan):
@@ -112,33 +113,60 @@ class PlanEdits:
         return ex.get("stale_override") == self.stale_signature(ex) and self._review_current(ex)
 
     def stale_reason(self, ex):
+        from studio_reviews import canonical
         capture = ex.get("capture")
         if not capture or ex.get("deleted"):
             return None
-        # New execution revisions invalidate earlier answers, not the original
-        # model proposal which is precisely what the reviewer must correct.
+        stage = capture.get("stage")
         revision = capture.get("revision") or 1
-        if capture.get("stage") == "answer" and any(
-            run.get("revision", 1) > revision for run in capture.get("runs", [])
-        ):
-            return STALE_MESSAGE
-        for rid, state in self.overlay.items():
-            base = self.base.get(rid) or {}
+        upstream = []
+        for rid, base in self.base.items():
             previous = base.get("capture") or {}
             if previous.get("turn_id") != capture.get("turn_id") or previous.get("session_id") != capture.get("session_id"):
                 continue
-            if previous.get("stage_index", 99) >= capture.get("stage_index", 0) or state.get("deleted"):
+            if previous.get("stage_index", 99) >= capture.get("stage_index", 0):
                 continue
-            target = state.get("expected_output", state.get("output"))
-            changed = (target is not None and target != base.get("output")) or any(key in state for key in ("prompts", "turns"))
-            if changed:
-                # A later run that used this exact corrected plan has fresh inputs.
-                if previous.get("stage") == "plan" and revision > (previous.get("revision") or 1):
-                    try:
-                        corrected = self.human_plan({**base, "output": target})
-                        if any(r.get("revision") == revision and r.get("approved_plan") == corrected for r in capture.get("runs", [])):
-                            continue
-                    except Exception:
-                        pass
+            row = self.effective(rid)
+            if row.get("deleted"):
+                continue
+            upstream.append(row)
+            if any(canonical(row.get(key, [])) != canonical(base.get(key, [])) for key in ("prompts", "turns")):
                 return STALE_MESSAGE
+        routes = [row for row in upstream if row["capture"]["stage"] == "route" and row["corrected"]]
+        if stage == "plan":
+            try:
+                plan = self.human_plan(ex)
+            except Exception:
+                return None  # The schema validator reports malformed plans.
+            for route in routes:
+                mismatch = self.route_plan_mismatch(route["output"], plan)
+                if mismatch:
+                    return mismatch
+        elif stage == "answer":
+            workflow = capture.get("workflow_id") or (capture.get("answer") or {}).get("workflow_id")
+            runs = capture.get("runs") or []
+            run = next((r for r in runs if r.get("revision", 1) == revision and (not workflow or r.get("workflow_id") == workflow)), {})
+            executed = run.get("approved_plan") or (run.get("validation") or {}).get("plan")
+            plans = [row for row in upstream if row["capture"]["stage"] == "plan"]
+            if not executed:
+                executed = next((row.get("original_workflow_plan") for row in plans if row.get("original_workflow_plan")), capture.get("plan"))
+            for plan in plans:
+                if plan["corrected"] and canonical(plan.get("workflow_plan")) != canonical(executed):
+                    return STALE_ANSWER
+            if any(self.route_plan_mismatch(route["output"], executed) for route in routes):
+                return STALE_ANSWER
+            if any(r.get("revision", 1) > revision and r.get("approved_plan") and canonical(r["approved_plan"]) != canonical(executed) for r in runs):
+                return STALE_ANSWER
+        return None
+
+    @staticmethod
+    def route_plan_mismatch(route, plan):
+        if not isinstance(route, dict) or not isinstance(plan, dict):
+            return None
+        expected = route.get("problems", route.get("operations", []))
+        if not isinstance(expected, list):
+            return None
+        actual = list(dict.fromkeys(step.get("problem") for step in (plan or {}).get("steps", []) if step.get("problem")))
+        if actual and not set(actual).issubset(expected):
+            return f"Plan uses {', '.join(actual)} but the corrected route is {', '.join(expected) or 'no calculation'}"
         return None

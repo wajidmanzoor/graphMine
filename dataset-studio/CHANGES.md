@@ -1,3 +1,80 @@
+# Correction state and capture display — 2026-12-04
+
+All source changes are confined to `dataset-studio/`. The regression fixture has
+three turns: a concept answer; a k-core calculation with expert revision 2 using
+`requested_k: 3`; and a saved-fact answer followed by expert revision 3 using
+`community-detection`.
+
+- All six one-click correction/revert actions close affected editors and reload
+  their saved state. Route corrections that apply to Plan save both targets
+  together. Stale editor submissions return HTTP 409 with the requested conflict
+  text and a Reload button; a changed linked Plan prevents either row from saving.
+- The grouped picker is the only Route problem chooser and appears only in Edit.
+  Source buttons appear only when their values differ from the current target or
+  draft. The approved-Plan action disappears once the effective Plan matches.
+- Corrected rows show Corrected. A subsequent explicit Needs fix review remains
+  possible, and Rejected takes precedence. Turn headers, list rows, facets and
+  counts share derived statuses; all Approved/Corrected yields Ready. The duplicate
+  feedback-derived Needs fix chip is gone.
+- Staleness compares effective Route/Plan problems and the plan that produced
+  each answer revision. Matching corrections stay fresh. Mismatches explain the
+  problem difference and offer Apply route problem to plan with parameter reset.
+  Old answers remain stale; matching executed revisions are fresh. Stale is a
+  separately counted warning and still gates export without a current override.
+- False Right analysis feedback renders as a negative No chip, true as Yes;
+  only null/missing values disappear. The recorded feedback boolean fields were
+  audited for falsy-value handling.
+- Original and expert answers prefer captured display text, then text/lead or
+  readable statements, with a fact-based fallback only when text is absent.
+  Facts deduplicate by content; aggregate chips show Groups, Largest sizes and
+  Vertices instead of raw returned-count strings.
+- Expected-answer hints use the shared problem resolver: a different problem
+  suggests a Route correction, the same problem/parameters links to Plan, and
+  unresolved or concept feedback shows its text without a route hint.
+- Feedback has ordered Rating, Right analysis, Tags, Note, Research note,
+  Expected answer and Correction labels, with subtle source labels. The bare
+  corrected-answer sentinel is suppressed.
+- Concept turns with no Plan show No calculation in this turn, omit backend and
+  calculation options, and retain only Route and Answer training rows.
+
+Validation: **93 Dataset Studio tests passed**. The three-turn fixture adds six
+backend tests and sixteen Firefox cases covering all nine requested behaviors,
+all six one-click actions, stale-tab replay, linked-Plan conflicts, migration and
+full-revert counters, and export eligibility. Existing regressions pass with
+assertions updated for the requested status, picker and feedback behavior.
+JavaScript syntax and diff checks passed. Light and dark screenshots were
+checked for the negative feedback chip and the readable revision/fact display.
+
+## Stored target versions and migration
+
+New journal states store `target_revision`, a monotonic integer equal to the
+row's append-only journal revision. Every write, including annotations and
+reviews, advances it. Effective rows derive it from journal history, so legacy
+states and full reverts cannot reset it; loading old rows requires no rewrite or
+new capture format. The older `target_version: 1` remains the target format marker.
+
+Editors pin `target_revision` when opened and send `expected_target_revision`
+with `expected_revision`. Both single and batch saves check it before writing.
+Older API clients may still use their pinned `expected_revision`; missing or
+stale versions are rejected. The exact target conflict is: “This row was changed
+after you opened the editor. Reload to see the latest.”
+
+`needs_fix_after_correction` distinguishes a subsequent explicit review from an
+earlier/automatic Needs fix label. A different correction clears the marker.
+Legacy corrected rows lack this distinction and display Corrected; a reviewer
+can set Needs fix again. `review_status` is derived and read-only. Explicitly
+reflagged corrections are excluded from export. Export annotations include the
+new version and review fields; immutable captures and model outputs are unchanged.
+
+## Needs GraphMine change
+
+Existing `feedback.saved` captures usually identify the source as `user`, which
+does not distinguish the form from `/rate`, `/analysis` or `/feedback`. Studio
+uses explicit source evidence and recognizable `/note` and `/correct` records;
+ambiguous records display “form / command”. Exact attribution for every item
+requires GraphMine to capture a form/command discriminator. No GraphMine or
+capture-format changes are included here.
+
 # Family-grouped correction picker — 2026-12-04
 
 Route and Plan corrections now use one keyboard-accessible popover. Suggested

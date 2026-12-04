@@ -18,10 +18,11 @@ Use the review bar and note on each turn. Training targets live in a collapsed
 output** once, with their review status. An expected output exists only after a
 human changes the target. Corrected rows show **Model output → corrected** with
 a side-by-side diff of changed fields and the editor's name. **Revert to model
-output** clears the correction. Needs fix rows without a correction show a
-warning and the available Edit / Use actions; rejected rows show only the model
-output. The list has Corrected chips and Corrected / Needs fix without correction
-/ Approved filters.
+output** clears the correction. Corrected rows show **Corrected**; a reviewer can
+explicitly choose **Needs fix** afterward to request another correction. Rejected
+rows retain their Rejected status. Turn and conversation statuses use the same
+rules as the list and facets: any Rejected wins, then any unresolved Needs fix;
+all Approved or Corrected means **Ready**; otherwise **Unreviewed**.
 Saved-fact answers and deterministic calculation choices have explicitly
 labelled targets derived from recorded evidence. They are not invented model
 calls. Concept answers say **No calculation in this turn**.
@@ -47,13 +48,18 @@ To repair a wrong answer:
    the revised answer below the original answer. Hashes are under an admin-only
    **Audit** toggle.
 3. On the Plan training row, choose **Use approved plan as expected output**.
-   One click validates and saves it as **Needs fix**, labelled **Corrected**.
+   One click validates and saves it as **Corrected**.
    **Use expected route from feedback** resolves problem IDs, titles and catalog
-   aliases, including `louvain` → `community-detection`; unresolved feedback has
-   a searchable problem picker. If an expert changes the calculation problem,
+   aliases, including `louvain` → `community-detection`. Open **Edit** to choose a
+   problem manually in the grouped picker. If an expert changes the calculation problem,
    the Route row also becomes Needs fix and offers **Use approved plan's problem
    as expected route**. These actions do not execute a calculation.
-4. Review the turn. A stale answer stays visible as evidence and cannot be
+4. Review the turn. Staleness is a warning, counted separately from errors. A
+   Route correction only makes its Plan stale when their effective problems
+   disagree. **Apply route problem to plan** repairs that mismatch using the same
+   parameter reset as the editor. An answer from an uncorrected execution stays
+   stale; an expert answer that ran the matching corrected plan is fresh.
+   A stale answer stays visible as evidence and cannot be
    approved without an explicit admin override. An override expires when its
    upstream correction changes.
 
@@ -61,7 +67,11 @@ To repair a wrong answer:
 reject that turn; `e` edits its target. Students do not see server paths or
 capture audit internals. Reviews and edits record their actor.
 
-Route and Plan editors share a problem button and searchable popover. **Suggested**
+Route and Plan editors share a problem button and searchable popover. Each Route
+editor has one grouped picker; non-editing rows show their current value and
+available source buttons. Source buttons disappear when their value matches the
+current target or draft. Every one-click save closes affected editors, including
+the Plan when applying a Route correction. **Suggested**
 uses feedback, an approved Expert revision, and a recorded non-top student choice
 when available. The model's original family opens first, with descriptions,
 guarantees and a **model’s choice** marker. Other families open with one click.
@@ -92,12 +102,22 @@ filters 1 / 2 / 3 cards; header counts count turns once. A non-top choice offers
 **Use chosen option as expected route** on the Route row. Missing fields say
 **not recorded**.
 
-The answer paragraph appears once. **Facts used** contains readable fact chips
+The answer paragraph appears once, preferring the captured display snapshot,
+then answer text/lead, then fact statements. Only missing text is reconstructed
+from facts. **Facts used** deduplicates content and contains readable fact chips
 and recorded tables/charts, with rational scores shown as decimals. Member IDs
 use names when an explicit mapping exists anywhere in the capture. Otherwise
 Studio shows a hidden-ID count and a separate reveal toggle. Saved-result
 answers with wrong-problem feedback carry **Answered from old result**, counted
 once per turn in the header.
+
+Feedback is labeled and ordered as Rating, Right analysis, Tags, Note, Research
+note, Expected answer and Correction. Right analysis displays **Yes** or a
+negative **No** chip; only missing values are omitted. Expected text suggests a
+Route change only when it confidently resolves to a different problem. The same
+problem or a named parameter links to the Plan; concept and unresolved feedback
+show their text alone. Source labels use recorded form/command evidence when
+available; older ambiguous captures say **form / command**.
 
 The review store keeps immutable `model_output` and nullable `expected_output`.
 Canonical JSON equality clears a copy back to `null`; only a different human
@@ -106,6 +126,23 @@ target is Corrected. Corrections record `edited_by`, `edited_at`, and
 Loading a dataset migrates its older review journal once, appending corrected
 and cleared counts to `target-migrations.jsonl` in that dataset's workspace.
 Capture messages are never rewritten by this migration.
+
+Each effective row also exposes `target_revision`, a monotonic integer from its
+append-only journal history. Editors capture it on opening (including the linked
+Plan), and submit `expected_target_revision` alongside `expected_revision`.
+Conflicts return HTTP 409: **This row was changed after you opened the editor.
+Reload to see the latest.** Reload opens the latest saved target. Batches check
+every version before writing any row. New journal states store the counter;
+older states derive it from existing history without a rewrite, including full
+reverts. Annotation/review writes also increment it. The existing
+`target_version: 1` is a format marker and is unchanged.
+
+`needs_fix_after_correction` records an explicit later Needs fix review. A new
+different correction clears it. Older corrected rows without this field are
+treated as Corrected; their former Needs fix labels did not distinguish an
+automatic label from a later review. Reviewers may reassert Needs fix. The
+read-only `review_status` exposes the derived status without changing the
+editable review enum.
 
 Studio never calls GraphMine or executes a plan. The retired `studio_engine`
 entry points reject replay requests for every dataset. Both applications use
@@ -361,8 +398,9 @@ GRAPHMINE_AGENT_DATA_ROOT=... ./run.sh --host 0.0.0.0 --tls-certfile graphmine.c
   format the model emits) as the stored target. Human plan views use workflow plan v1. **Edit output** changes only the target.
   An edit is checked against the contract GraphMine held the model to, so a
   plan naming an unknown problem or missing argument cannot be approved.
-- **Edits flow forward.** A step's input came from the steps before it, so
-  editing an earlier step holds back the later ones from training export.
+- **Edits flow forward.** Downstream rows are stale only when the correction
+  makes their effective input inconsistent. Matching Route/Plan problems and
+  revised answers from the matching corrected plan remain fresh.
   Review the stale inputs before an admin override, or revert the earlier edit.
 - **New questions appear** on your next request. Captures are append-only, so
   your reviews and edits are kept; the studio copies them into its workspace
@@ -504,7 +542,9 @@ move it back to restore it.
 | `manifest.json` | Base dataset, options, counts, warnings, and SHA-256 plus size of every file |
 
 Targets are `expected_output ?? model_output`, and only Approved or Corrected
-rows are eligible. Rejected and deleted rows are always excluded. Existing
+rows are eligible. Rejected, deleted and explicitly reflagged Needs fix rows are
+excluded. Stale warnings remain an export gate unless a current admin override
+applies. Existing
 schema, approval-revision, evidence and stale-context checks still apply.
 Corrected training rows also carry `rejected_output` with the original model
 output and correction attribution for preference training. The dialog and export

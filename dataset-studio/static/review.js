@@ -7,6 +7,13 @@ const canEditTargets = () => S.captureRole !== "reviewer";
 const canDeleteStep = e => isAdmin() || !e.capture;
 const planJson = plan => J.stringify(plan, null, 2);
 const outcomeLabel = value => ({ready: "Plan ready", options: "Calculations offered", "answer from saved facts": "Answer"}[value] || value.replace(/_/g, " "));
+const rowReview = row => row.recorded_review === "rejected" || row.review === "rejected" ? "rejected"
+  : row.corrected && !row.needs_fix_after_correction ? "corrected" : row.review || "unreviewed";
+const sameJson = (a, b) => {
+  const ordered = value => value && typeof value === "object" ? Array.isArray(value) ? value.map(ordered)
+    : Object.fromEntries(Object.keys(value).sort().map(key => [key, ordered(value[key])])) : value;
+  return J.stringify(ordered(a)) === J.stringify(ordered(b));
+};
 
 function planSummary(plan) {
   if (!plan) return "No runnable plan";
@@ -18,7 +25,6 @@ function reviewBadges(rows) {
   const labels = new Set();
   for (const e of rows) {
     for (const f of e.capture?.feedback || []) {
-      if (f.right_analysis === false) labels.add("Needs fix");
       const quality = f.answer_quality ?? f.rating;
       if (quality != null) labels.add(`Quality ${quality}/5`);
       for (const tag of f.failure_tags || []) labels.add(tag);
@@ -108,8 +114,13 @@ function fallbackAnswerView(answer) {
     return value;
   };
   const snapshot = answer.display_snapshot || answer;
-  const facts = (answer.facts || answer.sources || []).map(f => ({label: safe(f.label || f.title || f.id || "Fact"), value: safe(f.value ?? f.text ?? f.statement ?? "not recorded")}));
-  const text = safe(answer.lead || answer.text || snapshot.text || "Answer text not recorded.");
+  const seen = new Set(), selected = new Set(answer.fact_ids || (answer.citations || []).map(f => f.id));
+  const facts = (answer.facts || answer.sources || []).filter(f => !selected.size || selected.has(f.id)).filter(f => {
+    const key = J.stringify([f.label, f.title, f.value, f.text, f.statement].map(value => value ?? null));
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  }).map(f => ({label: safe(f.label || f.title || f.id || "Fact"), value: safe(f.value ?? f.text ?? f.statement ?? "not recorded")}));
+  const text = safe(snapshot.text || answer.text || answer.lead || "Answer text not recorded.");
   const displays = [snapshot.table, snapshot.chart, ...(snapshot.tables || []), ...(snapshot.charts || [])].filter(Boolean).map(safe);
   return {text, facts, displays, hidden_ids: [...hidden]};
 }
@@ -129,6 +140,54 @@ function captureChatHtml(c) { return captureCardHtml(c); }
 function correctionPatch(ed, value) {
   const e = S.byId.get(ed.id);
   return isPlan(e) ? {workflow_plan: value, status: ed.status, message: ed.message, edit_source: "manual"} : {expected_output: value, edit_source: "manual"};
+}
+
+function reviewTurnRows(row) {
+  return S.examples.filter(other => !other.deleted && (row.capture ? other.capture?.session_id === row.capture.session_id
+    && other.capture?.turn_id === row.capture.turn_id : other.group === row.group));
+}
+function conceptTurn(row) {
+  const rows = reviewTurnRows(row), route = rows.find(other => other.schema === "AnalyticsRoute") || row;
+  return !rows.some(isPlan) && (row.capture?.answer_source === "concept" || ["reply", "concept", "explanation", "explain"].includes(route.output?.intent));
+}
+function expectedHint(text, row, currentProblems = null) {
+  if (!row || conceptTurn(row)) return {kind: "text"};
+  const rows = reviewTurnRows(row), route = rows.find(other => other.schema === "AnalyticsRoute") || row;
+  const problems = currentProblems ?? route.output?.problems ?? route.output?.operations ?? [], plan = rows.find(isPlan);
+  const resolved = resolveProblem(text, true);
+  if (resolved.confidence >= .85 && !problems.includes(resolved.problem)) {
+    return {kind: "problem", problem: resolved.problem, title: S.problems.get(resolved.problem)?.name || resolved.problem};
+  }
+  const parameters = new Set(["k", ...problems.flatMap(id => Object.keys(S.problems.get(id)?.parameters || {}))]);
+  const assignment = String(text).match(/\b([a-z][a-z0-9_]*)\s*(?:=|:)\s*(?:-?\d|true|false)/i);
+  const words = String(text).toLowerCase().match(/[a-z][a-z0-9_]*/g) || [];
+  if ((assignment && parameters.has(assignment[1].toLowerCase())) || words.some(word => word.length > 1 && parameters.has(word)) || resolved.confidence >= .85) {
+    return {kind: "parameters", planId: plan?.id};
+  }
+  return {kind: "text"};
+}
+function feedbackEntries(items) {
+  const entries = [], seen = new Set();
+  for (const item of items || []) {
+    const command = String(item.command || "").replace(/^[/\\]/, "").toLowerCase();
+    const correction = command === "correct" || item.category === "correction";
+    const research = command === "note" || (item.category === "note" && item.source !== "form");
+    const source = item.source === "form" ? "form" : command || item.source === "command" || research
+      || item.what_went_wrong === "User supplied a corrected answer" ? "command" : "form / command";
+    const add = (label, value) => {
+      if (value === null || value === undefined || value === "" || Array.isArray(value) && !value.length) return;
+      const key = J.stringify([label, value, source]);
+      if (!seen.has(key)) { entries.push({label, value, source}); seen.add(key); }
+    };
+    add("Rating", item.answer_quality ?? item.rating);
+    add("Right analysis", item.right_analysis);
+    add("Tags", item.failure_tags);
+    const raw = item.what_went_wrong || item.text || item.message || "", [note, ...expected] = raw.split("|");
+    if (!/^User (?:rated this answer|supplied a corrected answer)/.test(note) && note.trim()) add(research ? "Research note" : "Note", note.trim());
+    add(correction ? "Correction" : "Expected answer", item.expected_behavior || item.expected || expected.join("|").trim());
+  }
+  const order = ["Rating", "Right analysis", "Tags", "Note", "Research note", "Expected answer", "Correction"];
+  return entries.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
 }
 
 // Both correction pickers and feedback resolution use this catalog vocabulary.
@@ -414,9 +473,11 @@ async function routePlanCorrection(ed, route) {
   const row = S.byId.get(ed.id), planRow = turnPlanRow(row), problem = (route.problems || route.operations || [])[0];
   if (!planRow?.workflow_plan?.steps?.length) throw new Error("No calculation in this turn");
   ed.relatedContracts ||= {};
+  ed.relatedVersions ||= {};
+  ed.relatedVersions[planRow.id] ||= targetVersions(planRow);
   const contract = ed.relatedContracts[planRow.id] ||= await api(`/api/editor?id=${encodeURIComponent(planRow.id)}`);
   const plan = J.parse(planJson(planRow.workflow_plan)), reset = resetPlanProblem(plan.steps[0], problem, contract);
-  return {id: planRow.id, plan, reset, contract};
+  return {id: planRow.id, plan, reset, contract, versions: ed.relatedVersions[planRow.id]};
 }
 function renderRoutePlanCorrection(draft) {
   const host = $("#route-plan-reset");
@@ -437,7 +498,7 @@ function correctionControlsHtml(e) {
   if (isPlan(e)) return `<div class="correction-meta"><label>Status<select id="correction-status">${["ready", "needs_information", "unsupported"].map(s => `<option ${ed.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label><label>Message<input id="correction-message" value="${esc(ed.message || "")}"></label></div><div id="structured-plan"></div>`;
   if (e.schema === "AnalyticsRoute") {
     const value = J.parse(ed.text);
-    return `<label>Problem and family ${problemPicker((value.problems || value.operations || [])[0], 'id="route-problem"')}</label><label class="check"><input type="checkbox" id="apply-route-plan" ${ed.applyRoutePlan ? "checked" : ""}> Apply the same problem to this turn’s plan when saving</label><div id="route-plan-reset"></div>`;
+    return `<div class="route-problem-controls"><label>Problem and family ${problemPicker((value.problems || value.operations || [])[0], 'id="route-problem"')}</label><div data-expected-actions="${esc(e.id)}">${expectedActionsHtml(e)}</div></div><label class="check"><input type="checkbox" id="apply-route-plan" ${ed.applyRoutePlan ? "checked" : ""}> Apply the same problem to this turn’s plan when saving</label><div id="route-plan-reset"></div>`;
   }
   return "";
 }

@@ -153,7 +153,7 @@ def test_chat_student_controls_and_expert_correction_editor(review_browser, revi
     store = review_web.app.store_for(review_web.key)
     wait.until(lambda _d: next(e for e in store.all_effective() if e["schema"] == "AnalyticsPlanNormalized")["output"]["plan"] == review_web.edited)
     plan = next(e for e in store.all_effective() if e["schema"] == "AnalyticsPlanNormalized")
-    assert plan["review"] == "needs_fix" and "corrected" in plan["labels"]
+    assert plan["review_status"] == "corrected" and "corrected" in plan["labels"]
     assert not driver.find_elements(By.ID, "output-editor")
     edit = driver.find_element(By.CSS_SELECTOR, f'[data-sact="edit"][data-for="{plan["id"]}"]')
     driver.execute_script("arguments[0].scrollIntoView({block:'center'})", edit); edit.click()

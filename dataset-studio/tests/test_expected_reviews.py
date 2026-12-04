@@ -104,7 +104,7 @@ def test_rejected_correction_stays_rejected_after_an_upstream_change(mine):
     plan = deepcopy(rows['plan']['workflow_plan'])
     plan['steps'][0]['parameters']['requested_k'] = 3
     update(store, rows['plan'], {'workflow_plan': plan, 'review': 'rejected'})
-    update(store, rows['route'], {'expected_output': {**rows['route']['model_output'], 'message': 'Revised route'}})
+    update(store, rows['route'], {'expected_output': {**rows['route']['model_output'], 'intent': 'reply', 'problems': [], 'message': 'Explain the concept without a calculation.'}})
     rejected = store.effective(rows['plan']['id'])
     assert rejected['stale'] and rejected['corrected']
     assert rejected['review'] == 'rejected'

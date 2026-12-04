@@ -719,8 +719,14 @@ body.login-page { display: grid; place-items: center; min-height: 100vh; padding
 .expected-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 10px 0; }
 .expected-actions .btn { white-space: normal; text-align: left; }
 .needs-correction .expected-actions .btn, .needs-correction [data-sact="edit"] { border-color: var(--attention); }
-.feedback-problem-picker { display: grid; gap: 6px; flex: 1 1 220px; }
-.feedback-problem-picker input { min-width: 0; width: 100%; }
+.route-problem-controls { display: grid; gap: 6px; }
+.route-problem-controls .expected-actions { margin-top: 0; }
+.route-plan-mismatch, .editor-conflict { border-left: 3px solid var(--attention); padding: 10px 12px; margin: 10px 0; background: var(--attention-soft); }
+.route-plan-mismatch p { margin: 0 0 8px; }
+.feedback-source { color: var(--text-muted); font-size: 11px; margin-left: 6px; }
+.feedback-negative, .stale-badge { color: var(--attention); background: var(--attention-soft); }
+.feedback-item .expected-hint { flex-basis: 100%; margin: 4px 0; color: var(--text-secondary); }
+.no-calculation { color: var(--text-secondary); }
 .output-diff { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
 .output-diff th, .output-diff td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; font-size: 12px; }
 .output-diff thead { color: var(--text-secondary); }

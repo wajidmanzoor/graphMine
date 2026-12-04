@@ -1506,6 +1506,7 @@ class Store(Reviews, PlanEdits):
             "labels": sorted(set(state.get("labels", [])) - {"corrected"} | ({"corrected"} if expected_output is not None else set())),
             "review": state.get("review", "unreviewed"),
             "recorded_review": state.get("review", "unreviewed"),
+            "needs_fix_after_correction": bool(state.get("needs_fix_after_correction")),
             "notes": state.get("notes", ""),
             "deleted": bool(state.get("deleted")),
             "changed": changed,
@@ -1515,6 +1516,9 @@ class Store(Reviews, PlanEdits):
             "created_by": state.get("created_by"),
             "created_at": state.get("created_at"),
             "revision": self._revisions.get(rid, 0),
+            # The append-only journal is authoritative, including full reverts
+            # and legacy rows that predate the stored target_revision field.
+            "target_revision": self._revisions.get(rid, 0),
             "review_proof": state.get("review_proof"),
             "stale_override": state.get("stale_override"),
             "source_authorship": state.get("source_authorship") or base.get("source_authorship"),
@@ -1531,11 +1535,12 @@ class Store(Reviews, PlanEdits):
                 ex["review"] = "needs_fix"
         approved_route = (ex.get("capture") or {}).get("approved_route")
         if ex["schema"] == "AnalyticsRoute" and approved_route:
-            original_route = model_output.get("problems", model_output.get("operations", [])) if isinstance(model_output, dict) else []
-            if set(approved_route) != set(original_route):
+            current_route = output.get("problems", output.get("operations", [])) if isinstance(output, dict) else []
+            if set(approved_route) != set(current_route):
                 ex["route_changed_by_expert"] = True
                 if expected_output is None and ex["review"] != "rejected":
                     ex["review"] = "needs_fix"
+        ex["review_status"] = self.review_status(ex)
         return self.add_plan_view(ex)
 
     def all_effective(self) -> list[dict]:
@@ -1632,7 +1637,7 @@ class Store(Reviews, PlanEdits):
                     add("error", "output", f"The agent rejects this answer: {problem}")
         stale = self.stale_reason(ex)
         if stale and not self.stale_overridden(ex):
-            add("error", "stale", stale)
+            add("warning", "stale", stale)
         if ex.get("integrity"):
             add("warning", "integrity", ex["integrity"])
         if ex.get("review") == "approved" and not self._review_current(ex):
@@ -1698,6 +1703,7 @@ class Store(Reviews, PlanEdits):
         old = self.effective(rid) if rid in self.base or rid in self.overlay else None
         if state is not None:
             state = {**state, "updated_at": utc_now(), "updated_by": by,
+                     "target_revision": self._revisions.get(rid, 0) + 1,
                      "created_at": (old or {}).get("created_at") or utc_now(),
                      "created_by": (old or {}).get("created_by") or (by if old is None else None)}
             current = self.effective(rid, state_override=state)
@@ -1720,8 +1726,8 @@ class Store(Reviews, PlanEdits):
 
     def _normalize_patch(self, rid: str, patch: dict) -> dict:
         ex = self.effective(rid)
-        if set(patch) & {"model_output", "edited_by", "edited_at"}:
-            raise ValueError("Model output and edit attribution are read-only")
+        if set(patch) & {"model_output", "edited_by", "edited_at", "target_revision", "needs_fix_after_correction", "review_status"}:
+            raise ValueError("Model output, edit attribution and derived review/version fields are read-only")
         if ex["schema"] in PLAN_SCHEMAS and any(k in patch for k in ("workflow_plan", "status", "message", "choices")):
             patch = {**patch, "output": self.correction_output(ex, patch)}
         # Bookkeeping is re-added on write; it must not keep an undone edit alive.
@@ -1785,8 +1791,9 @@ class Store(Reviews, PlanEdits):
                 state.pop("deleted", None)
         return self._prepare_review(rid, state, patch)
 
-    def update(self, rid: str, patch: dict, expected_revision=None) -> dict:
+    def update(self, rid: str, patch: dict, expected_revision=None, expected_target_revision=None) -> dict:
         with self.lock:
+            self._check_target_revision(rid, patch, expected_target_revision if expected_target_revision is not None else expected_revision)
             self._check_revisions([rid], {rid: expected_revision})
             if rid not in self.base and rid not in self.overlay:
                 raise KeyError(rid)
@@ -1804,6 +1811,8 @@ class Store(Reviews, PlanEdits):
         with self.lock:
             if len({item["id"] for item in patches}) != len(patches):
                 raise ValueError("Duplicate example in update batch")
+            for item in patches:
+                self._check_target_revision(item["id"], item.get("patch") or {}, item.get("expected_target_revision", item.get("expected_revision")))
             self._check_revisions([item["id"] for item in patches], {item["id"]: item.get("expected_revision") for item in patches})
             for item in patches:
                 if item["id"] not in self.base and item["id"] not in self.overlay:
@@ -2012,8 +2021,14 @@ class Store(Reviews, PlanEdits):
                     if (ex.get("capture") or {}).get("legacy_capture") and not include_legacy:
                         exclude(ex, "Legacy capture: excluded by default", "skipped_legacy")
                         continue
+                    if ex.get("needs_fix_after_correction"):
+                        exclude(ex, "Needs fix: reviewer requested another correction", "skipped_not_approved")
+                        continue
                     if ex["review"] != "approved" and not ex["corrected"]:
                         exclude(ex, "Needs fix: no expected output yet" if ex["review"] == "needs_fix" else "Unreviewed: no expected output", "skipped_not_approved")
+                        continue
+                    if ex.get("stale") and not self.stale_overridden(ex):
+                        exclude(ex, ex["stale"], "skipped_stale_review")
                         continue
                     errors = [i for i in ex["issues"] if i["level"] == "error"]
                     annotations.append({
@@ -2021,7 +2036,7 @@ class Store(Reviews, PlanEdits):
                         "schema": ex["schema"], "tags": ex["tags"], "auto_tags": ex["auto_tags"],
                         "manual_tags": ex["manual_tags"], "labels": ex["labels"], "review": ex["review"],
                         "notes": ex["notes"], "lineage": ex["lineage"],
-                        **{k: ex.get(k) for k in ("model_output", "expected_output", "edited_by", "edited_at", "edit_source", "revision", "review_proof", "created_by", "created_at", "updated_by", "updated_at", "source_authorship", "source_studio", "analytics")},
+                        **{k: ex.get(k) for k in ("model_output", "expected_output", "edited_by", "edited_at", "edit_source", "revision", "target_revision", "review_status", "needs_fix_after_correction", "review_proof", "created_by", "created_at", "updated_by", "updated_at", "source_authorship", "source_studio", "analytics")},
                     })
                     if ex["review"] == "approved" and not ex["corrected"] and not self._review_current(ex):
                         exclude(ex, "Approval is stale; review the current content", "skipped_stale_review")
@@ -2512,7 +2527,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(st.template(body.get("schema"), body.get("want") or "any",
                                               body.get("problem") or None, store, self._allowed()))
             if url.path == "/api/update":
-                return self._json(self._with_summaries(store, store.update(body["id"], body.get("patch") or {}, body.get("expected_revision"))))
+                return self._json(self._with_summaries(store, store.update(body["id"], body.get("patch") or {}, body.get("expected_revision"), body.get("expected_target_revision"))))
             if url.path == "/api/bulk":
                 return self._json(self._with_summaries(store, store.bulk(body["ids"], body.get("patch") or {}, body.get("expected_revisions"))))
             if url.path == "/api/import-analytics":
