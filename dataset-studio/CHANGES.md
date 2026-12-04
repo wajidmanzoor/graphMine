@@ -1,3 +1,31 @@
+# Family-grouped correction picker — 2026-12-04
+
+Route and Plan corrections now use one keyboard-accessible popover. Suggested
+problems come from feedback, approved Expert plans and recorded non-top choices.
+The model's original family is expanded first; other families show counts and
+expand on demand. Titles, IDs, descriptions, aliases and guarantee labels are
+searchable, with matching text highlighted in light and dark themes.
+
+Changing a problem resets literal parameters using the recorded variant, fills
+required defaults, omits optional defaults, and lists dropped parameters. Input
+and bindings remain unchanged and incompatible references are flagged. The
+Route checkbox uses the same reset and validates both targets before saving
+them together. Missing variants use saved catalog parameter metadata or an
+Advanced JSON message; the existing validation contract is unchanged.
+
+`resolveProblem(text)` returns the best ID or null; its scored form,
+`resolveProblem(text, true)`, includes confidence and up to three candidates.
+Ambiguous feedback shows alternatives. Studio's aliases cover Louvain/Leiden,
+maximal cliques and PageRank without a model call.
+
+Validation: **71 Dataset Studio tests passed**, including four new Firefox
+cases for grouping, suggestions, search, keyboard focus, reset/default behavior,
+atomic Route/Plan saving, catalog fallback and invalid references. JavaScript
+syntax and diff checks passed. A plan copied from the real editor was submitted
+unchanged to GraphMine's Expert API using an isolated triangle graph and the
+deployed native CPU runtime: it completed and returned the expected single
+three-vertex maximal clique. All source changes remain in `dataset-studio/`.
+
 # Dataset Studio review fixes — 2026-12-04
 
 All source changes in this release are under `dataset-studio/`. Studio reads

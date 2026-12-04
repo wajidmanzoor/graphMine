@@ -697,6 +697,7 @@ function renderStatus() {
 function current() { return S.byId.get(S.currentId); }
 
 function renderDetail() {
+  closeProblemPicker(false);
   const host = $("#detail");
   const e = current();
   if (!e && !S.examples.length) {
@@ -1648,7 +1649,7 @@ function startEdit(kind, id = S.currentId, extra = null) {
     if (S.mode === "conv") el.scrollIntoView({ block: "nearest" });
   }
 }
-function cancelEdit() { S.editing = null; renderDetail(); }
+function cancelEdit() { closeProblemPicker(false); S.editing = null; renderDetail(); }
 function syncDrafts() {
   const ed = S.editing;
   if (!ed) return;
@@ -1660,15 +1661,32 @@ function syncDrafts() {
 }
 
 const validateDraft = debounce(async (id, output, schema) => {
+  const ed = S.editing;
+  if (ed?.kind !== "output" || ed.id !== id) return;
+  const signature = value => J.stringify([correctionPatch(ed, value), Boolean(ed.applyRoutePlan)]);
+  const requested = signature(output);
   try {
-    const signature = J.stringify(correctionPatch(S.editing, output));
-    const { issues } = await api("/api/validate", { id, ...correctionPatch(S.editing, output), schema });
-    if (S.editing?.kind !== "output" || S.editing.id !== id) return;
-    if (signature !== J.stringify(correctionPatch(S.editing, J.parse(S.editing.text)))) return;
-    S.editing.issues = issues.filter(i => i.field !== "stale");
-    $("#editor-issues").innerHTML = issuesHtml(S.editing.issues.filter((i) => i.field !== "split" && i.field !== "context"));
+    const { issues } = await api("/api/validate", { id, ...correctionPatch(ed, output), schema });
+    let linkedPlan = null;
+    if (ed.applyRoutePlan && schema === "AnalyticsRoute") {
+      try {
+        linkedPlan = await routePlanCorrection(ed, output);
+        const checked = await api("/api/validate", {id: linkedPlan.id, workflow_plan: linkedPlan.plan});
+        issues.push(...checked.issues.filter(issue => issue.field !== "stale").map(issue => ({...issue, message: `Plan: ${issue.message}`})));
+      } catch (error) { issues.push({level: "error", field: "output", message: error.message}); }
+    }
+    if (S.editing !== ed || requested !== signature(J.parse(ed.text))) return;
+    ed.relatedPlan = linkedPlan;
+    ed.issues = issues.filter(i => i.field !== "stale");
+    renderRoutePlanCorrection(linkedPlan);
+    $("#editor-issues").innerHTML = issuesHtml(ed.issues.filter((i) => i.field !== "split" && i.field !== "context"));
+    markPlanReferenceIssues(ed.issues);
     updateEditorState();
-  } catch (err) { fail(err); }
+  } catch (err) {
+    if (S.editing !== ed) return;
+    ed.issues = [{level: "error", field: "output", message: err.message}];
+    $("#editor-issues").innerHTML = issuesHtml(ed.issues); updateEditorState();
+  }
 }, 350);
 
 function updateEditorState() {
@@ -1692,6 +1710,9 @@ function initOutputEditor() {
       const obj = J.parse(ta.value);
       S.editing.parseError = null;
       S.editing.issues = null;
+      if (document.activeElement === ta && isPlan(e) && S.editing.contract) renderStructuredPlan();
+      const picker = $("#route-problem");
+      if (picker) { picker.value = (obj?.problems || obj?.operations || [])[0] || ""; picker.innerHTML = pickerButtonLabel(picker.value); }
       validateDraft(e.id, obj, e.schema);
     } catch (err) {
       S.editing.parseError = err.message.replace(/^JSON\.parse: /, "");
@@ -1721,13 +1742,10 @@ async function saveOutput() {
   const before = S.byId.get(ed.id);
   const oldAsk = before?.schema === "RouteDecision" && before._phase === 0 && asksForInfo(before.output) ? derivedClarification(before.output) : null;
   if (ed.applyRoutePlan && before?.schema === "AnalyticsRoute") {
-    const problem = (obj.problems || obj.operations || [])[0];
-    const planRow = S.examples.find(e => e.capture?.turn_id === before.capture?.turn_id && e.capture?.session_id === before.capture?.session_id && isPlan(e));
-    if (planRow?.workflow_plan) {
-      const plan = J.parse(planJson(planRow.workflow_plan));
-      plan.steps[0].problem = problem;
+    if (ed.relatedPlan) {
       try {
-        const r = await api("/api/update-many", {patches: [{id: ed.id, patch: {output: obj}}, {id: planRow.id, patch: {workflow_plan: plan}}]});
+        const r = await api("/api/update-many", {patches: [{id: ed.id, patch: correctionPatch(ed, obj)},
+          {id: ed.relatedPlan.id, patch: {workflow_plan: ed.relatedPlan.plan, edit_source: "manual"}}]});
         r.examples.forEach(applyExample); applyIssues(r.issues); refreshAll();
       } catch (err) { fail(err); return; }
     } else return toast("No calculation in this turn", true);
@@ -2949,8 +2967,7 @@ function bind() {
     const pickedRoute = t.closest("[data-use-picked-route]");
     if (pickedRoute) {
       const row = S.byId.get(pickedRoute.dataset.usePickedRoute), text = pickedRoute.closest(".training-target").querySelector("[data-feedback-problem]").value;
-      const key = norm(text).replace(/[^\w]+/g, " ").trim();
-      const problem = [...S.problems.values()].find(p => p.id === text || (p.aliases || []).includes(key));
+      const resolved = resolveProblem(text, true), problem = resolved.confidence >= .85 && S.problems.get(resolved.problem);
       if (!problem) return toast("Choose a problem from the catalog.", true);
       try { await useExpectedTarget(row, expectedRouteTarget(row, [problem.id]), "feedback_route"); } catch (error) { fail(error); }
       return;

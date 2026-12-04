@@ -131,17 +131,313 @@ function correctionPatch(ed, value) {
   return isPlan(e) ? {workflow_plan: value, status: ed.status, message: ed.message, edit_source: "manual"} : {expected_output: value, edit_source: "manual"};
 }
 
+// Both correction pickers and feedback resolution use this catalog vocabulary.
+function problemKey(text) {
+  return String(text || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function problemFields(problem) {
+  return [problem.id, problem.name, ...(problem.aliases || []), problem.description].filter(Boolean);
+}
+function resolveProblem(text, details = false) {
+  const query = problemKey(text), ignored = new Set(["a", "an", "the", "to", "of", "in", "for", "please", "use", "run", "i", "want", "find", "show", "me", "instead", "and"]);
+  const stem = word => word.length > 4 ? word.replace(/s$/, "") : word;
+  const terms = query.split(" ").filter(word => word && !ignored.has(word)).map(stem);
+  const candidates = [];
+  if (query && terms.length) for (const problem of S.problems.values()) {
+    const names = [problem.id, problem.name, ...(problem.aliases || [])].filter(Boolean).map(problemKey);
+    let confidence = names.includes(query) ? 1 : names.some(name => name.length >= 3 && (` ${query} `).includes(` ${name} `)) ? .94 : 0;
+    if (!confidence) {
+      const named = new Set(names.join(" ").split(" ").map(stem));
+      const described = new Set(problemKey(problem.description).split(" ").map(stem));
+      confidence = terms.reduce((sum, word) => sum + (named.has(word) ? .74 : described.has(word) ? .46 : 0), 0) / terms.length;
+    }
+    if (confidence >= .3) candidates.push({problem: problem.id, confidence});
+  }
+  candidates.sort((a, b) => b.confidence - a.confidence || a.problem.localeCompare(b.problem));
+  const best = candidates[0], tied = best && candidates[1]?.confidence === best.confidence;
+  const result = {problem: best?.problem || null, confidence: best ? tied ? Math.min(.7, best.confidence) : best.confidence : 0,
+    candidates: candidates.slice(0, 3)};
+  // The simple form returns an ID; the scored form supports cautious suggestions.
+  return details ? result : result.problem;
+}
+function shortProblemTitle(id) {
+  const titles = {pagerank: "PageRank", "personalized-pagerank": "Personalized PageRank", "k-core": "K-core"};
+  return titles[id] || String(id || "Choose a problem").replaceAll("-", " ").replace(/^./, c => c.toUpperCase());
+}
+function problemGuarantee(problem) {
+  const names = {exact: "Exact", heuristic: "Heuristic", approximate: "Approximate", numerical: "Numerical", stochastic: "Stochastic"};
+  if (problem.quality === "parameter_dependent") {
+    const choices = problem.parameters?.solution_quality?.choices || [];
+    return choices.length ? choices.map(value => names[value] || value).join(" / ") : "Depends on parameters";
+  }
+  return names[problem.quality] || (problem.quality ? problem.quality.replaceAll("_", " ") : "Guarantee not recorded");
+}
+function originalProblem(row, stepIndex = null) {
+  if (stepIndex === null) return (row.model_output?.problems || row.model_output?.operations || [])[0];
+  const steps = row.original_workflow_plan?.steps || row.model_output?.plan?.steps || [];
+  let step;
+  try { step = J.parse(S.editing.text)?.steps?.[stepIndex]; } catch { /* use the original position */ }
+  return (steps.find(original => step?.id && original.id === step.id) || steps[stepIndex])?.problem;
+}
+function problemSuggestions(row, stepIndex = null) {
+  const cap = row.capture || {}, suggestions = new Map();
+  const add = (id, source, uncertain = false) => {
+    if (!S.problems.has(id)) return;
+    if (!suggestions.has(id)) suggestions.set(id, {id, sources: [], uncertain});
+    const value = suggestions.get(id);
+    if (!value.sources.includes(source)) value.sources.push(source);
+    value.uncertain &&= uncertain;
+  };
+  for (const expected of cap.expected_problems || []) {
+    const resolved = resolveProblem(expected.text, true);
+    if (expected.problem) add(expected.problem, "From feedback");
+    else if (resolved.confidence >= .85) add(resolved.problem, "From feedback");
+    else for (const candidate of resolved.candidates) add(candidate.problem, "From feedback", true);
+  }
+  const expert = cap.runs?.findLast(run => run.mode === "expert" && run.approved_plan)?.approved_plan;
+  const expertSteps = expert?.steps || [];
+  let stepId;
+  if (stepIndex !== null) try { stepId = J.parse(S.editing?.text)?.steps?.[stepIndex]?.id; } catch { /* use the recorded position */ }
+  const expertStep = expertSteps.find(step => stepId && step.id === stepId) || expertSteps[stepIndex];
+  const expertProblems = stepIndex === null ? expertSteps.map(step => step.problem) : [expertStep?.problem];
+  for (const id of expertProblems) add(id, "From expert revision");
+  for (const choice of cap.choice_reviews || []) if (choice.non_top) {
+    for (const id of choice.chosen?.problems || []) add(id, "Student’s chosen option");
+  }
+  return [...suggestions.values()];
+}
+function pickerButtonLabel(id) {
+  const family = S.problems.get(id)?.family;
+  return `<span>${esc(shortProblemTitle(id))}${family ? ` <span class="picker-family-label">· ${esc(family.replace(/^./, c => c.toUpperCase()))}</span>` : ""}</span><span class="picker-caret" aria-hidden="true">▾</span>`;
+}
 function problemPicker(value, attributes) {
-  return `<input class="problem-picker" list="correction-problems" value="${esc(value || "")}" ${attributes} placeholder="Search problems or families" aria-label="Problem">`;
+  return `<button type="button" class="problem-picker" data-problem-picker value="${esc(value || "")}" ${attributes} aria-haspopup="listbox" aria-expanded="false">${pickerButtonLabel(value)}</button>`;
+}
+function highlightProblemMatch(text, search) {
+  const words = problemKey(search).split(" ").filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!words.length) return esc(text);
+  const pattern = new RegExp(words.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+  let html = "", start = 0;
+  for (const match of String(text || "").matchAll(pattern)) {
+    html += esc(String(text).slice(start, match.index)) + `<mark>${esc(match[0])}</mark>`;
+    start = match.index + match[0].length;
+  }
+  return html + esc(String(text || "").slice(start));
+}
+function matchesProblemSearch(problem, query) {
+  const words = problemKey(query).split(" ").filter(Boolean), fields = problemKey(problemFields(problem).join(" ")).split(" ");
+  return words.every(word => fields.some(field => field.startsWith(word)));
+}
+
+let activeProblemPicker = null, problemPickerSequence = 0;
+function closeProblemPicker(restoreFocus = true) {
+  const picker = activeProblemPicker;
+  if (!picker) return;
+  activeProblemPicker = null;
+  picker.events.abort(); picker.popover.remove();
+  picker.trigger.setAttribute("aria-expanded", "false"); picker.trigger.removeAttribute("aria-controls");
+  if (restoreFocus && picker.trigger.isConnected) picker.trigger.focus({preventScroll: true});
+}
+function openProblemPicker(trigger) {
+  if (activeProblemPicker?.trigger === trigger) { closeProblemPicker(); return; }
+  closeProblemPicker(false);
+  const row = S.byId.get(S.editing?.id);
+  if (!row) return;
+  const stepIndex = trigger.hasAttribute("data-plan-problem") ? +trigger.dataset.planProblem : null;
+  const original = originalProblem(row, stepIndex), family = S.problems.get(original)?.family || S.problems.get(trigger.value)?.family;
+  const id = `problem-picker-${++problemPickerSequence}`, popover = document.createElement("div"), events = new AbortController();
+  popover.className = "problem-popover"; popover.setAttribute("role", "dialog"); popover.setAttribute("aria-label", "Choose a problem");
+  popover.innerHTML = `<div class="problem-search-bar"><label class="sr-only" for="${id}-search">Search problems</label><input id="${id}-search" type="search" class="problem-search" placeholder="Search titles, IDs, aliases or descriptions" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="${id}-list"><button type="button" class="problem-picker-close" aria-label="Close problem picker">×</button></div><p class="problem-picker-help">↑ ↓ to move · Enter to choose · Esc to close</p><div id="${id}-list" class="problem-picker-results" role="listbox" aria-label="Problems"></div><p class="problem-picker-status sr-only" role="status" aria-live="polite"></p>`;
+  document.body.append(popover);
+  const search = $(".problem-search", popover), list = $("[role=listbox]", popover);
+  const picker = activeProblemPicker = {trigger, popover, events, expanded: new Set(family ? [family] : []), active: -1};
+  trigger.setAttribute("aria-expanded", "true"); trigger.setAttribute("aria-controls", `${id}-list`);
+  const options = () => $$("[role=option]", list);
+  const activate = (index, scroll = true) => {
+    const rows = options(); picker.active = rows.length ? Math.max(0, Math.min(index, rows.length - 1)) : -1;
+    rows.forEach((option, position) => option.classList.toggle("active", position === picker.active));
+    if (picker.active < 0) search.removeAttribute("aria-activedescendant");
+    else {
+      search.setAttribute("aria-activedescendant", rows[picker.active].id);
+      if (scroll) rows[picker.active].scrollIntoView({block: "nearest"});
+    }
+  };
+  const position = () => {
+    if (!trigger.isConnected) return closeProblemPicker(false);
+    const rect = trigger.getBoundingClientRect(), width = Math.min(600, innerWidth - 24), below = innerHeight - rect.bottom - 16, above = rect.top - 16;
+    const down = below >= 300 || below >= above;
+    popover.style.width = `${width}px`;
+    popover.style.maxHeight = `${Math.min(620, Math.max(180, down ? below : above), innerHeight - 24)}px`;
+    popover.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
+    popover.style.top = `${Math.max(12, Math.min(down ? rect.bottom + 6 : rect.top - popover.offsetHeight - 6, innerHeight - popover.offsetHeight - 12))}px`;
+  };
+  const render = event => {
+    const scrollTop = event?.type === "input" ? 0 : list.scrollTop;
+    const query = search.value, groups = new Map(), suggestions = problemSuggestions(row, stepIndex);
+    for (const problem of S.problems.values()) {
+      const key = problem.family || "other";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(problem);
+    }
+    let number = 0;
+    const option = (problem, suggestion) => {
+      const aliases = (problem.aliases || []).filter(alias => query && matchesProblemSearch({id: alias}, query)).slice(0, 2);
+      return `<button type="button" role="option" tabindex="-1" id="${id}-option-${number++}" data-problem-id="${esc(problem.id)}" aria-selected="${problem.id === trigger.value}" class="problem-option"><span class="problem-option-title">${highlightProblemMatch(problem.name || shortProblemTitle(problem.id), query)}${problem.id === original ? '<span class="model-choice">model’s choice</span>' : ""}</span><span class="problem-option-meta"><code>${highlightProblemMatch(problem.id, query)}</code><span class="problem-guarantee">${esc(problemGuarantee(problem))}</span></span><span class="problem-description" title="${esc(problem.description || "Description not recorded")}">${highlightProblemMatch(problem.description || "Description not recorded", query)}</span>${aliases.length ? `<span class="problem-aliases">${aliases.map(alias => highlightProblemMatch(alias, query)).join(" · ")}</span>` : ""}${suggestion ? `<span class="problem-suggestion-source">${esc(suggestion.sources.join(" · "))}${suggestion.uncertain ? " · Possible match" : ""}</span>` : ""}</button>`;
+    };
+    const suggested = suggestions.filter(value => matchesProblemSearch(S.problems.get(value.id), query));
+    let html = suggested.length ? `<section class="problem-group suggested" role="group" aria-labelledby="${id}-suggested"><h4 id="${id}-suggested">Suggested</h4>${suggested.map(value => option(S.problems.get(value.id), value)).join("")}</section>` : "";
+    const ordered = [...groups].sort(([a], [b]) => a === family ? -1 : b === family ? 1 : (S.families.get(a)?.title || a).localeCompare(S.families.get(b)?.title || b));
+    let otherHeading = false;
+    for (const [key, problems] of ordered) {
+      const matches = problems.filter(problem => matchesProblemSearch(problem, query)).sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+      if (!matches.length) continue;
+      if (key !== family && !otherHeading) { html += '<h4 class="other-problem-families">Other families</h4>'; otherHeading = true; }
+      const expanded = Boolean(query.trim()) || picker.expanded.has(key), groupId = `${id}-family-${key}`;
+      html += `<section class="problem-group" role="group" data-picker-family="${esc(key)}" aria-labelledby="${esc(groupId)}"><button type="button" id="${esc(groupId)}" class="problem-group-toggle" data-toggle-family="${esc(key)}" aria-expanded="${expanded}"><span>${key === family ? '<span class="current-problem-family">This turn’s family</span>' : ""}${esc(S.families.get(key)?.title || key)}</span><span>${matches.length}<span aria-hidden="true"> ${expanded ? "▾" : "▸"}</span></span></button>${expanded ? matches.map(problem => option(problem)).join("") : ""}</section>`;
+    }
+    list.innerHTML = html || '<p class="problem-no-match">No matching problems.</p>';
+    $(".problem-picker-status", popover).textContent = `${number} available options`;
+    activate(0, false);
+    position();
+    list.scrollTop = scrollTop;
+  };
+  const choose = option => {
+    if (!option) return;
+    const value = option.dataset.problemId, selector = trigger.id ? `#${CSS.escape(trigger.id)}` : `[data-plan-problem="${stepIndex}"]`;
+    closeProblemPicker(false);
+    trigger.value = value; trigger.innerHTML = pickerButtonLabel(value);
+    trigger.dispatchEvent(new Event("change", {bubbles: true}));
+    $(selector)?.focus({preventScroll: true});
+  };
+  search.addEventListener("input", render, {signal: events.signal});
+  popover.addEventListener("click", event => {
+    const selected = event.target.closest("[role=option]"), toggle = event.target.closest("[data-toggle-family]");
+    if (selected) choose(selected);
+    else if (toggle) { const key = toggle.dataset.toggleFamily; picker.expanded.has(key) ? picker.expanded.delete(key) : picker.expanded.add(key); render(); search.focus(); }
+    else if (event.target.closest(".problem-picker-close")) closeProblemPicker();
+  }, {signal: events.signal});
+  popover.addEventListener("keydown", event => {
+    event.stopPropagation();
+    if (event.key === "Escape") { event.preventDefault(); closeProblemPicker(); }
+    else if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); activate(picker.active + (event.key === "ArrowDown" ? 1 : -1)); search.focus(); }
+    else if (event.key === "Enter" && !event.target.closest("button:not([role=option])")) { event.preventDefault(); choose(options()[picker.active]); }
+    else if (event.target !== search && event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); search.value += event.key; search.focus(); render(); }
+  }, {signal: events.signal});
+  document.addEventListener("pointerdown", event => { if (!popover.contains(event.target) && !trigger.contains(event.target)) closeProblemPicker(false); }, {capture: true, signal: events.signal});
+  document.addEventListener("focusin", event => { if (!popover.contains(event.target) && event.target !== trigger) closeProblemPicker(false); }, {signal: events.signal});
+  window.addEventListener("resize", position, {signal: events.signal});
+  document.addEventListener("scroll", event => { if (!popover.contains(event.target)) position(); }, {capture: true, signal: events.signal});
+  render(); search.focus();
+}
+function initProblemPickerButtons(host) {
+  $$("[data-problem-picker]", host).forEach(button => {
+    button.onclick = () => openProblemPicker(button);
+    button.onkeydown = event => {
+      if (["ArrowDown", "ArrowUp"].includes(event.key) || (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey)) {
+        event.preventDefault(); event.stopPropagation(); openProblemPicker(button);
+        if (event.key.length === 1 && activeProblemPicker) {
+          const search = $(".problem-search", activeProblemPicker.popover); search.value = event.key; search.dispatchEvent(new Event("input"));
+        }
+      }
+    };
+  });
+}
+
+function parameterSpec(raw) {
+  const spec = {...(raw.json_schema || raw.anyOf?.find(value => value.type !== "null") || raw)};
+  if (!spec.type && raw.kind) spec.type = raw.kind === "vertex_id" ? ["integer", "string"] : raw.kind;
+  if (raw.choices?.length) spec.enum = raw.choices;
+  for (const key of ["default", "minimum", "maximum"]) if (Object.hasOwn(raw, key)) spec[key] = raw[key];
+  return spec;
+}
+function problemParameterFields(problem, contract) {
+  const variant = contract?.plan_schema?.properties?.steps?.items?.oneOf?.find(value => value.properties?.problem?.const === problem);
+  const card = contract?.cards?.find(value => value.id === problem);
+  const catalog = S.problems.get(problem)?.parameters;
+  const raw = variant?.properties?.parameters?.properties ?? catalog;
+  const required = new Set(variant?.properties?.parameters?.required || []), specs = {};
+  for (const [name, value] of Object.entries(raw || {})) {
+    specs[name] = parameterSpec(value);
+    const annotation = variant ? card?.parameters?.[name] : value;
+    if (annotation?.required) required.add(name);
+    if (!Object.hasOwn(specs[name], "default") && annotation && Object.hasOwn(annotation, "default")) specs[name].default = annotation.default;
+  }
+  return {variant, specs, required, source: variant ? "contract" : catalog && typeof catalog === "object" ? "catalog" : "missing"};
+}
+function resetPlanProblem(step, problem, contract) {
+  if (step.problem === problem) return null;
+  const fields = problemParameterFields(problem, contract), previous = step.parameters || {}, parameters = {};
+  for (const name of fields.required) if (Object.hasOwn(fields.specs[name] || {}, "default") && !Object.hasOwn(step.bindings || {}, name)) {
+    parameters[name] = J.parse(J.stringify(fields.specs[name].default));
+  }
+  step.problem = problem;
+  step.parameters = parameters;
+  return {problem, dropped: Object.keys(previous).filter(name => !Object.hasOwn(parameters, name)), source: fields.source};
+}
+function parameterResetHtml(reset) {
+  if (!reset) return "";
+  return `<p class="parameter-reset-note" role="status">Parameters reset for ${esc(shortProblemTitle(reset.problem))}${reset.dropped.length ? ` (${reset.dropped.length} dropped: ${esc(reset.dropped.join(", "))})` : ""}.</p>`;
+}
+function referenceOutsideContract(reference, schema) {
+  if (!reference || !schema) return false;
+  const variants = schema.oneOf || schema.anyOf || [schema];
+  const field = Object.hasOwn(reference, "input") ? "input" : "port";
+  const alternatives = variants.filter(value => value.properties?.[field]);
+  if (!alternatives.length) return false;
+  return alternatives.every(value => {
+    const spec = value.properties[field], allowed = spec.enum || (Object.hasOwn(spec, "const") ? [spec.const] : null);
+    return allowed && !allowed.includes(reference[field]);
+  });
+}
+function planReferencesHtml(step, fields, index) {
+  const input = fields.variant?.properties?.input, bindings = fields.variant?.properties?.bindings;
+  const invalidInput = referenceOutsideContract(step.input, input);
+  const invalidBindings = Object.entries(step.bindings || {}).some(([name, reference]) =>
+    (bindings?.additionalProperties === false && !Object.hasOwn(bindings.properties || {}, name)) || referenceOutsideContract(reference, bindings?.properties?.[name]));
+  return `<div class="plan-references">${[["input", "Input", step.input, invalidInput], ["bindings", "Bindings", step.bindings || {}, invalidBindings]].map(([field, label, value, invalid]) =>
+    `<div class="plan-reference${invalid ? " reference-invalid" : ""}" data-reference-step="${index}" data-reference-field="${field}"><b>${label}</b><code>${esc(J.stringify(value))}</code><span class="reference-warning" ${invalid ? "" : "hidden"}>Review this field; validation explains the mismatch. Edit in Advanced JSON.</span></div>`).join("")}</div>`;
+}
+function markPlanReferenceIssues(issues) {
+  for (const issue of issues || []) {
+    if (issue.level !== "error") continue;
+    const match = issue.message.match(/plan\/steps\/(\d+)\/(input|bindings)(?:\W|$)/);
+    if (!match) continue;
+    const field = $(`[data-reference-step="${match[1]}"][data-reference-field="${match[2]}"]`);
+    if (field) { field.classList.add("reference-invalid"); $(".reference-warning", field).hidden = false; }
+  }
+}
+function turnPlanRow(row) {
+  return S.examples.find(plan => isPlan(plan) && !plan.deleted && (row.capture ?
+    plan.capture?.turn_id === row.capture.turn_id && plan.capture?.session_id === row.capture.session_id : plan.group === row.group));
+}
+async function routePlanCorrection(ed, route) {
+  const row = S.byId.get(ed.id), planRow = turnPlanRow(row), problem = (route.problems || route.operations || [])[0];
+  if (!planRow?.workflow_plan?.steps?.length) throw new Error("No calculation in this turn");
+  ed.relatedContracts ||= {};
+  const contract = ed.relatedContracts[planRow.id] ||= await api(`/api/editor?id=${encodeURIComponent(planRow.id)}`);
+  const plan = J.parse(planJson(planRow.workflow_plan)), reset = resetPlanProblem(plan.steps[0], problem, contract);
+  return {id: planRow.id, plan, reset, contract};
+}
+function renderRoutePlanCorrection(draft) {
+  const host = $("#route-plan-reset");
+  if (!host) return;
+  if (!draft) { host.innerHTML = ""; return; }
+  const fields = problemParameterFields(draft.plan.steps[0].problem, draft.contract);
+  host.innerHTML = parameterResetHtml(draft.reset) + parameterSourceHtml(fields) + planReferencesHtml(draft.plan.steps[0], fields, 0);
+}
+
+function parameterSourceHtml(fields) {
+  if (fields.source === "catalog") return '<p class="parameter-source">Parameter fields from the saved catalog. The recorded contract still determines whether the plan is valid.</p>';
+  if (fields.source === "missing") return '<p class="parameter-missing">Parameters for this problem aren’t in the recorded contract. Edit in Advanced JSON.</p>';
+  return "";
 }
 
 function correctionControlsHtml(e) {
   const ed = S.editing;
-  const choices = `<datalist id="correction-problems">${[...S.problems.values()].map(p => `<option value="${esc(p.id)}">${esc(p.family || "")} · ${esc(p.name || p.id)}</option>`).join("")}</datalist>`;
-  if (isPlan(e)) return `${choices}<div class="correction-meta"><label>Status<select id="correction-status">${["ready", "needs_information", "unsupported"].map(s => `<option ${ed.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label><label>Message<input id="correction-message" value="${esc(ed.message || "")}"></label></div><div id="structured-plan"></div>`;
+  if (isPlan(e)) return `<div class="correction-meta"><label>Status<select id="correction-status">${["ready", "needs_information", "unsupported"].map(s => `<option ${ed.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></label><label>Message<input id="correction-message" value="${esc(ed.message || "")}"></label></div><div id="structured-plan"></div>`;
   if (e.schema === "AnalyticsRoute") {
     const value = J.parse(ed.text);
-    return `${choices}<label>Problem and family ${problemPicker((value.problems || value.operations || [])[0], 'id="route-problem"')}</label><label class="check"><input type="checkbox" id="apply-route-plan"> Apply the same problem to this turn’s plan when saving</label>`;
+    return `<label>Problem and family ${problemPicker((value.problems || value.operations || [])[0], 'id="route-problem"')}</label><label class="check"><input type="checkbox" id="apply-route-plan" ${ed.applyRoutePlan ? "checked" : ""}> Apply the same problem to this turn’s plan when saving</label><div id="route-plan-reset"></div>`;
   }
   return "";
 }
@@ -151,22 +447,26 @@ function renderStructuredPlan() {
   if (!host || !ed) return;
   let plan;
   try { plan = J.parse(ed.text); } catch { host.textContent = "Fix the JSON in Advanced to use the structured editor."; return; }
-  const variants = ed.contract?.plan_schema?.properties?.steps?.items?.oneOf || [];
+  if (plan !== null && (!plan || !Array.isArray(plan.steps))) { host.textContent = "Fix the workflow plan in Advanced JSON to use the structured editor."; return; }
   host.innerHTML = (plan?.steps || []).map((step, index) => {
-    const variant = variants.find(v => v.properties.problem?.const === step.problem);
-    const specs = variant?.properties?.parameters?.properties || {};
+    if (!step || typeof step !== "object") return '<p class="attention">This step needs a workflow object. Edit in Advanced JSON.</p>';
+    const fields = problemParameterFields(step.problem, ed.contract), specs = fields.specs;
+    const reset = ed.parameterResets?.[index];
     return `<fieldset data-plan-step="${index}"><legend>${esc(step.id)} · ${esc(S.problems.get(step.problem)?.family || "")}</legend>${problemPicker(step.problem, `data-plan-problem="${index}"`)}
-      ${Object.entries(specs).map(([name, raw]) => {
-        const spec = {...(raw.anyOf?.find(s => s.type !== "null") || raw), ...(Object.hasOwn(raw, "default") ? {default: raw.default} : {})};
-        const present = Object.hasOwn(step.parameters, name), value = step.parameters[name];
+      ${reset?.problem === step.problem ? parameterResetHtml(reset) : ""}
+      ${parameterSourceHtml(fields)}
+      ${Object.entries(specs).map(([name, spec]) => {
+        const present = Object.hasOwn(step.parameters || {}, name), value = step.parameters?.[name];
         const attrs = `data-plan-param="${esc(name)}" data-index="${index}" data-kind="${esc(Array.isArray(spec.type) ? "json" : spec.type)}"`;
-        const omitted = `<option value="" disabled ${!present ? "selected" : ""}>Omitted${spec.default === undefined ? "" : ` (default: ${esc(J.stringify(spec.default))})`}</option>`;
+        const omitted = `<option value="" disabled ${!present ? "selected" : ""}>${fields.required.has(name) ? "Required" : "Omitted"}${spec.default === undefined ? "" : ` (default: ${esc(J.stringify(spec.default))})`}</option>`;
         const input = spec.enum ? `<select ${attrs}>${omitted}${spec.enum.map(v => `<option value="${esc(J.stringify(v))}" ${J.stringify(v) === J.stringify(value) ? "selected" : ""}>${esc(String(v))}</option>`).join("")}</select>`
           : spec.type === "boolean" ? `<select ${attrs}>${omitted}<option value="true" ${value === true ? "selected" : ""}>true</option><option value="false" ${value === false ? "selected" : ""}>false</option></select>`
           : `<input ${attrs} type="${["integer", "number"].includes(spec.type) ? "number" : "text"}" ${spec.minimum != null ? `min="${spec.minimum}"` : ""} ${spec.maximum != null ? `max="${spec.maximum}"` : ""} step="${spec.type === "integer" ? "1" : "any"}" value="${esc(present ? typeof value === "object" ? J.stringify(value) : value : "")}" placeholder="${esc(spec.default === undefined ? "omitted" : `default: ${spec.default}`)}">`;
-        return `<label class="parameter-field"><span>${esc(name)} <small>${esc(spec.type || "value")}${spec.minimum != null ? ` ≥ ${spec.minimum}` : ""}${spec.maximum != null ? ` ≤ ${spec.maximum}` : ""}</small></span>${input}<button type="button" class="link-btn" data-omit-param="${esc(name)}" data-index="${index}">Omit</button></label>`;
-      }).join("")}${Object.keys(specs).length ? "" : '<p class="muted">No editable literal parameters in this recorded contract.</p>'}</fieldset>`;
+        return `<label class="parameter-field"><span>${esc(name)} <small>${esc(spec.type || "value")}${fields.required.has(name) ? " · required" : ""}${spec.minimum != null ? ` ≥ ${spec.minimum}` : ""}${spec.maximum != null ? ` ≤ ${spec.maximum}` : ""}</small></span>${input}<button type="button" class="link-btn" data-omit-param="${esc(name)}" data-index="${index}">Omit</button></label>`;
+      }).join("")}${fields.source !== "missing" && !Object.keys(specs).length ? '<p class="muted">This problem has no literal parameters.</p>' : ""}${planReferencesHtml(step, fields, index)}</fieldset>`;
   }).join("") || '<p class="muted">No runnable plan. Set status and message separately.</p>';
+  initProblemPickerButtons(host);
+  markPlanReferenceIssues(ed.issues);
 }
 
 async function initCorrectionEditor(e) {
@@ -186,11 +486,8 @@ async function initCorrectionEditor(e) {
       const target = event.target, plan = J.parse(ta.value);
       if (target.hasAttribute("data-plan-problem")) {
         const step = plan.steps[+target.dataset.planProblem];
-        step.problem = target.value;
-        const variant = ed.contract?.plan_schema?.properties?.steps?.items?.oneOf?.find(v => v.properties.problem?.const === step.problem);
-        const allowed = variant?.properties?.parameters?.properties || {};
-        for (const key of Object.keys(step.parameters)) if (!Object.hasOwn(allowed, key)) delete step.parameters[key];
-        for (const key of Object.keys(step.bindings)) if (!Object.hasOwn(allowed, key)) delete step.bindings[key];
+        ed.parameterResets ||= {};
+        ed.parameterResets[+target.dataset.planProblem] = resetPlanProblem(step, target.value, ed.contract);
       } else if (target.hasAttribute("data-plan-param")) {
         const step = plan.steps[+target.dataset.index], key = target.dataset.planParam;
         try { step.parameters[key] = target.tagName === "SELECT" || target.dataset.kind !== "string" ? J.parse(target.value) : target.value; delete step.bindings[key]; }
@@ -205,12 +502,13 @@ async function initCorrectionEditor(e) {
       ta.value = planJson(plan); changed(); renderStructuredPlan();
     };
   } else {
+    initProblemPickerButtons($("#route-problem").parentElement);
     $("#route-problem").onchange = event => {
       const value = J.parse(ta.value), key = Object.hasOwn(value, "operations") ? "operations" : "problems";
       value[key] = [event.target.value];
       ta.value = planJson(value); changed();
     };
-    $("#apply-route-plan").onchange = event => { ed.applyRoutePlan = event.target.checked; };
+    $("#apply-route-plan").onchange = event => { ed.applyRoutePlan = event.target.checked; changed(); };
   }
 }
 

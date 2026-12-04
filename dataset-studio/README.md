@@ -61,6 +61,29 @@ To repair a wrong answer:
 reject that turn; `e` edits its target. Students do not see server paths or
 capture audit internals. Reviews and edits record their actor.
 
+Route and Plan editors share a problem button and searchable popover. **Suggested**
+uses feedback, an approved Expert revision, and a recorded non-top student choice
+when available. The model's original family opens first, with descriptions,
+guarantees and a **model’s choice** marker. Other families open with one click.
+Search covers titles, IDs, aliases and descriptions across all families; type to
+search, use ↑/↓ and Enter to choose, or Esc to close without cancelling the edit.
+
+Changing a Plan's problem resets its literal parameters from the recorded contract:
+required defaults are filled, optional parameters stay omitted with default hints,
+and a note lists dropped parameters. Input and bindings stay intact; incompatible
+references are flagged for repair in Advanced JSON. The Route checkbox applies
+the same reset to its turn's first Plan step, validates both targets, and saves
+them together. When a recorded variant is missing, fields come from the saved
+catalog if available; otherwise a message points to Advanced JSON and parameters
+remain empty. The existing `/api/validate` contract remains authoritative, so
+catalog fallback does not make an unsupported plan valid.
+
+The shared Studio helper `resolveProblem(text)` returns an ID or `null`.
+`resolveProblem(text, true)` returns `{problem, confidence, candidates}` for
+suggestions: scores below 0.85 show up to three possible matches. The local
+alias vocabulary includes Louvain/Leiden, maximal cliques and PageRank; no model
+or GraphMine request is needed for resolution.
+
 The calculation options appear in recorded rank order with human problem
 titles, match/score and parameters when available. Studio highlights the chosen
 rank, non-top choices, parameter changes, and turns with no choice. Extra

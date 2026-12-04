@@ -165,6 +165,14 @@ class Schemas:
 # --------------------------------------------------------------------------
 
 
+PROBLEM_ALIASES = {
+    "louvain": "community-detection", "leiden": "community-detection",
+    "maximal clique": "maximal-cliques", "maximal cliques": "maximal-cliques",
+    "maximum clique": "maximum-clique", "page rank": "pagerank", "pagerank": "pagerank",
+    "betweenness": "betweenness-centrality",
+}
+
+
 class Catalog:
     def __init__(self, repo: Path):
         self.topics: dict[str, dict] = {}
@@ -204,6 +212,14 @@ class Catalog:
                     "topic_id": op.get("topic_id"),
                     "backends": backends,
                 }
+        # Read the repository's saved catalog, never the running GraphMine API.
+        # Typed parameter metadata is useful when an old capture omitted a card.
+        snapshot = repo / "catalog/site_runtime_snapshot.json"
+        if snapshot.is_file():
+            for info in json.loads(snapshot.read_text()).get("catalog", {}).get("problems", []):
+                problem = self.problems.setdefault(info["id"], {"id": info["id"], "backends": []})
+                problem.update({key: deepcopy(info[key]) for key in ("description", "quality", "parameters") if key in info})
+                problem.update(name=info.get("title", info["id"]), family=info.get("family"))
         families_path, problems_path = repo / "catalog/family.json", repo / "catalog/problems.json"
         if families_path.is_file() and problems_path.is_file():
             self.families = {key: {"id": key, **value} for key, value in json.loads(families_path.read_text()).items()}
@@ -212,7 +228,8 @@ class Catalog:
             for family, entries in json.loads(problems_path.read_text()).items():
                 for identifier, info in entries.items():
                     problem = self.problems.setdefault(identifier, {"id": identifier, "backends": []})
-                    problem.update(name=info["title"], family=family, topic_id=info.get("topic"), aliases=info.get("aliases", []))
+                    problem.update(name=info["title"], family=family, topic_id=info.get("topic"), aliases=info.get("aliases", []),
+                                   description=info.get("description", problem.get("description", "")))
                     topic_id = info.get("topic")
                     if topic_id:
                         description = topics.get(topic_id, {})
@@ -227,6 +244,9 @@ class Catalog:
         for identifier, problem in self.problems.items():
             for name in [identifier, problem.get("name", ""), *problem.get("aliases", [])]:
                 self.aliases[self._problem_key(name)].add(identifier)
+        for alias, identifier in PROBLEM_ALIASES.items():
+            if identifier in self.problems:
+                self.aliases[self._problem_key(alias)].add(identifier)
         algorithms = repo / "catalog/algo.json"
         if algorithms.is_file():
             for identifier, backends in json.loads(algorithms.read_text()).items():
