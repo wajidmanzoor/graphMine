@@ -1507,7 +1507,7 @@ class Store(Reviews, PlanEdits):
         stale = self.stale_reason(ex)
         if stale:
             ex["stale"] = stale
-            if not self.stale_overridden(ex):
+            if ex["review"] != "rejected" and not self.stale_overridden(ex):
                 ex["review"] = "needs_fix"
         approved_route = (ex.get("capture") or {}).get("approved_route")
         if ex["schema"] == "AnalyticsRoute" and approved_route:

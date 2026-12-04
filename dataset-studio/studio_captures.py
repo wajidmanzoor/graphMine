@@ -30,6 +30,8 @@ from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from studio_capture_review import display_names
+
 PREFIX = "graphmine-captures__"
 FORMAT = "graphmine-studio-captures-v1"
 STAGE_SCHEMAS = {"route": "AnalyticsRoute", "plan": "AnalyticsPlan", "answer": "AnalyticsAnswer"}
@@ -38,7 +40,7 @@ ADAPTERS = {"route": "planner", "plan": "planner", "answer": "analyst"}
 STAGE_ORDER = ("route", "plan", "answer")
 FEEDBACK_FIELDS = ("id", "category", "rating", "right_analysis", "answer_quality", "failure_tags",
                    "what_went_wrong", "expected_behavior", "source", "created_at")
-REVIEW_VERSION = 6
+REVIEW_VERSION = 7
 
 
 def feedback_values(items):
@@ -263,20 +265,28 @@ def _materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, ow
     merged, skipped, observed = dict(known), 0, set()
     for log in logs:
         records = _read_jsonl(log)
+        result_names = {}
         # Older result captures kept only a hash of the file's byte order.
         # Bounded legacy exchanges use the canonical result hash instead.
         for record in records:
             data = record.get("data") or {}
-            if record.get("kind") == "result.saved" and not data.get("result_sha256") and data.get("path"):
+            if record.get("kind") == "result.saved" and data.get("path"):
                 path = (accounts.account_dir(account_id) / data["path"]).resolve()
                 try:
                     if path.is_relative_to(accounts.account_dir(account_id).resolve()) and path.stat().st_size <= 4 * 1024 * 1024:
-                        data["result_sha256"] = _digest(json.loads(path.read_text()))
+                        raw = path.read_bytes()
+                        if data.get("sha256") and hashlib.sha256(raw).hexdigest() != data["sha256"]:
+                            continue
+                        saved_result = json.loads(raw)
+                        result_names.update(display_names(saved_result))
+                        if not data.get("result_sha256"):
+                            data["result_sha256"] = _digest(saved_result)
                 except (OSError, ValueError):
                     pass
         deleted = any(r.get("kind") == "session.deleted" for r in records)
         title = next((((r.get("data") or {}).get("title")) for r in records if r.get("kind") == "session.deleted"), None)
         for turn_id, turn in _turns(records).items():
+            turn["display_names"] = {**result_names, **turn["display_names"]}
             calls = review_calls(turn_id, turn)
             for call in calls:
                 data = call["data"]

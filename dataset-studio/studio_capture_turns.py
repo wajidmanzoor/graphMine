@@ -72,7 +72,7 @@ def normalized_records(records):
             key = data.get("planning_turn_id") or (workflow_turns.get((workflow, data.get("revision") or 1)) if workflow else None)
             recovery = "workflow_id" if key else "event_order"
             if kind == "feedback.saved":
-                key = answered or current
+                key = key or answered or current
             else:
                 key = key or current
             if not key and kind == "model.call":
@@ -204,6 +204,9 @@ def turns(records):
         # revisions appear below it, never as a replacement for it.
         value["answer"] = next(iter(value["answers"]), None)
         source = value["answer"] or {}
+        if (source and not source.get("answer_source") and source.get("mode") != "expert"
+                and value["plan_evidence"].get("source") == "saved_facts"):
+            source["answer_source"] = "saved_facts"
         saved = workflows.get((source.get("workflow_id"), source.get("source_revision") or value["plan_evidence"].get("source_revision") or source.get("revision", 1)))
         if not saved and value["runs"]:
             run = value["runs"][0]

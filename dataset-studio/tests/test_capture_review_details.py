@@ -1,5 +1,6 @@
 """Studio derives readable reviews only from existing recorded evidence."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 
@@ -93,6 +94,68 @@ def test_legacy_turns_recover_by_event_order_and_workflow_without_changing_sourc
     assert len(turns[0]['feedback']) == 1 and not turns[1]['feedback']
     assert turns[0]['legacy_capture'] and 'workflow_id' in turns[0]['turn_recovery']
     assert records == before
+
+
+def test_legacy_feedback_prefers_its_recorded_workflow_over_the_latest_answer():
+    records = [
+        {'kind': 'workflow.chat', 'data': {'role': 'user', 'message': 'First question'}},
+        {'kind': 'workflow.saved', 'data': {'id': 'w1'}},
+        {'kind': 'workflow.answer', 'workflow_id': 'w1', 'data': {'text': 'First answer'}},
+        {'kind': 'workflow.chat', 'data': {'role': 'user', 'message': 'Second question'}},
+        {'kind': 'workflow.saved', 'data': {'id': 'w2'}},
+        {'kind': 'workflow.answer', 'workflow_id': 'w2', 'data': {'text': 'Second answer'}},
+        {'kind': 'feedback.saved', 'workflow_id': 'w1', 'data': {'what_went_wrong': 'First answer was wrong'}},
+        {'kind': 'feedback.saved', 'data': {'what_went_wrong': 'Second answer was wrong'}},
+    ]
+    before = deepcopy(records)
+    first, second = _turns(records).values()
+    assert [f['what_went_wrong'] for f in first['feedback']] == ['First answer was wrong']
+    assert [f['what_went_wrong'] for f in second['feedback']] == ['Second answer was wrong']
+    assert records == before
+
+
+def test_saved_result_source_can_be_recorded_on_the_plan_only(mine, graphmine):
+    from test_graphmine_captures import ask, call, CARDS
+    from graphmine_agent.analytics_planning import route_schema
+    app, key = mine
+    _, capture = graphmine
+    ask(capture, 's_ana', 'saved-plan-only', 'Find the communities')
+    call(capture, 's_ana', 'saved-plan-only', 'route', ROUTE, route_schema(CARDS))
+    plan = {'version': 1, 'device': 'cpu', 'steps': [{'id': 'step_1', 'problem': 'k-core',
+            'input': {'input': 'main'}, 'parameters': {'requested_k': 2}, 'bindings': {}}]}
+    capture.record('s_ana', 'workflow.plan', {'source': 'saved_facts', 'plan': plan}, turn_id='saved-plan-only')
+    capture.record('s_ana', 'workflow.answer', {'text': 'The saved core has 4 people.'}, turn_id='saved-plan-only')
+    capture.record('s_ana', 'feedback.saved', {'failure_tags': ['wrong_problem']}, turn_id='saved-plan-only')
+    app.sync_captures({'id': 'acct_ana', 'username': 'ana'})
+    rows = [r for r in app.store_for(key).all_effective() if r['capture']['turn_id'] == 'saved-plan-only']
+    assert rows and all(r['capture']['answer_source'] == 'saved_facts' for r in rows)
+    assert all(r['capture']['answered_from_old_result'] for r in rows)
+
+
+def test_names_in_captured_result_files_are_loaded_only_from_the_owners_folder(mine, graphmine):
+    app, key = mine
+    accounts, capture = graphmine
+    owner = accounts.account_dir('acct_ana')
+    result = owner / 'results' / 'names.json'
+    result.parent.mkdir(parents=True)
+    result.write_text(json.dumps({'rows': [{'id': 'neo4j:1', 'properties': {'name': 'Dana'}}]}))
+    other = accounts.account_dir('acct_ben') / 'result-names.json'
+    other.write_text(json.dumps({'rows': [{'id': 'neo4j:2', 'name': 'Private other user'}]}))
+    for path in ('results/names.json', '../acct_ben/result-names.json'):
+        source = owner / path
+        capture.record('s_ana', 'result.saved', {'path': path, 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()},
+                       turn_id='t1', workflow_id='w1')
+    capture.record('s_ana', 'workflow.answer', {'text': 'A group of two people.', 'facts': [
+        {'id': 'members', 'label': 'Members', 'value': ['neo4j:1', 'neo4j:2']}]}, turn_id='t1')
+    sources = {p: p.read_bytes() for p in accounts.captures.rglob('*') if p.is_file()}
+    app.sync_captures({'id': 'acct_ana', 'username': 'ana'})
+    row = by_stage(app.store_for(key))['answer']
+    assert row['capture']['display_names']['neo4j:1'] == 'Dana'
+    assert 'neo4j:2' not in row['capture']['display_names']
+    fact = row['capture']['answer_view']['facts'][0]
+    assert fact['value'] == 'Dana, 1 members (IDs hidden)'
+    assert fact['hidden_ids'] == ['neo4j:2']
+    assert all(p.read_bytes() == content for p, content in sources.items())
 
 
 def test_legacy_export_defaults_to_excluded_and_has_explicit_opt_in(mine):

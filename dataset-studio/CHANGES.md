@@ -12,6 +12,7 @@ calculations, change capture formats, or change student/supervisor access.
   source and timestamp are recorded. Revert clears the correction. Needs fix
   without correction has a warning and repair actions; rejected rows show the
   original output. Corrected chips and review facets distinguish these states.
+  A later upstream change cannot replace an explicit Rejected status.
 - Exports use expected output when present, otherwise model output, and admit
   only Approved or Corrected rows. Existing schema/evidence/staleness checks
   still apply. `excluded.jsonl` explains omissions; corrected rows retain the
@@ -39,12 +40,16 @@ on the second load. Per-dataset `target-migrations.jsonl` records actual runs.
   displays. Rational scores become decimals. Explicit ID/name mappings from
   captured answers/results/displays replace Neo4j IDs; unknown IDs stay behind
   a reveal toggle with a member count.
+  The reader also checks bounded captured result files within the same account,
+  verifies their recorded hash, and never follows a path into another account.
 - Feedback expected values resolve IDs, human titles and catalog aliases,
   including louvain → community-detection. Resolved routes have a one-click
   correction; unresolved values have a searchable problem picker.
 - An expert revision that changes the problem flags the Route row and offers
   the approved problem as its expected route. Saved-result answers with a
   wrong-problem signal receive Answered from old result and a header count.
+  Saved-result provenance can come from the recorded plan when the answer
+  omitted it; a later expert answer is not relabelled as a saved result.
 
 The current and recovered wajid dataset contains **3 turns with only one option,
 0 recorded non-top choices, and 2 answers from an old result**. The browser
@@ -90,10 +95,12 @@ For the nine active account folders, deterministic reader recovery associated
 current legacy turns already had explicit IDs, so their recovered-turn count is
 **0**. Old-format rows still carry the legacy badge even when their IDs exist.
 `capture-state.json` reports these counts separately from archive recovery.
+Late legacy feedback uses its recorded workflow identity before falling back
+to the most recent answered turn.
 
 ## Validation
 
-The complete Dataset Studio suite passed: **61 tests**, including real Firefox
+The complete Dataset Studio suite passed: **65 tests**, including real Firefox
 cases. JavaScript syntax checks and `git diff --check` passed as well.
 
 Backend tests cover canonical targets, idempotent migration, edit attribution,

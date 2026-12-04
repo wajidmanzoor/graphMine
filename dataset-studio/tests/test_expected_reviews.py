@@ -96,3 +96,17 @@ def test_catalog_resolves_problem_ids_titles_and_algorithm_aliases():
                            ('maximal cliques', 'maximal-cliques'), ('Divide a network into communities', 'community-detection')]:
         assert catalog.resolve_problem(text)['id'] == expected
     assert catalog.resolve_problem('an unknown calculation') is None
+
+
+def test_rejected_correction_stays_rejected_after_an_upstream_change(mine):
+    store = mine[0].store_for(mine[1])
+    rows = by_stage(store)
+    plan = deepcopy(rows['plan']['workflow_plan'])
+    plan['steps'][0]['parameters']['requested_k'] = 3
+    update(store, rows['plan'], {'workflow_plan': plan, 'review': 'rejected'})
+    update(store, rows['route'], {'expected_output': {**rows['route']['model_output'], 'message': 'Revised route'}})
+    rejected = store.effective(rows['plan']['id'])
+    assert rejected['stale'] and rejected['corrected']
+    assert rejected['review'] == 'rejected'
+    result = store.export('rejected-stale', expected_revisions=revisions(store))
+    assert next(e for e in result['excluded'] if e['id'] == rejected['id'])['reason'] == 'Rejected'
