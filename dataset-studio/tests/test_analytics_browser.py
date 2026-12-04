@@ -90,7 +90,7 @@ def test_import_review_export_and_exact_identifiers(browser, web, bundle, tmp_pa
     driver.execute_script("openExport()")
     name = driver.find_element(By.ID, "export-name"); name.clear(); name.send_keys(f"browser-{width}")
     driver.find_element(By.ID, "export-submit").click()
-    wait.until(lambda d: "Exported." in d.find_element(By.ID, "export-result").text)
+    wait.until(lambda d: "Exported: 0 corrected · 1 approved · 0 excluded." in d.find_element(By.ID, "export-result").text)
     exported = web.store.home(web.store.current) / f"exports/browser-{width}"
     assert (exported / "sft/workflow/train.jsonl").is_file()
     assert json.loads((exported / "annotations.jsonl").read_text())["review_proof"]["by"] == "alice"

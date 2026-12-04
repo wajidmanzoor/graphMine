@@ -306,7 +306,7 @@ const FEEDBACK_ORDER = ["correction", "wrong analysis", "low quality", "failure 
 const FEEDBACK_LABEL = { correction: "Correction", rating: "Answer quality", feedback: "Feedback", note: "Note" };
 const FAILURE_TAGS = ["misunderstood_question", "wrong_problem", "wrong_parameters", "bad_explanation", "query_or_graph_wrong", "too_slow", "other"];
 const failureTags = e => [...new Set((e.capture?.feedback || []).flatMap(f => f.failure_tags || []))];
-const skippedTop = e => (e.capture?.calculation_choices || []).some(c => c.chosen && c.chose_top_ranked === false);
+const skippedTop = e => e.capture?.chose_non_top ?? (e.capture?.calculation_choices || []).some(c => c.chosen && c.chose_top_ranked === false);
 const feedbackPriority = e => Math.min(...feedbackValues(e.capture?.feedback).map(v => FEEDBACK_ORDER.indexOf(v)));
 const FACETS = [
   { key: "adapter", label: "Model", get: (e) => [e.adapter], fmt: (v) => (v === "planner" ? "Planner" : v === "analyst" ? "Analyst" : v) },
@@ -334,14 +334,17 @@ FACETS.push(
   {key: "expert_revision", label: "Has expert revision", get: e => e.capture?.has_expert_revision ? ["yes"] : []},
   {key: "failure_tag", label: "Failure tag", get: failureTags, order: FAILURE_TAGS, fmt: v => v.replace(/_/g, " ")},
   {key: "right_analysis", label: "Right analysis?", get: e => (e.capture?.feedback || []).some(f => f.right_analysis === false) ? ["no"] : [], fmt: () => "No"},
-  {key: "calculation_choice", label: "Calculation choice", get: e => skippedTop(e) ? ["user skipped top card"] : []},
+  {key: "calculation_choice", label: "Calculation choice", get: e => [...(skippedTop(e) ? ["Chose non-top option"] : []), ...(e.capture?.options_shown?.includes(1) ? ["Only one option shown"] : [])]},
+  {key: "options_shown", label: "Options shown", get: e => (e.capture?.options_shown || []).map(String), order: ["1", "2", "3"]},
+  {key: "correction", label: "Correction", get: e => [...(e.corrected ? ["Corrected"] : e.review === "needs_fix" ? ["Needs fix without correction"] : []), ...(e.review === "approved" ? ["Approved"] : [])], order: ["Corrected", "Needs fix without correction", "Approved"]},
+  {key: "capture_quality", label: "Capture", get: e => [...(e.capture?.legacy_capture ? ["Legacy capture"] : []), ...(e.capture?.answered_from_old_result ? ["Answered from old result"] : [])]},
 );
 const FACET_BY_KEY = Object.fromEntries(FACETS.map((f) => [f.key, f]));
 const FIELD_ALIASES = {
   op: "problem", problem: "problem", topic: "topic", family: "family", impl: "backend", backend: "backend", implementation: "backend",
   stage: "schema", schema: "schema", split: "split", model: "adapter", adapter: "adapter", review: "review",
   label: "labels", labels: "labels", status: "outcome", outcome: "outcome", lineage: "lineage", source: "lineage",
-  expert_revision: "expert_revision", feedback: "feedback", failure_tag: "failure_tag", right_analysis: "right_analysis", calculation_choice: "calculation_choice", kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
+  expert_revision: "expert_revision", feedback: "feedback", failure_tag: "failure_tag", right_analysis: "right_analysis", calculation_choice: "calculation_choice", options_shown: "options_shown", correction: "correction", capture_quality: "capture_quality", kind: "kind", variant: "variant", has: "has", id: "id", progress: "progress",
 };
 
 function parseQuery(q) {
@@ -681,6 +684,7 @@ function renderStatus() {
   const counts = Object.fromEntries(FAILURE_TAGS.map(tag => [tag, turns.filter(cap => cap.feedback?.some(f => f.failure_tags?.includes(tag))).length]));
   const untagged = turns.filter(cap => cap.feedback?.length && !cap.feedback.some(f => f.failure_tags?.length)).length;
   if (turns.length) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="failure-counts">Turns by failure tag: ${FAILURE_TAGS.map(tag => `${esc(tag)}: ${counts[tag]}`).join(" · ")} · ${untagged} with feedback but no tags (legacy or untagged)</span>`);
+  if (turns.length) $("#status-strip").insertAdjacentHTML("beforeend", `<span class="capture-counts">${captureCountsHtml(ex)}</span>`);
   const pill = $("#changes-count");
   pill.hidden = !changes;
   pill.textContent = changes;
@@ -826,6 +830,7 @@ function conversationHtml(e) {
   const ed = S.editing?.id === e.id ? S.editing : null;
   const editingPrompts = ed?.kind === "prompts";
   const editingOutput = ed?.kind === "output";
+  if (e.capture && !editingPrompts) return `<h2>${esc(e.capture.question || primaryQ(e))}</h2>${issuesHtml(e.issues)}${rowFeedbackHtml(e)}${e.schema === "AnalyticsAnswer" ? capturedAnswerHtml(e.capture.answer, e.capture.answer_view) : ""}${trainingTargetHtml(e, (e.capture.turn_index || 1) - 1)}${tagCardHtml(e)}`;
   const conv = S.convs.get(convKeyOf(e));
   const siblings = conv ? conv.live : [];
   const sibHtml = siblings.length > 1 ? `<div class="siblings"><span class="muted">${S.mode === "conv" ? "Steps in this conversation:" : "Same conversation:"}</span>${siblings
@@ -843,7 +848,7 @@ function conversationHtml(e) {
   if (editingOutput) {
     outputBody = outputEditorHtml();
   } else {
-    outputBody = isPlan(e) ? planDisplayHtml(e) : S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.output)}</div>` : `<pre class="json-pretty">${highlightJson(e.output)}</pre>`;
+    outputBody = e.corrected && e.review !== "rejected" ? `<p class="correction-credit">Corrected by ${esc(e.edited_by || "reviewer not recorded")}</p>${outputDiffHtml(e.model_output, e.expected_output)}<button class="btn small" data-revert-target="${esc(e.id)}">Revert to model output</button>` : S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(e.model_output)}</div>` : `<pre class="json-pretty">${highlightJson(e.model_output)}</pre>`;
   }
 
   return `
@@ -857,7 +862,7 @@ function conversationHtml(e) {
           <div class="bubble-head">User · final message<span class="spacer"></span>${editingPrompts ? "" : '<button class="link-btn" data-act="edit-prompts">Edit (q)</button>'}</div>
           ${promptBody}</div></div>
         <div class="turn"><div class="avatar assistant">Q</div><div class="bubble target">
-          <div class="bubble-head"><span class="target-tag">TRAINING TARGET</span> Expected output · ${esc(e.schema || "")}
+          <div class="bubble-head"><span class="target-tag">TRAINING TARGET</span> ${e.corrected && e.review !== "rejected" ? "Model output → corrected" : "Model output"} · ${esc(e.schema || "")} ${reviewBadge(e.review)}
             <span class="spacer"></span>
             ${editingOutput ? "" : `<span class="seg"><button data-omode="tree" class="${S.outputMode === "tree" ? "on" : ""}">Tree</button><button data-omode="pretty" class="${S.outputMode === "pretty" ? "on" : ""}">JSON</button></span>
             <button class="link-btn" data-act="copy-output">${isPlan(e) ? "Copy plan" : "copy"}</button><button class="btn small" data-act="edit-output">Edit (e)</button>`}</div>
@@ -881,25 +886,42 @@ function feedbackValues(items) {
   }
   return [...values];
 }
-function feedbackHtml(items) {
+function feedbackHtml(items, resolved = []) {
   if (!items?.length) return '<li class="muted">No student feedback recorded.</li>';
   const analysis = items.findLast(f => f.right_analysis != null)?.right_analysis;
   const quality = items.findLast(f => (f.answer_quality ?? f.rating) != null);
   const score = quality?.answer_quality ?? quality?.rating;
   const tags = [...new Set(items.flatMap(f => f.failure_tags || []))];
   const notes = [...new Set(items.filter(f => f.what_went_wrong && !/^User rated this answer/.test(f.what_went_wrong)).map(f => f.what_went_wrong))];
-  const expected = [...new Set(items.map(f => f.expected_behavior).filter(Boolean))];
+  const expected = resolved.length ? resolved : [...new Set(items.map(f => f.expected_behavior || f.expected).filter(Boolean))].map(text => ({text}));
   return `<li class="feedback-item">${analysis == null ? "" : `<span>Right analysis: <b>${analysis ? "Yes" : "No"}</b></span>`}
     ${score == null ? "" : `<span class="quality-stars" aria-label="Quality ${score} of 5">${"★".repeat(score)}${"☆".repeat(5 - score)}</span>`}
     ${tags.map(tag => `<span class="chip attention">${esc(tag)}</span>`).join("")}</li>
-    ${notes.map(note => `<li>${esc(note)}</li>`).join("")}${expected.map(value => `<li class="expected"><b>Expected:</b> ${esc(value)}</li>`).join("")}`;
+    ${notes.map(note => `<li>${esc(note)}</li>`).join("")}${expected.map(value => `<li class="expected"><b>Expected:</b> ${esc(value.text)}${value.problem ? ` → ${esc(value.title)} (${esc(value.problem)})` : ' <span class="muted">· choose a problem in the Route row</span>'}</li>`).join("")}`;
 }
 function choiceHtml(cap) {
-  return (cap?.calculation_choices || []).map(c => `<p class="capture-choice">${c.chosen ? `Student picked card ${esc(c.chosen.rank)} of ${c.shown.length}${c.chose_top_ranked === false ? " · skipped the top card" : ""}` : `${c.shown.length} calculation cards shown`}${c.edited_parameters ? " · parameters edited" : ""}</p>`).join("");
+  const choices = cap?.choice_reviews || cap?.calculation_choices || [];
+  if (!choices.length) return '<p class="muted">Calculation options not recorded.</p>';
+  const expert = cap.runs?.findLast(run => run.mode === "expert" && run.revision > 1);
+  const card = (option, chosen) => {
+    const problems = option.problems || (option.problem ? [option.problem] : []);
+    const title = option.title || problems.map(p => S.problems.get(p)?.name || p).join(" → ") || "Calculation not recorded";
+    const score = option.match ?? option.score ?? option.score_if_available;
+    return `<div class="shown-option${chosen ? " chosen-option" : ""}"><b>${option.rank == null ? "Rank not recorded" : `Option ${esc(option.rank)}`}${chosen ? " · Chosen" : ""}</b><span>${esc(title)}</span><small>${score == null ? "Match/score not recorded" : `Match/score: ${esc(readableValue(score))}`}</small><small>${option.parameters == null ? "Parameters not recorded" : esc(readableValue(option.parameters))}</small></div>`;
+  };
+  return choices.map(c => {
+    const shown = c.shown || [], nonTop = c.non_top ?? c.chose_top_ranked === false;
+    const chosenText = c.chosen ? `Student chose option ${c.chosen.rank ?? "(rank not recorded)"} of ${shown.length || "(count not recorded)"}${nonTop ? " (not the top pick)" : ""}` : `No option chosen${expert ? `, replaced by expert plan (revision ${expert.revision})` : ""}`;
+    const considered = c.also_considered || [];
+    return `<div class="capture-choice"><p><b>${esc(chosenText)}</b>${shown.length === 1 ? ' · Only one option was shown' : ''}${c.edited_parameters ? ' · <span class="attention">parameters edited</span>' : ''}</p>
+      <div class="shown-options">${shown.map(o => card(o, !!c.chosen && (o.card_id && o.card_id === c.chosen.card_id || o.rank != null && o.rank === c.chosen.rank))).join("")}</div>
+      ${c.edited_parameters ? c.parameters_before != null && c.parameters_after != null ? outputDiffHtml(c.parameters_before, c.parameters_after, "Shown parameters", "Chosen parameters") : '<p class="muted">Parameter changes not recorded.</p>' : ''}
+      ${considered.length ? `<details class="also-considered"><summary>Also considered (${considered.length})</summary><div class="shown-options">${considered.map(o => card(o, false)).join("")}</div></details>` : ''}</div>`;
+  }).join("");
 }
 function rowFeedbackHtml(e) {
   if (!e.capture || (S.mode === "conv" && !S.rowView)) return "";
-  return `<div class="capture-review"><ul class="feedback-list">${feedbackHtml(e.capture.feedback)}</ul>${choiceHtml(e.capture)}</div>`;
+  return `<div class="capture-review"><ul class="feedback-list">${feedbackHtml(e.capture.feedback, e.capture.expected_problems)}</ul>${choiceHtml(e.capture)}</div>`;
 }
 // What the person asked, saw and said in GraphMine; the steps below are the model's part.
 function turnReview(rows) {
@@ -910,6 +932,18 @@ function readableValue(value) {
   if (Array.isArray(value)) return value.map(readableValue).join(", ");
   if (typeof value === "object") return Object.entries(value).map(([key, val]) => `${key.replaceAll("_", " ")}: ${readableValue(val)}`).join("; ");
   return String(value);
+}
+function outputDiffHtml(before, after, beforeLabel = "Model output", afterLabel = "Expected output") {
+  const changed = [];
+  const canonical = value => value && typeof value === "object" ? Array.isArray(value) ? value.map(canonical) : Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
+  const walk = (a, b, path) => {
+    if (J.stringify(canonical(a)) === J.stringify(canonical(b))) return;
+    if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) {
+      for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[key], b[key], path ? `${path}.${key}` : key);
+    } else changed.push([path || "Output", a, b]);
+  };
+  walk(before, after, "");
+  return changed.length ? `<table class="output-diff"><thead><tr><th>Changed field</th><th>${esc(beforeLabel)}</th><th>${esc(afterLabel)}</th></tr></thead><tbody>${changed.map(([field, a, b]) => `<tr><th>${esc(field.replaceAll("_", " "))}</th><td>${esc(readableValue(a))}</td><td><mark>${esc(readableValue(b))}</mark></td></tr>`).join("")}</tbody></table>` : '<p class="muted">No changed fields.</p>';
 }
 function readablePlan(plan, graph = "graph") {
   return (plan?.steps || []).map(step => `${step.problem} on ${graph}${Object.entries(step.parameters || {}).map(([key, value]) => `, ${key} = ${readableValue(value)}`).join("")}`).join("; ") || "No calculation in this turn";
@@ -928,29 +962,40 @@ function changedPlanHtml(before, after) {
   }
   return changes.length ? `<table class="changed-plan"><thead><tr><th>Changed field</th><th>Original plan</th><th>Expert plan</th></tr></thead><tbody>${changes.map(([field, a, b]) => `<tr><th>${esc(field)}</th><td>${esc(readableValue(a))}</td><td><mark>${esc(readableValue(b))}</mark></td></tr>`).join("")}</tbody></table>` : '<p class="muted">The plan fields are unchanged.</p>';
 }
-function capturedAnswerHtml(answer) {
+function capturedAnswerHtml(answer, view = answer?.review_view) {
   if (!answer) return '<p class="muted">No answer recorded yet.</p>';
-  const text = answer.display_snapshot?.text || answer.text || [answer.lead, ...(answer.facts || []).map(f => f.text || f.statement)].filter(Boolean).join(" ");
+  view ||= fallbackAnswerView(answer);
+  const text = view?.text || answer.lead || answer.text || answer.display_snapshot?.text || "Answer text not recorded.";
   const node = (tag, attrs = {}, value) => { const el = document.createElement(tag); for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val); if (value != null) el.textContent = value; return el; };
   const rendered = window.GraphMineMarkdown ? window.GraphMineMarkdown(text, node).outerHTML : `<p>${esc(text)}</p>`;
-  const selected = new Set(answer.fact_ids || answer.citations?.map(f => f.id) || []);
-  const facts = (answer.facts?.length ? answer.facts : answer.sources || []).filter(f => !selected.size || selected.has(f.id));
-  const display = answer.display_snapshot || answer;
-  return `<div class="answer-text">${rendered}</div><div class="fact-chips" aria-label="Cited facts">${facts.map(f => `<span class="chip fact-chip" title="${esc(f.text || f.statement)}">${esc(f.text || f.statement || f.title || "Recorded fact")}${f.value == null ? "" : ` · ${esc(readableValue(f.value))}`}</span>`).join("")}</div>${[display.table, display.chart, ...(display.tables || []), ...(display.charts || [])].map(displaySpecHtml).join("")}`;
+  const facts = view?.facts || [];
+  return `<div class="answer-text">${rendered}</div>${facts.length || view?.displays?.length || view?.hidden_ids?.length ? `<details class="facts-used"><summary>Facts used${facts.length ? ` (${facts.length})` : ""}</summary><div class="fact-chips" aria-label="Cited facts">${facts.map(f => `<span class="chip fact-chip">${esc(f.label)}: ${esc(readableValue(f.value))}</span>`).join("")}</div>${(view?.displays || []).map(displaySpecHtml).join("")}${view?.hidden_ids?.length ? `<details class="hidden-identifiers"><summary>Reveal ${view.hidden_ids.length} hidden member IDs</summary><pre>${esc(view.hidden_ids.join("\n"))}</pre></details>` : ""}</details>` : ""}`;
 }
 function captureDetailsOpen(key) { return S.captureDetails?.[key] ? "open" : ""; }
-function trainingTargetHtml(e, index) {
-  const cap = e.capture, model = isPlan(e) ? e.original_workflow_plan : cap.model_output ?? e.output;
-  const expected = humanOutput(e);
+function expectedActionsHtml(e) {
+  if (!canEditTargets()) return "";
+  const cap = e.capture || {}, actions = [];
   const revision = cap.runs?.findLast(run => run.mode === "expert" && run.revision > 1 && run.approved_plan);
-  const expectedRoute = cap.feedback?.map(f => f.expected_behavior).find(value => S.problems.has(value?.trim()));
+  if (isPlan(e) && revision) actions.push(`<button class="btn small" data-use-revision="${esc(revision.workflow_id)}" data-revision="${revision.revision}" data-original-plan="${esc(e.id)}">Use approved plan as expected output</button>`);
+  if (e.schema === "AnalyticsRoute") {
+    for (const expected of cap.expected_problems || []) if (expected.problem) actions.push(`<button class="btn small" data-use-expected-route="${esc(e.id)}" data-expected-problem="${esc(expected.problem)}">Use expected route from feedback</button>`);
+    if ((cap.expected_problems || []).some(item => !item.problem)) actions.push(`<label class="feedback-problem-picker">Resolve expected problem<input data-feedback-problem list="feedback-problems-${esc(e.id)}" placeholder="Search problem, title or alias" aria-label="Expected problem"><datalist id="feedback-problems-${esc(e.id)}">${[...S.problems.values()].map(p => `<option value="${esc(p.id)}">${esc(p.name || p.id)} · ${esc((p.aliases || []).join(", "))}</option>`).join("")}</datalist></label><button class="btn small" data-use-picked-route="${esc(e.id)}">Use selected problem as expected route</button>`);
+    const chosen = cap.choice_reviews?.findLast(choice => choice.non_top && choice.chosen?.problems?.length)?.chosen;
+    if (chosen) actions.push(`<button class="btn small" data-use-chosen-route="${esc(e.id)}" data-chosen-problems="${esc(J.stringify(chosen.problems))}">Use chosen option as expected route</button>`);
+    if (e.route_changed_by_expert) actions.push(`<button class="btn small" data-use-approved-route="${esc(e.id)}">Use approved plan’s problem as expected route</button>`);
+  }
+  return actions.length ? `<div class="expected-actions">${actions.join("")}</div>` : "";
+}
+function trainingTargetHtml(e, index) {
+  const cap = e.capture || {}, model = e.model_output, corrected = e.corrected && e.review !== "rejected";
   const output = value => S.outputMode === "tree" ? `<div class="json-tree">${jsonTree(value)}</div>` : `<pre class="json-pretty">${highlightJson(value)}</pre>`;
-  return `<section class="training-target" data-step="${esc(e.id)}"><header><b>Turn ${index + 1} · ${esc(STAGE_LABEL[e.schema])} row · ${esc(e.split)} split</b> ${reviewBadge(e.review)}${e.labels.includes("corrected") ? '<span class="chip">Corrected</span>' : ""}
-    <span class="spacer"></span>${canEditTargets() ? `<button class="btn small" data-sact="edit" data-for="${esc(e.id)}">Edit</button>` : ""}<button class="btn small" data-sact="copy" data-for="${esc(e.id)}">${isPlan(e) ? "Copy plan" : "Copy JSON"}</button></header>
-    ${isPlan(e) && revision && canEditTargets() ? `<button class="btn small" data-use-revision="${esc(revision.workflow_id)}" data-revision="${revision.revision}" data-original-plan="${esc(e.id)}">Use approved plan as expected output</button>` : ""}
-    ${e.schema === "AnalyticsRoute" && expectedRoute && canEditTargets() ? `<button class="btn small" data-use-expected-route="${esc(e.id)}" data-expected-problem="${esc(expectedRoute.trim())}">Use expected route from feedback</button>` : ""}
+  return `<section class="training-target${e.review === "needs_fix" && !e.corrected ? " needs-correction" : ""}" data-step="${esc(e.id)}"><header><b>Turn ${index + 1} · ${esc(STAGE_LABEL[e.schema])} row · ${esc(e.split)} split</b> ${reviewBadge(e.review)}${corrected ? `<span class="chip correction-credit">Corrected by ${esc(e.edited_by || "reviewer not recorded")}</span>` : ""}
+    <span class="spacer"></span>${canEditTargets() ? `<button class="btn small" data-sact="edit" data-for="${esc(e.id)}">Edit</button>${e.corrected ? `<button class="btn small" data-revert-target="${esc(e.id)}">Revert to model output</button>` : ""}` : ""}<button class="btn small" data-sact="copy" data-for="${esc(e.id)}">${isPlan(e) ? "Copy plan" : "Copy JSON"}</button></header>
+    ${e.review === "needs_fix" && !e.corrected ? '<p class="attention">Needs fix: no expected output yet</p>' : ""}
+    ${e.route_changed_by_expert ? '<p class="attention">The expert plan changed the calculation problem.</p>' : ""}${expectedActionsHtml(e)}
+    ${cap.missing_evidence ? `<p class="muted">${esc(cap.missing_evidence)}</p>` : ""}
     ${e.stale ? `<p class="attention">${esc(e.stale)}</p>` : ""}
-    ${S.editing?.id === e.id ? outputEditorHtml() : `<details class="target-output" data-capture-details="target-${esc(e.id)}" ${captureDetailsOpen(`target-${e.id}`)}><summary>Model output and expected output</summary><div class="target-view"><button class="btn small" data-omode="tree">Tree</button><button class="btn small" data-omode="pretty">JSON</button></div><div class="target-comparison"><section><h5>Model output${cap.origin && cap.origin !== "model" ? " · recorded outcome" : ""}</h5>${output(model)}</section><section><h5>Expected output</h5>${output(expected)}</section></div></details>`}</section>`;
+    ${S.editing?.id === e.id ? outputEditorHtml() : `<details class="target-output" data-capture-details="target-${esc(e.id)}" ${captureDetailsOpen(`target-${e.id}`)}><summary>${corrected ? "Model output → corrected" : "Model output"}</summary>${corrected ? outputDiffHtml(model, e.expected_output) : `<div class="target-view"><button class="btn small" data-omode="tree">Tree</button><button class="btn small" data-omode="pretty">JSON</button></div>${cap.origin && cap.origin !== "model" ? '<p class="muted">Model call not recorded; target reconstructed from recorded evidence.</p>' : ""}<div class="single-model-output">${output(model)}</div>`}</details>`}</section>`;
 }
 function captureCardHtml(c) {
   const turns = captureTurns(c);
@@ -962,7 +1007,7 @@ function captureCardHtml(c) {
     const plan = planRow?.original_workflow_plan || cap.plan;
     const originalRoute = routeRow?.capture.model_output || routeRow?.output || {};
     const problems = originalRoute.problems || originalRoute.operations || (plan?.steps || []).map(step => step.problem) || [];
-    const route = problems.map(id => { const p = S.problems.get(id); return `${p?.name || id.replaceAll("-", " ")}${p?.family ? ` (${p.family} family)` : ""}`; }).join(" → ") || (cap.answer_source === "concept" ? "Concept answer" : "Saved facts");
+    const route = problems.map(id => { const p = S.problems.get(id); return `${p?.name || id.replaceAll("-", " ")}${p?.family ? ` (${p.family} family)` : ""}`; }).join(" → ") || (cap.answer_source === "concept" || originalRoute.intent === "reply" ? "Concept answer" : cap.answer_source === "saved_facts" ? "Saved facts" : "Route not recorded");
     const workflow = cap.workflow || {}, seconds = workflow.started_at && workflow.finished_at ? (Date.parse(workflow.finished_at) - Date.parse(workflow.started_at)) / 1000 : null;
     const original = cap.answers?.find(answer => (answer.revision || 1) === 1) || cap.answer;
     const revisions = (cap.runs || []).filter(run => run.mode === "expert" && run.revision > 1);
@@ -970,14 +1015,14 @@ function captureCardHtml(c) {
     return `<article class="turn-review-card${index === focused ? " focused-turn" : ""}" data-review-turn="${esc(key)}" data-turn-index="${index}" tabindex="0" aria-label="Turn ${index + 1}">
       <header><span class="turn-number">Turn ${index + 1}</span>${reviewBadge(turnReview(targets))}${reviewBadges(rows)}</header>
       <h2 class="turn-question">${esc(cap.question || primaryQ(rows[0]))}</h2>
-      <section class="system-summary"><h3>What the system did</h3><p><b>Route:</b> ${esc(route)}</p><p><b>Plan:</b> ${esc(readablePlan(plan, cap.dataset?.name || "the graph"))}${cap.answer_source === "saved_facts" ? " · used saved facts; no new run" : ""}</p>
+      <section class="system-summary"><h3>What the system did</h3><p><b>Route:</b> ${esc(route)}</p><p><b>Plan:</b> ${esc(plan ? readablePlan(plan, cap.dataset?.name || "the graph") : originalRoute.intent === "reply" || cap.answer_source === "concept" ? "No calculation in this turn" : "Plan not recorded")}${cap.answer_source === "saved_facts" ? " · used saved facts; no new run" : ""}</p>
         ${planRow ? `<button class="btn small" data-copy-original-plan="${esc(planRow.id)}">Copy plan</button>` : ""}
         <p><b>Backend:</b> ${esc(workflow.backends?.join(", ") || (cap.answer_source === "saved_facts" ? "Saved result" : "Not recorded"))}${seconds == null ? "" : ` · ${seconds.toFixed(2)} seconds`}</p>${choiceHtml(cap)}</section>
-      <section class="turn-answer"><h3>Answer</h3>${capturedAnswerHtml(original)}</section>
-      <section class="turn-feedback"><h3>Student feedback for this turn</h3><ul class="feedback-list">${feedbackHtml(cap.feedback)}</ul></section>
+      <section class="turn-answer"><h3>Answer</h3>${capturedAnswerHtml(original, cap.answer_views?.find(a => a.workflow_id === original?.workflow_id && a.revision === original?.revision)?.review_view || cap.answer_view)}</section>
+      <section class="turn-feedback"><h3>Student feedback for this turn</h3><ul class="feedback-list">${feedbackHtml(cap.feedback, cap.expected_problems)}</ul></section>
       ${revisions.map(run => `<section class="expert-revision"><h3>Expert revision ${run.revision}</h3>${changedPlanHtml(run.proposed_plan || plan, run.approved_plan || run.loaded_plan)}
         ${run.approved_plan ? `<button class="btn small" data-copy-revision="${run.revision}" data-copy-workflow="${esc(run.workflow_id)}" data-copy-from="${esc(rows[0].id)}">Copy plan</button>` : ""}
-        ${capturedAnswerHtml(cap.answers?.find(answer => answer.revision === run.revision && answer.workflow_id === run.workflow_id))}</section>`).join("")}
+        ${capturedAnswerHtml(cap.answer_views?.find(answer => answer.revision === run.revision && answer.workflow_id === run.workflow_id))}</section>`).join("")}
       <section class="turn-review-bar" aria-label="Review turn ${index + 1}"><div class="review-seg">${REVIEW_ORDER.map(status => `<button class="btn small${turnReview(targets) === status ? " on" : ""}" data-turn-review="${status}" data-review-key="${esc(key)}">${REVIEW[status].label}</button>`).join("")}</div>
         <label>Reviewer note<textarea rows="2" data-turn-note="${esc(key)}" placeholder="Add a note for this turn">${esc(targets[0]?.notes || "")}</textarea></label></section>
       <details class="training-targets" data-capture-details="training-${esc(key)}" ${S.editing && targets.some(e => e.id === S.editing.id) ? "open" : captureDetailsOpen(`training-${key}`)}><summary>Training rows: ${[...new Set(targets.map(e => STAGE_LABEL[e.schema]))].join(" · ")}</summary>${targets.map(e => trainingTargetHtml(e, index)).join("")}</details>
@@ -992,7 +1037,15 @@ function captureHeaderHtml(c) {
   return `<div class="capture-page-header"><div><h1>${esc(graph.dataset || cap.dataset?.name || "Conversation review")}</h1><p>Dataset: ${esc(cap.dataset?.name || "Not recorded")} · ${plural(c.turnCount, "turn")}</p></div>${reviewBadge(turnReview(c.live))}
     <p>${esc(cap.owner || "Student not recorded")} · ${esc(date)} · ${graph.vertex_count ?? "?"} nodes · ${graph.edge_count ?? "?"} edges</p>
     ${graph.query ? `<details data-capture-details="cypher-${esc(c.key)}" ${captureDetailsOpen(`cypher-${c.key}`)}><summary>Cypher query</summary><pre>${esc(graph.query)}</pre><button class="btn small" data-copy-cypher="${esc(c.opener.id)}">Copy Cypher</button></details>` : '<p class="muted">Cypher not recorded for this graph.</p>'}
+    <p class="capture-counts">${captureCountsHtml(c.live)}</p>
     <p class="review-keyboard">j / k: next / previous turn · a: approve · f: needs fix · r: reject · e: edit target</p></div>`;
+}
+
+function captureCountsHtml(rows) {
+  const turns = new Map();
+  for (const row of rows) if (row.capture) turns.set(`${row.capture.session_id}:${row.capture.turn_id}`, row.capture);
+  const values = [...turns.values()];
+  return `${plural(values.filter(c => c.options_shown?.includes(1)).length, "turn")} with only one option · ${plural(values.filter(c => c.chose_non_top).length, "turn")} chose a non-top option · ${values.filter(c => c.answered_from_old_result).length} answered from old result${values.some(c => c.legacy_capture) ? ` · ${plural(values.filter(c => c.legacy_capture).length, "legacy turn")} (excluded from export by default)` : ""}`;
 }
 
 function focusCaptureTurn(index) {
@@ -1015,11 +1068,20 @@ async function reviewCaptureTurn(key, patch) {
     refreshAll(); renderDetail(); toast(patch.review ? `Turn review: ${REVIEW[patch.review].label}` : "Reviewer note saved");
   } catch (error) { fail(error); }
 }
-async function useExpectedTarget(row, patch) {
+async function useExpectedTarget(row, patch, source = "manual") {
   const {issues} = await api("/api/validate", {id: row.id, ...patch});
   const errors = issues.filter(issue => issue.level === "error" && issue.field !== "stale");
   if (errors.length) throw new Error(errors.map(issue => issue.message).join(" "));
-  await update(row.id, {...patch, review: "needs_fix", labels: [...new Set([...row.labels, "corrected"])]}, "Expected output validated and corrected");
+  await update(row.id, {...patch, edit_source: source, review: "needs_fix"}, "Expected output validated and saved");
+}
+
+function expectedRouteTarget(row, problems) {
+  const model = row.model_output || {};
+  const key = Object.hasOwn(model, "operations") ? "operations" : "problems";
+  const output = {...model, intent: ["options", "calculate"].includes(model.intent) ? model.intent : "options", [key]: problems};
+  delete output.source_ids;
+  output.message ??= "";
+  return {expected_output: output};
 }
 
 function renderConvDetail(host) {
@@ -2664,32 +2726,32 @@ async function usersAction(ev) {
 // ------------------------------------------------------------------ export dialog
 function openExport() {
   exportRevisions = revisions(S.examples.map(e => e.id));
-  const live = S.examples.filter((e) => !e.deleted);
-  const c = (f) => live.filter(f).length;
   const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "").replace(/^(\d{8})(\d{4})$/, "$1-$2");
   $("#export-name").value = `studio-${stamp}`;
   $("#export-result").innerHTML = "";
-  // A step written here becomes a training row once its conversation's build is current.
-  const replayed = (e) => e.kind === "new" && S.conversations[convKeyOf(e)]?.fresh && S.conversations[convKeyOf(e)]?.captured?.includes(e.id);
-  const written = c((e) => e.kind === "new");
-  $("#export-summary").innerHTML = `${plural(new Set(live.map((e) => convKeyOf(e))).size, "conversation")}, ${plural(live.length, "step")} (each step is its own row) · ${c((e) => e.kind === "edited")} edited · ${c((e) => e.kind === "annotated")} annotated only · ${c((e) => e.kind === "clone")} duplicated
-    · ${written} written here: ${c(replayed)} with current model input (training rows), ${written - c(replayed)} without (needs-context.jsonl)
-    · ${S.examples.filter((e) => e.deleted).length} deleted · ${c((e) => e.review === "approved")} approved · ${c((e) => e.review === "rejected")} rejected
-    ${c((e) => e._issue === "error") ? `<br><span class="status-badge"><span class="ic critical">✕</span>${c((e) => e._issue === "error")} examples have validation errors and will be excluded from training export.</span>` : ""}`;
+  $("#export-include-legacy").checked = false;
+  renderExportSummary();
   $("#export-dialog").showModal();
+}
+function renderExportSummary() {
+  const includeLegacy = $("#export-include-legacy").checked;
+  const eligible = e => !e.deleted && e.review !== "rejected" && (e.corrected || e.review === "approved") && (includeLegacy || !e.capture?.legacy_capture) && e._issue !== "error" && !e.needs_context;
+  const corrected = S.examples.filter(e => eligible(e) && e.corrected).length;
+  const approved = S.examples.filter(e => eligible(e) && !e.corrected).length;
+  $("#export-summary").textContent = `${corrected} corrected · ${approved} approved · ${S.examples.length - corrected - approved} excluded. The export validates every included row.`;
 }
 async function submitExport(ev) {
   ev.preventDefault();
   const btn = $("#export-submit");
   btn.disabled = true;
   try {
-    const r = await api("/api/export", { name: $("#export-name").value, expected_revisions: exportRevisions, exclude_rejected: $("#export-exclude-rejected").checked, approved_only: $("#export-approved-only").checked });
+    const r = await api("/api/export", { name: $("#export-name").value, expected_revisions: exportRevisions, include_legacy: $("#export-include-legacy").checked });
     const files = Object.entries(r.counts).filter(([k]) => k.startsWith("sft/")).map(([k, v]) => `${k}: ${v}`);
     if (r.counts.needs_context) files.push(`needs-context.jsonl: ${r.counts.needs_context} (written here, no current model input)`);
     for (const [k, label] of [["skipped_invalid", "invalid, excluded"], ["skipped_stale_review", "stale review, excluded"], ["skipped_rejected", "rejected, left out"], ["skipped_not_approved", "not approved, left out"], ["skipped_deleted", "deleted"]]) {
       if (r.counts[k]) files.push(`${r.counts[k]} ${label}`);
     }
-    $("#export-result").innerHTML = `<div class="callout"><b>Exported.</b><br><code>${esc(r.path)}</code><br>${esc(files.join(" · ") || "Nothing to write")}
+    $("#export-result").innerHTML = `<div class="callout"><b>Exported: ${r.counts.corrected} corrected · ${r.counts.approved} approved · ${r.counts.excluded} excluded.</b><br><code>${esc(r.path)}</code><br>${esc(files.join(" · ") || "Nothing to write")}
       ${r.warning_count ? `<br><span class="status-badge"><span class="ic warning">!</span>${r.warning_count} warning(s); see manifest.json</span>` : ""}</div>`;
     toast("Export written");
   } catch (err) { fail(err); } finally { btn.disabled = false; }
@@ -2880,7 +2942,29 @@ function bind() {
     if (cypherCopy) { copyText(S.byId.get(cypherCopy.dataset.copyCypher).capture.dataset.graph_context.query, "Cypher copied"); return; }
     const expectedRoute = t.closest("[data-use-expected-route]");
     if (expectedRoute) {
-      try { await useExpectedTarget(S.byId.get(expectedRoute.dataset.useExpectedRoute), {output: {intent: "options", problems: [expectedRoute.dataset.expectedProblem], message: "Use the expected calculation from student feedback."}}); } catch (error) { fail(error); }
+      const row = S.byId.get(expectedRoute.dataset.useExpectedRoute);
+      try { await useExpectedTarget(row, expectedRouteTarget(row, [expectedRoute.dataset.expectedProblem]), "feedback_route"); } catch (error) { fail(error); }
+      return;
+    }
+    const pickedRoute = t.closest("[data-use-picked-route]");
+    if (pickedRoute) {
+      const row = S.byId.get(pickedRoute.dataset.usePickedRoute), text = pickedRoute.closest(".training-target").querySelector("[data-feedback-problem]").value;
+      const key = norm(text).replace(/[^\w]+/g, " ").trim();
+      const problem = [...S.problems.values()].find(p => p.id === text || (p.aliases || []).includes(key));
+      if (!problem) return toast("Choose a problem from the catalog.", true);
+      try { await useExpectedTarget(row, expectedRouteTarget(row, [problem.id]), "feedback_route"); } catch (error) { fail(error); }
+      return;
+    }
+    const chosenRoute = t.closest("[data-use-chosen-route]"), approvedRoute = t.closest("[data-use-approved-route]");
+    if (chosenRoute || approvedRoute) {
+      const row = S.byId.get(chosenRoute?.dataset.useChosenRoute || approvedRoute.dataset.useApprovedRoute);
+      const problems = chosenRoute ? J.parse(chosenRoute.dataset.chosenProblems) : row.capture.approved_route;
+      try { await useExpectedTarget(row, expectedRouteTarget(row, problems), chosenRoute ? "chosen_option" : "approved_plan"); } catch (error) { fail(error); }
+      return;
+    }
+    const revertTarget = t.closest("[data-revert-target]");
+    if (revertTarget) {
+      await update(revertTarget.dataset.revertTarget, {expected_output: null}, "Reverted to model output");
       return;
     }
     const tab = t.closest("[data-tab]");
@@ -2899,7 +2983,7 @@ function bind() {
       const row = S.byId.get(correction.dataset.originalPlan);
       const run = row.capture.runs.find(r => r.workflow_id === correction.dataset.useRevision && r.revision === +correction.dataset.revision);
       if (run?.approved_plan) {
-        try { await useExpectedTarget(row, {workflow_plan: run.approved_plan, status: "ready", message: row.output?.message || ""}); } catch (error) { fail(error); }
+        try { await useExpectedTarget(row, {workflow_plan: run.approved_plan, status: "ready", message: row.output?.message || ""}, "approved_plan"); } catch (error) { fail(error); }
       }
       return;
     }
@@ -3171,6 +3255,7 @@ function bind() {
   $("#dataset-settings-form").addEventListener("submit", (ev) => { if (ev.submitter?.value === "default") saveDatasetSettings(ev); });
   $("#ds-delete").addEventListener("click", deleteDataset);
   $("#export-form").addEventListener("submit", (ev) => { if (ev.submitter?.value === "default") submitExport(ev); });
+  $("#export-include-legacy").addEventListener("change", renderExportSummary);
 
   // keyboard
   document.addEventListener("keydown", (ev) => {

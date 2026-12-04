@@ -291,7 +291,7 @@ assert.match(feedbackHtml([{rating: 2}]), /Quality 2 of 5/);
 assert.deepEqual(FACET_BY_KEY.right_analysis.get(rows[1]), ["no"]);
 assert.deepEqual(FACET_BY_KEY.failure_tag.get(rows[3]), ["too_slow"]);
 const skipped = {capture: {calculation_choices: [{shown: [], chosen: {rank: 2}, chose_top_ranked: false}]}};
-assert.deepEqual(FACET_BY_KEY.calculation_choice.get(skipped), ["user skipped top card"]);
+assert.deepEqual(FACET_BY_KEY.calculation_choice.get(skipped), ["Chose non-top option"]);
 assert.deepEqual(FACET_BY_KEY.calculation_choice.get({capture: {calculation_choices: [{chosen: null, chose_top_ranked: false}]}}), []);
 '''
     path = tmp_path / "review.cjs"

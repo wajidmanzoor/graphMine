@@ -31,8 +31,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from studio_auth import Auth, AuthError, Forbidden
-from studio_captures import GraphMineAccounts, SchemaCache, check_output, dataset_key, key_owner, materialize
+from studio_captures import GraphMineAccounts, SchemaCache, check_output, dataset_key, key_owner, materialize, _digest as capture_digest
 from studio_reviews import Reviews
+from studio_capture_review import capture_view
 from studio_plans import PlanEdits, PLAN_SCHEMAS
 
 APP_DIR = Path(__file__).resolve().parent
@@ -54,7 +55,7 @@ PROMPT_LABELS = {
     "user_message": "Request to the analyst",
     "answer.question": "Original user question",
 }
-INDEX_VERSION = 5
+INDEX_VERSION = 6
 
 
 def utc_now() -> str:
@@ -171,6 +172,7 @@ class Catalog:
         self.families: dict[str, dict] = {}
         self.domains: list[dict] = []
         self.loaded_from = None
+        self.aliases = defaultdict(set)
         catalog_path = repo / "graphmine_catalog.json"
         if catalog_path.is_file():
             data = json.loads(catalog_path.read_text())
@@ -210,7 +212,7 @@ class Catalog:
             for family, entries in json.loads(problems_path.read_text()).items():
                 for identifier, info in entries.items():
                     problem = self.problems.setdefault(identifier, {"id": identifier, "backends": []})
-                    problem.update(name=info["title"], family=family, topic_id=info.get("topic"))
+                    problem.update(name=info["title"], family=family, topic_id=info.get("topic"), aliases=info.get("aliases", []))
                     topic_id = info.get("topic")
                     if topic_id:
                         description = topics.get(topic_id, {})
@@ -222,6 +224,29 @@ class Catalog:
         if profiles.is_file():
             data = json.loads(profiles.read_text())
             self.domains = [{"id": d["id"], "name": d["name"]} for d in data.get("domains", [])]
+        for identifier, problem in self.problems.items():
+            for name in [identifier, problem.get("name", ""), *problem.get("aliases", [])]:
+                self.aliases[self._problem_key(name)].add(identifier)
+        algorithms = repo / "catalog/algo.json"
+        if algorithms.is_file():
+            for identifier, backends in json.loads(algorithms.read_text()).items():
+                if identifier not in self.problems:
+                    continue
+                for backend, info in backends.items():
+                    for name in (backend, info.get("title", ""), backend.removeprefix("parallel-")):
+                        self.aliases[self._problem_key(name)].add(identifier)
+        for problem in self.problems.values():
+            problem["aliases"] = sorted(key for key, ids in self.aliases.items() if ids == {problem["id"]} and key)
+
+    @staticmethod
+    def _problem_key(value):
+        return re.sub(r"[^\w]+", " ", str(value or "").casefold()).strip()
+
+    def resolve_problem(self, value):
+        matches = self.aliases.get(self._problem_key(value), set())
+        if len(matches) == 1:
+            return self.problems[next(iter(matches))]
+        return None
 
     def topic_of_problem(self, problem_id):
         op = self.problems.get(problem_id or "")
@@ -503,6 +528,10 @@ def _index_reusable(ds: Path) -> list[dict]:
                                 t.get("problem_id") or c.get("problem_id"),
                                 sorted(backends.get(t.get("case_sha256") or "", set()))),
             )
+            if item.get("capture"):
+                # Capture fingerprints preserve Unicode; reusable training
+                # datasets use the pipeline's ASCII-escaped canonical form.
+                rec["row_sha256"] = capture_digest(row_obj)
             if rec["row_sha256"] != item.get("row_sha256"):
                 rec["integrity"] = "row hash differs from sft-index"
             if item.get("capture"):
@@ -862,9 +891,10 @@ class Studio:
                 "failure_tag_counts": state.get("failure_tag_counts", {}),
             }
             previous = self._capture_states.get(key)
-            if previous is not None and previous != state["fingerprint"]:
+            version = [state["fingerprint"], state.get("index_mtime_ns")]
+            if previous is not None and previous != version:
                 self.stores.pop(key, None)
-            self._capture_states[key] = state["fingerprint"]
+            self._capture_states[key] = version
             self._captures[key] = info
             self.datasets = [info] + [d for d in self.datasets if d["key"] != key]
             if key in self.stores:
@@ -1067,6 +1097,7 @@ class Store(Reviews, PlanEdits):
                     entry = json.loads(line)
                     self._revisions[entry["id"]] = self._revisions.get(entry["id"], 0) + 1
         self.order += [rid for rid in seen if rid not in self.base]
+        self._migrate_targets()
         self._recompute_issues()
 
     def home(self, info: dict) -> Path:
@@ -1395,7 +1426,7 @@ class Store(Reviews, PlanEdits):
             base = source or {}
             kind = "clone" if source else "new"
         elif state and set(state) - {"updated_at", "updated_by"}:
-            content = any(k in state for k in ("prompts", "turns", "output", "split"))
+            content = any(k in state for k in ("prompts", "turns", "output", "split")) or state.get("expected_output") is not None
             kind = "edited" if content else "annotated"
         else:
             kind = "original"
@@ -1408,13 +1439,8 @@ class Store(Reviews, PlanEdits):
                 p["value"] = state["prompts"][p["path"]]
         auto = current_tags(base.get("auto") or {"topic_id": None, "problem_id": None, "backend": None,
                                          "reference_backends": [], "planned_backend": None}, self.catalog)
-        output = state["output"] if "output" in state else base.get("output")
-        # Keep corrections made before v2 without rewriting the review journal.
-        if base.get("capture") and base.get("schema") == "AnalyticsPlanNormalized" and isinstance(output, dict):
-            plan = output.get("plan")
-            if plan and any("arguments" in step for step in plan.get("steps", [])):
-                from graphmine_agent.workflow_plan import to_workflow_plan
-                output = {**output, "plan": to_workflow_plan(plan, self.plan_context(base))}
+        model_output, expected_output = self._target_fields(base, state)
+        output = expected_output if expected_output is not None else model_output
         if kind != "original" and isinstance(output, dict):
             # Tags derived from an edited output should follow the edit.
             if output.get("problem_id"):
@@ -1428,6 +1454,8 @@ class Store(Reviews, PlanEdits):
             auto["topic_id"] = self.catalog.topic_of_problem(auto["problem_id"])
         tags = {k: manual.get(k) or auto.get(k) for k in ("topic_id", "problem_id", "backend")}
         changed = sorted(k for k in ("prompts", "turns", "output", "split", "tags", "labels", "review", "notes") if k in state)
+        if expected_output is not None and "output" not in changed:
+            changed.append("output")
         group = state.get("group") or base.get("group") or rid
         ex = {
             "id": rid,
@@ -1448,10 +1476,14 @@ class Store(Reviews, PlanEdits):
             "turns": state["turns"] if "turns" in state else base.get("turns", []),
             "prompts": prompts,
             "output": output,
+            "model_output": model_output,
+            "expected_output": expected_output,
+            "corrected": expected_output is not None,
+            **{k: state.get(k) if expected_output is not None else None for k in ("edited_by", "edited_at", "edit_source")},
             "auto_tags": auto,
             "manual_tags": manual,
             "tags": tags,
-            "labels": state.get("labels", []),
+            "labels": sorted(set(state.get("labels", [])) - {"corrected"} | ({"corrected"} if expected_output is not None else set())),
             "review": state.get("review", "unreviewed"),
             "recorded_review": state.get("review", "unreviewed"),
             "notes": state.get("notes", ""),
@@ -1468,7 +1500,7 @@ class Store(Reviews, PlanEdits):
             "source_authorship": state.get("source_authorship") or base.get("source_authorship"),
             "source_studio": state.get("source_studio") or base.get("source_studio"),
             "analytics": state.get("analytics") or base.get("analytics"),
-            "capture": base.get("capture"),
+            "capture": capture_view(base.get("capture"), self.catalog),
             "integrity": base.get("integrity"),
             "issues": self._issues.get(rid, []),
         }
@@ -1477,6 +1509,13 @@ class Store(Reviews, PlanEdits):
             ex["stale"] = stale
             if not self.stale_overridden(ex):
                 ex["review"] = "needs_fix"
+        approved_route = (ex.get("capture") or {}).get("approved_route")
+        if ex["schema"] == "AnalyticsRoute" and approved_route:
+            original_route = model_output.get("problems", model_output.get("operations", [])) if isinstance(model_output, dict) else []
+            if set(approved_route) != set(original_route):
+                ex["route_changed_by_expert"] = True
+                if expected_output is None and ex["review"] != "rejected":
+                    ex["review"] = "needs_fix"
         return self.add_plan_view(ex)
 
     def all_effective(self) -> list[dict]:
@@ -1595,9 +1634,25 @@ class Store(Reviews, PlanEdits):
         if key not in self._strict_cache:
             folder = self.data_root / self.current["path"]
             cache = self.studio.schema_cache
+            target_schema = cache.get(folder, schemas.get("target_schema"))
+            if ex["capture"]["stage"] == "route" and target_schema:
+                # A human can correct a route to any catalog problem, even if
+                # the original model was offered only a subset of the catalog.
+                target_schema = deepcopy(target_schema)
+                def route_problems(node):
+                    if isinstance(node, dict):
+                        for name, value in node.items():
+                            if name in {"problems", "operations"} and isinstance(value, dict) and value.get("type") == "array":
+                                value["items"] = {"type": "string", "enum": sorted(self.catalog.problems)}
+                            else:
+                                route_problems(value)
+                    elif isinstance(node, list):
+                        for value in node:
+                            route_problems(value)
+                route_problems(target_schema)
             self._strict_cache[key] = check_output(
                 ex["capture"]["stage"], ex["output"],
-                cache.get(folder, schemas.get("target_schema")), cache.get(folder, schemas.get("output_schema")),
+                target_schema, cache.get(folder, schemas.get("output_schema")),
                 context)
         return self._strict_cache[key]
 
@@ -1645,6 +1700,8 @@ class Store(Reviews, PlanEdits):
 
     def _normalize_patch(self, rid: str, patch: dict) -> dict:
         ex = self.effective(rid)
+        if set(patch) & {"model_output", "edited_by", "edited_at"}:
+            raise ValueError("Model output and edit attribution are read-only")
         if ex["schema"] in PLAN_SCHEMAS and any(k in patch for k in ("workflow_plan", "status", "message", "choices")):
             patch = {**patch, "output": self.correction_output(ex, patch)}
         # Bookkeeping is re-added on write; it must not keep an undone edit alive.
@@ -1682,6 +1739,8 @@ class Store(Reviews, PlanEdits):
             if key == "prompts":
                 value = {k: str(v) for k, v in value.items()}
             state[key] = value
+        if "expected_output" in patch or "output" in patch:
+            self._set_expected(ex, state, patch.get("expected_output", patch.get("output")), patch.get("edit_source", "manual"))
         # Drop fields that equal the original so "edited" means really edited.
         if base:
             if state.get("output") == base.get("output"):
@@ -1774,7 +1833,11 @@ class Store(Reviews, PlanEdits):
             "prompt_fields": [{"path": f["path"], "label": f.get("label") or PROMPT_LABELS.get(f["path"], f["path"]),
                                "value": f.get("value", "")} for f in fields],
             "turns": draft.get("turns") or [],
-            "output": draft.get("output"),
+            "expected_output": draft.get("output"),
+            "target_version": 1,
+            "edited_by": getattr(ACTOR, "name", None),
+            "edited_at": utc_now(),
+            "edit_source": "manual",
         }
         if draft.get("group"):
             state["group"] = str(draft["group"])
@@ -1887,7 +1950,7 @@ class Store(Reviews, PlanEdits):
         }
 
     # ---------------- export ----------------
-    def export(self, name: str, *, exclude_rejected: bool = True, approved_only: bool = True, expected_revisions=None) -> dict:
+    def export(self, name: str, *, exclude_rejected: bool = True, approved_only: bool = True, include_legacy: bool = False, expected_revisions=None) -> dict:
         if name in {".", ".."} or not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", name or ""):
             raise ValueError("Export name may use letters, digits, dot, dash and underscore only")
         with self.lock:
@@ -1897,11 +1960,12 @@ class Store(Reviews, PlanEdits):
                 raise ValueError(f"Export {name!r} already exists")
             dest.mkdir(parents=True)
             streams = {}
-            counts = Counter()
+            counts = Counter(approved=0, corrected=0, excluded=0)
             warnings = []
             index_rows = []
             annotations = []
             needs_context = []
+            excluded = []
             freshness = self._freshness()
 
             def emit(fname, obj):
@@ -1911,17 +1975,25 @@ class Store(Reviews, PlanEdits):
                     streams[fname] = p.open("w")
                 streams[fname].write(json.dumps(obj, ensure_ascii=False) + "\n")
 
+            def exclude(ex, reason, counter):
+                counts[counter] += 1
+                counts['excluded'] += 1
+                excluded.append({"id": ex["id"], "reason": reason, "review": ex["review"], "corrected": ex["corrected"]})
+
             try:
                 for rid in self.ids():
                     ex = self.effective(rid)
                     if ex["deleted"]:
-                        counts["skipped_deleted"] += 1
+                        exclude(ex, "Deleted", "skipped_deleted")
                         continue
-                    if exclude_rejected and ex["review"] == "rejected":
-                        counts["skipped_rejected"] += 1
+                    if ex["review"] == "rejected":
+                        exclude(ex, "Rejected", "skipped_rejected")
                         continue
-                    if approved_only and ex["review"] != "approved":
-                        counts["skipped_not_approved"] += 1
+                    if (ex.get("capture") or {}).get("legacy_capture") and not include_legacy:
+                        exclude(ex, "Legacy capture: excluded by default", "skipped_legacy")
+                        continue
+                    if ex["review"] != "approved" and not ex["corrected"]:
+                        exclude(ex, "Needs fix: no expected output yet" if ex["review"] == "needs_fix" else "Unreviewed: no expected output", "skipped_not_approved")
                         continue
                     errors = [i for i in ex["issues"] if i["level"] == "error"]
                     annotations.append({
@@ -1929,17 +2001,17 @@ class Store(Reviews, PlanEdits):
                         "schema": ex["schema"], "tags": ex["tags"], "auto_tags": ex["auto_tags"],
                         "manual_tags": ex["manual_tags"], "labels": ex["labels"], "review": ex["review"],
                         "notes": ex["notes"], "lineage": ex["lineage"],
-                        **{k: ex.get(k) for k in ("revision", "review_proof", "created_by", "created_at", "updated_by", "updated_at", "source_authorship", "source_studio", "analytics")},
+                        **{k: ex.get(k) for k in ("model_output", "expected_output", "edited_by", "edited_at", "edit_source", "revision", "review_proof", "created_by", "created_at", "updated_by", "updated_at", "source_authorship", "source_studio", "analytics")},
                     })
-                    if ex["review"] == "approved" and not self._review_current(ex):
-                        counts["skipped_stale_review"] += 1
+                    if ex["review"] == "approved" and not ex["corrected"] and not self._review_current(ex):
+                        exclude(ex, "Approval is stale; review the current content", "skipped_stale_review")
                         continue
                     if errors:
-                        counts["skipped_invalid"] += 1
+                        exclude(ex, errors[0]['message'], "skipped_invalid")
                         warnings.append(f"{rid}: excluded from training: {errors[0]['message'][:200]}")
                         continue
                     if ex.get("analytics") and not self._review_current(ex):
-                        counts["skipped_not_approved"] += 1
+                        exclude(ex, "Imported execution evidence has not been approved", "skipped_not_approved")
                         continue
                     captured = None
                     if ex["needs_context"]:
@@ -1956,6 +2028,7 @@ class Store(Reviews, PlanEdits):
                                 "labels": ex["labels"], "notes": ex["notes"],
                             })
                             counts["needs_context"] += 1
+                            exclude(ex, "No captured model input: " + reason, "skipped_context")
                             continue
                     if ex.get("analytics"):
                         messages, replaced = ex["analytics"]["example"]["messages"], 0
@@ -1967,6 +2040,9 @@ class Store(Reviews, PlanEdits):
                         counts["propagated_question_edits"] += replaced
                     fname = f"sft/{ex['adapter']}/{ex['split']}.jsonl"
                     row = {"messages": messages}
+                    if ex["corrected"]:
+                        row.update(rejected_output=ex["model_output"], edited_by=ex["edited_by"],
+                                   edited_at=ex["edited_at"], edit_source=ex["edit_source"])
                     emit(fname, row)
                     index_rows.append({
                         "id": rid, "file": fname, "row": counts[fname], "row_sha256": digest(row),
@@ -1977,6 +2053,7 @@ class Store(Reviews, PlanEdits):
                         "base_row_sha256": (self.base.get(rid) or self.base.get(ex.get("clone_of") or "") or {}).get("row_sha256"),
                     })
                     counts[fname] += 1
+                    counts["corrected" if ex["corrected"] else "approved"] += 1
                     counts[ex["kind"]] += 1
                 for row in index_rows:
                     emit("sft-index.jsonl", row)
@@ -1984,6 +2061,8 @@ class Store(Reviews, PlanEdits):
                     emit("annotations.jsonl", row)
                 for row in needs_context:
                     emit("needs-context.jsonl", row)
+                for row in excluded:
+                    emit("excluded.jsonl", row)
             finally:
                 for s in streams.values():
                     s.close()
@@ -1992,13 +2071,13 @@ class Store(Reviews, PlanEdits):
             src = self.data_root / self.current["path"]
             src_manifest = src / "manifest.json"
             manifest = {
-                "schema_version": "graphmine-dataset-studio-export-v2",
+                "schema_version": "graphmine-dataset-studio-export-v3",
                 "created_at": utc_now(),
                 "exported_by": getattr(ACTOR, "name", None),
                 "base_dataset": str(src),
                 "base_manifest_sha256": file_sha256(src_manifest) if src_manifest.is_file() else None,
                 "strict_schema_validation": self.schemas.strict,
-                "options": {"exclude_rejected": exclude_rejected, "approved_only": approved_only},
+                "options": {"approved_or_corrected_only": True, "include_legacy": include_legacy},
                 "counts": dict(counts),
                 "warnings": warnings,
                 "human_review_note": "Approval is bound to content hashes and reviewed revisions. Analytics training rows require unchanged execution evidence and local review. Portable hashes establish integrity, not an identity signature or a fresh execution.",
@@ -2009,7 +2088,7 @@ class Store(Reviews, PlanEdits):
                     rel = str(path.relative_to(dest))
                     manifest["files"][rel] = {"sha256": file_sha256(path), "bytes": path.stat().st_size}
             (dest / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-            return {"path": str(dest), "counts": dict(counts), "warnings": warnings[:50],
+            return {"path": str(dest), "counts": dict(counts), "excluded": excluded, "warnings": warnings[:50],
                     "warning_count": len(warnings)}
 
     def _captured_row(self, ex: dict, captured: list[dict]) -> list[dict]:
@@ -2463,6 +2542,8 @@ class Handler(BaseHTTPRequestHandler):
                             draft = {**draft, "output": store.correction_output(ex, draft)}
                         except ValueError as error:
                             return self._json({"issues": [{"level": "error", "field": "output", "message": str(error)}]})
+                    if "expected_output" in draft:
+                        draft = {**draft, "output": draft["expected_output"] if draft["expected_output"] is not None else ex.get("model_output")}
                     ex = {**ex, **{k: v for k, v in draft.items() if k in ("output", "schema", "prompts")}}
                     ex.setdefault("tags", {})
                     ex.setdefault("manual_tags", {})
@@ -2474,6 +2555,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(store.export(body.get("name", ""),
                                                exclude_rejected=bool(body.get("exclude_rejected", True)),
                                                approved_only=bool(body.get("approved_only", True)),
+                                               include_legacy=bool(body.get("include_legacy", False)),
                                                expected_revisions=body.get("expected_revisions")))
             return self._error("Unknown endpoint", HTTPStatus.NOT_FOUND)
         except NotSignedIn as error:

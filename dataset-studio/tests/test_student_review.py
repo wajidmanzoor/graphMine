@@ -139,7 +139,7 @@ def test_chat_student_controls_and_expert_correction_editor(review_browser, revi
     wait = WebDriverWait(driver, 10)
     wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, ".turn-review-card")) == 2)
     text = driver.find_element(By.ID, "detail-body").text
-    assert "Expert revision 2" in text and "Student picked card 2 of 2" in text
+    assert "Expert revision 2" in text and "Student chose option 2 of 2 (not the top pick)" in text
     assert text.count("Student feedback for this turn") == 2
     assert "not recorded" in text.lower()
     assert "Schema check" not in driver.find_element(By.ID, "status-strip").text
@@ -171,7 +171,9 @@ def test_answer_display_preserves_markdown_fact_values_and_read_only_charts(revi
             "data": {"values": [{"group": "A", "count": 7}, {"group": "B", "count": 2}]}}}}
     driver.execute_script("document.getElementById('detail-body').innerHTML = answerEvidenceHtml(arguments[0])", answer)
     assert driver.find_element(By.CSS_SELECTOR, ".answer-text strong").text == "Found 7"
-    assert driver.find_element(By.CSS_SELECTOR, ".fact-list b").text == "7"
+    assert not driver.find_element(By.CSS_SELECTOR, ".fact-chip").is_displayed()
+    driver.find_element(By.CSS_SELECTOR, ".facts-used > summary").click()
+    assert driver.find_element(By.CSS_SELECTOR, ".fact-chip").text == "f1: 7"
     assert len(driver.find_elements(By.CSS_SELECTOR, ".answer-chart svg rect")) == 2
     assert not driver.find_elements(By.CSS_SELECTOR, ".number-warning")
 

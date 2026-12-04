@@ -89,12 +89,17 @@ def test_import_review_export_retains_source_local_authorship_and_evidence(store
 @pytest.mark.parametrize("patch", [{"output": {"status": "unsupported", "message": "Changed", "plan": None}}, {"prompts": {"question": "A new question"}}, {"turns": [{"role": "user", "text": "different context"}]}])
 def test_semantic_edits_invalidate_review_and_execution_evidence(store, bundle, patch):
     ex = approve(store, imported(store, bundle))
+    original_model_output = deepcopy(ex['model_output'])
     ex = store.update(ex["id"], patch, ex["revision"])["example"]
     assert ex["review"] == "unreviewed" and ex["review_proof"] is None
+    assert ex['model_output'] == original_model_output
     with pytest.raises(ValueError, match="before approving"):
         approve(store, ex)
     export = store.export("drafts", approved_only=False, expected_revisions=revisions(store))
-    assert export["counts"]["skipped_invalid"] == 1
+    assert export["counts"]["excluded"] == 1
+    assert export['excluded'][0]['id'] == ex['id']
+    assert any(issue['field'] == 'evidence' and issue['level'] == 'error' for issue in ex['issues'])
+    assert export['counts']['skipped_invalid' if ex['corrected'] else 'skipped_not_approved'] == 1
     assert not (Path(export["path"]) / "sft").exists()
 
 

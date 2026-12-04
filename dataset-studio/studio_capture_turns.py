@@ -8,9 +8,10 @@ import json
 
 from graphmine_agent.analytics_plan_schema import plan_schema, workflow_plan_schema
 from graphmine_agent.workflow_plan import public_workflow_plan, to_workflow_plan, recorded_context, workflow_output_schema
+from studio_capture_review import display_names
 
 FEEDBACK_FIELDS = ("id", "category", "rating", "right_analysis", "answer_quality", "failure_tags",
-                   "what_went_wrong", "expected_behavior", "source", "created_at")
+                   "what_went_wrong", "expected_behavior", "expected", "text", "message", "source", "created_at")
 
 
 def call_question(data):
@@ -35,7 +36,7 @@ def normalized_records(records):
         if key and origin and key != origin and (record.get("kind") == "calculation_choice" or data.get("option_id")):
             aliases[key] = origin
         if record.get("kind") == "workflow.saved" and (key or data.get("planning_turn_id")):
-            workflow_turns[data.get("id")] = key or data["planning_turn_id"]
+            workflow_turns[(data.get("id"), data.get("revision") or 1)] = key or data["planning_turn_id"]
 
     def canonical(key):
         seen = set()
@@ -50,27 +51,38 @@ def normalized_records(records):
         record = {**original, "data": deepcopy(original.get("data") or {})}
         data, kind = record["data"], record.get("kind")
         key = original.get("turn_id") or data.get("turn_id")
+        record["legacy_capture"] = not bool(key) or original.get("schema_version") == "graphmine-capture-v1"
+        recovery = None
         if kind == "workflow.chat" and data.get("role") == "user":
             if key in aliases or (data.get("option_id") and data.get("option_turn_id")):
                 continue
             number += 1
+            recovery = "event_order" if not key else None
             key = key or f"legacy:{record.get('session_id', 'session')}:{number}"
             current = canonical(key)
             current_question = data.get("message")
         elif kind == "model.call" and not key:
             question = call_question(data)
-            if question and (current is None or data.get("stage") in {"route", "inspect"} and question != current_question):
+            if question and (current is None or data.get("stage") in {"route", "inspect"} and (question != current_question or answered == current)):
                 number += 1
                 current = f"legacy:{record.get('session_id', 'session')}:{number}"
                 current_question = question
         if not key:
             workflow = record.get("workflow_id") or data.get("workflow_id") or (data.get("id") if kind == "workflow.saved" else None)
-            key = workflow_turns.get(workflow) if workflow else None
+            key = data.get("planning_turn_id") or (workflow_turns.get((workflow, data.get("revision") or 1)) if workflow else None)
+            recovery = "workflow_id" if key else "event_order"
             if kind == "feedback.saved":
                 key = answered or current
             else:
                 key = key or current
+            if not key and kind == "model.call":
+                number += 1
+                key = f"legacy:{record.get('session_id', 'session')}:unassigned-{number}"
+                recovery = "unresolved"
         record["turn_id"] = canonical(key)
+        record["turn_recovery"] = (recovery or "legacy_schema") if record["legacy_capture"] else None
+        if kind == "workflow.saved" and key:
+            workflow_turns.setdefault((data.get("id"), data.get("revision") or 1), canonical(key))
         if (kind == "workflow.answer" and not data.get("pending")) or (
             kind == "workflow.chat" and data.get("role") == "assistant" and data.get("status") in {"answered", "ready"}
         ):
@@ -80,12 +92,14 @@ def normalized_records(records):
 
 def turns(records):
     result, datasets, workflows, hashes = {}, {}, {}, {}
+    names = display_names(records)
 
     def turn(key, record):
         return result.setdefault(key, {"calls": [], "feedback": [], "question": None, "asked_at": None,
             "answer": None, "workflow": None, "dataset": None, "plan": None, "plan_evidence": {},
             "calculation_choices": [], "plan_approvals": [], "result_hashes": [], "runs": [], "answers": [],
-            "inputs": {}, "record": record, "turn_index": len(result) + 1})
+            "inputs": {}, "record": record, "turn_index": len(result) + 1, "legacy_capture": False,
+            "turn_recovery": [], "recovered_events": 0, "display_names": names})
 
     def remember_answer(value, raw):
         answer = deepcopy(raw)
@@ -93,7 +107,7 @@ def turns(records):
             return
         answer["revision"] = answer.get("revision") or 1
         answer["mode"] = "expert" if answer.get("mode") == "expert" else "model"
-        answer.setdefault("answer_source", "saved_facts" if answer.get("inspection") else "calculation")
+        answer.setdefault("answer_source", "saved_facts" if answer.get("inspection") else None)
         if not answer.get("facts"):
             answer["facts"] = [{"id": source["id"], "text": source.get("text", ""), "statement": source.get("text", "")}
                                for source in answer.get("sources") or []]
@@ -113,6 +127,12 @@ def turns(records):
                                    "feedback.saved", "calculation_choice", "workflow.saved", "plan_approved"}:
             continue
         value = turn(key, record)
+        if record.get("legacy_capture"):
+            value["legacy_capture"] = True
+            method = record.get("turn_recovery") or "unresolved"
+            if method not in value["turn_recovery"]:
+                value["turn_recovery"].append(method)
+            value["recovered_events"] += method in {"event_order", "workflow_id"}
         if kind == "workflow.chat":
             if data.get("role") == "user" and value["question"] is None:
                 value.update(question=data.get("message"), asked_at=record.get("at"), inputs=data.get("inputs") or {}, record=record)
@@ -142,11 +162,16 @@ def turns(records):
                 value["feedback"].append(feedback)
         elif kind == "calculation_choice":
             data["turn_id"] = data["option_turn_id"] = key
-            if data.get("chosen"):
-                value["calculation_choices"] = [c for c in value["calculation_choices"] if c.get("chosen") and c.get("chosen") != data["chosen"]]
-            elif value["calculation_choices"]:
-                continue
-            value["calculation_choices"].append(data)
+            # Selection and later outcome events may omit the cards originally
+            # shown. Merge their fields instead of discarding the shown event.
+            if value["calculation_choices"]:
+                previous = value["calculation_choices"][-1]
+                merged = {**previous, **{k: v for k, v in data.items() if v is not None}}
+                if not data.get("shown"):
+                    merged["shown"] = previous.get("shown", [])
+                value["calculation_choices"][-1] = merged
+            else:
+                value["calculation_choices"].append(data)
         elif kind in {"workflow.saved", "plan_approved"}:
             if kind == "workflow.saved":
                 workflow_id = data["id"]
@@ -267,7 +292,16 @@ def review_calls(turn_id, turn):
             continue
         sources = answer.get("sources") or [{"id": f["id"], "kind": "fact", "text": f.get("text") or f.get("statement", ""),
                                             "title": f.get("problem_title", "Recorded fact"), "ref": f"capture:{turn_id}:{f['id']}"}
-                                           for f in answer.get("facts", [])]
+                                           for f in answer.get("facts", []) if f.get("id")]
+        supplied = sources
+        by_id, ambiguous = {}, set()
+        for source in supplied:
+            if not source.get('id') or source.get('kind') not in {'fact', 'contract', 'doc', 'web'} or not source.get('text'):
+                continue
+            if source['id'] in by_id and by_id[source['id']] != source:
+                ambiguous.add(source['id'])
+            by_id[source['id']] = source
+        sources = [value for key, value in by_id.items() if key not in ambiguous]
         proof = Evidence(turn_id).record("capture", sources)
         text = (answer.get("display_snapshot") or {}).get("text") or answer.get("text") or answer.get("lead", "")
         identifiers = [key for key in (answer.get("fact_ids") or [s["id"] for s in sources]) if key in proof.sources][:6]
@@ -281,6 +315,8 @@ def review_calls(turn_id, turn):
         if not sources:
             schema["properties"]["source_ids"].update(minItems=0, maxItems=0, items={"type": "string"})
         call = derived("answer", output, schema, origin="recorded_answer", answer=answer)
+        if len(sources) != len(supplied):
+            call['data']['missing_evidence'] = 'Some fact source text or identifiers were not recorded unambiguously.'
         call["data"]["model_output"] = {"text": text, "source_ids": identifiers}
         calls.append(call)
 

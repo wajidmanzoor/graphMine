@@ -13,19 +13,20 @@ This module
 
 Captured calls never change, so rows are only ever appended: byte offsets that
 an open dataset already indexed stay valid. Only the account that asked the
-questions and explicitly named reviewers/editors may open its dataset; there is
-no automatic admin access.
+questions and explicitly named reviewers/editors may open its dataset.
+Supervisors can review every account's captures.
 """
 
 from __future__ import annotations
 
 import hashlib
+import fcntl
 import json
 import os
 import re
 import sqlite3
 import threading
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -37,7 +38,7 @@ ADAPTERS = {"route": "planner", "plan": "planner", "answer": "analyst"}
 STAGE_ORDER = ("route", "plan", "answer")
 FEEDBACK_FIELDS = ("id", "category", "rating", "right_analysis", "answer_quality", "failure_tags",
                    "what_went_wrong", "expected_behavior", "source", "created_at")
-REVIEW_VERSION = 5
+REVIEW_VERSION = 6
 
 
 def feedback_values(items):
@@ -212,7 +213,22 @@ def _conversion_context(call):
 from studio_capture_turns import turns as _turns, review_calls
 
 
+@contextmanager
+def capture_lock(dest: Path):
+    """Serialize local sync and explicit archive recovery across processes."""
+    dest.mkdir(parents=True, exist_ok=True, mode=0o700)
+    dest.chmod(0o700)
+    with (dest / ".capture.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, owner_name: str | None = None) -> dict:
+    with capture_lock(dest):
+        return _materialize(accounts, account_id, dest, owner_name=owner_name)
+
+
+def _materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, owner_name: str | None = None) -> dict:
     """Bring ``dest`` up to date with the account's captures; returns its summary.
 
     New calls are appended to the adapter files; the index is rewritten so
@@ -227,7 +243,8 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
     except (OSError, ValueError):
         state = {}
     if (state.get("fingerprint") == fingerprint and state.get("format") == FORMAT
-            and state.get("review_version") == REVIEW_VERSION and (dest / "sft-index.jsonl").is_file()):
+            and state.get("review_version") == REVIEW_VERSION and (dest / "sft-index.jsonl").is_file()
+            and state.get("index_mtime_ns") == (dest / "sft-index.jsonl").stat().st_mtime_ns):
         return state
     dest.mkdir(parents=True, exist_ok=True, mode=0o700)
     dest.chmod(0o700)
@@ -243,7 +260,7 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
         counts[item["file"]] = max(counts.get(item["file"], 0), item["row"] + 1)
     # A disappearing source (reset, interrupted mount or partial resync) must
     # never erase already imported captures. Only explicit deletion may do so.
-    merged, skipped = dict(known), 0
+    merged, skipped, observed = dict(known), 0, set()
     for log in logs:
         records = _read_jsonl(log)
         # Older result captures kept only a hash of the file's byte order.
@@ -297,6 +314,10 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "session_id": call.get("session_id"),
                         "turn_id": turn_id,
                         "turn_index": turn["turn_index"],
+                        "legacy_capture": turn["legacy_capture"],
+                        "turn_recovery": turn["turn_recovery"],
+                        "recovered_events": turn["recovered_events"],
+                        "display_names": turn["display_names"],
                         "stage": stage,
                         "stage_index": STAGE_ORDER.index(stage),
                         "recorded_at": call.get("at"),
@@ -304,6 +325,7 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "revision": data.get("revision") or 1,
                         "mode": data.get("mode"),
                         "origin": data.get("origin"),
+                        "missing_evidence": data.get("missing_evidence"),
                         "runs": turn["runs"],
                         "answers": turn["answers"],
                         "has_expert_revision": any(r.get("mode") == "expert" and r.get("revision", 1) > 1 for r in turn["runs"]),
@@ -322,7 +344,7 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                         "reasoning": _reasoning(data),
                         "feedback": turn["feedback"],
                         "feedback_priority": feedback_priority(turn["feedback"]),
-                        "calculation_choices": turn["calculation_choices"] if stage in {"route", "plan"} else [],
+                        "calculation_choices": turn["calculation_choices"],
                         "plan_approvals": turn["plan_approvals"] if stage in {"route", "plan"} else [],
                         "result_hashes": turn["result_hashes"],
                         "answer": next((a for a in turn["answers"] if a.get("revision", 1) == (data.get("revision") or 1) and (not call.get("workflow_id") or a.get("workflow_id") == call["workflow_id"])), turn["answer"]),
@@ -334,6 +356,7 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
                     },
                 )
                 merged[item["id"]] = item
+                observed.add(item["id"])
     index = list(merged.values())
     # Rows of a question are listed together, in the order the stages ran.
     index.sort(key=lambda i: (i["capture"]["asked_at"] or "", i["group"], i["capture"]["stage_index"], i["row"]))
@@ -349,7 +372,14 @@ def materialize(accounts: GraphMineAccounts, account_id: str, dest: Path, *, own
         counted.add(turn_key)
         for tag in {tag for feedback in item["capture"]["feedback"] for tag in feedback.get("failure_tags", [])}:
             tag_counts[tag] = tag_counts.get(tag, 0) + 1
+    legacy = { (i["capture"].get("session_id"), i["group"]): i["capture"] for i in index if i["capture"].get("legacy_capture") }
     state = {"format": FORMAT, "review_version": REVIEW_VERSION, "fingerprint": fingerprint,
+             "index_mtime_ns": index_path.stat().st_mtime_ns,
+             "legacy_rows": sum(bool(i["capture"].get("legacy_capture")) for i in index),
+             "legacy_turns": len(legacy), "recovered_turns": sum(c.get("recovered_events", 0) > 0 and "unresolved" not in c.get("turn_recovery", []) for c in legacy.values()),
+             "unresolved_legacy_turns": sum("unresolved" in c.get("turn_recovery", []) for c in legacy.values()),
+             "recovered_events": sum(c.get("recovered_events", 0) for c in legacy.values()),
+             "retained_rows": len(set(known) - observed),
              "failure_tag_counts": tag_counts, "rows": len(index), "skipped_calls": skipped,
              "questions": len({i["group"] for i in index}),
              "conversations": len({i["capture"].get("session_id") for i in index}),

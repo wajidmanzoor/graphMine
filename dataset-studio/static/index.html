@@ -229,9 +229,9 @@
           <code>sft-index.jsonl</code>, <code>annotations.jsonl</code> (tags, review, notes), <code>needs-context.jsonl</code>,
           <code>changes.jsonl</code> and a <code>manifest.json</code> with SHA-256 fingerprints. Unchanged message content is preserved.</p>
         <label class="block">Name<input name="name" id="export-name" pattern="[A-Za-z0-9._\-]{1,80}" required></label>
-        <label class="check"><input type="checkbox" id="export-exclude-rejected" checked> Leave out examples reviewed as rejected</label>
-        <label class="check"><input type="checkbox" id="export-approved-only" checked> Approved examples only</label>
-        <p class="muted">Analytics rows require a current review and unchanged execution evidence. Invalid rows are excluded. Exported authorship and review details are in annotations.jsonl.</p>
+        <p>Export approved model outputs and human corrections. Rejected rows and rows awaiting a correction are listed in <code>excluded.jsonl</code>, with their reasons. Corrections include the original model output for later comparison.</p>
+        <label class="check"><input type="checkbox" id="export-include-legacy"> Include legacy captures after review</label>
+        <p class="muted">Invalid rows and rows without captured inputs are excluded. Exported authorship and review details are in annotations.jsonl.</p>
         <div id="export-summary" class="export-summary"></div>
         <div id="export-result"></div>
       </div>

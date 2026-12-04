@@ -102,7 +102,7 @@ class PlanEdits:
         for rid, state in sorted(self.overlay.items()):
             previous = (self.base.get(rid) or {}).get("capture") or {}
             if (previous.get("turn_id"), previous.get("session_id")) == (capture.get("turn_id"), capture.get("session_id")) and previous.get("stage_index", 99) < capture.get("stage_index", 0):
-                content = {key: state[key] for key in ("output", "prompts", "turns") if key in state}
+                content = {key: state[key] for key in ("output", "expected_output", "prompts", "turns") if state.get(key) is not None}
                 if content:
                     upstream.append([rid, content])
         runs = [[run.get("workflow_id"), run.get("revision"), run.get("approved_plan")] for run in capture.get("runs", [])]
@@ -129,12 +129,13 @@ class PlanEdits:
                 continue
             if previous.get("stage_index", 99) >= capture.get("stage_index", 0) or state.get("deleted"):
                 continue
-            changed = ("output" in state and state["output"] != base.get("output")) or any(key in state for key in ("prompts", "turns"))
+            target = state.get("expected_output", state.get("output"))
+            changed = (target is not None and target != base.get("output")) or any(key in state for key in ("prompts", "turns"))
             if changed:
                 # A later run that used this exact corrected plan has fresh inputs.
                 if previous.get("stage") == "plan" and revision > (previous.get("revision") or 1):
                     try:
-                        corrected = self.human_plan({**base, "output": state["output"]})
+                        corrected = self.human_plan({**base, "output": target})
                         if any(r.get("revision") == revision and r.get("approved_plan") == corrected for r in capture.get("runs", [])):
                             continue
                     except Exception:

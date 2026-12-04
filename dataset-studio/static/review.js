@@ -23,11 +23,14 @@ function reviewBadges(rows) {
       if (quality != null) labels.add(`Quality ${quality}/5`);
       for (const tag of f.failure_tags || []) labels.add(tag);
     }
-    if (skippedTop(e)) labels.add("skipped top card");
+    if (skippedTop(e)) labels.add("Chose non-top option");
+    if (e.capture?.options_shown?.includes(1)) labels.add("Only one option shown");
+    if (e.capture?.answered_from_old_result) labels.add("Answered from old result");
+    if (e.capture?.legacy_capture) labels.add("Legacy capture");
     if (e.capture?.has_expert_revision) labels.add("Expert revision");
     if (e.capture?.origin === "expert-revision") labels.add("expert-revision");
     if (e.stale) labels.add("Stale");
-    if (e.kind === "edited") labels.add("Edited");
+    if (e.corrected) labels.add("Corrected");
   }
   return [...labels].map(label => `<span class="chip">${esc(label)}</span>`).join("");
 }
@@ -87,25 +90,28 @@ function displaySpecHtml(spec) {
 }
 
 function answerEvidenceHtml(answer, output = null) {
-  if (!answer) return '<p class="muted">Answer not recorded.</p>';
-  const cited = output?.source_ids || output?.fact_ids || answer.citations?.map(c => c.id) || answer.fact_ids || [];
-  const sources = new Map();
-  for (const fact of [...(answer.sources || []), ...(answer.facts || [])]) {
-    const id = fact.id || fact.fact_id || fact.source_id;
-    sources.set(id, {...sources.get(id), ...fact});
-  }
-  const text = answer.display_snapshot?.text ?? answer.text ?? [answer.lead, ...(answer.facts || []).filter(f => !cited.length || cited.includes(f.id)).map(f => f.text || f.statement)].filter(Boolean).join(" ");
-  const selected = cited.map(id => [id, sources.get(id)]);
-  const numbers = value => String(value).match(/[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?/g)?.map(n => n.replaceAll(",", "")) || [];
-  const factNumbers = new Set(selected.flatMap(([, f]) => f ? numbers([f.statement || f.text || "", J.stringify(f.value ?? f.values ?? "")].join(" ")) : []));
-  const unsupported = [...new Set(numbers(text).filter(n => !factNumbers.has(n)))];
-  const displays = answer.display_snapshot || answer;
-  const node = (tag, attrs = {}, value) => { const el = document.createElement(tag); for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val); if (value != null) el.textContent = value; return el; };
-  const displayed = typeof window !== "undefined" && window.GraphMineMarkdown ? window.GraphMineMarkdown(text || "not recorded", node).outerHTML : esc(text || "not recorded");
-  return `<div class="answer-evidence"><section><h4>The answer they saw</h4><div class="answer-text">${displayed}</div>
-    ${[displays.table, displays.chart, ...(displays.tables || []), ...(displays.charts || [])].map(displaySpecHtml).join("")}
-    ${unsupported.length ? `<p class="callout number-warning">Numbers not found in cited facts: ${unsupported.map(esc).join(", ")}</p>` : ""}</section>
-    <section><h4>Cited facts and values</h4><ul class="fact-list">${selected.map(([id, f]) => `<li><code>${esc(id)}</code> ${f ? `${esc(f.statement || f.text || "")} <b>${esc(f.value === undefined ? f.values === undefined ? "" : J.stringify(f.values) : J.stringify(f.value))}</b>` : "not recorded"}</li>`).join("") || '<li class="muted">No citations recorded</li>'}</ul></section></div>`;
+  return capturedAnswerHtml(answer);
+}
+
+function fallbackAnswerView(answer) {
+  const hidden = new Set();
+  const safe = value => {
+    if (typeof value === "string") return value.replace(/neo4j:[A-Za-z0-9_:.\-]+/g, id => { hidden.add(id); return "[ID hidden]"; });
+    if (Array.isArray(value)) {
+      if (value.length && value.every(item => typeof item === "string" && /^neo4j:/.test(item))) { value.forEach(id => hidden.add(id)); return `${value.length} members (IDs hidden)`; }
+      return value.map(safe);
+    }
+    if (value && typeof value === "object") {
+      if (value.numerator != null && value.denominator != null && Number.isFinite(Number(value.numerator)) && Number(value.denominator)) return Number(value.numerator) / Number(value.denominator);
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [safe(key), safe(item)]));
+    }
+    return value;
+  };
+  const snapshot = answer.display_snapshot || answer;
+  const facts = (answer.facts || answer.sources || []).map(f => ({label: safe(f.label || f.title || f.id || "Fact"), value: safe(f.value ?? f.text ?? f.statement ?? "not recorded")}));
+  const text = safe(answer.lead || answer.text || snapshot.text || "Answer text not recorded.");
+  const displays = [snapshot.table, snapshot.chart, ...(snapshot.tables || []), ...(snapshot.charts || [])].filter(Boolean).map(safe);
+  return {text, facts, displays, hidden_ids: [...hidden]};
 }
 
 function captureTurns(c) {
@@ -122,7 +128,7 @@ function captureChatHtml(c) { return captureCardHtml(c); }
 
 function correctionPatch(ed, value) {
   const e = S.byId.get(ed.id);
-  return isPlan(e) ? {workflow_plan: value, status: ed.status, message: ed.message} : {output: value};
+  return isPlan(e) ? {workflow_plan: value, status: ed.status, message: ed.message, edit_source: "manual"} : {expected_output: value, edit_source: "manual"};
 }
 
 function problemPicker(value, attributes) {

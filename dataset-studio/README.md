@@ -14,8 +14,14 @@ original answer and named facts, its own feedback, and any expert revision.
 Feedback commands and calculation clicks do not become questions.
 
 Use the review bar and note on each turn. Training targets live in a collapsed
-**Training rows: Route · Plan · Answer** section. Tree/JSON views compare the
-recorded output with its expected output; Edit validates the correction.
+**Training rows: Route · Plan · Answer** section. Unedited rows show **Model
+output** once, with their review status. An expected output exists only after a
+human changes the target. Corrected rows show **Model output → corrected** with
+a side-by-side diff of changed fields and the editor's name. **Revert to model
+output** clears the correction. Needs fix rows without a correction show a
+warning and the available Edit / Use actions; rejected rows show only the model
+output. The list has Corrected chips and Corrected / Needs fix without correction
+/ Approved filters.
 Saved-fact answers and deterministic calculation choices have explicitly
 labelled targets derived from recorded evidence. They are not invented model
 calls. Concept answers say **No calculation in this turn**.
@@ -42,8 +48,11 @@ To repair a wrong answer:
    **Audit** toggle.
 3. On the Plan training row, choose **Use approved plan as expected output**.
    One click validates and saves it as **Needs fix**, labelled **Corrected**.
-   **Use expected route from feedback** similarly copies a named problem into
-   the Route target. These actions do not execute a calculation.
+   **Use expected route from feedback** resolves problem IDs, titles and catalog
+   aliases, including `louvain` → `community-detection`; unresolved feedback has
+   a searchable problem picker. If an expert changes the calculation problem,
+   the Route row also becomes Needs fix and offers **Use approved plan's problem
+   as expected route**. These actions do not execute a calculation.
 4. Review the turn. A stale answer stays visible as evidence and cannot be
    approved without an explicit admin override. An override expires when its
    upstream correction changes.
@@ -52,12 +61,56 @@ To repair a wrong answer:
 reject that turn; `e` edits its target. Students do not see server paths or
 capture audit internals. Reviews and edits record their actor.
 
+The calculation options appear in recorded rank order with human problem
+titles, match/score and parameters when available. Studio highlights the chosen
+rank, non-top choices, parameter changes, and turns with no choice. Extra
+recorded candidates are under **Also considered**. The **Options shown** facet
+filters 1 / 2 / 3 cards; header counts count turns once. A non-top choice offers
+**Use chosen option as expected route** on the Route row. Missing fields say
+**not recorded**.
+
+The answer paragraph appears once. **Facts used** contains readable fact chips
+and recorded tables/charts, with rational scores shown as decimals. Member IDs
+use names when an explicit mapping exists anywhere in the capture. Otherwise
+Studio shows a hidden-ID count and a separate reveal toggle. Saved-result
+answers with wrong-problem feedback carry **Answered from old result**, counted
+once per turn in the header.
+
+The review store keeps immutable `model_output` and nullable `expected_output`.
+Canonical JSON equality clears a copy back to `null`; only a different human
+target is Corrected. Corrections record `edited_by`, `edited_at`, and
+`edit_source` (`manual`, `approved_plan`, `feedback_route`, or `chosen_option`).
+Loading a dataset migrates its older review journal once, appending corrected
+and cleared counts to `target-migrations.jsonl` in that dataset's workspace.
+Capture messages are never rewritten by this migration.
+
 Studio never calls GraphMine or executes a plan. The retired `studio_engine`
 entry points reject replay requests for every dataset. Both applications use
 local schema/conversion helpers and exchange capture files; no trainer reader
 is implemented. Sync merges by capture ID, preserves reviews and never removes
-rows just because a source log is absent. Old captures receive stable turn IDs
-by order, and historical choice-click turns are merged into their question.
+rows just because a source log is absent. Legacy captures are badged and excluded
+from export unless the reviewer opts in. Old captures receive stable turn IDs
+by event order or workflow ID when deterministic; historical choice-click turns
+are merged into their question. `capture-state.json` reports legacy rows/turns,
+recovered turns/events, unresolved turns, and retained rows whose logs are absent.
+
+For an explicit recovery from an intact Studio capture archive, preview first:
+
+```bash
+PYTHONPATH=agent:dataset-studio python dataset-studio/studio_recovery.py \
+  --archive /backup/graphmine-captures__ACCOUNT_ID \
+  --destination /workspace/graphmine-captures/graphmine-captures__ACCOUNT_ID \
+  --account-id ACCOUNT_ID
+```
+
+Add `--apply` to merge the validated missing IDs. Archive row/schema hashes and
+account boundaries are checked before writing. Existing rows and review journals
+stay in place; repeat recovery adds nothing. Restored rows remain Legacy capture,
+because an archive without its original event log cannot verify every historical
+turn association. Plans are projected to public workflow v1 locally while raw
+model exchanges remain unchanged. Studio's importer and recovery command share
+a filesystem lock. Stop Studio first if recovering with an older server that
+does not use this lock. `recovery-log.jsonl` records counts and the archive hash.
 
 Run the focused checks from the repository root (use an environment with the
 agent dependencies, pytest, and Selenium; browser cases use local Firefox):
@@ -422,13 +475,18 @@ move it back to restore it.
 | `sft/<planner\|analyst\|workflow>/<split>.jsonl` | Standard chat `messages` rows. Unchanged message content is preserved. Edited legacy outputs use canonical serialization, and question edits also update exact copies inside the hidden payload. Rows with no captured input remain outside training exports. Normalized analytics workflows use the separate `workflow` adapter. |
 | `sft-index.jsonl` | Row identity, file, row number, `row_sha256`, source graph, `conversation`, `origin` (original / annotated / edited / clone / studio-replay) and the source row's hash |
 | `annotations.jsonl` | Tags, review state, labels, notes, authorship, reviewed content/revision, analytics execution evidence and prior Studio attribution retained across export/import cycles |
+| `excluded.jsonl` | Ineligible row IDs, review/correction state and reasons, including rejected, needs fix without correction, unreviewed, and default-excluded legacy captures |
 | `needs-context.jsonl` | Steps written here without a current model input, with the `reason` (not built, not reached by the last build, changed after it) and their `conversation` |
 | `changes.jsonl` | The full edit journal |
 | `manifest.json` | Base dataset, options, counts, warnings, and SHA-256 plus size of every file |
 
-Options: leave out rejected steps and approved-only (both enabled by default). Deleted steps
-are never exported. The export dialog shows beforehand how many written steps
-become training rows.
+Targets are `expected_output ?? model_output`, and only Approved or Corrected
+rows are eligible. Rejected and deleted rows are always excluded. Existing
+schema, approval-revision, evidence and stale-context checks still apply.
+Corrected training rows also carry `rejected_output` with the original model
+output and correction attribution for preference training. The dialog and export
+manifest report approved / corrected / excluded counts. **Include legacy
+captures** is off by default; enabling it does not bypass validation or review.
 
 **Training with an export:** `agent/graphmine_agent/learning/dual_finetune.py`
 checks its own `provenance.json` format and does not read this export

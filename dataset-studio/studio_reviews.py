@@ -1,7 +1,24 @@
 """Revision-bound reviews and portable analytics evidence for Dataset Studio."""
 from copy import deepcopy
 import json
+import logging
 import sys
+
+
+def canonical(value):
+    """Compare JSON values independently of object key order and number spelling."""
+    def normalize(item):
+        if isinstance(item, float) and item.is_integer():
+            return int(item)
+        if isinstance(item, dict):
+            return {key: normalize(val) for key, val in item.items()}
+        if isinstance(item, list):
+            return [normalize(val) for val in item]
+        return item
+    return json.dumps(normalize(value), sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+EDIT_SOURCES = {"manual", "approved_plan", "feedback_route", "chosen_option"}
 
 
 def content_of(ex):
@@ -11,6 +28,73 @@ def content_of(ex):
 class Reviews:
     def _host(self):
         return sys.modules[type(self).__module__]
+
+    def _public_target(self, base, output):
+        output = deepcopy(output)
+        if base.get("capture") and base.get("schema") == "AnalyticsPlanNormalized" and isinstance(output, dict):
+            plan = output.get("plan")
+            if plan and any("arguments" in step for step in plan.get("steps", [])):
+                from graphmine_agent.workflow_plan import to_workflow_plan
+                output["plan"] = to_workflow_plan(plan, self.plan_context(base))
+        return output
+
+    def _target_fields(self, base, state):
+        imported = ((state.get('analytics') or {}).get('example') or {}).get('output')
+        model = self._public_target(base, base.get("output", imported))
+        expected = state.get("expected_output", state.get("output"))
+        expected = self._public_target(base, expected)
+        if expected is not None and canonical(expected) == canonical(model):
+            expected = None
+        return model, expected
+
+    def _migrate_targets(self):
+        """Append the new review representation; never rewrite capture evidence."""
+        counts = {"corrected": 0, "cleared": 0}
+        for rid, old in list(self.overlay.items()):
+            base = self.base.get(rid) or self.base.get(old.get("clone_of"))
+            if not base and old.get('analytics'):
+                base = {'id': rid, 'schema': old['schema'], 'output': old['analytics']['example']['output']}
+            if not base or old.get("target_version") == 1 or not (
+                    {"output", "expected_output"} & old.keys() or "corrected" in old.get("labels", [])):
+                continue
+            state = deepcopy(old)
+            model, expected = self._target_fields(base, state)
+            state.pop("output", None)
+            state.update(target_version=1, expected_output=expected)
+            labels = set(state.get("labels", [])) - {"corrected"}
+            if expected is not None:
+                labels.add("corrected")
+                state.update(edited_by=state.get("edited_by") or state.get("updated_by"),
+                             edited_at=state.get("edited_at") or state.get("updated_at"),
+                             edit_source=state.get("edit_source") if state.get("edit_source") in EDIT_SOURCES else "manual")
+                counts["corrected"] += 1
+            else:
+                for key in ("edited_by", "edited_at", "edit_source"):
+                    state.pop(key, None)
+                counts["cleared"] += 1
+            state["labels"] = sorted(labels)
+            self._write("migrate-expected-output", rid, state)
+        self.target_migration = counts
+        if any(counts.values()):
+            report = {"version": 1, "at": self._host().utc_now(), **counts}
+            with (self.home(self.current) / "target-migrations.jsonl").open("a") as stream:
+                stream.write(json.dumps(report) + "\n")
+            logging.getLogger(__name__).info("Review target migration: %s corrected, %s copies cleared", counts["corrected"], counts["cleared"])
+
+    def _set_expected(self, ex, state, value, source):
+        if source not in EDIT_SOURCES:
+            raise ValueError("Unknown edit_source")
+        value = self._public_target(self.base.get(ex["id"]) or {}, value)
+        if value is not None and canonical(value) == canonical(ex["model_output"]):
+            value = None
+        state.pop("output", None)
+        state.update(expected_output=value, target_version=1)
+        state["labels"] = sorted(set(state.get("labels", [])) - {"corrected"} | ({"corrected"} if value is not None else set()))
+        if value is None:
+            for key in ("edited_by", "edited_at", "edit_source"):
+                state.pop(key, None)
+        elif canonical(value) != canonical(ex.get("expected_output")):
+            state.update(edited_by=getattr(self._host().ACTOR, "name", None), edited_at=self._host().utc_now(), edit_source=source)
 
     def _check_revisions(self, ids, expected):
         if not isinstance(expected, dict) or set(expected) != set(ids):
@@ -70,7 +154,7 @@ class Reviews:
             rid = f"studio-{uuid4().hex[:12]}"
             state = {"schema": row["schema"], "adapter": "workflow", "split": "train", "group": rid,
                      "prompt_fields": [{"path": "question", "label": "User question", "value": row["question"]}],
-                     "output": row["output"], "turns": [], "analytics": deepcopy(bundle),
+                     "expected_output": None, "target_version": 1, "turns": [], "analytics": deepcopy(bundle),
                      "source_authorship": deepcopy(row["authorship"]),
                      "imported_by": getattr(ACTOR, "name", None), "imported_at": utc_now()}
             self._write("import-analytics", rid, state)
