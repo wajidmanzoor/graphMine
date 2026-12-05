@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 31,
-  "validated_backend_count": 49,
+  "problem_count": 32,
+  "validated_backend_count": 50,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -990,6 +990,47 @@
           "validation_reports": [
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-source-shortest-paths",
+      "research_problem": "single_source_shortest_paths",
+      "usage": "graphmine-native run single-source-shortest-paths GRAPH.json --backend lemon --parameters PARAMS.json",
+      "backends": [
+        {
+          "id": "lemon",
+          "display_name": "LEMON Bellman\u2013Ford",
+          "topic": "single_source_shortest_paths",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "LEMON",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "directed_or_undirected",
+            "negative_weights_explicit",
+            "exact_rational_costs",
+            "typed_external_ids",
+            "deadline_accounting"
+          ],
+          "limits": {
+            "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+            "negative_cycles": "reject source-reachable cycles in the normalized graph",
+            "normalization": "drop loops; minimum parallel length; preserve direction",
+            "integer_indices": "at most INT_MAX vertices and normalized arcs",
+            "cutoff": "nonnegative, inclusive, applied after solving",
+            "arithmetic": "exact rational over admitted binary64 values"
+          },
+          "validation_reports": [
+            "validation/extension/high-lemon/native-completion.xml",
+            "validation/extension/high-lemon/installed/summary.json"
           ]
         }
       ]

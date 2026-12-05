@@ -164,7 +164,8 @@ json::object numeric_diagnostics(bool exact) {
 
 json::object shortest_paths(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
-  fields(args, {"source", "cutoff", "return_predecessors"}, {"source"});
+  if (backend == "lemon") return lemon_shortest_paths(graph, args, work);
+  fields(args, {"source", "cutoff", "return_predecessors", "weight_policy"}, {"source"});
   const auto source = graph.dense_index(external_id(args.at("source")));
   std::optional<Exact> cutoff;
   if (args.contains("cutoff") && !args.at("cutoff").is_null()) {
@@ -192,6 +193,7 @@ json::object shortest_paths(const Graph& graph, const json::object& args,
   if (exact) port["exact_score_field"] = "distance_exact";
   return {{"parameters",
            {{"source", args.at("source")},
+            {"weight_policy", "nonnegative"},
             {"cutoff", args.contains("cutoff") ? args.at("cutoff") : json::value(nullptr)},
             {"return_predecessors", predecessors}}},
           {"result", {{"distances", rows}}},

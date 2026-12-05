@@ -21,6 +21,8 @@ def native_sources():
         "library/runtime", "library/include", "library/src", "library/cmake", "library/CMakeLists.txt",
         "library/third_party/cugraph/PROVENANCE.json",
         "library/third_party/networkit/PROVENANCE.json",
+        "library/third_party/lemon/PROVENANCE.json", "library/third_party/lemon/SOURCE_LOCK.json",
+        "library/third_party/lemon/upstream",
         "catalog/family.json", "catalog/problems.json", "catalog/topics.json",
         "tools/generate_families.py", "tools/validate_families.py", "tools/family_catalog.py",
     ], cwd=ROOT, text=True).splitlines()

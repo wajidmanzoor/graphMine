@@ -3611,6 +3611,14 @@
           }
         ]
       },
+      "weight_policy": {
+        "type": "string",
+        "default": "nonnegative",
+        "enum": [
+          "nonnegative",
+          "allow_negative"
+        ]
+      },
       "return_predecessors": {
         "type": "boolean",
         "default": true

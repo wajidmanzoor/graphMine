@@ -1,0 +1,8 @@
+#include "internal.hpp"
+
+namespace graphmine::runtime {
+bool lemon_compiled() noexcept { return false; }
+json::object lemon_shortest_paths(const Graph&, const json::object&, Work&) {
+  throw Failure("backend_unavailable", "Build with GRAPHMINE_WITH_LEMON to use LEMON");
+}
+}  // namespace graphmine::runtime

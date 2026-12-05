@@ -6,6 +6,9 @@ It records the pre-implementation state; later batch changes are recorded in the
 addenda and STATUS.md. S1 approval does not clear S2 (private-source vendoring)
 or S3 (license-gated code).
 
+The user's 2026-12-05 testing update is recorded under
+[Validation cadence](#validation-cadence-user-update-2026-12-05).
+
 ## Phase 0 scope and inventory
 
 The input has 444 implementation records for 148 problems: 73 new and 75 already
@@ -420,8 +423,47 @@ native executions; Python/worker evidence must identify the actual runtime and
 must not masquerade as a native report. Metadata-only catalog inclusion does not
 make a backend selectable without applicable execution evidence.
 
-Required commands after implementation, with build paths provisioned by the
-batch (none is claimed to have passed in Phase 0 unless STATUS says so):
+### Validation cadence (user update, 2026-12-05)
+
+The user requested removal of redundant checks and small-graph testing to
+accelerate integration. Apply the following cadence to extension batches:
+
+- During development, run the changed backend's public-API fixtures, independent
+  oracle/parity checks, and tests of affected routing or contracts. Prefer
+  deterministic graphs with 0-8 vertices and a small fixed set of random seeds;
+  retain cases for direction, weights, loops, duplicate edges, typed IDs,
+  disconnected inputs and rejected profiles where applicable. Larger fixtures
+  need a specific boundary, convergence, cancellation or regression to cover.
+- Finish a dependency batch before running broad regression suites. Run the
+  complete Python and agent suites once for the stable batch; do not repeat them
+  for each backend, documentation edit, status update or PR-description change.
+  Following a failure or relevant source/build/dependency change, rerun the
+  affected checks and record which results remain valid.
+- Reuse incremental builds. Run installed-consumer, missing-dependency and
+  CUDA-off checks once per relevant batch/build configuration, grouping backend
+  calls in the same run. A distinct configuration still needs its own evidence.
+- Reuse a matching CI result instead of duplicating the same suite locally only
+  when its test selection, source and dependency versions, and build options
+  cover the required configuration. The current default CPU CI job runs agent
+  unit tests and selected native completion tests; it does not replace the full
+  Python suite or the optional extension-backend fixtures.
+- Regenerate catalogs and execution evidence when their inputs change; do not
+  repeat unchanged audits. Keep source/binary/dependency hashes accurate and
+  record the source state, commands, elapsed time and results once per batch.
+  Missing or stale evidence is not a passing result.
+- Keep full performance benchmarks and model training in Phase 6. Routine
+  adapter validation uses small correctness fixtures; a performance claim
+  requires its own measured evidence.
+
+For packaged upstream libraries, reuse their pinned public entry points and
+batch adapters around the shared dependency. Check existing registrations before
+adding a backend. Upstream algorithm code remains unchanged; library setup and
+shared conversion code should be reused across methods.
+
+The checks below are batch acceptance checks, shared by the backends in that
+batch, rather than a command list to repeat per backend. Build paths are
+provisioned by the batch (none is claimed to have passed in Phase 0 unless
+STATUS says so):
 
 ```bash
 python tools/sync_problem_contracts.py --write
@@ -437,6 +479,24 @@ ctest --test-dir build/extension-cpu --output-on-failure
 python tools/build_native_execution_evidence.py --build build/extension/runtime --source-root . --reports validation/extension/reports --junit validation/extension/ctest.xml
 python tools/audit_native_runtime.py --cpu-build build/extension-cpu/runtime --gpu-build build/extension/runtime --gpu-source-root . --report-root validation/extension/reports --output catalog/native_runtime_coverage.json
 python tools/audit_python_analytics.py
+```
+
+Some current tools require explicit report/library arguments; inspect their CLI
+and supply the batch's evidence paths. Adapt the native binary path to the CMake
+target layout rather than claiming an assumed path exists. In addition, run the
+installed C/C++ and wheel consumer tests, worker deadline/cancellation tests,
+catalog/site build checks, and relevant routing cases, following the cadence
+above.
+
+Build/configure both targets and generate the fixture reports/JUnit before
+running their evidence builder; the commands above list required checks, not
+their complete setup sequence.
+
+### Phase 6 benchmarks and model training
+
+Run this separately after integration, rather than for each adapter batch:
+
+```bash
 EXT_DATA=/home/wajid/graphmine-extension-20261205/data
 EXT_MODELS=/home/wajid/graphmine-extension-20261205/models
 python tools/benchmark_backends.py --full --benchmark-id extension-2026-12-05 --data-dir "$EXT_DATA" --model-dir "$EXT_MODELS"
@@ -444,17 +504,9 @@ graphmine-agent backend-model train --data-dir "$EXT_DATA" --model-dir "$EXT_MOD
 graphmine-agent backend-model report --data-dir "$EXT_DATA" --model-dir "$EXT_MODELS"
 ```
 
-Some current tools require explicit report/library arguments; inspect their CLI
-and supply the batch's evidence paths. Adapt the native binary path to the CMake
-target layout rather than claiming an assumed path exists. In addition, run the
-installed C/C++ and wheel consumer tests, worker deadline/cancellation tests,
-catalog/site build checks, and relevant routing cases. Model training uses paired
-measurements and graph-separated holdout splits; report eligible/skipped/failed
-comparisons and held-out regret/latency without applying an unreviewed artifact.
-
-Build/configure both targets and generate the fixture reports/JUnit before
-running their evidence builder; the commands above list required checks, not
-their complete setup sequence. The external data/model paths are proposed
+Model training uses paired measurements and graph-separated holdout splits;
+report eligible/skipped/failed comparisons and held-out regret/latency without
+applying an unreviewed artifact. The external data/model paths are proposed
 isolated staging locations, not created in Phase 0. Storage validation requires
 persistent paths outside the repository and `/tmp`. This matters because the
 current `models.train` writes its supplied directory's `shared/current` pointer.
@@ -528,5 +580,33 @@ Current actions are **351 integrate, 29 already-present, 62 defer, 2 reject**;
 **11 done**, leaving 340 integrations planned. PR #12 contains this batch;
 the full validation counts and the resolved Vega setup failure are recorded in
 [high_networkit_checks.json](high_networkit_checks.json). The known Studio browser
-failure remains out of scope, and CI must pass before merging the PR.
+failure remains out of scope. All three final CI jobs passed and PR #12 merged
+into `expandLib` as `603ec362`.
 Private-fork S3 questions remain pending and do not block permissive libraries.
+
+## High LEMON execution update
+
+`ext/3-high-lemon` adds CSV 39 after the NetworKit batch. The official 1.3.1
+archive identifies Mercurial revision `bdabbf66b2ad131199059736178664f44c69adaf`.
+One BSL-1.0 dependency snapshot serves the library; only this High-priority row is
+being integrated now. Its 133 selected source/build/notice files are unchanged.
+`GRAPHMINE_WITH_LEMON` defaults ON and provides an OFF stub. A GraphMine CMake
+recipe compiles the same seven core files as upstream without importing its
+legacy global policies or optional solver dependencies.
+
+The explicit `weight_policy=allow_negative` mode calls unchanged Bellman–Ford,
+rejects reachable negative cycles and preserves the existing nonnegative default.
+Exact rational operation traits preserve native CPU costs. CSV 39 is now done:
+public API fixtures, independent oracles, installed C/C++ consumers, explicit OFF
+stubs, parity and current-build evidence passed. This brings the completed count
+to **12**, with **339 integrations planned**. The catalog declares 89 problems,
+153 native pairs and 86 Python profiles.
+
+The revised cadence was applied: one completed full Python run (29,851 passed,
+3 GPU skips, 552.1 s wall) and one full agent run (2,454 passed, 62 skipped,
+2 failures, 1,305.0 s wall). A GPU test-prerequisite correction was followed by
+the affected planning module only (93 passed, 2 skips, 227.6 s wall). The known
+Studio browser failure remains out of scope. Passing CTest and frontend checks
+were reused where their inputs were unchanged; affected native evidence was
+refreshed after the family-validator encoding fix. Full counts, source changes,
+superseded attempts and timings are in [high_lemon_checks.json](high_lemon_checks.json).

@@ -3,22 +3,23 @@
   "topic_id": "single_source_shortest_paths",
   "name": "Weighted Single-Source Shortest Paths",
   "category": "paths",
-  "problem_statement": "Compute minimum path-weight sums from one source to every vertex in a graph with nonnegative edge weights.",
+  "problem_statement": "Compute minimum path-weight sums from one source to every vertex. The default requires nonnegative stored lengths; explicit weight_policy=allow_negative admits signed lengths and rejects negative cycles reachable from the source after normalization.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph",
     "requirements": {
       "direction": "directed_or_undirected",
-      "weights": "required_nonnegative",
+      "weights": "optional_finite; nonnegative by default, signed only with explicit weight_policy=allow_negative; omitted lengths are one",
       "timestamps": "ignored",
       "vertex_attributes": "ignored",
       "edge_attributes": "ignored"
     },
     "normalization": [
-      "Preserve all declared vertices, including isolated vertices.",
-      "Preserve direction; an undirected projection must be explicitly requested.",
-      "Declare the treatment of self-loops and parallel edges before execution; an adapter must reject unsupported cases."
+      "Preserve all declared vertices and typed external IDs, including isolates.",
+      "Preserve direction; undirected edges become two directed arcs.",
+      "Discard self-loops and retain the minimum length of parallel arcs. Negative-cycle checks apply to this normalized graph.",
+      "The default validates nonnegative stored lengths before loop removal; signed mode admits negative self-loop lengths and then discards those loops."
     ]
   },
   "problem_inputs": [
@@ -41,6 +42,17 @@
       "required": false,
       "description": "Return predecessor paths.",
       "default": true
+    },
+    {
+      "name": "weight_policy",
+      "type": "enum",
+      "values": [
+        "nonnegative",
+        "allow_negative"
+      ],
+      "required": false,
+      "default": "nonnegative",
+      "description": "The existing default requires nonnegative stored lengths. Explicit allow_negative selects a Bellman-Ford backend and rejects source-reachable negative cycles."
     }
   ],
   "required_outputs": [
@@ -64,24 +76,34 @@
   ],
   "solution_semantics": {
     "objective": "Minimize path-weight sum from the source.",
-    "exactness": "Exact distances up to declared floating-point tolerance; negative weights are outside this contract.",
+    "exactness": "Exact costs up to the backend-declared arithmetic. Native cpp and LEMON use exact rational arithmetic over admitted binary64 edge values; rounded numeric displays include an authoritative exact fraction. GPU backends retain their float64 profile and nonnegative-only limits.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-    "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+    "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+    "negative_cycles": "With allow_negative, any source-reachable negative cycle in the normalized graph rejects the request, even if a cutoff hides affected vertices. Unreachable negative cycles do not invalidate source distances.",
+    "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination."
   },
   "validation_rules": [
-    "Compare distances with Dijkstra on small fixtures.",
-    "Every reachable nonsource predecessor satisfies the path-distance recurrence.",
-    "All weights are nonnegative and finite."
+    "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
+    "Compare signed-length distances with independent exhaustive simple-path and Bellman-Ford oracles on graphs without reachable negative cycles.",
+    "Every returned nonsource predecessor belongs to the upstream shortest-path forest and satisfies the exact cost recurrence.",
+    "Retain typed IDs, null unreachable distances, source distance zero and the declared normalization.",
+    "Reject reachable negative cycles, including an undirected negative edge; do not reject an unreachable negative cycle."
   ],
   "edge_cases": [
     "Zero-weight edges and cycles are valid.",
-    "An isolated source has distance zero."
+    "An isolated source has distance zero.",
+    "Signed mode discards negative self-loops; the default retains its nonnegative stored-length validation.",
+    "With signed lengths, a path can leave the cutoff range and return; filter only final distances.",
+    "A predecessor may be outside the cutoff; output describes the complete upstream shortest-path tree.",
+    "A source not present in the graph, including an empty graph, is invalid."
   ],
   "evaluation_metrics": {
     "correctness": [
-      "Compare distances with Dijkstra on small fixtures.",
-      "Every reachable nonsource predecessor satisfies the path-distance recurrence.",
-      "All weights are nonnegative and finite."
+      "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
+      "Compare signed-length distances with independent exhaustive simple-path and Bellman-Ford oracles on graphs without reachable negative cycles.",
+      "Every returned nonsource predecessor belongs to the upstream shortest-path forest and satisfies the exact cost recurrence.",
+      "Retain typed IDs, null unreachable distances, source distance zero and the declared normalization.",
+      "Reject reachable negative cycles, including an undirected negative edge; do not reject an unreachable negative cycle."
     ],
     "performance": [
       "end-to-end time",

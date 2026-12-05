@@ -6,6 +6,7 @@ when pytest fails. No production configuration, GPU or remote database is used.
 """
 
 import argparse
+import json
 import os
 import shutil
 from pathlib import Path
@@ -59,7 +60,12 @@ def main():
         run("oracles", [sys.executable, "-c",
             "from pathlib import Path; from tools.validate_native_runtime import validate; "
             "import sys; validate(Path(sys.argv[1]), 'cpu', 0, Path(sys.argv[2]))", build, reports])
-        run("completion", [sys.executable, "-m", "pytest", "-q", *[f"library/tests/{name}.py" for name in COMPLETION],
+        completion = list(COMPLETION)
+        native_catalog = json.loads(subprocess.check_output([build / "graphmine-native", "catalog"], env=env))
+        if any(backend["id"] == "lemon" and backend["compiled"]
+               for problem in native_catalog["problems"] for backend in problem["backends"]):
+            completion.append("test_native_lemon_extension")
+        run("completion", [sys.executable, "-m", "pytest", "-q", *[f"library/tests/{name}.py" for name in completion],
                            "--junitxml", reports / "completion.xml"])
         # The evidence verifier deliberately accepts only checkout-relative
         # reports. Keep a disposable, ignored copy here, with CI artifacts in

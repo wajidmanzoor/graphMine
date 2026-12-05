@@ -101,3 +101,17 @@ def test_networkit_exact_profiles_match_upstream_python_twin(directed, problem):
     result = run(problem, graph, backend="networkit", device="cpu", parameters=parameters)
     values = {r["vertex"]: r[field] for r in result["ports"][port]["value"]}
     assert values == pytest.approx(expected, abs=3e-6 if problem == "eigenvector-centrality" else 1e-10)
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_LEMON") != "1",
+                   reason="Native LEMON parity requires the enabled dependency")
+@pytest.mark.parametrize("directed", [False, True])
+@pytest.mark.parametrize("source", [0, "0", "isolate"])
+def test_lemon_nonnegative_mode_matches_existing_exact_python_twin(directed, source):
+    graph = Graph.from_edges([(0, "0", 3), ("0", "tail", 2), (0, "tail", 8)],
+                             vertices=[0, "0", "tail", "isolate"], directed=directed)
+    native, python = [run("single-source-shortest-paths", graph, backend=b, device="cpu",
+                         parameters={"source": source}) for b in ["lemon", "networkx"]]
+    values = [{r["vertex"]: r["distance"] for r in result["ports"]["distances"]["value"]}
+              for result in [native, python]]
+    assert values[0] == values[1]

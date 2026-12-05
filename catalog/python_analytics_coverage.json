@@ -11,7 +11,7 @@
     {
       "id": "cpu-native-ingestion",
       "status": "passed",
-      "tests": 29848,
+      "tests": 29854,
       "failures": 0,
       "skipped": 3,
       "changed_sources": [],
@@ -36,9 +36,9 @@
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "6b5339166186c0db0b548b14aec9fc5fc7bae40e9b1436141b861aa04e31621c",
+      "report_sha256": "e931d68ee877913fe5a73ff4f9ca6e5a5de4048e6c6b6c6e8a4ff4a2156d35b7",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "5e0d35527a2d8d8e93eda9fdc5bbf7302a39d7ca65619ec2828b2c6efd2e6fba",
+      "metadata_sha256": "bbf47dd15b5642c495e3e532dd42ae2221e32400ffab6ae7f299343b11257859",
       "packages": {
         "networkx": "3.7",
         "numpy": "2.5.5",
@@ -544,7 +544,7 @@
       "topic_id": "single_source_shortest_paths",
       "name": "Weighted Single-Source Shortest Paths",
       "contract": "problems/39_single_source_shortest_paths/problem.json",
-      "contract_sha256": "f5122bbaa0032a5740b0b46c24f24fc1223729e8c75e5f1f9b097ff282986ab2",
+      "contract_sha256": "9231a04706217911382d536375dbaeec7051ec4929a722310f3eeb068cfc3498",
       "cpu_problems": [
         "single-source-shortest-paths"
       ],

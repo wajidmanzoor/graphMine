@@ -6,3 +6,5 @@ validation/algorithm_repairs/**/fixtures/** -text -whitespace
 validation/repaired_library/results/** -text -whitespace
 # Preserve pytest's original diagnostics and the hashes of recorded reports.
 validation/python_analytics/*.xml -text -whitespace
+# Preserve the pinned upstream archive bytes, including its original whitespace.
+/library/third_party/lemon/upstream/** -text -whitespace

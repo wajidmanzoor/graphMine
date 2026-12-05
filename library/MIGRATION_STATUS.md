@@ -1,12 +1,14 @@
 # GraphMine migration status
 
-The unified catalog currently declares 89 problems, 152 native backend pairs
+The unified catalog currently declares 89 problems, 153 native backend pairs
 and 86 Python profiles. Execution requires matching validation evidence for the
 selected build; these are declaration counts, not a claim that every optional
 backend is compiled or validated on this machine. Current batch completion and
 remaining gates are recorded in [Extension Status](../docs-internal/extension/STATUS.md).
 The seven optional NetworKit adapters and their unchanged upstream source are
 described in [the build guide](docs/networkit.md).
+The LEMON Bellman–Ford adapter adds an explicit negative-weight shortest-path
+mode; see [its contract and build guide](docs/lemon.md).
 
 The inventory below records the earlier 13-operation GPU adapter checkpoint.
 [Native Core Migration](../docs/NATIVE_CORE_MIGRATION.md) records the intermediate
