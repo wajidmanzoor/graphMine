@@ -1,6 +1,16 @@
-# S3 license-review list (prepared at S1)
+# S3 license-review list
 
 All 45 input license-gate rows remain deferred: 15 classified as copyleft and 30 as check-license in the original CSV. This file prepares the later S3 review; it is not a request to approve these dependencies at S1. No gated source has been added, even behind an optional flag. Rabbit Order is evaluation-only and must not be vendored.
+
+The 2026-12-05 private-fork inspection adds **two embedded-source checks**:
+CSV 122 (CuPlex maximal k-plex counting) and CSV 133 (FastQC maximal quasi-clique
+enumeration). The fork advertises Apache-2.0, but the cited original sources have
+unresolved license/provenance evidence. The exact proposed pin, file hashes,
+public source revisions, review scope and requested private-submodule arrangement
+are in [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md). There are now **47 direct
+S3 review rows**; fork rows 128 and 134 also remain deferred because they share
+that submodule. The user's **private submodule** answer clears S2 only. The
+original CSV license labels below are preserved and are not license conclusions.
 
 The input license text is retained for traceability. ORCA is now confirmed as GPL by its [upstream download page](https://file.biolab.si/biolab/supp/orca/), so its unknown label is not permission to integrate. All other labels still require inspection of the pinned source license and applicable dependency notices before importing code.
 

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only license and provenance review; not execution evidence",
+  "sources": [
+    {
+      "repository": "https://github.com/KaiqiangYu/SIGMOD24-MQCE",
+      "revision": "488af494dcc9fa23093b99d36c639453e7c24ced",
+      "archive_sha256": "1c21f1a6b7b772205221657acae6f9a3f6edbb3fa6186de0a47f953c6cba6766",
+      "license_file_paths": [],
+      "text_file_sha256": {
+        "README.md": "49adbeb365442ed9cb8e661a7153bda076b8e683d9328f1faea67f0416e058cb",
+        "code/FastQC/CMakeLists.txt": "30b30553296eec80b2a85867a94da330a77266b9d14982f2f595f763262c557f",
+        "code/FastQC/Corepruning.h": "f2cc2a2835c283b6b4d8925811dc10cd3bd824e4205d0ecda079a3f8b8cd9ba6",
+        "code/FastQC/Defines.h": "2d334bcfcb76defcd6f381c2ac0e3fd34cd599e079ecf980893e9636e889ee04",
+        "code/FastQC/FastQC.h": "0a2d3540c7348ccb7b5a525d5d5a9de5972eed6cc363a0c7d3fd0e2e043f7235",
+        "code/FastQC/RandList.h": "f61a6caae096a1e16a83055df4f16c455ff802920dd34f52569910d24236c1be",
+        "code/FastQC/Util.h": "0482d1318eb82b424338f5872ea043d7cd8ff79d634b8e6b67f593200b8f75c9",
+        "code/FastQC/main.cpp": "66a38a4ff9004e7ff7bbbff408dee77a3d389612a662ec31ad3e7afd9acc96ac",
+        "code/README.md": "50bea47bc8bd58ad8630094f053c042042974fe20a0192c03d73ea3a755c5766",
+        "code/maximal_check/Makefile": "139ba8a55a3fe394fa111df3caba5c22a090f6bc96f123422d8d69736b229b31",
+        "code/maximal_check/RmNonMax.cpp": "7f3354b7b8c87ae60ddc029a3f486f2f4e8bc9d2933a4f01e041d293ba6c1c38",
+        "code/maximal_check/RmNonMax.h": "bc3d8ef63953d5da38d90870077c1edeb9c05010db4befd9d1e59e0ef42abbe5",
+        "code/maximal_check/data.cpp": "320d4b77d2b848265295e4a9a5541636dc85a94eb406d65b3bdf648271e14438",
+        "code/maximal_check/data.h": "7ab18a4661b97564510e9d612116b6ae7e6cdfe1c49441af5dbca025c7eeafbb",
+        "code/maximal_check/graph.cpp": "92e3b422551548c7c6d109a580967fde32a537e062dbbbab8f369fb613bc96c6",
+        "code/maximal_check/graph.h": "9a4fca09a0d8625c330fc9ff072208925aa4a5efd895069ea08d32b956a59e93",
+        "code/maximal_check/main.cpp": "095bdc265b02ef13a501f8e9189d847c13b0bb4a3c0fc716e6a92a31007b30dd"
+      },
+      "license_notice_matches": []
+    },
+    {
+      "repository": "https://github.com/MuhammadShaheer1/Maximal-kPlex-Enumeration",
+      "revision": "7d0317e4e491dbceb16885b91e18fa32e66b2eaa",
+      "archive_sha256": "4bb7c03cbe25ee18bd10d32b55cbe7f82fd9da234face8eff7af604b16a41218",
+      "license_file_paths": [],
+      "text_file_sha256": {
+        "README.md": "2346d51eba6b2fa71300ee10840ed9369ee24d40cee76cb89238c8f398efd7a7",
+        "compile.sh": "aa3e2c7e150c43fbd6b048cdc82f0bd8b4bdcc719da275ba5d0b58547f635569",
+        "inc/MBitSet.h": "cbcb50168635a07f569c986acb5aec5032c38a33d034cc4a073fcd168561db34",
+        "inc/MRandSet.h": "903cfb3a9225cf64d85d90e7479f3a90ff759490b8680b379dbdc377ef9e729a",
+        "inc/MStack.h": "0ee030fbb6201936183903d4d456efee4f3433364d88b9923de65f2c708cdbfc",
+        "inc/common.h": "4d471b62c8c3bb5433e90d5c370ab3972121ab91e45b0d07fc21f6ee7e56db52",
+        "inc/config.h": "f83729ab7483bd4ddb958faeeb09b7e4dc926ab116291530e2f2e39dfa61e5b3",
+        "inc/degeneracy.h": "3d62e0095f69fca52c49a10f50ffbde52a2707406e37170dc0800c4854a0061b",
+        "inc/device_funcs.h": "c7027cd29093e2cde5492735bcc967760582e3a38b75f1df857f6a6bdd0d09af",
+        "inc/free_memories.h": "8d74caee249394c18c8ad05bc390a2a92b686430fef5329828f8aa1f72dd45de",
+        "inc/gpu_memory_allocation.h": "4e33ddf3843df6324d5ca57f7c721e218c60ac414d6a22fe9f1f82d79334dd27",
+        "inc/graph.h": "4e611d33384051849521770a7311033c8639eefd5f279be9741bc51aba6bb5c6",
+        "inc/graphIO.h": "87bccc24465edccbdee06316f03f5d800ca579e700e897d7d708bf7c4ab22102",
+        "inc/host_funcs.h": "183b398cf714776ee39b3b3034db00e96daffed494d5986f4e2bbf06ecf9734c",
+        "inc/kPlexEnum.h": "6ca64305406adf07bc77233f16ed566f32c3e3635be44be98ac6a4c08565e1d3",
+        "inc/sequence.h": "202bb5ebb107e5335811911b621a63a60ad9a9731570c4d0c595a165b66055ca",
+        "inc/timer.h": "5f05caba4ceffbec18162c7705ebf32679c4e7c5aac46009f6a7c756055dc729",
+        "inc/utils.h": "b61295942a071689b48d6941eac177cf6f08fff6885bd0dba1b5159c1bdc0861",
+        "main.cu": "ae3e30d46713a0d6d7e043c3eda5c3f51a035eae6d9cdc36baaffd6411c86226",
+        "src/device_funcs.cu": "d5ad42652f025030827fcd9508af09a550c6bdf3326ee64004cb0bc1b1867632",
+        "src/device_funcs_old.cu": "96ac90d47a82bfe4bd0f7af480e6a70c6eb5f7ec64b775e5582e873590ea3997"
+      },
+      "license_notice_matches": []
+    }
+  ],
+  "review_date": "2026-12-05",
+  "s2": {
+    "status": "approved",
+    "user_answer": "private submodule",
+    "repository": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+    "proposed_path": "library/third_party/cugraph-gthinker/upstream",
+    "proposed_revision": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+    "tree": "fb72f4a39d91cb3708a6acec5cf2ab0b4b5d6972",
+    "source_added_to_graphmine": false
+  },
+  "s3": {
+    "status": "pending",
+    "direct_new_rows": [
+      122,
+      133
+    ],
+    "shared_dependency_rows": [
+      128,
+      134
+    ],
+    "original_gated_row_count": 45,
+    "direct_gated_row_count": 47,
+    "finding": "Embedded-source license/provenance unresolved; no assertion about rights held by the fork authors"
+  },
+  "fork_files": {
+    "LICENSE": {
+      "sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+      "git_blob": "3ba63d53f4bd8e218b5dd244b68b63d00bf30c66"
+    },
+    "cpp/src/quasi_cliques/fqc_engine.hpp": {
+      "sha256": "50d0073bf88605064a5d0792e8cf07d40c0d987f0a423f1fbc534c7d71ac2186",
+      "git_blob": "c11b9310f5432264c3acb9e9cfe5cd54acec9b33"
+    },
+    "cpp/src/kplexes/kpx_core.h": {
+      "sha256": "cb51479efc3647121b9233f0189755937699774796f1b872c547b1cb2d96daaa",
+      "git_blob": "e498e1b610f08c8ff0a9835c11be72e41e49f953"
+    },
+    "cpp/src/kplexes/kpx_s1.h": {
+      "sha256": "39ae40f40cf9ddff247b060a00dd92e862a4e8f1e63bd488a3139b2a2b0b4696",
+      "git_blob": "6e3992b3e073d55e39de60eb2ffd36f67d0497b6"
+    },
+    "cpp/src/kplexes/kpx_prep.h": {
+      "sha256": "5a0747e5ee86b3e4321e6fdbc4da38d78115cc359e41b2957adc38cf567152cb",
+      "git_blob": "de1cc849f480bf29e93aed96ecd8fd5eb2288d2a"
+    },
+    "KPLEX_PORT_REPORT.md": {
+      "sha256": "3bd66abd7d7c47765875930710768cdd15866806345a62769c98bcbdaf4f4bce",
+      "git_blob": "6a8a216b1d5176214baa5627b0351588248b2588"
+    },
+    "cpp/src/kplexes/DESIGN_kplex.md": {
+      "sha256": "f841fe985a57f9887e1f7acf51eb4b28fe0795478a2610e401031f2615950b0c",
+      "git_blob": "7195d7560ed8c9cedef92e4a06eda701c585f898"
+    }
+  },
+  "cuplex_origin_revision": {
+    "reported_repository": "MuhammadShaheer1/Maximal-kPlex-Enumeration",
+    "reported_branch": "opt/v2",
+    "reported_revision": "4362218",
+    "commit_endpoint_status": 422,
+    "commit_endpoint_message": "No commit found for SHA: 4362218",
+    "advertised_heads": {
+      "development": "4722608691ebd52914cd2ea3c326a621716a2c57",
+      "main": "7d0317e4e491dbceb16885b91e18fa32e66b2eaa"
+    },
+    "public_main_is_not_reported_revision": true
+  },
+  "execution_validation": {
+    "built": false,
+    "public_api_fixture": false,
+    "validated": false
+  }
+}

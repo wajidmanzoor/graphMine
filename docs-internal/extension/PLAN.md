@@ -491,6 +491,28 @@ no confidence guarantee. The pinned implementation's inconsistent n-1-source
 case is rejected; the existing all-source default is preserved. Numerical spectral
 profiles declare normalization, convergence residuals and typed ID restoration.
 
-S2 is next in dependency order. Its four private-fork rows remain deferred pending
-the user's choice of vendoring method. S3's 45 rows remain deferred. See STATUS.md
-for current validation and completion counts.
+The next dependency is the private fork. The subsequent S2 decision and S3
+findings below supersede the original vendoring gate. See STATUS.md for current
+validation and completion counts.
+
+## Private-fork review after S2 approval
+
+On 2026-12-05 the user selected **private submodule**, clearing S2 for
+`git@github.com:yanlab19870714/cugraph-gthinker.git`. The proposed immutable pin
+is `5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e`. Use one optional dependency at
+`library/third_party/cugraph-gthinker/upstream`, with
+`GRAPHMINE_WITH_CUGRAPH_GTHINKER=OFF`. Do not ask for the vendoring method again.
+
+The High batch contains IDs 122 and 133; IDs 128 and 134 remain Medium. The fork
+targets RAPIDS 26.12, while the public batch uses 26.10, so its future native
+adapter needs an isolated worker and a separate pinned dependency prefix.
+
+[PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md) records the remaining S3 review:
+the fork's embedded CuPlex and FastQC source origins have unresolved license
+evidence despite its Apache-2.0 notices. No private gitlink or source has been
+added. All four rows stay deferred, two for direct S3 review and two for the
+shared dependency. Current totals remain **352 integrate, 29 already-present,
+61 defer and 2 reject**, with **4 done**. There are 47 direct S3 review rows,
+including the original 45; approval of the two fork components would not clear
+the others. Source hashes and inspection limits are in
+[private_fork_review.json](private_fork_review.json).
