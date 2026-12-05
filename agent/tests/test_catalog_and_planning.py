@@ -39,7 +39,9 @@ def value_for(specification: dict) -> object:
 def test_catalog_has_full_problem_problem_and_domain_context(
     catalog: Catalog,
 ) -> None:
-    assert len(catalog.topics) == 70
+    expected_topics = {json.loads(path.read_text())["topic_id"]
+                       for path in (catalog.settings.repository_root / "problems").glob("[0-9][0-9]_*/problem.json")}
+    assert set(catalog.topics) == expected_topics
     assert len(catalog.instructions) == 24
     assert len(catalog.domains) == 9
     assert catalog.domain("fraud_detection").name == "Fraud and financial crime"
@@ -60,7 +62,7 @@ def test_research_collection_does_not_register_unvalidated_algorithms(catalog: C
     inventory = json.loads(
         (catalog.settings.repository_root / "problems/_collection/research_inventory_2026_10_09.json").read_text()
     )
-    assert set(catalog.topics) == {item["problem_id"] for item in inventory["problems"]}
+    assert {item["problem_id"] for item in inventory["problems"]} <= set(catalog.topics)
     for item in inventory["problems"]:
         record = catalog.topic(item["problem_id"])
         assert record["research_collection"]["algorithm_records"] == item["entries"]

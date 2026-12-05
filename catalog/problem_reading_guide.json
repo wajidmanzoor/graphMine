@@ -151,7 +151,7 @@
   },
   "centrality_influential_node_mining": {
     "formula": "\\operatorname{rank}(V) = \\operatorname{sort}_{v\\in V} c(v)",
-    "notation": "c is the chosen centrality, such as degree, PageRank, or betweenness; these measure different forms of importance.",
+    "notation": "c is the chosen centrality, such as degree, PageRank, or betweenness; these measure different forms of importance. Eigenvector centrality uses a principal adjacency eigenvector; Katz adds an attenuated contribution from all walks and a uniform baseline. These differ from PageRank, which normalizes outgoing transition probabilities. Sampling betweenness is an explicitly requested estimate and has no confidence guarantee in the cuGraph profile.",
     "question": "Which vertices have the most direct connections?"
   },
   "personalized_pagerank_rwr": {
@@ -353,5 +353,10 @@
     "formula": "s(h,r,t)=f(z_h,z_r,z_t)",
     "notation": "The declared embedding model scores typed directed triples; a score is not a verified relationship.",
     "question": "Score candidate relationships in this knowledge graph."
+  },
+  "hits_hubs_authorities": {
+    "formula": "h \\propto A a,\\quad a \\propto A^{T}h,\\quad \\|h\\|_1=\\|a\\|_1=1",
+    "notation": "A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities; authorities receive links from strong hubs. Both score vectors are returned.",
+    "question": "Which vertices are good hubs and which are authoritative destinations?"
   }
 }

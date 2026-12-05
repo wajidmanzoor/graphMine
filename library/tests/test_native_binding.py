@@ -141,7 +141,7 @@ def test_native_catalog_and_python_families_are_identical():
     assert native["families"] == FAMILIES
     assert lib.list_algorithms() == native["problems"]
     topics = {row["id"]: row for row in native["topics"]}
-    assert len(topics) == 71
+    assert set(topics) == set(json.loads((ROOT / "catalog/topics.json").read_text()))
     for card in lib.list_algorithms():
         assert card["family"] == topics[card["topic_id"]]["family"]
         assert card in lib.family(card["family"]).list_algorithms()

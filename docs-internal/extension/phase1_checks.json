@@ -20,7 +20,7 @@
       "skipped": 0,
       "passed": 29820,
       "path": "validation/python_analytics/cpu-native-ingestion.xml",
-      "sha256": "68774ed80fd85a789e008d01a9dbb6c61b7dcb6f1a77094798593ccba98cfffa",
+      "sha256": "b68385dc6a21838585d5df297e9410c7b349e83b30d78367b8c1481ad5e2ef53",
       "failed_cases": []
     },
     "agent": {
@@ -42,7 +42,7 @@
       "skipped": 0,
       "passed": 178,
       "path": "validation/extension/phase1-cpu/native-completion.xml",
-      "sha256": "fb49dde979805ccc0557537482af0cb884473abada76e58c1a9da94aa218a880",
+      "sha256": "589c590adc38d7db0c3cc1ce638e67fc47de8a239ee4a589a1c26db6b016485b",
       "failed_cases": []
     },
     "native_binding_cpu": {
@@ -64,6 +64,16 @@
       "path": "validation/extension/phase1-cpu/site-catalog.xml",
       "sha256": "ace0b1a34548d056263086ddc7f931e1f1ceef8f6d490693878847f57735c30b",
       "failed_cases": []
+    },
+    "standalone_native_completion": {
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 178,
+      "path": "validation/extension/phase1-ci/native-completion.xml",
+      "sha256": "9a27d6ae5c94ac0af5464b99da0926110f7994296e09d4695534b2cc62e06287",
+      "failed_cases": []
     }
   },
   "ctest": {
@@ -73,7 +83,7 @@
   },
   "native_audit": {
     "path": "validation/extension/phase1-cpu/native-audit.json",
-    "sha256": "4802c71357510538949cc66adfbe53d59e82682d40f3af7aea8dea6ce84ce94c",
+    "sha256": "572d86bfe07c09ae4c2dae26fd22642136fa244bc6f78d3721f76a829f4a77f0",
     "verified_cpu_profiles": 82,
     "gpu_execution_audited": false
   },
@@ -126,5 +136,12 @@
     "No candidate row closed; no new upstream algorithm imported; S2 and S3 remain pending",
     "Original installed algorithm consumer links but requires GPU backends at execution; CPU runtime and repaired-stub consumers execute successfully"
   ],
-  "evidence_storage": "Detailed reports are generated local artifacts under validation/; checked-in hashes identify the reports without treating absent artifacts on another machine as verified evidence."
+  "evidence_storage": "Detailed reports are generated local artifacts under validation/; checked-in hashes identify the reports without treating absent artifacts on another machine as verified evidence.",
+  "ci_followup": {
+    "initial_run": "https://github.com/wajidmanzoor/graphMine/actions/runs/47522868685",
+    "initial_failure": "All three jobs stopped in shared preparation because standalone adapter execution descriptions differed from the root-build snapshot.",
+    "fix": "Read compiled and execution from the installed native catalog; preserve them when attaching evidence metadata.",
+    "verification": "Re-ran the complete Python suite and all 178 native completion cases in both build layouts. No algorithm or contract changed.",
+    "agent_report_scope": "The full local agent report predates this metadata-only follow-up; new CI runs verify the revised branch."
+  }
 }

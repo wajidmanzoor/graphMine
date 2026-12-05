@@ -152,6 +152,8 @@ def run(
         actual = result.get("backend", {}).get("id")
         metadata = next((b for b in card["backends"] if b["id"] == actual), None) if card else None
         return _provenance(result, metadata) if metadata else result
+    except GraphMineError:
+        raise
     except ValueError as exc:
         raise GraphMineError(str(exc)) from exc
 

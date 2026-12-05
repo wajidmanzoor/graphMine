@@ -117,4 +117,5 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/graph_based_geolocation"></span>
 <span id="problem/node_embedding"></span>
 <span id="problem/knowledge_graph_embedding"></span>
+<span id="problem/hits_hubs_authorities"></span>
 </div>

@@ -118,7 +118,7 @@ async def test_every_alternative_must_include_the_selected_family():
 
 def test_topics_have_no_executable_contract():
     assert len(CARDS) == len({c['id'] for c in CARDS}) == sum(map(len, PROBLEMS.values()))
-    assert len(TOPICS)==71
+    assert set(TOPICS) == set(json.loads((ROOT / "catalog/topics.json").read_text()))
     assert all(set(row)=={'title','description'} for row in TOPICS.values())
     context=family_context();context['records']['title']='Mutated'
     assert family_context()['records']['title']!='Mutated'

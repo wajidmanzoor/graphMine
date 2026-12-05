@@ -139,7 +139,9 @@ def plan(catalog, problem, **updates):
 
 
 def test_expansion_catalog_preserves_all_problem_specs_and_screening(catalog, settings):
-    assert len(catalog.topics) == 70
+    expected_topics = {json.loads(path.read_text())["topic_id"]
+                       for path in (settings.repository_root / "problems").glob("[0-9][0-9]_*/problem.json")}
+    assert set(catalog.topics) == expected_topics
     assert (
         sum(p["library_support"]["available"] for p in catalog.topics.values()) == 22
     )

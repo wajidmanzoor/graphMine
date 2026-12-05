@@ -112,6 +112,7 @@ list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS
      "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/validate_families.py"
      "${CMAKE_CURRENT_SOURCE_DIR}/../manifests/graphlet_atlas.json"
      "${CMAKE_CURRENT_SOURCE_DIR}/../manifests/native_parameter_schemas.json"
+     "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/cugraph/PROVENANCE.json"
      "${CMAKE_CURRENT_SOURCE_DIR}/../src/core/graph.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/../src/core/json.cpp")
 foreach(header IN ITEMS graph.hpp views.hpp runtime.hpp runtime_c.h backend.hpp execution.hpp status.hpp)
@@ -232,7 +233,7 @@ add_library(graphmine_runtime SHARED runtime.cpp registry.cpp validation.cpp rep
             families/similarity.cpp families/cliques.cpp families/structure.cpp families/centrality_measures.cpp families/matching.cpp families/flow.cpp families/coloring.cpp families/subgraphs.cpp families/sampling.cpp
             families/density.cpp families/bipartite.cpp families/reachability.cpp families/partitioning.cpp
             families/path_profiles.cpp families/enumeration.cpp
-            families/spectral.cpp families/simrank.cpp numeric.cpp
+            families/spectral.cpp families/spectral_centrality.cpp families/simrank.cpp numeric.cpp
             families/topology.cpp families/local_community.cpp families/layout.cpp
             families/influence.cpp families/null_models.cpp
             families/steiner.cpp families/alignment.cpp
@@ -283,6 +284,20 @@ if(GRAPHMINE_NATIVE_CUGRAPH)
   find_package(CUDAToolkit REQUIRED)
   find_path(GRAPHMINE_CUGRAPH_INCLUDE cugraph_c/graph.h HINTS "${GRAPHMINE_LIBCUGRAPH_ROOT}/include" REQUIRED)
   find_library(GRAPHMINE_CUGRAPH_LIBRARY cugraph_c HINTS "${GRAPHMINE_LIBCUGRAPH_ROOT}/lib64" "${GRAPHMINE_LIBCUGRAPH_ROOT}/lib" REQUIRED)
+  # New extension profiles are admitted only for the reviewed upstream build.
+  # An unidentifiable installation can still expose the historical profiles.
+  set(GRAPHMINE_CUGRAPH_EXTENSION_PIN_MATCH 0)
+  set(_graphmine_cugraph_commit_file "${GRAPHMINE_LIBCUGRAPH_ROOT}/GIT_COMMIT")
+  if(EXISTS "${_graphmine_cugraph_commit_file}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_graphmine_cugraph_commit_file}")
+    file(READ "${_graphmine_cugraph_commit_file}" _graphmine_cugraph_commit)
+    string(STRIP "${_graphmine_cugraph_commit}" _graphmine_cugraph_commit)
+    if(_graphmine_cugraph_commit STREQUAL "8ff922fabf4521cf540a7ac3cfae857f7edc6f10")
+      set(GRAPHMINE_CUGRAPH_EXTENSION_PIN_MATCH 1)
+    endif()
+  endif()
+  target_compile_definitions(graphmine_runtime PRIVATE
+    GRAPHMINE_CUGRAPH_EXTENSION_PIN_MATCH=${GRAPHMINE_CUGRAPH_EXTENSION_PIN_MATCH})
   target_sources(graphmine_runtime PRIVATE cugraph.cpp cugraph_reference.cpp)
   target_include_directories(graphmine_runtime PRIVATE "${GRAPHMINE_CUGRAPH_INCLUDE}")
   target_link_libraries(graphmine_runtime PRIVATE "${GRAPHMINE_CUGRAPH_LIBRARY}" CUDA::cudart)

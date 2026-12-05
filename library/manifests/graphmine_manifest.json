@@ -2386,7 +2386,12 @@
           "objective": "Score and rank vertices exactly according to the selected centrality definition and resolved parameters.",
           "exactness": "Exactness is measure-specific; iterative and approximate methods must disclose convergence or bounds.",
           "duplicate_policy": "Each scored vertex appears once.",
-          "ordering": "Descending score with a stable vertex-ID tie break for reproducibility."
+          "ordering": "Descending score with a stable vertex-ID tie break for reproducibility.",
+          "executable_profiles": {
+            "eigenvector-centrality": "L2-normalized nonnegative principal eigenvector of the incoming adjacency operator (transpose for outgoing; symmetrize for undirected_projection). Drop loops and zero arcs, sum parallel strengths; unweighted records each have unit strength. All-ones initialization specifies a deterministic power-iteration limit for repeated dominant eigenvalues; fail if it does not converge. Verify L1 eigen-residual divided by max(1,Rayleigh eigenvalue) <= max(tolerance,1e-12).",
+            "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). No nonuniform-beta profile is claimed.",
+            "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance."
+          }
         },
         "validation_rules": [
           "Scores are recomputable from score_definition within numeric tolerance.",
@@ -2398,7 +2403,8 @@
           "Disconnected graphs require explicitly defined closeness behavior.",
           "Dangling vertices require explicitly defined PageRank redistribution.",
           "Tied scores are permitted.",
-          "An empty graph produces an empty ranking."
+          "An empty graph produces an empty ranking.",
+          "Eigenvector and Katz return empty vectors on empty input and uniform L2 vectors on nonempty edgeless input. Eigenvector centrality on reducible graphs can have nonunique solutions; use the disclosed initialization and verify residuals rather than assuming unique rankings."
         ],
         "evaluation_metrics": {
           "correctness": [

@@ -93,21 +93,34 @@ def test_explicit_missing_python_dependency_never_falls_back(monkeypatch):
         graphmine.run("connected-components", Graph.from_edges([]), backend="networkx")
 
 
-def test_capabilities_keep_live_compilation_flags_when_snapshot_describes_another_build(monkeypatch):
+def test_catalog_keeps_live_build_metadata_when_snapshot_describes_another_build(monkeypatch):
     from graphmine import dispatch, evidence
     native = dispatch.native_library().catalog()
     snapshot = deepcopy(packaged_catalog())
     live = {(c["id"], b["id"]): b["compiled"] for c in native["problems"] for b in c["backends"]}
+    executions = {(c["id"], b["id"]): b["execution"]
+                  for c in native["problems"] for b in c["backends"] if "execution" in b}
     for card in snapshot["problems"]:
         for backend in card["backends"]:
             if backend["runtime"] == "native":
                 backend["compiled"] = not live[card["id"], backend["id"]]
+                if "execution" in backend:
+                    backend["execution"] = "description from a different build"
     monkeypatch.setattr("graphmine.catalog.packaged_catalog", lambda: deepcopy(snapshot))
+    shared = {c["id"]: c for c in graphmine.list_algorithms()}
+    for card in native["problems"]:
+        backends = {b["id"]: b for b in shared[card["id"]]["backends"]}
+        for backend in card["backends"]:
+            for key, value in backend.items():
+                assert backends[backend["id"]][key] == value
     result = evidence.capabilities(Path(__file__).resolve().parents[3])
     for card in result["problems"]:
         for backend in card["backends"]:
             if backend["runtime"] == "native":
                 assert backend["compiled"] == live[card["id"], backend["id"]]
+                key = (card["id"], backend["id"])
+                if key in executions:
+                    assert backend["execution"] == executions[key]
 
 
 def test_python_only_problem_runs_without_a_native_card(monkeypatch):

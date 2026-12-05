@@ -7,6 +7,7 @@ std::vector<std::vector<VertexIndex>> cugraph_walks(const WeightedGraph&,
   throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
 }
 bool cugraph_compiled() noexcept { return false; }
+bool cugraph_extension_compiled() noexcept { return false; }
 std::string cugraph_version() { return "not-linked"; }
 std::vector<Search> cugraph_bfs(const Graph&, const std::vector<VertexIndex>&,
                                 std::optional<std::uint64_t>, int, Work&) {
@@ -40,6 +41,17 @@ std::vector<std::uint32_t> cugraph_core_numbers(const WeightedGraph&, int, Work&
   throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
 }
 std::vector<double> cugraph_betweenness(const WeightedGraph&, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+SampledBetweenness cugraph_sampled_betweenness(const WeightedGraph&, std::uint64_t,
+                                              std::uint64_t, bool, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+std::vector<double> cugraph_spectral_centrality(const WeightedGraph&, bool, double, double,
+                                               double, std::uint64_t, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+HitsScores cugraph_hits_scores(const WeightedGraph&, double, std::uint64_t, int, Work&) {
   throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
 }
 }  // namespace graphmine::runtime

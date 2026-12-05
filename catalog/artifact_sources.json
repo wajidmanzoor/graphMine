@@ -356,13 +356,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Betweenness centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_betweenness/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "centrality_influential_node_mining",
@@ -371,13 +373,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Eigenvector centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_eigenvector/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "centrality_influential_node_mining",
@@ -386,13 +390,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Katz centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_katz/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "community_detection",
@@ -3280,6 +3286,19 @@
       "title": "nvGRAPH max-min widest path — upstream implementation documentation",
       "collection_metadata": "problems/61_widest_paths/papers/2026_nvgraph_widest_path/metadata.json",
       "collection_code_commit": "1ea93b51387bd3ff149b6ac8fa91d64edd43d31c"
+    },
+    {
+      "topic_id": "hits_hubs_authorities",
+      "paper_id": "2026_cugraph_hits",
+      "title": "cuGraph HITS upstream implementation",
+      "code_url": "https://github.com/rapidsai/cugraph",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license": "Apache-2.0",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "research_collection_only": false,
+      "source_entrypoint": "cpp/src/c_api/hits.cpp",
+      "publication_url": null
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

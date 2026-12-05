@@ -1,13 +1,12 @@
 # Extension integration plan — gate S1
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
-This is Phase 0: inventory and design only. No runtime, algorithm, catalog,
-generated file, dependency, or Studio source has been changed.
+The original Phase 0 inventory below was approved at S1 with the user's **go**.
+It records the pre-implementation state; later batch changes are recorded in the
+addenda and STATUS.md. S1 approval does not clear S2 (private-source vendoring)
+or S3 (license-gated code).
 
-**Gate S1: wait for the user's “go” before implementation.** Approval of this
-plan does not clear S2 (private-source vendoring) or S3 (license-gated code).
-
-## Scope and inventory
+## Phase 0 scope and inventory
 
 The input has 444 implementation records for 148 problems: 73 new and 75 already
 in GraphMine. The baseline has 82 native problems, 141 problem/backend pairs,
@@ -33,7 +32,7 @@ unchanged. Its SHA-256 is
 “Integrate” is a planned disposition, not a validated backend. “Already present”
 means that the named upstream call or supported profile is present in the
 reference source; catalog exposure, public dispatch, dependency availability and
-fresh evidence still need work. No row is `done`.
+fresh evidence still need work. At S1, no row was `done`.
 
 | Priority | Integrate | Already present | Defer | Reject | Total |
 |---|---:|---:|---:|---:|---:|
@@ -467,3 +466,31 @@ and deferrals. Update the plan rows to `done` only when the complete per-backend
 gate passes; otherwise use `deferred: <reason>`. Keep [STATUS.md](STATUS.md)
 current by tag, target and status. Never replace missing GPU, worker, license,
 benchmark, or public-API evidence with a broad “all validated” statement.
+
+
+## High-priority cuGraph batch addendum
+
+`ext/3-high-libcugraph` completes native adapters for CSV 184, 208, 216 and 224, with
+three new runnable contracts: eigenvector centrality, HITS and Katz centrality.
+The Phase 0 tables above remain the approved historical inventory. The live plan
+now has **352 integrate, 29 already-present, 61 defer and 2 reject** records after
+CSV 437 moved to defer: the inspected cuGraph versions expose triangle/degree
+building blocks, but no direct clustering-coefficient/transitivity implementation.
+
+The validated distribution identifies source revision
+`8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (cuGraph 26.10.0). Its unchanged
+public submodule and `PROVENANCE.json` replace the proposed 26.12 research pin
+for these four profiles. GraphMine links that upstream binary; it does not claim
+to rebuild cuGraph itself. The existing `GRAPHMINE_NATIVE_CUGRAPH` flag remains
+optional; the new profiles report unavailable when the dependency is absent or
+its `GIT_COMMIT` differs. Each build records its actual binary/dependency hashes.
+
+CSV 184's final ID is `libcugraph-sampled-betweenness`: fixed k-source sampling,
+not KADABRA. It requires explicit `sample_size`, reports selected sources and has
+no confidence guarantee. The pinned implementation's inconsistent n-1-source
+case is rejected; the existing all-source default is preserved. Numerical spectral
+profiles declare normalization, convergence residuals and typed ID restoration.
+
+S2 is next in dependency order. Its four private-fork rows remain deferred pending
+the user's choice of vendoring method. S3's 45 rows remain deferred. See STATUS.md
+for current validation and completion counts.

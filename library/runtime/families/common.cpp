@@ -110,6 +110,18 @@ std::string gpu_support_reason(const std::string& problem, const Graph& graph,
 }
 std::string backend_support_reason(const std::string& problem, const std::string& backend,
                                    const Graph& graph, const json::object& args, Work& work) {
+  if (problem == "betweenness-centrality") {
+    const bool sampled = args.contains("sample_size") && !args.at("sample_size").is_null();
+    if (sampled != (backend == "libcugraph-sampled-betweenness"))
+      return sampled ? "sample_size requires the libcugraph-sampled-betweenness backend"
+                     : "The sampled betweenness backend requires an explicit sample_size";
+    if (sampled) {
+      const auto k = uint(args.at("sample_size"), "sample_size"), n = graph.vertex_count();
+      if (k < 2 || k > n) return "Sampled betweenness requires 2 <= sample_size <= vertex count";
+      if (k == n - 1)
+        return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
+    }
+  }
   if (backend == "cpp") return {};
   if (original_extension_backend(problem, backend))
     return original_extension_support(problem, backend, graph, args, work);

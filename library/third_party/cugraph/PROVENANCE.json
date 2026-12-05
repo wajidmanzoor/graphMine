@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/rapidsai/cugraph",
+  "commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "version": "26.10.0",
+  "source_form": "unchanged git submodule",
+  "archive_url": "https://codeload.github.com/rapidsai/cugraph/tar.gz/8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "archive_sha256": "572375fc37e1cf8b9a59b1d4de4d040323e1068f91fc999ccd49875db2cc2418",
+  "license": "Apache-2.0",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+  "patches": [],
+  "build": "GraphMine links the upstream native distribution, whose GIT_COMMIT must match this pin for these extension profiles. cuGraph itself is not claimed to have been rebuilt locally. Actual binary/dependency hashes belong to each validation report.",
+  "entrypoints": [
+    "cugraph_eigenvector_centrality",
+    "cugraph_katz_centrality",
+    "cugraph_hits",
+    "cugraph_select_random_vertices",
+    "cugraph_betweenness_centrality"
+  ]
+}

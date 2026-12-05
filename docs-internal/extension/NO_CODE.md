@@ -33,3 +33,7 @@ also do not prove that code does not exist.
 Append future unusable-code findings with the problem, method, paper, inspected
 source/version, concrete reason and plan-row ID. Do not implement algorithms
 from papers to fill these gaps.
+
+## CSV 437: cuGraph local clustering coefficient / transitivity
+
+Deferred after inspecting the C/C++ public headers and Python source at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` and research snapshot `5931900cf6be7063cf855ef230fa14d4216b61de`. Neither supplies a direct clustering-coefficient or transitivity implementation. Triangle counts and degrees are building blocks; combining them into a new implementation would exceed the unchanged-upstream adapter rule. Other providers remain eligible for later batches.

@@ -186,6 +186,7 @@ json::object execute(const json::object& request) {
                                 : "This structured-input profile has a native CPU implementation";
   std::string selection_reason = gpu_reason;
   bool compiled = false;
+  const bool automatic = backend == "auto";
   if (backend == "auto") {
     backend = "cpp";
     if (policy != "cpu" && gpu_reason.empty()) {
@@ -221,6 +222,8 @@ json::object execute(const json::object& request) {
       break;
     }
   }
+  if (automatic && !known)
+    throw Failure("backend_unavailable", "No compiled eligible native backend for " + problem);
   require(known, "Backend is not declared for this native problem");
   require(admitted(backend), "Selected backend has no admitted correctness evidence");
   require(!((policy == "cpu" && backend != "cpp") || (policy == "gpu" && backend == "cpp")),
@@ -260,6 +263,13 @@ json::object execute(const json::object& request) {
                           {"implementation_language", "c++/cuda"},
                           {"python_runtime_required", false}};
   if (backend == "libcugraph") provenance["version"] = cugraph_version();
+  for (const auto& row : card.at("backends").as_array()) {
+    const auto& declared = row.as_object();
+    if (string(declared.at("id"), "backend id") != backend) continue;
+    for (const auto key : {"runtime", "language", "library", "source_commit", "quality"})
+      if (declared.contains(key)) provenance[key] = declared.at(key);
+  }
+  if (backend == "libcugraph-sampled-betweenness") provenance["version"] = cugraph_version();
   if (backend != "cpp") provenance["hardware"] = gpu_description(device);
   if (policy == "auto" && backend == "cpp")
     provenance["selection_reason"] = selection_reason.empty()

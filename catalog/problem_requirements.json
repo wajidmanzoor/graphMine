@@ -625,6 +625,27 @@
       "needs": [
         "bipartite_side"
       ]
+    },
+    "eigenvector-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "katz-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "hits": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

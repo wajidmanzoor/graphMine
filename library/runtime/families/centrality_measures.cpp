@@ -159,7 +159,7 @@ json::object output(const Graph& graph, const std::vector<Number>& scores, json:
 
 json::object betweenness(const Graph& graph, const json::object& args, const std::string& backend,
                          int device, Work& work) {
-  fields(args, {"normalized", "weight_mode"});
+  fields(args, {"normalized", "weight_mode", "sample_size", "random_seed"});
   const bool normalized = boolean(args, "normalized", true);
   const auto mode =
       args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "unweighted";
@@ -179,6 +179,29 @@ json::object betweenness(const Graph& graph, const json::object& args, const std
   else
     gpu_input = weighted_graph(graph, mode == "edge_weight", true, "min", "outgoing", work);
   const auto n = graph.vertex_count();
+  if (backend == "libcugraph-sampled-betweenness") {
+    require(mode == "unweighted", "Sampled cuGraph betweenness supports unweighted paths");
+    const auto k = uint(args.at("sample_size"), "sample_size");
+    const auto seed = args.contains("random_seed") ? uint(args.at("random_seed"), "random_seed") : 42;
+    const auto computed = cugraph_sampled_betweenness(*gpu_input, k, seed, normalized, device, work);
+    for (const auto value : computed.values)
+      if (!std::isfinite(value) || value < 0)
+        throw Failure("correctness_mismatch", "Sampled betweenness returned a non-finite or negative score");
+    json::array sources;
+    for (const auto v : computed.sources) sources.push_back(id_json(graph.external_id(v)));
+    auto result = output(graph, computed.values,
+        {{"normalized", normalized}, {"weight_mode", mode}, {"sample_size", k}, {"random_seed", seed}},
+        {{"centrality_measure", "betweenness"}, {"direction_mode", graph.directed() ? "preserve" : "undirected"},
+         {"weight_semantics", "unweighted"}, {"include_endpoints", false}, {"normalized", normalized},
+         {"source_set", "uniform_sample_without_replacement"}, {"sampled_sources", sources},
+         {"parallel_edges", "minimum_length"}, {"self_loops", "discard"},
+         {"estimator", "Source-conditioned Brandes sum; rescale by (n-1)/(k-I[v sampled]), then apply the all-source normalization"},
+         {"sampling_bound", nullptr}}, work);
+    result["quality"] = k == n ? "numerical" : "approximate";
+    result["diagnostics"] = json::object{{"sampled", k != n}, {"upstream_source_sampling", true},
+                                         {"arithmetic", "float64"}, {"confidence_guarantee", false}};
+    return result;
+  }
   // Both CPU and adapters supply ordered-pair accumulation. Undirected raw
   // scores divide by two; normalized scores divide by (n-1)(n-2) in both cases.
   Exact scale = graph.directed() ? Exact(1) : Exact(1) / 2;

@@ -17,11 +17,11 @@
     "regeneration_command": "node tools/build_catalog.mjs"
   },
   "scope": {
-    "unified_problem_count": 82,
-    "unified_backend_count": 227,
-    "catalog_topic_count": 70,
+    "unified_problem_count": 85,
+    "unified_backend_count": 231,
+    "catalog_topic_count": 71,
     "library_supported_topic_count": 22,
-    "library_unsupported_topic_count": 48,
+    "library_unsupported_topic_count": 49,
     "runnable_problem_count": 24,
     "validated_backend_count": 38,
     "passing_validation_workload_count": 24,
@@ -1279,6 +1279,13 @@
       "library_status": "no_validated_backend",
       "problem_ids": [],
       "problem_ref": "#/problems/69"
+    },
+    "hits_hubs_authorities": {
+      "name": "HITS Hubs and Authorities",
+      "category": "importance",
+      "library_status": "no_validated_backend",
+      "problem_ids": [],
+      "problem_ref": "#/problems/70"
     }
   },
   "problem_index": {
@@ -6309,7 +6316,12 @@
           "objective": "Score and rank vertices exactly according to the selected centrality definition and resolved parameters.",
           "exactness": "Exactness is measure-specific; iterative and approximate methods must disclose convergence or bounds.",
           "duplicate_policy": "Each scored vertex appears once.",
-          "ordering": "Descending score with a stable vertex-ID tie break for reproducibility."
+          "ordering": "Descending score with a stable vertex-ID tie break for reproducibility.",
+          "executable_profiles": {
+            "eigenvector-centrality": "L2-normalized nonnegative principal eigenvector of the incoming adjacency operator (transpose for outgoing; symmetrize for undirected_projection). Drop loops and zero arcs, sum parallel strengths; unweighted records each have unit strength. All-ones initialization specifies a deterministic power-iteration limit for repeated dominant eigenvalues; fail if it does not converge. Verify L1 eigen-residual divided by max(1,Rayleigh eigenvalue) <= max(tolerance,1e-12).",
+            "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). No nonuniform-beta profile is claimed.",
+            "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance."
+          }
         },
         "validation_rules": [
           "Scores are recomputable from score_definition within numeric tolerance.",
@@ -6321,7 +6333,8 @@
           "Disconnected graphs require explicitly defined closeness behavior.",
           "Dangling vertices require explicitly defined PageRank redistribution.",
           "Tied scores are permitted.",
-          "An empty graph produces an empty ranking."
+          "An empty graph produces an empty ranking.",
+          "Eigenvector and Katz return empty vectors on empty input and uniform L2 vectors on nonempty edgeless input. Eigenvector centrality on reducible graphs can have nonunique solutions; use the disclosed initialization and verify residuals rather than assuming unique rankings."
         ],
         "evaluation_metrics": {
           "correctness": [
@@ -14422,6 +14435,123 @@
         ],
         "research_only": true
       }
+    },
+    {
+      "source": "problems/71_hits_hubs_authorities/problem.json",
+      "intent_signals": [
+        "hits hubs and authorities",
+        "hits hubs authorities"
+      ],
+      "library_support": {
+        "available": false,
+        "status": "no_validated_backend",
+        "problem_ids": [],
+        "validated_backend_count": 0,
+        "reason": "No implementation for this topic passed the validation gate, so GraphMine does not expose an problem for it."
+      },
+      "validation_workloads": [],
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "hits_hubs_authorities",
+        "name": "HITS Hubs and Authorities",
+        "category": "importance",
+        "problem_statement": "Compute mutually reinforcing hub and authority scores on graph topology, returning both complete vertex score vectors.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Preserve directed arcs; represent undirected edges by both arcs.",
+            "Drop self-loops and collapse parallel edges to one arc.",
+            "Ignore edge weights. Preserve every typed external vertex ID, including isolates."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "tolerance",
+            "type": "number",
+            "required": false,
+            "default": 1e-9,
+            "constraints": "finite and >0",
+            "description": "Accepted sum of L1 residuals of the normalized hub and authority equations, with a 1e-12 numerical floor."
+          },
+          {
+            "name": "max_iterations",
+            "type": "integer",
+            "required": false,
+            "default": 1000,
+            "constraints": ">=1",
+            "description": "Maximum upstream power iterations; failure to converge produces an error."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "hubs",
+            "type": "array<object>",
+            "description": "Each original vertex ID and its nonnegative L1-normalized hub score."
+          },
+          {
+            "name": "authorities",
+            "type": "array<object>",
+            "description": "Each original vertex ID and its nonnegative L1-normalized authority score."
+          },
+          {
+            "name": "score_definition",
+            "type": "object",
+            "description": "Direction, loops, duplicates, weights, initialization and normalization semantics."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "True only when both vectors contain all vertices."
+          }
+        ],
+        "optional_outputs": [
+          {
+            "name": "converged",
+            "type": "boolean",
+            "description": "True after upstream convergence and independent residual verification."
+          }
+        ],
+        "solution_semantics": {
+          "objective": "For adjacency A, return h proportional to A a and a proportional to A^T h; each vector has L1 norm one. Start upstream power iteration from uniform hubs.",
+          "exactness": "Numerical solution of the declared HITS equations to tolerance; repeated dominant singular values need not give unique vectors. No approximation of another centrality is implied.",
+          "duplicate_policy": "One row per original vertex in each vector.",
+          "ordering": "Original canonical vertex order; no arbitrary reordering of typed IDs."
+        },
+        "validation_rules": [
+          "All scores are finite and nonnegative.",
+          "Each nonempty vector has L1 norm one within 1e-10.",
+          "Verify ||normalize_L1(A a)-h||1 + ||normalize_L1(A^T h)-a||1 <= max(tolerance,1e-12).",
+          "An explicitly requested unavailable backend is never substituted."
+        ],
+        "edge_cases": [
+          "Empty input returns two empty vectors.",
+          "Nonempty input with no non-loop edge is unsupported because HITS normalization is undefined.",
+          "Disconnected graphs may have repeated dominant singular values; uniform initialization defines the returned power-iteration limit.",
+          "Isolates receive zero scores when any edge exists."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "equation residual",
+            "L1 normalization",
+            "typed ID restoration",
+            "comparison with an independent exact objective on graphs with a unique dominant solution"
+          ],
+          "performance": [
+            "end-to-end time",
+            "peak memory",
+            "iterations"
+          ]
+        }
+      }
     }
   ],
   "problems": [
@@ -19425,13 +19555,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Betweenness centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_betweenness/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "centrality_influential_node_mining",
@@ -19440,13 +19572,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Eigenvector centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_eigenvector/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "centrality_influential_node_mining",
@@ -19455,13 +19589,15 @@
       "venue": "Official upstream implementation and API documentation",
       "publication_url": null,
       "code_url": "https://github.com/rapidsai/cugraph",
-      "code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
-      "license_file": "code/LICENSE",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
       "license_note": "Inspect upstream license and dependency notices before redistribution.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "cuGraph Katz centrality — upstream implementation documentation",
       "collection_metadata": "problems/18_centrality_influential_node_mining/papers/2026_cugraph_katz/metadata.json",
-      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
+      "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "license": "Apache-2.0"
     },
     {
       "topic_id": "community_detection",
@@ -22349,6 +22485,19 @@
       "title": "nvGRAPH max-min widest path — upstream implementation documentation",
       "collection_metadata": "problems/61_widest_paths/papers/2026_nvgraph_widest_path/metadata.json",
       "collection_code_commit": "1ea93b51387bd3ff149b6ac8fa91d64edd43d31c"
+    },
+    {
+      "topic_id": "hits_hubs_authorities",
+      "paper_id": "2026_cugraph_hits",
+      "title": "cuGraph HITS upstream implementation",
+      "code_url": "https://github.com/rapidsai/cugraph",
+      "code_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "license": "Apache-2.0",
+      "license_file": "library/third_party/cugraph/upstream/LICENSE",
+      "vendored_code_root": "library/third_party/cugraph/upstream",
+      "research_collection_only": false,
+      "source_entrypoint": "cpp/src/c_api/hits.cpp",
+      "publication_url": null
     }
   ]
 }

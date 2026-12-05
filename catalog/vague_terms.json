@@ -62,6 +62,27 @@
       "families": [
         "similarity"
       ]
+    },
+    {
+      "term": "hub or authority",
+      "question": "Do you want separate hub and authority scores, an adjacency eigenvector score, or attenuated-walk influence?",
+      "interpretations": [
+        {
+          "problem": "hits",
+          "label": "Separate hubs and authorities"
+        },
+        {
+          "problem": "eigenvector-centrality",
+          "label": "Principal eigenvector influence"
+        },
+        {
+          "problem": "katz-centrality",
+          "label": "Attenuated walks plus a baseline"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
     }
   ]
 }
