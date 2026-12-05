@@ -204,6 +204,17 @@
       "skipped": 0,
       "failed_cases": [],
       "error_cases": []
+    },
+    "tento_build": {
+      "path": "validation/extension/high-libcugraph/tento-build.xml",
+      "sha256": "b2df6784f64b8b4ffaa5606831019298ddd215d17d55cd9c0e575b8b6df85e35",
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
     }
   },
   "ctest": {
@@ -268,5 +279,11 @@
     "S2 private-fork and S3 license gates remain pending; no private source copied or committed; Java/MATLAB registries remain empty",
     "Production backend selection remains native ordering; extension benchmarks and model training are later phases"
   ],
-  "evidence_storage": "Detailed local reports are ignored build artifacts. Checked-in hashes identify them; absent or stale reports on another machine must not imply verification."
+  "evidence_storage": "Detailed local reports are ignored build artifacts. Checked-in hashes identify them; absent or stale reports on another machine must not imply verification.",
+  "ci_followup": {
+    "initial_run": "https://github.com/wajidmanzoor/graphMine/actions/runs/47528627340",
+    "failure": "Tento packaging test incorrectly forbade .gitmodules for the whole repository.",
+    "fix": "Check the tracked modes under third_party/tento for gitlinks; retain its source lock and no-.git checks. Other optional dependency submodules are allowed.",
+    "validation": "All 12 Tento build tests pass. No runtime, upstream algorithm or evidence-bound source changed."
+  }
 }

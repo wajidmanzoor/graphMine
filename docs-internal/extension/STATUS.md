@@ -246,3 +246,14 @@ was performed in Phase 0. Plan documents remain on expandLib for review.
 [PR #10](https://github.com/wajidmanzoor/graphMine/pull/10) targets `expandLib`. The first CI run stopped in the shared preparation check because standalone native stubs describe execution differently from a root build. The public catalog and evidence view now retain the installed build's `execution` and `compiled` values. Regression coverage changes both values in a snapshot to prove they cannot override the installed runtime.
 
 The revised source passes all **29,820 Python tests**, and **178 native completion tests in each of the root and standalone builds**. Native evidence and the CPU audit were refreshed; no algorithm logic or contract changed. The full local agent report above predates this metadata follow-up. All three jobs of [CI run 47525253497](https://github.com/wajidmanzoor/graphMine/actions/runs/47525253497) passed before PR #10 merged into `expandLib`.
+
+
+## High-priority cuGraph CI follow-up
+
+[PR #11](https://github.com/wajidmanzoor/graphMine/pull/11) targets `expandLib`.
+The first CI run passed the browser job but exposed a Tento packaging assertion
+that prohibited `.gitmodules` anywhere in the repository. The test now checks the
+tracked modes inside `third_party/tento` for gitlinks, while retaining its source
+lock and no-`.git` checks. Tento stays fully vendored; the public cuGraph submodule
+is permitted. All **12 Tento build tests pass** locally. This follow-up changes no
+runtime, algorithm or source-bound validation input; CI reruns on the revised PR.
