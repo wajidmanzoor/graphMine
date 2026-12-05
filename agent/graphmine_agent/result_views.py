@@ -79,8 +79,15 @@ _PROFILES = [
         "scores",
         "Scores on the input graph",
         ["scores", "ranked_bars", "table"],
-        "pagerank degree-centrality betweenness-centrality eigenvector-centrality katz-centrality personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
+        "pagerank degree-centrality betweenness-centrality eigenvector-centrality katz-centrality closeness-centrality harmonic-centrality local-clustering-coefficient personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
         ["scores", "signal", "ranking"],
+    ),
+    (
+        "scores",
+        "Finite eccentricities and distance extrema",
+        ["scores", "ranked_bars", "table"],
+        "eccentricity-diameter-radius",
+        ["eccentricities", "centers", "periphery", "diameter", "radius"],
     ),
     (
         "scores",

@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python/graphmine"))
-from graphmine.evidence import profile_hash, sha, verify_report
+from graphmine.evidence import native_worker_inventory, profile_hash, sha, verify_report
 
 SUITES = {
     "runtime": {"bfs": ["breadth-first-search"], "triangles": ["triangle-counting"]},
@@ -119,6 +119,7 @@ def build_record(build, source_root, directory, junit):
         str(Path(name).resolve()): sha(Path(name).resolve())
         for name in re.findall(r"=> (/\S+)", linkage)
     }
+    worker_inventory = native_worker_inventory(library, catalog)
     reports, observed = [], {}
     for path in sorted(directory.glob("*.json")):
         if path.name.endswith(".metadata.json"):
@@ -159,6 +160,10 @@ def build_record(build, source_root, directory, junit):
         ].items():
             problem, backend = key.rsplit(":", 1)
             assert count > 0
+            if backend.startswith("networkit"):
+                assert json.loads(metadata.read_text()).get("native_workers") == worker_inventory, (
+                    "Report does not bind the currently selected NetworKit worker"
+                )
             observed.setdefault(problem, {}).setdefault(backend, set()).add(
                 report["id"]
             )
@@ -188,10 +193,14 @@ def build_record(build, source_root, directory, junit):
         "isolated_build_recipes": isolated,
         "dependencies": dependencies,
         "workers": {
+            **worker_inventory["binaries"],
+            **{
             str(p): sha(p)
             for directory in (build / "optimization-workers", build.parent / "workers")
             for p in directory.glob("graphmine-worker-*")
+            },
         },
+        "worker_dependencies": worker_inventory["dependencies"],
         "profiles": profiles,
         "reports": reports,
     }
@@ -226,7 +235,8 @@ def main():
     data["builds"] = [
         build
         for build in data["builds"]
-        if build["implementation_sha256"] != entry["implementation_sha256"]
+        if (build["implementation_sha256"], build["binary_sha256"])
+        != (entry["implementation_sha256"], entry["binary_sha256"])
     ] + [entry]
     args.output.write_text(json.dumps(data, indent=2) + "\n")
     print(

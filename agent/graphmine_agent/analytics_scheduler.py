@@ -94,9 +94,11 @@ def execution_admission(plan, cards):
     for step in plan["steps"]:
         policy = step.get("device", plan["device"])
         requested_backend = step.get("backend", "auto")
-        if policy == "cpu" or requested_backend == "cpp":
-            continue
         card = by_id[step["problem"]]
+        selected_cpu = any(backend.get("id") == requested_backend and backend["device"] == "cpu"
+                           for backend in card["backends"])
+        if policy == "cpu" or (policy != "gpu" and selected_cpu):
+            continue
         devices = {
             uuid
             for backend in card["backends"]

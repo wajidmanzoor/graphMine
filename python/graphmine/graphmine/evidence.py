@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -20,6 +21,34 @@ from .exceptions import GraphMineError
 def sha(path):
     with Path(path).open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def native_worker_inventory(library, catalog, hash_file=None):
+    """Hash the selected CPU worker and its linked libraries, not just the ABI.
+
+    Resolve NetworKit in the same order as its native adapter. An environment
+    override must be verified even when an unchanged build worker still exists.
+    """
+    hash_file = hash_file or sha
+    enabled = any(b.get("compiled") and b["id"].startswith("networkit")
+                  for c in catalog["problems"] for b in c["backends"])
+    if not enabled:
+        return {"binaries": {}, "dependencies": {}}
+    directory = Path(library).absolute().parent
+    override = os.environ.get("GRAPHMINE_WORKER_DIR")
+    candidates = ([Path(override)] if override is not None else
+                  [directory / "../libexec/graphmine", directory])
+    worker = next((p / "graphmine-worker-networkit" for p in candidates
+                   if (p / "graphmine-worker-networkit").is_file()), None)
+    if worker is None:
+        raise ValueError("The selected NetworKit worker is missing")
+    worker = worker.resolve()
+    linkage = subprocess.check_output(["ldd", worker], text=True)
+    if "not found" in linkage:
+        raise ValueError("NetworKit worker dependency is unavailable")
+    dependencies = {str(Path(p).resolve()): hash_file(Path(p).resolve())
+                    for p in re.findall(r"=> (/\S+)", linkage)}
+    return {"binaries": {str(worker): hash_file(worker)}, "dependencies": dependencies}
 
 
 class _FileHashes:
@@ -112,6 +141,16 @@ def verify_report(root, report, implementation, binary, hash_file=None):
         ):
             raise ValueError("Sources or build changed during verification")
         _check_hashes(root, metadata["source_files"], hash_file)
+        observed_workers = any(key.rsplit(":", 1)[-1].startswith("networkit")
+                               for key in metadata.get("observed_problems", {}))
+        worker_files = metadata.get("native_workers", {})
+        if observed_workers and (not worker_files.get("binaries") or
+                                 not metadata.get("workers_unchanged_during_run")):
+            raise ValueError("NetworKit reports must bind the executed worker")
+        for files in worker_files.values():
+            for name, digest in files.items():
+                if (hash_file or sha)(name) != digest:
+                    raise ValueError(f"Native worker artifact changed: {name}")
         path = _path(root, report["report"])
         if report["format"] == "junit":
             document = ET.parse(path).getroot()
@@ -202,6 +241,12 @@ def _verify_build(root, build, library, catalog, hash_file=None):
     for name, digest in build.get("workers", {}).items():
         if hash_file(name) != digest:
             raise ValueError(f"Native worker changed: {name}")
+    selected = native_worker_inventory(library.path, catalog, hash_file)
+    for name, digest in selected["binaries"].items():
+        if build.get("workers", {}).get(name) != digest:
+            raise ValueError(f"Selected native worker lacks matching evidence: {name}")
+    if selected["dependencies"] != build.get("worker_dependencies", {}):
+        raise ValueError("Native worker dependency inventory changed")
 
 
 def capabilities(repository_root):
@@ -232,6 +277,9 @@ def capabilities(repository_root):
                 )
                 for report in build["reports"]
             ]
+            # Several binaries can share sources (for example CUDA on/off).
+            # An unmatched sibling build is not a defect in this matched one.
+            reasons.clear()
             break
         except (
             OSError,

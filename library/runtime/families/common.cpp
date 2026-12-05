@@ -108,8 +108,71 @@ std::string gpu_support_reason(const std::string& problem, const Graph& graph,
   }
   return {};
 }
+namespace {
+bool shortest_path_counts_fit(const WeightedGraph& input, std::uint64_t limit, Work& work) {
+  for (VertexIndex source = 0; source < input.rows.size(); ++source) {
+    work.tick(input.rows.size());
+    std::vector<std::int64_t> distance(input.rows.size(), -1);
+    std::vector<std::uint64_t> paths(input.rows.size(), 0);
+    std::queue<VertexIndex> queue;
+    queue.push(source);
+    paths[source] = 1;
+    distance[source] = 0;
+    while (!queue.empty()) {
+      work.tick();
+      const auto u = queue.front();
+      queue.pop();
+      for (const auto& arc : input.rows[u]) {
+        work.tick();
+        const auto v = arc.target;
+        if (distance[v] < 0) {
+          distance[v] = distance[u] + 1;
+          queue.push(v);
+        }
+        if (distance[v] == distance[u] + 1) {
+          if (paths[v] > limit - paths[u]) return false;
+          paths[v] += paths[u];
+        }
+      }
+    }
+  }
+  return true;
+}
+}  // namespace
+
 std::string backend_support_reason(const std::string& problem, const std::string& backend,
                                    const Graph& graph, const json::object& args, Work& work) {
+  if (problem == "community-detection") {
+    const bool labels = args.contains("method") && args.at("method") == "label_propagation";
+    if (!labels && args.contains("label_propagation_iterations"))
+      return "label_propagation_iterations requires method=label_propagation";
+    if (labels != (backend == "networkit-label-propagation-lpa"))
+      return labels ? "Label propagation requires the NetworKit LPA backend"
+                    : "The NetworKit LPA backend requires method=label_propagation";
+    if (labels) {
+      if (graph.directed()) return "Label propagation requires undirected input";
+      if ((args.contains("quality_function") && args.at("quality_function") != "modularity") ||
+          (args.contains("resolution") && number(args.at("resolution"), "resolution") != 1) ||
+          (args.contains("solution_quality") && args.at("solution_quality") != "heuristic"))
+        return "Label propagation is heuristic; only diagnostic modularity at resolution=1 is supported";
+      return {};
+    }
+  }
+  if (problem == "eigenvector-centrality" || problem == "katz-centrality") {
+    const bool uncapped = args.contains("max_iterations") && args.at("max_iterations").is_null();
+    if (uncapped != (backend == "networkit"))
+      return uncapped ? "This backend requires a finite max_iterations"
+                      : "NetworKit requires explicit max_iterations=null; use a job timeout to bound execution";
+    if (problem == "katz-centrality") {
+      const bool offset = args.contains("baseline_mode") && args.at("baseline_mode") == "neighbor_offset";
+      if (offset != (backend == "networkit"))
+        return offset ? "neighbor_offset requires the NetworKit Katz backend"
+                      : "The pinned NetworKit Katz routine requires baseline_mode=neighbor_offset";
+      if (offset && args.contains("alpha") && number(args.at("alpha"), "alpha") <= 0)
+        return "NetworKit treats alpha=0 as an automatic value; literal zero attenuation is unsupported";
+    }
+    if (backend == "networkit") return {};
+  }
   if (problem == "betweenness-centrality") {
     const bool sampled = args.contains("sample_size") && !args.at("sample_size").is_null();
     if (sampled != (backend == "libcugraph-sampled-betweenness"))
@@ -122,6 +185,7 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
     }
   }
+  if (backend == "networkit") return {};
   if (backend == "cpp") return {};
   if (original_extension_backend(problem, backend))
     return original_extension_support(problem, backend, graph, args, work);
@@ -227,34 +291,8 @@ std::string backend_support_reason(const std::string& problem, const std::string
     // is determined by its interior vertex subset, so n<=32 is safe outright.
     // For larger graphs, bounded BFS admission detects overflow before CUDA.
     const auto input = weighted_graph(graph, false, false, "collapse", "outgoing", work);
-    for (VertexIndex source = 0; source < input.rows.size(); ++source) {
-      work.tick(input.rows.size());
-      std::vector<std::int64_t> distance(input.rows.size(), -1);
-      std::vector<std::uint64_t> paths(input.rows.size(), 0);
-      std::queue<VertexIndex> queue;
-      queue.push(source);
-      paths[source] = 1;
-      distance[source] = 0;
-      while (!queue.empty()) {
-        work.tick();
-        const auto u = queue.front();
-        queue.pop();
-        for (const auto& arc : input.rows[u]) {
-          work.tick();
-          const auto v = arc.target;
-          if (distance[v] < 0) {
-            distance[v] = distance[u] + 1;
-            queue.push(v);
-          }
-          if (distance[v] == distance[u] + 1) {
-            paths[v] += paths[u];
-            if (paths[v] > INT32_MAX)
-              return "The GPU shortest-path counter would exceed signed int32; use exact native "
-                     "C++ betweenness";
-          }
-        }
-      }
-    }
+    if (!shortest_path_counts_fit(input, INT32_MAX, work))
+      return "The GPU shortest-path counter would exceed signed int32; use exact native C++ betweenness";
   }
   std::uint64_t k = 0;
   if (problem == "k-cliques") {

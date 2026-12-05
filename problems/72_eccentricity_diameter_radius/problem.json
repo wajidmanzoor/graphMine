@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "eccentricity_diameter_radius",
+  "name": "Eccentricity, Diameter, Radius, Center and Periphery",
+  "category": "measures",
+  "problem_statement": "Compute the maximum finite hop distance from each vertex, the extrema of these eccentricities, and all vertices attaining them.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Drop self-loops and collapse parallel edges.",
+      "Preserve every typed external vertex ID, including isolates."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "direction_mode",
+      "type": "enum",
+      "required": false,
+      "default": "outgoing",
+      "allowed_values": [
+        "incoming",
+        "outgoing",
+        "undirected_projection"
+      ],
+      "description": "Distances from each vertex along outgoing arcs, reversed incoming arcs, or the undirected projection."
+    },
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted"
+      ],
+      "description": "Hop distances; edge weights are ignored."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "vertices",
+      "type": "array<object>",
+      "description": "Original vertex, integer eccentricity and one farthest reachable vertex."
+    },
+    {
+      "name": "diameter",
+      "type": "integer_or_null",
+      "description": "Maximum eccentricity; null for an empty graph."
+    },
+    {
+      "name": "radius",
+      "type": "integer_or_null",
+      "description": "Minimum eccentricity; null for an empty graph."
+    },
+    {
+      "name": "centers",
+      "type": "array<vertex_id>",
+      "description": "All vertices attaining the radius in canonical vertex order."
+    },
+    {
+      "name": "periphery",
+      "type": "array<vertex_id>",
+      "description": "All vertices attaining the diameter in canonical vertex order."
+    },
+    {
+      "name": "complete",
+      "type": "boolean",
+      "description": "True only when all vertex statistics are returned."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "e(v)=max{d(v,u): u is reachable from v}, including d(v,v)=0. Diameter=max_v e(v), radius=min_v e(v). Centers/periphery attain these extrema.",
+    "exactness": "Exact integer hop distances; no double-sweep approximation.",
+    "disconnected_policy": "Use finite reachable distances. Unreachable vertices do not contribute infinity. An isolate has eccentricity zero, so isolates can be centers of a disconnected graph.",
+    "duplicate_policy": "One eccentricity row per original vertex.",
+    "ordering": "Canonical vertex order. A farthest witness is not unique; any reachable maximizer is valid."
+  },
+  "validation_rules": [
+    "Return each original vertex exactly once in vertex outputs.",
+    "Compare all statistics against an independent small-graph oracle.",
+    "Reject unsupported modes rather than substituting another algorithm."
+  ],
+  "edge_cases": [
+    "Empty graph: empty vertex outputs, null diameter and radius.",
+    "Singleton or edgeless nonempty graph: all eccentricities, diameter and radius are zero; all vertices are both centers and periphery.",
+    "Directed distances follow the selected direction, and need not be symmetric."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent all-pairs distances or exhaustive neighbor-pair counts",
+      "typed-ID and normalization parity"
+    ],
+    "performance": [
+      "elapsed wall time",
+      "peak memory"
+    ]
+  }
+}

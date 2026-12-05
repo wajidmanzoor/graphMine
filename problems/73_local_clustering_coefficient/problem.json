@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "local_clustering_coefficient",
+  "name": "Local Clustering Coefficient and Transitivity",
+  "category": "measures",
+  "problem_statement": "Measure the fraction of adjacent neighbor pairs around each vertex, their mean over all vertices, and global transitivity.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Symmetrize directed edges before collapsing duplicates; ignore weights.",
+      "Drop self-loops and collapse parallel edges.",
+      "Preserve every typed external vertex ID, including isolates."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "direction_mode",
+      "type": "enum",
+      "required": false,
+      "default": "undirected_projection",
+      "allowed_values": [
+        "undirected_projection"
+      ],
+      "description": "Treat an edge in either direction as one undirected adjacency."
+    },
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted"
+      ],
+      "description": "Ignore edge weights; this profile counts unweighted adjacency."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "vertices",
+      "type": "array<object>",
+      "description": "Original vertex and its local clustering coefficient."
+    },
+    {
+      "name": "average_clustering",
+      "type": "number",
+      "description": "Arithmetic mean over all original vertices, including zeros; zero for an empty graph."
+    },
+    {
+      "name": "transitivity",
+      "type": "number",
+      "description": "Closed ordered neighbor pairs divided by all ordered neighbor pairs; zero when no vertex has degree at least two."
+    },
+    {
+      "name": "complete",
+      "type": "boolean",
+      "description": "True only when every vertex was scored."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "For the simple undirected projection, c(v)=2*t(v)/(deg(v)*(deg(v)-1)) for deg(v)>=2 and zero otherwise. Transitivity=sum_v 2*t(v)/sum_v deg(v)*(deg(v)-1).",
+    "exactness": "Exact combinatorial coefficients represented as float64; no triangle sampling.",
+    "duplicate_policy": "One coefficient per original vertex; reciprocal/parallel edges collapse.",
+    "ordering": "Canonical vertex order; any ranking uses descending score then typed external ID.",
+    "average_scope": "All original vertices, including degree-zero/one vertices and other zero coefficients."
+  },
+  "validation_rules": [
+    "Return each original vertex exactly once in vertex outputs.",
+    "Compare all statistics against an independent small-graph oracle.",
+    "Reject unsupported modes rather than substituting another algorithm."
+  ],
+  "edge_cases": [
+    "Empty graph: empty score vector and zero aggregate coefficients.",
+    "Degree below two: zero local coefficient.",
+    "Directed input is projected to a simple undirected graph."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent all-pairs distances or exhaustive neighbor-pair counts",
+      "typed-ID and normalization parity"
+    ],
+    "performance": [
+      "elapsed wall time",
+      "peak memory"
+    ]
+  }
+}

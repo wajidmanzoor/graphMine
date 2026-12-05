@@ -10,6 +10,9 @@ from graphmine.evidence import (
     profile_hash,
     require_workflow_evidence,
     sha,
+    native_worker_inventory,
+    _verify_build,
+    verify_report,
 )
 from graphmine.exceptions import GraphMineError
 
@@ -108,6 +111,17 @@ def test_synthetic_native_gate_requires_every_artifact(gate):
     assert not capabilities(root)["problems"][0]["execution"]["cpu"]
 
 
+def test_same_source_builds_keep_separate_binary_admission(gate):
+    root, inventory, _, save = gate
+    sibling = deepcopy(inventory["builds"][0])
+    sibling["binary_sha256"] = "0" * 64
+    inventory["builds"].insert(0, sibling)
+    save()
+    result = capabilities(root)
+    assert result["problems"][0]["verified_backends"] == ["cpp"]
+    assert result["verification_issues"] == []
+
+
 def test_admission_reuses_source_hashes_only_within_one_request(gate, monkeypatch):
     root, _, _, _ = gate
     source = root / "library/runtime/synthetic.cpp"
@@ -152,6 +166,61 @@ def test_cached_repository_path_rejects_redirection_outside_root(tmp_path):
     source.symlink_to(external)
     with pytest.raises(ValueError, match="outside the repository"):
         hashes.repository_path(root, "source")
+
+
+@pytest.mark.parametrize("mutation", ["replaced_worker", "override", "missing", "dependency", "unrecorded"])
+def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mutation):
+    from graphmine import evidence
+    root, inventory, _, _ = gate
+    library = evidence.native_library()
+    catalog = library.catalog()
+    catalog["problems"][0]["backends"].append({"id": "networkit", "compiled": True, "device": "cpu"})
+    worker = root / "graphmine-worker-networkit"
+    worker.write_bytes(b"synthetic CPU worker")
+    monkeypatch.delenv("GRAPHMINE_WORKER_DIR", raising=False)
+    current = native_worker_inventory(library.path, catalog)
+    build = inventory["builds"][0]
+    build["workers"] = current["binaries"]
+    build["worker_dependencies"] = current["dependencies"]
+    _verify_build(root, build, library, catalog)
+    if mutation == "replaced_worker":
+        worker.write_bytes(b"changed CPU worker")
+    elif mutation == "override":
+        other = root / "override"
+        other.mkdir()
+        (other / worker.name).write_bytes(b"different worker")
+        monkeypatch.setenv("GRAPHMINE_WORKER_DIR", str(other))
+    elif mutation == "missing":
+        worker.unlink()
+    elif mutation == "dependency":
+        (root / "synthetic-dependency.so").write_bytes(b"changed dependency")
+    else:
+        build.pop("workers")
+    with pytest.raises((ValueError, OSError)):
+        _verify_build(root, build, library, catalog)
+
+
+@pytest.mark.parametrize("mutation", ["missing_hashes", "changed_worker", "changed_during_test"])
+def test_networkit_report_requires_unchanged_executed_worker(gate, mutation):
+    root, inventory, metadata, _ = gate
+    build = inventory["builds"][0]
+    row = build["reports"][0]
+    worker = root / "synthetic-worker"
+    worker.write_bytes(b"synthetic only")
+    metadata.update(observed_problems={"synthetic-profile:networkit": 1},
+                    native_workers={"binaries": {str(worker): sha(worker)}, "dependencies": {}},
+                    workers_unchanged_during_run=True)
+    if mutation == "missing_hashes":
+        metadata.pop("native_workers")
+    elif mutation == "changed_worker":
+        worker.write_bytes(b"changed")
+    else:
+        metadata["workers_unchanged_during_run"] = False
+    path = root / row["metadata"]
+    path.write_text(json.dumps(metadata))
+    row["artifacts"][row["metadata"]] = sha(path)
+    result = verify_report(root, row, build["implementation_sha256"], build["binary_sha256"])
+    assert result["status"] == "unverified"
 
 
 @pytest.mark.parametrize(

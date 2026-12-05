@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 71,
+  "problem_count": 73,
   "cpu_problem_count": 73,
   "backend_count": 86,
   "cpu_problem_problem_count": 66,
@@ -11,7 +11,7 @@
     {
       "id": "cpu-native-ingestion",
       "status": "passed",
-      "tests": 29827,
+      "tests": 29848,
       "failures": 0,
       "skipped": 3,
       "changed_sources": [],
@@ -36,9 +36,9 @@
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "81fc847b2e3672a95bae83df3547fcb2e51c4e6f5bddc0872bf1d008fe6eeced",
+      "report_sha256": "6b5339166186c0db0b548b14aec9fc5fc7bae40e9b1436141b861aa04e31621c",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "016f87a007693e29a440b71b981dee7765a92ab281308845debf5df7e8bf3e0b",
+      "metadata_sha256": "5e0d35527a2d8d8e93eda9fdc5bbf7302a39d7ca65619ec2828b2c6efd2e6fba",
       "packages": {
         "networkx": "3.7",
         "numpy": "2.5.5",
@@ -254,7 +254,7 @@
       "topic_id": "community_detection",
       "name": "Disjoint Community Detection",
       "contract": "problems/16_community_detection/problem.json",
-      "contract_sha256": "329732b7444930862004860e913531618832215177c55b174f53efc831d7bd67",
+      "contract_sha256": "d7979693d2309c9d786f73dfcf94ee6822e43253b3badf82ddef79c10928db64",
       "cpu_problems": [
         "community-detection"
       ],
@@ -278,7 +278,7 @@
       "topic_id": "centrality_influential_node_mining",
       "name": "Centrality and Influential-Node Mining",
       "contract": "problems/18_centrality_influential_node_mining/problem.json",
-      "contract_sha256": "124110f1139c9969b706acff28f4d75a556a72440fafae84cc8a518c88333630",
+      "contract_sha256": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
       "cpu_problems": [
         "betweenness-centrality",
         "degree-centrality",
@@ -923,6 +923,26 @@
       "name": "HITS Hubs and Authorities",
       "contract": "problems/71_hits_hubs_authorities/problem.json",
       "contract_sha256": "9fbe578ac340405e04ad5e9b815daa3fcf51adb19831fc50cc08a3950ee21df7",
+      "cpu_problems": [],
+      "cugraph_problems": [],
+      "status": "integration_required",
+      "full_formal_parameter_coverage_claimed": false
+    },
+    {
+      "topic_id": "eccentricity_diameter_radius",
+      "name": "Eccentricity, Diameter, Radius, Center and Periphery",
+      "contract": "problems/72_eccentricity_diameter_radius/problem.json",
+      "contract_sha256": "a7a3ff404e26f0710c7e964cd3517ccc6c0625d01a3ee0274d4f65a025da43fe",
+      "cpu_problems": [],
+      "cugraph_problems": [],
+      "status": "integration_required",
+      "full_formal_parameter_coverage_claimed": false
+    },
+    {
+      "topic_id": "local_clustering_coefficient",
+      "name": "Local Clustering Coefficient and Transitivity",
+      "contract": "problems/73_local_clustering_coefficient/problem.json",
+      "contract_sha256": "8df974f5daea9975fb7c969e8b5e1b2e5c4fc752e554def9816158e2f89eeadf",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",

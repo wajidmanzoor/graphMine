@@ -1,3 +1,6 @@
 [submodule "cugraph"]
 	path = library/third_party/cugraph/upstream
 	url = https://github.com/rapidsai/cugraph.git
+[submodule "networkit"]
+	path = library/third_party/networkit/upstream
+	url = https://github.com/networkit/networkit.git

@@ -112,7 +112,8 @@ def build_evidence(directory, source_root, dependency_hashes):
             "graphmine_selection_test",
         )
     }
-    for path in sorted((directory / "optimization-workers").glob("graphmine-worker-*")):
+    for path in sorted(set((directory / "optimization-workers").glob("graphmine-worker-*")) |
+                       set(directory.glob("graphmine-worker-*"))):
         binaries[str(path.relative_to(directory))] = sha(path)
     generated_sources = {
         str(path.relative_to(directory)): sha(path)

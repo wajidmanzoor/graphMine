@@ -1,11 +1,14 @@
-# Extension status — High-priority cuGraph batch
+# Extension status — High NetworKit batch validated
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
 The Phase 0 plan and complete 444-row inventory are prepared. S1 was approved by the user with **go**. Phase 1 is implemented and validated within the authorized scope
 on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib`.
 PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
-The first implementation batch is `ext/3-high-libcugraph`.
+The first implementation batch, `ext/3-high-libcugraph`, passed all three final
+CI jobs and merged through PR #11 as `1b1fb993`. The current batch branch is
+`ext/3-high-networkit`, with [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
+awaiting CI. The fork remains deferred pending the separate S3 decision.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
@@ -13,38 +16,41 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [S3_LICENSE_REVIEW.md](S3_LICENSE_REVIEW.md),
 [phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json),
 [phase1_checks.json](phase1_checks.json), [high_libcugraph_checks.json](high_libcugraph_checks.json),
+[high_networkit_checks.json](high_networkit_checks.json),
+[PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md), [private_fork_review.json](private_fork_review.json),
 [DISPATCH.md](DISPATCH.md).
 
 ## Counts
 
-There are 352 rows marked integrate, 29 source-present records, 61 deferrals and
+There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-**Four native candidate backends are done** (CSV 184, 208, 216, 224), leaving
-348 integrations planned. Source-present records still require their individual
-completion gates. CSV 437 is newly deferred for a missing upstream solver.
+**Eleven native candidate backends are done**, including seven NetworKit profiles
+(CSV 142, 196, 210, 214, 226, 433, 438), leaving 340 integrations planned.
+Source-present records still require their individual completion gates.
+CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screening.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | java library | 0 | 0 | 2 | 0 | 2 |
 | matlab library | 0 | 0 | 1 | 0 | 1 |
-| native (C++/CUDA library) | 186 | 0 | 52 | 2 | 240 |
+| native (C++/CUDA library) | 185 | 0 | 53 | 2 | 240 |
 | python library | 166 | 29 | 6 | 0 | 201 |
 
 | Tag | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | Duplicate backend | 127 | 29 | 33 | 2 | 191 |
-| New algorithm | 96 | 0 | 19 | 0 | 115 |
+| New algorithm | 95 | 0 | 20 | 0 | 115 |
 | New problem | 129 | 0 | 9 | 0 | 138 |
 
 | Status | Native | Python | Java | MATLAB | Total |
 |---|---:|---:|---:|---:|---:|
-| Done | 4 | 0 | 0 | 0 | 4 |
-| Planned integrate | 182 | 166 | 0 | 0 | 348 |
+| Done | 11 | 0 | 0 | 0 | 11 |
+| Planned integrate | 174 | 166 | 0 | 0 | 340 |
 | Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
-| Deferred | 52 | 6 | 2 | 1 | 61 |
+| Deferred | 53 | 6 | 2 | 1 | 62 |
 | Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
 
-The completed rows are three New problem records and one New algorithm record.
+The completed rows are nine New problem records and two New algorithm records.
 
 The tag table uses reviewed tags. The original input has 207 duplicate-backend,
 99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
@@ -56,7 +62,7 @@ problems, only distance-oracle and k-plex currently have every candidate gated.
 
 The batch adds **four native backend pairs**: CSV 184 sampled betweenness,
 208 eigenvector centrality, 216 HITS and 224 Katz centrality. The unified catalog
-now has **85 problems, 145 native pairs and 86 existing Python profiles** across
+at that checkpoint had **85 problems, 145 native pairs and 86 existing Python profiles** across
 16 families. The three new problems ship contracts, requirements, reading guides,
 nine routing cases including near misses, documentation and result-view profiles.
 
@@ -105,12 +111,79 @@ counts, hashes and limitations. Detailed batch reports live under `validation/ex
 and report hashes bind the evidence to this build. Generated local artifacts must
 be recreated on another machine; their absence must not confer verification.
 
-The next dependency batch is the **S2 private-fork gate**, covering IDs 122, 128,
-133 and 134. Read-only source-tree inspection was outside GraphMine. No private
-source has been copied or committed. The local review lists revisions, exact
-source paths and the choice of private submodule, approved snapshot or deferral.
-The public batch adds no new copyleft/check-license code; S3's 45 rows remain
-pending. Java/MATLAB manifests remain empty; production keeps native ordering.
+## High-priority NetworKit batch
+
+CSV 142, 196, 210, 214, 226, 433 and 438 are integrated and validated from the
+unchanged public NetworKit pin `81664f058c5fab70683cd76e61202e76db0acf91`.
+The optional `GRAPHMINE_WITH_NETWORKIT=ON` build compiles its C++20 static
+library into a native worker, preserving the C++17 runtime ABI. The MIT root,
+BSL-1.0 TLX, BSD-3-Clause TTMath and MIT DHB licenses and dependency pins are
+recorded in `library/third_party/networkit/PROVENANCE.json`.
+
+Current native evidence admits all **89 CPU backend pairs**, including the seven
+NetworKit profiles. The combined cuGraph/NetworKit build additionally admits the
+four cuGraph profiles from the preceding batch, with no verification issues.
+Native completion passes **296 cases** on both enabled build layouts and **178**
+with NetworKit disabled. Installed C and C++ consumers pass **14 calls** and
+trace the installed worker. CUDA-off CTest passes **59 cases** (17 disabled GPU
+cases); all seven disabled NetworKit profiles report `backend_unavailable`.
+Binding checks pass 54 CPU cases with 96 optional GPU checks skipped; the
+separate combined-build GPU suite passes 68 cases. Frontend contracts,
+TypeScript and 39 unit tests pass. Scheduler/backend-policy checks pass 87 cases.
+
+The final full Python run passes **29,845 cases with three GPU-only skips**;
+its source and dependency audit passes. This includes 23 passing exact parity
+cases, 12 for the new NetworKit profiles. Standalone CTest passes 53 cases;
+catalog/site checks pass 38.
+
+The full agent run records **2,453 passed, 63 skipped, two failures and no
+errors**, with unchanged sources. One failure was missing local Vega packages
+in this worktree: after installing the existing locked visualization dependencies,
+all **15 chart tests pass**. No application source changed. The remaining failure
+is the known Studio `.quality-stars` browser case; `dataset-studio/` is unchanged.
+The original full-run counts and successful follow-up are retained separately,
+not combined into a claim that the full run had no failures.
+
+The source catalog has **89 problems and 238 pairs (152 native, 86 Python)**.
+Four new problems have contracts and three routing cases apiece, including
+near misses. [The batch check report](high_networkit_checks.json) records the
+exact reports, source/binary/worker hashes, completion counts and limitations.
+
+NetworKit Katz requires the explicit `neighbor_offset` baseline and uncapped
+iteration mode; its pinned recurrence differs from the existing uniform Katz
+contract. LPA has an explicit approximate mode. The worker uses one
+OpenMP thread and inherits the job deadline. See [the adapter guide](../../library/docs/networkit.md)
+for formulas, input limits and build instructions. Evidence now binds the
+selected worker and its dependencies as well as the runtime library.
+
+CSV 185 KADABRA is newly deferred: unchanged upstream sampling failed directed
+termination and undirected error-bound screening. Three seeds on a 12-vertex
+fixture each took 8,142,611 samples and exceeded the requested 0.0012 error
+bound by similar margins (observed errors 0.00685–0.00714). Source inspection
+found inconsistent path multiplicity use and unresolved directed traversal in
+backtracking. [The review](NETWORKIT_KADABRA_REVIEW.json) retains the exact graph,
+raw outputs and oracle scores. No KADABRA runtime mode is registered.
+
+## Private-fork review
+
+**S2 is approved:** on 2026-12-05 the user chose **private submodule** for
+`cugraph-gthinker`. The proposed pin is
+`5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e`. High-priority CuPlex (122) and FastQC
+(133) come first; MCE (128) and Quick+ (134) remain in their Medium batch.
+
+Read-only inspection found a separate S3 question for embedded CuPlex and FastQC
+sources. Although the fork carries Apache-2.0 notices, its explicitly cited
+source repositories contain no license file at the inspected public revisions.
+CuPlex's original `opt/v2` revision named in the fork is also unavailable from
+the cited public repository. [The review](PRIVATE_FORK_REVIEW.md) records the
+exact scope, hashes, proposed private-submodule arrangement and capabilities.
+No conclusion about the authors' permissions is inferred from absent evidence.
+
+The four rows remain deferred: two direct S3 checks and two dependent on that
+shared submodule. There are **47 direct S3 review rows**, including the original
+45. Action/completion counts are unchanged. No private gitlink, source, adapter
+or catalog backend has been added; no new build or execution claim is made.
+Java/MATLAB manifests remain empty; production keeps native ordering.
 
 ## Phase 1 evidence (historical foundation checks)
 
@@ -168,7 +241,8 @@ pending. Java/MATLAB manifests remain empty; production keeps native ordering.
   only the unified-index pointer and counts. These old reports are not new evidence.
 
 At the end of Phase 1, no new candidate implementation had been vendored.
-No private-fork source has been imported, and S2/S3 remain unresolved. The Java/MATLAB manifests are empty.
+At that point no private-fork source had been imported, and S2/S3 were unresolved.
+The current S2 approval and S3 findings are recorded above. The Java/MATLAB manifests are empty.
 `dataset-studio/` remains unchanged.
 
 ## Phase 0 evidence and checks
@@ -203,7 +277,7 @@ No private-fork source has been imported, and S2/S3 remain unresolved. The Java/
    baseline; register their required communities/importance placements.
 5. There are 70 formal topic contracts but 71 documentation topics, with 82
    runnable problems. Topic counts and problem counts are distinct.
-6. S3 has 45 rows; S2 has 4 rows. Eleven further rows are deferred for method,
+6. The Phase 0 inventory had 45 S3 rows and 4 S2 rows. Eleven further rows were deferred for method,
    output or screening mismatches. ID 127 has both a license and output issue.
 7. IDs 338/383 duplicate 335/381. Their implementation remains in scope once,
    and all four original CSV records remain traceable.
@@ -225,9 +299,10 @@ No private-fork source has been imported, and S2/S3 remain unresolved. The Java/
 
 ## Open work and gates
 
-S1 is approved. S2 must separately
-resolve private-fork vendoring before any source commit; S3 must separately clear
-its code list. The absence of the no-code CSV is no longer a blocker.
+S1 is approved. S2 is approved for a private submodule and must not be reopened.
+S3 remains pending for the original 45 rows and the two newly identified
+embedded-source checks in the private fork. The absence of the no-code CSV is
+no longer a blocker.
 
 For later batches, unresolved work includes the 118 Check quality decisions,
 license-file review, transitive dependency/build locks, existing Python/native
@@ -256,4 +331,7 @@ that prohibited `.gitmodules` anywhere in the repository. The test now checks th
 tracked modes inside `third_party/tento` for gitlinks, while retaining its source
 lock and no-`.git` checks. Tento stays fully vendored; the public cuGraph submodule
 is permitted. All **12 Tento build tests pass** locally. This follow-up changes no
-runtime, algorithm or source-bound validation input; CI reruns on the revised PR.
+runtime, algorithm or source-bound validation input. All three jobs in final
+[CI run 47529561409](https://github.com/wajidmanzoor/graphMine/actions/runs/47529561409)
+passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
+`expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.

@@ -20,6 +20,7 @@ def native_sources():
         "git", "ls-files", "--cached", "--others", "--exclude-standard",
         "library/runtime", "library/include", "library/src", "library/cmake", "library/CMakeLists.txt",
         "library/third_party/cugraph/PROVENANCE.json",
+        "library/third_party/networkit/PROVENANCE.json",
         "catalog/family.json", "catalog/problems.json", "catalog/topics.json",
         "tools/generate_families.py", "tools/validate_families.py", "tools/family_catalog.py",
     ], cwd=ROOT, text=True).splitlines()

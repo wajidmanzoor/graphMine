@@ -92,7 +92,7 @@ json::object backend_capabilities(const json::object& request) {
   const bool available = policy != "cpu" && gpu_available(static_cast<int>(ordinal));
   json::array candidates;
   std::string selected;
-  bool cpu_feasible = false;
+  std::string cpu_selected;
   for (const auto& row : card.at("backends").as_array()) {
     const auto& backend = row.as_object();
     const auto id = string(backend.at("id"), "backend id");
@@ -130,11 +130,11 @@ json::object backend_capabilities(const json::object& request) {
                                       {"compiled", compiled}, {"admitted", admitted},
                                       {"feasible", feasible}, {"infeasible_reason", reason},
                                       {"limits", json::object{{"n", max_vertices}, {"m", max_edges}}}});
-    if (id == "cpp") cpu_feasible = feasible;
+    if (cpu && feasible && cpu_selected.empty()) cpu_selected = id;
     if (feasible && ((requested != "auto" && requested == id) ||
                      (requested == "auto" && !cpu && selected.empty()))) selected = id;
   }
-  if (requested == "auto" && selected.empty() && cpu_feasible) selected = "cpp";
+  if (requested == "auto" && selected.empty()) selected = cpu_selected;
   return {{"problem", problem}, {"topic_id", card.at("topic_id")},
           {"family", card.at("family")}, {"input_kind", card.at("input_kind")},
           {"input_fingerprint", work.input_fingerprint}, {"candidates", candidates},
@@ -188,7 +188,7 @@ json::object execute(const json::object& request) {
   bool compiled = false;
   const bool automatic = backend == "auto";
   if (backend == "auto") {
-    backend = "cpp";
+    backend.clear();
     if (policy != "cpu" && gpu_reason.empty()) {
       for (const auto& row : card.at("backends").as_array()) {
         const auto& candidate = row.as_object();
@@ -205,19 +205,35 @@ json::object execute(const json::object& request) {
           break;
         }
       }
-      if (policy == "gpu" && backend == "cpp")
+      if (policy == "gpu" && backend.empty())
         throw Failure(selection_reason.empty() ? "backend_unavailable" : "unsupported_input",
                       selection_reason.empty()
                           ? "No compiled GPU backend and usable device for " + problem
                           : selection_reason);
     }
+    if (backend.empty() && policy != "gpu") {
+      for (const auto& row : card.at("backends").as_array()) {
+        const auto& candidate = row.as_object();
+        const auto id = string(candidate.at("id"), "backend id");
+        if (candidate.at("device") != "cpu" || !candidate.at("compiled").as_bool() || !admitted(id))
+          continue;
+        auto candidate_work = work;
+        const auto reason = graph ? backend_support_reason(problem, id, *graph, parameters, candidate_work)
+                                  : std::string{};
+        if (!reason.empty()) { selection_reason = reason; continue; }
+        backend = id;
+        break;
+      }
+    }
   }
   if (policy == "gpu" && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
   bool known = false;
+  bool cpu = false;
   for (const auto& row : card.at("backends").as_array()) {
     const auto& candidate = row.as_object();
     if (candidate.at("id").as_string() == backend) {
       known = true;
+      cpu = candidate.at("device") == "cpu";
       compiled = candidate.at("compiled").as_bool();
       break;
     }
@@ -226,17 +242,17 @@ json::object execute(const json::object& request) {
     throw Failure("backend_unavailable", "No compiled eligible native backend for " + problem);
   require(known, "Backend is not declared for this native problem");
   require(admitted(backend), "Selected backend has no admitted correctness evidence");
-  require(!((policy == "cpu" && backend != "cpp") || (policy == "gpu" && backend == "cpp")),
+  require(!((policy == "cpu" && !cpu) || (policy == "gpu" && cpu)),
           "Backend conflicts with requested device policy");
   if (!compiled) throw Failure("backend_unavailable", "Selected native backend was not compiled");
-  if (backend != "cpp" && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
+  if (!cpu && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
   const auto backend_reason =
       graph ? backend_support_reason(problem, backend, *graph, parameters, work) : std::string{};
   if (!backend_reason.empty()) throw Failure("unsupported_input", backend_reason);
-  if (backend != "cpp" && !gpu_available(device))
+  if (!cpu && !gpu_available(device))
     throw Failure("backend_unavailable", "Selected CUDA device is unavailable");
   std::optional<DeviceScope> device_scope;
-  if (backend != "cpp") device_scope.emplace(device);
+  if (!cpu) device_scope.emplace(device);
   auto result = graph ? (original_extension_backend(problem, backend)
                             ? original_extension_run(problem, *graph, parameters, backend, device, work)
                             : problem_handler(problem)(*graph, parameters, backend, device, work))
@@ -259,7 +275,7 @@ json::object execute(const json::object& request) {
   result["implementation_sha256"] = implementation_sha256;
   result["requested_device"] = policy;
   json::object provenance{{"id", backend},
-                          {"device", backend == "cpp" ? "cpu" : "gpu"},
+                          {"device", cpu ? "cpu" : "gpu"},
                           {"implementation_language", "c++/cuda"},
                           {"python_runtime_required", false}};
   if (backend == "libcugraph") provenance["version"] = cugraph_version();
@@ -270,8 +286,8 @@ json::object execute(const json::object& request) {
       if (declared.contains(key)) provenance[key] = declared.at(key);
   }
   if (backend == "libcugraph-sampled-betweenness") provenance["version"] = cugraph_version();
-  if (backend != "cpp") provenance["hardware"] = gpu_description(device);
-  if (policy == "auto" && backend == "cpp")
+  if (!cpu) provenance["hardware"] = gpu_description(device);
+  if (policy == "auto" && cpu)
     provenance["selection_reason"] = selection_reason.empty()
                                          ? "Selected the compiled native CPU implementation"
                                          : selection_reason;

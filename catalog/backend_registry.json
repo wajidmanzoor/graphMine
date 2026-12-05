@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 27,
-  "validated_backend_count": 42,
+  "problem_count": 31,
+  "validated_backend_count": 49,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -389,6 +389,40 @@
             "modularity",
             "kokkos_cuda"
           ]
+        },
+        {
+          "id": "networkit-label-propagation-lpa",
+          "display_name": "NetworKit community-detection",
+          "topic": "community_detection",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "method": "label_propagation required",
+            "solution_quality": "heuristic only",
+            "quality_score": "diagnostic modularity at resolution=1; not optimized",
+            "direction": "undirected",
+            "threading": "one thread; deterministic update order",
+            "iteration_cap": "label_propagation_iterations"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
         }
       ]
     },
@@ -678,6 +712,37 @@
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit eigenvector-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "max_iterations": "must explicitly be null; upstream exposes no cap",
+            "convergence": "upstream vector-length stopping; independent requested residual may fail even after upstream terminates",
+            "normalization": "L2"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
         }
       ]
     },
@@ -711,6 +776,38 @@
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit katz-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "baseline_mode": "neighbor_offset required: beta*1 + alpha*A^T*1",
+            "alpha": "strictly positive; literal zero is unsupported",
+            "max_iterations": "must explicitly be null; job deadline enforced",
+            "normalization": "L2; positive nonuniform-baseline residual checked"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
         }
       ]
     },
@@ -743,6 +840,156 @@
           "validation_reports": [
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closeness-centrality",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run closeness-centrality --backend networkit",
+      "backends": [
+        {
+          "id": "networkit",
+          "display_name": "NetworKit closeness-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
+            "weights": "unweighted or strictly positive distance"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmonic-centrality",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run harmonic-centrality --backend networkit",
+      "backends": [
+        {
+          "id": "networkit",
+          "display_name": "NetworKit harmonic-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "normalization": "sum by default; optional division by n-1",
+            "weights": "unweighted or strictly positive distance"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eccentricity-diameter-radius",
+      "research_problem": "eccentricity_diameter_radius",
+      "usage": "graphmine run eccentricity-diameter-radius --backend networkit",
+      "backends": [
+        {
+          "id": "networkit",
+          "display_name": "NetworKit eccentricity-diameter-radius",
+          "topic": "eccentricity_diameter_radius",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "weights": "hop distances only",
+            "unreachable": "omit unreachable vertices from each maximum; not infinite-distance semantics",
+            "algorithm": "exact Eccentricity and Diameter, with reductions for radius/centers/periphery"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-clustering-coefficient",
+      "research_problem": "local_clustering_coefficient",
+      "usage": "graphmine run local-clustering-coefficient --backend networkit",
+      "backends": [
+        {
+          "id": "networkit",
+          "display_name": "NetworKit local-clustering-coefficient",
+          "topic": "local_clustering_coefficient",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "direction": "simple undirected projection",
+            "weights": "ignored",
+            "average_scope": "all vertices, including degree below two"
+          },
+          "validation_reports": [
+            "validation/extension/high-networkit/native-completion.xml",
+            "validation/extension/high-networkit/installed/summary.json"
           ]
         }
       ]

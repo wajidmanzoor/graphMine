@@ -16,6 +16,7 @@ else()
 endif()
 
 option(GRAPHMINE_NATIVE_CUGRAPH "Link native libcugraph without Python" OFF)
+option(GRAPHMINE_WITH_NETWORKIT "Build the pinned native NetworKit worker" OFF)
 option(GRAPHMINE_NATIVE_CUGRAPH_CPP "Link native cuGraph C++ MIS and coloring interfaces" ${GRAPHMINE_NATIVE_CUGRAPH})
 if(GRAPHMINE_NATIVE_CUGRAPH_CPP AND NOT GRAPHMINE_NATIVE_CUGRAPH)
   message(FATAL_ERROR "GRAPHMINE_NATIVE_CUGRAPH_CPP requires GRAPHMINE_NATIVE_CUGRAPH")
@@ -214,6 +215,13 @@ if(TARGET graphmine_community_detection)
     endif()
   endforeach()
 endif()
+include("${CMAKE_CURRENT_SOURCE_DIR}/../cmake/Networkit.cmake")
+set(_graphmine_normalized_hash_inputs "")
+foreach(path IN LISTS GRAPHMINE_RUNTIME_HASH_INPUTS)
+  cmake_path(NORMAL_PATH path OUTPUT_VARIABLE normalized_path)
+  list(APPEND _graphmine_normalized_hash_inputs "${normalized_path}")
+endforeach()
+set(GRAPHMINE_RUNTIME_HASH_INPUTS ${_graphmine_normalized_hash_inputs})
 list(REMOVE_DUPLICATES GRAPHMINE_RUNTIME_HASH_INPUTS)
 list(SORT GRAPHMINE_RUNTIME_HASH_INPUTS)
 set(GRAPHMINE_NATIVE_SOURCE_DIGEST "")
@@ -241,9 +249,17 @@ add_library(graphmine_runtime SHARED runtime.cpp registry.cpp validation.cpp rep
             families/temporal_motifs.cpp families/frequent_patterns.cpp families/construction.cpp
             families/comparison.cpp families/sparsification.cpp families/entity_resolution.cpp families/anomalies.cpp
             learning.cpp families/supervised_learning.cpp families/embeddings.cpp families/geolocation.cpp families/condensation.cpp
-            record_query.cpp families/queries.cpp
+            record_query.cpp families/queries.cpp thirdparty/networkit_measures.cpp
             graph_output.cpp io/graph_projection.cpp io/table_projection.cpp ../src/core/json.cpp)
 add_library(GraphMine::runtime ALIAS graphmine_runtime)
+if(GRAPHMINE_WITH_NETWORKIT)
+  target_sources(graphmine_runtime PRIVATE thirdparty/networkit.cpp)
+  target_include_directories(graphmine_runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../src")
+  target_link_libraries(graphmine_runtime PRIVATE ${CMAKE_DL_LIBS})
+  add_dependencies(graphmine_runtime graphmine_networkit_worker)
+else()
+  target_sources(graphmine_runtime PRIVATE thirdparty/networkit_stub.cpp)
+endif()
 target_compile_features(graphmine_runtime PUBLIC cxx_std_17)
 target_include_directories(graphmine_runtime PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>

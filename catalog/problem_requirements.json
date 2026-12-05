@@ -646,6 +646,34 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "closeness-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "harmonic-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "eccentricity-diameter-radius": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "local-clustering-coefficient": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

@@ -100,6 +100,16 @@ const std::vector<Problem>& definitions() {
           {"source_commit", "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"}};
     };
     const json::array spectral_gpu{extension_backend("libcugraph", "exact")};
+    const auto networkit_backend = [](const char* id, const char* quality) {
+      return json::object{{"id", id}, {"device", "cpu"}, {"compiled", networkit_compiled()},
+          {"runtime", "native"}, {"language", "C++"}, {"library", "NetworKit"},
+          {"quality", quality}, {"license", "MIT"}, {"source", "https://github.com/networkit/networkit"},
+          {"source_commit", "81664f058c5fab70683cd76e61202e76db0acf91"},
+          {"execution", "isolated native worker; one OpenMP thread"}};
+    };
+    auto spectral_networkit = spectral_gpu;
+    spectral_networkit.push_back(networkit_backend("networkit", "exact"));
+    const json::array networkit_exact{networkit_backend("networkit", "exact")};
     auto core_backends = gpu;
     for (const auto& backend : original_mining_backends("k-core")) core_backends.push_back(backend);
     auto betweenness_backends = gpu;
@@ -757,13 +767,17 @@ const std::vector<Problem>& definitions() {
               "with rational objectives; heuristic mode uses seeded positive-gain vertex moves and "
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
-              "vertex pairs.",
+              "vertex pairs. Explicit label_propagation instead calls upstream PLP and reports "
+              "modularity as a diagnostic, without a modularity-optimization claim.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
-               {"seed", parameter("integer", 0)}},
-              {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}}, {}),
+               {"seed", parameter("integer", 0)},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation"})},
+               {"label_propagation_iterations", positive(1000)}},
+              {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
+              {networkit_backend("networkit-label-propagation-lpa", "approximate")}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",
@@ -973,15 +987,43 @@ const std::vector<Problem>& definitions() {
               "Rank vertices by eigenvector centrality",
               "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
               {{"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
-               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
-              {{"scores", port("vertex_scores")}}, spectral_gpu, false), eigenvector_centrality},
+               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000, true)}},
+              {{"scores", port("vertex_scores")}}, spectral_networkit, false), eigenvector_centrality},
         {card("katz-centrality", "centrality_influential_node_mining",
               "Rank vertices by attenuated walk influence",
-              "Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+              "Default Katz scores solve z=alpha A-transpose z+beta with positive uniform beta. Explicit neighbor_offset adds alpha A-transpose 1 to that baseline. Alpha must remain below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
               {{"alpha", real(.1, 0, 1)}, {"beta", real(1, 0)},
                {"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
-               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
-              {{"scores", port("vertex_scores")}}, spectral_gpu, false), katz_centrality},
+               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000, true)},
+               {"baseline_mode", choice("uniform", {"uniform", "neighbor_offset"})}},
+              {{"scores", port("vertex_scores")}}, spectral_networkit, false), katz_centrality},
+        {card("closeness-centrality", "centrality_influential_node_mining",
+              "Rank vertices by closeness",
+              "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
+              {{"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
+               {"weight_mode", weights}, {"normalization", choice("wasserman_faust", {"wasserman_faust", "standard"})}},
+              {{"scores", port("vertex_scores")}}, networkit_exact, false), closeness_centrality},
+        {card("harmonic-centrality", "centrality_influential_node_mining",
+              "Rank vertices by harmonic centrality",
+              "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",
+              {{"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
+               {"weight_mode", weights}, {"normalized", parameter("boolean", false)}},
+              {{"scores", port("vertex_scores")}}, networkit_exact, false), harmonic_centrality},
+        {card("eccentricity-diameter-radius", "eccentricity_diameter_radius",
+              "Measure graph distances and their extremes",
+              "Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.",
+              {{"direction_mode", choice("outgoing", {"incoming", "outgoing", "undirected_projection"})},
+               {"weight_mode", choice("unweighted", {"unweighted"})}},
+              {{"eccentricities", port("vertex_scores")}, {"diameter", port("scalar")},
+               {"radius", port("scalar")}, {"centers", port("vertex_set")}, {"periphery", port("vertex_set")}},
+              networkit_exact, false), eccentricity_diameter_radius},
+        {card("local-clustering-coefficient", "local_clustering_coefficient",
+              "Measure neighbor clustering and transitivity",
+              "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+              {{"direction_mode", choice("undirected_projection", {"undirected_projection"})},
+               {"weight_mode", choice("unweighted", {"unweighted"})}},
+              {{"scores", port("vertex_scores")}, {"transitivity", port("scalar")},
+               {"average_clustering", port("scalar")}}, networkit_exact, false), local_clustering_coefficient},
         {card("hits", "hits_hubs_authorities", "Rank hubs and authorities",
               "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
               {{"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
