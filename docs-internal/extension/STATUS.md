@@ -1,4 +1,34 @@
-# Extension status — High NetworKit batch validated
+# Extension status — High LEMON batch in progress
+
+## User directive: apply the revised testing cadence now
+
+The user explicitly requested that the active integration task adopt
+[the revised validation cadence](PLAN.md#validation-cadence-user-update-2026-12-05).
+Apply it to the current LEMON batch and carry it into `expandLib` and subsequent
+batch branches:
+
+- Use small deterministic graphs and focused public-API/oracle checks during
+  development; retain the relevant contract edge cases.
+- Run broad regression suites once for a stable dependency batch. Repeat checks
+  only when a failure or relevant change invalidates their results; reuse
+  matching builds and CI results with the coverage limits recorded in PLAN.md.
+- Keep performance benchmarks and model training in Phase 6. Reuse packaged
+  upstream APIs and existing registrations instead of duplicating library setup
+  or algorithm implementations.
+
+Before starting another broad test run, read that section and apply it to the
+remaining checks. In the next batch report, record which checks were run or
+reused and their timings so adoption is visible. This directive does not itself
+claim that a running process has read it or that any check has passed.
+
+Applied to the active LEMON batch: development fixtures use seven vertices or
+fewer, installed C/C++ requests are grouped, and all three build configurations
+reuse incremental builds. The family-validator encoding fix changed the hashed
+build identity, so its affected native evidence is being refreshed. The earlier
+Python run was interrupted before completion and is not claimed as passing.
+The final batch report will distinguish current evidence, reused checks and
+superseded runs, with measured timings. No performance benchmark or model refit
+is part of this batch.
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
@@ -6,9 +36,10 @@ The Phase 0 plan and complete 444-row inventory are prepared. S1 was approved by
 on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib`.
 PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
-CI jobs and merged through PR #11 as `1b1fb993`. The current batch branch is
-`ext/3-high-networkit`, with [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
-awaiting CI. The fork remains deferred pending the separate S3 decision.
+CI jobs and merged through PR #11 as `1b1fb993`. NetworKit also passed all three
+final CI jobs and merged through [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
+as `603ec362`. The current isolated branch is `ext/3-high-lemon`, with CSV 39 in
+progress. The fork remains deferred pending the separate S3 decision.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),

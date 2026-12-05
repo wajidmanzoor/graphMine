@@ -46,7 +46,7 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
@@ -75,19 +75,19 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 ## Weighted Single-Source Shortest Paths {#single_source_shortest_paths}
 
-Compute minimum path-weight sums from one source to every vertex in a graph with nonnegative edge weights.
+Compute minimum path-weight sums from one source to every vertex. The default requires nonnegative stored lengths; explicit weight_policy=allow_negative admits signed lengths and rejects negative cycles reachable from the source after normalization.
 
 $$
 d(s,v)=\min_{p:s\leadsto v}\sum_{e\in p}w(e)
 $$
 
-Edge weights w are nonnegative path costs.
+Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman–Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.
 
 **Example question:** “What is the lowest-cost route from this location?”
 
-**Input assumptions.** direction: directed or undirected; weights: required nonnegative; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+**Input assumptions.** direction: directed or undirected; weights: optional finite; nonnegative by default, signed only with explicit weight policy=allow negative; omitted lengths are one; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
 
-**Guarantee.** Exact distances up to declared floating-point tolerance; negative weights are outside this contract.
+**Guarantee.** Exact costs up to the backend-declared arithmetic. Native cpp and LEMON use exact rational arithmetic over admitted binary64 edge values; rounded numeric displays include an authoritative exact fraction. GPU backends retain their float64 profile and nonnegative-only limits.
 
 **Required outputs:** `distances`, `complete`.
 
@@ -95,9 +95,9 @@ Edge weights w are nonnegative path costs.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
 
-**`single-source-shortest-paths`** — Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.
+**`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
 ### Run it
 
@@ -121,6 +121,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Single-source shortest paths — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- LEMON Bellman–Ford — unchanged upstream template. Official LEMON 1.3.1 source release, 2014 · [Author code](https://lemon.cs.elte.hu).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
 
@@ -144,7 +145,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.
 

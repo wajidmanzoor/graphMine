@@ -1,5 +1,17 @@
 # Third-party research artifacts
 
+## LEMON
+
+The native shortest-path adapter uses an unchanged source snapshot from the
+[official LEMON 1.3.1 release](https://lemon.cs.elte.hu/trac/lemon/wiki/Downloads),
+Mercurial revision `bdabbf66b2ad131199059736178664f44c69adaf`, under
+[BSL-1.0](library/third_party/lemon/upstream/LICENSE).
+[Provenance](library/third_party/lemon/PROVENANCE.json) records the archive hash,
+revision evidence and the 133-file source lock. External LP/MIP solvers are
+disabled. GraphMine calls the original Bellman–Ford template with exact rational
+operation traits; no algorithm source is patched. See the
+[adapter guide](library/docs/lemon.md) for the explicit signed-length mode.
+
 ## Tentō and LadybugDB
 
 The semantic engine in [`third_party/tento/ladybug`](third_party/tento/ladybug)

@@ -205,10 +205,12 @@ def test_reference_scan_allows_dataset_families_and_stage_names(tmp_path, taxono
     assert VALIDATOR["invalid_family_references"](tmp_path, valid) == []
 
 
-def test_reference_scan_ignores_vendor_families_but_checks_application_callers(tmp_path, taxonomy):
-    vendor = tmp_path / "third_party/dependency/compiler.hpp"
+@pytest.mark.parametrize("relative", ["third_party/dependency/compiler.hpp",
+                                     "library/third_party/lemon/upstream/lemon/bellman_ford.h"])
+def test_reference_scan_ignores_vendor_families_but_checks_application_callers(tmp_path, taxonomy, relative):
+    vendor = tmp_path / relative
     vendor.parent.mkdir(parents=True)
-    vendor.write_text('{"family", "clang"}\n')
+    vendor.write_bytes(b'// Legacy upstream encoding: \xfc\n{"family", "clang"}\n')
     unknown = "obsolete_" + "family"
     (tmp_path / "caller.py").write_text(f"library.family({unknown!r})\n")
     valid = {row["id"] for row in taxonomy["families"]}

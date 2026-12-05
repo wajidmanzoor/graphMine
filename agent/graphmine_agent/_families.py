@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "6712d745cb2de28224588da855dfa47e21a69d09f9ddeaf12bf523ab891cd6f0"
+SOURCE_SHA256 = "b51034de4d4bc21cc5326be9be2d0074f4bc0adf5bdfd69c9981ada4a668167a"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -248,11 +248,15 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                    'IDs are signed int64 or strings.',
                                     'topic': 'breadth_first_search'},
            'single-source-shortest-paths': {'title': 'Shortest weighted paths from one vertex',
-                                            'description': 'Nonnegative lengths; preserve direction, drop '
-                                                           'loops and keep minimum parallel length. CPU '
-                                                           'returns exact rational costs over admitted '
-                                                           'binary64 weights; GPU returns float64 costs. '
-                                                           'Cutoff is inclusive.',
+                                            'description': 'Nonnegative lengths by default; explicit '
+                                                           'weight_policy=allow_negative enables '
+                                                           'Bellman-Ford and rejects source-reachable '
+                                                           'negative cycles. Preserve direction, drop loops '
+                                                           'and keep minimum parallel length. CPU returns '
+                                                           'exact rational costs over admitted binary64 '
+                                                           'weights; GPU returns float64 costs. Cutoff is '
+                                                           'inclusive and filters final distances after '
+                                                           'solving.',
                                             'topic': 'single_source_shortest_paths'},
            'many-source-shortest-paths': {'title': 'Shortest paths between selected vertex sets',
                                           'description': 'Selected origins and destinations, or all vertices '

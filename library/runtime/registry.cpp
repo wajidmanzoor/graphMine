@@ -110,6 +110,12 @@ const std::vector<Problem>& definitions() {
     auto spectral_networkit = spectral_gpu;
     spectral_networkit.push_back(networkit_backend("networkit", "exact"));
     const json::array networkit_exact{networkit_backend("networkit", "exact")};
+    auto shortest_path_backends = gpu;
+    shortest_path_backends.push_back(json::object{{"id", "lemon"}, {"device", "cpu"},
+        {"compiled", lemon_compiled()}, {"runtime", "native"}, {"language", "C++"},
+        {"library", "LEMON"}, {"quality", "exact"}, {"license", "BSL-1.0"},
+        {"source", "https://lemon.cs.elte.hu"},
+        {"source_commit", "bdabbf66b2ad131199059736178664f44c69adaf"}});
     auto core_backends = gpu;
     for (const auto& backend : original_mining_backends("k-core")) core_backends.push_back(backend);
     auto betweenness_backends = gpu;
@@ -917,13 +923,16 @@ const std::vector<Problem>& definitions() {
          triangles},
         {card("single-source-shortest-paths", "single_source_shortest_paths",
               "Shortest weighted paths from one vertex",
-              "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel "
-              "length. CPU returns exact rational costs over admitted binary64 weights; GPU "
-              "returns float64 costs. Cutoff is inclusive.",
+              "Nonnegative lengths by default; explicit weight_policy=allow_negative enables "
+              "Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, "
+              "drop loops and keep minimum parallel length. CPU returns exact rational costs "
+              "over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive "
+              "and filters final distances after solving.",
               {{"source", parameter("vertex_id", nullptr, true)},
                {"cutoff", parameter("number", nullptr, false, true)},
+               {"weight_policy", choice("nonnegative", {"nonnegative", "allow_negative"})},
                {"return_predecessors", parameter("boolean", true)}},
-              {{"distances", port("vertex_scores")}}, gpu),
+              {{"distances", port("vertex_scores")}}, shortest_path_backends),
          shortest_paths},
         {card("many-source-shortest-paths", "many_source_shortest_paths",
               "Shortest paths between selected vertex sets",

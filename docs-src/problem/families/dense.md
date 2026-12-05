@@ -372,7 +372,7 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph`, `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.
 
@@ -420,7 +420,7 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `acctd` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph`, `acctd` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 

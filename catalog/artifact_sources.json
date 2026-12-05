@@ -3418,6 +3418,24 @@
       "license": "MIT",
       "backend_id": "networkit",
       "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
+    },
+    {
+      "topic_id": "single_source_shortest_paths",
+      "paper_id": "2014_lemon_bellman_ford",
+      "year": 2014,
+      "venue": "Official LEMON 1.3.1 source release",
+      "publication_url": null,
+      "code_url": "https://lemon.cs.elte.hu",
+      "code_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "revision_control": "Mercurial",
+      "license_file": "library/third_party/lemon/upstream/LICENSE",
+      "license_note": "Unchanged BSL-1.0 snapshot from the official archive; hashes and revision evidence in PROVENANCE.json.",
+      "research_collection_only": false,
+      "title": "LEMON Bellman–Ford — unchanged upstream template",
+      "vendored_code_root": "library/third_party/lemon/upstream",
+      "license": "BSL-1.0",
+      "backend_id": "lemon",
+      "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

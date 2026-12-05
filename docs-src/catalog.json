@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "1314efb9ca74053c7b0ffdd15b26e94174b253d752a44c4b1d49f94ce5cfb875",
+  "native_implementation_sha256": "0fad1a20c498f47dbe1d759b84718997b3b80ddbc33ccb9a92adbc1d6779f344",
   "source_sha256": {
-    "catalog/algo.json": "5f1bbc3f0bc7b70504f524b25f2c40ff26b55963c169432ce6d85a52c3ea595d",
-    "catalog/artifact_sources.json": "739a356a52badba02882efb0ff69e91c55a23f199f01ea0fadbd816ad9636080",
+    "catalog/algo.json": "89513cab317c33e31e2d75020a9008ce8e6a682974d49c0d82af67fc2131949f",
+    "catalog/artifact_sources.json": "2bec32f9299d1d94ca305d26623c4e830332a4bf6a8e53cb4e4f14f2cede4502",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "0c2c3ce280fae05d0acfaba926831809679e94541adb283010c9ca105b162a56",
-    "catalog/problems.json": "ce00c55409dc91dc3de591edc17ee4f59b3bf0d96b60c4dadf428ae6c4b7678a",
+    "catalog/problem_reading_guide.json": "9da25851e7059bed5d4d2da30e485bc8160ce7f23a5746989c4cbc846731ce70",
+    "catalog/problems.json": "057a971e054b72d6a6a0fd60881fb3f5afbcaea7ec7844dd6746072b1f477e47",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "b39883e27a55d0dd21707a6dd8b1af1036e00101129068a36ee626c7292d334d",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -48,7 +48,7 @@
     "problems/36_graph_layout_force_directed/problem.json": "7831bbf967ce9c09ef6bf680b19e663bb2f01d37a2f65957acd9767b9b1d6c87",
     "problems/37_null_model_significance_testing/problem.json": "09013c64967f91369db6fe24f370d6a819bb739c52ad2d11413d7514b2499f19",
     "problems/38_breadth_first_search/problem.json": "a69220f4c64b827fdff540c5f8a58a61ce0114467d1027689d1f18e42311646f",
-    "problems/39_single_source_shortest_paths/problem.json": "f5122bbaa0032a5740b0b46c24f24fc1223729e8c75e5f1f9b097ff282986ab2",
+    "problems/39_single_source_shortest_paths/problem.json": "9231a04706217911382d536375dbaeec7051ec4929a722310f3eeb068cfc3498",
     "problems/40_many_source_shortest_paths/problem.json": "94f9edfcb2b311b9b4b57bb482a4b426d2e560ba41ca48dfeeac402b58061d75",
     "problems/41_spanning_tree_forest/problem.json": "ed35a62b8824f1bcac330d9502dfc809c9f47631631d480454910dd973694092",
     "problems/42_maximal_independent_set/problem.json": "1362d407a545918eeff29622261924f6beefbd300c14f311739a9aa4985dbb89",
@@ -89,7 +89,7 @@
     "formal_problems": 73,
     "utility_problems": 1,
     "operations": 89,
-    "research_algorithms": 227
+    "research_algorithms": 228
   },
   "families": [
     {
@@ -510,22 +510,23 @@
         "topic_id": "single_source_shortest_paths",
         "name": "Weighted Single-Source Shortest Paths",
         "category": "paths",
-        "problem_statement": "Compute minimum path-weight sums from one source to every vertex in a graph with nonnegative edge weights.",
+        "problem_statement": "Compute minimum path-weight sums from one source to every vertex. The default requires nonnegative stored lengths; explicit weight_policy=allow_negative admits signed lengths and rejects negative cycles reachable from the source after normalization.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
             "direction": "directed_or_undirected",
-            "weights": "required_nonnegative",
+            "weights": "optional_finite; nonnegative by default, signed only with explicit weight_policy=allow_negative; omitted lengths are one",
             "timestamps": "ignored",
             "vertex_attributes": "ignored",
             "edge_attributes": "ignored"
           },
           "normalization": [
-            "Preserve all declared vertices, including isolated vertices.",
-            "Preserve direction; an undirected projection must be explicitly requested.",
-            "Declare the treatment of self-loops and parallel edges before execution; an adapter must reject unsupported cases."
+            "Preserve all declared vertices and typed external IDs, including isolates.",
+            "Preserve direction; undirected edges become two directed arcs.",
+            "Discard self-loops and retain the minimum length of parallel arcs. Negative-cycle checks apply to this normalized graph.",
+            "The default validates nonnegative stored lengths before loop removal; signed mode admits negative self-loop lengths and then discards those loops."
           ]
         },
         "problem_inputs": [
@@ -548,6 +549,17 @@
             "required": false,
             "description": "Return predecessor paths.",
             "default": true
+          },
+          {
+            "name": "weight_policy",
+            "type": "enum",
+            "values": [
+              "nonnegative",
+              "allow_negative"
+            ],
+            "required": false,
+            "default": "nonnegative",
+            "description": "The existing default requires nonnegative stored lengths. Explicit allow_negative selects a Bellman-Ford backend and rejects source-reachable negative cycles."
           }
         ],
         "required_outputs": [
@@ -571,24 +583,34 @@
         ],
         "solution_semantics": {
           "objective": "Minimize path-weight sum from the source.",
-          "exactness": "Exact distances up to declared floating-point tolerance; negative weights are outside this contract.",
+          "exactness": "Exact costs up to the backend-declared arithmetic. Native cpp and LEMON use exact rational arithmetic over admitted binary64 edge values; rounded numeric displays include an authoritative exact fraction. GPU backends retain their float64 profile and nonnegative-only limits.",
           "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-          "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+          "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+          "negative_cycles": "With allow_negative, any source-reachable negative cycle in the normalized graph rejects the request, even if a cutoff hides affected vertices. Unreachable negative cycles do not invalidate source distances.",
+          "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination."
         },
         "validation_rules": [
-          "Compare distances with Dijkstra on small fixtures.",
-          "Every reachable nonsource predecessor satisfies the path-distance recurrence.",
-          "All weights are nonnegative and finite."
+          "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
+          "Compare signed-length distances with independent exhaustive simple-path and Bellman-Ford oracles on graphs without reachable negative cycles.",
+          "Every returned nonsource predecessor belongs to the upstream shortest-path forest and satisfies the exact cost recurrence.",
+          "Retain typed IDs, null unreachable distances, source distance zero and the declared normalization.",
+          "Reject reachable negative cycles, including an undirected negative edge; do not reject an unreachable negative cycle."
         ],
         "edge_cases": [
           "Zero-weight edges and cycles are valid.",
-          "An isolated source has distance zero."
+          "An isolated source has distance zero.",
+          "Signed mode discards negative self-loops; the default retains its nonnegative stored-length validation.",
+          "With signed lengths, a path can leave the cutoff range and return; filter only final distances.",
+          "A predecessor may be outside the cutoff; output describes the complete upstream shortest-path tree.",
+          "A source not present in the graph, including an empty graph, is invalid."
         ],
         "evaluation_metrics": {
           "correctness": [
-            "Compare distances with Dijkstra on small fixtures.",
-            "Every reachable nonsource predecessor satisfies the path-distance recurrence.",
-            "All weights are nonnegative and finite."
+            "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
+            "Compare signed-length distances with independent exhaustive simple-path and Bellman-Ford oracles on graphs without reachable negative cycles.",
+            "Every returned nonsource predecessor belongs to the upstream shortest-path forest and satisfies the exact cost recurrence.",
+            "Retain typed IDs, null unreachable distances, source distance zero and the declared normalization.",
+            "Reject reachable negative cycles, including an undirected negative edge; do not reject an unreachable negative cycle."
           ],
           "performance": [
             "end-to-end time",
@@ -650,6 +672,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/39_single_source_shortest_paths/papers/2026_cugraph_sssp/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2014_lemon_bellman_ford",
+          "title": "LEMON Bellman–Ford — unchanged upstream template",
+          "year": 2014,
+          "venue": "Official LEMON 1.3.1 source release",
+          "publication_url": null,
+          "code_url": "https://lemon.cs.elte.hu",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -12205,7 +12237,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -12239,7 +12271,7 @@
         {
           "id": "libcugraph-sampled-betweenness",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -12694,7 +12726,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -13384,7 +13416,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -14171,7 +14203,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16116,7 +16148,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16430,7 +16462,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -16824,7 +16856,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -16939,7 +16971,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17092,7 +17124,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -17562,7 +17594,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17767,7 +17799,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -20194,7 +20226,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -20466,7 +20498,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21142,7 +21174,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21619,7 +21651,7 @@
       "problem_id": "single_source_shortest_paths",
       "family": "paths",
       "title": "Shortest weighted paths from one vertex",
-      "description": "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "input_kind": "graph",
       "parameters": {
         "source": {
@@ -21632,6 +21664,16 @@
           "required": false,
           "nullable": true,
           "default": null
+        },
+        "weight_policy": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "nonnegative",
+          "choices": [
+            "nonnegative",
+            "allow_negative"
+          ]
         },
         "return_predecessors": {
           "kind": "boolean",
@@ -21666,7 +21708,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21677,6 +21719,29 @@
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "lemon",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "LEMON",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+            "negative_cycles": "reject source-reachable cycles in the normalized graph",
+            "normalization": "drop loops; minimum parallel length; preserve direction",
+            "integer_indices": "at most INT_MAX vertices and normalized arcs",
+            "cutoff": "nonnegative, inclusive, applied after solving",
+            "arithmetic": "exact rational over admitted binary64 values",
+            "license_file": "library/third_party/lemon/upstream/LICENSE"
           }
         },
         {
@@ -21694,6 +21759,11 @@
             "parameters": {
               "cutoff": {
                 "minimum": 0
+              },
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
               }
             },
             "dependency_extra": "gpu",
@@ -21717,6 +21787,11 @@
             "parameters": {
               "cutoff": {
                 "minimum": 0
+              },
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
               }
             },
             "dependency_extra": "reference",
@@ -21788,7 +21863,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",

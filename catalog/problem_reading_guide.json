@@ -11,7 +11,7 @@
   },
   "single_source_shortest_paths": {
     "formula": "d(s,v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)",
-    "notation": "Edge weights w are nonnegative path costs.",
+    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman–Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
     "question": "What is the lowest-cost route from this location?"
   },
   "many_source_shortest_paths": {

@@ -2702,7 +2702,7 @@
   "single-source-shortest-paths": {
     "cpp": {
       "title": "Shortest weighted paths from one vertex — cpp",
-      "description": "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -2719,7 +2719,7 @@
     },
     "libcugraph": {
       "title": "Shortest weighted paths from one vertex — libcugraph",
-      "description": "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "libcugraph",
       "device": "gpu",
       "runtime": "native",
@@ -2734,9 +2734,33 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "lemon": {
+      "title": "Shortest weighted paths from one vertex — lemon",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
+      "backend_id": "lemon",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://lemon.cs.elte.hu",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+        "negative_cycles": "reject source-reachable cycles in the normalized graph",
+        "normalization": "drop loops; minimum parallel length; preserve direction",
+        "integer_indices": "at most INT_MAX vertices and normalized arcs",
+        "cutoff": "nonnegative, inclusive, applied after solving",
+        "arithmetic": "exact rational over admitted binary64 values",
+        "license_file": "library/third_party/lemon/upstream/LICENSE"
+      }
+    },
     "cugraph": {
       "title": "Shortest weighted paths from one vertex — cugraph",
-      "description": "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -2751,6 +2775,11 @@
         "parameters": {
           "cutoff": {
             "minimum": 0
+          },
+          "weight_policy": {
+            "choices": [
+              "nonnegative"
+            ]
           }
         },
         "dependency_extra": "gpu",
@@ -2761,7 +2790,7 @@
     },
     "networkx": {
       "title": "Shortest weighted paths from one vertex — networkx",
-      "description": "Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -2776,6 +2805,11 @@
         "parameters": {
           "cutoff": {
             "minimum": 0
+          },
+          "weight_policy": {
+            "choices": [
+              "nonnegative"
+            ]
           }
         },
         "dependency_extra": "reference",
