@@ -44,7 +44,9 @@ def test_every_problem_category_matches_its_registered_problems(taxonomy):
     specifications = [
         json.loads(path.read_text()) for path in (ROOT / "problems").glob("*/problem.json")
     ]
-    assert len(specifications) == len({spec["topic_id"] for spec in specifications}) == 70
+    assert specifications and len(specifications) == len({spec["topic_id"] for spec in specifications})
+    declared_topics = json.loads((ROOT / "catalog/topics.json").read_text())
+    assert {spec["topic_id"] for spec in specifications} == set(declared_topics) - {"graph_record_queries"}
     for specification in specifications:
         assigned = {
             families[problem]
@@ -56,8 +58,7 @@ def test_every_problem_category_matches_its_registered_problems(taxonomy):
 
 def test_topic_hints_do_not_impose_an_executable_group(taxonomy, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "tools"))
-    generator = runpy.run_path(str(ROOT / "tools/generate_families.py"))
-    membership = generator["problem_family_ids"](taxonomy)
+    membership = runpy.run_path(str(ROOT / "python/graphmine/graphmine/_families.py"))["PROBLEM_FAMILY"]
     assert set(membership) == set(VALIDATOR["registry_problems"](ROOT))
     assert membership["triangle-counting"] == "motifs"
 
@@ -118,11 +119,11 @@ def test_missing_and_unknown_problem_ids_are_rejected(taxonomy):
     assert any("Unknown problem IDs" in error for error in failures)
 
 
-@pytest.mark.parametrize("size", [1, 11])
-def test_family_size_bounds_are_enforced(taxonomy, size):
-    family = taxonomy["families"][0]
-    family["problems"] = (family["problems"] * 2)[:size]
-    assert any("between 2 and 10" in error for error in errors(taxonomy))
+@pytest.mark.parametrize("size", [0, 1, 11])
+def test_family_membership_can_grow_without_arbitrary_size_bounds(taxonomy, size):
+    members = [f"fixture-{i}" for i in range(size)]
+    document = {"schema_version": 1, "families": [{**taxonomy["families"][0], "problems": members}]}
+    assert VALIDATOR["validate_taxonomy"](document, members) == []
 
 
 def test_duplicate_family_ids_are_rejected(taxonomy):

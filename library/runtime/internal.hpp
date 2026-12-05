@@ -79,6 +79,7 @@ Search cpu_bfs(const std::vector<std::vector<VertexIndex>>& adjacency, VertexInd
                std::optional<std::uint64_t> depth, Work& work);
 
 bool cugraph_compiled() noexcept;
+bool cugraph_extension_compiled() noexcept;
 bool gpu_available(int device) noexcept;
 std::string cugraph_version();
 json::object gpu_description(int device);
@@ -111,6 +112,20 @@ std::vector<std::vector<VertexIndex>> cugraph_walks(const WeightedGraph&,
                                                     const std::string&, double, double,
                                                     std::uint64_t, int, Work&);
 std::vector<double> cugraph_betweenness(const WeightedGraph&, int, Work&);
+struct SampledBetweenness {
+  std::vector<double> values;
+  std::vector<VertexIndex> sources;
+};
+SampledBetweenness cugraph_sampled_betweenness(const WeightedGraph&, std::uint64_t,
+                                             std::uint64_t, bool, int, Work&);
+std::vector<double> cugraph_spectral_centrality(const WeightedGraph&, bool, double, double,
+                                               double, std::uint64_t, int, Work&);
+struct HitsScores {
+  std::vector<double> hubs, authorities;
+  double hub_difference = 0;
+  std::uint64_t iterations = 0;
+};
+HitsScores cugraph_hits_scores(const WeightedGraph&, double, std::uint64_t, int, Work&);
 std::vector<std::uint32_t> cugraph_truss_numbers(
     const WeightedGraph&, const std::vector<std::pair<VertexIndex, VertexIndex>>&, int, Work&);
 std::vector<std::uint32_t> cugraph_core_numbers(const WeightedGraph&, int, Work&);
@@ -173,6 +188,9 @@ json::object topological(const Graph&, const json::object&, const std::string&, 
 json::object pagerank(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object betweenness(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object degree_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object eigenvector_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object katz_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object hits(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object personalized_pagerank(const Graph&, const json::object&, const std::string&, int,
                                    Work&);
 json::object link_prediction(const Graph&, const json::object&, const std::string&, int, Work&);

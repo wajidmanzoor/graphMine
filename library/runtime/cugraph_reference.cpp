@@ -466,6 +466,102 @@ std::vector<double> cugraph_betweenness(const WeightedGraph& input, int device, 
   work.tick(0);
   return values;
 }
+SampledBetweenness cugraph_sampled_betweenness(const WeightedGraph& input, std::uint64_t count,
+                                              std::uint64_t seed, bool normalized,
+                                              int device, Work& work) {
+  Instance instance(input, device, work);
+  Error error;
+  cugraph_rng_state_t* raw_rng = nullptr;
+  auto status = cugraph_rng_state_create(instance.handle.get(), seed, &raw_rng, &error.value);
+  Owned<cugraph_rng_state_t, cugraph_rng_state_free> rng(raw_rng, cugraph_rng_state_free);
+  error.check(status);
+  cugraph_type_erased_device_array_t* raw_sources = nullptr;
+  status = cugraph_select_random_vertices(instance.handle.get(), instance.graph.get(), rng.get(),
+                                          count, &raw_sources, &error.value);
+  Owned<cugraph_type_erased_device_array_t, cugraph_type_erased_device_array_free> sources(
+      raw_sources, cugraph_type_erased_device_array_free);
+  error.check(status);
+  const auto selected = copy<std::int32_t>(instance.handle.get(),
+      cugraph_type_erased_device_array_view(sources.get()));
+  require(selected.size() == count, "libcugraph returned the wrong sample size");
+  std::vector<bool> seen(input.rows.size(), false);
+  SampledBetweenness output;
+  for (const auto v : selected) {
+    require(v >= 0 && static_cast<std::size_t>(v) < seen.size() && !seen[v],
+            "libcugraph returned invalid or duplicate sampled sources");
+    seen[v] = true;
+    output.sources.push_back(v);
+  }
+  // These are mathematical zero-score boundaries, still using the upstream
+  // sampler so the disclosed source set describes the actual request.
+  if (input.rows.size() < 3 || edgeless(input)) {
+    output.values.assign(input.rows.size(), 0);
+    return output;
+  }
+  Owned<cugraph_type_erased_device_array_view_t, cugraph_type_erased_device_array_view_free> view(
+      cugraph_type_erased_device_array_view(sources.get()), cugraph_type_erased_device_array_view_free);
+  std::uint64_t per_source = input.rows.size();
+  for (const auto& row : input.rows) per_source += row.size();
+  work.tick_product({per_source, count});
+  cugraph_centrality_result_t* raw = nullptr;
+  status = ::cugraph_betweenness_centrality(instance.handle.get(), instance.graph.get(),
+      view.get(), normalized ? TRUE : FALSE, FALSE, TRUE, &raw, &error.value);
+  Owned<cugraph_centrality_result_t, cugraph_centrality_result_free> result(
+      raw, cugraph_centrality_result_free);
+  error.check(status);
+  output.values = mapped(copy<std::int32_t>(instance.handle.get(),
+      cugraph_centrality_result_get_vertices(result.get())),
+      copy<double>(instance.handle.get(), cugraph_centrality_result_get_values(result.get())),
+      input.rows.size());
+  work.tick(0);
+  return output;
+}
+
+std::vector<double> cugraph_spectral_centrality(const WeightedGraph& input, bool katz,
+                                               double alpha, double beta, double tolerance,
+                                               std::uint64_t iterations, int device, Work& work) {
+  if (input.rows.empty()) return {};
+  Instance instance(input, device, work, true);
+  Error error;
+  cugraph_centrality_result_t* raw = nullptr;
+  const auto status = katz
+      ? ::cugraph_katz_centrality(instance.handle.get(), instance.graph.get(), nullptr,
+                                 alpha, beta, tolerance, iterations, TRUE, &raw, &error.value)
+      : ::cugraph_eigenvector_centrality(instance.handle.get(), instance.graph.get(),
+                                         tolerance, iterations, TRUE, &raw, &error.value);
+  Owned<cugraph_centrality_result_t, cugraph_centrality_result_free> result(
+      raw, cugraph_centrality_result_free);
+  error.check(status);
+  auto values = mapped(copy<std::int32_t>(instance.handle.get(),
+      cugraph_centrality_result_get_vertices(result.get())),
+      copy<double>(instance.handle.get(), cugraph_centrality_result_get_values(result.get())),
+      input.rows.size());
+  work.tick(0);
+  return values;
+}
+
+HitsScores cugraph_hits_scores(const WeightedGraph& input, double tolerance,
+                              std::uint64_t iterations, int device, Work& work) {
+  if (input.rows.empty()) return {};
+  if (edgeless(input))
+    throw Failure("unsupported_input", "HITS requires at least one non-loop edge on a nonempty graph");
+  Instance instance(input, device, work, true);
+  Error error;
+  cugraph_hits_result_t* raw = nullptr;
+  const auto status = ::cugraph_hits(instance.handle.get(), instance.graph.get(), tolerance,
+                                    iterations, nullptr, nullptr, TRUE, TRUE, &raw, &error.value);
+  Owned<cugraph_hits_result_t, cugraph_hits_result_free> result(raw, cugraph_hits_result_free);
+  error.check(status);
+  const auto ids = copy<std::int32_t>(instance.handle.get(), cugraph_hits_result_get_vertices(result.get()));
+  HitsScores output{
+      mapped(ids, copy<double>(instance.handle.get(), cugraph_hits_result_get_hubs(result.get())), input.rows.size()),
+      mapped(ids, copy<double>(instance.handle.get(), cugraph_hits_result_get_authorities(result.get())), input.rows.size()),
+      cugraph_hits_result_get_hub_score_differences(result.get()),
+      cugraph_hits_result_get_number_of_iterations(result.get())};
+  work.tick(0);
+  return output;
+}
+
 std::vector<std::uint32_t> cugraph_core_numbers(const WeightedGraph& input, int device,
                                                 Work& work) {
   if (edgeless(input)) return std::vector<std::uint32_t>(input.rows.size(), 0);

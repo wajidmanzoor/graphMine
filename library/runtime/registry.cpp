@@ -30,8 +30,10 @@ json::object parameter(std::string kind, json::value initial, bool required = fa
   return result;
 }
 json::object card(const char* id, const char* topic, const char* title, const char* description,
-                  json::object parameters, json::object ports, json::array gpu_backends) {
-  json::array backends{json::object{{"id", "cpp"}, {"device", "cpu"}, {"compiled", true}}};
+                  json::object parameters, json::object ports, json::array gpu_backends,
+                  bool include_cpu = true) {
+  json::array backends;
+  if (include_cpu) backends.push_back(json::object{{"id", "cpp"}, {"device", "cpu"}, {"compiled", true}});
   for (const auto& backend : gpu_backends) backends.push_back(backend);
   const auto declared = problem_families().find(id);
   require(declared != problem_families().end(),
@@ -91,11 +93,19 @@ const std::vector<Problem>& definitions() {
         {"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_cpp_compiled()}}};
     const auto seed = parameter("integer", nullptr, false, true);
     const auto weights = choice("unweighted", {"unweighted", "edge_weight"});
+    const auto extension_backend = [](const char* id, const char* quality) {
+      return json::object{{"id", id}, {"device", "gpu"}, {"compiled", cugraph_extension_compiled()},
+          {"runtime", "native"}, {"language", "CUDA/C++"}, {"library", "cuGraph"},
+          {"quality", quality}, {"license", "Apache-2.0"}, {"source", "https://github.com/rapidsai/cugraph"},
+          {"source_commit", "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"}};
+    };
+    const json::array spectral_gpu{extension_backend("libcugraph", "exact")};
     auto core_backends = gpu;
     for (const auto& backend : original_mining_backends("k-core")) core_backends.push_back(backend);
     auto betweenness_backends = gpu;
     for (const auto& backend : original_mining_backends("betweenness-centrality"))
       betweenness_backends.push_back(backend);
+    betweenness_backends.push_back(extension_backend("libcugraph-sampled-betweenness", "approximate"));
     std::vector<Problem> result{
         {card(
              "node-lookup", "graph_record_queries", "Look up entity records",
@@ -951,13 +961,31 @@ const std::vector<Problem>& definitions() {
          degree_centrality},
         {card("betweenness-centrality", "centrality_influential_node_mining",
               "Rank vertices that connect shortest paths",
-              "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep "
+              "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep "
               "minimum parallel length. CPU supports exact rational scores and strictly positive "
               "weighted paths; GPU profiles use unweighted paths with declared floating-point "
-              "arithmetic.",
-              {{"normalized", parameter("boolean", true)}, {"weight_mode", weights}},
+              "arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
+              {{"normalized", parameter("boolean", true)}, {"weight_mode", weights},
+               {"sample_size", positive(nullptr, true)}, {"random_seed", parameter("integer", 42)}},
               {{"scores", port("vertex_scores")}}, betweenness_backends),
          betweenness},
+        {card("eigenvector-centrality", "centrality_influential_node_mining",
+              "Rank vertices by eigenvector centrality",
+              "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
+              {{"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
+               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
+              {{"scores", port("vertex_scores")}}, spectral_gpu, false), eigenvector_centrality},
+        {card("katz-centrality", "centrality_influential_node_mining",
+              "Rank vertices by attenuated walk influence",
+              "Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+              {{"alpha", real(.1, 0, 1)}, {"beta", real(1, 0)},
+               {"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
+               {"weight_mode", weights}, {"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
+              {{"scores", port("vertex_scores")}}, spectral_gpu, false), katz_centrality},
+        {card("hits", "hits_hubs_authorities", "Rank hubs and authorities",
+              "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
+              {{"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
+              {{"hubs", port("vertex_scores")}, {"authorities", port("vertex_scores")}}, spectral_gpu, false), hits},
         {card("personalized-pagerank", "personalized_pagerank_rwr",
               "Restart walks around seed vertices",
               "Seeded PageRank with explicit direction, weight and dangling policies. Full score "
@@ -1289,7 +1317,8 @@ const std::vector<Problem>& definitions() {
         metadata["quality"] = "heuristic";
       if (id == "null-model-significance") metadata["quality"] = "statistical_estimate";
       if (id == "pagerank" || id == "personalized-pagerank" || id == "link-prediction" ||
-          id == "simrank" || id == "laplacian-eigenpairs" || id == "graph-signal-denoising")
+          id == "simrank" || id == "laplacian-eigenpairs" || id == "graph-signal-denoising" ||
+          id == "eigenvector-centrality" || id == "katz-centrality" || id == "hits")
         metadata["quality"] = "numerical";
       if (id == "single-source-shortest-paths" || id == "many-source-shortest-paths")
         metadata["quality"] = "backend_dependent";

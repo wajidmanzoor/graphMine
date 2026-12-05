@@ -3758,6 +3758,121 @@
           "unweighted",
           "edge_weight"
         ]
+      },
+      "sample_size": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "eigenvector-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "direction_mode": {
+        "type": "string",
+        "default": "incoming",
+        "enum": [
+          "incoming",
+          "outgoing",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-09
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "katz-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "alpha": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.1
+      },
+      "beta": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1.0
+      },
+      "direction_mode": {
+        "type": "string",
+        "default": "incoming",
+        "enum": [
+          "incoming",
+          "outgoing",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-09
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "hits": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-09
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
       }
     },
     "required": [],

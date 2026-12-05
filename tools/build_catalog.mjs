@@ -621,10 +621,16 @@ const catalog = {
 assert(topics.length > 0 && problems.length > 0, "Catalog must not be empty");
 assert.equal(supportedProblems.length, runtimeManifest.scope.topic_count);
 assert.equal(problems.length, runtimeManifest.scope.runnable_problem_count);
-assert.equal(problems.length, backendRegistry.problem_count);
+assert.equal(registryProblems.size, backendRegistry.problem_count);
 assert.equal(validatedBackendCount, runtimeManifest.scope.validated_backend_count);
-assert.equal(validatedBackendCount, backendRegistry.validated_backend_count);
-assert.deepEqual(new Set(registryProblems.keys()), new Set(problems.map((problem) => problem.id)));
+assert.equal(backendRegistry.problems.reduce((count, problem) =>
+  count + problem.backends.filter((backend) => backend.validated).length, 0),
+  backendRegistry.validated_backend_count);
+// Registry records also cover native-runtime extensions. The legacy C++ class
+// manifest remains authoritative for its own installed classes and reports.
+const legacyIds = new Set(problems.map((problem) => problem.id));
+for (const id of registryProblems.keys())
+  assert(legacyIds.has(id) || unifiedBackends[id], `Unregistered runtime problem: ${id}`);
 assert.equal(
   Object.keys(topicIndex).length,
   topics.length,

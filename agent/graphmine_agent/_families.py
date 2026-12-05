@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "6365641f9dd69d594c8f11b955421d70d3d20b9dd62a7948ee9e3c1d92271a90"
+SOURCE_SHA256 = "f4d43f002e6e28b9f9310542665ba2a3329d258fbc319928801905df89cad350"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -83,7 +83,10 @@ FAMILIES = [{'id': 'records',
                'betweenness-centrality',
                'pagerank',
                'personalized-pagerank',
-               'influence-maximization']},
+               'influence-maximization',
+               'eigenvector-centrality',
+               'katz-centrality',
+               'hits']},
  {'id': 'similarity',
   'title': 'Similarity & comparison',
   'description': 'How alike are two vertices or two graphs, or which link is missing? Compare network '
@@ -456,12 +459,15 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'normalization divides by n-1; isolates score zero.',
                                       'topic': 'centrality_influential_node_mining'},
                 'betweenness-centrality': {'title': 'Rank vertices that connect shortest paths',
-                                           'description': 'All-source betweenness excluding endpoints. '
-                                                          'Preserve direction, drop loops and keep minimum '
-                                                          'parallel length. CPU supports exact rational '
-                                                          'scores and strictly positive weighted paths; GPU '
-                                                          'profiles use unweighted paths with declared '
-                                                          'floating-point arithmetic.',
+                                           'description': 'By default, all-source betweenness excluding '
+                                                          'endpoints. Preserve direction, drop loops and '
+                                                          'keep minimum parallel length. CPU supports exact '
+                                                          'rational scores and strictly positive weighted '
+                                                          'paths; GPU profiles use unweighted paths with '
+                                                          'declared floating-point arithmetic. Explicit '
+                                                          'sample_size selects a source-sampling estimate '
+                                                          'with disclosed source IDs and no confidence '
+                                                          'guarantee.',
                                            'topic': 'centrality_influential_node_mining'},
                 'pagerank': {'title': 'PageRank influence scores',
                              'description': 'Directed random-walk scores with uniform restart and dangling '
@@ -480,7 +486,35 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'heuristic with holdout spread estimation. The '
                                                           'heuristic does not certify optimality or an '
                                                           'approximation guarantee.',
-                                           'topic': 'influence_maximization'}},
+                                           'topic': 'influence_maximization'},
+                'eigenvector-centrality': {'title': 'Rank vertices by eigenvector centrality',
+                                           'description': 'Nonnegative principal eigenvector scores from '
+                                                          'incoming or outgoing connections, or an '
+                                                          'undirected projection. Drop loops and zero-weight '
+                                                          'arcs; sum parallel strengths (unit strengths when '
+                                                          'unweighted). Return L2-normalized float64 scores '
+                                                          'with restored typed IDs and a checked eigenvector '
+                                                          'residual. The all-ones initialization defines the '
+                                                          'choice when the dominant eigenspace is not '
+                                                          'unique; nonconvergence fails.',
+                                           'topic': 'centrality_influential_node_mining'},
+                'katz-centrality': {'title': 'Rank vertices by attenuated walk influence',
+                                    'description': 'Katz scores solve z=alpha A-transpose z+beta with '
+                                                   'positive uniform beta and alpha below the inverse '
+                                                   'spectral radius. Incoming, outgoing or undirected '
+                                                   'projection; drop loops and zero-weight arcs and sum '
+                                                   'parallel strengths. Return L2-normalized float64 scores '
+                                                   'with restored typed IDs and a checked residual; '
+                                                   'nonconvergence fails.',
+                                    'topic': 'centrality_influential_node_mining'},
+                'hits': {'title': 'Rank hubs and authorities',
+                         'description': 'Two mutually reinforcing HITS score vectors on unweighted topology. '
+                                        'Preserve directed arcs and use both arcs for undirected edges; drop '
+                                        'loops, collapse parallel edges and ignore weights. Return '
+                                        'L1-normalized hub and authority vectors with restored typed IDs and '
+                                        'a checked residual. Empty input returns empty vectors; a nonempty '
+                                        'edgeless graph is unsupported.',
+                         'topic': 'hits_hubs_authorities'}},
  'similarity': {'simrank': {'title': 'Compare vertices by the similarity of their neighbors',
                             'description': 'Native float64 SimRank fixed-point iteration with a recomputed '
                                            'contraction error bound. Incoming or undirected-projection '
@@ -1151,4 +1185,7 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                    'representation-learning objective.'},
  'knowledge_graph_embedding': {'title': 'Knowledge-Graph Embedding',
                                'description': 'Learn entity and relation representations from typed directed '
-                                              'triples for relational link prediction.'}}
+                                              'triples for relational link prediction.'},
+ 'hits_hubs_authorities': {'title': 'HITS Hubs and Authorities',
+                           'description': 'Compute mutually reinforcing hub and authority scores on graph '
+                                          'topology, returning both complete vertex score vectors.'}}

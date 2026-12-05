@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "phase": "2/3",
+  "batch": "high-libcugraph",
+  "branch": "ext/3-high-libcugraph",
+  "base_branch": "expandLib",
+  "foundation_merge": "57fb47ad",
+  "closed_candidate_ids": [
+    184,
+    208,
+    216,
+    224
+  ],
+  "new_deferral": {
+    "id": 437,
+    "reason": "No direct unchanged cuGraph clustering-coefficient/transitivity solver"
+  },
+  "catalog": {
+    "families": 16,
+    "problems": 85,
+    "native_pairs": 145,
+    "python_pairs": 86,
+    "total_pairs": 231,
+    "new_problems": [
+      "eigenvector-centrality",
+      "hits",
+      "katz-centrality"
+    ],
+    "new_routing_cases": 9
+  },
+  "counts": {
+    "actions": {
+      "integrate": 352,
+      "already-present": 29,
+      "defer": 61,
+      "reject": 2
+    },
+    "status": {
+      "integrate": 348,
+      "already-present": 29,
+      "defer": 61,
+      "done": 4,
+      "reject": 2
+    },
+    "by_tag": {
+      "Duplicate backend": {
+        "integrate": 127,
+        "already-present": 29,
+        "defer": 33,
+        "reject": 2
+      },
+      "New algorithm": {
+        "integrate": 95,
+        "defer": 19,
+        "done": 1
+      },
+      "New problem": {
+        "integrate": 126,
+        "defer": 9,
+        "done": 3
+      }
+    },
+    "by_library": {
+      "java library": {
+        "defer": 2
+      },
+      "matlab library": {
+        "defer": 1
+      },
+      "native (C++/CUDA library)": {
+        "integrate": 182,
+        "defer": 52,
+        "done": 4,
+        "reject": 2
+      },
+      "python library": {
+        "integrate": 166,
+        "already-present": 29,
+        "defer": 6
+      }
+    }
+  },
+  "upstream": {
+    "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+    "version": "26.10.0",
+    "unmodified_submodule": true,
+    "provenance": {
+      "path": "library/third_party/cugraph/PROVENANCE.json",
+      "sha256": "3a56ab30fade244fa3a50ceb601ea28c1440285646422ab4f27e440618b4d581"
+    },
+    "license": "Apache-2.0",
+    "patches": [],
+    "build_scope": "GraphMine built against the matching upstream native distribution; cuGraph itself was not rebuilt locally"
+  },
+  "checks": {
+    "python": {
+      "path": "validation/python_analytics/cpu-native-ingestion.xml",
+      "sha256": "81fc847b2e3672a95bae83df3547fcb2e51c4e6f5bddc0872bf1d008fe6eeced",
+      "tests": 29827,
+      "passed": 29824,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "agent": {
+      "path": "validation/extension/high-libcugraph/agent.xml",
+      "sha256": "ad96299608cd95359fcdbcf4b5f413a3574355a0520e48db36f8c8f1817b739d",
+      "tests": 2500,
+      "passed": 2436,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 63,
+      "failed_cases": [
+        "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      ],
+      "error_cases": []
+    },
+    "gpu0": {
+      "path": "validation/extension/high-libcugraph/gpu0.xml",
+      "sha256": "126d8bda5f5e3b6a7cba0e4e26e6d4c81590d3913541f022cb79c8ae12c8de9d",
+      "tests": 68,
+      "passed": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "gpu1": {
+      "path": "validation/extension/high-libcugraph/gpu1.xml",
+      "sha256": "ac1f93a401128e3216793a12ad9442df7707d96b39e68a07ebec0911ed3b740f",
+      "tests": 68,
+      "passed": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "tier_parity": {
+      "path": "validation/extension/high-libcugraph/tier-parity.xml",
+      "sha256": "0f6488ed63c32dfbf107743cf077b81f69d389267f7d8290f7ea107bfad7e132",
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "native_completion_cpu": {
+      "path": "validation/extension/high-libcugraph/cpu/native-completion.xml",
+      "sha256": "2d32acf445d175bb46783f3df0fb0d4c05073180cf02c985e6f41f0b99f5b44d",
+      "tests": 178,
+      "passed": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "native_completion_gpu_build": {
+      "path": "validation/extension/high-libcugraph/gpu-build-cpu.xml",
+      "sha256": "26637e65dbd2aded6fefc0ba3bc161be34ac2ca1281553c5b2259fe2cb69ae34",
+      "tests": 178,
+      "passed": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "native_binding_cpu": {
+      "path": "validation/extension/high-libcugraph/cpu/native-binding.xml",
+      "sha256": "2f469db455ce9607094e6883d519d368bf6478130b5e231a07123059d0bf877d",
+      "tests": 51,
+      "passed": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "catalog": {
+      "path": "validation/extension/high-libcugraph/catalog-checks.xml",
+      "sha256": "50096f1fa75199e9624404c477d059d1218d20cc42608f1c36f19af75de99e5c",
+      "tests": 38,
+      "passed": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "agent_targeted": {
+      "path": "validation/extension/high-libcugraph/agent-targeted.xml",
+      "sha256": "e7d59226e97fac6fffa0bbd7a8ea6434f27b5ce830299a367a1fd4143749147a",
+      "tests": 116,
+      "passed": 116,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "tento_build": {
+      "path": "validation/extension/high-libcugraph/tento-build.xml",
+      "sha256": "b2df6784f64b8b4ffaa5606831019298ddd215d17d55cd9c0e575b8b6df85e35",
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [],
+      "error_cases": []
+    }
+  },
+  "ctest": {
+    "passed": 59,
+    "disabled_gpu": 17,
+    "path": "validation/extension/high-libcugraph/ctest-root.log",
+    "sha256": "b1054eeac6a4f85092296b4bf7bfe53f655571dc99b3a1e50bae45480d2de6d3"
+  },
+  "native_audit": {
+    "verified_cpu_profiles": 82,
+    "path": "validation/extension/high-libcugraph/cpu/native-audit.json",
+    "sha256": "446e4731c01690b397296d3e2d6327c57d2ea98d430eb0d3a1493df7d9b221d0"
+  },
+  "new_gpu_admission": {
+    "verified_profiles": 4,
+    "path": "validation/extension/high-libcugraph/gpu-admission.json",
+    "sha256": "03c6f0f60b8db765c059f450133e7edcc2cc2efd9ef3d7168f16adacf97cd9f6"
+  },
+  "native_execution_evidence": {
+    "path": "catalog/native_execution_evidence.json",
+    "sha256": "b8ffa4cab9867657fdb095b5114cbaa8588b7d2f58099821253acc4035355919"
+  },
+  "cpu_stub_checks": {
+    "checks_passed": 15,
+    "path": "validation/extension/high-libcugraph/cpu/stubs.json",
+    "sha256": "b911a98e1143644eab3d8efa650fce03c86ac59fabd86d62cab89910a33295be"
+  },
+  "installed_consumers": {
+    "calls_passed": 8,
+    "target": "GraphMine::runtime",
+    "c_abi": 2,
+    "cpp_abi": 2,
+    "path": "validation/extension/high-libcugraph/installed-consumers.json",
+    "sha256": "388db416e560806ac28b71986032c6bd342876c7213970e6d0eed93b08480ade"
+  },
+  "frontend": {
+    "contracts": "passed",
+    "typescript": "passed",
+    "unit_tests_passed": 39,
+    "path": "validation/extension/high-libcugraph/frontend.log",
+    "sha256": "f3bc90d7a2501ad686b7fb2f24c4bc50433018d8bf664feeac06c16b14c5e7e9"
+  },
+  "python_audit": {
+    "path": "catalog/python_analytics_coverage.json",
+    "sha256": "ed9c9c8c82c22d794abc71c3fff80b8147943447a22655d56bfcbcf539ff69f0"
+  },
+  "metadata_checks": [
+    "generate_families --check",
+    "validate_families",
+    "sync_problem_contracts",
+    "build_site_catalog --check",
+    "build_catalog.mjs",
+    "git diff --check"
+  ],
+  "limitations": [
+    "Known Studio browser failure: missing .quality-stars; dataset-studio is unchanged and out of scope",
+    "Three new GPU parity cases skip in the CPU-only Python suite and pass in the separately selected GPU run",
+    "Agent skips require optional browser, GPU or database services; no pass is claimed for skipped cases",
+    "CSV 184 is fixed k-source sampling, not KADABRA; no confidence guarantee; k=n-1 rejected for upstream rescaling inconsistency",
+    "New spectral/HITS profiles have no native CPU backend and require the matching optional cuGraph distribution",
+    "Historical native GPU backends and existing Python GPU reference suites were not all revalidated in this batch",
+    "S2 private-fork and S3 license gates remain pending; no private source copied or committed; Java/MATLAB registries remain empty",
+    "Production backend selection remains native ordering; extension benchmarks and model training are later phases"
+  ],
+  "evidence_storage": "Detailed local reports are ignored build artifacts. Checked-in hashes identify them; absent or stale reports on another machine must not imply verification.",
+  "ci_followup": {
+    "initial_run": "https://github.com/wajidmanzoor/graphMine/actions/runs/47528627340",
+    "failure": "Tento packaging test incorrectly forbade .gitmodules for the whole repository.",
+    "fix": "Check the tracked modes under third_party/tento for gitlinks; retain its source lock and no-.git checks. Other optional dependency submodules are allowed.",
+    "validation": "All 12 Tento build tests pass. No runtime, upstream algorithm or evidence-bound source changed."
+  }
+}

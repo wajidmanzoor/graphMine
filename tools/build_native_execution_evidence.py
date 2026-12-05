@@ -174,9 +174,11 @@ def build_record(build, source_root, directory, junit):
                 if backend["compiled"]
             },
         }
-        assert profiles[card["id"]]["backends"]["cpp"], (
-            f"No CPU oracle evidence: {card['id']}"
-        )
+        for backend in card["backends"]:
+            if backend["compiled"] and backend["device"] == "cpu":
+                assert profiles[card["id"]]["backends"][backend["id"]], (
+                    f"No CPU oracle evidence: {card['id']}/{backend['id']}"
+                )
     return {
         "id": build.name,
         "implementation_sha256": catalog["implementation_sha256"],

@@ -107,3 +107,7 @@ The imported worker sources are pinned in [PROVENANCE.json](library/src/backends
 `agent/graphmine_agent/static/vendor/InterVariable.woff2` is Inter by Rasmus Andersson,
 vendored from <https://github.com/rsms/inter> under the SIL Open Font License 1.1.
 The upstream license is retained beside the font as `Inter-LICENSE.txt`.
+
+## cuGraph extension adapters
+
+CSV rows 184, 208, 216 and 224 use the unchanged public cuGraph submodule at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (26.10.0), under [Apache-2.0](library/third_party/cugraph/upstream/LICENSE). [Provenance](library/third_party/cugraph/PROVENANCE.json) records the source archive and license hashes. GraphMine links the upstream native distribution and compiles only its own adapters; no upstream patch is applied.

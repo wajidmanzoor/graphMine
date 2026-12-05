@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 70,
+  "problem_count": 71,
   "cpu_problem_count": 73,
   "backend_count": 86,
   "cpu_problem_problem_count": 66,
@@ -11,9 +11,9 @@
     {
       "id": "cpu-native-ingestion",
       "status": "passed",
-      "tests": 29820,
+      "tests": 29827,
       "failures": 0,
-      "skipped": 0,
+      "skipped": 3,
       "changed_sources": [],
       "changed_dependencies": [],
       "test_modules": [
@@ -36,9 +36,9 @@
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "b68385dc6a21838585d5df297e9410c7b349e83b30d78367b8c1481ad5e2ef53",
+      "report_sha256": "81fc847b2e3672a95bae83df3547fcb2e51c4e6f5bddc0872bf1d008fe6eeced",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "585af978b8573672e0d86d74b5798d2f098b12e6d8668faa3007efa517a57f7c",
+      "metadata_sha256": "016f87a007693e29a440b71b981dee7765a92ab281308845debf5df7e8bf3e0b",
       "packages": {
         "networkx": "3.7",
         "numpy": "2.5.5",
@@ -278,7 +278,7 @@
       "topic_id": "centrality_influential_node_mining",
       "name": "Centrality and Influential-Node Mining",
       "contract": "problems/18_centrality_influential_node_mining/problem.json",
-      "contract_sha256": "a954dee7b0a44a5b189a090279f7cef809c23137ed3e92290ee16c0db31ed235",
+      "contract_sha256": "124110f1139c9969b706acff28f4d75a556a72440fafae84cc8a518c88333630",
       "cpu_problems": [
         "betweenness-centrality",
         "degree-centrality",
@@ -913,6 +913,16 @@
       "name": "Learned Graph Condensation",
       "contract": "problems/70_graph_condensation/problem.json",
       "contract_sha256": "8beddd9a02fd6f3168b6a327e0e4a6ffebe3b258fc7d5bb90f13d31abe36865e",
+      "cpu_problems": [],
+      "cugraph_problems": [],
+      "status": "integration_required",
+      "full_formal_parameter_coverage_claimed": false
+    },
+    {
+      "topic_id": "hits_hubs_authorities",
+      "name": "HITS Hubs and Authorities",
+      "contract": "problems/71_hits_hubs_authorities/problem.json",
+      "contract_sha256": "9fbe578ac340405e04ad5e9b815daa3fcf51adb19831fc50cc08a3950ee21df7",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",

@@ -3190,7 +3190,7 @@
   "betweenness-centrality": {
     "cpp": {
       "title": "Rank vertices that connect shortest paths — cpp",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -3207,7 +3207,7 @@
     },
     "libcugraph": {
       "title": "Rank vertices that connect shortest paths — libcugraph",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "libcugraph",
       "device": "gpu",
       "runtime": "native",
@@ -3224,7 +3224,7 @@
     },
     "turbo-bc": {
       "title": "Rank vertices that connect shortest paths — turbo-bc",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "turbo-bc",
       "device": "gpu",
       "execution": "original all-source GPU Brandes kernels, float32 accumulation",
@@ -3241,9 +3241,30 @@
         "license_file": "code/LICENSE"
       }
     },
+    "libcugraph-sampled-betweenness": {
+      "title": "Rank vertices that connect shortest paths — libcugraph-sampled-betweenness",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
+      "backend_id": "libcugraph-sampled-betweenness",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "normalization": "source-conditioned estimate",
+        "sampling": "2 <= k <= n; k != n-1; unweighted; no confidence guarantee",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
     "cugraph": {
       "title": "Rank vertices that connect shortest paths — cugraph",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -3256,6 +3277,16 @@
       "limits": {
         "profile_quality": "numerical",
         "parameters": {
+          "sample_size": {
+            "choices": [
+              null
+            ]
+          },
+          "random_seed": {
+            "choices": [
+              42
+            ]
+          },
           "weight_mode": {
             "choices": [
               "unweighted"
@@ -3270,7 +3301,7 @@
     },
     "networkx": {
       "title": "Rank vertices that connect shortest paths — networkx",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -3282,11 +3313,91 @@
       "quality": "exact",
       "limits": {
         "profile_quality": "numerical",
-        "parameters": {},
+        "parameters": {
+          "sample_size": {
+            "choices": [
+              null
+            ]
+          },
+          "random_seed": {
+            "choices": [
+              42
+            ]
+          }
+        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed distribution version recorded per execution",
         "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "eigenvector-centrality": {
+    "libcugraph": {
+      "title": "Rank vertices by eigenvector centrality — libcugraph",
+      "description": "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
+      "backend_id": "libcugraph",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "normalization": "L2",
+        "sampling": null,
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    }
+  },
+  "katz-centrality": {
+    "libcugraph": {
+      "title": "Rank vertices by attenuated walk influence — libcugraph",
+      "description": "Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+      "backend_id": "libcugraph",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "normalization": "L2",
+        "sampling": null,
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    }
+  },
+  "hits": {
+    "libcugraph": {
+      "title": "Rank hubs and authorities — libcugraph",
+      "description": "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
+      "backend_id": "libcugraph",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "normalization": "L1 per vector",
+        "sampling": null,
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
       }
     }
   },

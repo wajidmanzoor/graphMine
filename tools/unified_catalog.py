@@ -19,6 +19,7 @@ def native_sources():
     names = subprocess.check_output([
         "git", "ls-files", "--cached", "--others", "--exclude-standard",
         "library/runtime", "library/include", "library/src", "library/cmake", "library/CMakeLists.txt",
+        "library/third_party/cugraph/PROVENANCE.json",
         "catalog/family.json", "catalog/problems.json", "catalog/topics.json",
         "tools/generate_families.py", "tools/validate_families.py", "tools/family_catalog.py",
     ], cwd=ROOT, text=True).splitlines()
@@ -47,11 +48,13 @@ def enrich_native(native):
             # Preserve existing declarations; an absent license is not inferred
             # from the repository name or a proposed extension dependency pin.
             backend.update(runtime="native", language="C++" if backend["device"] == "cpu" else "CUDA/C++",
-                           library="graphmine-native" if bid == "cpp" else bid,
-                           quality=quality(card["id"], card["quality"], bid),
-                           license="NOASSERTION", source=upstream, source_commit=commit,
+                           library=record.get("library", "graphmine-native" if bid == "cpp" else bid),
+                           quality=record.get("quality", quality(card["id"], card["quality"], bid)),
+                           license=record.get("license", "NOASSERTION"),
+                           source=record.get("source", upstream), source_commit=commit,
                            limits={"profile_quality": card["quality"],
-                                   "evidence_status": "requires_matching_validation_report"})
+                                   "evidence_status": "requires_matching_validation_report",
+                                   **record.get("limits", {})})
             if artifact.get("license_file"):
                 backend["limits"]["license_file"] = artifact["license_file"]
             if revision and commit is None:

@@ -1,37 +1,50 @@
-# Extension status — Phase 1 foundation implemented
+# Extension status — High-priority cuGraph batch
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
 The Phase 0 plan and complete 444-row inventory are prepared. S1 was approved by the user with **go**. Phase 1 is implemented and validated within the authorized scope
 on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib`.
+PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
+The first implementation batch is `ext/3-high-libcugraph`.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [dependency_plan.csv](dependency_plan.csv), [NO_CODE.md](NO_CODE.md),
 [S3_LICENSE_REVIEW.md](S3_LICENSE_REVIEW.md),
 [phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json),
-[phase1_checks.json](phase1_checks.json), [DISPATCH.md](DISPATCH.md).
+[phase1_checks.json](phase1_checks.json), [high_libcugraph_checks.json](high_libcugraph_checks.json),
+[DISPATCH.md](DISPATCH.md).
 
 ## Counts
 
-There are 353 planned integrations, 29 source-present records, 60 deferrals and
+There are 352 rows marked integrate, 29 source-present records, 61 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-Zero newly integrated candidate backends are claimed. Source-present records
-now have merged-catalog exposure but still require their individual completion
-gates before any CSV row can be closed.
+**Four native candidate backends are done** (CSV 184, 208, 216, 224), leaving
+348 integrations planned. Source-present records still require their individual
+completion gates. CSV 437 is newly deferred for a missing upstream solver.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | java library | 0 | 0 | 2 | 0 | 2 |
 | matlab library | 0 | 0 | 1 | 0 | 1 |
-| native (C++/CUDA library) | 187 | 0 | 51 | 2 | 240 |
+| native (C++/CUDA library) | 186 | 0 | 52 | 2 | 240 |
 | python library | 166 | 29 | 6 | 0 | 201 |
 
 | Tag | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | Duplicate backend | 127 | 29 | 33 | 2 | 191 |
 | New algorithm | 96 | 0 | 19 | 0 | 115 |
-| New problem | 130 | 0 | 8 | 0 | 138 |
+| New problem | 129 | 0 | 9 | 0 | 138 |
+
+| Status | Native | Python | Java | MATLAB | Total |
+|---|---:|---:|---:|---:|---:|
+| Done | 4 | 0 | 0 | 0 | 4 |
+| Planned integrate | 182 | 166 | 0 | 0 | 348 |
+| Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
+| Deferred | 52 | 6 | 2 | 1 | 61 |
+| Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
+
+The completed rows are three New problem records and one New algorithm record.
 
 The tag table uses reviewed tags. The original input has 207 duplicate-backend,
 99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
@@ -39,7 +52,67 @@ algorithm/profile; all original tags remain in the CSV's `Original tag` column.
 The inventory covers 148 distinct problems: 73 new and 75 existing. Of the new
 problems, only distance-oracle and k-plex currently have every candidate gated.
 
-## Phase 1 evidence
+## High-priority cuGraph batch
+
+The batch adds **four native backend pairs**: CSV 184 sampled betweenness,
+208 eigenvector centrality, 216 HITS and 224 Katz centrality. The unified catalog
+now has **85 problems, 145 native pairs and 86 existing Python profiles** across
+16 families. The three new problems ship contracts, requirements, reading guides,
+nine routing cases including near misses, documentation and result-view profiles.
+
+- Source: unchanged public cuGraph 26.10.0 submodule at
+  `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`, Apache-2.0. Archive and license
+  hashes are in `library/third_party/cugraph/PROVENANCE.json`. The adapters link
+  the matching upstream distribution; cuGraph itself was not rebuilt locally.
+  The 26.12 research snapshot remains historical provenance only.
+- GPU validation: **68 public-API fixtures passed on each of two distinct GPUs**,
+  with independent NetworkX/SVD checks, typed-ID restoration and provenance.
+  **14 native/Python parity cases passed**, including the three new exact spectral
+  profiles. Installed C and C++ consumers made **eight checked calls**, covering
+  all four profiles through `GraphMine::runtime` and ABI 2.
+- Native validation: **178 completion cases passed in both build layouts**;
+  root CTest passes **59 cases with 17 GPU tests disabled**. Independent CPU
+  oracle suites pass on both builds. Current evidence admits all **82 existing
+  CPU profiles** and the **four new GPU profiles**, with no verification issues.
+  CUDA-off checks reject unavailable GPU-only problems without inventing a CPU
+  backend. This is not a new validation claim for every historical GPU backend.
+- The final full agent run has **2,436 passed, 63 skipped, one known Studio
+  failure and no errors**. The `.quality-stars` browser failure is unchanged and
+  out of scope. A targeted rerun passes **116 cases** after adding result views
+  and updating historical CPU/research-inventory assumptions. Earlier stale
+  evidence during a rebuild is superseded by the final unchanged-source run.
+  The complete Python suite passes **29,824 tests with three GPU-only skips**;
+  those three parity cases pass in the separate GPU run. The Python audit accepts
+  the unchanged sources and dependency inventory. CPU binding checks pass 51
+  cases; catalog/site checks pass 38. Frontend contracts, TypeScript and 39 unit
+  tests pass. Generation, contract sync and whitespace checks are current.
+- CSV 184 uses final ID `libcugraph-sampled-betweenness`. It calls fixed k-source
+  Brandes sampling, **not KADABRA**, and declares approximate quality, selected
+  source IDs and no confidence guarantee. Explicit `sample_size` preserves the
+  existing all-source default. Reject `k=n-1` because the pinned upstream rescaling
+  disagrees with its documented estimator. `k=n` agrees with the exact objective.
+- Eigenvector and Katz scores use declared direction/weight normalization and L2
+  normalization; HITS returns separate L1 hub/authority ports. Adapters validate
+  residuals but perform no iterative solver. Nonconvergence fails. Nonempty
+  edgeless HITS is unsupported; empty inputs return empty vectors.
+- CSV 437 is **deferred**: inspected cuGraph C/C++ and Python versions expose no
+  direct local-clustering/transitivity solver. Triangle counts plus degrees are
+  building blocks, not an unchanged implementation of this candidate.
+
+The checked-in [batch check report](high_libcugraph_checks.json) records all
+counts, hashes and limitations. Detailed batch reports live under `validation/extension/high-libcugraph/` and
+`validation/python_analytics/cpu-native-ingestion.xml`. Source, binary, dependency
+and report hashes bind the evidence to this build. Generated local artifacts must
+be recreated on another machine; their absence must not confer verification.
+
+The next dependency batch is the **S2 private-fork gate**, covering IDs 122, 128,
+133 and 134. Read-only source-tree inspection was outside GraphMine. No private
+source has been copied or committed. The local review lists revisions, exact
+source paths and the choice of private submodule, approved snapshot or deferral.
+The public batch adds no new copyleft/check-license code; S3's 45 rows remain
+pending. Java/MATLAB manifests remain empty; production keeps native ordering.
+
+## Phase 1 evidence (historical foundation checks)
 
 - The merged index preserves the four original fields of all 141 native backend
   pairs and all 82 baseline problems. It adds 86 existing Python profiles (73 CPU
@@ -94,8 +167,8 @@ problems, only distance-oracle and k-plex currently have every candidate gated.
   they were copied unchanged from `graphMine-repo`. Its generated catalog changes
   only the unified-index pointer and counts. These old reports are not new evidence.
 
-No new candidate implementation has been vendored, no private-fork source has
-been imported, and S2/S3 remain unresolved. The Java/MATLAB manifests are empty.
+At the end of Phase 1, no new candidate implementation had been vendored.
+No private-fork source has been imported, and S2/S3 remain unresolved. The Java/MATLAB manifests are empty.
 `dataset-studio/` remains unchanged.
 
 ## Phase 0 evidence and checks
@@ -172,4 +245,15 @@ was performed in Phase 0. Plan documents remain on expandLib for review.
 
 [PR #10](https://github.com/wajidmanzoor/graphMine/pull/10) targets `expandLib`. The first CI run stopped in the shared preparation check because standalone native stubs describe execution differently from a root build. The public catalog and evidence view now retain the installed build's `execution` and `compiled` values. Regression coverage changes both values in a snapshot to prove they cannot override the installed runtime.
 
-The revised source passes all **29,820 Python tests**, and **178 native completion tests in each of the root and standalone builds**. Native evidence and the CPU audit were refreshed; no algorithm logic or contract changed. The full local agent report above predates this metadata follow-up; the pushed PR runs CI again.
+The revised source passes all **29,820 Python tests**, and **178 native completion tests in each of the root and standalone builds**. Native evidence and the CPU audit were refreshed; no algorithm logic or contract changed. The full local agent report above predates this metadata follow-up. All three jobs of [CI run 47525253497](https://github.com/wajidmanzoor/graphMine/actions/runs/47525253497) passed before PR #10 merged into `expandLib`.
+
+
+## High-priority cuGraph CI follow-up
+
+[PR #11](https://github.com/wajidmanzoor/graphMine/pull/11) targets `expandLib`.
+The first CI run passed the browser job but exposed a Tento packaging assertion
+that prohibited `.gitmodules` anywhere in the repository. The test now checks the
+tracked modes inside `third_party/tento` for gitlinks, while retaining its source
+lock and no-`.git` checks. Tento stays fully vendored; the public cuGraph submodule
+is permitted. All **12 Tento build tests pass** locally. This follow-up changes no
+runtime, algorithm or source-bound validation input; CI reruns on the revised PR.

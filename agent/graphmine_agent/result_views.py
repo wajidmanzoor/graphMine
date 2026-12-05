@@ -79,8 +79,15 @@ _PROFILES = [
         "scores",
         "Scores on the input graph",
         ["scores", "ranked_bars", "table"],
-        "pagerank degree-centrality betweenness-centrality personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
+        "pagerank degree-centrality betweenness-centrality eigenvector-centrality katz-centrality personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
         ["scores", "signal", "ranking"],
+    ),
+    (
+        "scores",
+        "Hub and authority scores",
+        ["scores", "ranked_bars", "table"],
+        "hits",
+        ["hubs", "authorities"],
     ),
     (
         "graph",

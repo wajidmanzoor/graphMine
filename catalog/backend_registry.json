@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 24,
-  "validated_backend_count": 38,
+  "problem_count": 27,
+  "validated_backend_count": 42,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -409,6 +409,32 @@
             "full_score_vector",
             "single_gpu"
           ]
+        },
+        {
+          "id": "libcugraph-sampled-betweenness",
+          "display_name": "cuGraph betweenness-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "approximate",
+          "capabilities": [
+            "single_gpu",
+            "float64",
+            "full_score_vector",
+            "typed_external_ids"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "normalization": "source-conditioned estimate",
+            "sampling": "2 <= k <= n; k != n-1; unweighted; no confidence guarantee"
+          },
+          "validation_reports": [
+            "validation/extension/high-libcugraph/gpu0.xml",
+            "validation/extension/high-libcugraph/gpu1.xml"
+          ]
         }
       ]
     },
@@ -618,6 +644,105 @@
           "capabilities": [
             "approximate independent-cascade seed selection; guarantee_met=false",
             "explicit edge probabilities; independent holdout spread; single GPU; no linear threshold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eigenvector-centrality",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run eigenvector-centrality --backend libcugraph",
+      "backends": [
+        {
+          "id": "libcugraph",
+          "display_name": "cuGraph eigenvector-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "float64",
+            "full_score_vector",
+            "typed_external_ids"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "normalization": "L2",
+            "sampling": null
+          },
+          "validation_reports": [
+            "validation/extension/high-libcugraph/gpu0.xml",
+            "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katz-centrality",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run katz-centrality --backend libcugraph",
+      "backends": [
+        {
+          "id": "libcugraph",
+          "display_name": "cuGraph katz-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "float64",
+            "full_score_vector",
+            "typed_external_ids"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "normalization": "L2",
+            "sampling": null
+          },
+          "validation_reports": [
+            "validation/extension/high-libcugraph/gpu0.xml",
+            "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hits",
+      "research_problem": "hits_hubs_authorities",
+      "usage": "graphmine run hits --backend libcugraph",
+      "backends": [
+        {
+          "id": "libcugraph",
+          "display_name": "cuGraph hits",
+          "topic": "hits_hubs_authorities",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "float64",
+            "full_score_vector",
+            "typed_external_ids"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "normalization": "L1 per vector",
+            "sampling": null
+          },
+          "validation_reports": [
+            "validation/extension/high-libcugraph/gpu0.xml",
+            "validation/extension/high-libcugraph/gpu1.xml"
           ]
         }
       ]

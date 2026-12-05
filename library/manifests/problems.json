@@ -356,6 +356,11 @@
       "id": "knowledge_graph_embedding",
       "title": "Knowledge-Graph Embedding",
       "description": "Learn entity and relation representations from typed directed triples for relational link prediction."
+    },
+    {
+      "id": "hits_hubs_authorities",
+      "title": "HITS Hubs and Authorities",
+      "description": "Compute mutually reinforcing hub and authority scores on graph topology, returning both complete vertex score vectors."
     }
   ]
 }

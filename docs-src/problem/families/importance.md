@@ -17,6 +17,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Centrality and Influential-Node Mining](#centrality_influential_node_mining)
 - [Personalized PageRank and Random Walk with Restart](#personalized_pagerank_rwr)
 - [Influence Maximization under Diffusion Models](#influence_maximization)
+- [HITS Hubs and Authorities](#hits_hubs_authorities)
 
 ## Centrality and Influential-Node Mining {#centrality_influential_node_mining}
 
@@ -26,7 +27,7 @@ $$
 \operatorname{rank}(V) = \operatorname{sort}_{v\in V} c(v)
 $$
 
-c is the chosen centrality, such as degree, PageRank, or betweenness; these measure different forms of importance.
+c is the chosen centrality, such as degree, PageRank, or betweenness; these measure different forms of importance. Eigenvector centrality uses a principal adjacency eigenvector; Katz adds an attenuated contribution from all walks and a uniform baseline. These differ from PageRank, which normalizes outgoing transition probabilities. Sampling betweenness is an explicitly requested estimate and has no confidence guarantee in the cuGraph profile.
 
 **Example question:** “Which vertices have the most direct connections?”
 
@@ -40,13 +41,19 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
 | [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | — | `libcugraph` (optional build) | Numerical |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | — | `libcugraph` (optional build) | Numerical |
 | [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
-**`betweenness-centrality`** — All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.
+**`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
 
 **`degree-centrality`** — Exact degree scores with outgoing, incoming, both or undirected-projection semantics. Drop loops, collapse duplicate edges and ignore weights. Optional normalization divides by n-1; isolates score zero.
+
+**`eigenvector-centrality`** — Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.
+
+**`katz-centrality`** — Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.
 
 **`pagerank`** — Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.
 
@@ -171,3 +178,48 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [gIM: GPU Accelerated RIS-Based Influence Maximization Algorithm](https://arxiv.org/abs/2009.07325). IEEE Transactions on Parallel and Distributed Systems, 2021 · [Author code](https://github.com/LIS-Laboratory/gim).
 - [Fast and Parallel Influence Maximization using Fused Sampling and Memory Access Regularization](https://github.com/ggokturk/infuser). IEEE Transactions on Parallel and Distributed Systems, 2021 · [Author code](https://github.com/ggokturk/infuser).
 - [DiFuseR: A Distributed Sketch-based Influence Maximization Algorithm for GPUs](https://arxiv.org/abs/2410.14047). The Journal of Supercomputing, 2024.
+
+## HITS Hubs and Authorities {#hits_hubs_authorities}
+
+Compute mutually reinforcing hub and authority scores on graph topology, returning both complete vertex score vectors.
+
+$$
+h \propto A a,\quad a \propto A^{T}h,\quad \|h\|_1=\|a\|_1=1
+$$
+
+A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities; authorities receive links from strong hubs. Both score vectors are returned.
+
+**Example question:** “Which vertices are good hubs and which are authoritative destinations?”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Numerical solution of the declared HITS equations to tolerance; repeated dominant singular values need not give unique vectors. No approximation of another centrality is implied.
+
+**Required outputs:** `hubs`, `authorities`, `score_definition`, `complete`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`hits`](../explorer.md#problem/hits_hubs_authorities) | — | `libcugraph` (optional build) | Numerical |
+
+**`hits`** — Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run hits INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/hits_hubs_authorities) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/71_hits_hubs_authorities/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- cuGraph HITS upstream implementation. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).

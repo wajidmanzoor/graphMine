@@ -2,47 +2,407 @@
   "version": "family-topic-routing-v1",
   "scope": "Assistant-authored routing regression cases, frozen before live evaluation; not a held-out benchmark. Empty problem lists score family selection only because the question is mathematically ambiguous.",
   "cases": [
-    {"id":"records-1","family":"records","question":"Look up the stored record for vertex A.","problems":["node-lookup"]},
-    {"id":"records-2","family":"records","question":"List the stored neighbours of vertex A.","problems":["neighbors"]},
-    {"id":"records-3","family":"records","question":"Group the stored edges by their type and count each type.","problems":["graph-aggregate"]},
-    {"id":"paths-1","family":"paths","question":"Run breadth-first search from A and return all reachable vertices.","problems":["breadth-first-search"]},
-    {"id":"paths-2","family":"paths","question":"Find weighted shortest-path distances from A to every other vertex.","problems":["single-source-shortest-paths"]},
-    {"id":"paths-3","family":"paths","question":"Order these directed dependencies so every prerequisite comes first.","problems":["topological-sort"]},
-    {"id":"connectivity-1","family":"connectivity","question":"which parts disconnect if this node fails","problems":["biconnected-components"]},
-    {"id":"connectivity-2","family":"connectivity","question":"Find all connected components, including isolated vertices.","problems":["connected-components"]},
-    {"id":"connectivity-3","family":"connectivity","question":"Find the minimum spanning forest to connect each component as cheaply as possible.","problems":["spanning-tree-forest"]},
-    {"id":"dense-1","family":"dense","question":"find tightly knit groups","problems":[]},
-    {"id":"dense-2","family":"dense","question":"Enumerate every maximal clique: each group must be complete and impossible to extend.","problems":["maximal-cliques"]},
-    {"id":"dense-3","family":"dense","question":"Find the largest complete vertex group, an exact maximum clique.","problems":["maximum-clique"]},
-    {"id":"communities-1","family":"communities","question":"split the network into groups","problems":[]},
-    {"id":"communities-2","family":"communities","question":"Find overlapping communities using k-clique percolation.","problems":["overlapping-communities"]},
-    {"id":"communities-3","family":"communities","question":"Divide the graph into four balanced partitions while minimizing cut edges.","problems":["balanced-partitioning"]},
-    {"id":"importance-1","family":"importance","question":"Calculate degree centrality for every vertex.","problems":["degree-centrality"]},
-    {"id":"importance-2","family":"importance","question":"Rank the vertices by betweenness centrality on shortest paths.","problems":["betweenness-centrality"]},
-    {"id":"importance-3","family":"importance","question":"Compute global PageRank scores for this network.","problems":["pagerank"]},
-    {"id":"similarity-1","family":"similarity","question":"how similar are these two graphs","problems":[]},
-    {"id":"similarity-2","family":"similarity","question":"Score likely missing links between vertices.","problems":["link-prediction"]},
-    {"id":"similarity-3","family":"similarity","question":"Compute SimRank similarity between pairs of vertices.","problems":["simrank"]},
-    {"id":"motifs-1","family":"motifs","question":"count triangles","problems":["triangle-counting"]},
-    {"id":"motifs-2","family":"motifs","question":"Count butterflies in this bipartite graph.","problems":["butterfly-counting"]},
-    {"id":"motifs-3","family":"motifs","question":"Count the induced graphlets and their vertex orbits.","problems":["graphlet-counting"]},
-    {"id":"patterns-1","family":"patterns","question":"where does this pattern appear","problems":["subgraph-isomorphism"]},
-    {"id":"patterns-2","family":"patterns","question":"Mine frequent connected subgraphs across this collection of graphs.","problems":["frequent-subgraphs"]},
-    {"id":"patterns-3","family":"patterns","question":"Mine frequent subgraphs within one large graph using minimum-image support.","problems":["single-graph-frequent-subgraphs"]},
-    {"id":"selection-1","family":"selection","question":"match workers to tasks","problems":["bipartite-matching"]},
-    {"id":"selection-2","family":"selection","question":"Find an exact maximum independent set of vertices.","problems":["maximum-independent-set"]},
-    {"id":"selection-3","family":"selection","question":"Colour vertices so adjacent vertices never share a colour.","problems":["vertex-coloring"]},
-    {"id":"preparation-1","family":"preparation","question":"Build a k-nearest-neighbour graph from these feature vectors.","problems":["knn-graph"]},
-    {"id":"preparation-2","family":"preparation","question":"Sample a fixed number of neighbours at each hop around my seeds.","problems":["neighborhood-sampling"]},
-    {"id":"preparation-3","family":"preparation","question":"Compute a force-directed layout for drawing this graph.","problems":["force-directed-layout"]},
-    {"id":"spectral-1","family":"spectral","question":"Compute the smallest eigenpairs of the graph Laplacian.","problems":["laplacian-eigenpairs"]},
-    {"id":"spectral-2","family":"spectral","question":"Denoise the signal attached to vertices by smoothing over graph edges.","problems":["graph-signal-denoising"]},
-    {"id":"spectral-3","family":"spectral","question":"Compute persistent homology as the edge threshold changes.","problems":["persistent-homology"]},
-    {"id":"statistics-1","family":"statistics","question":"Score structural anomalies in this graph.","problems":["graph-anomalies"]},
-    {"id":"statistics-2","family":"statistics","question":"Compare the observed graph statistic with random null-model graphs to assess significance.","problems":["null-model-significance"]},
-    {"id":"statistics-3","family":"statistics","question":"Find vertices whose structure is unusual relative to the rest of this network.","problems":["graph-anomalies"]},
-    {"id":"learning-1","family":"learning","question":"Learn embedding vectors for the vertices.","problems":["node-embedding"]},
-    {"id":"learning-2","family":"learning","question":"Train a node classifier from features and known vertex labels.","problems":["node-learning"]},
-    {"id":"learning-3","family":"learning","question":"Train a graph classifier from labelled example graphs.","problems":["graph-learning"]}
+    {
+      "id": "records-1",
+      "family": "records",
+      "question": "Look up the stored record for vertex A.",
+      "problems": [
+        "node-lookup"
+      ]
+    },
+    {
+      "id": "records-2",
+      "family": "records",
+      "question": "List the stored neighbours of vertex A.",
+      "problems": [
+        "neighbors"
+      ]
+    },
+    {
+      "id": "records-3",
+      "family": "records",
+      "question": "Group the stored edges by their type and count each type.",
+      "problems": [
+        "graph-aggregate"
+      ]
+    },
+    {
+      "id": "paths-1",
+      "family": "paths",
+      "question": "Run breadth-first search from A and return all reachable vertices.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "paths-2",
+      "family": "paths",
+      "question": "Find weighted shortest-path distances from A to every other vertex.",
+      "problems": [
+        "single-source-shortest-paths"
+      ]
+    },
+    {
+      "id": "paths-3",
+      "family": "paths",
+      "question": "Order these directed dependencies so every prerequisite comes first.",
+      "problems": [
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "connectivity-1",
+      "family": "connectivity",
+      "question": "which parts disconnect if this node fails",
+      "problems": [
+        "biconnected-components"
+      ]
+    },
+    {
+      "id": "connectivity-2",
+      "family": "connectivity",
+      "question": "Find all connected components, including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "connectivity-3",
+      "family": "connectivity",
+      "question": "Find the minimum spanning forest to connect each component as cheaply as possible.",
+      "problems": [
+        "spanning-tree-forest"
+      ]
+    },
+    {
+      "id": "dense-1",
+      "family": "dense",
+      "question": "find tightly knit groups",
+      "problems": []
+    },
+    {
+      "id": "dense-2",
+      "family": "dense",
+      "question": "Enumerate every maximal clique: each group must be complete and impossible to extend.",
+      "problems": [
+        "maximal-cliques"
+      ]
+    },
+    {
+      "id": "dense-3",
+      "family": "dense",
+      "question": "Find the largest complete vertex group, an exact maximum clique.",
+      "problems": [
+        "maximum-clique"
+      ]
+    },
+    {
+      "id": "communities-1",
+      "family": "communities",
+      "question": "split the network into groups",
+      "problems": []
+    },
+    {
+      "id": "communities-2",
+      "family": "communities",
+      "question": "Find overlapping communities using k-clique percolation.",
+      "problems": [
+        "overlapping-communities"
+      ]
+    },
+    {
+      "id": "communities-3",
+      "family": "communities",
+      "question": "Divide the graph into four balanced partitions while minimizing cut edges.",
+      "problems": [
+        "balanced-partitioning"
+      ]
+    },
+    {
+      "id": "importance-1",
+      "family": "importance",
+      "question": "Calculate degree centrality for every vertex.",
+      "problems": [
+        "degree-centrality"
+      ]
+    },
+    {
+      "id": "importance-2",
+      "family": "importance",
+      "question": "Rank the vertices by betweenness centrality on shortest paths.",
+      "problems": [
+        "betweenness-centrality"
+      ]
+    },
+    {
+      "id": "importance-3",
+      "family": "importance",
+      "question": "Compute global PageRank scores for this network.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "similarity-1",
+      "family": "similarity",
+      "question": "how similar are these two graphs",
+      "problems": []
+    },
+    {
+      "id": "similarity-2",
+      "family": "similarity",
+      "question": "Score likely missing links between vertices.",
+      "problems": [
+        "link-prediction"
+      ]
+    },
+    {
+      "id": "similarity-3",
+      "family": "similarity",
+      "question": "Compute SimRank similarity between pairs of vertices.",
+      "problems": [
+        "simrank"
+      ]
+    },
+    {
+      "id": "motifs-1",
+      "family": "motifs",
+      "question": "count triangles",
+      "problems": [
+        "triangle-counting"
+      ]
+    },
+    {
+      "id": "motifs-2",
+      "family": "motifs",
+      "question": "Count butterflies in this bipartite graph.",
+      "problems": [
+        "butterfly-counting"
+      ]
+    },
+    {
+      "id": "motifs-3",
+      "family": "motifs",
+      "question": "Count the induced graphlets and their vertex orbits.",
+      "problems": [
+        "graphlet-counting"
+      ]
+    },
+    {
+      "id": "patterns-1",
+      "family": "patterns",
+      "question": "where does this pattern appear",
+      "problems": [
+        "subgraph-isomorphism"
+      ]
+    },
+    {
+      "id": "patterns-2",
+      "family": "patterns",
+      "question": "Mine frequent connected subgraphs across this collection of graphs.",
+      "problems": [
+        "frequent-subgraphs"
+      ]
+    },
+    {
+      "id": "patterns-3",
+      "family": "patterns",
+      "question": "Mine frequent subgraphs within one large graph using minimum-image support.",
+      "problems": [
+        "single-graph-frequent-subgraphs"
+      ]
+    },
+    {
+      "id": "selection-1",
+      "family": "selection",
+      "question": "match workers to tasks",
+      "problems": [
+        "bipartite-matching"
+      ]
+    },
+    {
+      "id": "selection-2",
+      "family": "selection",
+      "question": "Find an exact maximum independent set of vertices.",
+      "problems": [
+        "maximum-independent-set"
+      ]
+    },
+    {
+      "id": "selection-3",
+      "family": "selection",
+      "question": "Colour vertices so adjacent vertices never share a colour.",
+      "problems": [
+        "vertex-coloring"
+      ]
+    },
+    {
+      "id": "preparation-1",
+      "family": "preparation",
+      "question": "Build a k-nearest-neighbour graph from these feature vectors.",
+      "problems": [
+        "knn-graph"
+      ]
+    },
+    {
+      "id": "preparation-2",
+      "family": "preparation",
+      "question": "Sample a fixed number of neighbours at each hop around my seeds.",
+      "problems": [
+        "neighborhood-sampling"
+      ]
+    },
+    {
+      "id": "preparation-3",
+      "family": "preparation",
+      "question": "Compute a force-directed layout for drawing this graph.",
+      "problems": [
+        "force-directed-layout"
+      ]
+    },
+    {
+      "id": "spectral-1",
+      "family": "spectral",
+      "question": "Compute the smallest eigenpairs of the graph Laplacian.",
+      "problems": [
+        "laplacian-eigenpairs"
+      ]
+    },
+    {
+      "id": "spectral-2",
+      "family": "spectral",
+      "question": "Denoise the signal attached to vertices by smoothing over graph edges.",
+      "problems": [
+        "graph-signal-denoising"
+      ]
+    },
+    {
+      "id": "spectral-3",
+      "family": "spectral",
+      "question": "Compute persistent homology as the edge threshold changes.",
+      "problems": [
+        "persistent-homology"
+      ]
+    },
+    {
+      "id": "statistics-1",
+      "family": "statistics",
+      "question": "Score structural anomalies in this graph.",
+      "problems": [
+        "graph-anomalies"
+      ]
+    },
+    {
+      "id": "statistics-2",
+      "family": "statistics",
+      "question": "Compare the observed graph statistic with random null-model graphs to assess significance.",
+      "problems": [
+        "null-model-significance"
+      ]
+    },
+    {
+      "id": "statistics-3",
+      "family": "statistics",
+      "question": "Find vertices whose structure is unusual relative to the rest of this network.",
+      "problems": [
+        "graph-anomalies"
+      ]
+    },
+    {
+      "id": "learning-1",
+      "family": "learning",
+      "question": "Learn embedding vectors for the vertices.",
+      "problems": [
+        "node-embedding"
+      ]
+    },
+    {
+      "id": "learning-2",
+      "family": "learning",
+      "question": "Train a node classifier from features and known vertex labels.",
+      "problems": [
+        "node-learning"
+      ]
+    },
+    {
+      "id": "learning-3",
+      "family": "learning",
+      "question": "Train a graph classifier from labelled example graphs.",
+      "problems": [
+        "graph-learning"
+      ]
+    },
+    {
+      "id": "importance-eigenvector-centrality-1",
+      "family": "importance",
+      "question": "Rank vertices using the principal adjacency eigenvector.",
+      "problems": [
+        "eigenvector-centrality"
+      ]
+    },
+    {
+      "id": "importance-eigenvector-centrality-2",
+      "family": "importance",
+      "question": "Give incoming eigenvector centrality with L2-normalized scores.",
+      "problems": [
+        "eigenvector-centrality"
+      ]
+    },
+    {
+      "id": "importance-eigenvector-centrality-3",
+      "family": "importance",
+      "question": "Score connections to influential neighbors by eigenvector centrality; do not use PageRank transition probabilities.",
+      "problems": [
+        "eigenvector-centrality"
+      ]
+    },
+    {
+      "id": "importance-katz-centrality-1",
+      "family": "importance",
+      "question": "Compute Katz influence with alpha 0.1 and beta 1.",
+      "problems": [
+        "katz-centrality"
+      ]
+    },
+    {
+      "id": "importance-katz-centrality-2",
+      "family": "importance",
+      "question": "Rank vertices by the sum of attenuated incoming walks plus a constant baseline.",
+      "problems": [
+        "katz-centrality"
+      ]
+    },
+    {
+      "id": "importance-katz-centrality-3",
+      "family": "importance",
+      "question": "Use Katz walk attenuation, not shortest-path betweenness.",
+      "problems": [
+        "katz-centrality"
+      ]
+    },
+    {
+      "id": "importance-hits-1",
+      "family": "importance",
+      "question": "Compute separate HITS hub and authority scores.",
+      "problems": [
+        "hits"
+      ]
+    },
+    {
+      "id": "importance-hits-2",
+      "family": "importance",
+      "question": "Which pages are good hubs and which are authoritative destinations?",
+      "problems": [
+        "hits"
+      ]
+    },
+    {
+      "id": "importance-hits-3",
+      "family": "importance",
+      "question": "Return hub and authority scores; I do not want the high-degree vertices alone.",
+      "problems": [
+        "hits"
+      ]
+    }
   ]
 }

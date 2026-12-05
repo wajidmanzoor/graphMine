@@ -202,7 +202,7 @@
     },
     "betweenness-centrality": {
       "title": "Rank vertices that connect shortest paths",
-      "description": "All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "topic": "centrality_influential_node_mining"
     },
     "pagerank": {
@@ -219,6 +219,21 @@
       "title": "Choose seeds that maximize expected diffusion",
       "description": "Exact native IC/LT optimization, or explicitly requested SuperFuser independent-cascade heuristic with holdout spread estimation. The heuristic does not certify optimality or an approximation guarantee.",
       "topic": "influence_maximization"
+    },
+    "eigenvector-centrality": {
+      "title": "Rank vertices by eigenvector centrality",
+      "description": "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
+      "topic": "centrality_influential_node_mining"
+    },
+    "katz-centrality": {
+      "title": "Rank vertices by attenuated walk influence",
+      "description": "Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+      "topic": "centrality_influential_node_mining"
+    },
+    "hits": {
+      "title": "Rank hubs and authorities",
+      "description": "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
+      "topic": "hits_hubs_authorities"
     }
   },
   "similarity": {

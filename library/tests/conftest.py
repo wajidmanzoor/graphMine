@@ -18,6 +18,7 @@ COMPLETION_MODULES = {
     "test_native_application_contracts.py",
     "test_native_table_projection.py",
     "test_native_original_gpu.py",
+    "test_native_cugraph_extension.py",
 }
 
 
