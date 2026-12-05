@@ -23,6 +23,7 @@ from ._milp import BinaryModel, integral_balance_row
         ),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical_optimum",
 )
 def partition(graph, args, work, backend="networkx"):

@@ -10,8 +10,7 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from graphmine.reference import list_algorithms
-from graphmine.backends.cugraph import PROBLEMS
+from graphmine.registry import reference_algorithms as list_algorithms
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +36,7 @@ def audit():
             or hashlib.sha256((library / name).read_bytes()).hexdigest() != expected
         ]
         current_files = {str(p.relative_to(library)) for p in library.rglob("*.py")}
+        current_files.add("graphmine/_catalog.json")
         changed.extend(sorted(current_files - set(metadata["source_files"])))
         for contract, expected in metadata.get("contracts", {}).items():
             path = ROOT / contract
@@ -83,7 +83,7 @@ def audit():
                 "packages": metadata["packages"],
             }
         )
-    cards = list_algorithms()
+    cards = list_algorithms(include_backends=True)
     for card in cards:
         card["profile_sha256"] = hashlib.sha256(
             json.dumps(card, sort_keys=True).encode()
@@ -100,10 +100,8 @@ def audit():
                 "name": spec["name"],
                 "contract": str(path.relative_to(ROOT)),
                 "contract_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "cpu_problems": [card["id"] for card in problems],
-                "cugraph_problems": [
-                    card["id"] for card in problems if card["id"] in PROBLEMS
-                ],
+                "cpu_problems": sorted({card["id"] for card in problems if card["backend_id"] != "cugraph"}),
+                "cugraph_problems": sorted({card["id"] for card in problems if card["backend_id"] == "cugraph"}),
                 "status": "has_executable_profile"
                 if problems
                 else "integration_required",
@@ -113,14 +111,13 @@ def audit():
     return {
         "schema_version": "1.0.0",
         "problem_count": len(topics),
-        "cpu_problem_count": len(cards),
+        "cpu_problem_count": len({c["id"] for c in cards if c["backend_id"] != "cugraph"}),
+        "backend_count": len(cards),
         "cpu_problem_problem_count": sum(len(p["cpu_problems"]) for p in topics),
-        "workflow_utility_problem_count": sum(
-            card["topic_id"] not in {p["topic_id"] for p in topics}
-            for card in cards
-        ),
+        "workflow_utility_problem_count": len({card["id"] for card in cards
+            if card["topic_id"] not in {p["topic_id"] for p in topics}}),
         "problems_with_cpu_profile": sum(bool(p["cpu_problems"]) for p in topics),
-        "cugraph_problem_count": len(PROBLEMS),
+        "cugraph_problem_count": len({card["id"] for card in cards if card["backend_id"] == "cugraph"}),
         "reports": reports,
         "scope": "Executable profiles and the specific independent oracle fixtures recorded in each report. Native backends and outer-folder diagnostics are separate; no universal correctness or full parameter coverage claim.",
         "topics": topics,

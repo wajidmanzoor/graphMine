@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
-from scipy.linalg import eigh, solve
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -25,12 +23,16 @@ from ._numeric import float64, laplacian, require_positive_tolerance
         "tolerance": P("number", 1e-6, minimum=0),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical",
     references=(
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html",
     ),
 )
 def eigenpairs(graph, args, work, backend="networkx"):
+    import numpy as np
+    from scipy.linalg import eigh, solve
+
     require_positive_tolerance(args["tolerance"])
     n, k = graph.vertex_count, args["num_eigenpairs"]
     if k > n:
@@ -92,9 +94,13 @@ def eigenpairs(graph, args, work, backend="networkx"):
         "max_iterations": P("integer", 1000, minimum=1),
     },
     library="cvxpy",
+    backend="cvxpy",
     quality="numerical",
 )
 def denoising(graph, args, work, backend="networkx"):
+    import numpy as np
+    from scipy.linalg import eigh, solve
+
     import cvxpy as cp
 
     require_positive_tolerance(args["tolerance"])
@@ -173,7 +179,7 @@ def denoising(graph, args, work, backend="networkx"):
                 difference @ variable <= auxiliary,
                 -(difference @ variable) <= auxiliary,
             ]
-            topic = cp.Topic(
+            topic = cp.Problem(
                 cp.Minimize(
                     0.5 * cp.sum_squares(variable - y) + strength * cp.sum(auxiliary)
                 ),

@@ -143,6 +143,7 @@ class Algorithm:
     references: tuple[str, ...] = ()
     input_kind: str = "graph"
     input_validator: Callable | None = None
+    backend: str = "networkx"
 
     def arguments(self, supplied: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(supplied, dict):
@@ -171,6 +172,7 @@ class Algorithm:
             "description": self.description,
             "parameters": {k: v.schema() for k, v in self.parameters.items()},
             "library": self.library,
+            "backend_id": self.backend,
             "quality": self.quality,
             "references": list(self.references),
             "input_kind": self.input_kind,

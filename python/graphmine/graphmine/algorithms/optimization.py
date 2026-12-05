@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -17,6 +16,8 @@ from ._common import simple, vertex_set
     parameters={"mode": P("string", "exact", choices=("exact",))},
 )
 def maximum_independent(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     complement = nx.complement(g, backend="networkx")
     best = []
@@ -64,6 +65,8 @@ def vertex_cover(graph, args, work, backend="networkx"):
     parameters={"solution_quality": P("string", "exact", choices=("exact",))},
 )
 def matching(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, weighted=True, aggregation="max")
     selected = nx.max_weight_matching(
         g, maxcardinality=False, weight="weight", backend=backend
@@ -99,6 +102,8 @@ def matching(graph, args, work, backend="networkx"):
     },
 )
 def flow(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(
         graph,
         directed=True,

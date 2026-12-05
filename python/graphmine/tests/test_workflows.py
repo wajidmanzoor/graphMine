@@ -136,7 +136,8 @@ def test_derived_core_pagerank(case, n, edges):
 
 
 def test_cards_and_forward_references():
-    assert len(list_algorithms()) == 82
+    from graphmine._families import PROBLEM_FAMILY
+    assert {c["id"] for c in list_algorithms()} == set(PROBLEM_FAMILY)
     assert all(c["output_ports"] for c in list_algorithms())
     plan = workflow()
     plan["steps"].reverse()

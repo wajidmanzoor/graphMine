@@ -1,22 +1,24 @@
-# Extension status — Phase 0 / gate S1
+# Extension status — Phase 1 foundation implemented
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
-The Phase 0 plan and complete 444-row inventory are prepared. Implementation has
-not started. Awaiting the user's **go** at S1, as required by the objective.
+The Phase 0 plan and complete 444-row inventory are prepared. S1 was approved by the user with **go**. Phase 1 is implemented and validated within the authorized scope
+on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib`.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [dependency_plan.csv](dependency_plan.csv), [NO_CODE.md](NO_CODE.md),
 [S3_LICENSE_REVIEW.md](S3_LICENSE_REVIEW.md),
-[phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json).
+[phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json),
+[phase1_checks.json](phase1_checks.json), [DISPATCH.md](DISPATCH.md).
 
 ## Counts
 
 There are 353 planned integrations, 29 source-present records, 60 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-Zero newly integrated or newly validated backends are claimed. Source-present
-records still need merged-catalog exposure and public execution evidence.
+Zero newly integrated candidate backends are claimed. Source-present records
+now have merged-catalog exposure but still require their individual completion
+gates before any CSV row can be closed.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
@@ -37,7 +39,66 @@ algorithm/profile; all original tags remain in the CSV's `Original tag` column.
 The inventory covers 148 distinct problems: 73 new and 75 existing. Of the new
 problems, only distance-oracle and k-plex currently have every candidate gated.
 
-## Evidence and checks
+## Phase 1 evidence
+
+- The merged index preserves the four original fields of all 141 native backend
+  pairs and all 82 baseline problems. It adds 86 existing Python profiles (73 CPU
+  and 13 GPU declarations), for 227 pairs, with 16 families. No candidate row is
+  yet claimed complete solely from metadata exposure.
+- Metadata discovery imports no optional Python packages. Duplicate pairs and
+  competing shared contracts fail generation. Python registrations accept an
+  explicit backend ID. `--check` now includes the merged catalog and shared
+  parameter schemas, alongside installed-package metadata.
+- Explicit runtime dispatch and legacy Python parameter/port adapters are in
+  place. Production auto selection remains native. Python/worker entries stay
+  unverified in agent capabilities until their own evidence is admitted.
+- The CUDA-off build passes 59 CTests; 17 GPU tests are disabled. The final native
+  completion suite passes 178 cases, and the CPU binding selection passes 53
+  cases. Fresh evidence verifies all 82 native CPU profiles with zero verification
+  issues. The native audit has an explicit CPU-only mode and makes no GPU claim.
+- The complete Python suite passes **29,820 tests**, with no failures or skips.
+  Its audit and independent report verifier accept the report and unchanged
+  source/dependency inventory, including the generated catalog snapshot. GPU
+  reference reports remain missing and are not counted as validated.
+- The installed Python wheel imports without extras, runs the installed native
+  library, and rejects an explicit unavailable NetworkX backend without
+  substitution. Both original installed-target C++ consumers build and link;
+  the repaired consumer checks unavailable CPU-only stubs successfully. The
+  original GPU algorithm consumer exits 1 because those backends are disabled.
+  A separate installed `GraphMine::runtime` C++ consumer executes a mixed-ID
+  triangle request and checks C/C++ ABI 2 and the complete count port.
+  Java 21/Maven build and packaged catalog/error protocol checks pass. MATLAB
+  is unavailable and untested. Worker fixtures cover timeouts, cancellation,
+  output bounds, malformed responses and backend identity.
+- The baseline `cvxpy.Topic` typo is fixed to upstream `cvxpy.Problem` without
+  changing the optimization formulation. GPU weight-precision checks precede
+  dependency availability. An AST comparison confirms that existing reference
+  algorithm logic otherwise matches the baseline after removing import and
+  backend-registration changes. Baseline igraph 1.0.0 and pytest-xdist were
+  installed only in `/tmp`; shared environments were not modified.
+- Agent tests require local TestClient IPC outside the sandbox and the repository's
+  designated semantic engine/interpreter. Seven failures reproduced on unchanged
+  `expandLib`: invalid expert-plan fixtures, the administrative self-test's missing
+  bindings, and outdated partition-budget assertions. Their inputs now match the
+  existing workflow contract. The final full run has **2,427 passed, 63 skipped,
+  and one unresolved Studio failure**. No in-scope agent failure remains.
+- The Studio review test in `agent/tests/test_capture_review_browser.py` fails
+  because `.quality-stars` is absent. This test exercises `dataset-studio/`, which
+  remains unchanged and out of scope. This is an unresolved test failure, not a
+  claimed passing check. Other optional browser/GPU/database tests report skips.
+- Frontend API generation, TypeScript checking and 39 frontend unit tests pass.
+  Site-catalog tests pass (3); catalog generation, family validation, contract sync,
+  documentation snapshot checks and whitespace checks pass. Both new families are
+  intentionally empty until a real first backend and its contract arrive together.
+- The legacy catalog builder required three ignored historical report inputs;
+  they were copied unchanged from `graphMine-repo`. Its generated catalog changes
+  only the unified-index pointer and counts. These old reports are not new evidence.
+
+No new candidate implementation has been vendored, no private-fork source has
+been imported, and S2/S3 remain unresolved. The Java/MATLAB manifests are empty.
+`dataset-studio/` remains unchanged.
+
+## Phase 0 evidence and checks
 
 - Inventory checks cover all IDs 1–444, original-field preservation (with recorded
   tag corrections), nonempty required plan columns, stable unique final pairs,
@@ -91,8 +152,7 @@ problems, only distance-oracle and k-plex currently have every candidate gated.
 
 ## Open work and gates
 
-S1 is the only pending user decision now: review PLAN.md and reply **go**.
-Do not start Phase 1 just because source inventory is finished. S2 must separately
+S1 is approved. S2 must separately
 resolve private-fork vendoring before any source commit; S3 must separately clear
 its code list. The absence of the no-code CSV is no longer a blocker.
 
@@ -102,8 +162,14 @@ contract parity, numerical/mode limits, missing solver outputs, optional runtime
 availability, full regression evidence, paired benchmarks and held-out training.
 Proposed source pins are not validated build combinations.
 
-`dataset-studio/` was not modified; no Studio tests were run. Any later Studio
-failure caused by catalog growth will be recorded here and left out of scope.
+`dataset-studio/` was not modified. Phase 0 ran no Studio tests; the Phase 1
+agent suite exercised the Studio browser case reported above and left it out of scope.
 
 No branch push, PR, source commit, deployment or production configuration change
 was performed in Phase 0. Plan documents remain on expandLib for review.
+
+## Phase 1 CI follow-up
+
+[PR #10](https://github.com/wajidmanzoor/graphMine/pull/10) targets `expandLib`. The first CI run stopped in the shared preparation check because standalone native stubs describe execution differently from a root build. The public catalog and evidence view now retain the installed build's `execution` and `compiled` values. Regression coverage changes both values in a snapshot to prove they cannot override the installed runtime.
+
+The revised source passes all **29,820 Python tests**, and **178 native completion tests in each of the root and standalone builds**. Native evidence and the CPU audit were refreshed; no algorithm logic or contract changed. The full local agent report above predates this metadata follow-up; the pushed PR runs CI again.

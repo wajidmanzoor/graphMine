@@ -304,6 +304,7 @@ def _register(id, title, description, parameters):
         description=description,
         parameters=parameters,
         library="python",
+        backend="python",
         input_validator=validate_query_input,
     )
 

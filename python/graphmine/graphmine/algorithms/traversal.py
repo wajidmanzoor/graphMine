@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -24,6 +23,8 @@ from ._common import simple, vertex_set
     },
 )
 def bfs(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, directed=True)
     sources = list(dict.fromkeys(graph.index(v) for v in args["sources"]))
     if not sources:
@@ -89,6 +90,8 @@ def bfs(graph, args, work, backend="networkx"):
     },
 )
 def sssp(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, directed=True, weighted=True, nonnegative=True, aggregation="min")
     source = graph.index(args["source"])
     distance, paths = nx.single_source_dijkstra(
@@ -132,6 +135,8 @@ def sssp(graph, args, work, backend="networkx"):
     },
 )
 def many_paths(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, directed=True, weighted=True, nonnegative=True, aggregation="min")
     sources = (
         range(graph.vertex_count)
@@ -178,6 +183,8 @@ def many_paths(graph, args, work, backend="networkx"):
     },
 )
 def spanning_tree(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(
         graph,
         weighted=True,
@@ -231,6 +238,8 @@ def spanning_tree(graph, args, work, backend="networkx"):
     description="A topological vertex order for a directed acyclic graph; cycles are rejected.",
 )
 def topological(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = graph.to_networkx(
         direction="require_directed", self_loops="keep", parallel_edges="collapse"
     )
@@ -264,6 +273,8 @@ def topological(graph, args, work, backend="networkx"):
     },
 )
 def induced(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     selected = {graph.index(v) for v in args["vertices_or_seeds"]}
     if args["mode"] == "ego":
         g = simple(graph, directed=True)
@@ -312,6 +323,8 @@ def induced(graph, args, work, backend="networkx"):
     },
 )
 def reachability(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, directed=True)
     if args["query_mode"] == "full_transitive_closure":
         rows = []

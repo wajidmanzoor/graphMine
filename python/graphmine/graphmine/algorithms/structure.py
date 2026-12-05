@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -23,6 +22,8 @@ from ._common import groups, scores, simple, vertex_set
     },
 )
 def components(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph, directed=True)
     if not g.is_directed():
         sets = nx.connected_components(g, backend=backend)
@@ -42,6 +43,8 @@ def components(graph, args, work, backend="networkx"):
     description="Exact biconnected vertex blocks, bridges and articulation points of an undirected graph.",
 )
 def biconnected(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     result = groups(graph, nx.biconnected_components(g, backend=backend))
     bridges = [
@@ -74,6 +77,8 @@ def biconnected(graph, args, work, backend="networkx"):
     parameters={"requested_k": P("integer", None, minimum=0, nullable=True)},
 )
 def core(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     numbers = nx.core_number(g, backend=backend)
     result = scores(graph, numbers, "core_number", quality="exact")
@@ -98,6 +103,8 @@ def core(graph, args, work, backend="networkx"):
     parameters={"requested_k": P("integer", None, minimum=2, nullable=True)},
 )
 def truss(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     # nx-cugraph 26.10 drops the original ID mapping when a dense integer graph
     # loses vertices during k-truss extraction. Explicit non-dense keys force
@@ -153,6 +160,8 @@ def truss(graph, args, work, backend="networkx"):
     },
 )
 def maximal_cliques(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     sets = []
     complete = True
     for clique in nx.find_cliques(simple(graph), backend=backend):
@@ -179,6 +188,8 @@ def maximal_cliques(graph, args, work, backend="networkx"):
     parameters={"return_all_ties": P("boolean", False)},
 )
 def maximum_clique(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     best, sets = 0, []
     for clique in nx.find_cliques(simple(graph), backend=backend):
         work.tick()
@@ -210,6 +221,8 @@ def maximum_clique(graph, args, work, backend="networkx"):
     },
 )
 def k_cliques(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     k = args["k"]
     total, sets = 0, []
     if k <= graph.vertex_count:
@@ -251,6 +264,8 @@ def k_cliques(graph, args, work, backend="networkx"):
     },
 )
 def triangles(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     counts = nx.triangles(g, backend=backend)
     total = sum(counts.values()) // 3
@@ -299,6 +314,8 @@ def triangles(graph, args, work, backend="networkx"):
     },
 )
 def overlapping(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     communities = list(nx.community.k_clique_communities(g, args["k"], backend=backend))
     result = groups(
@@ -319,6 +336,8 @@ def overlapping(graph, args, work, backend="networkx"):
     parameters={"random_seed": P("integer", 0)},
 )
 def maximal_independent(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     chosen = (
         nx.maximal_independent_set(g, seed=args["random_seed"], backend=backend)
@@ -349,6 +368,8 @@ def maximal_independent(graph, args, work, backend="networkx"):
     quality="feasible",
 )
 def coloring(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     if args["distance"] == 2:
         g = nx.power(g, 2, backend="networkx")

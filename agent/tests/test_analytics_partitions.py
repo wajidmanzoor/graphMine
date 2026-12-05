@@ -133,9 +133,7 @@ async def test_followup_prepares_full_partitions_before_native_validation(partit
     for name, kind in (("left_partition", left), ("right_partition", right)):
         assert parameters[name] == [v["id"] for v in graph["vertices"] if v["type"] == kind]
     assert parameters.get("result_limit") is None
-    assert result["plan"]["steps"][0]["budget"] == {
-        "max_candidates": None, "max_output_items": None, "timeout_seconds": None,
-    }
+    assert "budget" not in result["plan"]["steps"][0]
     assert [stage for stage, _, _ in planner.calls] == ["route", "plan"]
     payload = planner.calls[-1][1]
     context = payload["inputs"]["main"]

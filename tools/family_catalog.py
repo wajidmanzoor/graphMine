@@ -31,8 +31,8 @@ def read_catalog(root=ROOT):
     for family, metadata in families.items():
         if set(metadata) != {"title", "description", "deciding_question"}:
             raise ValueError(f"Invalid family metadata: {family}")
-        if not isinstance(problems[family], dict) or not problems[family]:
-            raise ValueError(f"Family {family} must contain runnable problems")
+        if not isinstance(problems[family], dict):
+            raise ValueError(f"Family {family} must contain a problem mapping")
         for identifier, problem in problems[family].items():
             if identifier in seen:
                 raise ValueError(f"Problem {identifier} belongs to multiple families")

@@ -45,7 +45,10 @@ def verify_report(root, report):
             raise ValueError("Sources or contracts changed during verification")
         library = root / "python/graphmine"
         sources = metadata["source_files"]
-        if set(sources) != {str(p.relative_to(library)) for p in library.rglob("*.py")}:
+        current_sources = {str(p.relative_to(library)) for p in library.rglob("*.py")}
+        if (library / "graphmine/_catalog.json").is_file():
+            current_sources.add("graphmine/_catalog.json")
+        if set(sources) != current_sources:
             raise ValueError("Source file inventory changed")
         for name, expected in sources.items():
             if _sha(_path(library.resolve(), name)) != expected:
@@ -131,11 +134,12 @@ def capabilities(repository_root):
         if r["status"] == "passed" and r["device"] == "gpu"
     }
     gpu = {"0/2", "1/2"} <= gpu_shards
-    recorded = {card["id"]: card for card in inventory.get("problems", [])}
+    recorded = {(card["id"], card.get("backend_id", card.get("library", "networkx"))): card
+                for card in inventory.get("problems", [])}
     cards = algorithms()
     for card in cards:
         profile = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()
-        matches = recorded.get(card["id"], {}).get("profile_sha256") == profile
+        matches = recorded.get((card["id"], card["backend_id"]), {}).get("profile_sha256") == profile
         card["profile_sha256"] = profile
         card["execution"] = {
             "cpu": bool(cpu and matches),

@@ -12,6 +12,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -21,6 +22,33 @@ ROOT = Path(__file__).resolve().parents[1]
 def sha(path):
     with Path(path).open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def audit_cpu(cpu_build):
+    """Verify a CUDA-off build and its admitted evidence without a GPU claim."""
+    sys.path.insert(0, str(ROOT / "python/graphmine"))
+    from graphmine.evidence import capabilities
+    dependencies = {}
+    build = build_evidence(cpu_build, ROOT, dependencies)
+    assert not any(Path(path).name.startswith(("libpython", "libcuda", "libcugraph", "libcudf", "libcublas", "libcusparse", "libcusolver", "libcurand", "libnvrtc"))
+                   for path in build["native_dependencies"])
+    available = capabilities(ROOT)
+    assert not available["verification_issues"], available["verification_issues"]
+    expected = {(card["id"], backend["id"]) for card in build["catalog"]["problems"]
+                for backend in card["backends"] if backend["compiled"] and backend["device"] == "cpu"}
+    verified = {(card["id"], backend["id"]) for card in available["problems"]
+                for backend in card["backends"] if backend.get("verified") and backend["device"] == "cpu"}
+    assert expected and expected <= verified, sorted(expected - verified)
+    merged = json.loads((ROOT / "catalog/algo.json").read_text())
+    for card in build["catalog"]["problems"]:
+        for backend in card["backends"]:
+            assert merged[card["id"]][backend["id"]]["runtime"] == "native"
+    return {"schema_version": 2, "scope": "CUDA-off native build and current CPU execution evidence; GPU execution not audited",
+            "verified_cpu_profiles": len(expected), "gpu_execution_audited": False,
+            "builds": {"cpu": build}, "native_dependency_sha256": dependencies,
+            "evidence_sha256": sha(ROOT / "catalog/native_execution_evidence.json"),
+            "unified_catalog_sha256": sha(ROOT / "catalog/algo.json"),
+            "verification_issues": available["verification_issues"]}
 
 
 def build_evidence(directory, source_root, dependency_hashes):
@@ -197,10 +225,8 @@ def audit(
         )
         assert response["backend"]["hardware"]["device_ordinal"] == ordinal
         hardware.append(response["backend"])
-    assert not any(
-        name in builds["cpu"]["ldd"].lower()
-        for name in ("python", "cuda", "cugraph", "cudf")
-    )
+    assert not any(Path(path).name.startswith(("libpython", "libcuda", "libcugraph", "libcudf"))
+                   for path in builds["cpu"]["native_dependencies"])
     reports = {}
     expected = {
         "cpu": [
@@ -632,7 +658,7 @@ def audit(
                 if row["topic_id"] != "graph_record_queries"
             }
         ),
-        "formal_problem_count": 70,
+        "formal_problem_count": len(contracts),
         "cpu_runtime_problems": [
             row["id"] for row in builds["cpu"]["catalog"]["problems"]
         ],
@@ -654,8 +680,9 @@ def audit(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu-build", type=Path, required=True)
-    parser.add_argument("--gpu-build", type=Path, required=True)
-    parser.add_argument("--gpu-source-root", type=Path, required=True)
+    parser.add_argument("--cpu-only", action="store_true", help="Audit the CUDA-off build and admitted CPU reports without requiring GPU hardware")
+    parser.add_argument("--gpu-build", type=Path)
+    parser.add_argument("--gpu-source-root", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--report-root", type=Path, default=ROOT / "validation/native_runtime"
@@ -663,6 +690,13 @@ def main():
     parser.add_argument("--staged-app-root", type=Path)
     parser.add_argument("--working-gpu-build", type=Path)
     args = parser.parse_args()
+    if args.cpu_only:
+        result = audit_cpu(args.cpu_build)
+        args.output.write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps({key: result[key] for key in ("scope", "verified_cpu_profiles", "verification_issues")}))
+        return
+    if args.gpu_build is None or args.gpu_source_root is None:
+        parser.error("Supply --gpu-build and --gpu-source-root for a full audit, or --cpu-only")
     result = audit(
         args.cpu_build,
         args.gpu_build,

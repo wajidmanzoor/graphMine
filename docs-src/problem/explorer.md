@@ -44,6 +44,8 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="family/spectral"></span>
 <span id="family/statistics"></span>
 <span id="family/learning"></span>
+<span id="family/structure"></span>
+<span id="family/measures"></span>
 <span id="problem/graph_record_queries"></span>
 <span id="problem/breadth_first_search"></span>
 <span id="problem/single_source_shortest_paths"></span>

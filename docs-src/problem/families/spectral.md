@@ -1,6 +1,6 @@
 # Spectral & topology
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute Laplacian eigenpairs, denoise graph signals, or track topological features through a filtration.
 
@@ -40,7 +40,7 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp` | — | Numerical |
+| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp`, `scipy` (python; optional) | — | Numerical |
 
 **`laplacian-eigenpairs`** — Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.
 
@@ -87,7 +87,7 @@ y is the observed signal; R is the declared graph-difference regularizer.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp` | — | Numerical |
+| [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp`, `cvxpy` (python; optional) | — | Numerical |
 
 **`graph-signal-denoising`** — Minimize half squared signal error plus Laplacian quadratic, weighted total variation, or explicit graph-trend penalty. Native positive-definite solve or accelerated feasible-dual optimization; tolerance bounds objective gap, with a separate L2 solution-error bound. Undirected input, no loops, nonnegative summed parallel weights.
 
@@ -134,7 +134,7 @@ The flag-complex filtration yields birth/death intervals over the declared prime
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp` | — | Exact |
+| [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp`, `gudhi` (python; optional) | — | Exact |
 
 **`persistent-homology`** — Exact sparse boundary reduction of a flag complex over a declared prime field. Vertices start at zero; include cofaces needed to compute deaths in requested dimensions. Undirected input; reject loops, require nonnegative weights, keep minimum parallel filtration. Optional cutoff marks unpaired intervals right-censored.
 

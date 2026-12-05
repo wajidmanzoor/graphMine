@@ -1,6 +1,6 @@
 # Statistics & anomalies
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Is this unusual compared with a baseline or a random graph? Detect graph anomalies under an explicit baseline or assess significance against a declared null-model ensemble.
 
@@ -39,7 +39,7 @@ phi is the declared feature vector and R the reference for normal behavior; a sc
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-anomalies`](../explorer.md#problem/graph_anomaly_detection) | `cpp` | — | Numerical |
+| [`graph-anomalies`](../explorer.md#problem/graph_anomaly_detection) | `cpp`, `scipy` (python; optional) | — | Numerical |
 
 **`graph-anomalies`** — Native structural and numeric features for vertices, original edge instances or supplied induced subgraphs. Population or explicit location/scale reference; weighted standardized L1, L2 or maximum deviation with declared minimum scale. Recompute scores, preserve zero-variance failures and disclose top-k truncation. Numerical deviation scores are not learned ground truth.
 
@@ -86,7 +86,7 @@ This illustrates an upper-tail empirical test; the declared null model, tail, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp` | — | Statistical estimate |
+| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp`, `networkx` (python; optional) | — | Statistical estimate |
 
 **`null-model-significance`** — Uniform G(n,m), or uniform stub pairing conditioned on simplicity and exact degree invariants. Dense fixed-degree graphs use complement sampling. Preserve direction, discard loops and collapse duplicates. Statistics: triangles, directed triangles, k-cliques, density or a supplied-partition modularity. Report every sample, population standard deviation and declared empirical tail; no hidden pseudocount.
 

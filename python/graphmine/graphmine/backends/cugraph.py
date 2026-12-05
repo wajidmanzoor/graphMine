@@ -67,8 +67,6 @@ def prepare(problem: str, args: dict, graph=None) -> dict:
     supported, reason = supports(problem, args)
     if not supported:
         raise UnsupportedProblem(reason)
-    if not installed():
-        raise BackendUnavailable("Install graphmine[gpu] to use the cuGraph backend")
     if graph is not None and problem in {
         "single-source-shortest-paths",
         "many-source-shortest-paths",
@@ -95,6 +93,8 @@ def prepare(problem: str, args: dict, graph=None) -> dict:
             raise UnsupportedProblem(
                 "Integer path costs may exceed exact float64 range; use CPU"
             )
+    if not installed():
+        raise BackendUnavailable("Install graphmine[gpu] to use the cuGraph backend")
     try:
         import cupy
         import nx_cugraph

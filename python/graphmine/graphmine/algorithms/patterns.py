@@ -6,7 +6,6 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -134,6 +133,8 @@ def _predicates(specs, query, *, edge=False):
 
 
 def _multigraph(graph):
+    import networkx as nx
+
     g = (
         nx.MultiDiGraph(backend="networkx")
         if graph.directed
@@ -176,6 +177,8 @@ def _mapping_rows(graph, query, mapping):
     ),
 )
 def subgraph_isomorphism(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     query = Graph(args["query_graph"])
     if graph.directed != query.directed:
         raise GraphMineError("Query and data graph direction must match")
@@ -189,6 +192,8 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
     def bundle_check(data, pattern):
         # VF2 checks multiplicities. Attribute matching additionally requires
         # an injective assignment of each query edge to a distinct data edge.
+        import networkx as nx
+
         candidates = nx.Graph(backend="networkx")
         left = [("query", i) for i in pattern]
         candidates.add_nodes_from(left)
@@ -259,6 +264,8 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
     },
 )
 def motifs(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not args["motifs"]:
         raise GraphMineError("At least one connected motif is required")
     g = simple(graph, directed=True)
@@ -339,6 +346,8 @@ def motifs(graph, args, work, backend="networkx"):
 
 @lru_cache(maxsize=1)
 def _atlas():
+    import networkx as nx
+
     return [
         (i, g)
         for i, g in enumerate(nx.graph_atlas_g())
@@ -351,6 +360,8 @@ def _signature(g):
 
 
 def _orbits(pattern, work):
+    import networkx as nx
+
     union = nx.utils.UnionFind(pattern.nodes)
     for mapping in nx.algorithms.isomorphism.GraphMatcher(
         pattern, pattern
@@ -382,6 +393,8 @@ def _orbits(pattern, work):
     ),
 )
 def graphlets(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     sizes = args["graphlet_sizes"]
     if (
         not sizes

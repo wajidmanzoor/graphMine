@@ -3,7 +3,6 @@ from __future__ import annotations
 from collections import defaultdict
 from fractions import Fraction
 
-import numpy as np
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -13,12 +12,16 @@ from ._events import timestamp
 
 
 def random_generator(seed):
+    import numpy as np
+
     if seed is None:
         seed = int(np.random.SeedSequence().generate_state(2, dtype=np.uint32)[0])
     return np.random.default_rng(seed), seed
 
 
 def probabilities(values):
+    import numpy as np
+
     weights = [Fraction(v) for v in values]
     if any(w < 0 for w in weights):
         raise GraphMineError("Sampling weights must be nonnegative")
@@ -51,6 +54,7 @@ def probabilities(values):
     },
     quality="stochastic",
     library="numpy",
+    backend="numpy",
     references=(
         "https://arxiv.org/abs/1607.00653",
         "https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html",
@@ -150,11 +154,14 @@ def _fanout(value):
     },
     quality="stochastic",
     library="numpy",
+    backend="numpy",
     references=(
         "https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html",
     ),
 )
 def neighborhoods(graph, args, work, backend="networkx"):
+    import numpy as np
+
     fanouts = [_fanout(v) for v in args["fanouts"]]
     overrides = args["edge_type_fanouts"]
     if overrides is not None:

@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
-  "scope": "Native problem profiles and research references, organized by the authoritative topic taxonomy. Compiled backends describe the documentation build; execution also requires compatible inputs, hardware and matching validation evidence.",
-  "native_implementation_sha256": "f990244a3802f074224ce364aab9bd1056faf1bff50f64555dc4b1a798775c2c",
+  "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
+  "native_implementation_sha256": "9bfc609d97d088e677c5a9529ee646784e509ae72e9dbee48505142c188e7689",
   "source_sha256": {
-    "catalog/algo.json": "6d7d2b5de55aac94062f3fa5443658b08ff505aee190a08bc42c24bcd51d500a",
+    "catalog/algo.json": "622a9f8683929a25f6e2331109b4cf4616e7daf6e67a2e385f831233c9af52e1",
     "catalog/artifact_sources.json": "bdb74bcd72a75bf0338e738423ee545244d0d7d985159ed71bf5bbac4462ca76",
-    "catalog/family.json": "60fbef24300d8bf3e7757eb0f676974c1a0dfc959b527a88096ab8a2bd671650",
+    "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "6126e849275f41a3d025074eacffb0a82d798d496f3a66e98445df08b8e01939",
-    "catalog/problems.json": "18d591a6027d4d2d8f7a70a7e56f06aea16deb6707979ade1feb06bfc7ea22ef",
+    "catalog/problems.json": "4206886869cc9411b13bf298c9e133985a6836223548f1e68f6b8a78b7a4a00d",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "812d866285f1676d8e408083ef73723f086544b33c36e22ee53328897e2cddec",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -82,7 +82,7 @@
     "problems/70_graph_condensation/problem.json": "8beddd9a02fd6f3168b6a327e0e4a6ffebe3b258fc7d5bb90f13d31abe36865e"
   },
   "counts": {
-    "families": 14,
+    "families": 16,
     "formal_problems": 70,
     "utility_problems": 1,
     "operations": 82,
@@ -282,6 +282,20 @@
         "node-embedding",
         "knowledge-graph-embedding"
       ]
+    },
+    {
+      "id": "structure",
+      "title": "Structural properties",
+      "description": "What structural class or property does this graph have? Test structural properties and produce certificates such as embeddings, decompositions or cycle bases.",
+      "deciding_question": "What structural class or property does this graph have?",
+      "operations": []
+    },
+    {
+      "id": "measures",
+      "title": "Whole-graph measures",
+      "description": "What does this graph look like overall? Summarize connectivity, distances, mixing, clustering and degree patterns with explicit normalization and disconnected-graph conventions.",
+      "deciding_question": "What does this graph look like overall?",
+      "operations": []
     }
   ],
   "problems": [
@@ -11618,7 +11632,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical_optimum",
+            "parameters": {
+              "num_parts": {
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -11660,18 +11708,96 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "turbo-bc",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original all-source GPU Brandes kernels, float32 accumulation",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "turbo-bc",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/pcdslab/TurboBC",
+          "source_commit": "6e885a207902cfdac4cc375085c5a6ff58977fea",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "backend_dependent",
@@ -11709,7 +11835,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -11771,13 +11927,54 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "hungarian-cuda",
           "device": "gpu",
           "compiled": false,
-          "execution": "isolated original CUDA assignment worker with native exact optimality verification"
+          "execution": "isolated original CUDA assignment worker with native exact optimality verification",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "hungarian-cuda",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "hungarian-cuda",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -11858,7 +12055,49 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "s_t_path",
+                  "cycle_through_vertex",
+                  "cycle_through_edge",
+                  "all_cycles"
+                ]
+              },
+              "max_hops": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -11917,12 +12156,72 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12006,19 +12305,72 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "graphminer",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "graphminer",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/chenxuhao/GraphMiner",
+          "source_commit": "2a76e3f612e40e46a821d603ca11d10fcbc63ddd",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "gamma-butterfly",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gamma-butterfly",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/pkumod/GAMMA",
+          "source_commit": "3e01be68ededb8dcc4fa44bdb069a945a822232c",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12120,7 +12472,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12193,31 +12575,112 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gleiden",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gleiden",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/Beenishgul/Leiden",
+          "source_commit": "6aacd7f8e91dbf8994ef21640355172ad1a67771",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "parallel-louvain",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "parallel-louvain",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering",
+          "source_commit": "29c69d27ba38f16476dcd8a6cb4ee70c68d96c49",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "parallel-leiden",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "parallel-leiden",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering",
+          "source_commit": "29c69d27ba38f16476dcd8a6cb4ee70c68d96c49",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "parallel-leiden-plus",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "parallel-leiden-plus",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering",
+          "source_commit": "29c69d27ba38f16476dcd8a6cb4ee70c68d96c49",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "heuristic",
+            "parameters": {
+              "seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -12256,18 +12719,96 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "ecl-scc",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "ecl-scc",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/burtscher/ECL-SCC",
+          "source_commit": "8e67732687d06f75cdd602f36e1fe54429ba4f99",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/src/backends/expansion/upstream/ecl_scc/LICENSE"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "connectivity_mode": {
+                "choices": [
+                  "weakly_connected"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12311,7 +12852,45 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "direction_mode": {
+                "choices": [
+                  "incoming",
+                  "outgoing",
+                  "both"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12362,7 +12941,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical_optimum",
+            "parameters": {
+              "k": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12422,13 +13035,58 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cds",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cds",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/wajidmanzoor/CDS",
+          "source_commit": "3e704f98cf873336e2cf789570774039c8d6f092",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "clique_order": {
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12483,13 +13141,35 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "edtc",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "edtc",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/WXZ0v0/EDTC",
+          "source_commit": "7da15bf9aded217c8bff9fdc4c7b52a6b1e25947",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "exact",
@@ -12671,7 +13351,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12737,7 +13447,44 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "rapidfuzz",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "rapidfuzz",
+          "license": "MIT",
+          "source": "https://github.com/rapidfuzz/RapidFuzz",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "blocking",
+                  "resolution"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -12829,7 +13576,53 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "heuristic",
+            "parameters": {
+              "dimensions": {
+                "choices": [
+                  2,
+                  3
+                ]
+              },
+              "iterations": {
+                "minimum": 0
+              },
+              "random_seed": {
+                "minimum": 0
+              },
+              "optimal_distance": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "heuristic",
@@ -12931,7 +13724,54 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "igraph",
+          "license": "GPL-2.0-or-later",
+          "source": "https://github.com/igraph/python-igraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "minimum_support_fraction": {
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minimum_edges": {
+                "minimum": 0
+              },
+              "maximum_edges": {
+                "minimum": 0
+              },
+              "minimum_vertices": {
+                "minimum": 0
+              },
+              "maximum_vertices": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -13069,7 +13909,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -13132,7 +14002,48 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "anomaly_target": {
+                "choices": [
+                  "vertex",
+                  "edge",
+                  "subgraph"
+                ]
+              },
+              "top_k": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -13197,7 +14108,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -13329,7 +14270,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -13421,7 +14373,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -13593,7 +14575,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "heuristic",
@@ -13881,7 +14874,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -13948,7 +14952,44 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cvxpy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "cvxpy",
+          "license": "Apache-2.0",
+          "source": "https://github.com/cvxpy/cvxpy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "regularization_strength": {
+                "minimum": 0
+              },
+              "difference_order": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -14002,7 +15043,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14053,13 +15124,54 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gpu4gst",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gpu4gst",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/toziki/GPU4GST-sigmod",
+          "source_commit": "716a19c240c480cb2d23435bbaca55163a48e174",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical_optimum",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14190,7 +15302,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -14238,7 +15361,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical_optimum",
+            "parameters": {
+              "num_parts": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14300,12 +15457,78 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "ego"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14377,13 +15600,79 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "superfuser",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "superfuser",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "https://github.com/ggokturk/infuser",
+          "source_commit": "1506d275671a456e41bbc7bcb294876615353b2d",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "diffusion_model": {
+                "choices": [
+                  "independent_cascade",
+                  "linear_threshold"
+                ]
+              },
+              "seed_set_size": {
+                "minimum": 1
+              },
+              "solution_quality": {
+                "choices": [
+                  "exact"
+                ]
+              },
+              "sample_count": {
+                "choices": [
+                  256
+                ]
+              },
+              "random_seed": {
+                "choices": [
+                  42
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -14439,25 +15728,89 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "graphset",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU count plus optional bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "graphset",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/sth1997/GraphSet",
+          "source_commit": "3bc6e6b9e2e0f61ba799a9c25cab96a9da6b4dc8",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "gamma",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "repaired original GPU count plus optional bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gamma",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/pkumod/GAMMA",
+          "source_commit": "3e01be68ededb8dcc4fa44bdb069a945a822232c",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "kcgpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "repaired original GPU count plus optional bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "kcgpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/ssmoha7/KCGPU",
+          "source_commit": "314ac6d41fbe6582c2a258c2094c67ec1aa47116",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14498,18 +15851,89 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "kcore-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU peeling kernels",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "kcore-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/akhlaqueak/KCoreGPU",
+          "source_commit": "0a2d37634024b4c841727da7c7279aa3c494c22b",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14542,18 +15966,90 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "acctd",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "acctd",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/RapidsAtHKUST/AccTrussDecomposition",
+          "source_commit": "a8faa445ccb45c18383087db488eff9d1836d8d1",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/msp/LICENSE.txt"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -14620,7 +16116,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "k": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -14770,7 +16300,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -14828,7 +16369,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "num_eigenpairs": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -14889,12 +16464,91 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "scoring_measure": {
+                "choices": [
+                  "jaccard"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "scoring_measure": {
+                "choices": [
+                  "common_neighbors",
+                  "jaccard",
+                  "adamic_adar",
+                  "resource_allocation",
+                  "preferential_attachment",
+                  "sorensen",
+                  "overlap",
+                  "cosine"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -14945,12 +16599,86 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted",
+                  "edge_weight"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted",
+                  "edge_weight"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "backend_dependent",
@@ -15025,13 +16753,66 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "ecl-maxflow",
           "device": "gpu",
           "compiled": false,
-          "execution": "isolated original CUDA flow worker with native exact flow and cut certification"
+          "execution": "isolated original CUDA flow worker with native exact flow and cut certification",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "ecl-maxflow",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/burtscher/ECL-MaxFlow",
+          "source_commit": "2aa2b9f1054b7ace6e2dc78f405fc3e9cd719a70",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/src/backends/expansion/upstream/ecl_flow/LICENSE"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "vertex_capacities": {
+                "choices": [
+                  null
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "exact"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15060,13 +16841,35 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "mbe-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "mbe-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/fhxu00/MBE-GPU",
+          "source_commit": "4ef91a0c8fd9f756d5bb086fd11ce3e4bfff9942",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "exact",
@@ -15125,13 +16928,61 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cumbe",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cumbe",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/NTUDDSNLab/cuMBE",
+          "source_commit": "2fff8005b2f74e5683d915f9cd817409f6499bcf",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "left_partition": {
+                "requires_explicit_value": true
+              },
+              "right_partition": {
+                "requires_explicit_value": true
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15174,25 +17025,90 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "rdmce",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU count plus bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "rdmce",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/Pz1996/RDMCE",
+          "source_commit": "59452dcfbcdc8dabf41abef277ef3e240248ee0c",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "mce-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU count plus bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "mce-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/yen-hsiang-chang/mce-gpu",
+          "source_commit": "44ef6e034e39660c77c31eee475455a16af470e1",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "g2-aimd",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU count plus bounded native materialization",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "g2-aimd",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/Pz1996/g2-aimd",
+          "source_commit": "751595c0511acadd662d4f999ebf04ff6cc3483a",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15228,12 +17144,53 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15269,25 +17226,91 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuda-ms",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/pawelld/CUDA-MS",
+          "source_commit": "a0b6b00a1f67b6fe65380b2efcb242cf40889d83",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gpu-maximum-clique",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/owensgroup/GPUMaximumClique",
+          "source_commit": "2365400c7b4a172afdbf60c6c559a49e0567caac",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
         },
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "maximum-clique-on-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/stefanoquer/Maximum-Clique-on-GPU",
+          "source_commit": "62708c588219cc4d176ef55bbce9e5a21ad8c6d2",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15379,7 +17402,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15414,25 +17467,88 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuda-ms",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "cuda-ms",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gpu-maximum-clique",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "gpu-maximum-clique",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "maximum-clique-on-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "maximum-clique-on-gpu",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15475,25 +17591,88 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuda-ms",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "cuda-ms",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gpu-maximum-clique",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "gpu-maximum-clique",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build"
+          "execution": "original GPU witness plus native optimality proof",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "maximum-clique-on-gpu",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "maximum-clique-on-gpu",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15557,25 +17736,88 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "graphminer",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "graphminer",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "graphminer",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "graphset",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "graphset",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "graphset",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "dumato",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "dumato",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "dumato",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15652,7 +17894,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "stochastic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "numpy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "numpy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/numpy/numpy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "stochastic",
+            "parameters": {
+              "random_seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "stochastic",
@@ -15761,7 +18037,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15834,7 +18144,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical_optimum",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -15967,7 +18307,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -16281,7 +18632,18 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "learned_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -16379,7 +18741,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -16461,7 +18853,44 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "statistical_estimate",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "statistical_estimate",
+            "parameters": {
+              "sample_count": {
+                "minimum": 1
+              },
+              "random_seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "statistical_estimate",
@@ -16505,7 +18934,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "k": {
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -16563,12 +19026,72 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -16612,7 +19135,48 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "gudhi",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "gudhi",
+          "license": "MIT AND GPL-3.0-or-later",
+          "source": "https://github.com/GUDHI/gudhi-devel",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_homology_dimension": {
+                "minimum": 0
+              },
+              "max_filtration": {
+                "minimum": 0
+              },
+              "field_prime": {
+                "minimum": 2,
+                "maximum": 46337
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -16734,18 +19298,128 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "kpar",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "kpar",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "kpar",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "historical_source_revision": "v1.0:791987a738faf84d0fcab882b2f74cbb2efd4451ac9888b80e0d120ea6421916"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "numerical"
+                ]
+              },
+              "epsilon": {
+                "choices": [
+                  0.01
+                ]
+              },
+              "random_seed": {
+                "choices": [
+                  42
+                ]
+              },
+              "dangling_policy": {
+                "choices": [
+                  "redistribute_to_seeds",
+                  "self_loop"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "numerical"
+                ]
+              },
+              "epsilon": {
+                "choices": [
+                  0.01
+                ]
+              },
+              "random_seed": {
+                "choices": [
+                  42
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -16798,13 +19472,66 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "cuqc",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuqc",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/Mike12041204/cuQC",
+          "source_commit": "e3785db225f2730898c2b316a4fcc06516b16c06",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE.md"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "gamma": {
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minimum_size": {
+                "minimum": 2
+              },
+              "maximum_size": {
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -16929,7 +19656,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17111,7 +19872,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "python",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "python",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": null,
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17179,12 +19974,57 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "stochastic",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "stochastic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "numpy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "numpy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/numpy/numpy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "stochastic",
+            "parameters": {
+              "random_seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "stochastic",
@@ -17240,7 +20080,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "heuristic",
+            "parameters": {
+              "maximum_volume": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "heuristic",
@@ -17291,7 +20165,44 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "balance_check",
+                  "frustration_minimization"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17383,7 +20294,45 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "query_mode": {
+                "choices": [
+                  "single_pair",
+                  "single_source_all",
+                  "top_k_pairs"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -17469,7 +20418,44 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "igraph",
+          "license": "GPL-2.0-or-later",
+          "source": "https://github.com/igraph/python-igraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "minimum_image_support": {
+                "minimum": 1
+              },
+              "max_pattern_edges": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17512,12 +20498,80 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "cutoff": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "cutoff": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "backend_dependent",
@@ -17566,12 +20620,72 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17623,7 +20737,48 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "approximate",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": null,
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "heuristic",
+            "parameters": {
+              "edge_budget": {
+                "minimum": 0
+              },
+              "epsilon": {
+                "minimum": 0,
+                "maximum": 1
+              },
+              "random_seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "heuristic",
@@ -17679,13 +20834,55 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gmatch",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gmatch",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/SJTU-Liquid/gMatch",
+          "source_commit": "4628e73dbcb564dba367b3f042595e71f98c9046",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "code/LICENSE"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17749,19 +20946,75 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "everest",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "everest",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "everest",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "mayura",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "mayura",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "mayura",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "maximum_duration_seconds": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17822,7 +21075,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17865,7 +21148,41 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "k": {
+                "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17890,7 +21207,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17943,13 +21290,55 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "gdlog",
           "device": "gpu",
           "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks"
+          "execution": "original native CUDA adapter; runtime profile and output checks",
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "gdlog",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/harp-lab/gdlog",
+          "source_commit": "65a6ee960ced8d04bc725ccdfa68f004f8479226",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/src/backends/expansion/upstream/gdlog/LICENSE"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17999,17 +21388,94 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "tot",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "tot",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/yuang-chen/ToT-TPDS25",
+          "source_commit": "5f9cde83a528120e8551b69fdd74425358b476f1",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "wetric",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "wetric",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "https://github.com/jeffreyspaan/wedge-parallel-triangle-counting",
+          "source_commit": "f0c80447dc428ead5f8a41f2f1d9c4c4cbc41c2e",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "count"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -18051,12 +21517,53 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
         },
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "libcugraph",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "libcugraph",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "feasible",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "heuristic",
@@ -18092,7 +21599,43 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "exact"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -18123,7 +21666,37 @@
         {
           "id": "cpp",
           "device": "cpu",
-          "compiled": true
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "graphmine-native",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "GraphMine",
+          "source_commit": null,
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": null,
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",

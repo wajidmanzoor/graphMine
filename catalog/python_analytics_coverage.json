@@ -2,6 +2,7 @@
   "schema_version": "1.0.0",
   "problem_count": 70,
   "cpu_problem_count": 73,
+  "backend_count": 86,
   "cpu_problem_problem_count": 66,
   "workflow_utility_problem_count": 7,
   "problems_with_cpu_profile": 63,
@@ -9,140 +10,11 @@
   "reports": [
     {
       "id": "cpu-native-ingestion",
-      "status": "stale",
-      "tests": 29769,
+      "status": "passed",
+      "tests": 29820,
       "failures": 0,
       "skipped": 0,
-      "changed_sources": [
-        "graphmine/__init__.py",
-        "graphmine/algorithms/alignment.py",
-        "graphmine/algorithms/anomalies.py",
-        "graphmine/algorithms/bipartite.py",
-        "graphmine/algorithms/centrality.py",
-        "graphmine/algorithms/construction.py",
-        "graphmine/algorithms/density.py",
-        "graphmine/algorithms/entity_resolution.py",
-        "graphmine/algorithms/enumeration.py",
-        "graphmine/algorithms/frequent_patterns.py",
-        "graphmine/algorithms/graph_comparison.py",
-        "graphmine/algorithms/hypergraphs.py",
-        "graphmine/algorithms/influence.py",
-        "graphmine/algorithms/layout.py",
-        "graphmine/algorithms/local_community.py",
-        "graphmine/algorithms/null_models.py",
-        "graphmine/algorithms/optimization.py",
-        "graphmine/algorithms/partitioning.py",
-        "graphmine/algorithms/paths.py",
-        "graphmine/algorithms/patterns.py",
-        "graphmine/algorithms/queries.py",
-        "graphmine/algorithms/sampling.py",
-        "graphmine/algorithms/similarity.py",
-        "graphmine/algorithms/sparsification.py",
-        "graphmine/algorithms/spectral.py",
-        "graphmine/algorithms/steiner.py",
-        "graphmine/algorithms/structure.py",
-        "graphmine/algorithms/temporal.py",
-        "graphmine/algorithms/topology.py",
-        "graphmine/algorithms/traversal.py",
-        "graphmine/cli.py",
-        "graphmine/dispatch.py",
-        "graphmine/evidence.py",
-        "graphmine/native/__init__.py",
-        "graphmine/registry.py",
-        "graphmine/worker.py",
-        "graphmine/workflows.py",
-        "tests/test_comparison_data_oracles.py",
-        "tests/test_contracts.py",
-        "tests/test_diffusion_geometry.py",
-        "tests/test_evidence_worker.py",
-        "tests/test_extended_contracts.py",
-        "tests/test_extended_oracles.py",
-        "tests/test_frequent_patterns.py",
-        "tests/test_graph_comparison.py",
-        "tests/test_numerical_construction.py",
-        "tests/test_queries.py",
-        "tests/test_small_graph_oracles.py",
-        "tests/test_temporal_sampling.py",
-        "tests/test_weighted_directed.py",
-        "tests/test_workflows.py",
-        "graphmine/_families.py",
-        "graphmine/native_inputs.py",
-        "graphmine/reference.py",
-        "graphmine/reference_evidence.py",
-        "graphmine/reference_workflows.py",
-        "tests/test_native_evidence.py",
-        "problems/01_maximal_clique_enumeration/problem.json",
-        "problems/02_maximum_clique/problem.json",
-        "problems/03_k_clique_counting_enumeration/problem.json",
-        "problems/04_quasi_clique_mining/problem.json",
-        "problems/05_densest_subgraph/problem.json",
-        "problems/06_densest_k_subgraph/problem.json",
-        "problems/07_k_core_decomposition/problem.json",
-        "problems/08_k_truss_decomposition/problem.json",
-        "problems/09_maximal_biclique_enumeration/problem.json",
-        "problems/10_triangle_counting_listing/problem.json",
-        "problems/11_graph_motif_counting/problem.json",
-        "problems/12_graphlet_counting/problem.json",
-        "problems/13_subgraph_isomorphism/problem.json",
-        "problems/14_frequent_subgraph_mining/problem.json",
-        "problems/15_temporal_motif_mining/problem.json",
-        "problems/16_community_detection/problem.json",
-        "problems/17_overlapping_community_detection/problem.json",
-        "problems/18_centrality_influential_node_mining/problem.json",
-        "problems/19_link_prediction/problem.json",
-        "problems/20_graph_anomaly_detection/problem.json",
-        "problems/21_personalized_pagerank_rwr/problem.json",
-        "problems/22_max_flow_min_cut/problem.json",
-        "problems/23_butterfly_counting_bipartite/problem.json",
-        "problems/24_graph_edit_distance_mcs/problem.json",
-        "problems/25_network_alignment/problem.json",
-        "problems/26_hop_constrained_cycle_path_enumeration/problem.json",
-        "problems/27_group_steiner_tree/problem.json",
-        "problems/28_influence_maximization/problem.json",
-        "problems/29_simrank_vertex_similarity/problem.json",
-        "problems/30_balanced_graph_partitioning/problem.json",
-        "problems/31_bipartite_matching_assignment/problem.json",
-        "problems/32_signed_network_structural_balance/problem.json",
-        "problems/33_transitive_closure_reachability/problem.json",
-        "problems/34_entity_resolution_blocking/problem.json",
-        "problems/35_connected_components/problem.json",
-        "problems/36_graph_layout_force_directed/problem.json",
-        "problems/37_null_model_significance_testing/problem.json",
-        "problems/38_breadth_first_search/problem.json",
-        "problems/39_single_source_shortest_paths/problem.json",
-        "problems/40_many_source_shortest_paths/problem.json",
-        "problems/41_spanning_tree_forest/problem.json",
-        "problems/42_maximal_independent_set/problem.json",
-        "problems/43_vertex_coloring/problem.json",
-        "problems/44_general_graph_weighted_matching/problem.json",
-        "problems/45_topological_sort/problem.json",
-        "problems/46_random_walk_generation/problem.json",
-        "problems/47_neighborhood_sampling/problem.json",
-        "problems/48_induced_subgraph_ego_extraction/problem.json",
-        "problems/49_seeded_local_community_detection/problem.json",
-        "problems/50_node_embedding/problem.json",
-        "problems/51_knowledge_graph_embedding/problem.json",
-        "problems/52_node_classification_regression/problem.json",
-        "problems/53_graph_classification_regression/problem.json",
-        "problems/54_hypergraph_partitioning/problem.json",
-        "problems/55_spectral_graph_sparsification/problem.json",
-        "problems/56_biconnected_components/problem.json",
-        "problems/57_temporal_fastest_paths/problem.json",
-        "problems/58_top_k_critical_paths_dag/problem.json",
-        "problems/59_graph_signal_denoising/problem.json",
-        "problems/60_graph_based_geolocation/problem.json",
-        "problems/61_widest_paths/problem.json",
-        "problems/62_graph_coarsening/problem.json",
-        "problems/63_graph_laplacian_eigenpairs/problem.json",
-        "problems/64_knn_graph_construction/problem.json",
-        "problems/65_hypergraph_node_learning/problem.json",
-        "problems/66_maximum_independent_set/problem.json",
-        "problems/67_persistent_homology/problem.json",
-        "problems/68_single_graph_frequent_subgraph_mining/problem.json",
-        "problems/69_minimum_vertex_cover/problem.json",
-        "problems/70_graph_condensation/problem.json",
-        "python/graphmine/pyproject.toml"
-      ],
+      "changed_sources": [],
       "changed_dependencies": [],
       "test_modules": [
         "tests/test_comparison_data_oracles.py",
@@ -153,348 +25,41 @@
         "tests/test_extended_oracles.py",
         "tests/test_frequent_patterns.py",
         "tests/test_graph_comparison.py",
+        "tests/test_native_evidence.py",
         "tests/test_numerical_construction.py",
         "tests/test_queries.py",
         "tests/test_small_graph_oracles.py",
         "tests/test_temporal_sampling.py",
+        "tests/test_tier_parity.py",
+        "tests/test_unified_catalog.py",
         "tests/test_weighted_directed.py",
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "62df3bd61049ef612551c7a5f52a9897c63f59cbcf8a17d3345176604e82ba47",
+      "report_sha256": "b68385dc6a21838585d5df297e9410c7b349e83b30d78367b8c1481ad5e2ef53",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "272eb085a33e437bb9e96c34926e85859d90508ad43ff7a6853905a0ea1250bf",
+      "metadata_sha256": "585af978b8573672e0d86d74b5798d2f098b12e6d8668faa3007efa517a57f7c",
       "packages": {
         "networkx": "3.7",
-        "numpy": "2.4.6",
+        "numpy": "2.5.5",
         "scipy": "1.18.1",
-        "cvxpy": "1.9.3",
+        "cvxpy": "1.9.4",
         "clarabel": "0.11.1",
         "gudhi": "3.13.0",
         "rapidfuzz": "3.14.6",
         "igraph": "1.0.0",
-        "cugraph-cu12": "26.10.0",
-        "nx-cugraph-cu12": "26.10.0",
-        "cupy-cuda12x": "14.2.0"
+        "cugraph-cu12": null,
+        "nx-cugraph-cu12": null,
+        "cupy-cuda12x": null
       }
     },
     {
       "id": "gpu-0-native-ingestion",
-      "status": "stale",
-      "tests": 1546,
-      "failures": 0,
-      "skipped": 0,
-      "changed_sources": [
-        "graphmine/__init__.py",
-        "graphmine/algorithms/alignment.py",
-        "graphmine/algorithms/anomalies.py",
-        "graphmine/algorithms/bipartite.py",
-        "graphmine/algorithms/centrality.py",
-        "graphmine/algorithms/construction.py",
-        "graphmine/algorithms/density.py",
-        "graphmine/algorithms/entity_resolution.py",
-        "graphmine/algorithms/enumeration.py",
-        "graphmine/algorithms/frequent_patterns.py",
-        "graphmine/algorithms/graph_comparison.py",
-        "graphmine/algorithms/hypergraphs.py",
-        "graphmine/algorithms/influence.py",
-        "graphmine/algorithms/layout.py",
-        "graphmine/algorithms/local_community.py",
-        "graphmine/algorithms/null_models.py",
-        "graphmine/algorithms/optimization.py",
-        "graphmine/algorithms/partitioning.py",
-        "graphmine/algorithms/paths.py",
-        "graphmine/algorithms/patterns.py",
-        "graphmine/algorithms/queries.py",
-        "graphmine/algorithms/sampling.py",
-        "graphmine/algorithms/similarity.py",
-        "graphmine/algorithms/sparsification.py",
-        "graphmine/algorithms/spectral.py",
-        "graphmine/algorithms/steiner.py",
-        "graphmine/algorithms/structure.py",
-        "graphmine/algorithms/temporal.py",
-        "graphmine/algorithms/topology.py",
-        "graphmine/algorithms/traversal.py",
-        "graphmine/cli.py",
-        "graphmine/dispatch.py",
-        "graphmine/evidence.py",
-        "graphmine/native/__init__.py",
-        "graphmine/registry.py",
-        "graphmine/worker.py",
-        "graphmine/workflows.py",
-        "tests/test_comparison_data_oracles.py",
-        "tests/test_contracts.py",
-        "tests/test_diffusion_geometry.py",
-        "tests/test_evidence_worker.py",
-        "tests/test_extended_contracts.py",
-        "tests/test_extended_oracles.py",
-        "tests/test_frequent_patterns.py",
-        "tests/test_graph_comparison.py",
-        "tests/test_numerical_construction.py",
-        "tests/test_queries.py",
-        "tests/test_small_graph_oracles.py",
-        "tests/test_temporal_sampling.py",
-        "tests/test_weighted_directed.py",
-        "tests/test_workflows.py",
-        "graphmine/_families.py",
-        "graphmine/native_inputs.py",
-        "graphmine/reference.py",
-        "graphmine/reference_evidence.py",
-        "graphmine/reference_workflows.py",
-        "tests/test_native_evidence.py",
-        "problems/01_maximal_clique_enumeration/problem.json",
-        "problems/02_maximum_clique/problem.json",
-        "problems/03_k_clique_counting_enumeration/problem.json",
-        "problems/04_quasi_clique_mining/problem.json",
-        "problems/05_densest_subgraph/problem.json",
-        "problems/06_densest_k_subgraph/problem.json",
-        "problems/07_k_core_decomposition/problem.json",
-        "problems/08_k_truss_decomposition/problem.json",
-        "problems/09_maximal_biclique_enumeration/problem.json",
-        "problems/10_triangle_counting_listing/problem.json",
-        "problems/11_graph_motif_counting/problem.json",
-        "problems/12_graphlet_counting/problem.json",
-        "problems/13_subgraph_isomorphism/problem.json",
-        "problems/14_frequent_subgraph_mining/problem.json",
-        "problems/15_temporal_motif_mining/problem.json",
-        "problems/16_community_detection/problem.json",
-        "problems/17_overlapping_community_detection/problem.json",
-        "problems/18_centrality_influential_node_mining/problem.json",
-        "problems/19_link_prediction/problem.json",
-        "problems/20_graph_anomaly_detection/problem.json",
-        "problems/21_personalized_pagerank_rwr/problem.json",
-        "problems/22_max_flow_min_cut/problem.json",
-        "problems/23_butterfly_counting_bipartite/problem.json",
-        "problems/24_graph_edit_distance_mcs/problem.json",
-        "problems/25_network_alignment/problem.json",
-        "problems/26_hop_constrained_cycle_path_enumeration/problem.json",
-        "problems/27_group_steiner_tree/problem.json",
-        "problems/28_influence_maximization/problem.json",
-        "problems/29_simrank_vertex_similarity/problem.json",
-        "problems/30_balanced_graph_partitioning/problem.json",
-        "problems/31_bipartite_matching_assignment/problem.json",
-        "problems/32_signed_network_structural_balance/problem.json",
-        "problems/33_transitive_closure_reachability/problem.json",
-        "problems/34_entity_resolution_blocking/problem.json",
-        "problems/35_connected_components/problem.json",
-        "problems/36_graph_layout_force_directed/problem.json",
-        "problems/37_null_model_significance_testing/problem.json",
-        "problems/38_breadth_first_search/problem.json",
-        "problems/39_single_source_shortest_paths/problem.json",
-        "problems/40_many_source_shortest_paths/problem.json",
-        "problems/41_spanning_tree_forest/problem.json",
-        "problems/42_maximal_independent_set/problem.json",
-        "problems/43_vertex_coloring/problem.json",
-        "problems/44_general_graph_weighted_matching/problem.json",
-        "problems/45_topological_sort/problem.json",
-        "problems/46_random_walk_generation/problem.json",
-        "problems/47_neighborhood_sampling/problem.json",
-        "problems/48_induced_subgraph_ego_extraction/problem.json",
-        "problems/49_seeded_local_community_detection/problem.json",
-        "problems/50_node_embedding/problem.json",
-        "problems/51_knowledge_graph_embedding/problem.json",
-        "problems/52_node_classification_regression/problem.json",
-        "problems/53_graph_classification_regression/problem.json",
-        "problems/54_hypergraph_partitioning/problem.json",
-        "problems/55_spectral_graph_sparsification/problem.json",
-        "problems/56_biconnected_components/problem.json",
-        "problems/57_temporal_fastest_paths/problem.json",
-        "problems/58_top_k_critical_paths_dag/problem.json",
-        "problems/59_graph_signal_denoising/problem.json",
-        "problems/60_graph_based_geolocation/problem.json",
-        "problems/61_widest_paths/problem.json",
-        "problems/62_graph_coarsening/problem.json",
-        "problems/63_graph_laplacian_eigenpairs/problem.json",
-        "problems/64_knn_graph_construction/problem.json",
-        "problems/65_hypergraph_node_learning/problem.json",
-        "problems/66_maximum_independent_set/problem.json",
-        "problems/67_persistent_homology/problem.json",
-        "problems/68_single_graph_frequent_subgraph_mining/problem.json",
-        "problems/69_minimum_vertex_cover/problem.json",
-        "problems/70_graph_condensation/problem.json",
-        "python/graphmine/pyproject.toml"
-      ],
-      "changed_dependencies": [],
-      "test_modules": [
-        "tests/test_small_graph_oracles.py",
-        "tests/test_weighted_directed.py"
-      ],
-      "report": "validation/python_analytics/gpu-0-native-ingestion.xml",
-      "report_sha256": "f7ef8d1292d5d0c29604f7c3e42db185d6af407ff08dc183ad90abbf64983750",
-      "metadata": "validation/python_analytics/gpu-0-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "29c3e2583e530932022f4d077dd08e4f1577d65d3f6028741636c69db0e3b4de",
-      "packages": {
-        "networkx": "3.7",
-        "numpy": "2.4.6",
-        "scipy": "1.18.1",
-        "cvxpy": "1.9.3",
-        "clarabel": "0.11.1",
-        "gudhi": "3.13.0",
-        "rapidfuzz": "3.14.6",
-        "igraph": "1.0.0",
-        "cugraph-cu12": "26.10.0",
-        "nx-cugraph-cu12": "26.10.0",
-        "cupy-cuda12x": "14.2.0"
-      }
+      "status": "missing"
     },
     {
       "id": "gpu-1-native-ingestion",
-      "status": "stale",
-      "tests": 1546,
-      "failures": 0,
-      "skipped": 0,
-      "changed_sources": [
-        "graphmine/__init__.py",
-        "graphmine/algorithms/alignment.py",
-        "graphmine/algorithms/anomalies.py",
-        "graphmine/algorithms/bipartite.py",
-        "graphmine/algorithms/centrality.py",
-        "graphmine/algorithms/construction.py",
-        "graphmine/algorithms/density.py",
-        "graphmine/algorithms/entity_resolution.py",
-        "graphmine/algorithms/enumeration.py",
-        "graphmine/algorithms/frequent_patterns.py",
-        "graphmine/algorithms/graph_comparison.py",
-        "graphmine/algorithms/hypergraphs.py",
-        "graphmine/algorithms/influence.py",
-        "graphmine/algorithms/layout.py",
-        "graphmine/algorithms/local_community.py",
-        "graphmine/algorithms/null_models.py",
-        "graphmine/algorithms/optimization.py",
-        "graphmine/algorithms/partitioning.py",
-        "graphmine/algorithms/paths.py",
-        "graphmine/algorithms/patterns.py",
-        "graphmine/algorithms/queries.py",
-        "graphmine/algorithms/sampling.py",
-        "graphmine/algorithms/similarity.py",
-        "graphmine/algorithms/sparsification.py",
-        "graphmine/algorithms/spectral.py",
-        "graphmine/algorithms/steiner.py",
-        "graphmine/algorithms/structure.py",
-        "graphmine/algorithms/temporal.py",
-        "graphmine/algorithms/topology.py",
-        "graphmine/algorithms/traversal.py",
-        "graphmine/cli.py",
-        "graphmine/dispatch.py",
-        "graphmine/evidence.py",
-        "graphmine/native/__init__.py",
-        "graphmine/registry.py",
-        "graphmine/worker.py",
-        "graphmine/workflows.py",
-        "tests/test_comparison_data_oracles.py",
-        "tests/test_contracts.py",
-        "tests/test_diffusion_geometry.py",
-        "tests/test_evidence_worker.py",
-        "tests/test_extended_contracts.py",
-        "tests/test_extended_oracles.py",
-        "tests/test_frequent_patterns.py",
-        "tests/test_graph_comparison.py",
-        "tests/test_numerical_construction.py",
-        "tests/test_queries.py",
-        "tests/test_small_graph_oracles.py",
-        "tests/test_temporal_sampling.py",
-        "tests/test_weighted_directed.py",
-        "tests/test_workflows.py",
-        "graphmine/_families.py",
-        "graphmine/native_inputs.py",
-        "graphmine/reference.py",
-        "graphmine/reference_evidence.py",
-        "graphmine/reference_workflows.py",
-        "tests/test_native_evidence.py",
-        "problems/01_maximal_clique_enumeration/problem.json",
-        "problems/02_maximum_clique/problem.json",
-        "problems/03_k_clique_counting_enumeration/problem.json",
-        "problems/04_quasi_clique_mining/problem.json",
-        "problems/05_densest_subgraph/problem.json",
-        "problems/06_densest_k_subgraph/problem.json",
-        "problems/07_k_core_decomposition/problem.json",
-        "problems/08_k_truss_decomposition/problem.json",
-        "problems/09_maximal_biclique_enumeration/problem.json",
-        "problems/10_triangle_counting_listing/problem.json",
-        "problems/11_graph_motif_counting/problem.json",
-        "problems/12_graphlet_counting/problem.json",
-        "problems/13_subgraph_isomorphism/problem.json",
-        "problems/14_frequent_subgraph_mining/problem.json",
-        "problems/15_temporal_motif_mining/problem.json",
-        "problems/16_community_detection/problem.json",
-        "problems/17_overlapping_community_detection/problem.json",
-        "problems/18_centrality_influential_node_mining/problem.json",
-        "problems/19_link_prediction/problem.json",
-        "problems/20_graph_anomaly_detection/problem.json",
-        "problems/21_personalized_pagerank_rwr/problem.json",
-        "problems/22_max_flow_min_cut/problem.json",
-        "problems/23_butterfly_counting_bipartite/problem.json",
-        "problems/24_graph_edit_distance_mcs/problem.json",
-        "problems/25_network_alignment/problem.json",
-        "problems/26_hop_constrained_cycle_path_enumeration/problem.json",
-        "problems/27_group_steiner_tree/problem.json",
-        "problems/28_influence_maximization/problem.json",
-        "problems/29_simrank_vertex_similarity/problem.json",
-        "problems/30_balanced_graph_partitioning/problem.json",
-        "problems/31_bipartite_matching_assignment/problem.json",
-        "problems/32_signed_network_structural_balance/problem.json",
-        "problems/33_transitive_closure_reachability/problem.json",
-        "problems/34_entity_resolution_blocking/problem.json",
-        "problems/35_connected_components/problem.json",
-        "problems/36_graph_layout_force_directed/problem.json",
-        "problems/37_null_model_significance_testing/problem.json",
-        "problems/38_breadth_first_search/problem.json",
-        "problems/39_single_source_shortest_paths/problem.json",
-        "problems/40_many_source_shortest_paths/problem.json",
-        "problems/41_spanning_tree_forest/problem.json",
-        "problems/42_maximal_independent_set/problem.json",
-        "problems/43_vertex_coloring/problem.json",
-        "problems/44_general_graph_weighted_matching/problem.json",
-        "problems/45_topological_sort/problem.json",
-        "problems/46_random_walk_generation/problem.json",
-        "problems/47_neighborhood_sampling/problem.json",
-        "problems/48_induced_subgraph_ego_extraction/problem.json",
-        "problems/49_seeded_local_community_detection/problem.json",
-        "problems/50_node_embedding/problem.json",
-        "problems/51_knowledge_graph_embedding/problem.json",
-        "problems/52_node_classification_regression/problem.json",
-        "problems/53_graph_classification_regression/problem.json",
-        "problems/54_hypergraph_partitioning/problem.json",
-        "problems/55_spectral_graph_sparsification/problem.json",
-        "problems/56_biconnected_components/problem.json",
-        "problems/57_temporal_fastest_paths/problem.json",
-        "problems/58_top_k_critical_paths_dag/problem.json",
-        "problems/59_graph_signal_denoising/problem.json",
-        "problems/60_graph_based_geolocation/problem.json",
-        "problems/61_widest_paths/problem.json",
-        "problems/62_graph_coarsening/problem.json",
-        "problems/63_graph_laplacian_eigenpairs/problem.json",
-        "problems/64_knn_graph_construction/problem.json",
-        "problems/65_hypergraph_node_learning/problem.json",
-        "problems/66_maximum_independent_set/problem.json",
-        "problems/67_persistent_homology/problem.json",
-        "problems/68_single_graph_frequent_subgraph_mining/problem.json",
-        "problems/69_minimum_vertex_cover/problem.json",
-        "problems/70_graph_condensation/problem.json",
-        "python/graphmine/pyproject.toml"
-      ],
-      "changed_dependencies": [],
-      "test_modules": [
-        "tests/test_small_graph_oracles.py",
-        "tests/test_weighted_directed.py"
-      ],
-      "report": "validation/python_analytics/gpu-1-native-ingestion.xml",
-      "report_sha256": "e123eed1adb2dc651890b9aed3cc6ae2d2f31a2f90d8df2552dd90bed243515b",
-      "metadata": "validation/python_analytics/gpu-1-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "3b69150cdf23708c7ad069427e24c21a7c04f4ad3cbfb865da061a78c1ebb332",
-      "packages": {
-        "networkx": "3.7",
-        "numpy": "2.4.6",
-        "scipy": "1.18.1",
-        "cvxpy": "1.9.3",
-        "clarabel": "0.11.1",
-        "gudhi": "3.13.0",
-        "rapidfuzz": "3.14.6",
-        "igraph": "1.0.0",
-        "cugraph-cu12": "26.10.0",
-        "nx-cugraph-cu12": "26.10.0",
-        "cupy-cuda12x": "14.2.0"
-      }
+      "status": "missing"
     }
   ],
   "scope": "Executable profiles and the specific independent oracle fixtures recorded in each report. Native backends and outer-folder diagnostics are separate; no universal correctness or full parameter coverage claim.",
@@ -503,7 +68,7 @@
       "topic_id": "maximal_clique_enumeration",
       "name": "Maximal Clique Enumeration",
       "contract": "problems/01_maximal_clique_enumeration/problem.json",
-      "contract_sha256": "3ebee667be936468335f5436d8bfd78f497db294e3bbb1dfcbb3ff6f9974d4af",
+      "contract_sha256": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
       "cpu_problems": [
         "maximal-cliques"
       ],
@@ -515,7 +80,7 @@
       "topic_id": "maximum_clique",
       "name": "Maximum Clique",
       "contract": "problems/02_maximum_clique/problem.json",
-      "contract_sha256": "e0085444b11338985cd849cffc34599a26cdffc8ef3fad0901331ba231b4f30e",
+      "contract_sha256": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
       "cpu_problems": [
         "maximum-clique"
       ],
@@ -527,7 +92,7 @@
       "topic_id": "k_clique_counting_enumeration",
       "name": "k-Clique Counting and Enumeration",
       "contract": "problems/03_k_clique_counting_enumeration/problem.json",
-      "contract_sha256": "2bbbbe37cec7d104da78b1a4d1ca84af3ea52bbce18ac6e77e36abf76a37bb71",
+      "contract_sha256": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
       "cpu_problems": [
         "k-cliques"
       ],
@@ -539,7 +104,7 @@
       "topic_id": "quasi_clique_mining",
       "name": "Quasi-Clique Mining",
       "contract": "problems/04_quasi_clique_mining/problem.json",
-      "contract_sha256": "9ca8782127bdd3a3ecf811394ef2641c1997d28e2df85a02cb254f76939226ee",
+      "contract_sha256": "fd7900a4ce27d83ded5ccbfe66eb15ecdc2f00097c4b458d1b7e7ec237ec4c3c",
       "cpu_problems": [
         "quasi-cliques"
       ],
@@ -551,7 +116,7 @@
       "topic_id": "densest_subgraph",
       "name": "Densest Subgraph",
       "contract": "problems/05_densest_subgraph/problem.json",
-      "contract_sha256": "0a48c9251c4f9214e56893149b469a200c19f56bed180a150331479f87360676",
+      "contract_sha256": "544836d30ee7a12fde979337981d780ff4b0aff6dcbc13663a31c24f1173f4eb",
       "cpu_problems": [
         "densest-subgraph"
       ],
@@ -563,7 +128,7 @@
       "topic_id": "densest_k_subgraph",
       "name": "Densest k-Subgraph",
       "contract": "problems/06_densest_k_subgraph/problem.json",
-      "contract_sha256": "5eed67660115f4109f04e1d9bf318589c332f9dd15fccff3d3562cde3a4efdce",
+      "contract_sha256": "447f1fcffbe9f9818c60506644c0ba6f8ecc8442fd30615d4905ebd9f1319dc0",
       "cpu_problems": [
         "densest-k-subgraph"
       ],
@@ -575,7 +140,7 @@
       "topic_id": "k_core_decomposition",
       "name": "k-Core Decomposition",
       "contract": "problems/07_k_core_decomposition/problem.json",
-      "contract_sha256": "089c2894630b8f6489beeddf9f6c6684dd56336abd228692fa2480f4c90cc8ff",
+      "contract_sha256": "757585dcc3b66406e6084398ea54bcd1633fffd04df60577e7b8b013a3da5ac8",
       "cpu_problems": [
         "k-core"
       ],
@@ -589,7 +154,7 @@
       "topic_id": "k_truss_decomposition",
       "name": "k-Truss Decomposition",
       "contract": "problems/08_k_truss_decomposition/problem.json",
-      "contract_sha256": "14480316042b31743e26027f2a97a23e25a466bdc425b30ece7a8d2e89547823",
+      "contract_sha256": "1f74199e32ca502b07ce09bbca770b51269a74201e2d254412d8e36842911afd",
       "cpu_problems": [
         "k-truss"
       ],
@@ -603,7 +168,7 @@
       "topic_id": "maximal_biclique_enumeration",
       "name": "Maximal Biclique Enumeration",
       "contract": "problems/09_maximal_biclique_enumeration/problem.json",
-      "contract_sha256": "6ef6f712c975fef57cf4887f91f015c7e917b476e303fa0609c0650e4ffcd8b7",
+      "contract_sha256": "65ed65ac12072384c894d4a28839753988fe2350c83190e3fc89b08aeb9bca4b",
       "cpu_problems": [
         "maximal-bicliques"
       ],
@@ -615,7 +180,7 @@
       "topic_id": "triangle_counting_listing",
       "name": "Triangle Counting and Listing",
       "contract": "problems/10_triangle_counting_listing/problem.json",
-      "contract_sha256": "caf8734e535e11868dec46ad50f8b696d99edfec3996c9f4e155ff53bb3950a5",
+      "contract_sha256": "69e6e9cb5fea4e989042b63b479eaf9602bd608a730596eade9704d0729608ab",
       "cpu_problems": [
         "triangle-counting"
       ],
@@ -629,7 +194,7 @@
       "topic_id": "graph_motif_counting",
       "name": "Graph Motif Counting",
       "contract": "problems/11_graph_motif_counting/problem.json",
-      "contract_sha256": "e94cea64a0ed43c0bb224ecee07458be18bfb54ee81b6ae1bd9a45119de2ea4f",
+      "contract_sha256": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
       "cpu_problems": [
         "motif-counting"
       ],
@@ -641,7 +206,7 @@
       "topic_id": "graphlet_counting",
       "name": "Graphlet Counting",
       "contract": "problems/12_graphlet_counting/problem.json",
-      "contract_sha256": "54a78255d00fc4e953694a644b597b4ba5e2bfc8a76537dc38009a4e2952dbcb",
+      "contract_sha256": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
       "cpu_problems": [
         "graphlet-counting"
       ],
@@ -653,7 +218,7 @@
       "topic_id": "subgraph_isomorphism",
       "name": "Subgraph Isomorphism and Pattern Matching",
       "contract": "problems/13_subgraph_isomorphism/problem.json",
-      "contract_sha256": "41d4974c2ca63d089cd15973501e57bb5da98fd931c759ccb0036163a91601da",
+      "contract_sha256": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
       "cpu_problems": [
         "subgraph-isomorphism"
       ],
@@ -665,7 +230,7 @@
       "topic_id": "frequent_subgraph_mining",
       "name": "Frequent Subgraph Mining",
       "contract": "problems/14_frequent_subgraph_mining/problem.json",
-      "contract_sha256": "f305514df1fe8b740198a1a2b2a205d8d1cd1a30133326d895b4e71174dd8158",
+      "contract_sha256": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
       "cpu_problems": [
         "frequent-subgraphs"
       ],
@@ -677,7 +242,7 @@
       "topic_id": "temporal_motif_mining",
       "name": "Temporal Motif Mining",
       "contract": "problems/15_temporal_motif_mining/problem.json",
-      "contract_sha256": "250cb6a3c2e8931f359f57b498192aaf1eb6a4b2bdd3c85ab796b0d60fddaea9",
+      "contract_sha256": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
       "cpu_problems": [
         "temporal-motifs"
       ],
@@ -689,7 +254,7 @@
       "topic_id": "community_detection",
       "name": "Disjoint Community Detection",
       "contract": "problems/16_community_detection/problem.json",
-      "contract_sha256": "d9f62f682566ccc12a4c595dbafce8510dc5d787387e61744f04fc843d4ec458",
+      "contract_sha256": "329732b7444930862004860e913531618832215177c55b174f53efc831d7bd67",
       "cpu_problems": [
         "community-detection"
       ],
@@ -701,7 +266,7 @@
       "topic_id": "overlapping_community_detection",
       "name": "Overlapping Community Detection by k-Clique Percolation",
       "contract": "problems/17_overlapping_community_detection/problem.json",
-      "contract_sha256": "3a74ae933e5d31c1bc9e38347553ebba0d143c00e5a50d28f9f650548bcdc308",
+      "contract_sha256": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
       "cpu_problems": [
         "overlapping-communities"
       ],
@@ -713,7 +278,7 @@
       "topic_id": "centrality_influential_node_mining",
       "name": "Centrality and Influential-Node Mining",
       "contract": "problems/18_centrality_influential_node_mining/problem.json",
-      "contract_sha256": "b15f121e40db91a7f4ef181fa0b36be10850ae40f166d7a6fd53137bafc904fd",
+      "contract_sha256": "a954dee7b0a44a5b189a090279f7cef809c23137ed3e92290ee16c0db31ed235",
       "cpu_problems": [
         "betweenness-centrality",
         "degree-centrality",
@@ -730,7 +295,7 @@
       "topic_id": "link_prediction",
       "name": "Link Prediction",
       "contract": "problems/19_link_prediction/problem.json",
-      "contract_sha256": "81e514fc57958898a51821c16cf2a18e2b386a34a5093b8bdf8a5c209f12ef44",
+      "contract_sha256": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
       "cpu_problems": [
         "link-prediction"
       ],
@@ -744,7 +309,7 @@
       "topic_id": "graph_anomaly_detection",
       "name": "Graph Anomaly Detection",
       "contract": "problems/20_graph_anomaly_detection/problem.json",
-      "contract_sha256": "60116fe9ae7bfabdcf91ed4f6325f6cb70522aa177c9233147ce4010e66370c1",
+      "contract_sha256": "00c19126f14106a749cf90068c335bf7ad35a86d89f55ac27fea879258845e9a",
       "cpu_problems": [
         "graph-anomalies"
       ],
@@ -756,7 +321,7 @@
       "topic_id": "personalized_pagerank_rwr",
       "name": "Personalized PageRank and Random Walk with Restart",
       "contract": "problems/21_personalized_pagerank_rwr/problem.json",
-      "contract_sha256": "aca4f1841a08873c834f7984c4cc099da4a4357319bd9fc5c8470ba204000f38",
+      "contract_sha256": "59317489023917ce6848869e0639f5aaf92840438420715c72896c31e2932109",
       "cpu_problems": [
         "personalized-pagerank"
       ],
@@ -770,7 +335,7 @@
       "topic_id": "max_flow_min_cut",
       "name": "Maximum Flow and Minimum s-t Cut",
       "contract": "problems/22_max_flow_min_cut/problem.json",
-      "contract_sha256": "b080f44838d6eb8bf9cb67401e8c72571f17c98cb0131d980d279acbcde4a39e",
+      "contract_sha256": "021eaca83c9356b451e9fdd6cec954156afb354f94f461349c99f62fd3a7158d",
       "cpu_problems": [
         "max-flow-min-cut"
       ],
@@ -782,7 +347,7 @@
       "topic_id": "butterfly_counting_bipartite",
       "name": "Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs",
       "contract": "problems/23_butterfly_counting_bipartite/problem.json",
-      "contract_sha256": "a0e567ed22f633d79662a32bec71957f941fa5101383ad583cc8cba734b73b85",
+      "contract_sha256": "4a8fb678a028f580a96c0bba7a1426c4593c839eaab760b884d57f697ab27da0",
       "cpu_problems": [
         "butterfly-counting"
       ],
@@ -794,7 +359,7 @@
       "topic_id": "graph_edit_distance_mcs",
       "name": "Graph Edit Distance and Maximum Common Subgraph",
       "contract": "problems/24_graph_edit_distance_mcs/problem.json",
-      "contract_sha256": "f0cbfb9cbd1292105e05fc72975762e8f02ed46741678690038d7fe012765166",
+      "contract_sha256": "6bd2f0b023264b57c9518286e01f4d08c19b76104fc603807273ecfd66fb3f5f",
       "cpu_problems": [
         "graph-edit-distance",
         "maximum-common-subgraph"
@@ -807,7 +372,7 @@
       "topic_id": "network_alignment",
       "name": "Pairwise Network Alignment",
       "contract": "problems/25_network_alignment/problem.json",
-      "contract_sha256": "72014b533429af78608f98cd8bbf067bbfec68c4c855ff4ae8e92228034d27f4",
+      "contract_sha256": "1fd9ef2550cb17468e38eeaa793fd595bed0c495f5ebea17cc59cdd4a488776b",
       "cpu_problems": [
         "network-alignment"
       ],
@@ -819,7 +384,7 @@
       "topic_id": "hop_constrained_cycle_path_enumeration",
       "name": "Hop-Constrained Simple Path and Cycle Enumeration",
       "contract": "problems/26_hop_constrained_cycle_path_enumeration/problem.json",
-      "contract_sha256": "0bc4f7c569edb5f7db7d4a2578a2656ba9f3ed756494a91d32d6f86a0cb6ed9f",
+      "contract_sha256": "e2d1ff5849b3adb7e999a53a5d56e290b1c80581994b7875d1735378d9b7210a",
       "cpu_problems": [
         "bounded-paths-cycles"
       ],
@@ -831,7 +396,7 @@
       "topic_id": "group_steiner_tree",
       "name": "Group Steiner Tree",
       "contract": "problems/27_group_steiner_tree/problem.json",
-      "contract_sha256": "2d1edc70889c685dec30dbbe6aa76d80ff5d1b58c720dd5701efd94e8904d156",
+      "contract_sha256": "99d77a6582c95ec09ab949f51b4737ca1c2aef7c5017727fa61665b49d374c00",
       "cpu_problems": [
         "group-steiner-tree"
       ],
@@ -843,7 +408,7 @@
       "topic_id": "influence_maximization",
       "name": "Influence Maximization under Diffusion Models",
       "contract": "problems/28_influence_maximization/problem.json",
-      "contract_sha256": "15b84f3e7a98c8762c1f2c1af16ed12b8783c4a8238af5b3af552588ff1d8afa",
+      "contract_sha256": "1745215f7d75a65e41d3cf9bd5117a22bc587decd837d70473408f059744eaed",
       "cpu_problems": [
         "influence-maximization"
       ],
@@ -855,7 +420,7 @@
       "topic_id": "simrank_vertex_similarity",
       "name": "SimRank and General Vertex-to-Vertex Structural Similarity",
       "contract": "problems/29_simrank_vertex_similarity/problem.json",
-      "contract_sha256": "974ec9c670fc712b4fd52c5f3ea1ca17e02d2a145ce2d17784048ccf7bccb019",
+      "contract_sha256": "15a3b29f80106be874a17d01cdf5e6707943ef782bed4241561ddbc46d94bd42",
       "cpu_problems": [
         "simrank"
       ],
@@ -867,7 +432,7 @@
       "topic_id": "balanced_graph_partitioning",
       "name": "Balanced k-Way Graph Partitioning",
       "contract": "problems/30_balanced_graph_partitioning/problem.json",
-      "contract_sha256": "5205430707d5ab8553b4bc3aeff2054b5fdedcb3eabf1d236fd40b79ecaedf60",
+      "contract_sha256": "f9799ac229573eccaf45f1299b7f65f1d7983ed1008d44bf31f1a6bbcca5e455",
       "cpu_problems": [
         "balanced-partitioning"
       ],
@@ -879,7 +444,7 @@
       "topic_id": "bipartite_matching_assignment",
       "name": "Bipartite Matching and Linear Assignment",
       "contract": "problems/31_bipartite_matching_assignment/problem.json",
-      "contract_sha256": "acee1da2572f93e766e3f3d288c4239110c763e7a6def8741bc13622a625e126",
+      "contract_sha256": "d515fbe48cbf69957ae696bcdbc12824f0bab089f246dee4ea060f5b61350c72",
       "cpu_problems": [
         "bipartite-matching"
       ],
@@ -891,7 +456,7 @@
       "topic_id": "signed_network_structural_balance",
       "name": "Signed Network Structural Balance and Frustration Minimization",
       "contract": "problems/32_signed_network_structural_balance/problem.json",
-      "contract_sha256": "d03f61921b2becc1d0e43c6f401eb3dc03eb512d4667b04bb71e540ae1498634",
+      "contract_sha256": "482e0f966dcca379d9ee09abde3800c7560c2e23930c4ff55bed11cf95fa2484",
       "cpu_problems": [
         "signed-balance"
       ],
@@ -903,7 +468,7 @@
       "topic_id": "transitive_closure_reachability",
       "name": "Transitive Closure and Reachability Indexing",
       "contract": "problems/33_transitive_closure_reachability/problem.json",
-      "contract_sha256": "22762db844c6b890854fffd5e78e621537077ab862ddfe765095b353f282dd32",
+      "contract_sha256": "3ad2e0a61b09f4ff566b97144aec5b2fe09643281664a0f4bc9aa73b192b262c",
       "cpu_problems": [
         "transitive-closure"
       ],
@@ -915,7 +480,7 @@
       "topic_id": "entity_resolution_blocking",
       "name": "Graph-Based Entity Resolution and Rule-Based Blocking",
       "contract": "problems/34_entity_resolution_blocking/problem.json",
-      "contract_sha256": "1c37153350c47318646d9567889b73260a168b186bf8632210c1dbe1a66df310",
+      "contract_sha256": "03dfecbb16dafe2f4ad02bce964d0c828a03a5e8fe3c2cbb7cfa3d3308753db9",
       "cpu_problems": [
         "entity-resolution"
       ],
@@ -927,7 +492,7 @@
       "topic_id": "connected_components",
       "name": "Connected Components (Weakly and Strongly Connected)",
       "contract": "problems/35_connected_components/problem.json",
-      "contract_sha256": "03b2bec0f72733b31c0c10a36ede7e1f30301fd92b81154acccfe2838a3c14e7",
+      "contract_sha256": "5339cf1568fe8f13851a57bbdcbbe38113a378cae2a03a541fcb970c2b38aaa1",
       "cpu_problems": [
         "connected-components"
       ],
@@ -941,7 +506,7 @@
       "topic_id": "graph_layout_force_directed",
       "name": "Force-Directed Graph Layout",
       "contract": "problems/36_graph_layout_force_directed/problem.json",
-      "contract_sha256": "6d518dc26d0dafcb90469103e4de01511d8202f6e3c3472d90fb6ce228ab54a9",
+      "contract_sha256": "7831bbf967ce9c09ef6bf680b19e663bb2f01d37a2f65957acd9767b9b1d6c87",
       "cpu_problems": [
         "force-directed-layout"
       ],
@@ -953,7 +518,7 @@
       "topic_id": "null_model_significance_testing",
       "name": "Null-Model Significance Testing via Degree-Preserving Graph Randomization",
       "contract": "problems/37_null_model_significance_testing/problem.json",
-      "contract_sha256": "d6692034a4d17d607d9daafe5125c886b36b1adfc0f44d0aac41fc75bd760715",
+      "contract_sha256": "09013c64967f91369db6fe24f370d6a819bb739c52ad2d11413d7514b2499f19",
       "cpu_problems": [
         "null-model-significance"
       ],
@@ -965,7 +530,7 @@
       "topic_id": "breadth_first_search",
       "name": "Breadth-First Search and Unweighted Shortest Paths",
       "contract": "problems/38_breadth_first_search/problem.json",
-      "contract_sha256": "357466ad5741d58e2e38da5c5abf9d7b2b9fafcb6db1e22f46b4d5ef8a7ce638",
+      "contract_sha256": "a69220f4c64b827fdff540c5f8a58a61ce0114467d1027689d1f18e42311646f",
       "cpu_problems": [
         "breadth-first-search"
       ],
@@ -979,7 +544,7 @@
       "topic_id": "single_source_shortest_paths",
       "name": "Weighted Single-Source Shortest Paths",
       "contract": "problems/39_single_source_shortest_paths/problem.json",
-      "contract_sha256": "ac419b6e6c86c81c3a4d9a8ffcf5c6a2a4adfc3d2b2d17d9d6b30bf41b02b9b7",
+      "contract_sha256": "f5122bbaa0032a5740b0b46c24f24fc1223729e8c75e5f1f9b097ff282986ab2",
       "cpu_problems": [
         "single-source-shortest-paths"
       ],
@@ -993,7 +558,7 @@
       "topic_id": "many_source_shortest_paths",
       "name": "Many-Source and All-Pairs Shortest Distances",
       "contract": "problems/40_many_source_shortest_paths/problem.json",
-      "contract_sha256": "f472c462228d62e1cec635ef5efa007ec0c9b81631b6b4a9af472532016efc6d",
+      "contract_sha256": "94f9edfcb2b311b9b4b57bb482a4b426d2e560ba41ca48dfeeac402b58061d75",
       "cpu_problems": [
         "many-source-shortest-paths"
       ],
@@ -1007,7 +572,7 @@
       "topic_id": "spanning_tree_forest",
       "name": "Minimum and Maximum Spanning Trees and Forests",
       "contract": "problems/41_spanning_tree_forest/problem.json",
-      "contract_sha256": "9eb4c97c6eca427a200c9b2494802cd0564899cbf3385f18ba29fabf1620f858",
+      "contract_sha256": "ed35a62b8824f1bcac330d9502dfc809c9f47631631d480454910dd973694092",
       "cpu_problems": [
         "spanning-tree-forest"
       ],
@@ -1021,7 +586,7 @@
       "topic_id": "maximal_independent_set",
       "name": "Maximal Independent Set",
       "contract": "problems/42_maximal_independent_set/problem.json",
-      "contract_sha256": "e9069b5efa72d682bef31ac94129b7537554874f6e538c0053ffadbe1395acb5",
+      "contract_sha256": "1362d407a545918eeff29622261924f6beefbd300c14f311739a9aa4985dbb89",
       "cpu_problems": [
         "maximal-independent-set"
       ],
@@ -1033,7 +598,7 @@
       "topic_id": "vertex_coloring",
       "name": "Vertex Coloring",
       "contract": "problems/43_vertex_coloring/problem.json",
-      "contract_sha256": "55e191a7dfef94ce32fd6dad35ff3f51a97ebd0f5d22976ff688f5652bc967e7",
+      "contract_sha256": "732ba73c15c525ecf11d604de0c6ffd42eaeb754c7b6d030233004d9de43b7ac",
       "cpu_problems": [
         "vertex-coloring"
       ],
@@ -1045,7 +610,7 @@
       "topic_id": "general_graph_weighted_matching",
       "name": "General-Graph Weighted Matching",
       "contract": "problems/44_general_graph_weighted_matching/problem.json",
-      "contract_sha256": "d5dc193ecc3f3388b4753c6d8df13adad2ee1a03ece49b153f49d95ab826e087",
+      "contract_sha256": "733793441a583c706c6e907b6205918a7bc79e6d4593517b8399be12b6e161cc",
       "cpu_problems": [
         "weighted-matching"
       ],
@@ -1057,7 +622,7 @@
       "topic_id": "topological_sort",
       "name": "Topological Sorting and DAG Levels",
       "contract": "problems/45_topological_sort/problem.json",
-      "contract_sha256": "48ee79ddaeb5af92fc412d86cfabed90d5ee83c7825f63c97c607f90e0177337",
+      "contract_sha256": "fc4ddeb6dfff245e8469c4433d059f000a637174e455a8f6b7ed556fa1af8829",
       "cpu_problems": [
         "topological-sort"
       ],
@@ -1069,7 +634,7 @@
       "topic_id": "random_walk_generation",
       "name": "Graph Random-Walk Generation",
       "contract": "problems/46_random_walk_generation/problem.json",
-      "contract_sha256": "7d5e77c7b425951e487ba9481bb7fa61e15a0f0fd74a74c2b55e45995ceb63ba",
+      "contract_sha256": "2906d6051fbf5bb54939b7b1f7ef4dbd8b9cb6f3d336fde5b0c77353d4a48061",
       "cpu_problems": [
         "random-walks"
       ],
@@ -1081,7 +646,7 @@
       "topic_id": "neighborhood_sampling",
       "name": "Neighborhood Sampling",
       "contract": "problems/47_neighborhood_sampling/problem.json",
-      "contract_sha256": "f93340faef9aae4a828974801c00cd95506666af7f550bbc5e4853dccab4d1d9",
+      "contract_sha256": "dc999dc31e3cc657dd86e34718910e4223327a38d9bba1dfac9c45646027cb5f",
       "cpu_problems": [
         "neighborhood-sampling"
       ],
@@ -1093,7 +658,7 @@
       "topic_id": "induced_subgraph_ego_extraction",
       "name": "Induced Subgraph and Ego-Network Extraction",
       "contract": "problems/48_induced_subgraph_ego_extraction/problem.json",
-      "contract_sha256": "218e504472185b1759cc36372cf4511925d5e7dd474839dd649a767a3aefe4e7",
+      "contract_sha256": "430b2228cdcf97603c679dc998907102e48461b0eb67b747de9a5932fc4e3265",
       "cpu_problems": [
         "induced-subgraph"
       ],
@@ -1107,7 +672,7 @@
       "topic_id": "seeded_local_community_detection",
       "name": "Seeded Local Community Detection",
       "contract": "problems/49_seeded_local_community_detection/problem.json",
-      "contract_sha256": "ef5c39accc4d94ccb6b3a329a4caf9fa2124bebcced218f35ed05cdcb7f8a814",
+      "contract_sha256": "158c962054dc83a59b02b065ebf20c9ee49b6a9d72ca7749a1b90c3fca8b8cc8",
       "cpu_problems": [
         "seeded-local-community"
       ],
@@ -1119,7 +684,7 @@
       "topic_id": "node_embedding",
       "name": "Node Embedding",
       "contract": "problems/50_node_embedding/problem.json",
-      "contract_sha256": "f0d2ad56f0f3a1a91cebaa19cdef65f566836a2d916b49bd0caf4e7e28766db0",
+      "contract_sha256": "85ce1e87538d531b931edb760d626bfbb39fd046e304b0ca687312a9c7eafd82",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1129,7 +694,7 @@
       "topic_id": "knowledge_graph_embedding",
       "name": "Knowledge-Graph Embedding",
       "contract": "problems/51_knowledge_graph_embedding/problem.json",
-      "contract_sha256": "5e4a7ef7202e45e8222856b139cc48566987589b1cc71dec18f97f03835f953a",
+      "contract_sha256": "a1ae9084252a22d88ff810a6430e91787c03b7a8235ad1999cb5219871b50825",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1139,7 +704,7 @@
       "topic_id": "node_classification_regression",
       "name": "Node Classification and Regression",
       "contract": "problems/52_node_classification_regression/problem.json",
-      "contract_sha256": "e7f9135284d56aed0e75925ec1742c3edfe2096ac0b846727463cd71f04996ee",
+      "contract_sha256": "24cca68d063f9f91fc0ae9a427a8eff68f557561dece9245c571982a17d79795",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1149,7 +714,7 @@
       "topic_id": "graph_classification_regression",
       "name": "Graph Classification and Regression",
       "contract": "problems/53_graph_classification_regression/problem.json",
-      "contract_sha256": "ac39310866e7aec6134a73ab7ecadadb203921cb62a74e045fb8ed3e706b5ded",
+      "contract_sha256": "798204b807ab6cbf358b15b4ca0a1d1bd9aa8af67f3ec494a3972591e7578642",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1159,7 +724,7 @@
       "topic_id": "hypergraph_partitioning",
       "name": "Balanced Hypergraph Partitioning",
       "contract": "problems/54_hypergraph_partitioning/problem.json",
-      "contract_sha256": "35ab8eadcf14fc8dbe2f2b775763f233cdb2e2c6f8a4a6f556bc1e8f5aedfee9",
+      "contract_sha256": "e72833fff5924e4eff85ebb328fb65a45e0b2746ade898b51cd56124b9315e39",
       "cpu_problems": [
         "hypergraph-partitioning"
       ],
@@ -1171,7 +736,7 @@
       "topic_id": "spectral_graph_sparsification",
       "name": "Spectral Graph Sparsification",
       "contract": "problems/55_spectral_graph_sparsification/problem.json",
-      "contract_sha256": "9385ca9f0b7eb720737f4129741cc8311061433d836f3a126cdeb0ba8923470c",
+      "contract_sha256": "b17f66799153c24e6d862d51f4cfc02c51ab0b3f6b34dc1e328e23639f999f1f",
       "cpu_problems": [
         "spectral-sparsification"
       ],
@@ -1183,7 +748,7 @@
       "topic_id": "biconnected_components",
       "name": "Biconnected Components, Articulation Points and Bridges",
       "contract": "problems/56_biconnected_components/problem.json",
-      "contract_sha256": "ad542dfcccd078938dc2a9c342cceeb505c73b9d0dc515b82a144aad5d851dcb",
+      "contract_sha256": "77c6934bc41b6bba18314de22d1ee2c2fba436d311093db29f1de4a5921793a9",
       "cpu_problems": [
         "biconnected-components"
       ],
@@ -1195,7 +760,7 @@
       "topic_id": "temporal_fastest_paths",
       "name": "Temporal Fastest and Earliest-Arrival Paths",
       "contract": "problems/57_temporal_fastest_paths/problem.json",
-      "contract_sha256": "dba5b70da2ac02d11a9d2ced94df7798e4abba1ab759d23bc51762b51dbfba90",
+      "contract_sha256": "1a17251cea7896fd375b9ca9d3101071cfb1330f4e13e099c9cd8edbd16e0382",
       "cpu_problems": [
         "temporal-paths"
       ],
@@ -1207,7 +772,7 @@
       "topic_id": "top_k_critical_paths_dag",
       "name": "Top-k Critical Paths in DAGs",
       "contract": "problems/58_top_k_critical_paths_dag/problem.json",
-      "contract_sha256": "974202d714e7cbb919d0419122b3b77b781d940fa1034307ab5139ed0547ff61",
+      "contract_sha256": "e4b554dac063adb52bce23523ae7f6ae6f15e8ee2427227cd91e64d4d40215ca",
       "cpu_problems": [
         "top-k-critical-paths"
       ],
@@ -1219,7 +784,7 @@
       "topic_id": "graph_signal_denoising",
       "name": "Graph Signal Denoising and Trend Filtering",
       "contract": "problems/59_graph_signal_denoising/problem.json",
-      "contract_sha256": "3f20bf25630c3fa179038043022970dd9104a561220d024d0d710d605b27f06e",
+      "contract_sha256": "d1964c8a64c50ce28b05eaae8b02013c2e1913d3807d610fc587566ce0643355",
       "cpu_problems": [
         "graph-signal-denoising"
       ],
@@ -1231,7 +796,7 @@
       "topic_id": "graph_based_geolocation",
       "name": "Graph-Based Geolocation",
       "contract": "problems/60_graph_based_geolocation/problem.json",
-      "contract_sha256": "6ac971e1c00a0a46a7142584bf726107bc0be9c5263e21012e8f3bff632b21d3",
+      "contract_sha256": "534ed3c215d7937b4d324246906c78ffe7773567ff993c79f7e161e76bc02110",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1241,7 +806,7 @@
       "topic_id": "widest_paths",
       "name": "Single-Source Widest Paths",
       "contract": "problems/61_widest_paths/problem.json",
-      "contract_sha256": "916cd0ce1125db7112247c9c740b29fe6cd3f77f75b1049a9504aa91752bf579",
+      "contract_sha256": "c98dd403c46fddd965a91033a8b31865d400d44c2ad2a6b96a0c2d04296e813a",
       "cpu_problems": [
         "widest-paths"
       ],
@@ -1253,7 +818,7 @@
       "topic_id": "graph_coarsening",
       "name": "Graph Coarsening and Quotient Construction",
       "contract": "problems/62_graph_coarsening/problem.json",
-      "contract_sha256": "f2ebd919f6a9d0371f9ed5fcbf5ab4386734a7d35128746997b18d67bfe53ae2",
+      "contract_sha256": "fe1ed04fd07fc9060bff2da78b3f39d3d2630565b33b4bb741587a14c68023f0",
       "cpu_problems": [
         "graph-coarsening"
       ],
@@ -1265,7 +830,7 @@
       "topic_id": "graph_laplacian_eigenpairs",
       "name": "Graph Laplacian Eigenpairs",
       "contract": "problems/63_graph_laplacian_eigenpairs/problem.json",
-      "contract_sha256": "55c4ae86e005c90f6417ec20cfa87a8d856d41b480ddec2ff5ec76bce4c49bbe",
+      "contract_sha256": "a7b699dc2dc65010054eb48b3ce2af2fd679415155c461bf4955590a58d646e7",
       "cpu_problems": [
         "laplacian-eigenpairs"
       ],
@@ -1277,7 +842,7 @@
       "topic_id": "knn_graph_construction",
       "name": "k-Nearest-Neighbor Graph Construction",
       "contract": "problems/64_knn_graph_construction/problem.json",
-      "contract_sha256": "2e4739eb370e8d966ac7879151323514a6d442984dec33c22809aa780aa20604",
+      "contract_sha256": "b8cc8ffd050fd811872eb0be6569c30a45bda03a5b15584a3c673e7ab7417c05",
       "cpu_problems": [
         "knn-graph"
       ],
@@ -1289,7 +854,7 @@
       "topic_id": "hypergraph_node_learning",
       "name": "Hypergraph Node Classification and Regression",
       "contract": "problems/65_hypergraph_node_learning/problem.json",
-      "contract_sha256": "20ff44bd82d5147a1b1ccc20acc4b93b50600882188054b7a591d191a69d49b0",
+      "contract_sha256": "993628e16571b076cae5b50f3690b026ed41ce0a7221e81fd6ebff577698b425",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1299,7 +864,7 @@
       "topic_id": "maximum_independent_set",
       "name": "Maximum Independent Set",
       "contract": "problems/66_maximum_independent_set/problem.json",
-      "contract_sha256": "b168fbc2c3cf870108c697c687174f8d523463d8a28c36104d86bfe96fe42f71",
+      "contract_sha256": "3121532e4a883d6c5a2085c86b54acd62f4923797f197b77b269b2b7579dc7ac",
       "cpu_problems": [
         "maximum-independent-set"
       ],
@@ -1311,7 +876,7 @@
       "topic_id": "persistent_homology",
       "name": "Flag-Complex Persistent Homology",
       "contract": "problems/67_persistent_homology/problem.json",
-      "contract_sha256": "ba70d00019e9eda32713141f4d232725755b9b08e8d25d53aa55ede8165eb479",
+      "contract_sha256": "50e2ad823e15eadf042cba33d7ab7f2d725407bb05ff4349032338abe8e6e2b3",
       "cpu_problems": [
         "persistent-homology"
       ],
@@ -1323,7 +888,7 @@
       "topic_id": "single_graph_frequent_subgraph_mining",
       "name": "Frequent Subgraphs in One Labeled Graph",
       "contract": "problems/68_single_graph_frequent_subgraph_mining/problem.json",
-      "contract_sha256": "194b08b459bcaed1180c06df96d936194283429d98c65e7dd3fceb611dd4cd77",
+      "contract_sha256": "7d25a947d219adda1bef7b63b94031266819082fc7b36b0f24b6f6f9ef9ad307",
       "cpu_problems": [
         "single-graph-frequent-subgraphs"
       ],
@@ -1335,7 +900,7 @@
       "topic_id": "minimum_vertex_cover",
       "name": "Minimum Vertex Cover",
       "contract": "problems/69_minimum_vertex_cover/problem.json",
-      "contract_sha256": "a96cff77be7badf4a6b58a5e3fb4f4110f28ca78942d6940bb4b5d9110645cb0",
+      "contract_sha256": "f3ed423c1f0432978b725781405b613aec220e28770c14bc0a12618b34aee7f9",
       "cpu_problems": [
         "minimum-vertex-cover"
       ],
@@ -1347,7 +912,7 @@
       "topic_id": "graph_condensation",
       "name": "Learned Graph Condensation",
       "contract": "problems/70_graph_condensation/problem.json",
-      "contract_sha256": "9dc2e32cd4aaac4c4b2a8c670d85e7dd6067535fbadcd2e4bfbd555de61abdcc",
+      "contract_sha256": "8beddd9a02fd6f3168b6a327e0e4a6ffebe3b258fc7d5bb90f13d31abe36865e",
       "cpu_problems": [],
       "cugraph_problems": [],
       "status": "integration_required",
@@ -1357,6 +922,7 @@
   "problems": [
     {
       "id": "balanced-partitioning",
+      "problem_id": "balanced-partitioning",
       "topic_id": "balanced_graph_partitioning",
       "family": "communities",
       "title": "Split a graph into balanced groups with few crossing edges",
@@ -1430,6 +996,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical_optimum",
       "references": [],
       "input_kind": "graph",
@@ -1443,10 +1010,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a8a2593ceab9303c2f02930afb1299792746b885d93ce9fbf57855759ff8bf5c"
+      "profile_sha256": "c62b79ace553b1d5d65d6557c9e5ca0e5b20881e32295a6e4833a8632574b14a"
     },
     {
       "id": "community-detection",
+      "problem_id": "community-detection",
       "topic_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
@@ -1503,6 +1071,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "heuristic",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.louvain.louvain_communities.html"
@@ -1518,10 +1087,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "5029f86e5a818bfa7d2b20f467171bab84bcd29eb4aaba119650be41b394100c"
+      "profile_sha256": "8984840ae6eaf5e53fdc3d7b33a2b4c04d68f6d6fc2947e4b73d1a69888f0393"
     },
     {
       "id": "hypergraph-partitioning",
+      "problem_id": "hypergraph-partitioning",
       "topic_id": "hypergraph_partitioning",
       "family": "communities",
       "title": "Partition a hypergraph while preserving whole-group connections",
@@ -1555,6 +1125,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical_optimum",
       "references": [],
       "input_kind": "hypergraph",
@@ -1564,10 +1135,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "3a3609195a3b01310fbbeb6a8504395695a525d44dfc2187bd5bad11256cafdf"
+      "profile_sha256": "b1b0a4fa1e35fc070274846437862a4d3a4f8ecb30c76551354ba152396234db"
     },
     {
       "id": "overlapping-communities",
+      "problem_id": "overlapping-communities",
       "topic_id": "overlapping_community_detection",
       "family": "communities",
       "title": "Find overlapping tightly connected groups",
@@ -1597,6 +1169,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1606,10 +1179,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "fcb69777719c3a89fb2e9c906900db2257ab941298c1997b0d31660a8d1492b4"
+      "profile_sha256": "7b729bfc007851afd6baf811e53bbeeca497209067910e0cf3d9f40dbe3f79bb"
     },
     {
       "id": "seeded-local-community",
+      "problem_id": "seeded-local-community",
       "topic_id": "seeded_local_community_detection",
       "family": "communities",
       "title": "Find a community around required seed vertices",
@@ -1648,6 +1222,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "heuristic",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.link_analysis.pagerank_alg.pagerank.html"
@@ -1659,10 +1234,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "dee6ad2565454de7f29cf1948075ae75bb706da815b7348886c8fd795d79097b"
+      "profile_sha256": "1391824c7bd1498c0087cb3f8238f42ffc9b244c52b8d93cea90908abb2ffae8"
     },
     {
       "id": "signed-balance",
+      "problem_id": "signed-balance",
       "topic_id": "signed_network_structural_balance",
       "family": "communities",
       "title": "Check signed-network balance or minimize frustrated connections",
@@ -1702,6 +1278,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1711,16 +1288,18 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "27a8b3183539ce73e0e276ce53648896ea9a603b890bdd8494746bdcf407ee84"
+      "profile_sha256": "af3dfd9c1a6d454f58b38b68d58edf4d98ddbe1dc25e260532fd370f0c1677d1"
     },
     {
       "id": "biconnected-components",
+      "problem_id": "biconnected-components",
       "topic_id": "biconnected_components",
       "family": "connectivity",
       "title": "Find fragile connections and cut vertices",
       "description": "Exact biconnected vertex blocks, bridges and articulation points of an undirected graph.",
       "parameters": {},
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1738,10 +1317,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "d8a8e4aac07b98af163ff10828eac2a78ef9da728b21cd752012844724d9a291"
+      "profile_sha256": "5f04dee653c75d662c858ca39824a3cb61a4ab1cd0c2e629789033558c322daf"
     },
     {
       "id": "connected-components",
+      "problem_id": "connected-components",
       "topic_id": "connected_components",
       "family": "connectivity",
       "title": "Find connected groups",
@@ -1760,6 +1340,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1769,10 +1350,44 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "69d8d38fd2b405f8cd47cc0ef0781885d1b61beafa8e432bc81648a45f276679"
+      "profile_sha256": "81a75e21f58128a345efce011946a167dad4f36f1ec9f09802f0df6df3f1bf41"
+    },
+    {
+      "id": "connected-components",
+      "problem_id": "connected-components",
+      "topic_id": "connected_components",
+      "family": "connectivity",
+      "title": "Find connected groups",
+      "description": "Exact weakly or strongly connected components, including isolated vertices.",
+      "parameters": {
+        "connectivity_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "weakly_connected",
+          "choices": [
+            "weakly_connected",
+            "strongly_connected"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "groups": {
+          "type": "vertex_groups",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "ffaf3f5efb34423c3e887d796e0fcf247bac8bfe473a88ce0a166ba2523af1fa"
     },
     {
       "id": "group-steiner-tree",
+      "problem_id": "group-steiner-tree",
       "topic_id": "group_steiner_tree",
       "family": "connectivity",
       "title": "Connect at least one representative of every required group",
@@ -1804,6 +1419,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical_optimum",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html"
@@ -1819,10 +1435,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "57402ffd6fd866f16c792d74907c192c9f77b1c3be3df36234ee1590c33c9724"
+      "profile_sha256": "a21555bb474816d6393038f314432354251bdf1677f5c78cf9a7438a0b28bcbb"
     },
     {
       "id": "max-flow-min-cut",
+      "problem_id": "max-flow-min-cut",
       "topic_id": "max_flow_min_cut",
       "family": "connectivity",
       "title": "Find capacity and bottlenecks between two places",
@@ -1860,6 +1477,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1873,10 +1491,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "2110986efe029845a4a5be1e50ad7320eb637bab5c64686494663e70bff680b5"
+      "profile_sha256": "3cb958be07d8a385b2e40b60bc9ce02d973220375be15fdce4db08f3714382d4"
     },
     {
       "id": "spanning-tree-forest",
+      "problem_id": "spanning-tree-forest",
       "topic_id": "spanning_tree_forest",
       "family": "connectivity",
       "title": "Connect the network with minimum or maximum total weight",
@@ -1902,6 +1521,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -1915,10 +1535,55 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "12d52b5aa57635f21eb2c2de2e8d44d2c10a03896ba863832422290894fb5e7d"
+      "profile_sha256": "d179f6cee4062300ab33370234b9f4b5c5f8584108f1154c9e6fb39e0045ee91"
+    },
+    {
+      "id": "spanning-tree-forest",
+      "problem_id": "spanning-tree-forest",
+      "topic_id": "spanning_tree_forest",
+      "family": "connectivity",
+      "title": "Connect the network with minimum or maximum total weight",
+      "description": "An exact minimum or maximum spanning forest, retaining isolated vertices.",
+      "parameters": {
+        "objective": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "minimum",
+          "choices": [
+            "minimum",
+            "maximum"
+          ],
+          "nullable": false
+        },
+        "require_connected": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "edges": {
+          "type": "edge_set",
+          "availability": "runtime_checked"
+        },
+        "vertices": {
+          "type": "vertex_set",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "fd2ee556088d8660a3a6a863b00c45fca604b5f601083b70d6fdd255df8394ca"
     },
     {
       "id": "densest-k-subgraph",
+      "problem_id": "densest-k-subgraph",
       "topic_id": "densest_k_subgraph",
       "family": "dense",
       "title": "Find exactly k vertices with the greatest internal edge value",
@@ -1955,6 +1620,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical_optimum",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html"
@@ -1966,10 +1632,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "2f68693fc38a15752ff72bd5ff30833ba1a84120646ea514bc1e06c1c09579dd"
+      "profile_sha256": "66123e4257801d481f4d34e9f09178c824eb889def2398160c01c2c96e8e51fb"
     },
     {
       "id": "densest-subgraph",
+      "problem_id": "densest-subgraph",
       "topic_id": "densest_subgraph",
       "family": "dense",
       "title": "Find the region with the most edges or cliques per vertex",
@@ -2015,6 +1682,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.flow.minimum_cut.html"
@@ -2026,10 +1694,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "063866c27f8910fef825e162b8d5984b51da912e015ea39eac09fc375ecd6c83"
+      "profile_sha256": "8545b01348f3df4a1379744da7b7d10e1e989dbaa42d1119702a9c75fcb6cda1"
     },
     {
       "id": "k-cliques",
+      "problem_id": "k-cliques",
       "topic_id": "k_clique_counting_enumeration",
       "family": "dense",
       "title": "Count or list complete groups of a chosen size",
@@ -2063,6 +1732,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2076,10 +1746,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "9ee146702623593e4dc53bd53fd1093592c8de91d535a1898b4f35c823065ebd"
+      "profile_sha256": "c2219e7c77dd682cd02a0f816796d5fb59fe0ad1b982cfab78305fefc4793393"
     },
     {
       "id": "k-core",
+      "problem_id": "k-core",
       "topic_id": "k_core_decomposition",
       "family": "dense",
       "title": "Find the well-connected core",
@@ -2095,6 +1766,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2108,10 +1780,45 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "6dabeeb49b7a0663a3fedbfbaf54d3a5f46821997a6e86572cd6f660da91b67c"
+      "profile_sha256": "cd99dbd1a9c7a1897909decf38e825d704d3ae654c2939ceb099a95d2a4a84c0"
+    },
+    {
+      "id": "k-core",
+      "problem_id": "k-core",
+      "topic_id": "k_core_decomposition",
+      "family": "dense",
+      "title": "Find the well-connected core",
+      "description": "Exact core numbers and an optional induced k-core.",
+      "parameters": {
+        "requested_k": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": null,
+          "nullable": true
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        },
+        "vertices": {
+          "type": "vertex_set",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "5056e92cb3a432899da0fbfa2632b4eadf9d01a7633f8d1cddb73cf9da3c5dfe"
     },
     {
       "id": "k-truss",
+      "problem_id": "k-truss",
       "topic_id": "k_truss_decomposition",
       "family": "dense",
       "title": "Find connections supported by triangles",
@@ -2127,6 +1834,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2136,10 +1844,41 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "9fd50a33aa3f77b86cc61a669e699c93c3ecf0739f3a6323f7791d55d1a82a9a"
+      "profile_sha256": "9abf1c302feca54b880d292c3224e9b0b10dcf80c63cb66e8d634c3524b313c5"
+    },
+    {
+      "id": "k-truss",
+      "problem_id": "k-truss",
+      "topic_id": "k_truss_decomposition",
+      "family": "dense",
+      "title": "Find connections supported by triangles",
+      "description": "Exact edge truss numbers and an optional k-truss edge set.",
+      "parameters": {
+        "requested_k": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 2,
+          "default": null,
+          "nullable": true
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "edges": {
+          "type": "edge_set",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "e7d4d6a224c9ac172d6579200e3b107954ad4f36a9d2c9be9e286bf6977955ae"
     },
     {
       "id": "maximal-bicliques",
+      "problem_id": "maximal-bicliques",
       "topic_id": "maximal_biclique_enumeration",
       "family": "dense",
       "title": "Find maximal completely connected groups across two sides",
@@ -2183,6 +1922,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2192,10 +1932,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a744e49ed21da13f9e6aa288c05b93e415448ef2a00ab585eae1c3ead039eb57"
+      "profile_sha256": "88c8f3085a52209813546d2adf10b4340e714505acb239281396299e6ba51993"
     },
     {
       "id": "maximal-cliques",
+      "problem_id": "maximal-cliques",
       "topic_id": "maximal_clique_enumeration",
       "family": "dense",
       "title": "Find complete groups that cannot be extended",
@@ -2219,6 +1960,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2228,10 +1970,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a46627ac56d7a0a1b170a64e2583587ab93c169b117d50bcc78d3c3cc88b2d4c"
+      "profile_sha256": "f3e51bd0ed3d24d0fea75df9213db35b1ebde01bdb0184925f6826a64f78c21c"
     },
     {
       "id": "maximum-clique",
+      "problem_id": "maximum-clique",
       "topic_id": "maximum_clique",
       "family": "dense",
       "title": "Find the largest fully connected group",
@@ -2246,6 +1989,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2259,10 +2003,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "417a3dd7e9c96b1599357324b246aa0a58d219575f9e40880567330a71af3fee"
+      "profile_sha256": "b306399c91bf2cd390cbcad41b331ba5835e3a562c953674c117d2a40772c6f3"
     },
     {
       "id": "quasi-cliques",
+      "problem_id": "quasi-cliques",
       "topic_id": "quasi_clique_mining",
       "family": "dense",
       "title": "Find groups meeting a minimum internal-degree fraction",
@@ -2300,6 +2045,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2309,10 +2055,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "d1024e9c28729180e2b168e007a055b1c216fb35964bcd50de6c335fc2dc34ee"
+      "profile_sha256": "db32148c3aa455cbaf83dce555d8007d4c2f651e5c81762300faece3deb6c708"
     },
     {
       "id": "betweenness-centrality",
+      "problem_id": "betweenness-centrality",
       "topic_id": "centrality_influential_node_mining",
       "family": "importance",
       "title": "Find bridges between people or places",
@@ -2338,6 +2085,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "numerical",
       "references": [],
       "input_kind": "graph",
@@ -2347,10 +2095,51 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "1a95bcd008c62b372302a3a5e82675303266c5ce4a739a4ce81c9bcc37647cc9"
+      "profile_sha256": "1282f1fd3209a7a2f5e799a87c303a40b12661ad6d1d7e94ef458b539a26079f"
+    },
+    {
+      "id": "betweenness-centrality",
+      "problem_id": "betweenness-centrality",
+      "topic_id": "centrality_influential_node_mining",
+      "family": "importance",
+      "title": "Find bridges between people or places",
+      "description": "All-source betweenness centrality; optional weights are positive path lengths.",
+      "parameters": {
+        "normalized": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "numerical",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "a3f825cfe87d5944c59386172441c7dcf45cd783286f74942635c06d4271dc4d"
     },
     {
       "id": "degree-centrality",
+      "problem_id": "degree-centrality",
       "topic_id": "centrality_influential_node_mining",
       "family": "importance",
       "title": "Rank the number of connections",
@@ -2377,6 +2166,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2386,10 +2176,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "c84c0eb5501defda2befe6f7dbd46eeb7b02dc020f3d1fd0ad860bc98abb94ff"
+      "profile_sha256": "0bae21d7e9230ea0071c5be395fac548c9fcaf01d7d6a95f533810dc51952ac6"
     },
     {
       "id": "influence-maximization",
+      "problem_id": "influence-maximization",
       "topic_id": "influence_maximization",
       "family": "importance",
       "title": "Choose starting points that maximize expected diffusion",
@@ -2421,6 +2212,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://www.cs.cornell.edu/home/kleinber/kdd03-inf.pdf"
@@ -2436,10 +2228,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "8509586cd25af5d949dc6b44229ed6677b196a297edff763949d84cc934effde"
+      "profile_sha256": "ea809dee40568cdc5f974cec5b999d3a24224119cb2f5414f943dfa40f6a62a8"
     },
     {
       "id": "pagerank",
+      "problem_id": "pagerank",
       "topic_id": "centrality_influential_node_mining",
       "family": "importance",
       "title": "Rank overall influence",
@@ -2483,6 +2276,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "numerical",
       "references": [],
       "input_kind": "graph",
@@ -2492,10 +2286,69 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "c3f6c43c4309f4e07b2de087545a2ea6efb80edf94b90837a5beaa82b436e46f"
+      "profile_sha256": "5c70aabdad2a4fdad0f03532e7e4216bcbf1a7030ef7d291f409be530b782e27"
+    },
+    {
+      "id": "pagerank",
+      "problem_id": "pagerank",
+      "topic_id": "centrality_influential_node_mining",
+      "family": "importance",
+      "title": "Rank overall influence",
+      "description": "Converged global PageRank with a checked fixed-point residual.",
+      "parameters": {
+        "alpha": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.85,
+          "nullable": false
+        },
+        "tolerance": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": 1e-09,
+          "nullable": false
+        },
+        "max_iterations": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": 1000,
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "numerical",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "488c3d15f6970da6e8511e2d4e93572eb39afb738a9679cbc619a4b2276a62c1"
     },
     {
       "id": "personalized-pagerank",
+      "problem_id": "personalized-pagerank",
       "topic_id": "personalized_pagerank_rwr",
       "family": "importance",
       "title": "Rank connections around selected starting points",
@@ -2584,6 +2437,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "numerical",
       "references": [],
       "input_kind": "graph",
@@ -2593,10 +2447,114 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "215fdc659f13af1beb0a9b9d3143d09bb9d07e913726c251011aa8a3f3b0255a"
+      "profile_sha256": "49a24db9dcba3dffaf21024753591a10e581fc54e1e4d9ecf0d05adbea7255d5"
+    },
+    {
+      "id": "personalized-pagerank",
+      "problem_id": "personalized-pagerank",
+      "topic_id": "personalized_pagerank_rwr",
+      "family": "importance",
+      "title": "Rank connections around selected starting points",
+      "description": "Converged personalized PageRank with explicit direction, dangling-node behavior and residual checks.",
+      "parameters": {
+        "seed_vertices": {
+          "kind": "array",
+          "required": true,
+          "description": "",
+          "nullable": false
+        },
+        "restart_probability": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.15,
+          "nullable": false
+        },
+        "direction_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "outgoing",
+          "choices": [
+            "outgoing",
+            "incoming",
+            "undirected_projection"
+          ],
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        },
+        "dangling_policy": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "redistribute_to_seeds",
+          "choices": [
+            "redistribute_to_seeds",
+            "redistribute_uniformly",
+            "self_loop"
+          ],
+          "nullable": false
+        },
+        "convergence_tolerance": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": 1e-09,
+          "nullable": false
+        },
+        "max_iterations": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": 1000,
+          "nullable": false
+        },
+        "exclude_seeds_from_output": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        },
+        "top_k": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": null,
+          "nullable": true
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "numerical",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "991521f74555e64d4f4a9c54b50a3d6f9f8e8765a173e3521fc90ab04e144029"
     },
     {
       "id": "butterfly-counting",
+      "problem_id": "butterfly-counting",
       "topic_id": "butterfly_counting_bipartite",
       "family": "motifs",
       "title": "Count four-way connections between two sides",
@@ -2655,6 +2613,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2676,10 +2635,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "fe7555627bf065b8acd7c65d96bc897f36a24bd7e8f99e9521d1f66113552e71"
+      "profile_sha256": "25f6596ef6ce73c747f7dc2b9cc475a93cda022f486662c0ebea007d9cdf3293"
     },
     {
       "id": "graphlet-counting",
+      "problem_id": "graphlet-counting",
       "topic_id": "graphlet_counting",
       "family": "motifs",
       "title": "Count connected induced graph shapes and vertex roles",
@@ -2715,6 +2675,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/generated/networkx.generators.atlas.graph_atlas_g.html"
@@ -2730,10 +2691,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "c83f65ef1f1498bd8f2812540ce942c7c50a67d3ec52f2b559b6640e21957a47"
+      "profile_sha256": "b8da91e8c61c392093f452182c45dc7b9bd24aa451293f8d0a32caaf3af05303"
     },
     {
       "id": "motif-counting",
+      "problem_id": "motif-counting",
       "topic_id": "graph_motif_counting",
       "family": "motifs",
       "title": "Count occurrences of supplied graph motifs",
@@ -2780,6 +2742,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2793,10 +2756,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "55e0c51dbe6b1c9ef97704cce95ef068f3b998bdd1a61d7ac35e0fe51be35031"
+      "profile_sha256": "58142e35e17c391d7ae80abaf2f864374e2d3dcc12ffd7d2c68f620db7f4360d"
     },
     {
       "id": "temporal-motifs",
+      "problem_id": "temporal-motifs",
       "topic_id": "temporal_motif_mining",
       "family": "motifs",
       "title": "Count ordered temporal edge patterns",
@@ -2846,6 +2810,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/isomorphism.vf2.html"
@@ -2857,10 +2822,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "5d1f8051374110a75619ec3ab8815149417fa093410143a0402b9dcc74303888"
+      "profile_sha256": "c7bb1edf964092de8278461be50acf8b53b048eb8893c177388294b24eaa153e"
     },
     {
       "id": "triangle-counting",
+      "problem_id": "triangle-counting",
       "topic_id": "triangle_counting_listing",
       "family": "motifs",
       "title": "Count three-way connections",
@@ -2897,6 +2863,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -2910,10 +2877,66 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "768c05b47d42bb18f9fe9d5e219f2e3f96fec403ad5c38cfecb877c0771f8217"
+      "profile_sha256": "6f84c215feac6bb1a1392b429f03e0b684107b89b27ac628b016b4df64befad3"
+    },
+    {
+      "id": "triangle-counting",
+      "problem_id": "triangle-counting",
+      "topic_id": "triangle_counting_listing",
+      "family": "motifs",
+      "title": "Count three-way connections",
+      "description": "Exact triangle count and optional per-vertex, per-edge and instance outputs.",
+      "parameters": {
+        "list_instances": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        },
+        "include_per_vertex_counts": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        },
+        "include_per_edge_counts": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        },
+        "result_limit": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": null,
+          "nullable": true
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "count": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        },
+        "groups": {
+          "type": "vertex_groups",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "12d2d99bd131887ff809a3263ececaae333fca2c6b0d3e92c52acf4b2ea61dfd"
     },
     {
       "id": "bounded-paths-cycles",
+      "problem_id": "bounded-paths-cycles",
       "topic_id": "hop_constrained_cycle_path_enumeration",
       "family": "paths",
       "title": "Enumerate bounded simple paths or cycles",
@@ -2987,6 +3010,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.simple_paths.all_simple_edge_paths.html",
@@ -2999,10 +3023,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "545e6e84b6e4f1c43c9d3d9b170bba80142e1cbaa6736bbef34c805a803b49af"
+      "profile_sha256": "36cebb23f73c56800ca8b029f5a72c45efd885ed46244f8149e909a03bd93bd4"
     },
     {
       "id": "breadth-first-search",
+      "problem_id": "breadth-first-search",
       "topic_id": "breadth_first_search",
       "family": "paths",
       "title": "Connections within a number of steps",
@@ -3042,6 +3067,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3055,10 +3081,69 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "15e0ee5a18b150c60e4934f3447ccb42488724d2ccbd0bad090a4d848275c7f5"
+      "profile_sha256": "9d267ab0b75ae8425a3efa8f759d7de8cd6eddcf55e608ae84485e5054f8a0b8"
+    },
+    {
+      "id": "breadth-first-search",
+      "problem_id": "breadth-first-search",
+      "topic_id": "breadth_first_search",
+      "family": "paths",
+      "title": "Connections within a number of steps",
+      "description": "Exact unweighted distances from independent sources or the nearest supplied source.",
+      "parameters": {
+        "sources": {
+          "kind": "array",
+          "required": true,
+          "description": "",
+          "nullable": false
+        },
+        "source_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "independent",
+          "choices": [
+            "independent",
+            "nearest_source"
+          ],
+          "nullable": false
+        },
+        "depth_limit": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": null,
+          "nullable": true
+        },
+        "return_predecessors": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "vertices": {
+          "type": "vertex_set",
+          "availability": "runtime_checked"
+        },
+        "distances": {
+          "type": "table",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "404a31be8b9bac27daf356fbd55da3686acd60d1eb7b757d17d88e323adc76a2"
     },
     {
       "id": "many-source-shortest-paths",
+      "problem_id": "many-source-shortest-paths",
       "topic_id": "many_source_shortest_paths",
       "family": "paths",
       "title": "Shortest routes between selected places",
@@ -3091,6 +3176,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3100,10 +3186,58 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a93b77bbac6824f55024b62eed6886daabb711b8f52f3d70457318defe8364c8"
+      "profile_sha256": "0c57b62b241d8ce6835ffb1a1b7e0f35948a4e5b5a2f17d379375ea3fc449e31"
+    },
+    {
+      "id": "many-source-shortest-paths",
+      "problem_id": "many-source-shortest-paths",
+      "topic_id": "many_source_shortest_paths",
+      "family": "paths",
+      "title": "Shortest routes between selected places",
+      "description": "Exact pairwise distances; absent routes are returned as null.",
+      "parameters": {
+        "origins": {
+          "kind": "array",
+          "required": false,
+          "description": "",
+          "default": null,
+          "nullable": true
+        },
+        "destinations": {
+          "kind": "array",
+          "required": false,
+          "description": "",
+          "default": null,
+          "nullable": true
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "edge_weight",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "distances": {
+          "type": "table",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "1868185efba1351a70102f4e0343ce771253ed11d9b5b285edc8973c01174628"
     },
     {
       "id": "single-source-shortest-paths",
+      "problem_id": "single-source-shortest-paths",
       "topic_id": "single_source_shortest_paths",
       "family": "paths",
       "title": "Shortest routes from one starting point",
@@ -3132,6 +3266,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3141,10 +3276,54 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "927c55d9646ec01443486c2058738cc0228801c2dd5e44f6efdd3bae5f87b91b"
+      "profile_sha256": "eece38ae7fc905d995c8736e5ff1359c314b95914457867ea04d838bc1de319c"
+    },
+    {
+      "id": "single-source-shortest-paths",
+      "problem_id": "single-source-shortest-paths",
+      "topic_id": "single_source_shortest_paths",
+      "family": "paths",
+      "title": "Shortest routes from one starting point",
+      "description": "Exact shortest distances and predecessors with nonnegative edge lengths.",
+      "parameters": {
+        "source": {
+          "kind": "vertex_id",
+          "required": true,
+          "description": "",
+          "nullable": false
+        },
+        "cutoff": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": null,
+          "nullable": true
+        },
+        "return_predecessors": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "distances": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "e969c002d35c7f3f96c6bce3a31b9596350ee6eeff3b70e8c0b052f2c95e724b"
     },
     {
       "id": "temporal-paths",
+      "problem_id": "temporal-paths",
       "topic_id": "temporal_fastest_paths",
       "family": "paths",
       "title": "Find earliest arrivals or fastest journeys through timed events",
@@ -3189,6 +3368,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3198,10 +3378,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "dc4bfe81d977c717afa6147217087564a1ac906b62751c3386f8cf81abca61b9"
+      "profile_sha256": "6b3c32891fdc61f9c1fbe18db23cbe92799b65ba014d2e24ef35a22369afb915"
     },
     {
       "id": "top-k-critical-paths",
+      "problem_id": "top-k-critical-paths",
       "topic_id": "top_k_critical_paths_dag",
       "family": "paths",
       "title": "Find the k highest-cost paths through a DAG",
@@ -3230,6 +3411,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3239,16 +3421,18 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "188d935fcf114e0b7402aea944a871071a1ef7a58df8c34dc11afd8bc301cce7"
+      "profile_sha256": "4cbb8b04e365b022eb339e19d163d595cf2474bbd418fc43225b6ffb2ffab8f8"
     },
     {
       "id": "topological-sort",
+      "problem_id": "topological-sort",
       "topic_id": "topological_sort",
       "family": "paths",
       "title": "Order tasks by their dependencies",
       "description": "A topological vertex order for a directed acyclic graph; cycles are rejected.",
       "parameters": {},
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3258,10 +3442,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "55b79c9a62d776671397e0fd3ddf2e97ed72169df02965457e68ff43a4d3b5df"
+      "profile_sha256": "3243f122c85f8d4a1fa03e1c1c95da6156f53fc6dbf32dd26d030d8b010d7c14"
     },
     {
       "id": "transitive-closure",
+      "problem_id": "transitive-closure",
       "topic_id": "transitive_closure_reachability",
       "family": "paths",
       "title": "Find which places can reach each other",
@@ -3295,6 +3480,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3304,10 +3490,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "802a4aa4c2a9c254ec3343de2c6de465e2911513c281f910ebe933aff32216b5"
+      "profile_sha256": "de9f6345da19074ba3ce943d11bdee8ed07d48aa09558bc4e53dfb22e1c9c598"
     },
     {
       "id": "widest-paths",
+      "problem_id": "widest-paths",
       "topic_id": "widest_paths",
       "family": "paths",
       "title": "Find the greatest bottleneck capacity from a source",
@@ -3321,6 +3508,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3330,10 +3518,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "9dc7beae5fdf8935d673407b322c7a986120478fc3abf71d83539210ff4c20bd"
+      "profile_sha256": "316b09def0d3f74e5e492b51db960477633ef0a9efec84ad24ee67bcc441bf6d"
     },
     {
       "id": "frequent-subgraphs",
+      "problem_id": "frequent-subgraphs",
       "topic_id": "frequent_subgraph_mining",
       "family": "patterns",
       "title": "Frequent patterns across graphs",
@@ -3429,6 +3618,7 @@
         }
       },
       "library": "igraph",
+      "backend_id": "igraph",
       "quality": "exact",
       "references": [
         "https://python.igraph.org/en/main/api/igraph.GraphBase.html#canonical_permutation",
@@ -3445,10 +3635,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "b5d7cebfa600a2a376ec9dd2620b6e20e27a0b4943074731dbf508c4fe90e03d"
+      "profile_sha256": "13ec9dee3b09246aad2dc5e9bf7189eae69213e235e1db0d2c4c75957993c6a3"
     },
     {
       "id": "single-graph-frequent-subgraphs",
+      "problem_id": "single-graph-frequent-subgraphs",
       "topic_id": "single_graph_frequent_subgraph_mining",
       "family": "patterns",
       "title": "Frequent labeled patterns within one graph",
@@ -3521,6 +3712,7 @@
         }
       },
       "library": "igraph",
+      "backend_id": "igraph",
       "quality": "exact",
       "references": [
         "https://python.igraph.org/en/main/api/igraph.GraphBase.html#canonical_permutation",
@@ -3537,10 +3729,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "1004284b7721a4b298a55931b20f6a8d940bd37d9615db2a8c7fe14feecfbd61"
+      "profile_sha256": "745801d20c8be255c7a0d3cbf04b152f515c87f6de45326d162b92152da6213d"
     },
     {
       "id": "subgraph-isomorphism",
+      "problem_id": "subgraph-isomorphism",
       "topic_id": "subgraph_isomorphism",
       "family": "patterns",
       "title": "Find every match for a supplied graph pattern",
@@ -3583,6 +3776,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/isomorphism.vf2.html"
@@ -3594,10 +3788,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "2bb08f2661262b69a592336d4b0aab5b023101e7a4ea08b8960736e6f7863b26"
+      "profile_sha256": "9c764f6b00f4ecab230ac112f4ce193fcbced194bf4ba445978cf422b5fe7b42"
     },
     {
       "id": "entity-resolution",
+      "problem_id": "entity-resolution",
       "topic_id": "entity_resolution_blocking",
       "family": "preparation",
       "title": "Generate candidate record pairs and resolve entities using declared rules",
@@ -3650,6 +3845,7 @@
         }
       },
       "library": "rapidfuzz",
+      "backend_id": "rapidfuzz",
       "quality": "exact",
       "references": [
         "https://rapidfuzz.github.io/RapidFuzz/Usage/distance/Levenshtein.html",
@@ -3666,10 +3862,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "cd8cc1351e32e55a2dc226351b58d48d28b290628ea424eb8cc5144f9ca3052e"
+      "profile_sha256": "4ef1ea3c37c2c8a419185a97cf11b11eb35fd258fb2149d17f25abea0e4c4643"
     },
     {
       "id": "force-directed-layout",
+      "problem_id": "force-directed-layout",
       "topic_id": "graph_layout_force_directed",
       "family": "preparation",
       "title": "Compute a force-directed drawing of the network",
@@ -3759,6 +3956,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "heuristic",
       "references": [
         "https://networkx.org/documentation/stable/reference/generated/networkx.drawing.layout.spring_layout.html"
@@ -3770,10 +3968,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "70b967dd4aff3329641f6109544bb8a3420e228d04d5a975a2714042255a0fa4"
+      "profile_sha256": "179003c228a4ccda75c1bb859cb3ce94392455884345133ab39e0cb344e49db6"
     },
     {
       "id": "graph-coarsening",
+      "problem_id": "graph-coarsening",
       "topic_id": "graph_coarsening",
       "family": "preparation",
       "title": "Group vertices and build their weighted quotient graph",
@@ -3820,6 +4019,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3833,10 +4033,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "01a8a46c9d326c2316d8c562259c3cedd6c7a3811f63b3c61c983a5ed12544ed"
+      "profile_sha256": "8f661500729cb5194881ec4d7397268a65ccd6799b09011d2b5bd3aa889e300d"
     },
     {
       "id": "induced-subgraph",
+      "problem_id": "induced-subgraph",
       "topic_id": "induced_subgraph_ego_extraction",
       "family": "preparation",
       "title": "Explore a selected group or neighborhood",
@@ -3881,6 +4082,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -3894,10 +4096,74 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "e4c2370a45b32c839362609ff0131ebbc6208b1ebba7287506b118545b99ad89"
+      "profile_sha256": "ed1df7694f6e4ebab4654896b71338a287b4aed0783135e9ce4d950ec749896a"
+    },
+    {
+      "id": "induced-subgraph",
+      "problem_id": "induced-subgraph",
+      "topic_id": "induced_subgraph_ego_extraction",
+      "family": "preparation",
+      "title": "Explore a selected group or neighborhood",
+      "description": "An induced graph on explicit vertices or a bounded-hop neighborhood, with original IDs and attributes.",
+      "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "induced",
+          "choices": [
+            "induced",
+            "ego"
+          ],
+          "nullable": false
+        },
+        "vertices_or_seeds": {
+          "kind": "array",
+          "required": true,
+          "description": "",
+          "nullable": false
+        },
+        "radius": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": 1,
+          "nullable": false
+        },
+        "direction_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "outgoing",
+          "choices": [
+            "outgoing",
+            "incoming",
+            "undirected_projection"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "graph": {
+          "type": "graph",
+          "availability": "runtime_checked"
+        },
+        "vertices": {
+          "type": "vertex_set",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "4e2a4a22587e3ea973ccb941528f8d23d0a88d53c51be4132dfb40e9c9dfba27"
     },
     {
       "id": "knn-graph",
+      "problem_id": "knn-graph",
       "topic_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Build a graph from nearby feature vectors",
@@ -3947,6 +4213,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cdist.html"
@@ -3962,10 +4229,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "951aa9da59ba0c7f9eefb943dfa04496e802f78f3e526f8df8d6e849b8594811"
+      "profile_sha256": "3a1cf9283a5698a3d4e025d88a20ec296bcb74e4e43f02674ac1a362a7b91b52"
     },
     {
       "id": "neighborhood-sampling",
+      "problem_id": "neighborhood-sampling",
       "topic_id": "neighborhood_sampling",
       "family": "preparation",
       "title": "Sample neighborhoods while retaining original edge identities",
@@ -4025,6 +4293,7 @@
         }
       },
       "library": "numpy",
+      "backend_id": "numpy",
       "quality": "stochastic",
       "references": [
         "https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.choice.html"
@@ -4040,10 +4309,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "119f147789baed727bf829be552f4754085401c2a9531bdac762ce5a8a45fa67"
+      "profile_sha256": "85c1b3e3486a2fecb1fd220fe3c6a149f30291a1347afa5b8c59c2b5096d895f"
     },
     {
       "id": "random-walks",
+      "problem_id": "random-walks",
       "topic_id": "random_walk_generation",
       "family": "preparation",
       "title": "Sample graph walks with an explicit transition model",
@@ -4100,6 +4370,7 @@
         }
       },
       "library": "numpy",
+      "backend_id": "numpy",
       "quality": "stochastic",
       "references": [
         "https://arxiv.org/abs/1607.00653",
@@ -4112,10 +4383,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "0e568c8d40ded1c3419c776836ebda842bdead94b442c60f7e07cfd93e849737"
+      "profile_sha256": "c82014de74d2e772a56fa61065b34b4fca8475113419b2f1421916dcd06a3b5c"
     },
     {
       "id": "spectral-sparsification",
+      "problem_id": "spectral-sparsification",
       "topic_id": "spectral_graph_sparsification",
       "family": "preparation",
       "title": "Reduce edges while measuring Laplacian distortion",
@@ -4157,6 +4429,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "heuristic",
       "references": [
         "https://arxiv.org/abs/0803.0929",
@@ -4169,10 +4442,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "2480607b71163e09ebcae8d061add52c7818ff1edf95ca6f330f91a8f62961bc"
+      "profile_sha256": "25242fb3609c96792e8b87a13dda6d9a5b96c0870f5a461e42a981fd4eae6d81"
     },
     {
       "id": "common-neighbors",
+      "problem_id": "common-neighbors",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Find shared neighbors",
@@ -4276,6 +4550,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -4293,10 +4568,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "8d0e548faf7fc67aa1d0045f29b7e4b3b7792ff206ae5a06be57519f90baa40d"
+      "profile_sha256": "00086237db2704d257b31537087db251201d30151b77ec1b44f73b645d6a93fd"
     },
     {
       "id": "edge-filter",
+      "problem_id": "edge-filter",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Filter relationships",
@@ -4511,6 +4787,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -4532,10 +4809,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a8ee1f13860037ab3c3c6ca7d5a6c80ba1e8fad1ebf88f440200661ca5f5ebbf"
+      "profile_sha256": "3eb37327d35a26bf32639382edaba1632dd6c5643bc992df833013afa8040b55"
     },
     {
       "id": "graph-aggregate",
+      "problem_id": "graph-aggregate",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Summarize recorded values",
@@ -4678,6 +4956,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -4695,10 +4974,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "296f7292d9ebeefb13ee240e4e5ff004187679fe8338158066ccb32b9ab61bcf"
+      "profile_sha256": "69ffdde6de7399c89904b762dcdd392512a635406b56d6b447b2420789d937cc"
     },
     {
       "id": "neighbors",
+      "problem_id": "neighbors",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Find nearby entities",
@@ -4811,6 +5091,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -4828,10 +5109,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "0f77fc761f53b5720d1d02600b9fb4c390937cd2b0400e21c958063eab326a6a"
+      "profile_sha256": "7d97de764d071418e2a33d488adb7b81ad9aaf1ed57912b47292e4c36c4055e6"
     },
     {
       "id": "node-lookup",
+      "problem_id": "node-lookup",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Look up entities",
@@ -4918,6 +5200,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -4935,10 +5218,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "c1d31635d3c1e6dd006126612f7c9c30d3f2ec3c99847a7869ff8de3d3ee25a5"
+      "profile_sha256": "51ced476285d7726e3dd5bb84c5087888fa62fce606a2fcd13cd618cc54d45d2"
     },
     {
       "id": "query-paths",
+      "problem_id": "query-paths",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Find connections between two entities",
@@ -5061,6 +5345,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5082,10 +5367,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "5c9f8f91ba627c094a8fd918cf8852a01613b5614205057d33822c9bef4b38bc"
+      "profile_sha256": "8e5cf18626fec51a171af261f60263b68c9bf546dff57e4f543f8a027f881692"
     },
     {
       "id": "query-subgraph",
+      "problem_id": "query-subgraph",
       "topic_id": "graph_record_queries",
       "family": "records",
       "title": "Extract records as a graph",
@@ -5274,6 +5560,7 @@
         }
       },
       "library": "python",
+      "backend_id": "python",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5291,10 +5578,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "ba01b135e6b1991686386a91a05252d0c7eddf8707af7e6dc74c3a9348c6f7d9"
+      "profile_sha256": "f53acfaf99201f6a759005c1193677e4d9e9e9a3fb3f3f0e8e8721ea528bbb47"
     },
     {
       "id": "bipartite-matching",
+      "problem_id": "bipartite-matching",
       "topic_id": "bipartite_matching_assignment",
       "family": "selection",
       "title": "Match items on two sides by count, value, or cost",
@@ -5342,6 +5630,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5351,10 +5640,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "e1b46d1a523c399095e827e896a02ca6e80c073dbe67d9ef82bd194b2994449c"
+      "profile_sha256": "13cff049d3b1c58f417ff3d2f154346bd72398bbe26e6da33ea255b4d1349dc2"
     },
     {
       "id": "maximal-independent-set",
+      "problem_id": "maximal-independent-set",
       "topic_id": "maximal_independent_set",
       "family": "selection",
       "title": "Select a non-conflicting group that cannot be extended",
@@ -5369,6 +5659,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5378,10 +5669,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "ad16520f59452f715e5b46fda7688fa97b9bc623caeefe6bed9d43d95f419124"
+      "profile_sha256": "dda7608498d3495c8b0df9ef7ed1d4f76daaac0d2c4305f557482e3bc5318848"
     },
     {
       "id": "maximum-independent-set",
+      "problem_id": "maximum-independent-set",
       "topic_id": "maximum_independent_set",
       "family": "selection",
       "title": "Find the largest non-conflicting group",
@@ -5399,6 +5691,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5408,10 +5701,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "d61ad255f53a8723653bf0ed7f2b24d2702ed9840451cfa684b8edf6e135af62"
+      "profile_sha256": "060f8649bd4b6fd265559536a5252a66ab385fb47416fab236f57540bd24fd33"
     },
     {
       "id": "minimum-vertex-cover",
+      "problem_id": "minimum-vertex-cover",
       "topic_id": "minimum_vertex_cover",
       "family": "selection",
       "title": "Cover every connection with as few vertices as possible",
@@ -5438,6 +5732,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5447,10 +5742,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "c54132f06516886fe65471f70b6a574efa0b15d35ea3e8a85351007fd30667d0"
+      "profile_sha256": "70f0a33e2b1cd5ab229ef039047a16d950d0b28aa6d87ba201e6043330830478"
     },
     {
       "id": "vertex-coloring",
+      "problem_id": "vertex-coloring",
       "topic_id": "vertex_coloring",
       "family": "selection",
       "title": "Assign non-conflicting groups",
@@ -5476,6 +5772,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "feasible",
       "references": [],
       "input_kind": "graph",
@@ -5485,10 +5782,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "25182d913dfdd81fc144e6ffed2b3b6f64ec16d2658e0fb3268fefe70d8f90d1"
+      "profile_sha256": "6e17783f97f83e1f2f631a0cd131053ee2611934821b808e667b4bf0f10a7749"
     },
     {
       "id": "weighted-matching",
+      "problem_id": "weighted-matching",
       "topic_id": "general_graph_weighted_matching",
       "family": "selection",
       "title": "Find the highest-value non-conflicting pairs",
@@ -5506,6 +5804,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5515,10 +5814,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "14841086b346a5f2c47373b8b17ac2e89501c96640b524771c02c1625092c0cf"
+      "profile_sha256": "3d71acfd257c8c54af10e748142961967e70c48eb1758db759b13a191d6163df"
     },
     {
       "id": "graph-edit-distance",
+      "problem_id": "graph-edit-distance",
       "topic_id": "graph_edit_distance_mcs",
       "family": "similarity",
       "title": "Minimum graph edit cost",
@@ -5591,6 +5891,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.single_source_dijkstra.html"
@@ -5610,10 +5911,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "0018564bcf4fb104575fe66334728a08b2025fa48695407133624bbbde38275c"
+      "profile_sha256": "eaf8d1c3d4997ebbc7af9d57f7d61d5d94c81dbc36bfa9485356bd69243576af"
     },
     {
       "id": "link-prediction",
+      "problem_id": "link-prediction",
       "topic_id": "link_prediction",
       "family": "similarity",
       "title": "Score possible connections",
@@ -5660,6 +5962,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "cugraph",
       "quality": "exact",
       "references": [],
       "input_kind": "graph",
@@ -5669,10 +5972,72 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "0d302e95bae9b7d4e8f23fed3707cd243e19eaad4e7e1a58c28324f136232b94"
+      "profile_sha256": "89ced5901b5265e12bb82ab305d66b12fd66ef6d22920554d7bae72342a702f9"
+    },
+    {
+      "id": "link-prediction",
+      "problem_id": "link-prediction",
+      "topic_id": "link_prediction",
+      "family": "similarity",
+      "title": "Score possible connections",
+      "description": "Exact local similarity scores for explicit pairs or all currently absent undirected edges.",
+      "parameters": {
+        "scoring_measure": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "jaccard",
+          "choices": [
+            "common_neighbors",
+            "jaccard",
+            "adamic_adar",
+            "resource_allocation",
+            "preferential_attachment",
+            "sorensen",
+            "overlap",
+            "cosine"
+          ],
+          "nullable": false
+        },
+        "candidate_pairs": {
+          "kind": "array",
+          "required": false,
+          "description": "",
+          "default": null,
+          "nullable": true
+        },
+        "exclude_existing_edges": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        },
+        "top_k": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": null,
+          "nullable": true
+        }
+      },
+      "library": "networkx",
+      "backend_id": "networkx",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "pairs": {
+          "type": "table",
+          "availability": "runtime_checked"
+        }
+      },
+      "profile_sha256": "c638fb70767518fa4ae4724602d49bbac32b0e6c61df728caab6728037103041"
     },
     {
       "id": "maximum-common-subgraph",
+      "problem_id": "maximum-common-subgraph",
       "topic_id": "graph_edit_distance_mcs",
       "family": "similarity",
       "title": "Largest common subgraph by vertex count",
@@ -5745,6 +6110,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "exact",
       "references": [
         "https://networkx.org/documentation/stable/reference/algorithms/isomorphism.vf2.html",
@@ -5765,10 +6131,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "62145bf013cb0b97615017df52a2c9212b92c75fb420a7495990131da52d9a6f"
+      "profile_sha256": "cb73cedee9d49948ef4ffd4c55b67793739ce8b7a73b513049d335deee56029a"
     },
     {
       "id": "network-alignment",
+      "problem_id": "network-alignment",
       "topic_id": "network_alignment",
       "family": "similarity",
       "title": "Align two graphs while conserving topology and supplied similarities",
@@ -5829,6 +6196,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical_optimum",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html"
@@ -5840,10 +6208,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "1fae871e2f8be9f7419b71a588defad004cd179b9cb126d4fe3087423dff05c7"
+      "profile_sha256": "b142e461902ae4769b1aa75a883fc8afe1576e08136e35af91d627984b7364ac"
     },
     {
       "id": "simrank",
+      "problem_id": "simrank",
       "topic_id": "simrank_vertex_similarity",
       "family": "similarity",
       "title": "Compare vertices by the similarity of their neighbors",
@@ -5931,6 +6300,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical",
       "references": [],
       "input_kind": "graph",
@@ -5940,10 +6310,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "857108de39b2db2a296555f8499689be7ea9634fc951dd11d768b7e474ab3283"
+      "profile_sha256": "012ab23a10477f2b821fd86f8e55f026ae958eb4b4b2d7989dfa80d8fa980cae"
     },
     {
       "id": "graph-signal-denoising",
+      "problem_id": "graph-signal-denoising",
       "topic_id": "graph_signal_denoising",
       "family": "spectral",
       "title": "Smooth noisy measurements over a graph",
@@ -6000,6 +6371,7 @@
         }
       },
       "library": "cvxpy",
+      "backend_id": "cvxpy",
       "quality": "numerical",
       "references": [],
       "input_kind": "graph",
@@ -6009,10 +6381,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "33f484d070e2c4e100819fdb31bbc945a1e1f2d7058ddc17c78effe8782f6f25"
+      "profile_sha256": "15b662c5d99d649a3b960a2859dbc7d04434345e3e251ca1129217c3cc15f527"
     },
     {
       "id": "laplacian-eigenpairs",
+      "problem_id": "laplacian-eigenpairs",
       "topic_id": "graph_laplacian_eigenpairs",
       "family": "spectral",
       "title": "Compute graph Laplacian eigenvalues and eigenvectors",
@@ -6057,6 +6430,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html"
@@ -6068,10 +6442,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "5a4784a6f157db913b6c88d875624faaaed92e31a4c8f225353dc6bedae75395"
+      "profile_sha256": "37f4ab4a5780c32ca638c228bfabc0d889be79b15bfe34e1fd3122caa014b57e"
     },
     {
       "id": "persistent-homology",
+      "problem_id": "persistent-homology",
       "topic_id": "persistent_homology",
       "family": "spectral",
       "title": "Track components, loops and higher-dimensional holes across edge thresholds",
@@ -6104,6 +6479,7 @@
         }
       },
       "library": "gudhi",
+      "backend_id": "gudhi",
       "quality": "exact",
       "references": [
         "https://gudhi.inria.fr/python/latest/simplex_tree_ref.html"
@@ -6115,10 +6491,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "5d5f8835f03800b5ef25d6bdc44118e48f87569762a397b9e121a8a5a41cb649"
+      "profile_sha256": "69a9c46fdc87e4260cb2f20adce363cf24d70ed9487411c830cd8ee01dd7b5b5"
     },
     {
       "id": "graph-anomalies",
+      "problem_id": "graph-anomalies",
       "topic_id": "graph_anomaly_detection",
       "family": "statistics",
       "title": "Rank graph entities against an explicit normality reference",
@@ -6176,6 +6553,7 @@
         }
       },
       "library": "scipy",
+      "backend_id": "scipy",
       "quality": "numerical",
       "references": [
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.zscore.html"
@@ -6187,10 +6565,11 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "2e2abb5cd615636786684a3f7af4808a4caddc5c0aa594c23a6d787224fa6635"
+      "profile_sha256": "c4e85ecf6013cf79423eea8d7c65ac256c186533639a1a36b3bb6ef5be8df847"
     },
     {
       "id": "null-model-significance",
+      "problem_id": "null-model-significance",
       "topic_id": "null_model_significance_testing",
       "family": "statistics",
       "title": "Compare a declared statistic with a random graph ensemble",
@@ -6264,6 +6643,7 @@
         }
       },
       "library": "networkx",
+      "backend_id": "networkx",
       "quality": "statistical_estimate",
       "references": [
         "https://networkx.org/documentation/stable/reference/generated/networkx.generators.degree_seq.configuration_model.html",
@@ -6277,7 +6657,7 @@
           "availability": "runtime_checked"
         }
       },
-      "profile_sha256": "a88e4cd380e0af34b0f5cda2d644b148ac4ee3f973429d002c41844f3e7cada2"
+      "profile_sha256": "05fe53841f06ec6724c14aad46fe1266131f478552407548968b391681af4962"
     }
   ]
 }

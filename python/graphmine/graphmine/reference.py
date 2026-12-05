@@ -1,7 +1,4 @@
-"""Explicit Python reference implementations for independent comparison only.
-
-The public graphmine API and application never select this module as a fallback.
-"""
+"""Python implementations, also available through explicit unified backends."""
 
 from __future__ import annotations
 
@@ -10,6 +7,7 @@ import importlib.metadata
 import json
 import platform
 import time
+from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
 from threading import RLock
@@ -56,17 +54,15 @@ def run(
         raise GraphMineError("problem must be a string")
     if not isinstance(device, str) or device not in {"auto", "cpu", "gpu"}:
         raise GraphMineError("device must be auto, cpu, or gpu")
-    if backend is not None and (
-        not isinstance(backend, str) or backend not in _CPU_BACKENDS | {"cugraph"}
-    ):
+    if backend is not None and not isinstance(backend, str):
         raise GraphMineError("Unknown backend")
     if (device == "cpu" and backend == "cugraph") or (
-        device == "gpu" and backend in _CPU_BACKENDS
+        device == "gpu" and backend is not None and backend != "cugraph"
     ):
         raise GraphMineError("Backend conflicts with the requested device policy")
     if backend:
         device = "gpu" if backend == "cugraph" else "cpu"
-    definition = algorithm(problem)
+    definition = algorithm(problem, backend)
     graph = load_input(graph, definition.input_kind)
     args = definition.arguments({} if parameters is None else parameters)
     if definition.input_validator is not None:
@@ -75,24 +71,27 @@ def run(
         json.dumps(args, allow_nan=False)
     except (ValueError, TypeError) as exc:
         raise GraphMineError("parameters must contain finite JSON values") from exc
-    if backend in _CPU_BACKENDS and backend != definition.library:
-        raise UnsupportedProblem(
-            f"{problem} uses the {definition.library} CPU integration"
-        )
     if budget is not None and not isinstance(budget, Budget):
         raise GraphMineError("budget must be a Budget")
     work = WorkCounter(budget or Budget())
     started = time.monotonic()
     selected = "networkx"
+    def version(name):
+        try:
+            return importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            return None
+
+    provider_version = platform.python_version() if definition.library == "python" else version(definition.library)
+    if backend != "cugraph" and provider_version is None:
+        raise BackendUnavailable(f"Install the {definition.library} dependency for {problem}/{definition.backend}")
     provenance = {
-        "id": definition.library,
+        "id": definition.backend,
         "device": "cpu",
         "library": definition.library,
-        "version": platform.python_version()
-        if definition.library == "python"
-        else importlib.metadata.version(definition.library),
+        "version": provider_version,
         "dependencies": {
-            name: importlib.metadata.version(name)
+            name: version(name)
             for name in (
                 "networkx",
                 "numpy",
@@ -115,17 +114,18 @@ def run(
             if device == "gpu":
                 raise
             provenance["selection_reason"] = str(exc)
-    import networkx as nx
-
     # NetworkX 3.7 auto-configuration also redirects graph constructors and
     # internal helper calls. Explicit algorithm dispatch alone is insufficient
     # for CPU-only execution. Restore the caller's settings after each run;
     # workers use separate processes, and in-process calls share this lock.
-    with (
-        _backend_configuration_lock,
-        nx.config.backend_priority(algos=[], generators=[], classes=[]),
-    ):
-        output = definition.function(graph, args, work, selected)
+    try:
+        with _backend_configuration_lock, ExitStack() as stack:
+            if version("networkx") is not None:
+                import networkx as nx
+                stack.enter_context(nx.config.backend_priority(algos=[], generators=[], classes=[]))
+            output = definition.function(graph, args, work, selected)
+    except ModuleNotFoundError as exc:
+        raise BackendUnavailable(f"Missing optional dependency {exc.name} for {problem}/{definition.backend}") from exc
     work.tick(0)
     validate_ports(problem, output.ports)
     try:

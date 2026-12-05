@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "e1c7f2054b4cc21e627a8fa35298a163ed91cb775c45b1f339e9f7a98f2a60d3"
+SOURCE_SHA256 = "6365641f9dd69d594c8f11b955421d70d3d20b9dd62a7948ee9e3c1d92271a90"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -169,7 +169,20 @@ FAMILIES = [{'id': 'records',
                'graph-condensation',
                'graph-geolocation',
                'node-embedding',
-               'knowledge-graph-embedding']}]
+               'knowledge-graph-embedding']},
+ {'id': 'structure',
+  'title': 'Structural properties',
+  'description': 'What structural class or property does this graph have? Test structural properties and '
+                 'produce certificates such as embeddings, decompositions or cycle bases.',
+  'deciding_question': 'What structural class or property does this graph have?',
+  'problems': []},
+ {'id': 'measures',
+  'title': 'Whole-graph measures',
+  'description': 'What does this graph look like overall? Summarize connectivity, distances, mixing, '
+                 'clustering and degree patterns with explicit normalization and disconnected-graph '
+                 'conventions.',
+  'deciding_question': 'What does this graph look like overall?',
+  'problems': []}]
 
 PROBLEM_FAMILY = {p: f["id"] for f in FAMILIES for p in f["problems"]}
 
@@ -831,7 +844,9 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                            'parameters, training examples and filtered '
                                                            'head/tail ranking metrics with average ties; no '
                                                            'unseen-relation inference.',
-                                            'topic': 'knowledge_graph_embedding'}}}
+                                            'topic': 'knowledge_graph_embedding'}},
+ 'structure': {},
+ 'measures': {}}
 
 TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                           'description': 'Look up, filter and summarize stored vertex and edge records, '

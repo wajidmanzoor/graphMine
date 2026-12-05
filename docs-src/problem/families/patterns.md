@@ -1,6 +1,6 @@
 # Pattern matching & mining
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Where does a given pattern occur, or which patterns are frequent? Match a supplied pattern or mine frequent subgraphs in one graph or a graph collection, using the problem's declared matching and support semantics.
 
@@ -40,7 +40,7 @@ f is injective; induced mode also preserves nonedges, and declared label predica
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp` | — | Exact |
+| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp`, `networkx` (python; optional) | `gmatch` (optional build) | Exact |
 
 **`subgraph-isomorphism`** — Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.
 
@@ -85,7 +85,7 @@ A pattern is frequent when its graph-collection support reaches the declared thr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp` | — | Exact |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `igraph` (python; optional) | — | Exact |
 
 **`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
 
@@ -130,7 +130,7 @@ Support uses the declared single-host measure and embedding rules, not automatic
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single_graph_frequent_subgraph_mining) | `cpp` | — | Exact |
+| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single_graph_frequent_subgraph_mining) | `cpp`, `igraph` (python; optional) | — | Exact |
 
 **`single-graph-frequent-subgraphs`** — Exact connected undirected patterns including single vertices. Minimum-image support is the smallest host image-set size over all injective embeddings. Every vertex needs the selected label or type. Reject loops; explicit parallel collapse. Native canonical IDs, bounded enumeration and complete counts; count mode does not materialize patterns.
 

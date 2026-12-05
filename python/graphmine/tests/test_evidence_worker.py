@@ -23,6 +23,8 @@ def sha(path):
 def synthetic_report(tmp_path):
     library = tmp_path / "python/graphmine"
     (library / "tests").mkdir(parents=True)
+    (library / "graphmine").mkdir()
+    (library / "graphmine/_catalog.json").write_text('{}\n')
     (tmp_path / "problems").mkdir()
     (library / "tests/test_synthetic.py").write_text("# Synthetic verifier fixture\n")
     (library / "pyproject.toml").write_text("# Synthetic verifier fixture\n")
@@ -32,7 +34,8 @@ def synthetic_report(tmp_path):
     )
     metadata = {
         "source_files": {
-            "tests/test_synthetic.py": sha(library / "tests/test_synthetic.py")
+            "tests/test_synthetic.py": sha(library / "tests/test_synthetic.py"),
+            "graphmine/_catalog.json": sha(library / "graphmine/_catalog.json"),
         },
         "contracts": {
             "python/graphmine/pyproject.toml": sha(library / "pyproject.toml")
@@ -96,6 +99,7 @@ def test_verifier_rejects_incomplete_or_changed_environments(
         "metadata_bytes",
         "skipped",
         "new_source",
+        "catalog_bytes",
         "new_contract",
         "path_escape",
     ],
@@ -112,6 +116,8 @@ def test_verifier_rejects_artifact_changes(synthetic_report, alteration):
         report["report_sha256"] = sha(path)
     elif alteration == "new_source":
         (root / "python/graphmine/new.py").write_text("# new\n")
+    elif alteration == "catalog_bytes":
+        (root / "python/graphmine/graphmine/_catalog.json").write_text('{"changed":true}\n')
     elif alteration == "new_contract":
         (root / "problems/new_input.schema.json").write_text("{}")
     else:
@@ -143,6 +149,8 @@ def test_worker_enforces_evidence_and_review_hash(monkeypatch):
     for card in cards:
         card["execution"]["cpu"] = True  # synthetic protocol test only
         card["verified_backends"] = ["cpp"]
+        for backend in card["backends"]:
+            backend["verified"] = backend["id"] == "cpp"
     with pytest.raises(GraphMineError, match="reviewed workflow"):
         handle(request, lambda event: None)
     request["expected_hash"] = validate_workflow(plan, inputs)["workflow_hash"]

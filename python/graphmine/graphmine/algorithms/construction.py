@@ -3,9 +3,6 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-import networkx as nx
-import numpy as np
-from scipy.spatial.distance import cdist
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -35,12 +32,16 @@ from ._numeric import float64
         ),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical",
     references=(
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cdist.html",
     ),
 )
 def knn_graph(vectors, args, work, backend="networkx"):
+    import numpy as np
+    from scipy.spatial.distance import cdist
+
     n, k = vectors.vertex_count, args["k"]
     if not 0 <= k < n:
         raise GraphMineError("k must be smaller than the number of feature vectors")
@@ -130,6 +131,8 @@ def knn_graph(vectors, args, work, backend="networkx"):
     },
 )
 def coarsening(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = graph.to_networkx(
         direction="require_undirected",
         parallel_edges="sum",

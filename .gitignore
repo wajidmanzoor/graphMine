@@ -73,3 +73,6 @@ agent/frontend/node_modules
 /docs-src/library/api/
 /docs-src/research-note/graphmine.pdf
 /build/docs-reference/
+
+# Optional extension runtime build products.
+/java/target/

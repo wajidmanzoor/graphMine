@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "phase": 1,
+  "branch": "ext/1-unified-catalog",
+  "base_branch": "expandLib",
+  "baseline": "bbe01c14b598450092441ab3b7ea35c04b27a002",
+  "catalog": {
+    "families": 16,
+    "baseline_problems_preserved": 82,
+    "native_pairs_preserved": 141,
+    "python_pairs": 86,
+    "total_pairs": 227,
+    "closed_candidate_ids": []
+  },
+  "checks": {
+    "python": {
+      "tests": 29820,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 29820,
+      "path": "validation/python_analytics/cpu-native-ingestion.xml",
+      "sha256": "b68385dc6a21838585d5df297e9410c7b349e83b30d78367b8c1481ad5e2ef53",
+      "failed_cases": []
+    },
+    "agent": {
+      "tests": 2491,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 63,
+      "passed": 2427,
+      "path": "validation/extension/phase1-cpu/agent.xml",
+      "sha256": "521668bfc2399240e8d190c8f733a4df672b3438bfa4f81323e3015778c893a4",
+      "failed_cases": [
+        "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      ]
+    },
+    "native_completion": {
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 178,
+      "path": "validation/extension/phase1-cpu/native-completion.xml",
+      "sha256": "589c590adc38d7db0c3cc1ce638e67fc47de8a239ee4a589a1c26db6b016485b",
+      "failed_cases": []
+    },
+    "native_binding_cpu": {
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 53,
+      "path": "validation/extension/phase1-cpu/native-binding-cpu.xml",
+      "sha256": "0516ce2311254546cba207728609dcfe33bc7cbaca82be14ed8a13fbe42e0b93",
+      "failed_cases": []
+    },
+    "site_catalog": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3,
+      "path": "validation/extension/phase1-cpu/site-catalog.xml",
+      "sha256": "ace0b1a34548d056263086ddc7f931e1f1ceef8f6d490693878847f57735c30b",
+      "failed_cases": []
+    },
+    "standalone_native_completion": {
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 178,
+      "path": "validation/extension/phase1-ci/native-completion.xml",
+      "sha256": "9a27d6ae5c94ac0af5464b99da0926110f7994296e09d4695534b2cc62e06287",
+      "failed_cases": []
+    }
+  },
+  "ctest": {
+    "passed": 59,
+    "disabled_gpu": 17,
+    "log": "validation/extension/phase1-cpu/ctest-root.log"
+  },
+  "native_audit": {
+    "path": "validation/extension/phase1-cpu/native-audit.json",
+    "sha256": "572d86bfe07c09ae4c2dae26fd22642136fa244bc6f78d3721f76a829f4a77f0",
+    "verified_cpu_profiles": 82,
+    "gpu_execution_audited": false
+  },
+  "java_worker": {
+    "path": "validation/extension/phase1-cpu/java-worker.json",
+    "sha256": "4d2e27b3605bc836c409f3f87f6ffe85c08ed94cecffc9b5ab27925e6752d669",
+    "algorithms_registered": 0
+  },
+  "installed_consumers": {
+    "python_wheel_no_extras": "passed",
+    "native_explicit_run": "passed",
+    "missing_python_dependency_no_substitution": "passed",
+    "log": "validation/extension/phase1-cpu/consumer.log",
+    "cpp_original_consumers_built_linked": 2,
+    "cpp_repaired_cpu_stub_consumer": "passed",
+    "cpp_gpu_algorithm_consumer": "unavailable: requires compiled GPU backends; exit 1 in CPU-only build",
+    "cpp_runtime_consumer": {
+      "status": "passed",
+      "installed_target": "GraphMine::runtime",
+      "cpp_abi": 2,
+      "c_abi": 2,
+      "fixture": "mixed-ID triangle",
+      "count": 1,
+      "source_sha256": {
+        "main.cpp": "8d641487abb9e7eb24a634d214f2b88630ebf2d270e7d2deadd1e9ffb0b2f736",
+        "CMakeLists.txt": "2ce0c4588973780c4c299e8668c8c80af8e6344a98ec04018e174b3d034fc6bf"
+      }
+    }
+  },
+  "frontend": {
+    "contracts": "passed",
+    "typescript": "passed",
+    "unit_tests_passed": 39,
+    "log": "validation/extension/phase1-cpu/frontend.log"
+  },
+  "metadata_checks": {
+    "generate_families_check": "passed",
+    "validate_families": "passed",
+    "site_catalog_check": "passed",
+    "sync_problem_contracts": "passed",
+    "diff_whitespace": "passed",
+    "algorithm_ast_baseline_comparison": "passed except documented cvxpy API typo correction; import and backend-registration metadata excluded"
+  },
+  "limitations": [
+    "Studio review browser case fails on missing .quality-stars; dataset-studio unchanged and outside scope",
+    "63 agent cases skipped for optional browsers/GPU/database services; no pass claimed",
+    "Python GPU evidence reports are missing",
+    "MATLAB not installed or executed; no MATLAB algorithms registered",
+    "Native CPU evidence and legacy Python evidence remain separate; no non-native backend promoted through the agent gate",
+    "No candidate row closed; no new upstream algorithm imported; S2 and S3 remain pending",
+    "Original installed algorithm consumer links but requires GPU backends at execution; CPU runtime and repaired-stub consumers execute successfully"
+  ],
+  "evidence_storage": "Detailed reports are generated local artifacts under validation/; checked-in hashes identify the reports without treating absent artifacts on another machine as verified evidence.",
+  "ci_followup": {
+    "initial_run": "https://github.com/wajidmanzoor/graphMine/actions/runs/47522868685",
+    "initial_failure": "All three jobs stopped in shared preparation because standalone adapter execution descriptions differed from the root-build snapshot.",
+    "fix": "Read compiled and execution from the installed native catalog; preserve them when attaching evidence metadata.",
+    "verification": "Re-ran the complete Python suite and all 178 native completion cases in both build layouts. No algorithm or contract changed.",
+    "agent_report_scope": "The full local agent report predates this metadata-only follow-up; new CI runs verify the revised branch."
+  }
+}

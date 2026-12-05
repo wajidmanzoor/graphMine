@@ -68,5 +68,15 @@
     "title": "Learning & embeddings",
     "description": "Learn from features and labels, or learn vectors for vertices or triples. Train vertex, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.",
     "deciding_question": "Learn from features and labels, or learn vectors for vertices or triples."
+  },
+  "structure": {
+    "title": "Structural properties",
+    "description": "What structural class or property does this graph have? Test structural properties and produce certificates such as embeddings, decompositions or cycle bases.",
+    "deciding_question": "What structural class or property does this graph have?"
+  },
+  "measures": {
+    "title": "Whole-graph measures",
+    "description": "What does this graph look like overall? Summarize connectivity, distances, mixing, clustering and degree patterns with explicit normalization and disconnected-graph conventions.",
+    "deciding_question": "What does this graph look like overall?"
   }
 }

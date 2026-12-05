@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import numpy as np
-from scipy.sparse.linalg import LinearOperator, gmres
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -36,9 +34,13 @@ def _id_order(value):
         "max_iterations": P("integer", 1000, minimum=1),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical",
 )
 def simrank(graph, args, work, backend="networkx"):
+    import numpy as np
+    from scipy.sparse.linalg import LinearOperator, gmres
+
     decay, tolerance = args["decay_factor"], args["convergence_tolerance"]
     if not 0 < decay < 1 or tolerance <= 0:
         raise GraphMineError(
@@ -81,6 +83,8 @@ def simrank(graph, args, work, backend="networkx"):
             transition[v, neighbors] = 1 / len(neighbors)
 
     def multiply(vector):
+        import numpy as np
+
         work.tick(n * n)
         values = vector.reshape(n, n)
         result = values - decay * transition @ values @ transition.T

@@ -91,9 +91,9 @@ def validate_workflow(plan, inputs):
         backend = source.get("backend", "auto")
         declared = {b["id"]: b for b in definition.card()["backends"]}
         if not isinstance(backend, str) or backend != "auto" and backend not in declared:
-            raise GraphMineError("Step backend must be a declared native backend or auto")
+            raise GraphMineError("Step backend must be a declared backend or auto")
         if backend != "auto":
-            if not declared[backend]["compiled"]:
+            if declared[backend].get("runtime", "native") == "native" and not declared[backend].get("compiled", False):
                 raise GraphMineError("The requested native backend is not compiled")
             if policy != "auto" and declared[backend]["device"] != policy:
                 raise GraphMineError("Step backend conflicts with the device policy")
@@ -124,7 +124,8 @@ def validate_workflow(plan, inputs):
         }
         if "input" in step["input"]:
             request["graph"] = loaded[step["input"]["input"]].to_canonical()
-        native_request(request)
+        if any(b.get("runtime", "native") == "native" for b in definition.card()["backends"]):
+            native_request(request)
         refs = [step["input"], *step["bindings"].values()]
         for key, reference in step["bindings"].items():
             kind = _reference(reference, loaded, steps)

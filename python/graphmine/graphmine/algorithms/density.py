@@ -3,7 +3,6 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -24,6 +23,8 @@ def _selection(graph, selected, data, *, quality="exact", diagnostics=None):
 
 
 def _terms(g, order, weighted, work):
+    import networkx as nx
+
     if order > len(g):
         return []
     if order == 2:
@@ -45,6 +46,8 @@ def _maximum_density_closure(n, terms, work):
     # Dinkelbach's finite ratio iteration. Maximum-weight closure is reduced
     # to a min cut. Binary floating inputs are converted to exact integer units
     # so NetworkX's flow arithmetic cannot reverse two close objectives.
+    import networkx as nx
+
     fractions = [Fraction(w) for _, w in terms]
     scale = math.lcm(*(w.denominator for w in fractions))
     weights = [int(w * scale) for w in fractions]
@@ -180,6 +183,7 @@ def densest(graph, args, work, backend="networkx"):
         "solution_quality": P("string", "exact", choices=("exact", "approximate")),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical_optimum",
     references=(
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
@@ -229,6 +233,7 @@ def densest_k(graph, args, work, backend="networkx"):
         "maximal_only": P("boolean", True),
     },
     library="scipy",
+    backend="scipy",
 )
 def quasi_cliques(graph, args, work, backend="networkx"):
     if args["gamma"] <= 0:

@@ -4,7 +4,6 @@ import math
 import random
 import statistics
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -15,6 +14,8 @@ from .sampling import random_generator
 
 
 def statistic_function(definition, graph, work):
+    import networkx as nx
+
     name = definition.get("name")
     fields = {
         "triangles": set(),
@@ -62,6 +63,8 @@ def statistic_function(definition, graph, work):
             raise GraphMineError("modularity resolution must be nonnegative")
 
     def evaluate(g):
+        import networkx as nx
+
         work.tick(len(g) + g.number_of_edges())
         if name == "density":
             return nx.density(g)
@@ -93,6 +96,8 @@ def statistic_function(definition, graph, work):
 
 def configuration_sample(base, rng, work, attempts_remaining):
     """Condition uniform stub pairings on simplicity, without repairing samples."""
+    import networkx as nx
+
     for attempt in range(1, attempts_remaining + 1):
         work.tick(max(1, len(base) + base.number_of_edges()))
         if base.is_directed():
@@ -153,6 +158,8 @@ def configuration_sample(base, rng, work, attempts_remaining):
     ),
 )
 def null_significance(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = graph.to_networkx(
         direction="preserve", parallel_edges="collapse", self_loops="drop"
     )
