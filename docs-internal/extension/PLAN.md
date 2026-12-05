@@ -520,10 +520,13 @@ the others. Source hashes and inspection limits are in
 ## High NetworKit execution update
 
 The current branch is `ext/3-high-networkit`, based on the merged public cuGraph
-batch. CSV 142, 196, 210, 214, 226, 433 and 438 are in progress with one pinned
+batch. CSV 142, 196, 210, 214, 226, 433 and 438 are validated with one pinned
 public submodule and a C++20 native worker. The main runtime remains C++17.
 CSV 185 is deferred after independent KADABRA correctness screening; see
 [the review](NETWORKIT_KADABRA_REVIEW.json). Its sampler is not registered.
 Current actions are **351 integrate, 29 already-present, 62 defer, 2 reject**;
-**4 done**, with this seven-backend batch still awaiting completion gates.
+**11 done**, leaving 340 integrations planned. PR #12 contains this batch;
+the full validation counts and the resolved Vega setup failure are recorded in
+[high_networkit_checks.json](high_networkit_checks.json). The known Studio browser
+failure remains out of scope, and CI must pass before merging the PR.
 Private-fork S3 questions remain pending and do not block permissive libraries.

@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "phase": "2/3",
+  "batch": "high-networkit",
+  "branch": "ext/3-high-networkit",
+  "base_branch": "expandLib",
+  "base_merge": "1b1fb993bb3849422c6023aaac3b01ca8edb50b8",
+  "implementation_commit": "5350125afafbe08b1f3bbea2007bd638851e8426",
+  "pr": "https://github.com/wajidmanzoor/graphMine/pull/12",
+  "closed_candidate_ids": [
+    142,
+    196,
+    210,
+    214,
+    226,
+    433,
+    438
+  ],
+  "new_deferral": {
+    "id": 185,
+    "reason": "Directed termination failures and undirected error-bound screening failures in unchanged upstream KADABRA",
+    "review": {
+      "path": "docs-internal/extension/NETWORKIT_KADABRA_REVIEW.json",
+      "sha256": "4dbd36403b3b662e88b8e05aa02972d7ef6f47c770965339944eaf5f133ccf63"
+    }
+  },
+  "catalog": {
+    "families": 16,
+    "problems": 89,
+    "native_pairs": 152,
+    "python_pairs": 86,
+    "total_pairs": 238,
+    "new_problems": [
+      "closeness-centrality",
+      "harmonic-centrality",
+      "eccentricity-diameter-radius",
+      "local-clustering-coefficient"
+    ],
+    "new_routing_cases": 12
+  },
+  "counts": {
+    "actions": {
+      "integrate": 351,
+      "already-present": 29,
+      "defer": 62,
+      "reject": 2
+    },
+    "status": {
+      "integrate": 340,
+      "already-present": 29,
+      "defer": 62,
+      "done": 11,
+      "reject": 2
+    },
+    "by_tag": {
+      "Duplicate backend": {
+        "integrate": 127,
+        "already-present": 29,
+        "defer": 33,
+        "reject": 2
+      },
+      "New algorithm": {
+        "integrate": 93,
+        "defer": 20,
+        "done": 2
+      },
+      "New problem": {
+        "integrate": 120,
+        "defer": 9,
+        "done": 9
+      }
+    },
+    "by_library": {
+      "python library": {
+        "integrate": 166,
+        "already-present": 29,
+        "defer": 6
+      },
+      "native (C++/CUDA library)": {
+        "integrate": 174,
+        "defer": 53,
+        "done": 11,
+        "reject": 2
+      },
+      "java library": {
+        "defer": 2
+      },
+      "matlab library": {
+        "defer": 1
+      }
+    }
+  },
+  "upstream": {
+    "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+    "unmodified_submodule": true,
+    "provenance": {
+      "path": "library/third_party/networkit/PROVENANCE.json",
+      "sha256": "0b7bb8b0b7e664eb0a6ca9b76b4f82c24a832c37c509641fae340ca6cbbb0596"
+    },
+    "license": "MIT",
+    "dependencies": [
+      "TLX: BSL-1.0",
+      "TTMath: BSD-3-Clause",
+      "DHB: MIT"
+    ],
+    "patches": [],
+    "build_scope": "Unchanged upstream C++20 static library and pinned dependencies linked into isolated native worker; GraphMine runtime remains C++17; no upstream Python binding"
+  },
+  "checks": {
+    "python": {
+      "path": "validation/python_analytics/cpu-native-ingestion.xml",
+      "sha256": "6b5339166186c0db0b548b14aec9fc5fc7bae40e9b1436141b861aa04e31621c",
+      "tests": 29848,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 29845,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
+        "sha256": "5e0d35527a2d8d8e93eda9fdc5bbf7302a39d7ca65619ec2828b2c6efd2e6fba"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      }
+    },
+    "agent": {
+      "path": "validation/extension/high-networkit/agent-full.xml",
+      "sha256": "2adf65230e996fb921c06d0f17c22aa5524923ca7d613ac8823afd437e6497d8",
+      "tests": 2518,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 63,
+      "passed": 2453,
+      "failed_cases": [
+        "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard",
+        "tests.test_rich_analysis::test_real_compiler_renders_composed_chart_and_binds_only_answer_data"
+      ],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/agent-full.xml.metadata.json",
+        "sha256": "7cae09be9c7d3a753faef517568e2489dbc1e3b78c9e339d24c754dda7a45714"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true
+      },
+      "recorded_source_files_verified": 419,
+      "failure_followup": {
+        "resolved_case": "tests.test_rich_analysis::test_real_compiler_renders_composed_chart_and_binds_only_answer_data",
+        "cause": "The worktree lacked agent/visualization/node_modules; direct Node invocation reported ERR_MODULE_NOT_FOUND for vega-lite.",
+        "resolution": "Installed the existing locked dependency set with npm ci --offline --ignore-scripts --prefix agent/visualization. All 15 chart tests then passed; no application source change.",
+        "rerun": {
+          "path": "validation/extension/high-networkit/agent-rich-analysis.xml",
+          "sha256": "a8edd934f5eaa1070d1f21994bc071c345e2dd807c2f92eeee9585907bb3d519",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 15,
+          "failed_cases": [],
+          "error_cases": []
+        },
+        "remaining_failure": "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      }
+    },
+    "agent_chart_followup": {
+      "path": "validation/extension/high-networkit/agent-rich-analysis.xml",
+      "sha256": "a8edd934f5eaa1070d1f21994bc071c345e2dd807c2f92eeee9585907bb3d519",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 15,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "visualization_setup": {
+      "lockfile": {
+        "path": "agent/visualization/package-lock.json",
+        "sha256": "fbd703d6783309d4a99af4cbf29fa89d4c284fae4397117fdc29769685a9d89c"
+      },
+      "installation": {
+        "path": "validation/extension/high-networkit/visualization-install.log",
+        "sha256": "86559c0b2e60f773de94d7ff54aed3c1e3ea13e62286c06c1fc33e73687c8ab5"
+      },
+      "source_changes": false
+    },
+    "native_completion_cpu": {
+      "path": "validation/extension/high-networkit/native-completion.xml",
+      "sha256": "dd22313009cccb16723126714261b5ff3bf3a2d200ab49d448f747da02cf42a0",
+      "tests": 296,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 296,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/native-completion.xml.native.metadata.json",
+        "sha256": "eb20ca7d1279789d8685982917bb31be648286b72f7dc7a8d5100b59ebf3058c"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_completion_combined": {
+      "path": "validation/extension/high-networkit/combined-cpu-completion.xml",
+      "sha256": "801b330e77b2ef13b0cb030ccc8cea62631db2885f16030a2d148d702d3e75bd",
+      "tests": 296,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 296,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/combined-cpu-completion.xml.native.metadata.json",
+        "sha256": "38e0f61a505c5d525c8e0e127963f23734807b83ea2e76604e3c07805a96952e"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_completion_off": {
+      "path": "validation/extension/high-networkit/off-completion.xml",
+      "sha256": "b38e89c5084fa901b7b63f18d0340f62e12c72e617c8c8718e2eff4485c94e45",
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 178,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/off-completion.xml.native.metadata.json",
+        "sha256": "bb9819b3be22fa36817c158f957b8e97eec2ef08179e9ff1b1337d941d9a9381"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "gpu_regression": {
+      "path": "validation/extension/high-networkit/cugraph-regression.xml",
+      "sha256": "e20fb51fc7c97d95920c0b2c71aa7df9cc9af2c2a55c3b6f248bebc402b9f660",
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 68,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/cugraph-regression.xml.native.metadata.json",
+        "sha256": "ca47209d4e1c57fa6a17a3136d1ef8d7a3adb6490b6906d4de93874dcecdbce8"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_binding_cpu": {
+      "path": "validation/extension/high-networkit/binding.xml",
+      "sha256": "1fb67320bc50c3bdc96581a82cd43598a2ef2e990a421d32b16854f5f513b04e",
+      "tests": 150,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 96,
+      "passed": 54,
+      "failed_cases": [],
+      "error_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-networkit/binding.xml.metadata.json",
+        "sha256": "515bd9ddfec358aa01d258606c4d44471b1ff7b0f3fda54b087237fcc00fa333"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true
+      }
+    },
+    "catalog": {
+      "path": "validation/extension/high-networkit/catalog-checks.xml",
+      "sha256": "d188c1d3f1c448ce7f0ec1e660087e950b8ea34df7ef670da97d683c3bdf9952",
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 38,
+      "failed_cases": [],
+      "error_cases": []
+    },
+    "agent_targeted": {
+      "path": "validation/extension/high-networkit/agent-targeted.log",
+      "sha256": "3503c2e28ffd5c49983b63504eddcabe65b5fae876520b1692b61df2f2c3233f",
+      "passed": 87
+    }
+  },
+  "independent_cpu_oracles": {
+    "oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-networkit/oracles/centrality-cpu.json",
+          "sha256": "3a18a5ee2f5770aedd7307c31518448adc282a4b689d89e37234d6835c605adf",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/centrality-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/cpu.json",
+          "sha256": "0e27525e0392dbfdb727aaae4b5dae05418c2730eb9f5d7fb391a102cfad0e7e",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/flow-cpu.json",
+          "sha256": "48c051c1922643509cc427c6d3b7af5876b9d100dca85f9549cc8504b85052ab",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/flow-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/matching-cpu.json",
+          "sha256": "76094172f03b4be3f434be8f241e102d4997340400f089dd423affab50b8fbd3",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/matching-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/mining-cpu.json",
+          "sha256": "aa466476af81042cd87bf8eecfddad7790b3716767c1d8e2aab457d097b8ef80",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/mining-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/reference-cpu.json",
+          "sha256": "27e037541163ff42840827e41a5b2169a58b1c94da8c4f1aad76f245d798cf4a",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/reference-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/selection-cpu.json",
+          "sha256": "669741cc19b48ae2b212712341aca3d3191cc95ac77c7e079af183aa8bb2b4c6",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/selection-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/oracles/structure-cpu.json",
+          "sha256": "b4f72b3bd8470a982c839e38483748da43f3ffb39f15e6a3a540697796abc8eb",
+          "metadata": {
+            "path": "validation/extension/high-networkit/oracles/structure-cpu.json.metadata.json",
+            "sha256": "03fb0c53356336a9639f8737bac3bedc8159511185cbaf2ccdd14a2e11e6348d"
+          }
+        }
+      ]
+    },
+    "combined-oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/centrality-cpu.json",
+          "sha256": "3a18a5ee2f5770aedd7307c31518448adc282a4b689d89e37234d6835c605adf",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/cpu.json",
+          "sha256": "0e27525e0392dbfdb727aaae4b5dae05418c2730eb9f5d7fb391a102cfad0e7e",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/flow-cpu.json",
+          "sha256": "48c051c1922643509cc427c6d3b7af5876b9d100dca85f9549cc8504b85052ab",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/flow-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/matching-cpu.json",
+          "sha256": "76094172f03b4be3f434be8f241e102d4997340400f089dd423affab50b8fbd3",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/matching-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/mining-cpu.json",
+          "sha256": "aa466476af81042cd87bf8eecfddad7790b3716767c1d8e2aab457d097b8ef80",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/mining-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/reference-cpu.json",
+          "sha256": "27e037541163ff42840827e41a5b2169a58b1c94da8c4f1aad76f245d798cf4a",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/reference-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/selection-cpu.json",
+          "sha256": "669741cc19b48ae2b212712341aca3d3191cc95ac77c7e079af183aa8bb2b4c6",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/selection-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/combined-oracles/structure-cpu.json",
+          "sha256": "b4f72b3bd8470a982c839e38483748da43f3ffb39f15e6a3a540697796abc8eb",
+          "metadata": {
+            "path": "validation/extension/high-networkit/combined-oracles/structure-cpu.json.metadata.json",
+            "sha256": "4c77077a059b43933a5a2b6eb792be102eb544b951594eeb3dfda8699a9ebf6e"
+          }
+        }
+      ]
+    },
+    "off-oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-networkit/off-oracles/centrality-cpu.json",
+          "sha256": "1ee0c6930c9edd875c041d8fc38d26ec53f130bf4ea5c32e9078250842664729",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/cpu.json",
+          "sha256": "18f9d0d7f20a2b7ad2ab3812d0ac925da753efa791b84879b124022246c88cd7",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/flow-cpu.json",
+          "sha256": "2419a95b61d220530337c624c51898c37db174005a059de8d8d8078ac9fd1c28",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/flow-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/matching-cpu.json",
+          "sha256": "e64d45afc6de50ae1860a5fb3393a9617153768361e9a0d10b94251c86d4dba2",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/matching-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/mining-cpu.json",
+          "sha256": "ae638b7f43eb7bd0b93790a7a8b3378e3bdf9acbd940593aedb94d929b741ca9",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/mining-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/reference-cpu.json",
+          "sha256": "b6213a6186ecb60a27796142d122603eac1056ec70d5ff217aa787513ef9706f",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/reference-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/selection-cpu.json",
+          "sha256": "de2cceceac8690276be04574caa70553ef637490808ac6a008a0f295af937019",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/selection-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        },
+        {
+          "path": "validation/extension/high-networkit/off-oracles/structure-cpu.json",
+          "sha256": "f4c1679aa4a15b8d0df343cdb11ed09b4ef573d83f8c9d24c2c3ba1e91360b86",
+          "metadata": {
+            "path": "validation/extension/high-networkit/off-oracles/structure-cpu.json.metadata.json",
+            "sha256": "9ce5b1c725c092f45751f18cd74b299f164b4a000740f91a591f15794d87951b"
+          }
+        }
+      ]
+    }
+  },
+  "ctest": {
+    "root_cuda_off": {
+      "path": "validation/extension/high-networkit/ctest-root.log",
+      "sha256": "d99c5d48b4f2c8fa3b19faa2f3bde38a7be7e971a4e19660b25565b8f84254bc",
+      "passed": 59,
+      "disabled_gpu": 17
+    },
+    "standalone_networkit": {
+      "path": "validation/extension/high-networkit/ctest-standalone.log",
+      "sha256": "0c60ec30b8f4aa2b8bf6cfb6477de31178fec94847283a5004aa6b519f43d10a",
+      "passed": 53
+    }
+  },
+  "native_audit": {
+    "enabled_cpu": {
+      "path": "validation/extension/high-networkit/native-audit.json",
+      "sha256": "945b6c3d4b78388ec4cbd26a437f0eb73dac3798e9e1caae2cfdfd723a1ae363",
+      "verified_cpu_profiles": 89
+    },
+    "disabled_cpu": {
+      "path": "validation/extension/high-networkit/off-audit.json",
+      "sha256": "bc923520865b6ed2732572d44014c290c3649dac5bd0a2a7af66d2855c527d14",
+      "verified_cpu_profiles": 82
+    },
+    "combined": {
+      "path": "validation/extension/high-networkit/combined-admission.json",
+      "sha256": "dd6bd922e235e789dcc78056874ec841f7b2cb964f38e55820d30e9fc6728ffd",
+      "verified_cpu_profiles": 89,
+      "verified_gpu_profiles": 4
+    }
+  },
+  "native_execution_evidence": {
+    "path": "catalog/native_execution_evidence.json",
+    "sha256": "6ea849ac94b620778991611547f5b77825f1d949177a9a35daca105fa2c29c9b"
+  },
+  "installed_consumers": {
+    "path": "validation/extension/high-networkit/installed/summary.json",
+    "sha256": "f1769791b6c030d00f99fa2a145652940f0509aa689d542ef0a82857352314ba",
+    "calls_passed": 14,
+    "target": "GraphMine::runtime",
+    "languages": [
+      "C",
+      "C++17"
+    ],
+    "installed_worker_execve_observed": true
+  },
+  "stubs": {
+    "path": "validation/extension/high-networkit/stubs.json",
+    "sha256": "62f3d6d9895f3ed6267b4b5751d6405cc7e14ac6a459400e65052246be9b9304",
+    "metadata": {
+      "path": "validation/extension/high-networkit/stubs.metadata.json",
+      "sha256": "0a4aac2b336daee5a54b6812e9ea710149732ae4ebe957afeceb8c8afe882acd"
+    },
+    "checks_passed": 7
+  },
+  "frontend": {
+    "path": "validation/extension/high-networkit/frontend.log",
+    "sha256": "a95329c4b36dfbfca1e9b48ea459a704373b21b9e062ea3ae59236dfdcd658a3",
+    "contracts": "passed",
+    "typescript": "passed",
+    "unit_tests_passed": 39
+  },
+  "python_audit": {
+    "path": "catalog/python_analytics_coverage.json",
+    "sha256": "4c67af70844252ae77de42b13aa9b7b91422e8e139f7ef3df824168f47fd95ba"
+  },
+  "tier_parity": {
+    "report": "validation/python_analytics/cpu-native-ingestion.xml",
+    "sha256": "6b5339166186c0db0b548b14aec9fc5fc7bae40e9b1436141b861aa04e31621c",
+    "passed": 23,
+    "skipped_gpu": 3,
+    "new_networkit_exact_cases_passed": 12,
+    "scope": "Six exact NetworKit profiles against independent NetworkX twins, including the explicit Katz baseline; PLP has no exact-twin equivalence claim"
+  },
+  "metadata_checks": [
+    "generate_families --check",
+    "validate_families",
+    "sync_problem_contracts",
+    "build_site_catalog --check",
+    "build_catalog.mjs",
+    "git diff --check"
+  ],
+  "limitations": [
+    "Known Studio .quality-stars browser failure; dataset-studio remains unchanged and out of scope",
+    "GPU-only Python parity skips in the CPU suite; the combined native cuGraph regression passed separately",
+    "Optional browser, GPU and database checks skipped by the agent are not claimed passed",
+    "NetworKit LPA is heuristic; no modularity-optimum or exact-partition equivalence claim",
+    "NetworKit spectral APIs have no iteration cap; explicit max_iterations=null, finite job deadlines and independent residual checks apply",
+    "Katz requires explicit neighbor_offset baseline; the uniform-baseline default is unchanged",
+    "KADABRA is deferred, with no backend or replacement sampler registered",
+    "Only seven High-priority NetworKit candidates are closed; 16 lower-priority NetworKit rows remain planned",
+    "S2 private-submodule choice is approved; S3 for embedded fork sources and other license-gated candidates remains pending",
+    "Historical GPU backends and Python GPU reference suites were not all revalidated",
+    "Production selection stays on native ordering; extension benchmarking/model training is a later phase"
+  ],
+  "evidence_storage": "Detailed local reports are ignored artifacts. Checked-in hashes identify these runs; missing or stale reports on another machine cannot confer verification."
+}

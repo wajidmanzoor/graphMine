@@ -1,4 +1,4 @@
-# Extension status — High NetworKit batch in progress
+# Extension status — High NetworKit batch validated
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
@@ -7,7 +7,8 @@ on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib
 PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
 CI jobs and merged through PR #11 as `1b1fb993`. The current batch branch is
-`ext/3-high-networkit`. The fork remains deferred pending the separate S3 decision.
+`ext/3-high-networkit`, with [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
+awaiting CI. The fork remains deferred pending the separate S3 decision.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
@@ -15,6 +16,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [S3_LICENSE_REVIEW.md](S3_LICENSE_REVIEW.md),
 [phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json),
 [phase1_checks.json](phase1_checks.json), [high_libcugraph_checks.json](high_libcugraph_checks.json),
+[high_networkit_checks.json](high_networkit_checks.json),
 [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md), [private_fork_review.json](private_fork_review.json),
 [DISPATCH.md](DISPATCH.md).
 
@@ -22,9 +24,10 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-**Four native candidate backends are done** (CSV 184, 208, 216, 224), leaving
-347 integrations planned. Source-present records still require their individual
-completion gates. CSV 437 is newly deferred for a missing upstream solver.
+**Eleven native candidate backends are done**, including seven NetworKit profiles
+(CSV 142, 196, 210, 214, 226, 433, 438), leaving 340 integrations planned.
+Source-present records still require their individual completion gates.
+CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screening.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
@@ -41,13 +44,13 @@ completion gates. CSV 437 is newly deferred for a missing upstream solver.
 
 | Status | Native | Python | Java | MATLAB | Total |
 |---|---:|---:|---:|---:|---:|
-| Done | 4 | 0 | 0 | 0 | 4 |
-| Planned integrate | 181 | 166 | 0 | 0 | 347 |
+| Done | 11 | 0 | 0 | 0 | 11 |
+| Planned integrate | 174 | 166 | 0 | 0 | 340 |
 | Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
 | Deferred | 53 | 6 | 2 | 1 | 62 |
 | Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
 
-The completed rows are three New problem records and one New algorithm record.
+The completed rows are nine New problem records and two New algorithm records.
 
 The tag table uses reviewed tags. The original input has 207 duplicate-backend,
 99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
@@ -59,7 +62,7 @@ problems, only distance-oracle and k-plex currently have every candidate gated.
 
 The batch adds **four native backend pairs**: CSV 184 sampled betweenness,
 208 eigenvector centrality, 216 HITS and 224 Katz centrality. The unified catalog
-now has **85 problems, 145 native pairs and 86 existing Python profiles** across
+at that checkpoint had **85 problems, 145 native pairs and 86 existing Python profiles** across
 16 families. The three new problems ship contracts, requirements, reading guides,
 nine routing cases including near misses, documentation and result-view profiles.
 
@@ -108,9 +111,9 @@ counts, hashes and limitations. Detailed batch reports live under `validation/ex
 and report hashes bind the evidence to this build. Generated local artifacts must
 be recreated on another machine; their absence must not confer verification.
 
-## High-priority NetworKit batch (in progress)
+## High-priority NetworKit batch
 
-CSV 142, 196, 210, 214, 226, 433 and 438 are being integrated from the
+CSV 142, 196, 210, 214, 226, 433 and 438 are integrated and validated from the
 unchanged public NetworKit pin `81664f058c5fab70683cd76e61202e76db0acf91`.
 The optional `GRAPHMINE_WITH_NETWORKIT=ON` build compiles its C++20 static
 library into a native worker, preserving the C++17 runtime ABI. The MIT root,
@@ -128,12 +131,23 @@ Binding checks pass 54 CPU cases with 96 optional GPU checks skipped; the
 separate combined-build GPU suite passes 68 cases. Frontend contracts,
 TypeScript and 39 unit tests pass. Scheduler/backend-policy checks pass 87 cases.
 
-The first full Python run passed 29,844 cases with three GPU-only skips. A final
-full Python run and full agent run are in progress after the evidence-indexing
-and scheduler fixes. No NetworKit plan row is marked done until those final
-checks have been reviewed. The source catalog has **89 problems and 238 pairs
-(152 native, 86 Python)**. Four new problems have contracts and three routing
-cases apiece, including near misses.
+The final full Python run passes **29,845 cases with three GPU-only skips**;
+its source and dependency audit passes. This includes 23 passing exact parity
+cases, 12 for the new NetworKit profiles. Standalone CTest passes 53 cases;
+catalog/site checks pass 38.
+
+The full agent run records **2,453 passed, 63 skipped, two failures and no
+errors**, with unchanged sources. One failure was missing local Vega packages
+in this worktree: after installing the existing locked visualization dependencies,
+all **15 chart tests pass**. No application source changed. The remaining failure
+is the known Studio `.quality-stars` browser case; `dataset-studio/` is unchanged.
+The original full-run counts and successful follow-up are retained separately,
+not combined into a claim that the full run had no failures.
+
+The source catalog has **89 problems and 238 pairs (152 native, 86 Python)**.
+Four new problems have contracts and three routing cases apiece, including
+near misses. [The batch check report](high_networkit_checks.json) records the
+exact reports, source/binary/worker hashes, completion counts and limitations.
 
 NetworKit Katz requires the explicit `neighbor_offset` baseline and uncapped
 iteration mode; its pinned recurrence differs from the existing uniform Katz
