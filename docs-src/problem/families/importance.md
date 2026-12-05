@@ -42,18 +42,24 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | — | Exact |
 | [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | — | `libcugraph` (optional build) | Numerical |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | — | `libcugraph` (optional build) | Numerical |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | `libcugraph` (optional build) | Numerical |
+| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | — | Exact |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | `libcugraph` (optional build) | Numerical |
 | [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
+
+**`closeness-centrality`** — Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.
 
 **`degree-centrality`** — Exact degree scores with outgoing, incoming, both or undirected-projection semantics. Drop loops, collapse duplicate edges and ignore weights. Optional normalization divides by n-1; isolates score zero.
 
 **`eigenvector-centrality`** — Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.
 
-**`katz-centrality`** — Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.
+**`harmonic-centrality`** — Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.
+
+**`katz-centrality`** — Default Katz scores solve z=alpha A-transpose z+beta with positive uniform beta. Explicit neighbor_offset adds alpha A-transpose 1 to that baseline. Alpha must remain below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.
 
 **`pagerank`** — Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.
 
@@ -82,6 +88,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Betweenness centrality — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Eigenvector centrality — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Katz centrality — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- NetworKit closeness-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- NetworKit eigenvector-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- NetworKit harmonic-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- NetworKit katz-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 
 ## Personalized PageRank and Random Walk with Restart {#personalized_pagerank_rwr}
 

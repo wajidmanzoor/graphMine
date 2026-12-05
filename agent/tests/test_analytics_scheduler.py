@@ -179,6 +179,20 @@ def test_workflow_admission_uses_verified_backends_and_explicit_devices():
     assert execution_admission(plan(("lookup", "gpu")), cards) == ("gpu", set())
 
 
+@pytest.mark.parametrize("backend_id", ["cpp", "networkit", "networkit-label-propagation-lpa"])
+@pytest.mark.parametrize("policy", ["auto", "cpu"])
+def test_explicit_native_cpu_backend_does_not_require_a_gpu(backend_id, policy):
+    cards = [{"id": "cpu-or-gpu", "execution": {"cpu": True, "gpu": True}, "backends": [
+        {"id": backend_id, "device": "cpu", "verified": True},
+        {"id": "libcugraph", "device": "gpu", "verified": True, "verified_devices": ["GPU-B"]},
+    ]}]
+    step = {"problem": "cpu-or-gpu", "backend": backend_id, "device": policy}
+    assert execution_admission({"device": "auto", "steps": [step]}, cards) == ("cpu", set())
+    assert execution_admission({"device": "auto", "steps": [{**step, "device": "gpu"}]}, cards) == ("gpu", set())
+    mixed = {"device": "auto", "steps": [step, {"problem": "cpu-or-gpu", "backend": "libcugraph", "device": "gpu"}]}
+    assert execution_admission(mixed, cards) == ("gpu", {"GPU-B"})
+
+
 @pytest.mark.asyncio
 async def test_auto_prefers_verified_gpu_and_falls_back_when_unavailable(settings):
     service = scheduler(settings)

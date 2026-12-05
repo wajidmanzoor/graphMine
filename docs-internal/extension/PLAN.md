@@ -516,3 +516,14 @@ shared dependency. Current totals remain **352 integrate, 29 already-present,
 including the original 45; approval of the two fork components would not clear
 the others. Source hashes and inspection limits are in
 [private_fork_review.json](private_fork_review.json).
+
+## High NetworKit execution update
+
+The current branch is `ext/3-high-networkit`, based on the merged public cuGraph
+batch. CSV 142, 196, 210, 214, 226, 433 and 438 are in progress with one pinned
+public submodule and a C++20 native worker. The main runtime remains C++17.
+CSV 185 is deferred after independent KADABRA correctness screening; see
+[the review](NETWORKIT_KADABRA_REVIEW.json). Its sampler is not registered.
+Current actions are **351 integrate, 29 already-present, 62 defer, 2 reject**;
+**4 done**, with this seven-backend batch still awaiting completion gates.
+Private-fork S3 questions remain pending and do not block permissive libraries.

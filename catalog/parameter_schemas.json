@@ -3165,6 +3165,19 @@
       "seed": {
         "type": "integer",
         "default": 0
+      },
+      "method": {
+        "type": "string",
+        "default": "objective_optimization",
+        "enum": [
+          "objective_optimization",
+          "label_propagation"
+        ]
+      },
+      "label_propagation_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
       }
     },
     "required": [],
@@ -3806,9 +3819,16 @@
         "default": 1e-09
       },
       "max_iterations": {
-        "type": "integer",
-        "minimum": 1,
-        "default": 1000
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1000
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -3852,9 +3872,132 @@
         "default": 1e-09
       },
       "max_iterations": {
-        "type": "integer",
-        "minimum": 1,
-        "default": 1000
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "baseline_mode": {
+        "type": "string",
+        "default": "uniform",
+        "enum": [
+          "uniform",
+          "neighbor_offset"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "closeness-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "direction_mode": {
+        "type": "string",
+        "default": "incoming",
+        "enum": [
+          "incoming",
+          "outgoing",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "normalization": {
+        "type": "string",
+        "default": "wasserman_faust",
+        "enum": [
+          "wasserman_faust",
+          "standard"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "harmonic-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "direction_mode": {
+        "type": "string",
+        "default": "incoming",
+        "enum": [
+          "incoming",
+          "outgoing",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "normalized": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "eccentricity-diameter-radius": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "direction_mode": {
+        "type": "string",
+        "default": "outgoing",
+        "enum": [
+          "incoming",
+          "outgoing",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "local-clustering-coefficient": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "direction_mode": {
+        "type": "string",
+        "default": "undirected_projection",
+        "enum": [
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted"
+        ]
       }
     },
     "required": [],

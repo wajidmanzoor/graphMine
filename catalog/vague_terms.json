@@ -83,6 +83,46 @@
       "families": [
         "importance"
       ]
+    },
+    {
+      "term": "close to everyone",
+      "question": "Do you want ordinary distance closeness, harmonic closeness, or distance extremes?",
+      "interpretations": [
+        {
+          "problem": "closeness-centrality",
+          "label": "Reciprocal total distance with reachability correction"
+        },
+        {
+          "problem": "harmonic-centrality",
+          "label": "Sum reciprocal distances; unreachable vertices contribute zero"
+        },
+        {
+          "problem": "eccentricity-diameter-radius",
+          "label": "Farthest reachable distances, centers and periphery"
+        }
+      ],
+      "families": [
+        "importance",
+        "measures"
+      ]
+    },
+    {
+      "term": "clustering",
+      "question": "Do you want neighbor clustering coefficients or a partition into communities?",
+      "interpretations": [
+        {
+          "problem": "local-clustering-coefficient",
+          "label": "How often neighbors are connected"
+        },
+        {
+          "problem": "community-detection",
+          "label": "Groups of densely related vertices"
+        }
+      ],
+      "families": [
+        "communities",
+        "measures"
+      ]
     }
   ]
 }

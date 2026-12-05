@@ -7,7 +7,7 @@
 namespace graphmine::runtime {
 namespace {
 // These operations only normalize inputs and verify the returned vectors.
-// Every iterative solve remains in the unchanged pinned cuGraph implementation.
+// Every iterative solve remains in the unchanged pinned upstream implementation.
 void check_scores(const std::vector<double>& scores, std::size_t n, bool l2) {
   require(scores.size() == n, "Incomplete centrality score vector");
   long double norm = 0;
@@ -46,19 +46,20 @@ void check_residual(long double residual, double tolerance) {
   if (!std::isfinite(residual) || residual > std::max(tolerance, 1e-12))
     throw Failure("convergence_failure", "Centrality residual exceeds the declared tolerance");
 }
-json::object spectral(const Graph& graph, const json::object& args, bool katz,
+json::object spectral(const Graph& graph, const json::object& args, bool katz, const std::string& backend,
                        int device, Work& work) {
-  if (katz) fields(args, {"alpha", "beta", "direction_mode", "weight_mode", "tolerance", "max_iterations"});
+  if (katz) fields(args, {"alpha", "beta", "direction_mode", "weight_mode", "tolerance", "max_iterations", "baseline_mode"});
   else fields(args, {"direction_mode", "weight_mode", "tolerance", "max_iterations"});
   const auto direction = args.contains("direction_mode") ? string(args.at("direction_mode"), "direction_mode") : "incoming";
   require(direction == "incoming" || direction == "outgoing" || direction == "undirected_projection", "Unknown direction_mode");
   const auto weight_mode = args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "unweighted";
   require(weight_mode == "unweighted" || weight_mode == "edge_weight", "Unknown weight_mode");
   const auto tolerance = args.contains("tolerance") ? number(args.at("tolerance"), "tolerance") : 1e-9;
-  const auto iterations = args.contains("max_iterations") ? uint(args.at("max_iterations"), "max_iterations") : 1000;
+  const bool uncapped = args.contains("max_iterations") && args.at("max_iterations").is_null();
+  const auto iterations = uncapped ? 0 : args.contains("max_iterations") ? uint(args.at("max_iterations"), "max_iterations") : 1000;
   const auto alpha = katz && args.contains("alpha") ? number(args.at("alpha"), "alpha") : .1;
   const auto beta = katz && args.contains("beta") ? number(args.at("beta"), "beta") : 1;
-  require(tolerance > 0 && iterations > 0, "Tolerance and max_iterations must be positive");
+  require(tolerance > 0 && (uncapped || iterations > 0), "Tolerance and finite max_iterations must be positive");
   require(!katz || (alpha >= 0 && alpha <= 1 && beta > 0), "Katz requires alpha in [0,1] and beta > 0");
   // cuGraph scores from incoming arcs. Reverse the input only when the
   // caller asks for influence from successors rather than predecessors.
@@ -68,30 +69,40 @@ json::object spectral(const Graph& graph, const json::object& args, bool katz,
     row.erase(std::remove_if(row.begin(), row.end(), [](const Arc& arc) { return arc.weight == 0; }), row.end());
   const auto n = graph.vertex_count();
   work.output(n);
-  const auto upstream_tolerance = tolerance / (4.0 * std::max<std::size_t>(n, 1));
+  const auto step_tolerance = tolerance / (4.0 * std::max<std::size_t>(n, 1));
+  const auto upstream_tolerance = backend == "networkit" && !katz ? step_tolerance * step_tolerance : step_tolerance;
   require(upstream_tolerance > 0, "Tolerance is too small for the upstream floating-point profile");
-  auto scores = cugraph_spectral_centrality(input, katz, alpha, beta, upstream_tolerance, iterations, device, work);
+  std::vector<double> scores;
+  if (backend == "networkit") {
+    const auto response = networkit_call(input, true, katz ? "katz" : "eigenvector",
+        {{"alpha", alpha}, {"beta", beta}, {"tolerance", upstream_tolerance}}, work);
+    for (const auto& value : response.at("scores").as_array()) scores.push_back(number(value, "NetworKit score"));
+  } else {
+    scores = cugraph_spectral_centrality(input, katz, alpha, beta, upstream_tolerance, iterations, device, work);
+  }
   check_scores(scores, n, true);
-  std::vector<long double> product(n, 0);
+  std::vector<long double> product(n, 0), baseline(n, beta);
   for (VertexIndex u = 0; u < n; ++u)
     for (const auto& arc : input.rows[u]) {
       work.tick();
       product[arc.target] += static_cast<long double>(arc.weight) * scores[u];
+      if (katz && backend == "networkit") baseline[arc.target] += alpha * static_cast<long double>(arc.weight);
     }
   long double residual = 0, eigenvalue = 0, offset = 0;
   if (katz && n) {
-    // A normalized Katz vector satisfies x - alpha A^T x = c 1, c>0.
+    // A normalized Katz vector satisfies x - alpha A^T x = c b, c>0,
+    // with uniform b or the explicitly requested NetworKit neighbor offset.
     // Positivity also certifies alpha*rho(A)<1 for this nonnegative input.
     for (VertexIndex v = 0; v < n; ++v) {
       const auto difference = scores[v] - alpha * product[v];
       if (!(difference > 0))
         throw Failure("convergence_failure", "Katz attenuation does not admit a positive converged solution");
-      offset += difference;
+      offset += backend == "networkit" ? difference / baseline[v] : difference;
     }
     offset /= n;
     if (!(offset > 0)) throw Failure("convergence_failure", "Katz attenuation does not admit a positive converged solution");
     for (VertexIndex v = 0; v < n; ++v)
-      residual += std::abs(scores[v] - alpha * product[v] - offset);
+      residual += std::abs(scores[v] - alpha * product[v] - offset * (backend == "networkit" ? baseline[v] : 1.));
   } else {
     for (VertexIndex v = 0; v < n; ++v) eigenvalue += scores[v] * product[v];
     for (VertexIndex v = 0; v < n; ++v) residual += std::abs(product[v] - eigenvalue * scores[v]);
@@ -99,19 +110,27 @@ json::object spectral(const Graph& graph, const json::object& args, bool katz,
   }
   check_residual(residual, tolerance);
   json::object parameters{{"direction_mode", direction}, {"weight_mode", weight_mode},
-                          {"tolerance", tolerance}, {"max_iterations", iterations}};
-  if (katz) { parameters["alpha"] = alpha; parameters["beta"] = beta; }
+                          {"tolerance", tolerance}, {"max_iterations", uncapped ? json::value(nullptr) : json::value(iterations)}};
+  if (katz) {
+    parameters["alpha"] = alpha; parameters["beta"] = beta;
+    parameters["baseline_mode"] = backend == "networkit" ? "neighbor_offset" : "uniform";
+  }
   const auto rows = score_rows(graph, scores);
   json::object definition{{"centrality_measure", katz ? "katz" : "eigenvector"},
       {"direction_mode", direction}, {"weight_semantics", weight_mode == "edge_weight" ? "strength" : "unweighted"},
       {"normalization", "L2"}, {"parallel_edges", "sum"}, {"self_loops", "discard"},
-      {"initialization", katz ? "zero vector; uniform positive beta" : "uniform positive vector"},
+      {"initialization", backend == "networkit" ? "all-ones vector" : katz ? "zero vector; uniform positive beta" : "uniform positive vector"},
       {"zero_weight_arcs", "discard"}, {"parameters", parameters},
       {"tie_break", "numeric IDs before strings, then ascending stored value"}};
   json::object diagnostics{{"residual_l1", static_cast<double>(residual)},
       {"accepted_residual", std::max(tolerance, 1e-12)}, {"upstream_tolerance", upstream_tolerance},
       {"arithmetic", "float64"}};
   if (!katz) diagnostics["rayleigh_eigenvalue"] = static_cast<double>(eigenvalue);
+  if (backend == "networkit") {
+    diagnostics["upstream_threads"] = 1;
+    diagnostics["iteration_limit"] = nullptr;
+    diagnostics["upstream_stopping"] = "vector-length change; result independently checked against the requested residual";
+  }
   return {{"parameters", parameters}, {"quality", "numerical"}, {"complete", true},
           {"result", {{"vertices", rows}, {"ranked_vertices", ranking(graph, scores)},
                       {"score_definition", definition}, {"converged", true}, {"complete", true}}},
@@ -120,12 +139,12 @@ json::object spectral(const Graph& graph, const json::object& args, bool katz,
 }  // namespace
 
 json::object eigenvector_centrality(const Graph& graph, const json::object& args,
-                                    const std::string&, int device, Work& work) {
-  return spectral(graph, args, false, device, work);
+                                    const std::string& backend, int device, Work& work) {
+  return spectral(graph, args, false, backend, device, work);
 }
 json::object katz_centrality(const Graph& graph, const json::object& args,
-                             const std::string&, int device, Work& work) {
-  return spectral(graph, args, true, device, work);
+                             const std::string& backend, int device, Work& work) {
+  return spectral(graph, args, true, backend, device, work);
 }
 json::object hits(const Graph& graph, const json::object& args, const std::string&,
                    int device, Work& work) {

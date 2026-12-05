@@ -20,6 +20,22 @@ original profile hashes. New runtime entries remain unverified in agent
 capabilities until runtime-qualified reports are available. Production selection
 models and shared/current pointers are unchanged.
 
+## Additional native CPU backends
+
+Native execution and the agent scheduler use each backend's declared `device`;
+`cpp` is not the only native CPU backend. An explicit NetworKit selection under
+`device=auto` receives a CPU worker. Automatic native ordering still considers
+eligible CUDA implementations first, then native CPU entries in their declared
+order. Existing `cpp` defaults retain their position. Method-specific profiles
+such as label propagation require their explicit parameters and cannot silently
+replace a different requested method.
+
+The optional NetworKit worker uses the same C ABI and request deadline as the
+native runtime. Worker selection, executable bytes and dynamic dependencies are
+part of its evidence. CPU and CUDA builds made from the same source hash retain
+separate binary records. [The adapter guide](../../library/docs/networkit.md)
+documents input limits and installed-worker discovery.
+
 ## Shared contracts and legacy Python adapters
 
 Existing native parameter names, defaults and typed ports remain authoritative.

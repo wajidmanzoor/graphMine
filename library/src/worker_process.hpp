@@ -25,6 +25,13 @@
 
 extern char** environ;
 
+#ifndef GRAPHMINE_WORKER_BUILD_DIR
+#define GRAPHMINE_WORKER_BUILD_DIR ""
+#endif
+#ifndef GRAPHMINE_WORKER_INSTALL_DIR
+#define GRAPHMINE_WORKER_INSTALL_DIR ""
+#endif
+
 namespace graphmine::detail::isolated {
 namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
@@ -62,6 +69,7 @@ inline std::string worker_path(const std::string& name, const IsolatedBackendOpt
     if (fs::is_regular_file(candidate)) return candidate.string();
   }
   for (const auto& directory : {GRAPHMINE_WORKER_BUILD_DIR,GRAPHMINE_WORKER_INSTALL_DIR}) {
+    if (!*directory) continue;
     const auto candidate=fs::path(directory)/filename;
     if (fs::is_regular_file(candidate)) return candidate.string();
   }
@@ -74,13 +82,20 @@ inline std::string invoke_worker(const std::string& name, std::vector<std::strin
                           std::optional<Clock::time_point> deadline_override = std::nullopt) {
   arguments.insert(arguments.begin(),worker_path(name,options));
   std::vector<char*> argv;for (auto& arg:arguments) argv.push_back(arg.data());argv.push_back(nullptr);
-  std::string visible=std::to_string(options.execution.device_ids[0]);
-  if (const char* inherited=std::getenv("CUDA_VISIBLE_DEVICES")) {
-    std::istringstream stream(inherited);std::vector<std::string> devices;std::string token;
-    while (std::getline(stream,token,',')) devices.push_back(token);
-    if (options.execution.device_ids[0]>=static_cast<int>(devices.size()))
-      throw BackendError(StatusCode::execution_failed,"device id is outside CUDA_VISIBLE_DEVICES");
-    visible=devices[options.execution.device_ids[0]];
+  std::string visible;
+  // Empty device selection denotes a CPU worker and must also work with CUDA
+  // explicitly hidden. Existing GPU workers retain their ordinal remapping.
+  if (!options.execution.device_ids.empty()) {
+    const auto ordinal=options.execution.device_ids[0];
+    if (ordinal<0) throw BackendError(StatusCode::execution_failed,"negative worker device id");
+    visible=std::to_string(ordinal);
+    if (const char* inherited=std::getenv("CUDA_VISIBLE_DEVICES")) {
+      std::istringstream stream(inherited);std::vector<std::string> devices;std::string token;
+      while (std::getline(stream,token,',')) devices.push_back(token);
+      if (ordinal>=static_cast<int>(devices.size()))
+        throw BackendError(StatusCode::execution_failed,"device id is outside CUDA_VISIBLE_DEVICES");
+      visible=devices[ordinal];
+    }
   }
   std::vector<std::string> environment;
   for (char** entry=environ;*entry;++entry) {
@@ -119,7 +134,7 @@ inline std::string invoke_worker(const std::string& name, std::vector<std::strin
     if (timeout) {kill(own_group ? -pid : pid,SIGKILL);while(waitpid(pid,&status,0)<0 && errno==EINTR){};break;}
     std::this_thread::sleep_for(std::chrono::milliseconds(5));
   }
-  if (timeout) throw BackendError(StatusCode::resource_exhausted,"GPU worker timed out");
+  if (timeout) throw BackendError(StatusCode::resource_exhausted,name+" worker timed out");
   std::error_code ec;fs::file_size(logfile,ec);
   if (ec) throw BackendError(StatusCode::execution_failed,"worker output is missing");
   std::ifstream input(logfile);std::string output((std::istreambuf_iterator<char>(input)),{});

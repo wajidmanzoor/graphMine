@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from graphmine.evidence import native_worker_inventory
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPLETION_MODULES = {
@@ -19,6 +20,7 @@ COMPLETION_MODULES = {
     "test_native_table_projection.py",
     "test_native_original_gpu.py",
     "test_native_cugraph_extension.py",
+    "test_native_networkit_extension.py",
 }
 
 
@@ -67,9 +69,11 @@ def native_completion_evidence(request):
         return {str(path.relative_to(ROOT)): sha(path) for path in sorted(set(files))}
 
     before, binary = snapshot(), sha(library)
+    workers = native_worker_inventory(library, catalog)
     request.session.native_observed_problems = {}
     yield
     unchanged, same_binary = before == snapshot(), binary == sha(library)
+    same_workers = workers == native_worker_inventory(library, catalog)
     report = getattr(request.config.option, "xmlpath", None)
     if report:
         Path(report).parent.mkdir(parents=True, exist_ok=True)
@@ -81,6 +85,8 @@ def native_completion_evidence(request):
                     "source_files": before,
                     "sources_unchanged_during_run": unchanged,
                     "build_unchanged_during_run": same_binary,
+                    "native_workers": workers,
+                    "workers_unchanged_during_run": same_workers,
                     "device": os.environ.get("GRAPHMINE_EVIDENCE_DEVICE", "cpu"),
                     "gpu_hardware": getattr(request.session, "native_gpu_hardware", None),
                     "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
@@ -92,6 +98,6 @@ def native_completion_evidence(request):
             )
             + "\n"
         )
-    assert unchanged and same_binary, (
+    assert unchanged and same_binary and same_workers, (
         "Native completion sources/build changed during verification"
     )

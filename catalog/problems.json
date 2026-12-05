@@ -234,6 +234,16 @@
       "title": "Rank hubs and authorities",
       "description": "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
       "topic": "hits_hubs_authorities"
+    },
+    "closeness-centrality": {
+      "title": "Rank vertices by closeness",
+      "description": "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
+      "topic": "centrality_influential_node_mining"
+    },
+    "harmonic-centrality": {
+      "title": "Rank vertices by harmonic centrality",
+      "description": "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",
+      "topic": "centrality_influential_node_mining"
     }
   },
   "similarity": {
@@ -453,5 +463,16 @@
     }
   },
   "structure": {},
-  "measures": {}
+  "measures": {
+    "eccentricity-diameter-radius": {
+      "title": "Measure graph distances and their extremes",
+      "description": "Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.",
+      "topic": "eccentricity_diameter_radius"
+    },
+    "local-clustering-coefficient": {
+      "title": "Measure neighbor clustering and transitivity",
+      "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+      "topic": "local_clustering_coefficient"
+    }
+  }
 }

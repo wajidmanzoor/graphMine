@@ -111,3 +111,15 @@ The upstream license is retained beside the font as `Inter-LICENSE.txt`.
 ## cuGraph extension adapters
 
 CSV rows 184, 208, 216 and 224 use the unchanged public cuGraph submodule at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (26.10.0), under [Apache-2.0](library/third_party/cugraph/upstream/LICENSE). [Provenance](library/third_party/cugraph/PROVENANCE.json) records the source archive and license hashes. GraphMine links the upstream native distribution and compiles only its own adapters; no upstream patch is applied.
+
+## NetworKit extension adapters
+
+CSV rows 142, 196, 210, 214, 226, 433 and 438 use the unchanged public
+[NetworKit](https://github.com/networkit/networkit) submodule at
+`81664f058c5fab70683cd76e61202e76db0acf91`, under
+[MIT](library/third_party/networkit/upstream/License.txt).
+[Provenance](library/third_party/networkit/PROVENANCE.json) records source and
+license hashes, entry points and the nested TLX (BSL-1.0), TTMath (BSD-3-Clause)
+and DHB (MIT) pins. All four licenses are included in the installation.
+Upstream tests and Python bindings are disabled. No upstream patches are applied.
+The optional native worker is described in [the build guide](library/docs/networkit.md).

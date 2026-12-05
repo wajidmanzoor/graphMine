@@ -403,6 +403,102 @@
       "problems": [
         "hits"
       ]
+    },
+    {
+      "id": "importance-closeness-centrality-1",
+      "family": "importance",
+      "question": "Rank vertices by reciprocal total incoming distance with reachability correction.",
+      "problems": [
+        "closeness-centrality"
+      ]
+    },
+    {
+      "id": "importance-closeness-centrality-2",
+      "family": "importance",
+      "question": "Which vertices have high Wasserman-Faust closeness centrality?",
+      "problems": [
+        "closeness-centrality"
+      ]
+    },
+    {
+      "id": "importance-closeness-centrality-3",
+      "family": "importance",
+      "question": "Find vertices close to the rest of the network by shortest-path distance, rather than simply having many direct neighbors.",
+      "problems": [
+        "closeness-centrality"
+      ]
+    },
+    {
+      "id": "importance-harmonic-centrality-1",
+      "family": "importance",
+      "question": "Rank vertices by the sum of reciprocal incoming shortest-path distances.",
+      "problems": [
+        "harmonic-centrality"
+      ]
+    },
+    {
+      "id": "importance-harmonic-centrality-2",
+      "family": "importance",
+      "question": "Compute harmonic centrality while letting unreachable vertices contribute zero.",
+      "problems": [
+        "harmonic-centrality"
+      ]
+    },
+    {
+      "id": "importance-harmonic-centrality-3",
+      "family": "importance",
+      "question": "Use harmonic closeness on a disconnected graph; do not replace it with reciprocal average distance.",
+      "problems": [
+        "harmonic-centrality"
+      ]
+    },
+    {
+      "id": "measures-eccentricity-diameter-radius-1",
+      "family": "measures",
+      "question": "Return finite hop eccentricities, graph diameter and radius, and all centers and periphery vertices.",
+      "problems": [
+        "eccentricity-diameter-radius"
+      ]
+    },
+    {
+      "id": "measures-eccentricity-diameter-radius-2",
+      "family": "measures",
+      "question": "Find the largest reachable shortest-path distance from each vertex, ignoring unreachable pairs.",
+      "problems": [
+        "eccentricity-diameter-radius"
+      ]
+    },
+    {
+      "id": "measures-eccentricity-diameter-radius-3",
+      "family": "measures",
+      "question": "Find graph distance centers and periphery, rather than ranking vertices by closeness centrality.",
+      "problems": [
+        "eccentricity-diameter-radius"
+      ]
+    },
+    {
+      "id": "measures-local-clustering-coefficient-1",
+      "family": "measures",
+      "question": "Compute each vertex’s local clustering coefficient and the graph’s transitivity.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "measures-local-clustering-coefficient-2",
+      "family": "measures",
+      "question": "Measure the fraction of neighbor pairs joined by an edge, including zero scores for leaves.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "measures-local-clustering-coefficient-3",
+      "family": "measures",
+      "question": "Measure neighbor clustering coefficients; do not partition the graph into communities.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
     }
   ]
 }

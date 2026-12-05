@@ -65,3 +65,39 @@ def test_cugraph_centrality_matches_upstream_python_twin(problem):
         expected = {"scores":nx.eigenvector_centrality(oracle, tol=1e-13, max_iter=10000)}
     for port, reference in expected.items():
         assert {r["vertex"]:r["score"] for r in result["ports"][port]["value"]} == pytest.approx(reference, abs=2e-8)
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_NETWORKIT") != "1",
+                   reason="Optional native NetworKit parity requires its compiled worker")
+@pytest.mark.parametrize("directed", [False, True])
+@pytest.mark.parametrize("problem", ["closeness-centrality", "harmonic-centrality",
+    "eccentricity-diameter-radius", "local-clustering-coefficient", "eigenvector-centrality", "katz-centrality"])
+def test_networkit_exact_profiles_match_upstream_python_twin(directed, problem):
+    nx = pytest.importorskip("networkx")
+    vertices = [0, "0", 2**62 + 1, "end", "isolate"]
+    edges = [(vertices[i], vertices[(i+1) % 4]) for i in range(4)] + [(0, 2**62+1)]
+    graph = Graph.from_edges(edges, vertices=vertices, directed=directed)
+    ref = nx.DiGraph() if directed else nx.Graph()
+    ref.add_nodes_from(vertices)
+    ref.add_edges_from(edges)
+    parameters, port, field = {}, "scores", "score"
+    if problem == "closeness-centrality":
+        expected = nx.closeness_centrality(ref)
+    elif problem == "harmonic-centrality":
+        expected = nx.harmonic_centrality(ref)
+    elif problem == "local-clustering-coefficient":
+        expected = nx.clustering(ref.to_undirected())
+    elif problem == "eccentricity-diameter-radius":
+        expected = {v: max(d.values()) for v, d in nx.all_pairs_shortest_path_length(ref)}
+        port, field = "eccentricities", "eccentricity"
+    elif problem == "eigenvector-centrality":
+        parameters = {"max_iterations": None, "tolerance": 1e-6}
+        expected = nx.eigenvector_centrality(ref, max_iter=10000, tol=1e-13)
+    else:
+        parameters = {"max_iterations": None, "baseline_mode": "neighbor_offset", "alpha": .1, "beta": 2.}
+        incoming = dict(ref.in_degree() if directed else ref.degree())
+        baseline = {v: 2. + .1 * incoming[v] for v in vertices}
+        expected = nx.katz_centrality(ref, alpha=.1, beta=baseline, max_iter=10000, tol=1e-13)
+    result = run(problem, graph, backend="networkit", device="cpu", parameters=parameters)
+    values = {r["vertex"]: r[field] for r in result["ports"][port]["value"]}
+    assert values == pytest.approx(expected, abs=3e-6 if problem == "eigenvector-centrality" else 1e-10)

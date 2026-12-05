@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "f4d43f002e6e28b9f9310542665ba2a3329d258fbc319928801905df89cad350"
+SOURCE_SHA256 = "6712d745cb2de28224588da855dfa47e21a69d09f9ddeaf12bf523ab891cd6f0"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -86,7 +86,9 @@ FAMILIES = [{'id': 'records',
                'influence-maximization',
                'eigenvector-centrality',
                'katz-centrality',
-               'hits']},
+               'hits',
+               'closeness-centrality',
+               'harmonic-centrality']},
  {'id': 'similarity',
   'title': 'Similarity & comparison',
   'description': 'How alike are two vertices or two graphs, or which link is missing? Compare network '
@@ -185,7 +187,7 @@ FAMILIES = [{'id': 'records',
                  'clustering and degree patterns with explicit normalization and disconnected-graph '
                  'conventions.',
   'deciding_question': 'What does this graph look like overall?',
-  'problems': []}]
+  'problems': ['eccentricity-diameter-radius', 'local-clustering-coefficient']}]
 
 PROBLEM_FAMILY = {p: f["id"] for f in FAMILIES for p in f["problems"]}
 
@@ -514,7 +516,23 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                         'L1-normalized hub and authority vectors with restored typed IDs and '
                                         'a checked residual. Empty input returns empty vectors; a nonempty '
                                         'edgeless graph is unsupported.',
-                         'topic': 'hits_hubs_authorities'}},
+                         'topic': 'hits_hubs_authorities'},
+                'closeness-centrality': {'title': 'Rank vertices by closeness',
+                                         'description': 'Complete incoming/outgoing or undirected-projection '
+                                                        'closeness using positive path lengths. Drop loops '
+                                                        'and retain minimum parallel length. Default '
+                                                        'Wasserman-Faust correction handles unreachable '
+                                                        'vertices; standard normalization requires connected '
+                                                        'input. Preserve typed IDs; isolates score zero.',
+                                         'topic': 'centrality_influential_node_mining'},
+                'harmonic-centrality': {'title': 'Rank vertices by harmonic centrality',
+                                        'description': 'Sum reciprocal positive shortest-path distances '
+                                                       'along incoming/outgoing arcs or an undirected '
+                                                       'projection. Drop loops and retain minimum parallel '
+                                                       'length; unreachable vertices contribute zero. '
+                                                       'Optional normalization divides by n-1. Preserve '
+                                                       'typed IDs and isolates.',
+                                        'topic': 'centrality_influential_node_mining'}},
  'similarity': {'simrank': {'title': 'Compare vertices by the similarity of their neighbors',
                             'description': 'Native float64 SimRank fixed-point iteration with a recomputed '
                                            'contraction error bound. Incoming or undirected-projection '
@@ -880,7 +898,25 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                            'unseen-relation inference.',
                                             'topic': 'knowledge_graph_embedding'}},
  'structure': {},
- 'measures': {}}
+ 'measures': {'eccentricity-diameter-radius': {'title': 'Measure graph distances and their extremes',
+                                               'description': 'Exact finite hop eccentricities, diameter, '
+                                                              'radius, centers and periphery. Choose '
+                                                              'outgoing/incoming traversal or undirected '
+                                                              'projection; drop loops, collapse duplicates '
+                                                              'and ignore weights. Unreachable vertices are '
+                                                              'omitted from each maximum, isolates score '
+                                                              'zero, and empty extrema are null. Preserve '
+                                                              'typed IDs.',
+                                               'topic': 'eccentricity_diameter_radius'},
+              'local-clustering-coefficient': {'title': 'Measure neighbor clustering and transitivity',
+                                               'description': 'Exact unweighted clustering coefficients on '
+                                                              'the simple undirected projection. Drop loops, '
+                                                              'collapse reciprocal/parallel edges and ignore '
+                                                              'weights. Degree below two scores zero; '
+                                                              'average over all vertices, including zeros. '
+                                                              'Return global transitivity, using zero for an '
+                                                              'empty denominator, with typed IDs.',
+                                               'topic': 'local_clustering_coefficient'}}}
 
 TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                           'description': 'Look up, filter and summarize stored vertex and edge records, '
@@ -1188,4 +1224,12 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                               'triples for relational link prediction.'},
  'hits_hubs_authorities': {'title': 'HITS Hubs and Authorities',
                            'description': 'Compute mutually reinforcing hub and authority scores on graph '
-                                          'topology, returning both complete vertex score vectors.'}}
+                                          'topology, returning both complete vertex score vectors.'},
+ 'eccentricity_diameter_radius': {'title': 'Eccentricity, Diameter, Radius, Center and Periphery',
+                                  'description': 'Compute the maximum finite hop distance from each vertex, '
+                                                 'the extrema of these eccentricities, and all vertices '
+                                                 'attaining them.'},
+ 'local_clustering_coefficient': {'title': 'Local Clustering Coefficient and Transitivity',
+                                  'description': 'Measure the fraction of adjacent neighbor pairs around '
+                                                 'each vertex, their mean over all vertices, and global '
+                                                 'transitivity.'}}

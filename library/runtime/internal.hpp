@@ -79,6 +79,13 @@ Search cpu_bfs(const std::vector<std::vector<VertexIndex>>& adjacency, VertexInd
                std::optional<std::uint64_t> depth, Work& work);
 
 bool cugraph_compiled() noexcept;
+bool networkit_compiled() noexcept;
+json::object networkit_call(const WeightedGraph&, bool weighted, const std::string& operation,
+                            const json::object& parameters, Work&);
+json::object closeness_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object harmonic_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object local_clustering_coefficient(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object eccentricity_diameter_radius(const Graph&, const json::object&, const std::string&, int, Work&);
 bool cugraph_extension_compiled() noexcept;
 bool gpu_available(int device) noexcept;
 std::string cugraph_version();

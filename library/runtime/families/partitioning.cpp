@@ -78,7 +78,7 @@ SignedInput signed_input(const Graph& graph, bool weighted, Work& work) {
 json::object community_detection(const Graph& graph, const json::object& args, const std::string& backend,
                                  int device, Work& work) {
   using namespace family_util;
-  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed"});
+  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations"});
   require(!graph.directed(), "Community detection requires undirected input");
   const auto objective =
       choice(args, "quality_function", "modularity", {"modularity", "constant_potts_model"});
@@ -101,7 +101,22 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   }
   std::vector<std::size_t> selected(n);
   std::iota(selected.begin(), selected.end(), 0);
-  if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
+  const bool labels = backend == "networkit-label-propagation-lpa";
+  const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
+  std::uint64_t label_iterations = 0;
+  if (labels) {
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+                                     weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    const auto response = networkit_call(input, weight_mode == "edge_weight", "label_propagation",
+                                        {{"max_iterations", label_limit}, {"seed", seed}}, work);
+    const auto& assignment = response.at("assignment").as_array();
+    if (assignment.size() != n) throw Failure("correctness_mismatch", "Incomplete label-propagation partition");
+    for (VertexIndex v = 0; v < n; ++v) {
+      selected[v] = uint(assignment[v], "community label");
+      if (selected[v] >= n) throw Failure("correctness_mismatch", "Invalid upstream community label");
+    }
+    label_iterations = uint(response.at("iterations"), "label iterations");
+  } else if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
   Exact best = 0;
   bool optimal = n == 0 || total == 0;
   if (total > 0 && backend != "cpp") {
@@ -211,6 +226,16 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   result["diagnostics"] = json::object{
       {"solver", backend != "cpp" ? backend : optimal ? "native_exact_partition_search" : "native_positive_gain_vertex_moves"},
       {"arithmetic", "exact rational"}};
+  if (labels) {
+    result.at("parameters").as_object()["method"] = "label_propagation";
+    result.at("parameters").as_object()["label_propagation_iterations"] = label_limit;
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["arithmetic"] = "float64 label weights; exact rational diagnostic modularity";
+    diagnostics["quality_score_role"] = "diagnostic; not the label-propagation objective";
+    diagnostics["upstream_threads"] = 1;
+    diagnostics["label_iterations"] = label_iterations;
+    diagnostics["label_stability"] = label_iterations < label_limit ? "upstream stopped before cap" : "not certified at cap";
+  }
   return result;
 }
 json::object balanced_partitioning(const Graph& graph, const json::object& args, const std::string& backend,

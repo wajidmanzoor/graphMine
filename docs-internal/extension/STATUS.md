@@ -1,4 +1,4 @@
-# Extension status — private-fork review
+# Extension status — High NetworKit batch in progress
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
@@ -7,7 +7,7 @@ on `ext/1-unified-catalog`, based on the Phase 0 commit `b7565955` on `expandLib
 PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
 CI jobs and merged through PR #11 as `1b1fb993`. The current batch branch is
-`ext/3-high-cugraph-gthinker`.
+`ext/3-high-networkit`. The fork remains deferred pending the separate S3 decision.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
@@ -20,31 +20,31 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 ## Counts
 
-There are 352 rows marked integrate, 29 source-present records, 61 deferrals and
+There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
 **Four native candidate backends are done** (CSV 184, 208, 216, 224), leaving
-348 integrations planned. Source-present records still require their individual
+347 integrations planned. Source-present records still require their individual
 completion gates. CSV 437 is newly deferred for a missing upstream solver.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | java library | 0 | 0 | 2 | 0 | 2 |
 | matlab library | 0 | 0 | 1 | 0 | 1 |
-| native (C++/CUDA library) | 186 | 0 | 52 | 2 | 240 |
+| native (C++/CUDA library) | 185 | 0 | 53 | 2 | 240 |
 | python library | 166 | 29 | 6 | 0 | 201 |
 
 | Tag | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | Duplicate backend | 127 | 29 | 33 | 2 | 191 |
-| New algorithm | 96 | 0 | 19 | 0 | 115 |
+| New algorithm | 95 | 0 | 20 | 0 | 115 |
 | New problem | 129 | 0 | 9 | 0 | 138 |
 
 | Status | Native | Python | Java | MATLAB | Total |
 |---|---:|---:|---:|---:|---:|
 | Done | 4 | 0 | 0 | 0 | 4 |
-| Planned integrate | 182 | 166 | 0 | 0 | 348 |
+| Planned integrate | 181 | 166 | 0 | 0 | 347 |
 | Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
-| Deferred | 52 | 6 | 2 | 1 | 61 |
+| Deferred | 53 | 6 | 2 | 1 | 62 |
 | Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
 
 The completed rows are three New problem records and one New algorithm record.
@@ -107,6 +107,48 @@ counts, hashes and limitations. Detailed batch reports live under `validation/ex
 `validation/python_analytics/cpu-native-ingestion.xml`. Source, binary, dependency
 and report hashes bind the evidence to this build. Generated local artifacts must
 be recreated on another machine; their absence must not confer verification.
+
+## High-priority NetworKit batch (in progress)
+
+CSV 142, 196, 210, 214, 226, 433 and 438 are being integrated from the
+unchanged public NetworKit pin `81664f058c5fab70683cd76e61202e76db0acf91`.
+The optional `GRAPHMINE_WITH_NETWORKIT=ON` build compiles its C++20 static
+library into a native worker, preserving the C++17 runtime ABI. The MIT root,
+BSL-1.0 TLX, BSD-3-Clause TTMath and MIT DHB licenses and dependency pins are
+recorded in `library/third_party/networkit/PROVENANCE.json`.
+
+Current native evidence admits all **89 CPU backend pairs**, including the seven
+NetworKit profiles. The combined cuGraph/NetworKit build additionally admits the
+four cuGraph profiles from the preceding batch, with no verification issues.
+Native completion passes **296 cases** on both enabled build layouts and **178**
+with NetworKit disabled. Installed C and C++ consumers pass **14 calls** and
+trace the installed worker. CUDA-off CTest passes **59 cases** (17 disabled GPU
+cases); all seven disabled NetworKit profiles report `backend_unavailable`.
+Binding checks pass 54 CPU cases with 96 optional GPU checks skipped; the
+separate combined-build GPU suite passes 68 cases. Frontend contracts,
+TypeScript and 39 unit tests pass. Scheduler/backend-policy checks pass 87 cases.
+
+The first full Python run passed 29,844 cases with three GPU-only skips. A final
+full Python run and full agent run are in progress after the evidence-indexing
+and scheduler fixes. No NetworKit plan row is marked done until those final
+checks have been reviewed. The source catalog has **89 problems and 238 pairs
+(152 native, 86 Python)**. Four new problems have contracts and three routing
+cases apiece, including near misses.
+
+NetworKit Katz requires the explicit `neighbor_offset` baseline and uncapped
+iteration mode; its pinned recurrence differs from the existing uniform Katz
+contract. LPA has an explicit approximate mode. The worker uses one
+OpenMP thread and inherits the job deadline. See [the adapter guide](../../library/docs/networkit.md)
+for formulas, input limits and build instructions. Evidence now binds the
+selected worker and its dependencies as well as the runtime library.
+
+CSV 185 KADABRA is newly deferred: unchanged upstream sampling failed directed
+termination and undirected error-bound screening. Three seeds on a 12-vertex
+fixture each took 8,142,611 samples and exceeded the requested 0.0012 error
+bound by similar margins (observed errors 0.00685–0.00714). Source inspection
+found inconsistent path multiplicity use and unresolved directed traversal in
+backtracking. [The review](NETWORKIT_KADABRA_REVIEW.json) retains the exact graph,
+raw outputs and oracle scores. No KADABRA runtime mode is registered.
 
 ## Private-fork review
 

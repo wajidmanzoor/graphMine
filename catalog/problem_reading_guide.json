@@ -358,5 +358,15 @@
     "formula": "h \\propto A a,\\quad a \\propto A^{T}h,\\quad \\|h\\|_1=\\|a\\|_1=1",
     "notation": "A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities; authorities receive links from strong hubs. Both score vectors are returned.",
     "question": "Which vertices are good hubs and which are authoritative destinations?"
+  },
+  "eccentricity_diameter_radius": {
+    "formula": "e(v)=max_{u: d(v,u)<infinity} d(v,u); D=max_v e(v); R=min_v e(v)",
+    "notation": "Distances follow the selected direction and count hops. Centers attain R and periphery vertices attain D. Unreachable vertices are omitted; an isolate has eccentricity zero.",
+    "question": "How far can each vertex reach, and which vertices lie at the distance extremes?"
+  },
+  "local_clustering_coefficient": {
+    "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
+    "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
+    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
   }
 }

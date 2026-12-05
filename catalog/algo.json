@@ -1855,7 +1855,7 @@
   "community-detection": {
     "cpp": {
       "title": "Divide a network into communities — cpp",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -1870,9 +1870,36 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "networkit-label-propagation-lpa": {
+      "title": "Divide a network into communities — networkit-label-propagation-lpa",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "networkit-label-propagation-lpa",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "approximate",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "method": "label_propagation required",
+        "solution_quality": "heuristic only",
+        "quality_score": "diagnostic modularity at resolution=1; not optimized",
+        "direction": "undirected",
+        "threading": "one thread; deterministic update order",
+        "iteration_cap": "label_propagation_iterations",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
     "gleiden": {
       "title": "Divide a network into communities — gleiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "gleiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1890,7 +1917,7 @@
     },
     "parallel-louvain": {
       "title": "Divide a network into communities — parallel-louvain",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-louvain",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1909,7 +1936,7 @@
     },
     "parallel-leiden": {
       "title": "Divide a network into communities — parallel-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-leiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1928,7 +1955,7 @@
     },
     "parallel-leiden-plus": {
       "title": "Divide a network into communities — parallel-leiden-plus",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-leiden-plus",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1947,7 +1974,7 @@
     },
     "networkx": {
       "title": "Divide a network into communities — networkx",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -1962,6 +1989,16 @@
         "parameters": {
           "seed": {
             "minimum": 0
+          },
+          "method": {
+            "choices": [
+              "objective_optimization"
+            ]
+          },
+          "label_propagation_iterations": {
+            "choices": [
+              1000
+            ]
           }
         },
         "dependency_extra": "reference",
@@ -3227,7 +3264,7 @@
       "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "turbo-bc",
       "device": "gpu",
-      "execution": "original all-source GPU Brandes kernels, float32 accumulation",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "turbo-bc",
@@ -3353,12 +3390,36 @@
         "sampling": null,
         "license_file": "library/third_party/cugraph/upstream/LICENSE"
       }
+    },
+    "networkit": {
+      "title": "Rank vertices by eigenvector centrality — networkit",
+      "description": "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "max_iterations": "must explicitly be null; upstream exposes no cap",
+        "convergence": "upstream vector-length stopping; independent requested residual may fail even after upstream terminates",
+        "normalization": "L2",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
     }
   },
   "katz-centrality": {
     "libcugraph": {
       "title": "Rank vertices by attenuated walk influence — libcugraph",
-      "description": "Katz scores solve z=alpha A-transpose z+beta with positive uniform beta and alpha below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+      "description": "Default Katz scores solve z=alpha A-transpose z+beta with positive uniform beta. Explicit neighbor_offset adds alpha A-transpose 1 to that baseline. Alpha must remain below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
       "backend_id": "libcugraph",
       "device": "gpu",
       "runtime": "native",
@@ -3375,6 +3436,133 @@
         "normalization": "L2",
         "sampling": null,
         "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "networkit": {
+      "title": "Rank vertices by attenuated walk influence — networkit",
+      "description": "Default Katz scores solve z=alpha A-transpose z+beta with positive uniform beta. Explicit neighbor_offset adds alpha A-transpose 1 to that baseline. Alpha must remain below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "baseline_mode": "neighbor_offset required: beta*1 + alpha*A^T*1",
+        "alpha": "strictly positive; literal zero is unsupported",
+        "max_iterations": "must explicitly be null; job deadline enforced",
+        "normalization": "L2; positive nonuniform-baseline residual checked",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    }
+  },
+  "closeness-centrality": {
+    "networkit": {
+      "title": "Rank vertices by closeness — networkit",
+      "description": "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
+        "weights": "unweighted or strictly positive distance",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    }
+  },
+  "harmonic-centrality": {
+    "networkit": {
+      "title": "Rank vertices by harmonic centrality — networkit",
+      "description": "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "normalization": "sum by default; optional division by n-1",
+        "weights": "unweighted or strictly positive distance",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    }
+  },
+  "eccentricity-diameter-radius": {
+    "networkit": {
+      "title": "Measure graph distances and their extremes — networkit",
+      "description": "Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "weights": "hop distances only",
+        "unreachable": "omit unreachable vertices from each maximum; not infinite-distance semantics",
+        "algorithm": "exact Eccentricity and Diameter, with reductions for radius/centers/periphery",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    }
+  },
+  "local-clustering-coefficient": {
+    "networkit": {
+      "title": "Measure neighbor clustering and transitivity — networkit",
+      "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "direction": "simple undirected projection",
+        "weights": "ignored",
+        "average_scope": "all vertices, including degree below two",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
       }
     }
   },
@@ -4133,7 +4321,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "rdmce",
       "device": "gpu",
-      "execution": "original GPU count plus bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "rdmce",
@@ -4152,7 +4340,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "mce-gpu",
       "device": "gpu",
-      "execution": "original GPU count plus bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "mce-gpu",
@@ -4171,7 +4359,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "g2-aimd",
       "device": "gpu",
-      "execution": "original GPU count plus bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "g2-aimd",
@@ -4229,7 +4417,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -4248,7 +4436,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -4267,7 +4455,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
@@ -4326,7 +4514,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "graphset",
       "device": "gpu",
-      "execution": "original GPU count plus optional bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "graphset",
@@ -4345,7 +4533,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "gamma",
       "device": "gpu",
-      "execution": "repaired original GPU count plus optional bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gamma",
@@ -4363,7 +4551,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "kcgpu",
       "device": "gpu",
-      "execution": "repaired original GPU count plus optional bounded native materialization",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "kcgpu",
@@ -4575,7 +4763,7 @@
       "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.",
       "backend_id": "kcore-gpu",
       "device": "gpu",
-      "execution": "original GPU peeling kernels",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "kcore-gpu",
@@ -4654,7 +4842,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -4672,7 +4860,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -4690,7 +4878,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
@@ -4748,7 +4936,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -4766,7 +4954,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -4784,7 +4972,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "original GPU witness plus native optimality proof",
+      "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",

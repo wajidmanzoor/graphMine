@@ -1,0 +1,45 @@
+{
+  "upstream": "https://github.com/networkit/networkit",
+  "commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+  "tree": "587eb6789db90e0debf2ca5a9738820fb17920bd",
+  "source_form": "unchanged public git submodule",
+  "git_archive_tar_sha256": "1e3d743463c5630f0873f56cd11fdad3865f5bdd79ece5f6f69f48e77e0488e0",
+  "archive_scope": "Top-level git archive; nested submodules are pinned separately below.",
+  "license": "MIT",
+  "license_path": "upstream/License.txt",
+  "license_sha256": "e48ef94dfed41c3fd5c74e4a0a2d39def5541803e899a378a0fd9c7b9f6e9f4b",
+  "dependencies": {
+    "extlibs/tlx": {
+      "commit": "2dd63ab839909f0b43cd02108a1869c4670b2c8e",
+      "license": "BSL-1.0",
+      "license_path": "LICENSE",
+      "license_sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "extlibs/ttmath": {
+      "commit": "5f90e8fadc0aeca6b2fb9ae8c75614887e952b93",
+      "license": "BSD-3-Clause",
+      "license_path": "COPYRIGHT",
+      "license_sha256": "654bab1a0d6f5bdf3de36f83c45198657e56921682c90ce7c683fa77fe1c32c9"
+    },
+    "extlibs/dhb": {
+      "commit": "fb413abb5936ccf30d47e30a448cb8799c63b127",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_sha256": "007337a0923566c994710df73ba09b1081e191346720aa775a19ac7cfb26776e"
+    }
+  },
+  "patches": [],
+  "build": "C++20 static upstream library and its pinned dependencies, linked into a native GraphMine worker; main GraphMine ABI stays C++17. Tests, architecture-specific optimization, and upstream Python bindings are disabled. Initial profiles use one OpenMP thread.",
+  "entrypoints": [
+    "NetworKit::PLP",
+    "NetworKit::Closeness",
+    "NetworKit::EigenvectorCentrality",
+    "NetworKit::HarmonicCloseness",
+    "NetworKit::KatzCentrality",
+    "NetworKit::Eccentricity::getValue",
+    "NetworKit::Diameter",
+    "NetworKit::LocalClusteringCoefficient",
+    "NetworKit::ClusteringCoefficient::exactGlobal"
+  ],
+  "validation": "Source provenance alone grants no execution admission. Matching build, worker, dependency, fixture and installed-consumer reports are required; see catalog/native_execution_evidence.json and docs-internal/extension/STATUS.md."
+}
