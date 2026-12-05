@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "scope": "Phase 0 inventory integrity and baseline metadata checks only",
+  "checks": [
+    {
+      "name": "branch",
+      "passed": true,
+      "details": "Documents prepared on expandLib"
+    },
+    {
+      "name": "444 rows and all unique input IDs",
+      "passed": true,
+      "details": "IDs 1\u2013444 in original order"
+    },
+    {
+      "name": "original input unchanged",
+      "passed": true,
+      "details": "869ff6d15845ba9fc0e20d78e4cfb0a0bbc4a2123b24cffecd4b20c702ef7a53"
+    },
+    {
+      "name": "all original CSV columns preserved",
+      "passed": true,
+      "details": "Tag corrections retain original values in Original tag; all other original fields match byte-decoded CSV values"
+    },
+    {
+      "name": "every plan row has required fields",
+      "passed": true,
+      "details": [
+        "Action",
+        "Final backend ID",
+        "Target file(s)",
+        "Build flag / extra",
+        "Reason",
+        "Phase",
+        "Batch",
+        "Dependency",
+        "Quality decision",
+        "Source pin(s)",
+        "Repository evidence",
+        "Status",
+        "Evidence path"
+      ]
+    },
+    {
+      "name": "valid actions",
+      "passed": true,
+      "details": {
+        "integrate": 353,
+        "already-present": 29,
+        "defer": 60,
+        "reject": 2
+      }
+    },
+    {
+      "name": "final IDs are valid and unique per problem",
+      "passed": true,
+      "details": "No duplicate (problem, final backend) pairs"
+    },
+    {
+      "name": "new IDs do not overwrite existing backends",
+      "passed": true,
+      "details": "Native IDs and existing reference provider IDs preserved"
+    },
+    {
+      "name": "all license-gate rows deferred",
+      "passed": true,
+      "details": "Original 15 copyleft + 30 check-license rows retained"
+    },
+    {
+      "name": "all private-fork rows deferred",
+      "passed": true,
+      "details": "S2 not cleared"
+    },
+    {
+      "name": "active rows have proposed immutable pins",
+      "passed": true,
+      "details": "Source inputs only; no build/algorithm validation inferred"
+    },
+    {
+      "name": "all local evidence paths exist",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "snapshot totals match CSV",
+      "passed": true,
+      "details": {
+        "integrate": 353,
+        "already-present": 29,
+        "defer": 60,
+        "reject": 2
+      }
+    },
+    {
+      "name": "dependency inventory covers each row once",
+      "passed": true,
+      "details": "103 source locations"
+    },
+    {
+      "name": "native baseline unchanged",
+      "passed": true,
+      "details": "82 problems and all 141 backend pairs unchanged"
+    },
+    {
+      "name": "no tracked implementation or generated edits",
+      "passed": true,
+      "details": "All additions are new Phase 0 documentation; user CSV remains unmodified"
+    },
+    {
+      "name": "no new algorithm completed claim",
+      "passed": true,
+      "details": "Zero new done rows; source presence is distinct from execution evidence"
+    },
+    {
+      "name": "missing no-code CSV waiver recorded",
+      "passed": true,
+      "details": "User waived missing nine-row input; no invented contents"
+    },
+    {
+      "name": "generated-family check",
+      "passed": true,
+      "details": "No-binary mode does not cover algo.json generation"
+    },
+    {
+      "name": "family-validator failure is the known baseline fixture",
+      "passed": true,
+      "details": {
+        "command": [
+          "python",
+          "tools/validate_families.py"
+        ],
+        "returncode": 1,
+        "stdout": "agent/tests/test_expert_correction_browser.py:32: unknown family identifier 'cores'\nFAIL: 1 taxonomy/reference errors\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "failing fixture is byte-identical to HEAD",
+      "passed": true,
+      "details": "agent/tests/test_expert_correction_browser.py"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/generate_families.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout": "Runnable problem catalog matches native registry\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "tools/validate_families.py"
+      ],
+      "returncode": 1,
+      "stdout": "agent/tests/test_expert_correction_browser.py:32: unknown family identifier 'cores'\nFAIL: 1 taxonomy/reference errors\n",
+      "stderr": ""
+    }
+  ],
+  "execution_tests_run": false,
+  "goal_complete": false,
+  "next_gate": "S1: user go required"
+}
