@@ -1,0 +1,785 @@
+// r_c_shortest_paths.hpp header file
+
+// Copyright Michael Drexl 2005, 2006.
+// Distributed under the Boost Software License, Version 1.0.
+// (See accompanying file LICENSE_1_0.txt or copy at
+// http://boost.org/LICENSE_1_0.txt)
+
+#ifndef BOOST_GRAPH_R_C_SHORTEST_PATHS_HPP
+#define BOOST_GRAPH_R_C_SHORTEST_PATHS_HPP
+
+#include <queue>
+#include <vector>
+#include <list>
+
+#include <memory>
+#include <boost/graph/detail/visitor_wrapper.hpp>
+#include <boost/graph/graph_traits.hpp>
+#include <boost/graph/iteration_macros.hpp>
+#include <boost/property_map/property_map.hpp>
+
+namespace boost
+{
+
+// r_c_shortest_paths_label struct
+template < class Graph, class ResourceContainer >
+struct r_c_shortest_paths_label
+{
+    r_c_shortest_paths_label(const unsigned long n,
+        const ResourceContainer& rc = ResourceContainer(),
+        const std::shared_ptr<
+            r_c_shortest_paths_label< Graph, ResourceContainer > >
+            pl
+        = std::shared_ptr<
+            r_c_shortest_paths_label< Graph, ResourceContainer > >(),
+        const typename graph_traits< Graph >::edge_descriptor& ed
+        = graph_traits< Graph >::edge_descriptor(),
+        const typename graph_traits< Graph >::vertex_descriptor& vd
+        = graph_traits< Graph >::vertex_descriptor())
+    : num(n)
+    , cumulated_resource_consumption(rc)
+    , p_pred_label(pl)
+    , pred_edge(ed)
+    , resident_vertex(vd)
+    , b_is_dominated(false)
+    , b_is_processed(false)
+    {
+    }
+
+    r_c_shortest_paths_label& operator=(const r_c_shortest_paths_label& other)
+    {
+        if (this == &other)
+            return *this;
+        this->~r_c_shortest_paths_label();
+        new (this) r_c_shortest_paths_label(other);
+        return *this;
+    }
+    const unsigned long num;
+    ResourceContainer cumulated_resource_consumption;
+    const std::shared_ptr<
+        r_c_shortest_paths_label< Graph, ResourceContainer > >
+        p_pred_label;
+    const typename graph_traits< Graph >::edge_descriptor pred_edge;
+    const typename graph_traits< Graph >::vertex_descriptor resident_vertex;
+    bool b_is_dominated;
+    bool b_is_processed;
+}; // r_c_shortest_paths_label
+
+template < class Graph, class ResourceContainer >
+inline bool operator==(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return l1.cumulated_resource_consumption
+        == l2.cumulated_resource_consumption;
+}
+
+template < class Graph, class ResourceContainer >
+inline bool operator!=(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return !(l1 == l2);
+}
+
+template < class Graph, class ResourceContainer >
+inline bool operator<(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return l1.cumulated_resource_consumption
+        < l2.cumulated_resource_consumption;
+}
+
+template < class Graph, class ResourceContainer >
+inline bool operator>(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return l2.cumulated_resource_consumption
+        < l1.cumulated_resource_consumption;
+}
+
+template < class Graph, class ResourceContainer >
+inline bool operator<=(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return l1 < l2 || l1 == l2;
+}
+
+template < class Graph, class ResourceContainer >
+inline bool operator>=(
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l1,
+    const r_c_shortest_paths_label< Graph, ResourceContainer >& l2)
+{
+    return l2 < l1 || l1 == l2;
+}
+
+namespace detail
+{
+
+    // Order by the pointed-to value, not by pointer identity. Works on any
+    // dereferenceable type.
+    template < class Pointer > struct deref_greater
+    {
+        bool operator()(const Pointer& a, const Pointer& b) const
+        {
+            return *a > *b;
+        }
+    };
+
+    // r_c_shortest_paths_dispatch function (body/implementation)
+    template < class Graph, class VertexIndexMap, class ResourceContainer,
+        class ResourceExtensionFunction, class DominanceFunction,
+        class LabelAllocator, class Visitor >
+    void r_c_shortest_paths_dispatch(const Graph& g,
+        const VertexIndexMap& vertex_index_map,
+        typename graph_traits< Graph >::vertex_descriptor s,
+        typename graph_traits< Graph >::vertex_descriptor t,
+        // each inner vector corresponds to a pareto-optimal path
+        std::vector<
+            std::vector< typename graph_traits< Graph >::edge_descriptor > >&
+            pareto_optimal_solutions,
+        std::vector< ResourceContainer >& pareto_optimal_resource_containers,
+        bool b_all_pareto_optimal_solutions,
+        // to initialize the first label/resource container
+        // and to carry the type information
+        const ResourceContainer& rc, ResourceExtensionFunction& ref,
+        DominanceFunction& dominance,
+        // to specify the memory management strategy for the labels
+        LabelAllocator /*la*/, Visitor vis)
+    {
+        auto& vis_ref = ::boost::graph::detail::deref_visitor(vis);
+
+        using edge_descriptor = typename graph_traits< Graph >::edge_descriptor;
+
+        pareto_optimal_resource_containers.clear();
+        pareto_optimal_solutions.clear();
+
+        size_t i_label_num = 0;
+
+        using label_type = r_c_shortest_paths_label< Graph, ResourceContainer >;
+        using label_allocator_type = typename std::allocator_traits<
+            LabelAllocator >::template rebind_alloc< label_type >;
+
+        label_allocator_type l_alloc;
+
+        using sp_label_type = std::shared_ptr< label_type >;
+        std::priority_queue< sp_label_type, std::vector< sp_label_type >,
+            deref_greater< sp_label_type > >
+            unprocessed_labels;
+
+        sp_label_type splabel_first_label = std::allocate_shared< label_type >(
+            l_alloc, i_label_num++, rc, sp_label_type(), edge_descriptor(), s);
+
+        unprocessed_labels.push(splabel_first_label);
+
+        using sp_label_list = std::list< sp_label_type >;
+
+        std::vector< sp_label_list > vec_vertex_labels_data(num_vertices(g));
+        iterator_property_map< typename std::vector< sp_label_list >::iterator,
+            VertexIndexMap >
+            vec_vertex_labels(vec_vertex_labels_data.begin(), vertex_index_map);
+        vec_vertex_labels[s].push_back(splabel_first_label);
+
+        using vec_last_valid_positions_for_dominance_data_type
+            = std::vector< typename sp_label_list::iterator >;
+        vec_last_valid_positions_for_dominance_data_type
+            vec_last_valid_positions_for_dominance_data(num_vertices(g));
+        iterator_property_map<
+            typename vec_last_valid_positions_for_dominance_data_type::iterator,
+            VertexIndexMap >
+            vec_last_valid_positions_for_dominance(
+                vec_last_valid_positions_for_dominance_data.begin(),
+                vertex_index_map);
+        BGL_FORALL_VERTICES_T(v, g, Graph)
+        {
+            put(vec_last_valid_positions_for_dominance, v,
+                vec_vertex_labels[v].begin());
+        }
+
+        std::vector< size_t > vec_last_valid_index_for_dominance_data(
+            num_vertices(g), 0);
+        iterator_property_map< std::vector< size_t >::iterator, VertexIndexMap >
+            vec_last_valid_index_for_dominance(
+                vec_last_valid_index_for_dominance_data.begin(),
+                vertex_index_map);
+        std::vector< bool > b_vec_vertex_already_checked_for_dominance_data(
+            num_vertices(g), false);
+        iterator_property_map< std::vector< bool >::iterator, VertexIndexMap >
+            b_vec_vertex_already_checked_for_dominance(
+                b_vec_vertex_already_checked_for_dominance_data.begin(),
+                vertex_index_map);
+
+        auto b_feasible = true;
+
+        while (!unprocessed_labels.empty()
+            && vis_ref.on_enter_loop(unprocessed_labels, g))
+        {
+            sp_label_type cur_label = unprocessed_labels.top();
+            unprocessed_labels.pop();
+            vis_ref.on_label_popped(*cur_label, g);
+            // an Splabel object in unprocessed_labels and the respective
+            // Splabel object in the respective list<Splabel> of
+            // vec_vertex_labels share their embedded r_c_shortest_paths_label
+            // object to avoid memory leaks, dominated r_c_shortest_paths_label
+            // objects are marked and deleted when popped from
+            // unprocessed_labels, as they can no longer be deleted at the end
+            // of the function; only the Splabel object in unprocessed_labels
+            // still references the r_c_shortest_paths_label object this is also
+            // for efficiency, because the else branch is executed only if there
+            // is a chance that extending the label leads to new undominated
+            // labels, which in turn is possible only if the label to be
+            // extended is undominated
+            if (!cur_label->b_is_dominated)
+            {
+                auto i_cur_resident_vertex = cur_label->resident_vertex;
+                auto& list_labels_cur_vertex
+                    = get(vec_vertex_labels, i_cur_resident_vertex);
+                if (list_labels_cur_vertex.size() >= 2
+                    && vec_last_valid_index_for_dominance[i_cur_resident_vertex]
+                        < list_labels_cur_vertex.size())
+                {
+                    auto outer_iter = list_labels_cur_vertex.begin();
+                    auto b_outer_iter_at_or_beyond_last_valid_pos_for_dominance
+                        = false;
+                    while (outer_iter != list_labels_cur_vertex.end())
+                    {
+                        auto cur_outer_splabel = *outer_iter;
+                        auto inner_iter = outer_iter;
+                        if (!b_outer_iter_at_or_beyond_last_valid_pos_for_dominance
+                            && outer_iter
+                                == get(vec_last_valid_positions_for_dominance,
+                                    i_cur_resident_vertex))
+                            b_outer_iter_at_or_beyond_last_valid_pos_for_dominance
+                                = true;
+                        if (!get(b_vec_vertex_already_checked_for_dominance,
+                                i_cur_resident_vertex)
+                            || b_outer_iter_at_or_beyond_last_valid_pos_for_dominance)
+                        {
+                            ++inner_iter;
+                        }
+                        else
+                        {
+                            inner_iter
+                                = get(vec_last_valid_positions_for_dominance,
+                                    i_cur_resident_vertex);
+                            ++inner_iter;
+                        }
+                        auto b_outer_iter_erased = false;
+                        while (inner_iter != list_labels_cur_vertex.end())
+                        {
+                            auto cur_inner_splabel = *inner_iter;
+                            if (dominance(cur_outer_splabel
+                                              ->cumulated_resource_consumption,
+                                    cur_inner_splabel
+                                        ->cumulated_resource_consumption))
+                            {
+                                auto buf = inner_iter;
+                                ++inner_iter;
+                                list_labels_cur_vertex.erase(buf);
+                                if (cur_inner_splabel->b_is_processed)
+                                {
+                                    cur_inner_splabel.reset();
+                                }
+                                else
+                                    cur_inner_splabel->b_is_dominated = true;
+                                continue;
+                            }
+                            else
+                                ++inner_iter;
+                            if (dominance(cur_inner_splabel
+                                              ->cumulated_resource_consumption,
+                                    cur_outer_splabel
+                                        ->cumulated_resource_consumption))
+                            {
+                                auto buf = outer_iter;
+                                ++outer_iter;
+                                list_labels_cur_vertex.erase(buf);
+                                b_outer_iter_erased = true;
+                                if (cur_outer_splabel->b_is_processed)
+                                {
+                                    cur_outer_splabel.reset();
+                                }
+                                else
+                                    cur_outer_splabel->b_is_dominated = true;
+                                break;
+                            }
+                        }
+                        if (!b_outer_iter_erased)
+                            ++outer_iter;
+                    }
+                    if (list_labels_cur_vertex.size() > 1)
+                        put(vec_last_valid_positions_for_dominance,
+                            i_cur_resident_vertex,
+                            (--(list_labels_cur_vertex.end())));
+                    else
+                        put(vec_last_valid_positions_for_dominance,
+                            i_cur_resident_vertex,
+                            list_labels_cur_vertex.begin());
+                    put(b_vec_vertex_already_checked_for_dominance,
+                        i_cur_resident_vertex, true);
+                    put(vec_last_valid_index_for_dominance,
+                        i_cur_resident_vertex,
+                        list_labels_cur_vertex.size() - 1);
+                }
+            }
+            if (!b_all_pareto_optimal_solutions
+                && cur_label->resident_vertex == t)
+            {
+                // the devil don't sleep
+                if (cur_label->b_is_dominated)
+                {
+                    cur_label.reset();
+                }
+                while (unprocessed_labels.size())
+                {
+                    sp_label_type l = unprocessed_labels.top();
+                    unprocessed_labels.pop();
+                    // delete only dominated labels, because nondominated labels
+                    // are deleted at the end of the function
+                    if (l->b_is_dominated)
+                    {
+                        l.reset();
+                    }
+                }
+                break;
+            }
+            if (!cur_label->b_is_dominated)
+            {
+                cur_label->b_is_processed = true;
+                vis_ref.on_label_not_dominated(*cur_label, g);
+                auto cur_vertex = cur_label->resident_vertex;
+                typename graph_traits< Graph >::out_edge_iterator oei, oei_end;
+                for (boost::tie(oei, oei_end) = out_edges(cur_vertex, g);
+                     oei != oei_end; ++oei)
+                {
+                    b_feasible = true;
+                    auto new_label = std::allocate_shared<
+                        r_c_shortest_paths_label< Graph, ResourceContainer > >(
+                        l_alloc, i_label_num++,
+                        cur_label->cumulated_resource_consumption, cur_label,
+                        *oei, target(*oei, g));
+                    b_feasible = ref(g,
+                        new_label->cumulated_resource_consumption,
+                        new_label->p_pred_label->cumulated_resource_consumption,
+                        new_label->pred_edge);
+
+                    if (!b_feasible)
+                    {
+                        vis_ref.on_label_not_feasible(*new_label, g);
+                        new_label.reset();
+                    }
+                    else
+                    {
+                        vis_ref.on_label_feasible(*new_label, g);
+                        vec_vertex_labels[new_label->resident_vertex].push_back(
+                            new_label);
+                        unprocessed_labels.push(new_label);
+                    }
+                }
+            }
+            else
+            {
+                vis_ref.on_label_dominated(*cur_label, g);
+                cur_label.reset();
+            }
+        }
+        auto& dsplabels = get(vec_vertex_labels, t);
+
+        if (!b_all_pareto_optimal_solutions)
+        {
+            dsplabels.sort(
+                [](const auto& a, const auto& b) { return *a < *b; });
+        }
+
+        // if d could be reached from o
+        if (!dsplabels.empty())
+        {
+            auto csi = dsplabels.cbegin();
+            auto csi_end = dsplabels.cend();
+            for (; csi != csi_end; ++csi)
+            {
+                std::vector< edge_descriptor > cur_pareto_optimal_path;
+
+                auto p_cur_label = *csi;
+                pareto_optimal_resource_containers.push_back(
+                    p_cur_label->cumulated_resource_consumption);
+                while (p_cur_label->num != 0)
+                {
+                    cur_pareto_optimal_path.push_back(p_cur_label->pred_edge);
+                    p_cur_label = p_cur_label->p_pred_label;
+
+                    // assertion b_is_valid beyond this point is not correct if
+                    // the domination function requires resource levels to be
+                    // strictly greater than existing values
+                    //
+                    // Example
+                    // Customers
+                    // id   min_arrival   max_departure
+                    //  2             0             974
+                    //  3             0             972
+                    //  4             0             964
+                    //  5           678             801
+                    //
+                    // Path A: 2-3-4-5 (times: 0-16-49-84-678)
+                    // Path B: 3-2-4-5 (times: 0-18-51-62-678)
+                    // The partial path 3-2-4 dominates the other partial path
+                    // 2-3-4, though the path 3-2-4-5 does not strictly dominate
+                    // the path 2-3-4-5
+                }
+                pareto_optimal_solutions.push_back(cur_pareto_optimal_path);
+                if (!b_all_pareto_optimal_solutions)
+                    break;
+            }
+        }
+
+        BGL_FORALL_VERTICES_T(i, g, Graph)
+        {
+            auto& list_labels_cur_vertex = vec_vertex_labels[i];
+            for (auto& label : list_labels_cur_vertex)
+            {
+                label.reset();
+            }
+        }
+    } // r_c_shortest_paths_dispatch
+
+} // detail
+
+// default_r_c_shortest_paths_visitor struct
+struct default_r_c_shortest_paths_visitor
+{
+    template < class Label, class Graph >
+    void on_label_popped(const Label&, const Graph&)
+    {
+    }
+    template < class Label, class Graph >
+    void on_label_feasible(const Label&, const Graph&)
+    {
+    }
+    template < class Label, class Graph >
+    void on_label_not_feasible(const Label&, const Graph&)
+    {
+    }
+    template < class Label, class Graph >
+    void on_label_dominated(const Label&, const Graph&)
+    {
+    }
+    template < class Label, class Graph >
+    void on_label_not_dominated(const Label&, const Graph&)
+    {
+    }
+    template < class Queue, class Graph >
+    bool on_enter_loop(const Queue&, const Graph&)
+    {
+        return true;
+    }
+}; // default_r_c_shortest_paths_visitor
+
+// default_r_c_shortest_paths_allocator
+using default_r_c_shortest_paths_allocator = std::allocator< int >;
+// default_r_c_shortest_paths_allocator
+// ---------------------------- New set of overloads
+
+// New r_c_shortest_paths functions (handle/interface)
+// first overload:
+// - return all pareto-optimal solutions
+// - specify LabelAllocator and Visitor arguments
+template < class Graph, class VertexIndexMap, class ResourceContainer,
+    class ResourceExtensionFunction, class DominanceFunction,
+    class LabelAllocator, class Visitor >
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >&
+        pareto_optimal_solutions,
+    std::vector< ResourceContainer >& pareto_optimal_resource_containers,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance,
+    // to specify the memory management strategy for the labels
+    LabelAllocator la, Visitor vis)
+{
+    r_c_shortest_paths_dispatch(g, vertex_index_map, s, t,
+        pareto_optimal_solutions, pareto_optimal_resource_containers, true, rc,
+        ref, dominance, la, vis);
+}
+
+// second overload:
+// - return only one pareto-optimal solution
+// - specify LabelAllocator and Visitor arguments
+template < class Graph, class VertexIndexMap, class ResourceContainer,
+    class ResourceExtensionFunction, class DominanceFunction,
+    class LabelAllocator, class Visitor >
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    std::vector< typename graph_traits< Graph >::edge_descriptor >&
+        pareto_optimal_solution,
+    ResourceContainer& pareto_optimal_resource_container,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance,
+    // to specify the memory management strategy for the labels
+    LabelAllocator la, Visitor vis)
+{
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >
+        pareto_optimal_solutions;
+    std::vector< ResourceContainer > pareto_optimal_resource_containers;
+    r_c_shortest_paths_dispatch(g, vertex_index_map, s, t,
+        pareto_optimal_solutions, pareto_optimal_resource_containers, false, rc,
+        ref, dominance, la, vis);
+    if (!pareto_optimal_solutions.empty())
+    {
+        pareto_optimal_solution = pareto_optimal_solutions[0];
+        pareto_optimal_resource_container
+            = pareto_optimal_resource_containers[0];
+    }
+}
+
+// third overload:
+// - return all pareto-optimal solutions
+// - use default LabelAllocator and Visitor
+template < class Graph, class VertexIndexMap, class ResourceContainer,
+    class ResourceExtensionFunction, class DominanceFunction >
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >&
+        pareto_optimal_solutions,
+    std::vector< ResourceContainer >& pareto_optimal_resource_containers,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance)
+{
+    r_c_shortest_paths_dispatch(g, vertex_index_map, s, t,
+        pareto_optimal_solutions, pareto_optimal_resource_containers, true, rc,
+        ref, dominance, default_r_c_shortest_paths_allocator(),
+        default_r_c_shortest_paths_visitor());
+}
+
+// fourth overload:
+// - return only one pareto-optimal solution
+// - use default LabelAllocator and Visitor
+template < class Graph, class VertexIndexMap, class ResourceContainer,
+    class ResourceExtensionFunction, class DominanceFunction >
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    std::vector< typename graph_traits< Graph >::edge_descriptor >&
+        pareto_optimal_solution,
+    ResourceContainer& pareto_optimal_resource_container,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance)
+{
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >
+        pareto_optimal_solutions;
+    std::vector< ResourceContainer > pareto_optimal_resource_containers;
+    r_c_shortest_paths_dispatch(g, vertex_index_map, s, t,
+        pareto_optimal_solutions, pareto_optimal_resource_containers, false, rc,
+        ref, dominance, default_r_c_shortest_paths_allocator(),
+        default_r_c_shortest_paths_visitor());
+    if (!pareto_optimal_solutions.empty())
+    {
+        pareto_optimal_solution = pareto_optimal_solutions[0];
+        pareto_optimal_resource_container
+            = pareto_optimal_resource_containers[0];
+    }
+}
+
+// ---------------------------- Old r_c_shortest_paths functions
+// (handle/interface) These functions are kept durign the deprecation cycle, but
+// their logic falls back to the new functions
+
+// first overload:
+// - return all pareto-optimal solutions
+// - specify LabelAllocator and Visitor arguments
+template < class Graph, class VertexIndexMap, class EdgeIndexMap,
+    class ResourceContainer, class ResourceExtensionFunction,
+    class DominanceFunction, class LabelAllocator, class Visitor >
+BOOST_DEPRECATED("edge_index_map is unused; drop that argument from the "
+                 "r_c_shortest_paths call. Removal planned for Boost 1.95.")
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    const EdgeIndexMap& edge_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >&
+        pareto_optimal_solutions,
+    std::vector< ResourceContainer >& pareto_optimal_resource_containers,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance,
+    // to specify the memory management strategy for the labels
+    LabelAllocator la, Visitor vis)
+{
+    r_c_shortest_paths(g, vertex_index_map, s, t, pareto_optimal_solutions,
+        pareto_optimal_resource_containers, rc, ref, dominance, la, vis);
+}
+
+// second overload:
+// - return only one pareto-optimal solution
+// - specify LabelAllocator and Visitor arguments
+template < class Graph, class VertexIndexMap, class EdgeIndexMap,
+    class ResourceContainer, class ResourceExtensionFunction,
+    class DominanceFunction, class LabelAllocator, class Visitor >
+BOOST_DEPRECATED("edge_index_map is unused; drop that argument from the "
+                 "r_c_shortest_paths call. Removal planned for Boost 1.95.")
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    const EdgeIndexMap& edge_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    std::vector< typename graph_traits< Graph >::edge_descriptor >&
+        pareto_optimal_solution,
+    ResourceContainer& pareto_optimal_resource_container,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance,
+    // to specify the memory management strategy for the labels
+    LabelAllocator la, Visitor vis)
+{
+    r_c_shortest_paths(g, vertex_index_map, s, t, pareto_optimal_solution,
+        pareto_optimal_resource_container, rc, ref, dominance, la, vis);
+}
+
+// third overload:
+// - return all pareto-optimal solutions
+// - use default LabelAllocator and Visitor
+template < class Graph, class VertexIndexMap, class EdgeIndexMap,
+    class ResourceContainer, class ResourceExtensionFunction,
+    class DominanceFunction >
+BOOST_DEPRECATED("edge_index_map is unused; drop that argument from the "
+                 "r_c_shortest_paths call. Removal planned for Boost 1.95.")
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    const EdgeIndexMap& edge_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    // each inner vector corresponds to a pareto-optimal path
+    std::vector<
+        std::vector< typename graph_traits< Graph >::edge_descriptor > >&
+        pareto_optimal_solutions,
+    std::vector< ResourceContainer >& pareto_optimal_resource_containers,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance)
+{
+    r_c_shortest_paths(g, vertex_index_map, s, t, pareto_optimal_solutions,
+        pareto_optimal_resource_containers, rc, ref, dominance,
+        default_r_c_shortest_paths_allocator(),
+        default_r_c_shortest_paths_visitor());
+}
+
+// fourth overload:
+// - return only one pareto-optimal solution
+// - use default LabelAllocator and Visitor
+template < class Graph, class VertexIndexMap, class EdgeIndexMap,
+    class ResourceContainer, class ResourceExtensionFunction,
+    class DominanceFunction >
+BOOST_DEPRECATED("edge_index_map is unused; drop that argument from the "
+                 "r_c_shortest_paths call. Removal planned for Boost 1.95.")
+void r_c_shortest_paths(const Graph& g, const VertexIndexMap& vertex_index_map,
+    const EdgeIndexMap& edge_index_map,
+    typename graph_traits< Graph >::vertex_descriptor s,
+    typename graph_traits< Graph >::vertex_descriptor t,
+    std::vector< typename graph_traits< Graph >::edge_descriptor >&
+        pareto_optimal_solution,
+    ResourceContainer& pareto_optimal_resource_container,
+    // to initialize the first label/resource container
+    // and to carry the type information
+    const ResourceContainer& rc, const ResourceExtensionFunction& ref,
+    const DominanceFunction& dominance)
+{
+    r_c_shortest_paths(g, vertex_index_map, s, t, pareto_optimal_solution,
+        pareto_optimal_resource_container, rc, ref, dominance);
+}
+// r_c_shortest_paths
+
+// check_r_c_path function
+template < class Graph, class ResourceContainer,
+    class ResourceExtensionFunction >
+void check_r_c_path(const Graph& g,
+    const std::vector< typename graph_traits< Graph >::edge_descriptor >&
+        ed_vec_path,
+    const ResourceContainer& initial_resource_levels,
+    // if true, computed accumulated final resource levels must
+    // be equal to desired_final_resource_levels
+    // if false, computed accumulated final resource levels must
+    // be less than or equal to desired_final_resource_levels
+    bool b_result_must_be_equal_to_desired_final_resource_levels,
+    const ResourceContainer& desired_final_resource_levels,
+    ResourceContainer& actual_final_resource_levels,
+    const ResourceExtensionFunction& ref, bool& b_is_a_path_at_all,
+    bool& b_feasible, bool& b_correctly_extended,
+    typename graph_traits< Graph >::edge_descriptor& ed_last_extended_arc)
+{
+    size_t i_size_ed_vec_path = ed_vec_path.size();
+    std::vector< typename graph_traits< Graph >::edge_descriptor > buf_path;
+    if (i_size_ed_vec_path == 0)
+        b_feasible = true;
+    else
+    {
+        if (i_size_ed_vec_path == 1
+            || target(ed_vec_path[0], g) == source(ed_vec_path[1], g))
+            buf_path = ed_vec_path;
+        else
+            for (size_t i = i_size_ed_vec_path; i > 0; --i)
+                buf_path.push_back(ed_vec_path[i - 1]);
+        for (size_t i = 0; i < i_size_ed_vec_path - 1; ++i)
+        {
+            if (target(buf_path[i], g) != source(buf_path[i + 1], g))
+            {
+                b_is_a_path_at_all = false;
+                b_feasible = false;
+                b_correctly_extended = false;
+                return;
+            }
+        }
+    }
+    b_is_a_path_at_all = true;
+    b_feasible = true;
+    b_correctly_extended = false;
+    ResourceContainer current_resource_levels = initial_resource_levels;
+    actual_final_resource_levels = current_resource_levels;
+    for (size_t i = 0; i < i_size_ed_vec_path; ++i)
+    {
+        ed_last_extended_arc = buf_path[i];
+        b_feasible = ref(g, actual_final_resource_levels,
+            current_resource_levels, buf_path[i]);
+        current_resource_levels = actual_final_resource_levels;
+        if (!b_feasible)
+            return;
+    }
+    if (b_result_must_be_equal_to_desired_final_resource_levels)
+        b_correctly_extended
+            = actual_final_resource_levels == desired_final_resource_levels
+            ? true
+            : false;
+    else
+    {
+        if (actual_final_resource_levels < desired_final_resource_levels
+            || actual_final_resource_levels == desired_final_resource_levels)
+            b_correctly_extended = true;
+    }
+} // check_path
+
+} // namespace
+
+#endif // BOOST_GRAPH_R_C_SHORTEST_PATHS_HPP

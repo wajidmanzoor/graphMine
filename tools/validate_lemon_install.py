@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Verify LEMON through separately linked installed C and C++17 consumers."""
+"""Verify LEMON or Boost.Graph through installed C and C++17 consumers."""
 from __future__ import annotations
 
 import argparse
 from fractions import Fraction
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -16,12 +17,14 @@ def sha(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def validate(prefix, output):
+def validate(prefix, output, dependency="lemon"):
+    backend = "lemon" if dependency == "lemon" else "boost-bellman-ford-negative"
+    pin = "bdabbf66b2ad131199059736178664f44c69adaf" if dependency == "lemon" else "e62d023c0bef25b748f4b3d8a5af0e4769bfa627"
     prefix, output = prefix.resolve(), output.resolve()
     source = output / "consumer"
     source.mkdir(parents=True, exist_ok=True)
     (source / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.24)
-project(LemonInstalledConsumer LANGUAGES C CXX)
+project(GraphInstalledConsumer LANGUAGES C CXX)
 find_package(GraphMineRuntime CONFIG REQUIRED)
 add_executable(consumer_c main.c)
 add_executable(consumer_cpp main.cpp)
@@ -72,22 +75,30 @@ int main(void) {
     requests, expected = [], []
     for signed, cutoff in [(False, None), (True, None), (True, 2)]:
         edges = [(0, "0", 10), ("0", ids[2], -9 if signed else 3), (0, ids[2], 20)]
-        graph = {"graph": {"id": "installed-lemon", "directed": True,
+        graph = {"graph": {"id": "installed-graph", "directed": True,
                             "allows_self_loops": False, "allows_parallel_edges": False},
                  "vertices": [{"id": v} for v in ids],
                  "edges": [{"id": i, "source": u, "target": v, "weight": w}
                            for i, (u, v, w) in enumerate(edges)]}
         requests.append({"command": "run", "problem": "single-source-shortest-paths", "graph": graph,
-                         "backend": "lemon", "device": "cpu", "budget": {"timeout_seconds": 5},
+                         "backend": backend, "device": "cpu", "budget": {"timeout_seconds": 5},
                          "parameters": {"source": 0, "weight_policy": "allow_negative" if signed else "nonnegative",
                                         "cutoff": cutoff}})
         expected.append({0: 0, "0": None if cutoff is not None else 10,
                          ids[2]: 1 if signed else 13, "isolate": None})
+    if dependency == "boost_graph":
+        for direction, scores in [("incoming", {0: 0, "0": 1/30, ids[2]: 1/12, "isolate": 0}),
+                                  ("outgoing", {0: 4/69, "0": 1/9, ids[2]: 0, "isolate": 0})]:
+            positive = json.loads(json.dumps(requests[0]["graph"]))
+            requests.append({"command": "run", "problem": "closeness-centrality", "graph": positive,
+                             "backend": "boost", "device": "cpu", "budget": {"timeout_seconds": 5},
+                             "parameters": {"direction_mode": direction, "weight_mode": "edge_weight"}})
+            expected.append(scores)
     environment = {k: v for k, v in os.environ.items()
                    if k not in {"GRAPHMINE_WORKER_DIR", "LD_LIBRARY_PATH", "LD_PRELOAD"}}
     environment["CUDA_VISIBLE_DEVICES"] = ""
     library = next(p.resolve() for p in (prefix / "lib").glob("libgraphmine_runtime.so.*") if p.is_file())
-    license_file = prefix / "share/graphmine/licenses/lemon/LICENSE"
+    license_file = prefix / f"share/graphmine/licenses/{dependency}/LICENSE"
     before = {str(p): sha(p) for p in [library, license_file]}
     runs = []
     for language in ["c", "cpp"]:
@@ -102,13 +113,21 @@ int main(void) {
         result.check_returncode()
         rows = [json.loads(line) for line in result.stdout.splitlines()]
         assert len(rows) == len(requests)
-        for row, oracle in zip(rows, expected):
+        for request, row, oracle in zip(requests, rows, expected):
             assert "error" not in row, row
-            assert row["backend"]["id"] == "lemon"
-            assert row["backend"]["source_commit"] == "bdabbf66b2ad131199059736178664f44c69adaf"
+            assert row["backend"]["id"] == request["backend"]
+            assert row["backend"]["source_commit"] == pin
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == "cpu"
             assert not row["backend"]["python_runtime_required"]
-            assert row["complete"] and row["quality"] == "exact"
+            assert row["complete"]
+            if request["problem"] == "closeness-centrality":
+                port = row["ports"]["scores"]
+                assert port["complete"] and port["score_field"] == "score"
+                actual = {r["vertex"]: r["score"] for r in port["value"]}
+                assert actual.keys() == oracle.keys()
+                assert all(math.isclose(actual[v], oracle[v], abs_tol=1e-14) for v in oracle), (actual, oracle)
+                continue
+            assert row["quality"] == "exact"
             port = row["ports"]["distances"]
             assert port["complete"] and port["exact_score_field"] == "distance_exact"
             actual = {r["vertex"]: None if r["distance"] is None else
@@ -124,7 +143,8 @@ int main(void) {
         runs.append({"language": language, "requests": len(rows), "executable_sha256": sha(executable),
                      "execve_log": str(trace), "execve_sha256": sha(trace), "results_sha256": sha(result_file)})
     assert before == {p: sha(p) for p in before}
-    report = {"scope": "Installed C and C++17 targets: nonnegative, signed and cutoff LEMON shortest paths",
+    report = {"scope": f"Installed C and C++17 targets: {dependency} nonnegative, signed and cutoff shortest paths" +
+                       (" plus incoming/outgoing weighted closeness" if dependency == "boost_graph" else ""),
               "passed_calls": sum(r["requests"] for r in runs), "binaries_and_license": before,
               "solver_in_process_no_child_execve": True, "binaries_unchanged": True,
               "consumer_source_sha256": {p.name: sha(p) for p in source.iterdir() if p.is_file()},
@@ -137,5 +157,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dependency", choices=["lemon", "boost_graph"], default="lemon")
     args = parser.parse_args()
-    validate(args.prefix, args.output)
+    validate(args.prefix, args.output, args.dependency)

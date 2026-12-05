@@ -86,7 +86,7 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.
 

@@ -1,5 +1,17 @@
 # Third-party research artifacts
 
+## Boost.Graph
+
+The native Bellman–Ford and closeness adapters use 202 unchanged files from
+[`boostorg/graph`](https://github.com/boostorg/graph) at
+`e62d023c0bef25b748f4b3d8a5af0e4769bfa627`, under
+[BSL-1.0](library/third_party/boost_graph/upstream/LICENSE).
+[Provenance](library/third_party/boost_graph/PROVENANCE.json) records the selected
+headers and notices with a per-file source lock. These headers precede the
+existing Boost foundation include path; common Boost headers remain an existing
+dependency (version 1.83.0 tested locally). No upstream algorithm is patched.
+See [the adapter guide](library/docs/boost_graph.md).
+
 ## LEMON
 
 The native shortest-path adapter uses an unchanged source snapshot from the

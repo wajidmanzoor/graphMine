@@ -76,8 +76,9 @@ json::object distance_scores(const Graph& graph, const json::object& args, bool 
 }
 }  // namespace
 
-json::object closeness_centrality(const Graph& graph, const json::object& args, const std::string&,
+json::object closeness_centrality(const Graph& graph, const json::object& args, const std::string& backend,
                                   int, Work& work) {
+  if (backend == "boost") return boost_closeness(graph, args, work);
   return distance_scores(graph, args, false, work);
 }
 json::object harmonic_centrality(const Graph& graph, const json::object& args, const std::string&,

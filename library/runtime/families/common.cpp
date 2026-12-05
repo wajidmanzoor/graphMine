@@ -143,9 +143,9 @@ bool shortest_path_counts_fit(const WeightedGraph& input, std::uint64_t limit, W
 std::string backend_support_reason(const std::string& problem, const std::string& backend,
                                    const Graph& graph, const json::object& args, Work& work) {
   if (problem == "single-source-shortest-paths" && args.contains("weight_policy") &&
-      args.at("weight_policy") == "allow_negative" && backend != "lemon")
-    return "Negative-weight shortest paths require the LEMON Bellman-Ford backend";
-  if (backend == "lemon") return {};
+      args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
+    return "Negative-weight shortest paths require a Bellman-Ford backend";
+  if (backend == "lemon" || backend == "boost" || backend == "boost-bellman-ford-negative") return {};
   if (problem == "community-detection") {
     const bool labels = args.contains("method") && args.at("method") == "label_propagation";
     if (!labels && args.contains("label_propagation_iterations"))

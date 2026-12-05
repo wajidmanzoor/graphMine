@@ -18,7 +18,7 @@
   },
   "scope": {
     "unified_problem_count": 89,
-    "unified_backend_count": 239,
+    "unified_backend_count": 241,
     "catalog_topic_count": 73,
     "library_supported_topic_count": 22,
     "library_unsupported_topic_count": 51,
@@ -22928,6 +22928,40 @@
       "vendored_code_root": "library/third_party/lemon/upstream",
       "license": "BSL-1.0",
       "backend_id": "lemon",
+      "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
+    },
+    {
+      "topic_id": "single_source_shortest_paths",
+      "paper_id": "2026_boost_graph_bellman_ford",
+      "year": 2026,
+      "venue": "Pinned Boost.Graph source",
+      "publication_url": null,
+      "code_url": "https://github.com/boostorg/graph",
+      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
+      "license_note": "Unchanged BSL-1.0 headers and notices; per-file hashes and revision in PROVENANCE.json and SOURCE_LOCK.json.",
+      "research_collection_only": false,
+      "title": "Boost.Graph bellman ford — unchanged upstream API",
+      "vendored_code_root": "library/third_party/boost_graph/upstream",
+      "license": "BSL-1.0",
+      "backend_id": "boost-bellman-ford-negative",
+      "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
+    },
+    {
+      "topic_id": "centrality_influential_node_mining",
+      "paper_id": "2026_boost_graph_closeness",
+      "year": 2026,
+      "venue": "Pinned Boost.Graph source",
+      "publication_url": null,
+      "code_url": "https://github.com/boostorg/graph",
+      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
+      "license_note": "Unchanged BSL-1.0 headers and notices; per-file hashes and revision in PROVENANCE.json and SOURCE_LOCK.json.",
+      "research_collection_only": false,
+      "title": "Boost.Graph closeness — unchanged upstream API",
+      "vendored_code_root": "library/third_party/boost_graph/upstream",
+      "license": "BSL-1.0",
+      "backend_id": "boost",
       "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
     }
   ]

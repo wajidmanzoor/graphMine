@@ -280,7 +280,7 @@ Representative native pins (full revisions are retained in the dependency CSV):
 | Dependency | Proposed pin | Option / default |
 |---|---|---|
 | cuGraph | `5931900cf6be7063cf855ef230fa14d4216b61de` | Existing `GRAPHMINE_NATIVE_CUGRAPH` / `_CPP`; opt-in until the expanded API is validated |
-| Boost Graph | `e62d023c0bef25b748f4b3d8a5af0e4769bfa627` | `GRAPHMINE_WITH_BOOST_GRAPH`; ON after consumer validation with a matching Boost distribution |
+| Boost Graph | `e62d023c0bef25b748f4b3d8a5af0e4769bfa627` | `GRAPHMINE_WITH_BOOST_GRAPH`; header-only, default ON; existing Boost common headers (1.83.0 locally), OFF stub |
 | LEMON | release `1.3.1` | `GRAPHMINE_WITH_LEMON`; ON after validation; hash the release archive before vendoring |
 | GAPBS | `941462c7c42e786e4e006a9211b0576ef78d23f7` | `GRAPHMINE_WITH_GAPBS`; ON after validation |
 | Ligra | `8763202ef09ebf8c5f7d7787cf72f3ca55efbe4c` | `GRAPHMINE_WITH_LIGRA`; ON after validation |
@@ -610,3 +610,26 @@ Studio browser failure remains out of scope. Passing CTest and frontend checks
 were reused where their inputs were unchanged; affected native evidence was
 refreshed after the family-validator encoding fix. Full counts, source changes,
 superseded attempts and timings are in [high_lemon_checks.json](high_lemon_checks.json).
+
+## High Boost.Graph execution update
+
+CSV 38 and 197 use unchanged `boostorg/graph` revision
+`e62d023c0bef25b748f4b3d8a5af0e4769bfa627`, with 202 source-locked headers and
+notices under BSL-1.0. The header-only dependency defaults ON and has an OFF
+stub. Its headers precede the existing Boost common headers; version 1.83.0 is
+the local tested foundation. No upstream algorithm is patched.
+
+`boost-bellman-ford-negative` reproduces the shared explicit signed-length
+shortest-path contract using exact rational operation traits. `boost` computes
+the complete closeness vector with unchanged Dijkstra and centrality APIs plus
+the declared normalization. No specialized top-k pruning is claimed. Existing
+problem contracts and the default shortest-path backend order are preserved.
+
+The 51 development fixtures use at most seven vertices. Both backends passed
+public-API, independent oracle and installed C/C++ consumer checks. Broad Python
+and agent checks run once for the stable batch. The full agent configuration
+is CPU-only with NetworKit enabled; GPU regression is separate. Unchanged
+frontend unit/TypeScript checks are reused with 137 matching source/input hashes,
+while API contracts are freshly checked. Final results and timings will be
+recorded in `high_boost_checks.json`; the plan rows remain in progress until
+these completion checks finish.

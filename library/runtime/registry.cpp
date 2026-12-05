@@ -110,12 +110,21 @@ const std::vector<Problem>& definitions() {
     auto spectral_networkit = spectral_gpu;
     spectral_networkit.push_back(networkit_backend("networkit", "exact"));
     const json::array networkit_exact{networkit_backend("networkit", "exact")};
+    const auto boost_backend = [](const char* id) {
+      return json::object{{"id", id}, {"device", "cpu"}, {"compiled", boost_graph_compiled()},
+          {"runtime", "native"}, {"language", "C++"}, {"library", "Boost Graph Library"},
+          {"quality", "exact"}, {"license", "BSL-1.0"}, {"source", "https://github.com/boostorg/graph"},
+          {"source_commit", "e62d023c0bef25b748f4b3d8a5af0e4769bfa627"}};
+    };
+    auto closeness_backends = networkit_exact;
+    closeness_backends.push_back(boost_backend("boost"));
     auto shortest_path_backends = gpu;
     shortest_path_backends.push_back(json::object{{"id", "lemon"}, {"device", "cpu"},
         {"compiled", lemon_compiled()}, {"runtime", "native"}, {"language", "C++"},
         {"library", "LEMON"}, {"quality", "exact"}, {"license", "BSL-1.0"},
         {"source", "https://lemon.cs.elte.hu"},
         {"source_commit", "bdabbf66b2ad131199059736178664f44c69adaf"}});
+    shortest_path_backends.push_back(boost_backend("boost-bellman-ford-negative"));
     auto core_backends = gpu;
     for (const auto& backend : original_mining_backends("k-core")) core_backends.push_back(backend);
     auto betweenness_backends = gpu;
@@ -1011,7 +1020,7 @@ const std::vector<Problem>& definitions() {
               "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
               {{"direction_mode", choice("incoming", {"incoming", "outgoing", "undirected_projection"})},
                {"weight_mode", weights}, {"normalization", choice("wasserman_faust", {"wasserman_faust", "standard"})}},
-              {{"scores", port("vertex_scores")}}, networkit_exact, false), closeness_centrality},
+              {{"scores", port("vertex_scores")}}, closeness_backends, false), closeness_centrality},
         {card("harmonic-centrality", "centrality_influential_node_mining",
               "Rank vertices by harmonic centrality",
               "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",

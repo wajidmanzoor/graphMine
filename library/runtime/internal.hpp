@@ -82,6 +82,9 @@ bool cugraph_compiled() noexcept;
 bool networkit_compiled() noexcept;
 bool lemon_compiled() noexcept;
 json::object lemon_shortest_paths(const Graph&, const json::object&, Work&);
+bool boost_graph_compiled() noexcept;
+json::object boost_bellman_ford(const Graph&, const json::object&, Work&);
+json::object boost_closeness(const Graph&, const json::object&, Work&);
 json::object networkit_call(const WeightedGraph&, bool weighted, const std::string& operation,
                             const json::object& parameters, Work&);
 json::object closeness_centrality(const Graph&, const json::object&, const std::string&, int, Work&);

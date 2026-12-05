@@ -1,4 +1,4 @@
-# Extension status — High LEMON batch validated
+# Extension status — High Boost.Graph batch in progress
 
 ## User directive: apply the revised testing cadence now
 
@@ -40,10 +40,19 @@ PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
 CI jobs and merged through PR #11 as `1b1fb993`. NetworKit also passed all three
 final CI jobs and merged through [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
-as `603ec362`. The LEMON batch on `ext/3-high-lemon` validates CSV 39; its results
-and remaining scope are recorded below. The fork remains deferred pending the
+as `603ec362`. LEMON passed all three final CI jobs and merged through
+[PR #13](https://github.com/wajidmanzoor/graphMine/pull/13) as `d8191cee`, completing
+CSV 39. Its results and remaining scope are recorded below. The fork remains deferred pending the
 separate S3 decision.
 The overall extension goal is not complete.
+
+The next batch, `ext/3-high-boost`, implements CSV 38 and 197 with unchanged
+Boost.Graph Bellman–Ford and closeness entry points. The CPU adapters compile;
+completion checks are pending. Development fixtures use at most seven vertices.
+The full agent regression will use a CPU-only configuration with NetworKit
+enabled, so optional worker coverage is retained without GPU dependency hashing
+on every case. GPU checks remain separate. The final batch report will identify
+measured runs and any unchanged checks reused from this checkpoint.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [dependency_plan.csv](dependency_plan.csv), [NO_CODE.md](NO_CODE.md),

@@ -165,6 +165,7 @@ json::object numeric_diagnostics(bool exact) {
 json::object shortest_paths(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
   if (backend == "lemon") return lemon_shortest_paths(graph, args, work);
+  if (backend == "boost-bellman-ford-negative") return boost_bellman_ford(graph, args, work);
   fields(args, {"source", "cutoff", "return_predecessors", "weight_policy"}, {"source"});
   const auto source = graph.dense_index(external_id(args.at("source")));
   std::optional<Exact> cutoff;

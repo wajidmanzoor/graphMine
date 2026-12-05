@@ -42,7 +42,7 @@ This defines strong components. Weak components ignore direction before testing 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph`, `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
+| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
@@ -187,7 +187,7 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.
 
