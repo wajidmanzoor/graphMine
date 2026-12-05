@@ -1,6 +1,6 @@
 # Similarity & comparison
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 How alike are two vertices or two graphs, or which link is missing? Compare network neighborhoods, score possible missing links, or compare and align graphs through edit distance, common subgraphs or vertex correspondences.
 
@@ -41,7 +41,7 @@ Distinct vertices use the recursive neighbor similarity; self-similarity and emp
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp` | — | Numerical |
+| [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp`, `scipy` (python; optional) | — | Numerical |
 
 **`simrank`** — Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.
 
@@ -86,7 +86,7 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp` | — | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
@@ -134,8 +134,8 @@ tau is a sequence of edits. Maximum-common-subgraph mode instead maximizes the s
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp` | — | Exact |
-| [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp` | — | Exact |
+| [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`graph-edit-distance`** — Exact bounded native partial correspondences over simple normalized directed or undirected graphs. Selected categorical vertex/edge labels; decimal rational costs. Vertex label replacement costs insertion plus deletion, edge substitution competes with deletion plus insertion. Returns normalized graphs and an ordered stable-handle script whose total is checked against the optimum. Weights and timestamps are ignored.
 
@@ -183,7 +183,7 @@ M is an admissible vertex mapping; its cardinality, injectivity, weights, and ob
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`network-alignment`](../explorer.md#problem/network_alignment) | `cpp` | — | Exact |
+| [`network-alignment`](../explorer.md#problem/network_alignment) | `cpp`, `scipy` (python; optional) | — | Exact |
 
 **`network-alignment`** — Exact bounded global injective assignment covering every vertex of the smaller graph. Maximize topology_weight times conserved edge value plus pair priors. Direction must match. Drop loops and collapse unweighted or sum nonnegative weighted parallel edges. Weighted conservation is the minimum of paired normalized edge weights.
 

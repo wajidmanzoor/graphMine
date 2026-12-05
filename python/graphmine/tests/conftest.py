@@ -16,7 +16,7 @@ def record_execution_evidence(request):
     def snapshot():
         return {
             str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted(root.rglob("*.py"))
+            for path in sorted([*root.rglob("*.py"), root / "graphmine/_catalog.json"])
         }
 
     before = snapshot()

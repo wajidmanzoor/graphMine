@@ -46,6 +46,7 @@ def native_completion_evidence(request):
         ROOT / "library/include/graphmine/graph.hpp",
     ]
     files += list((ROOT / "python/graphmine/graphmine").rglob("*.py"))
+    files.append(ROOT / "python/graphmine/graphmine/_catalog.json")
     files += [
         ROOT / "library/manifests" / name
         for name in (

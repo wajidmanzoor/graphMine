@@ -1,6 +1,6 @@
 # Paths & reachability
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 How do I get from A to B, what can reach what, or in what order? Search, optimize or enumerate routes, compute reachability, or order dependencies. Bounded path queries also exist in records; choose this family when the goal is route analysis or dependency order.
 
@@ -46,7 +46,7 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp` | — | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
@@ -95,7 +95,7 @@ Edge weights w are nonnegative path costs.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp` | — | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths; preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive.
 
@@ -144,7 +144,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp` | — | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.
 
@@ -192,7 +192,7 @@ c is edge capacity; a path is only as wide as its smallest capacity.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`widest-paths`](../explorer.md#problem/widest_paths) | `cpp` | — | Exact |
+| [`widest-paths`](../explorer.md#problem/widest_paths) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`widest-paths`** — Exact max-min capacities with a predecessor witness, preserving direction. Every edge needs nonnegative capacity; loops discarded and largest parallel capacity wins. Zero is reachable. Source infinity and unreachable nulls have distinct flags.
 
@@ -237,7 +237,7 @@ The set of journeys J obeys edge times. Earliest-arrival mode minimizes arrival 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`temporal-paths`](../explorer.md#problem/temporal_fastest_paths) | `cpp` | — | Exact |
+| [`temporal-paths`](../explorer.md#problem/temporal_fastest_paths) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`temporal-paths`** — Exact rational time-expanded shortest paths. Directed event input; every edge needs a timestamp and nonnegative duration attribute. Waiting is allowed. Fastest duration excludes waiting before initial departure. Inclusive ready time and deadline preserve distinct parallel events.
 
@@ -284,7 +284,7 @@ Paths run from declared sources to sinks in a directed acyclic graph; w is delay
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`top-k-critical-paths`](../explorer.md#problem/top_k_critical_paths_dag) | `cpp` | — | Exact |
+| [`top-k-critical-paths`](../explorer.md#problem/top_k_critical_paths_dag) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`top-k-critical-paths`** — Exact rational k-best DAG paths, retaining parallel edge identities and negative weights. Omitted sources and sinks select zero-in/out-degree vertices. A zero-edge path is included when a source is also a sink. Finishing top-k does not imply the path collection is exhaustive.
 
@@ -331,7 +331,7 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp` | — | Exact |
+| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`bounded-paths-cycles`** — Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.
 
@@ -378,7 +378,7 @@ The contract declares whether zero-length paths count as reachability.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp` | — | Exact |
+| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp`, `networkx` (python; optional) | `gdlog` (optional build) | Exact |
 
 **`transitive-closure`** — Exact reflexive reachability: every vertex reaches itself by a zero-length path. Preserve graph direction, ignore weights, loops and duplicates. Count-only closure has a complete scalar and incomplete pair-list port.
 
@@ -425,7 +425,7 @@ pi is a vertex ordering; a directed cycle prevents such an ordering.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`topological-sort`](../explorer.md#problem/topological_sort) | `cpp` | — | Exact |
+| [`topological-sort`](../explorer.md#problem/topological_sort) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`topological-sort`** — Return a deterministic topological order. Reject directed cycles, including self-loops. Duplicate arcs collapse; weights are ignored.
 

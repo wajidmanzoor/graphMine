@@ -4,7 +4,6 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import comb
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -35,6 +34,8 @@ from ._events import number
     references=("https://www.cs.cornell.edu/home/kleinber/kdd03-inf.pdf",),
 )
 def influence(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not graph.directed:
         raise GraphMineError("Influence maximization requires a directed graph")
     n, k = graph.vertex_count, args["seed_set_size"]

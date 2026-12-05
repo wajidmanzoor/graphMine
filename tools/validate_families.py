@@ -55,10 +55,10 @@ def validate_taxonomy(document: dict, registered: list[str]) -> list[str]:
     if document["schema_version"] != 1:
         errors.append("Unsupported taxonomy schema_version")
     families = document["families"]
-    if not isinstance(families, list) or len(families) != 14:
-        return errors + ["Expected 14 families in display order"]
-    if len(registered) != 82 or len(set(registered)) != len(registered):
-        errors.append("Expected 82 unique native registry problem IDs")
+    if not isinstance(families, list) or not families:
+        return errors + ["Expected families in display order"]
+    if len(set(registered)) != len(registered):
+        errors.append("Expected unique registered problem IDs")
     identifiers, problems = [], []
     for index, family in enumerate(families):
         location = f"families[{index}]"
@@ -81,8 +81,6 @@ def validate_taxonomy(document: dict, registered: list[str]) -> list[str]:
         if not isinstance(members, list):
             errors.append(f"{location}.problems: expected an array")
             continue
-        if not 2 <= len(members) <= 10:
-            errors.append(f"{location}: expected between 2 and 10 problems, got {len(members)}")
         for problem in members:
             if not isinstance(problem, str) or not re.fullmatch(IDENTIFIER, problem):
                 errors.append(f"{location}: invalid problem ID {problem!r}")
@@ -284,8 +282,17 @@ def main():
     args = parser.parse_args()
     from family_catalog import taxonomy
     document = taxonomy(ROOT)
-    registered = registry_problems(ROOT)
+    catalog = json.loads((ROOT / "catalog/algo.json").read_text())
+    registered = list(catalog)
     errors = validate_taxonomy(document, registered)
+    for problem, backends in catalog.items():
+        if not isinstance(backends, dict) or not backends:
+            errors.append(f"No registered backend for {problem}")
+        elif any(b.get("backend_id") != key or b.get("runtime") not in {"native", "python", "java", "matlab"}
+                 for key, b in backends.items()):
+            errors.append(f"Invalid backend metadata for {problem}")
+    for problem in set(registry_problems(ROOT)) - set(catalog):
+        errors.append(f"Missing native problem: {problem}")
     if not errors and not args.taxonomy_only:
         errors = invalid_family_references(ROOT, {row["id"] for row in document["families"]})
     if args.report:

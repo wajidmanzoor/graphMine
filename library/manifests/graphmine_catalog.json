@@ -4,6 +4,7 @@
   "library_version": "1.0.0",
   "purpose": "Topic-first context for mapping a user request to a formal graph topic, a validated GraphMine problem, a backend, parameters, and optional outputs.",
   "source_of_truth": {
+    "unified_backends": "catalog/algo.json",
     "problem_contracts": "Each problems/*/problem.json object is embedded exactly and remains authoritative for semantics, inputs, outputs, validation rules, and edge cases.",
     "runtime_contract": "graphmine_manifest.json",
     "validation_results": "validation/gpu_correctness/results/results.json",
@@ -16,6 +17,8 @@
     "regeneration_command": "node tools/build_catalog.mjs"
   },
   "scope": {
+    "unified_problem_count": 82,
+    "unified_backend_count": 227,
     "catalog_topic_count": 70,
     "library_supported_topic_count": 22,
     "library_unsupported_topic_count": 48,

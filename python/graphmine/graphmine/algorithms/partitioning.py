@@ -4,7 +4,6 @@ import math
 from fractions import Fraction
 from itertools import combinations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -68,6 +67,8 @@ def _cpm(g, parts, resolution):
     ),
 )
 def community_detection(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     resolution = args["resolution"]
     if resolution <= 0:
         raise GraphMineError("resolution must be positive")
@@ -183,6 +184,7 @@ def community_detection(graph, args, work, backend="networkx"):
         "solution_quality": P("string", "exact", choices=("exact", "approximate")),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical_optimum",
 )
 def balanced_partitioning(graph, args, work, backend="networkx"):
@@ -350,6 +352,8 @@ def balanced_partitioning(graph, args, work, backend="networkx"):
     },
 )
 def signed_balance(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if graph.directed:
         raise GraphMineError("Signed balance requires an undirected graph")
     g = nx.Graph(backend="networkx")

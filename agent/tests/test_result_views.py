@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from graphmine_agent._families import PROBLEM_FAMILY
 from graphmine_agent.analytics import AnalyticsError, AnalyticsService
 from graphmine_agent.result_views import PROFILES, focus_graph, input_graph, result_view
 
@@ -48,7 +49,7 @@ def test_all_declared_native_problems_have_intentional_views():
     )
     OUTPUT_PORTS = ast.literal_eval(assignment.value)
     assert set(OUTPUT_PORTS) <= set(PROFILES)
-    assert len(PROFILES) == 82
+    assert set(PROFILES) == set(PROBLEM_FAMILY)
     assert all(p["preferred_ports"] and p["blocks"] for p in PROFILES.values())
 
 

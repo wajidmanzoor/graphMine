@@ -18,6 +18,7 @@ const backendRegistry = readJson("catalog/backend_registry.json");
 const artifactSources = readJson("catalog/artifact_sources.json");
 const expansion = readJson("catalog/expansion_profiles.json");
 const repairs = readJson("catalog/repaired_profiles.json");
+const unifiedBackends = readJson("catalog/algo.json");
 const expansionScreening = readJson(expansion.screening_source);
 const validationResults = readJson(
   "validation/gpu_correctness/results/results.json",
@@ -468,6 +469,7 @@ const catalog = {
   purpose:
     "Topic-first context for mapping a user request to a formal graph topic, a validated GraphMine problem, a backend, parameters, and optional outputs.",
   source_of_truth: {
+    unified_backends: "catalog/algo.json",
     problem_contracts:
       "Each problems/*/problem.json object is embedded exactly and remains authoritative for semantics, inputs, outputs, validation rules, and edge cases.",
     runtime_contract: "graphmine_manifest.json",
@@ -481,6 +483,8 @@ const catalog = {
     regeneration_command: "node tools/build_catalog.mjs",
   },
   scope: {
+    unified_problem_count: Object.keys(unifiedBackends).length,
+    unified_backend_count: Object.values(unifiedBackends).reduce((n, backends) => n + Object.keys(backends).length, 0),
     catalog_topic_count: topics.length,
     library_supported_topic_count: supportedProblems.length,
     library_unsupported_topic_count: topics.length - supportedProblems.length,

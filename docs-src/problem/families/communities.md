@@ -1,6 +1,6 @@
 # Communities & partitions
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.
 
@@ -43,7 +43,7 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp` | — | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkx` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
 
 **`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.
 
@@ -92,7 +92,7 @@ S_0 is the seed set; a nontrivial feasible set is required and volume follows th
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp` | — | Heuristic |
+| [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp`, `networkx` (python; optional) | — | Heuristic |
 
 **`seeded-local-community`** — Heuristic personalized-PageRank degree-normalized sweep with required seeds first. Returns the lowest defined weighted conductance among feasible prefixes. Exact cut/volume recomputation, no global-optimum claim. Undirected input; reject loops, sum nonnegative parallel weights. If all conductance denominators vanish, return the seeds.
 
@@ -139,7 +139,7 @@ Each C_i is a k-clique; connected components of this clique-adjacency graph indu
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp` | — | Exact |
+| [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`overlapping-communities`** — Exact k-clique percolation. Undirected simple projection; discard loops and duplicates. Communities can overlap. Unassigned vertices are outside all percolation communities before minimum-size display filtering.
 
@@ -184,7 +184,7 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp` | — | Exact |
+| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `scipy` (python; optional) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -231,7 +231,7 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp` | — | Exact |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `scipy` (python; optional) | — | Exact |
 
 **`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.
 
@@ -280,7 +280,7 @@ s is the edge sign. Zero disagreement certifies two-faction balance.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp` | — | Exact |
+| [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`signed-balance`** — Exact signed parity balance test and bounded rational frustration minimization. Every edge type is positive or negative. Undirected input; drop loops, reject contradictory parallel signs and collapse unweighted or sum weighted parallels. Zero-cost violations still make the network structurally unbalanced.
 

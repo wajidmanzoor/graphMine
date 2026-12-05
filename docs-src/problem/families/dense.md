@@ -1,6 +1,6 @@
 # Cliques & dense subgraphs
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.
 
@@ -46,7 +46,7 @@ Maximal means that no vertex can be added; it does not mean largest.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-cliques`](../explorer.md#problem/maximal_clique_enumeration) | `cpp` | — | Exact |
+| [`maximal-cliques`](../explorer.md#problem/maximal_clique_enumeration) | `cpp`, `networkx` (python; optional) | `rdmce` (optional build), `mce-gpu` (optional build), `g2-aimd` (optional build) | Exact |
 
 **`maximal-cliques`** — Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.
 
@@ -93,7 +93,7 @@ Every pair of selected vertices must be adjacent; the objective is group size.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp` | — | Exact |
+| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
 **`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.
 
@@ -140,7 +140,7 @@ k is the exact number of vertices in each clique.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-cliques`](../explorer.md#problem/k_clique_counting_enumeration) | `cpp` | — | Exact |
+| [`k-cliques`](../explorer.md#problem/k_clique_counting_enumeration) | `cpp`, `networkx` (python; optional) | `graphset` (optional build), `gamma` (optional build), `kcgpu` (optional build) | Exact |
 
 **`k-cliques`** — Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.
 
@@ -187,8 +187,8 @@ A and B form a complete two-sided group and neither side can be enlarged while p
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-biclique-counting`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | — | Exact |
-| [`maximal-bicliques`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | — | Exact |
+| [`maximal-biclique-counting`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | `mbe-gpu` (optional build) | Exact |
+| [`maximal-bicliques`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp`, `networkx` (python; optional) | `cumbe` (optional build) | Exact |
 
 **`maximal-biclique-counting`** — Count nonempty maximal bicliques with attributes.side=left|right on every vertex. Undirected simple projection. MBE-GPU count is checked against bounded native enumeration; no size filtering.
 
@@ -237,7 +237,7 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp` | — | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `cuqc` (optional build) | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -282,7 +282,7 @@ C_k counts k-cliques. k=2 gives edges per vertex; weighted k=2 uses the sum of e
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp` | — | Exact |
+| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp`, `networkx` (python; optional) | `cds` (optional build) | Exact |
 
 **`densest-subgraph`** — Exact induced k-clique count divided by vertex count. Weighted density is defined for clique_order=2, summing parallel weights. Undirected input; loops discarded. Native rational maximum-weight closure for minimum_vertices=1; bounded exhaustive cardinality search otherwise.
 
@@ -327,7 +327,7 @@ Here k fixes the number of selected vertices; unweighted edges have unit value.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`densest-k-subgraph`](../explorer.md#problem/densest_k_subgraph) | `cpp` | — | Exact |
+| [`densest-k-subgraph`](../explorer.md#problem/densest_k_subgraph) | `cpp`, `scipy` (python; optional) | — | Exact |
 
 **`densest-k-subgraph`** — Exact bounded cardinality search. Sum parallel nonnegative weights, discard loops, require undirected input. An approximate request receives the stronger exact result when search completes.
 
@@ -372,7 +372,7 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp` | — | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.
 
@@ -420,7 +420,7 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp` | — | Exact |
+| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `acctd` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 

@@ -46,7 +46,7 @@ def calculation(problems, **extra):
 
 def test_cases_cover_every_family():
     counts = Counter(c['family'] for c in CASES)
-    assert set(counts) == set(PROBLEMS)
+    assert set(counts) == {family for family, problems in PROBLEMS.items() if problems}
     assert min(counts.values()) >= 3
 
 
@@ -117,7 +117,7 @@ async def test_every_alternative_must_include_the_selected_family():
 
 
 def test_topics_have_no_executable_contract():
-    assert len(CARDS)==82 and len({c['id'] for c in CARDS})==82
+    assert len(CARDS) == len({c['id'] for c in CARDS}) == sum(map(len, PROBLEMS.values()))
     assert len(TOPICS)==71
     assert all(set(row)=={'title','description'} for row in TOPICS.values())
     context=family_context();context['records']['title']='Mutated'

@@ -1,0 +1,4410 @@
+{
+  "node-lookup": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "vertices": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "vertex_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "edge-filter": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "edge_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "edge_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "source_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "target_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "neighbors": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "entity": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "hops": {
+        "type": "integer",
+        "default": 1
+      },
+      "direction": {
+        "type": "string",
+        "default": "out",
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "edge_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "include_seed": {
+        "type": "boolean",
+        "default": false
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "entity"
+    ],
+    "additionalProperties": false
+  },
+  "common-neighbors": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "target": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "direction": {
+        "type": "string",
+        "default": "out",
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "edge_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "source",
+      "target"
+    ],
+    "additionalProperties": false
+  },
+  "query-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "target": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "mode": {
+        "type": "string",
+        "default": "shortest",
+        "enum": [
+          "shortest",
+          "all_simple"
+        ]
+      },
+      "max_hops": {
+        "type": "integer",
+        "default": 3
+      },
+      "direction": {
+        "type": "string",
+        "default": "out",
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "edge_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "source",
+      "target"
+    ],
+    "additionalProperties": false
+  },
+  "graph-aggregate": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "scope": {
+        "type": "string",
+        "default": "edges",
+        "enum": [
+          "vertices",
+          "edges"
+        ]
+      },
+      "filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "metric": {
+        "type": "string",
+        "default": "count",
+        "enum": [
+          "count",
+          "sum",
+          "avg",
+          "min",
+          "max"
+        ]
+      },
+      "field": {
+        "anyOf": [
+          {
+            "type": "string",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "group_by": {
+        "anyOf": [
+          {
+            "type": "string",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "direction": {
+        "type": "string",
+        "default": "out",
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "order": {
+        "type": "string",
+        "default": "input",
+        "enum": [
+          "input",
+          "ascending",
+          "descending"
+        ]
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "query-subgraph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "vertices",
+        "enum": [
+          "vertices",
+          "edges",
+          "neighborhood"
+        ]
+      },
+      "vertices": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "edge_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "entity": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "hops": {
+        "type": "integer",
+        "default": 1
+      },
+      "direction": {
+        "type": "string",
+        "default": "out",
+        "enum": [
+          "out",
+          "in",
+          "both"
+        ]
+      },
+      "vertex_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "edge_filters": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "contains",
+                "exists"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "node-embedding": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "model": {
+        "enum": [
+          "line",
+          "deepwalk",
+          "node2vec"
+        ]
+      },
+      "dimensions": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "training_parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "preserve",
+              "undirected_projection"
+            ]
+          },
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "loss": {
+            "enum": [
+              "full_softmax"
+            ]
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "p": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "parallel_edges": {
+            "enum": [
+              "sum"
+            ]
+          },
+          "q": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "self_loops": {
+            "enum": [
+              "reject",
+              "drop",
+              "keep"
+            ]
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "walk_length": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "walks_per_vertex": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "window": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "model",
+      "dimensions",
+      "training_parameters"
+    ],
+    "additionalProperties": false
+  },
+  "knowledge-graph-embedding": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "model": {
+        "enum": [
+          "distmult"
+        ]
+      },
+      "dimensions": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "training_triples": {
+        "items": {
+          "minLength": 1,
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "validation_triples": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "target": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "type": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "type",
+            "target"
+          ],
+          "type": "object"
+        },
+        "minItems": 0,
+        "type": "array",
+        "default": []
+      },
+      "training_parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "loss": {
+            "enum": [
+              "logistic_negative_sampling"
+            ]
+          },
+          "negative_samples": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "random_seed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "required": [
+      "model",
+      "dimensions",
+      "training_triples",
+      "training_parameters"
+    ],
+    "additionalProperties": false
+  },
+  "node-learning": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "enum": [
+          "classification",
+          "regression"
+        ]
+      },
+      "vertex_features": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "training_labels": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "split": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "enum": [
+              "transductive"
+            ]
+          },
+          "test": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "test_labels": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "train": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "validation": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "validation_labels": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "train"
+        ],
+        "type": "object"
+      },
+      "model_definition": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "sgc"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "incoming",
+              "outgoing",
+              "undirected_projection"
+            ]
+          },
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "layers": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "parallel_edges": {
+            "enum": [
+              "collapse"
+            ]
+          },
+          "prediction_split": {
+            "enum": [
+              "all",
+              "train",
+              "validation",
+              "test",
+              "inference"
+            ]
+          },
+          "random_seed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "self_loops": {
+            "enum": [
+              "replace_with_single_self_message"
+            ]
+          },
+          "standardize": {
+            "type": "boolean"
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "architecture"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "task",
+      "vertex_features",
+      "training_labels",
+      "split",
+      "model_definition"
+    ],
+    "additionalProperties": false
+  },
+  "graph-learning": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "enum": [
+          "classification",
+          "regression"
+        ]
+      },
+      "graph_labels": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "graph": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "graph",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "split": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "enum": [
+              "transductive"
+            ]
+          },
+          "test": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "test_labels": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "graph": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "graph",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "train": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "validation": {
+            "items": {
+              "minLength": 1,
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "validation_labels": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "graph": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "integer",
+                    "string",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "graph",
+                "value"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "train"
+        ],
+        "type": "object"
+      },
+      "model_definition": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "mean_graph_convolution"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "incoming",
+              "outgoing",
+              "undirected_projection"
+            ]
+          },
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "feature_key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "feature_source": {
+            "enum": [
+              "structural",
+              "attributes"
+            ]
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "layers": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "parallel_edges": {
+            "enum": [
+              "collapse"
+            ]
+          },
+          "prediction_split": {
+            "enum": [
+              "all",
+              "train",
+              "validation",
+              "test",
+              "inference"
+            ]
+          },
+          "random_seed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "readout": {
+            "enum": [
+              "sum",
+              "mean"
+            ]
+          },
+          "self_loops": {
+            "enum": [
+              "replace_with_single_self_message"
+            ]
+          },
+          "standardize": {
+            "type": "boolean"
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "architecture"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "task",
+      "graph_labels",
+      "split",
+      "model_definition"
+    ],
+    "additionalProperties": false
+  },
+  "hypergraph-node-learning": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "string",
+        "default": "classification",
+        "enum": [
+          "classification",
+          "regression"
+        ]
+      },
+      "feature_key": {
+        "type": "string",
+        "default": "features"
+      },
+      "target_key": {
+        "type": "string",
+        "default": "target"
+      },
+      "split_key": {
+        "type": "string",
+        "default": "split"
+      },
+      "model": {
+        "enum": [
+          "hgnn-linear-v1"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
+      },
+      "model_parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "layers": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "prediction_split": {
+            "enum": [
+              "all",
+              "train",
+              "validation",
+              "test",
+              "inference"
+            ]
+          },
+          "standardize": {
+            "type": "boolean"
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object",
+        "default": {}
+      }
+    },
+    "required": [
+      "model"
+    ],
+    "additionalProperties": false
+  },
+  "graph-geolocation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "method_family": {
+        "enum": [
+          "spatial_propagation"
+        ]
+      },
+      "seed_locations": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "latitude": {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                "longitude": {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "latitude",
+                "longitude"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "method_definition": {
+        "additionalProperties": false,
+        "properties": {
+          "evaluation_locations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "latitude": {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                "longitude": {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                "vertex": {
+                  "minLength": 1,
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "vertex",
+                "latitude",
+                "longitude"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "max_iterations": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "metric": {
+            "enum": [
+              "haversine_km"
+            ]
+          },
+          "objective": {
+            "enum": [
+              "seed_location_medoid_energy"
+            ]
+          },
+          "parallel_edges": {
+            "enum": [
+              "sum"
+            ]
+          },
+          "self_loops": {
+            "enum": [
+              "reject"
+            ]
+          },
+          "tolerance_km": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "objective"
+        ],
+        "type": "object"
+      },
+      "hold_seeds_fixed": {
+        "type": "boolean",
+        "default": true
+      },
+      "training_definition": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "method_family",
+      "seed_locations",
+      "method_definition"
+    ],
+    "additionalProperties": false
+  },
+  "graph-condensation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "synthetic_vertex_budget": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "feature_key": {
+        "type": "string",
+        "default": "features"
+      },
+      "label_key": {
+        "type": "string",
+        "default": "label"
+      },
+      "split_key": {
+        "type": "string",
+        "default": "split"
+      },
+      "method": {
+        "enum": [
+          "gradient_matching_linear_sgc_v1"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
+      },
+      "method_parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "downstream_epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "downstream_l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "downstream_learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "evaluation_seeds": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "l2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "layers": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "learning_rate": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "optimizer": {
+            "enum": [
+              "gradient_descent"
+            ]
+          },
+          "parallel_edges": {
+            "enum": [
+              "sum"
+            ]
+          },
+          "tolerance": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object",
+        "default": {}
+      }
+    },
+    "required": [
+      "synthetic_vertex_budget",
+      "method"
+    ],
+    "additionalProperties": false
+  },
+  "graph-anomalies": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "anomaly_target": {
+        "type": "string"
+      },
+      "feature_definitions": {
+        "type": "array"
+      },
+      "normality_reference": {
+        "type": "object"
+      },
+      "scoring_definition": {
+        "type": "object"
+      },
+      "candidate_entities": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "subgraphs": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "top_k": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "anomaly_target",
+      "feature_definitions",
+      "normality_reference",
+      "scoring_definition",
+      "top_k"
+    ],
+    "additionalProperties": false
+  },
+  "entity-resolution": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "string"
+      },
+      "blocking_rules": {
+        "type": "array"
+      },
+      "match_decision_rule": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "clustering_policy": {
+        "type": "string",
+        "default": "connected_components",
+        "enum": [
+          "connected_components",
+          "correlation_clustering"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "task",
+      "blocking_rules"
+    ],
+    "additionalProperties": false
+  },
+  "graph-edit-distance": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "other_graph": {
+        "type": "object"
+      },
+      "label_match_policy": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "ignore_labels"
+        ]
+      },
+      "vertex_label_fields": {
+        "type": "array",
+        "default": [
+          "label",
+          "type"
+        ]
+      },
+      "edge_label_fields": {
+        "type": "array",
+        "default": [
+          "type"
+        ]
+      },
+      "self_loops": {
+        "type": "string",
+        "default": "drop",
+        "enum": [
+          "drop",
+          "reject"
+        ]
+      },
+      "parallel_edges": {
+        "type": "string",
+        "default": "reject",
+        "enum": [
+          "reject",
+          "collapse"
+        ]
+      },
+      "edit_costs": {
+        "type": "object",
+        "default": {}
+      }
+    },
+    "required": [
+      "other_graph"
+    ],
+    "additionalProperties": false
+  },
+  "maximum-common-subgraph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "other_graph": {
+        "type": "object"
+      },
+      "label_match_policy": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "ignore_labels"
+        ]
+      },
+      "vertex_label_fields": {
+        "type": "array",
+        "default": [
+          "label",
+          "type"
+        ]
+      },
+      "edge_label_fields": {
+        "type": "array",
+        "default": [
+          "type"
+        ]
+      },
+      "self_loops": {
+        "type": "string",
+        "default": "drop",
+        "enum": [
+          "drop",
+          "reject"
+        ]
+      },
+      "parallel_edges": {
+        "type": "string",
+        "default": "reject",
+        "enum": [
+          "reject",
+          "collapse"
+        ]
+      },
+      "induced": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "other_graph"
+    ],
+    "additionalProperties": false
+  },
+  "graph-coarsening": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "cluster_assignment": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "method": {
+        "type": "string",
+        "default": "greedy_matching",
+        "enum": [
+          "greedy_matching"
+        ]
+      },
+      "self_loop_policy": {
+        "type": "string",
+        "default": "keep",
+        "enum": [
+          "keep",
+          "drop"
+        ]
+      },
+      "feature_reduction": {
+        "type": "string",
+        "default": "sum",
+        "enum": [
+          "sum",
+          "mean"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "spectral-sparsification": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "static",
+        "enum": [
+          "static"
+        ]
+      },
+      "edge_budget": {
+        "type": "integer"
+      },
+      "epsilon": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 0
+      }
+    },
+    "required": [
+      "edge_budget"
+    ],
+    "additionalProperties": false
+  },
+  "frequent-subgraphs": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "minimum_support_fraction": {
+        "type": "number"
+      },
+      "minimum_edges": {
+        "type": "integer",
+        "default": 1
+      },
+      "maximum_edges": {
+        "type": "integer"
+      },
+      "minimum_vertices": {
+        "type": "integer",
+        "default": 1
+      },
+      "maximum_vertices": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "induced": {
+        "type": "boolean",
+        "default": false
+      },
+      "label_semantics": {
+        "type": "string",
+        "default": "vertex_and_edge_type",
+        "enum": [
+          "unlabeled",
+          "vertex_type",
+          "edge_type",
+          "vertex_and_edge_type"
+        ]
+      },
+      "self_loops": {
+        "type": "string",
+        "default": "reject",
+        "enum": [
+          "reject",
+          "drop"
+        ]
+      },
+      "parallel_edges": {
+        "type": "string",
+        "default": "reject",
+        "enum": [
+          "reject",
+          "collapse"
+        ]
+      },
+      "include_supporting_graph_ids": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "minimum_support_fraction",
+      "maximum_edges"
+    ],
+    "additionalProperties": false
+  },
+  "single-graph-frequent-subgraphs": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "minimum_image_support": {
+        "type": "integer"
+      },
+      "max_pattern_edges": {
+        "type": "integer"
+      },
+      "match_mode": {
+        "type": "string",
+        "default": "non_induced",
+        "enum": [
+          "non_induced",
+          "induced"
+        ]
+      },
+      "output_mode": {
+        "type": "string",
+        "default": "count",
+        "enum": [
+          "count",
+          "patterns"
+        ]
+      },
+      "vertex_label_field": {
+        "type": "string",
+        "default": "label",
+        "enum": [
+          "label",
+          "type"
+        ]
+      },
+      "parallel_edges": {
+        "type": "string",
+        "default": "reject",
+        "enum": [
+          "reject",
+          "collapse"
+        ]
+      },
+      "include_images": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "minimum_image_support",
+      "max_pattern_edges"
+    ],
+    "additionalProperties": false
+  },
+  "temporal-motifs": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "temporal_motif": {
+        "type": "object"
+      },
+      "maximum_duration_seconds": {
+        "type": "number"
+      },
+      "allow_equal_timestamps": {
+        "type": "boolean",
+        "default": false
+      },
+      "temporal_induced": {
+        "type": "boolean",
+        "default": false
+      },
+      "list_instances": {
+        "type": "boolean",
+        "default": false
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "temporal_motif",
+      "maximum_duration_seconds"
+    ],
+    "additionalProperties": false
+  },
+  "knn-graph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer"
+      },
+      "distance": {
+        "type": "string",
+        "default": "squared_euclidean",
+        "enum": [
+          "squared_euclidean",
+          "euclidean",
+          "cosine"
+        ]
+      },
+      "search_mode": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      },
+      "symmetrization": {
+        "type": "string",
+        "default": "directed",
+        "enum": [
+          "directed",
+          "union",
+          "mutual"
+        ]
+      }
+    },
+    "required": [
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "hypergraph-partitioning": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "num_parts": {
+        "type": "integer"
+      },
+      "imbalance_tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 0.03
+      },
+      "objective": {
+        "type": "string",
+        "default": "cut_net",
+        "enum": [
+          "cut_net",
+          "connectivity_minus_one"
+        ]
+      }
+    },
+    "required": [
+      "num_parts"
+    ],
+    "additionalProperties": false
+  },
+  "subgraph-isomorphism": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "query_graph": {
+        "type": "object"
+      },
+      "induced": {
+        "type": "boolean",
+        "default": false
+      },
+      "vertex_predicates": {
+        "type": "array",
+        "default": []
+      },
+      "edge_predicates": {
+        "type": "array",
+        "default": []
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "query_graph"
+    ],
+    "additionalProperties": false
+  },
+  "motif-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "motifs": {
+        "type": "array"
+      },
+      "induced": {
+        "type": "boolean",
+        "default": false
+      },
+      "occurrence_identity": {
+        "type": "string",
+        "default": "unique_vertex_set_and_mapping_class",
+        "enum": [
+          "unique_vertex_set_and_mapping_class",
+          "all_embeddings"
+        ]
+      },
+      "list_instances": {
+        "type": "boolean",
+        "default": false
+      },
+      "result_limit_per_motif": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "motifs"
+    ],
+    "additionalProperties": false
+  },
+  "graphlet-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "graphlet_sizes": {
+        "type": "array"
+      },
+      "include_orbit_counts": {
+        "type": "boolean",
+        "default": false
+      },
+      "list_instances": {
+        "type": "boolean",
+        "default": false
+      },
+      "result_limit_per_graphlet": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "graphlet_sizes"
+    ],
+    "additionalProperties": false
+  },
+  "group-steiner-tree": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "groups": {
+        "type": "array"
+      },
+      "required_vertices": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "groups"
+    ],
+    "additionalProperties": false
+  },
+  "network-alignment": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "other_graph": {
+        "type": "object"
+      },
+      "alignment_mode": {
+        "type": "string",
+        "default": "global_one_to_one",
+        "enum": [
+          "global_one_to_one"
+        ]
+      },
+      "node_similarity_prior": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "topology_weight": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1.0
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "other_graph"
+    ],
+    "additionalProperties": false
+  },
+  "influence-maximization": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "diffusion_model": {
+        "type": "string"
+      },
+      "seed_set_size": {
+        "type": "integer"
+      },
+      "vertex_thresholds": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "heuristic"
+        ]
+      },
+      "sample_count": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 256
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      }
+    },
+    "required": [
+      "diffusion_model",
+      "seed_set_size"
+    ],
+    "additionalProperties": false
+  },
+  "null-model-significance": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "null_model": {
+        "type": "string",
+        "default": "degree_preserving_configuration",
+        "enum": [
+          "degree_preserving_configuration",
+          "erdos_renyi"
+        ]
+      },
+      "statistic_definition": {
+        "type": "object"
+      },
+      "observed_value": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sample_count": {
+        "type": "integer"
+      },
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tail": {
+        "type": "string",
+        "default": "greater",
+        "enum": [
+          "greater",
+          "less",
+          "two_sided_about_null_mean"
+        ]
+      },
+      "max_randomization_attempts": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 100000
+      },
+      "return_randomized_edges": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "statistic_definition",
+      "sample_count"
+    ],
+    "additionalProperties": false
+  },
+  "persistent-homology": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "max_homology_dimension": {
+        "type": "integer",
+        "default": 1
+      },
+      "max_filtration": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "field_prime": {
+        "type": "integer",
+        "default": 2
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "seeded-local-community": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "seeds": {
+        "type": "array"
+      },
+      "maximum_volume": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "method_parameters": {
+        "type": "object",
+        "default": {}
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "heuristic",
+        "enum": [
+          "heuristic"
+        ]
+      }
+    },
+    "required": [
+      "seeds"
+    ],
+    "additionalProperties": false
+  },
+  "force-directed-layout": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "dimensions": {
+        "type": "integer",
+        "default": 2
+      },
+      "force_model": {
+        "type": "string",
+        "default": "fruchterman_reingold",
+        "enum": [
+          "fruchterman_reingold"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "iterations": {
+        "type": "integer",
+        "default": 50
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 0
+      },
+      "initial_positions": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "optimal_distance": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "force_tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-06
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "approximate",
+        "enum": [
+          "approximate",
+          "converged"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "laplacian-eigenpairs": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "num_eigenpairs": {
+        "type": "integer"
+      },
+      "laplacian": {
+        "type": "string",
+        "default": "combinatorial",
+        "enum": [
+          "combinatorial",
+          "symmetric_normalized"
+        ]
+      },
+      "selection": {
+        "type": "string",
+        "default": "smallest",
+        "enum": [
+          "smallest",
+          "largest"
+        ]
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-06
+      }
+    },
+    "required": [
+      "num_eigenpairs"
+    ],
+    "additionalProperties": false
+  },
+  "graph-signal-denoising": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "observed_signal": {
+        "type": "array"
+      },
+      "regularizer": {
+        "type": "string",
+        "default": "total_variation",
+        "enum": [
+          "total_variation",
+          "trend_filtering",
+          "laplacian_quadratic"
+        ]
+      },
+      "regularization_strength": {
+        "type": "number"
+      },
+      "difference_order": {
+        "type": "integer",
+        "default": 0
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-06
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      }
+    },
+    "required": [
+      "observed_signal",
+      "regularization_strength"
+    ],
+    "additionalProperties": false
+  },
+  "simrank": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "query_mode": {
+        "type": "string"
+      },
+      "source_vertex": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "target_vertex": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "decay_factor": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.8
+      },
+      "direction_mode": {
+        "type": "string",
+        "default": "incoming",
+        "enum": [
+          "incoming",
+          "undirected_projection"
+        ]
+      },
+      "top_k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      },
+      "convergence_tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-06
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      }
+    },
+    "required": [
+      "query_mode"
+    ],
+    "additionalProperties": false
+  },
+  "widest-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source_vertex": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      }
+    },
+    "required": [
+      "source_vertex"
+    ],
+    "additionalProperties": false
+  },
+  "top-k-critical-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer"
+      },
+      "sources": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sinks": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "temporal-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "ready_time": {
+        "type": "number"
+      },
+      "deadline": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "objective": {
+        "type": "string",
+        "default": "fastest_duration",
+        "enum": [
+          "fastest_duration",
+          "earliest_arrival"
+        ]
+      },
+      "duration_attribute": {
+        "type": "string",
+        "default": "duration"
+      }
+    },
+    "required": [
+      "source",
+      "ready_time"
+    ],
+    "additionalProperties": false
+  },
+  "bounded-paths-cycles": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "string"
+      },
+      "source": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "target": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "anchor_edge": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "max_hops": {
+        "type": "integer"
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chronological_order_required": {
+        "type": "boolean",
+        "default": false
+      },
+      "parallel_edge_policy": {
+        "type": "string",
+        "default": "collapse_first",
+        "enum": [
+          "collapse_first",
+          "preserve"
+        ]
+      }
+    },
+    "required": [
+      "task",
+      "max_hops"
+    ],
+    "additionalProperties": false
+  },
+  "community-detection": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "quality_function": {
+        "type": "string",
+        "default": "modularity",
+        "enum": [
+          "modularity",
+          "constant_potts_model"
+        ]
+      },
+      "resolution": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1.0
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "heuristic",
+        "enum": [
+          "exact",
+          "heuristic"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "balanced-partitioning": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "num_parts": {
+        "type": "integer"
+      },
+      "balance_mode": {
+        "type": "string",
+        "default": "vertex_count",
+        "enum": [
+          "vertex_count",
+          "vertex_weight"
+        ]
+      },
+      "vertex_weights": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "imbalance_tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 0.03
+      },
+      "edge_weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "objective": {
+        "type": "string",
+        "default": "edge_cut",
+        "enum": [
+          "edge_cut",
+          "normalized_cut"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "num_parts"
+    ],
+    "additionalProperties": false
+  },
+  "signed-balance": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "string"
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "task"
+    ],
+    "additionalProperties": false
+  },
+  "densest-subgraph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "clique_order": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 2
+      },
+      "minimum_vertices": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "densest-k-subgraph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer"
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "quasi-cliques": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "gamma": {
+        "type": "number"
+      },
+      "minimum_size": {
+        "type": "integer"
+      },
+      "maximum_size": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maximal_only": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "gamma",
+      "minimum_size"
+    ],
+    "additionalProperties": false
+  },
+  "maximal-bicliques": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "left_partition": {
+        "type": "array",
+        "default": null
+      },
+      "right_partition": {
+        "type": "array",
+        "default": null
+      },
+      "minimum_left_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "minimum_right_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "butterfly-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "count",
+        "enum": [
+          "count",
+          "per_vertex",
+          "per_edge",
+          "alpha_beta_core"
+        ]
+      },
+      "alpha": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "beta": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "core_measure": {
+        "type": "string",
+        "default": "butterfly_participation",
+        "enum": [
+          "butterfly_participation",
+          "degree"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "transitive-closure": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "query_mode": {
+        "type": "string",
+        "default": "full_transitive_closure",
+        "enum": [
+          "single_pair",
+          "batch_pairs",
+          "full_transitive_closure"
+        ]
+      },
+      "query_pairs": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "enumerate_closure_edges": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "overlapping-communities": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer"
+      },
+      "minimum_community_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "include_unassigned_vertices": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "breadth-first-search": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "sources": {
+        "type": "array"
+      },
+      "source_mode": {
+        "type": "string",
+        "default": "independent",
+        "enum": [
+          "independent",
+          "nearest_source"
+        ]
+      },
+      "depth_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "return_predecessors": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "sources"
+    ],
+    "additionalProperties": false
+  },
+  "triangle-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "count",
+        "enum": [
+          "count",
+          "enumerate"
+        ]
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "single-source-shortest-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "cutoff": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "return_predecessors": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "source"
+    ],
+    "additionalProperties": false
+  },
+  "many-source-shortest-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "origins": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "destinations": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "edge_weight",
+        "enum": [
+          "edge_weight",
+          "unweighted"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "spanning-tree-forest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string",
+        "default": "minimum",
+        "enum": [
+          "minimum",
+          "maximum"
+        ]
+      },
+      "require_connected": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "connected-components": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "connectivity_mode": {
+        "type": "string",
+        "default": "weakly_connected",
+        "enum": [
+          "weakly_connected",
+          "strongly_connected"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "topological-sort": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "pagerank": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "alpha": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.85
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-09
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "degree-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "default": true
+      },
+      "direction_mode": {
+        "type": "string",
+        "default": "outgoing",
+        "enum": [
+          "outgoing",
+          "incoming",
+          "both",
+          "undirected_projection"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "betweenness-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "personalized-pagerank": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "seed_vertices": {
+        "type": "array"
+      },
+      "restart_probability": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.15
+      },
+      "direction_mode": {
+        "type": "string",
+        "default": "outgoing",
+        "enum": [
+          "outgoing",
+          "incoming",
+          "undirected_projection"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "dangling_policy": {
+        "type": "string",
+        "default": "redistribute_to_seeds",
+        "enum": [
+          "redistribute_to_seeds",
+          "redistribute_uniformly",
+          "self_loop"
+        ]
+      },
+      "convergence_tolerance": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1e-09
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1000
+      },
+      "exclude_seeds_from_output": {
+        "type": "boolean",
+        "default": false
+      },
+      "top_k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "numerical",
+        "enum": [
+          "numerical",
+          "approximate"
+        ]
+      },
+      "epsilon": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 0.5,
+        "default": 0.01
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      }
+    },
+    "required": [
+      "seed_vertices"
+    ],
+    "additionalProperties": false
+  },
+  "link-prediction": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "scoring_measure": {
+        "type": "string",
+        "default": "jaccard",
+        "enum": [
+          "jaccard",
+          "common_neighbors",
+          "adamic_adar",
+          "resource_allocation",
+          "preferential_attachment",
+          "sorensen",
+          "overlap",
+          "cosine"
+        ]
+      },
+      "candidate_pairs": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "exclude_existing_edges": {
+        "type": "boolean",
+        "default": true
+      },
+      "top_k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "maximal-independent-set": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "vertex-coloring": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "distance": {
+        "type": "integer",
+        "default": 1,
+        "enum": [
+          1,
+          2
+        ]
+      },
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "random-walks": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "start_vertices": {
+        "type": "array"
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "walk_model": {
+        "type": "string",
+        "default": "uniform",
+        "enum": [
+          "uniform",
+          "weighted",
+          "node2vec"
+        ]
+      },
+      "p": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1.0
+      },
+      "q": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 1.0
+      },
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "start_vertices",
+      "length"
+    ],
+    "additionalProperties": false
+  },
+  "neighborhood-sampling": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "seeds": {
+        "type": "array"
+      },
+      "fanouts": {
+        "type": "array"
+      },
+      "replacement": {
+        "type": "boolean",
+        "default": false
+      },
+      "sampling_model": {
+        "type": "string",
+        "default": "uniform",
+        "enum": [
+          "uniform",
+          "weighted"
+        ]
+      },
+      "edge_type_fanouts": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "time_cutoff": {
+        "anyOf": [
+          {
+            "type": "number",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "random_seed": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "seeds",
+      "fanouts"
+    ],
+    "additionalProperties": false
+  },
+  "induced-subgraph": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "induced",
+          "ego"
+        ]
+      },
+      "vertices_or_seeds": {
+        "type": "array"
+      },
+      "radius": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 1
+      },
+      "direction_mode": {
+        "type": "string",
+        "default": "outgoing",
+        "enum": [
+          "outgoing",
+          "incoming",
+          "undirected_projection"
+        ]
+      }
+    },
+    "required": [
+      "mode",
+      "vertices_or_seeds"
+    ],
+    "additionalProperties": false
+  },
+  "max-flow-min-cut": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "sink": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
+      },
+      "capacity_mode": {
+        "type": "string",
+        "default": "edge_weight",
+        "enum": [
+          "edge_weight",
+          "unit_capacity"
+        ]
+      },
+      "return_cut_side": {
+        "type": "boolean",
+        "default": true
+      },
+      "vertex_capacities": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "source",
+      "sink"
+    ],
+    "additionalProperties": false
+  },
+  "weighted-matching": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "bipartite-matching": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string",
+        "enum": [
+          "maximum_cardinality",
+          "maximum_weight",
+          "minimum_cost"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      },
+      "perfect_matching_required": {
+        "type": "boolean",
+        "default": false
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
+      }
+    },
+    "required": [
+      "objective"
+    ],
+    "additionalProperties": false
+  },
+  "maximal-cliques": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "minimum_clique_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "maximum-clique": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "return_all_ties": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "k-cliques": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer",
+        "minimum": 2
+      },
+      "mode": {
+        "type": "string",
+        "default": "count",
+        "enum": [
+          "count",
+          "enumerate"
+        ]
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "biconnected-components": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "k-truss": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "requested_k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 2,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "k-core": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "requested_k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "maximum-independent-set": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "minimum-vertex-cover": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "decision"
+        ]
+      },
+      "k": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "dynamic-triangle-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "updates": {
+        "type": "array"
+      },
+      "list_changed_instances": {
+        "type": "boolean",
+        "default": false
+      },
+      "result_limit": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "updates"
+    ],
+    "additionalProperties": false
+  },
+  "maximal-biclique-counting": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the documentation's family/topic/algorithm catalog from native data."""
+"""Build documentation from the shared catalog and source-bound native data."""
 
 from __future__ import annotations
 
@@ -26,11 +26,13 @@ SNAPSHOT = ROOT / "catalog/site_runtime_snapshot.json"
 def runtime_sources():
     """Bind the documented build to the checked-in native implementation."""
     paths = subprocess.check_output([
-        "git", "ls-files", "library/runtime", "library/include", "library/src",
+        "git", "ls-files", "--cached", "--others", "--exclude-standard", "library/runtime", "library/include", "library/src",
         "library/manifests", "library/cmake", "library/CMakeLists.txt",
+        "python/graphmine/graphmine", "java", "matlab", "catalog/algo.json",
+        "tools/unified_catalog.py", "tools/generate_families.py",
     ], cwd=ROOT, text=True).splitlines()
     return {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
-            for p in paths if (ROOT / p).is_file()}
+            for p in sorted(set(paths)) if (ROOT / p).is_file()}
 
 
 def native_catalog(binary: Path | None, check: bool):
@@ -52,8 +54,10 @@ def native_catalog(binary: Path | None, check: bool):
 
 
 def build(native: dict) -> dict:
+    from unified_catalog import build as merge
     taxonomy = load_taxonomy(ROOT)
     metadata = problem_metadata(ROOT)
+    native = {**native, **merge(native, taxonomy, metadata["topics"])}
     research = read_json("catalog/artifact_sources.json")["artifacts"]
     public_links = read_json("catalog/site_reference_links.json")
     research = [{**a, **public_links.get(a["paper_id"], {})} for a in research]
@@ -145,7 +149,7 @@ def build(native: dict) -> dict:
         )
     return {
         "schema_version": "graphmine-docs-catalog-v1",
-        "scope": "Native problem profiles and research references, organized by the authoritative topic taxonomy. Compiled backends describe the documentation build; execution also requires compatible inputs, hardware and matching validation evidence.",
+        "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
         "native_implementation_sha256": native["implementation_sha256"],
         "source_sha256": {
             source: hashlib.sha256((ROOT / source).read_bytes()).hexdigest()

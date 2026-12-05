@@ -13,9 +13,6 @@ import time
 from fractions import Fraction
 from functools import reduce
 
-import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import coo_array
 
 from ..exceptions import GraphMineError, ResourceLimit
 
@@ -91,6 +88,10 @@ class BinaryModel:
         self.rows.append((dict(terms), lower, upper))
 
     def solve(self):
+        import numpy as np
+        from scipy.optimize import Bounds, LinearConstraint, milp
+        from scipy.sparse import coo_array
+
         self.work.tick()
         if sum(abs(c) for c in self.costs) > 2**53:
             raise GraphMineError(

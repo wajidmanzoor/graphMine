@@ -1,6 +1,6 @@
 # Connectivity, cuts & trees
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Is it connected, where does it break, or what is the cheapest way to connect it? Find components and biconnected blocks, identify capacity bottlenecks with flow and cuts, or connect vertices and required groups with trees.
 
@@ -42,7 +42,7 @@ This defines strong components. Weak components ignore direction before testing 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp` | — | Exact |
+| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
@@ -93,7 +93,7 @@ Blocks are maximal sets under this condition; bridges and isolated cases follow 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`biconnected-components`](../explorer.md#problem/biconnected_components) | `cpp` | — | Exact |
+| [`biconnected-components`](../explorer.md#problem/biconnected_components) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`biconnected-components`** — Exact vertex-biconnected edge blocks, bridges and articulation vertices. Undirected input; loops discarded and parallel edges collapsed. Every normalized edge keeps its first original ID and all source edge IDs.
 
@@ -140,7 +140,7 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp` | — | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `networkx` (python; optional) | `ecl-maxflow` (optional build) | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -187,7 +187,7 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp` | — | Exact |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.
 
@@ -234,7 +234,7 @@ T is a connected tree and each G_i is a required group.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`group-steiner-tree`](../explorer.md#problem/group_steiner_tree) | `cpp` | — | Exact |
+| [`group-steiner-tree`](../explorer.md#problem/group_steiner_tree) | `cpp`, `scipy` (python; optional) | `gpu4gst` (optional build) | Exact |
 
 **`group-steiner-tree`** — Exact bounded vertex-subset optimization with a minimum spanning tree for each feasible induced subgraph. Covers every group and required vertex, allowing overlapping representatives. Undirected nonnegative weighted input, loops removed, cheapest original parallel edge retained. Reports exact rational cost or certified infeasibility.
 

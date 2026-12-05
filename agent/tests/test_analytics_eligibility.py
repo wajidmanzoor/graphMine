@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+from graphmine_agent._families import PROBLEM_FAMILY
 
 from graphmine_agent.analytics_eligibility import eligible, input_profile, promotion_choices, score_hints
 from graphmine_agent.analytics_lane_choices import lookup_choices
@@ -116,7 +117,7 @@ def test_non_graph_input_sizes_are_profiled(kind, data, key, count):
 def test_every_declared_requirement_has_the_machine_contract():
     path = Path(__file__).resolve().parents[2] / "catalog/problem_requirements.json"
     problems = json.loads(path.read_text())["problems"]
-    assert len(problems) == 82
+    assert set(problems) == set(PROBLEM_FAMILY)
     for requirement in problems.values():
         assert set(requirement) == {"input_kind", "direction", "weights", "unit_weight_mode", "needs"}
         assert requirement["direction"] in {"directed", "undirected", "either"}

@@ -1,6 +1,6 @@
 # Importance & influence
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Which vertices matter most, or which seeds spread furthest? Measure vertex centrality, rank vertices globally or relative to chosen seeds, or select seeds for an explicitly defined spreading process.
 
@@ -40,9 +40,9 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp` | — | Backend dependent |
-| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp` | — | Exact |
-| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp` | — | Numerical |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — All-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic.
 
@@ -98,7 +98,7 @@ s is the seed distribution, alpha the restart probability, and P the declared tr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp` | — | Parameter dependent |
+| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kpar` (optional build), `cugraph` (python; optional) | Parameter dependent |
 
 **`personalized-pagerank`** — Seeded PageRank with explicit direction, weight and dangling policies. Full score port stays complete when the displayed ranking is filtered or capped.
 
@@ -146,7 +146,7 @@ A(S) is the activated set under the declared diffusion model. Sampling or heuris
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`influence-maximization`](../explorer.md#problem/influence_maximization) | `cpp` | — | Parameter dependent |
+| [`influence-maximization`](../explorer.md#problem/influence_maximization) | `cpp`, `networkx` (python; optional) | `superfuser` (optional build) | Parameter dependent |
 
 **`influence-maximization`** — Exact native IC/LT optimization, or explicitly requested SuperFuser independent-cascade heuristic with holdout spread estimation. The heuristic does not certify optimality or an approximation guarantee.
 

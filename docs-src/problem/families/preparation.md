@@ -1,6 +1,6 @@
 # Prepare, sample & draw
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Build, clean, shrink, sample, extract or draw a graph before analysis. Resolve entities, construct or reduce graphs, sample neighborhoods or walks, and compute layouts. Graph extraction overlaps with records; choose this family when the goal is preparing a graph for subsequent analysis.
 
@@ -45,7 +45,7 @@ Blocking keys b generate candidate pairs; optional confirmation rules determine 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`entity-resolution`](../explorer.md#problem/entity_resolution_blocking) | `cpp` | — | Exact |
+| [`entity-resolution`](../explorer.md#problem/entity_resolution_blocking) | `cpp`, `rapidfuzz` (python; optional) | — | Exact |
 
 **`entity-resolution`** — Complete native disjunctive blocking rules with equality, Unicode tokens, codepoint Levenshtein or exact numeric difference. ICU NFKC and full case folding; optional missing fields fail the predicate. Input edges are unused hints. Connected-components resolution or exact bounded minimum candidate-pair disagreement partitions; neutral noncandidates and no cross-component clusters.
 
@@ -90,7 +90,7 @@ This shows sum aggregation; the declared profile controls aggregation, loops, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp` | — | Parameter dependent |
+| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (python; optional) | — | Parameter dependent |
 
 **`graph-coarsening`** — Supplied integer partition or native greedy maximal matching; all vertices remain represented. Undirected nonnegative input, reject loops. Sum original parallel edge weights once, retain or drop intra-cluster edges, sum or mean feature vectors. Exact rational aggregates are reported separately from rounded binary64 graph values. Greedy partition has no optimality claim.
 
@@ -137,7 +137,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp` | — | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -186,7 +186,7 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp` | — | Numerical |
+| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `scipy` (python; optional) | — | Numerical |
 
 **`knn-graph`** — Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.
 
@@ -233,7 +233,7 @@ This is the target quadratic-form guarantee for all x. The result must disclose 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spectral-sparsification`](../explorer.md#problem/spectral_graph_sparsification) | `cpp` | — | Heuristic |
+| [`spectral-sparsification`](../explorer.md#problem/spectral_graph_sparsification) | `cpp`, `scipy` (python; optional) | — | Heuristic |
 
 **`spectral-sparsification`** — Native effective-resistance sampling with replacement, exact rational draw normalization and importance reweighting. LAPACK grounded solves and all generalized eigenvalues measure numerical distortion; requested epsilon must pass. Explicit weighted undirected simple input, no loops/parallels. Preserve original IDs/attributes. Identity shortcut when budget covers positive edges, zero-weight edges removed. No probabilistic approximation guarantee is claimed.
 
@@ -280,7 +280,7 @@ f is the fanout per hop; replacement, weights, types, and temporal rules determi
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`neighborhood-sampling`](../explorer.md#problem/neighborhood_sampling) | `cpp` | — | Stochastic |
+| [`neighborhood-sampling`](../explorer.md#problem/neighborhood_sampling) | `cpp`, `numpy` (python; optional) | — | Stochastic |
 
 **`neighborhood-sampling`** — Outgoing edge-instance sampling with hop and seed-batch provenance. Support uniform or exact weighted draws, replacement, typed fanouts and inclusive time cutoff. Fanout -1 includes every eligible edge, including zero-weight edges; loops and parallel identities are retained.
 
@@ -328,7 +328,7 @@ P follows the declared walk rule; biased walks may also depend on the previous v
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp` | — | Stochastic |
+| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `numpy` (python; optional) | `libcugraph` (optional build) | Stochastic |
 
 **`random-walks`** — Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.
 
@@ -376,7 +376,7 @@ The declared force model updates these positions; a useful drawing is not a stru
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp` | — | Heuristic |
+| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional) | — | Heuristic |
 
 **`force-directed-layout`** — Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.
 

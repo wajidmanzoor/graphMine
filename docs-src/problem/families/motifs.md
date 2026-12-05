@@ -1,6 +1,6 @@
 # Counting motifs
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? Count or list the supported shapes, including updates to triangle counts and ordered temporal events. Bipartite and temporal input requirements determine eligibility, not separate families.
 
@@ -42,8 +42,8 @@ Each unordered triple is counted once after the contract's normalization.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
+| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` (optional build) | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
@@ -96,7 +96,7 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp` | — | Exact |
+| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `gamma-butterfly` (optional build) | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
@@ -144,7 +144,7 @@ H is a connected induced graphlet; each vertex subset is counted once by its iso
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp` | — | Exact |
+| [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`graphlet-counting`** — Native isomorphism classification against the complete connected undirected graph atlas for sizes two through seven. Static atlas IDs and exact automorphism orbits are embedded; Python is not required. Discard loops and duplicate edges, ignore weights. Counts and optional orbit participation stay complete when memberships are capped.
 
@@ -191,7 +191,7 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp` | — | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
 
@@ -238,7 +238,7 @@ An occurrence must match the declared event pattern and its time window; profile
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp` | — | Exact |
+| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp`, `networkx` (python; optional) | `everest` (optional build), `mayura` (optional build) | Exact |
 
 **`temporal-motifs`** — Exact native structural matching and injective event assignments. Rational UTC timestamps, acyclic partial order, inclusive duration limit, optional temporal inducedness and typed predicates. Event tuples in query-edge input order identify occurrences. Counts and vertex participation remain complete when instance lists are capped.
 

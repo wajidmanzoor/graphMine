@@ -436,5 +436,7 @@
       "description": "Native DistMult with mean logistic loss over declared training positives and fixed sampled corruptions, plus L2 regularization. Relations come only from the training split; duplicate triples collapse, distinct relation identities and self triples remain. Validation never affects fitting. Report entity/relation parameters, training examples and filtered head/tail ranking metrics with average ties; no unseen-relation inference.",
       "topic": "knowledge_graph_embedding"
     }
-  }
+  },
+  "structure": {},
+  "measures": {}
 }

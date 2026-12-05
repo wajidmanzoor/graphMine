@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import pprint
 import subprocess
+from copy import deepcopy
 from family_catalog import problem_metadata, read_catalog, read_topics, taxonomy
 from validate_families import registry_cards, registry_problems, validate_taxonomy
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,11 +16,11 @@ OUTPUTS = (ROOT / "python/graphmine/graphmine/_families.py", ROOT / "agent/graph
 def read_taxonomy():
     raw = b"\n".join((ROOT / "catalog" / name).read_bytes() for name in ("family.json", "problems.json", "topics.json"))
     document = taxonomy(ROOT)
-    failures = validate_taxonomy(document, registry_problems(ROOT))
+    failures = validate_taxonomy(document, [p for f in document["families"] for p in f["problems"]])
     _, problems = read_catalog(ROOT)
     declared = {(identifier, metadata["topic"]) for group in problems.values() for identifier, metadata in group.items()}
-    if declared != set(registry_cards(ROOT)):
-        failures.append("Runnable problem and topic identities must match the native registry")
+    if not set(registry_cards(ROOT)) <= declared:
+        failures.append("Runnable problem and topic identities must include the native registry")
     if failures:
         raise ValueError("\n".join(failures))
     return raw, document
@@ -40,12 +41,27 @@ def generated_source():
             + "\n\nTOPICS = " + pprint.pformat(read_topics(ROOT), sort_dicts=False, width=110) + "\n")
 
 
+def merged_catalog(binary=None):
+    from unified_catalog import build, native_sources
+    from graphmine.catalog import packaged_catalog
+    if binary:
+        native = json.loads(subprocess.check_output([str(binary.resolve()), "catalog"], text=True))
+    else:
+        previous = packaged_catalog()
+        if previous["native_source_sha256"] != native_sources():
+            raise ValueError("Native sources changed; rebuild and regenerate with --binary PATH")
+        native = deepcopy(previous)
+        native["implementation_sha256"] = previous["native_implementation_sha256"]
+        for card in native["problems"]:
+            card["backends"] = [b for b in card["backends"] if b["runtime"] == "native"]
+        native["problems"] = [c for c in native["problems"] if c["backends"]]
+    return build(native, taxonomy(ROOT), problem_metadata(ROOT)["topics"])
+
+
 def algorithm_catalog(binary):
-    native = json.loads(subprocess.check_output([str(binary.resolve()), "catalog"], text=True))
-    return json.dumps({card["id"]: {backend["id"]: {
-        "title": card["title"] + " — " + backend["id"], "description": card["description"],
-        "backend_id": backend["id"], "device": backend["device"]}
-        for backend in card["backends"]} for card in native["problems"]}, ensure_ascii=False, indent=2) + "\n"
+    from unified_catalog import build  # also imports the local package
+    from graphmine.catalog import flattened
+    return json.dumps(flattened(merged_catalog(binary)), ensure_ascii=False, indent=2) + "\n"
 
 
 def main():
@@ -61,8 +77,17 @@ def main():
     content = generated_source()
     outputs = {path: content for path in OUTPUTS}
     outputs[ROOT / "library/manifests/problems.json"] = json.dumps(problem_metadata(ROOT), indent=2) + "\n"
-    if args.binary:
-        outputs[ROOT / "catalog/algo.json"] = algorithm_catalog(args.binary)
+    from unified_catalog import build
+    from graphmine.catalog import flattened, parameter_schemas, SNAPSHOT
+    if args.binary or SNAPSHOT.is_file() or args.check:
+        merged = merged_catalog(args.binary)
+        # Compiled availability belongs to a live build, not the installed index.
+        for card in merged["problems"]:
+            for backend in card["backends"]:
+                backend.pop("compiled", None)
+        outputs[ROOT / "catalog/algo.json"] = json.dumps(flattened(merged), ensure_ascii=False, indent=2) + "\n"
+        outputs[SNAPSHOT] = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
+        outputs[ROOT / "catalog/parameter_schemas.json"] = json.dumps(parameter_schemas(merged), ensure_ascii=False, indent=2) + "\n"
     stale = []
     for path, content in outputs.items():
         if args.check:
@@ -72,7 +97,7 @@ def main():
             path.write_text(content)
     if stale:
         raise SystemExit("Regenerate family metadata: " + ", ".join(stale))
-    print("Runnable problem catalog matches native registry" if args.check else "Generated runnable problems and topics")
+    print("Unified catalog is current" if args.check else "Generated unified catalog, families and topics")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Assignment & selection
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Pick non-conflicting pairs or items, cover every edge, or colour without conflicts. Match pairs or assign workers to tasks, select independent vertices, cover connections with vertices, or assign colours under the declared conflict rules.
 
@@ -43,7 +43,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp` | — | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -90,7 +90,7 @@ No bipartite partition is assumed. A heuristic profile need not attain the maxim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`weighted-matching`](../explorer.md#problem/general_graph_weighted_matching) | `cpp` | — | Exact |
+| [`weighted-matching`](../explorer.md#problem/general_graph_weighted_matching) | `cpp`, `networkx` (python; optional) | — | Exact |
 
 **`weighted-matching`** — Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.
 
@@ -140,7 +140,7 @@ S is independent and cannot be enlarged by one vertex; it need not be largest.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximal-independent-set`](../explorer.md#problem/maximal_independent_set) | `cpp` | — | Exact |
+| [`maximal-independent-set`](../explorer.md#problem/maximal_independent_set) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build) | Exact |
 
 **`maximal-independent-set`** — Greedy maximal independent set with verified independence and maximality; no maximum-size claim. Undirected simple projection; discard loops and duplicate edges, ignore weights and preserve isolates.
 
@@ -189,7 +189,7 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp` | — | Exact |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
 **`maximum-independent-set`** — Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.
 
@@ -236,7 +236,7 @@ Every edge must touch a selected vertex.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp` | — | Exact |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
 **`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.
 
@@ -283,7 +283,7 @@ r is the declared conflict distance. A valid coloring need not use the fewest po
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp` | — | Heuristic |
+| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build) | Heuristic |
 
 **`vertex-coloring`** — Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.
 

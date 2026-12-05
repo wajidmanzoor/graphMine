@@ -290,11 +290,32 @@ def capabilities(repository_root):
         card["evidence_state"] = (
             "verified_profile" if available else "verification_required"
         )
+    # Keep the native profile hashes computed above byte-for-byte compatible
+    # with existing evidence. Additional runtimes require their own reports.
+    from .catalog import packaged_catalog
+    shared = packaged_catalog()
+    by_id = {card["id"]: card for card in cards}
+    for declared in shared["problems"]:
+        if declared["id"] not in by_id:
+            card = {**declared, "backends": [], "verified_backends": [],
+                    "execution": {"cpu": False, "gpu": False},
+                    "evidence_state": "verification_required"}
+            cards.append(card)
+            by_id[card["id"]] = card
+        card = by_id[declared["id"]]
+        for backend in declared["backends"]:
+            if backend["runtime"] == "native":
+                current = next((b for b in card["backends"] if b["id"] == backend["id"]), None)
+                if current is not None:
+                    current.update({k: v for k, v in backend.items() if k not in {"id", "compiled"}})
+            else:
+                card["backends"].append({**backend, "compiled": False, "verified": False,
+                                         "evidence": [], "verified_devices": []})
     return {
         "schema_version": "2.0.0",
         "implementation_sha256": catalog["implementation_sha256"],
         "environment": execution_environment(),
-        "families": catalog["families"],
+        "families": shared["families"],
         "problems": cards,
         "reports": reports,
         "verification_issues": reasons,

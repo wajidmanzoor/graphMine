@@ -1,4 +1,4 @@
-"""Reader-facing pages combining formal references with runnable native entries."""
+"""Reader-facing pages combining formal references with unified runtime entries."""
 import json
 from pathlib import Path
 
@@ -11,7 +11,9 @@ def cell(value):
 
 
 def devices(op, device):
-    names = [f"`{b['id']}`" for b in op["backends"] if b["device"] == device and b["compiled"]]
+    names = [f"`{b['id']}`" + (f" ({b['runtime']}; optional)" if b.get("runtime", "native") != "native"
+             else "" if b.get("compiled", False) else " (optional build)")
+             for b in op["backends"] if b["device"] == device]
     return ", ".join(names) or "—"
 
 
@@ -26,12 +28,14 @@ def generated_pages(document):
     pages = {}
     for family in document["families"]:
         members = [p for p in document["topics"] if p["family"] == family["id"]]
-        lines = [f"# {family['title']}", "", "Find the right topic in this family, understand its contract, and choose a compiled problem to run.", "",
+        lines = [f"# {family['title']}", "", "Find the right topic in this family, understand its contract, and choose a registered backend to run.", "",
                  family["description"], "", f"**Start with this question:** {family['deciding_question']}", "",
                  "[Explore these problems](../explorer.md#family/" + family["id"] + ") · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)", "",
                  "The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.", "",
                  "Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.", "",
                  "## Topics in this family", ""]
+        if not members:
+            lines += ["This family is reserved for the extension. No runnable problems are registered in it yet.", ""]
         for p in members:
             lines.append(f"- [{p['name']}](#{p['id']})")
         for p in members:
@@ -69,8 +73,8 @@ def generated_pages(document):
             if not p["research_algorithms"]:
                 lines.append("This utility group has no separate research-paper entry in the catalog.")
         pages[f"problem/families/{family['id']}.md"] = "\n".join(lines) + "\n"
-    lines=["# CPU and GPU backends", "", "Check which compiled implementations are recorded for each problem, and which guarantee the problem advertises.", "",
-           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include different backends. Run `graphmine-native catalog` to inspect it. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
+    lines=["# CPU and GPU backends", "", "Check which implementations are recorded for each problem, and which guarantee the problem advertises.", "",
+           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include different backends. Run `graphmine-native catalog` for native availability and `python -m graphmine catalog` for Python declarations. Optional entries require their dependencies and current validation evidence. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
            "Quality can depend on parameters or the chosen backend. Read the actual result's guarantee and completeness fields. A CPU implementation is not automatically exact; a GPU implementation is not automatically approximate.", "",
            "| Problem | Topic | CPU | GPU | Quality | Supported profile / limitations |", "| --- | --- | --- | --- | --- | --- |"]
     for op in document["problems"]:

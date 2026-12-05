@@ -4,7 +4,6 @@ from collections import defaultdict
 from fractions import Fraction
 from itertools import pairwise, product
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -33,6 +32,8 @@ from .patterns import _predicates
     },
 )
 def temporal_paths(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not graph.directed:
         raise GraphMineError("Temporal paths require a directed graph")
     if not args["duration_attribute"]:
@@ -156,6 +157,8 @@ def temporal_paths(graph, args, work, backend="networkx"):
     ),
 )
 def temporal_motifs(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     spec = args["temporal_motif"]
     if (
         set(spec) - {"graph", "order", "vertex_predicates", "edge_predicates"}

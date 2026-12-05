@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import math
 
-import networkx as nx
-import numpy as np
 
 from ..exceptions import GraphMineError
 
@@ -23,6 +21,9 @@ def float64(value):
 
 
 def laplacian(graph, work, *, normalized=False):
+    import networkx as nx
+    import numpy as np
+
     work.tick(graph.vertex_count**2)
     g = graph.to_networkx(
         direction="require_undirected",
