@@ -162,8 +162,14 @@ contract parity, numerical/mode limits, missing solver outputs, optional runtime
 availability, full regression evidence, paired benchmarks and held-out training.
 Proposed source pins are not validated build combinations.
 
-`dataset-studio/` was not modified; no Studio tests were run. Any later Studio
-failure caused by catalog growth will be recorded here and left out of scope.
+`dataset-studio/` was not modified. Phase 0 ran no Studio tests; the Phase 1
+agent suite exercised the Studio browser case reported above and left it out of scope.
 
 No branch push, PR, source commit, deployment or production configuration change
 was performed in Phase 0. Plan documents remain on expandLib for review.
+
+## Phase 1 CI follow-up
+
+[PR #10](https://github.com/wajidmanzoor/graphMine/pull/10) targets `expandLib`. The first CI run stopped in the shared preparation check because standalone native stubs describe execution differently from a root build. The public catalog and evidence view now retain the installed build's `execution` and `compiled` values. Regression coverage changes both values in a snapshot to prove they cannot override the installed runtime.
+
+The revised source passes all **29,820 Python tests**, and **178 native completion tests in each of the root and standalone builds**. Native evidence and the CPU audit were refreshed; no algorithm logic or contract changed. The full local agent report above predates this metadata follow-up; the pushed PR runs CI again.

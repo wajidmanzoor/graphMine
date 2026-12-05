@@ -255,7 +255,13 @@ def catalog():
     for card in result["problems"]:
         for backend in card["backends"]:
             if backend["runtime"] == "native":
-                backend["compiled"] = live.get((card["id"], backend["id"]), {}).get("compiled", False)
+                installed = live.get((card["id"], backend["id"]), {})
+                backend["compiled"] = installed.get("compiled", False)
+                # A standalone runtime exposes the same IDs through stubs. Its
+                # execution description, like compilation, belongs to that
+                # installed build rather than the catalog generation host.
+                if "execution" in installed:
+                    backend["execution"] = installed["execution"]
             else:
                 backend["compiled"] = False  # This field describes native compilation only.
     return result

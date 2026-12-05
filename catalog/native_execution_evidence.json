@@ -98078,8 +98078,8 @@
           "passed": 178,
           "device": "cpu",
           "artifacts": {
-            "validation/extension/phase1-cpu/native-completion.xml": "fb49dde979805ccc0557537482af0cb884473abada76e58c1a9da94aa218a880",
-            "validation/extension/phase1-cpu/native-completion.xml.native.metadata.json": "443109899c1931532c29a08af7edbf9550c53256b63db115072739026be915cb"
+            "validation/extension/phase1-cpu/native-completion.xml": "589c590adc38d7db0c3cc1ce638e67fc47de8a239ee4a589a1c26db6b016485b",
+            "validation/extension/phase1-cpu/native-completion.xml.native.metadata.json": "2ffbb881ff8c930640dfbf51f9937ad45a7dc75e4f0f0e3fa41e488856f009c1"
           }
         }
       ]

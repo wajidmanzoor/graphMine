@@ -36,9 +36,9 @@
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "68774ed80fd85a789e008d01a9dbb6c61b7dcb6f1a77094798593ccba98cfffa",
+      "report_sha256": "b68385dc6a21838585d5df297e9410c7b349e83b30d78367b8c1481ad5e2ef53",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "6c5faf18d2e3135b200a9981cc5766034065bcce92a4c58839a99e268a9178e5",
+      "metadata_sha256": "585af978b8573672e0d86d74b5798d2f098b12e6d8668faa3007efa517a57f7c",
       "packages": {
         "networkx": "3.7",
         "numpy": "2.5.5",
