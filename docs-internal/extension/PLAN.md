@@ -584,7 +584,7 @@ failure remains out of scope. All three final CI jobs passed and PR #12 merged
 into `expandLib` as `603ec362`.
 Private-fork S3 questions remain pending and do not block permissive libraries.
 
-## High LEMON batch in progress
+## High LEMON execution update
 
 `ext/3-high-lemon` adds CSV 39 after the NetworKit batch. The official 1.3.1
 archive identifies Mercurial revision `bdabbf66b2ad131199059736178664f44c69adaf`.
@@ -596,6 +596,17 @@ legacy global policies or optional solver dependencies.
 
 The explicit `weight_policy=allow_negative` mode calls unchanged Bellman–Ford,
 rejects reachable negative cycles and preserves the existing nonnegative default.
-Exact rational operation traits preserve native CPU costs. Public API fixtures
-have passed; installed consumers, final regression suites and evidence admission
-remain pending. No additional candidate is marked done yet.
+Exact rational operation traits preserve native CPU costs. CSV 39 is now done:
+public API fixtures, independent oracles, installed C/C++ consumers, explicit OFF
+stubs, parity and current-build evidence passed. This brings the completed count
+to **12**, with **339 integrations planned**. The catalog declares 89 problems,
+153 native pairs and 86 Python profiles.
+
+The revised cadence was applied: one completed full Python run (29,851 passed,
+3 GPU skips, 552.1 s wall) and one full agent run (2,454 passed, 62 skipped,
+2 failures, 1,305.0 s wall). A GPU test-prerequisite correction was followed by
+the affected planning module only (93 passed, 2 skips, 227.6 s wall). The known
+Studio browser failure remains out of scope. Passing CTest and frontend checks
+were reused where their inputs were unchanged; affected native evidence was
+refreshed after the family-validator encoding fix. Full counts, source changes,
+superseded attempts and timings are in [high_lemon_checks.json](high_lemon_checks.json).

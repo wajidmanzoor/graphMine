@@ -1,4 +1,4 @@
-# Extension status — High LEMON batch in progress
+# Extension status — High LEMON batch validated
 
 ## User directive: apply the revised testing cadence now
 
@@ -24,11 +24,13 @@ claim that a running process has read it or that any check has passed.
 Applied to the active LEMON batch: development fixtures use seven vertices or
 fewer, installed C/C++ requests are grouped, and all three build configurations
 reuse incremental builds. The family-validator encoding fix changed the hashed
-build identity, so its affected native evidence is being refreshed. The earlier
+build identity, so its affected native evidence was refreshed. The earlier
 Python run was interrupted before completion and is not claimed as passing.
-The final batch report will distinguish current evidence, reused checks and
-superseded runs, with measured timings. No performance benchmark or model refit
-is part of this batch.
+The [batch report](high_lemon_checks.json) distinguishes current evidence, reused
+checks and superseded runs, with measured timings. One full Python run passed;
+one full agent run was followed by a focused planning-module rerun after a test
+prerequisite correction. No performance benchmark or model refit is part of this
+batch.
 
 Branch: `expandLib`. Baseline: `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 
@@ -38,8 +40,9 @@ PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
 CI jobs and merged through PR #11 as `1b1fb993`. NetworKit also passed all three
 final CI jobs and merged through [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
-as `603ec362`. The current isolated branch is `ext/3-high-lemon`, with CSV 39 in
-progress. The fork remains deferred pending the separate S3 decision.
+as `603ec362`. The LEMON batch on `ext/3-high-lemon` validates CSV 39; its results
+and remaining scope are recorded below. The fork remains deferred pending the
+separate S3 decision.
 The overall extension goal is not complete.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
@@ -48,6 +51,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [phase0_inventory.json](phase0_inventory.json), [phase0_checks.json](phase0_checks.json),
 [phase1_checks.json](phase1_checks.json), [high_libcugraph_checks.json](high_libcugraph_checks.json),
 [high_networkit_checks.json](high_networkit_checks.json),
+[high_lemon_checks.json](high_lemon_checks.json),
 [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md), [private_fork_review.json](private_fork_review.json),
 [DISPATCH.md](DISPATCH.md).
 
@@ -55,8 +59,9 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-**Eleven native candidate backends are done**, including seven NetworKit profiles
-(CSV 142, 196, 210, 214, 226, 433, 438), leaving 340 integrations planned.
+**Twelve native candidate backends are done**, including seven NetworKit profiles
+(CSV 142, 196, 210, 214, 226, 433, 438) and LEMON CSV 39, leaving 339 integrations
+planned.
 Source-present records still require their individual completion gates.
 CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screening.
 
@@ -75,19 +80,69 @@ CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screeni
 
 | Status | Native | Python | Java | MATLAB | Total |
 |---|---:|---:|---:|---:|---:|
-| Done | 11 | 0 | 0 | 0 | 11 |
-| Planned integrate | 174 | 166 | 0 | 0 | 340 |
+| Done | 12 | 0 | 0 | 0 | 12 |
+| Planned integrate | 173 | 166 | 0 | 0 | 339 |
 | Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
 | Deferred | 53 | 6 | 2 | 1 | 62 |
 | Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
 
-The completed rows are nine New problem records and two New algorithm records.
+The completed rows are nine New problem records and three New algorithm records.
 
 The tag table uses reviewed tags. The original input has 207 duplicate-backend,
 99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
 algorithm/profile; all original tags remain in the CSV's `Original tag` column.
 The inventory covers 148 distinct problems: 73 new and 75 existing. Of the new
 problems, only distance-oracle and k-plex currently have every candidate gated.
+
+## High-priority LEMON batch
+
+CSV 39 adds the native `lemon` backend for single-source shortest paths. The
+explicit `weight_policy=allow_negative` mode calls unchanged upstream
+`lemon::BellmanFord::checkedStart`, rejects source-reachable negative cycles, and
+uses exact rational costs over native binary64 weights. The nonnegative default
+and its existing CPU selection are preserved. The cutoff filters final distances;
+a retained row can have a predecessor outside the cutoff. The unified catalog now
+has **89 problems, 153 native pairs and 86 Python profiles** (239 pairs total).
+
+The official LEMON 1.3.1 archive identifies Mercurial revision
+`bdabbf66b2ad131199059736178664f44c69adaf`. All 133 selected source/build/notice
+files are byte-identical to that archive, with BSL-1.0 notices and a source lock.
+The small C++17 dependency defaults ON; its OFF build retains an unavailable stub.
+The native ABI remains version 2. See [the guide](../../library/docs/lemon.md).
+
+Validation uses seven-vertex-or-smaller LEMON fixtures, exhaustive simple paths,
+NetworkX Bellman–Ford, existing native Dijkstra and six public Python-twin cases.
+Enabled, disabled and combined native completion suites passed 219, 178 and 337
+tests. Each build passed 42 independent oracle suites / 129,076 checked requests.
+Installed C/C++ consumers passed six calls; the disabled stub passed both explicit
+weight policies. The combined cuGraph regression passed 68 tests. Evidence audits
+admit 83 CPU profiles in the LEMON build, 82 in the disabled build, and 90 CPU plus
+four tested GPU profiles in the combined build, with no verification issues.
+
+| Check | Result | Measured time / reuse |
+|---|---|---|
+| Full Python | 29,851 passed; 3 GPU skips | 552.1 s wall; one completed run |
+| Full agent | 2,454 passed; 62 skipped; 2 failed | 1,305.0 s wall; one completed run |
+| Planning follow-up | 93 passed; 2 unavailable-GPU skips | 227.6 s wall; affected module only |
+| Native completion | 219 / 178 / 337 passed | 5.8 / 5.7 / 8.4 s wall |
+| Independent oracles | 42 suites per build | 15.3 / 16.1 / 21.1 s wall |
+| Installed consumers / cuGraph regression | 6 calls / 68 tests passed | 0.4 / 1.9 s wall |
+| CTest standalone / root CUDA-off | 53 / 59 passed; 17 root GPU tests disabled | Reused 3.8 / 4.2 s runs after tooling-only identity refresh; solver/test sources and build options unchanged |
+| Frontend | Contracts, TypeScript, 39 unit tests passed | Reused unchanged frontend checks; unit tests 0.096 s; other durations not recorded |
+
+The full agent run exposed a test prerequisite that treated any verified GPU
+profile as sufficient for its triangle-counting proposal. The test now requires
+triangle-counting GPU evidence specifically; all 93 applicable planning tests
+passed afterward. The full run's original two failures are retained in the report,
+alongside the focused rerun and the sole changed test-file hash. The remaining
+failure is the known Studio `.quality-stars` browser check. `dataset-studio/` is
+unchanged and out of scope. Application/runtime sources were not changed for the
+planning test correction.
+
+Generated catalog/site checks and both audits passed. Only this High-priority
+LEMON candidate is closed; lower-priority LEMON rows, gated private-fork work and
+Phase 6 benchmarks/model training remain pending. Detailed evidence and reused
+check provenance are in [high_lemon_checks.json](high_lemon_checks.json).
 
 ## High-priority cuGraph batch
 

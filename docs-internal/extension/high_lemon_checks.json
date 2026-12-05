@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "phase": "3",
+  "batch": "high-lemon",
+  "branch": "ext/3-high-lemon",
+  "base_branch": "expandLib",
+  "base_merge": "603ec362b9ed643de536e8f7663112886507c4a6",
+  "implementation_commit": "6131fa00100d0a762ac4a9807bb14d8ec91001a5",
+  "closed_candidate_ids": [
+    39
+  ],
+  "catalog": {
+    "families": 16,
+    "problems": 89,
+    "native_pairs": 153,
+    "python_pairs": 86,
+    "total_pairs": 239,
+    "new_problems": []
+  },
+  "counts": {
+    "actions": {
+      "integrate": 351,
+      "already-present": 29,
+      "defer": 62,
+      "reject": 2
+    },
+    "status": {
+      "integrate": 339,
+      "already-present": 29,
+      "defer": 62,
+      "done": 12,
+      "reject": 2
+    },
+    "by_tag": {
+      "Duplicate backend": {
+        "integrate": 127,
+        "already-present": 29,
+        "defer": 33,
+        "reject": 2
+      },
+      "New algorithm": {
+        "integrate": 92,
+        "done": 3,
+        "defer": 20
+      },
+      "New problem": {
+        "integrate": 120,
+        "defer": 9,
+        "done": 9
+      }
+    },
+    "by_library": {
+      "python library": {
+        "integrate": 166,
+        "already-present": 29,
+        "defer": 6
+      },
+      "native (C++/CUDA library)": {
+        "integrate": 173,
+        "defer": 53,
+        "done": 12,
+        "reject": 2
+      },
+      "java library": {
+        "defer": 2
+      },
+      "matlab library": {
+        "defer": 1
+      }
+    }
+  },
+  "upstream": {
+    "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+    "revision_control": "Mercurial",
+    "version": "1.3.1",
+    "archive_sha256": "71b7c725f4c0b4a8ccb92eb87b208701586cf7a96156ebd821ca3ed855bad3c8",
+    "selected_files": 133,
+    "unchanged_snapshot": true,
+    "license": "BSL-1.0",
+    "patches": [],
+    "provenance": {
+      "path": "library/third_party/lemon/PROVENANCE.json",
+      "sha256": "4df6e2e86cd76805c8fe301b419b9c8f2356e0ba13576d33416f0c6a84b25895"
+    },
+    "source_lock": {
+      "path": "library/third_party/lemon/SOURCE_LOCK.json",
+      "sha256": "d537aefab623a89276dd61ca75a29ab97719f90140c1559ae2b4532bc61f319e"
+    },
+    "build": "Seven unchanged upstream core files, C++17 static dependency embedded in GraphMine::runtime; LP/MIP disabled"
+  },
+  "contract": {
+    "backend": "lemon",
+    "problem": "single-source-shortest-paths",
+    "quality": "exact",
+    "explicit_new_mode": "weight_policy=allow_negative",
+    "default_unchanged": "Nonnegative stored lengths; native cpp remains the first eligible CPU backend",
+    "solver": "lemon::BellmanFord::checkedStart",
+    "negative_cycles": "Reject source-reachable negative cycles after normalization",
+    "normalization": "Preserve direction, discard loops, minimum parallel length, missing weights one",
+    "arithmetic": "Exact rational operation traits over native binary64 edge values",
+    "cutoff": "Nonnegative inclusive filter on final distances; a retained row can have a predecessor outside cutoff"
+  },
+  "checks": {
+    "python_full": {
+      "path": "validation/python_analytics/cpu-native-ingestion.xml",
+      "sha256": "e931d68ee877913fe5a73ff4f9ca6e5a5de4048e6c6b6c6e8a4ff4a2156d35b7",
+      "tests": 29854,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 29851,
+      "seconds": 547.723,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
+        "sha256": "bbf47dd15b5642c495e3e532dd42ae2221e32400ffab6ae7f299343b11257859"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      }
+    },
+    "agent_full": {
+      "path": "validation/extension/high-lemon/agent-full.xml",
+      "sha256": "56d52677c1a6f66c8362a989c4a9dcb04d96cf6be5d0bac241da5db42ecb3367",
+      "tests": 2518,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 62,
+      "passed": 2454,
+      "seconds": 1302.249,
+      "failed_cases": [
+        "tests.test_analytics_planning::test_planner_preserves_device_policy_through_native_validation[gpu]",
+        "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      ],
+      "metadata": {
+        "path": "validation/extension/high-lemon/agent-full.xml.metadata.json",
+        "sha256": "83b76fea67cd9b78dbce6a63b9e8274df1286821003c5577a17f3f3207ca09e3"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true
+      },
+      "source_changes_after_run": {
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/agent/tests/test_analytics_planning.py": {
+          "tested_sha256": "502ff047d10aff747250737f940e4b8ac406366c73df6ad986fa09d58fe12a64",
+          "current_sha256": "cca6bfa631d0da33905ad1ba2ddd271fe1628b590ba8a741afbb9f89fef3f2e6"
+        }
+      },
+      "unchanged_source_files_verified": 418,
+      "failure_followup": {
+        "test": "tests.test_analytics_planning::test_planner_preserves_device_policy_through_native_validation[gpu]",
+        "cause": "The test admitted a GPU triangle-counting plan when any unrelated GPU profile was verified. This build verifies four other GPU profiles and no GPU triangle-counting profile.",
+        "fix": "Require verified GPU availability for triangle-counting specifically, consistent with the proposal under test. No application/runtime change.",
+        "report": {
+          "path": "validation/extension/high-lemon/agent-planning-followup.xml",
+          "sha256": "15739592b32e056b0957f8c8f65f1b184bc6988c9d6006f8d81c347441ba8b1c",
+          "tests": 95,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 2,
+          "passed": 93,
+          "seconds": 225.928,
+          "failed_cases": [],
+          "metadata": {
+            "path": "validation/extension/high-lemon/agent-planning-followup.xml.metadata.json",
+            "sha256": "8ece07211ab69818f40b298f697c42421a44353c930a5640635944f60d1da532"
+          },
+          "unchanged": {
+            "sources_unchanged_during_run": true
+          }
+        },
+        "remaining_failure": "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      }
+    },
+    "agent_planning_followup": {
+      "path": "validation/extension/high-lemon/agent-planning-followup.xml",
+      "sha256": "15739592b32e056b0957f8c8f65f1b184bc6988c9d6006f8d81c347441ba8b1c",
+      "tests": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 93,
+      "seconds": 225.928,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-lemon/agent-planning-followup.xml.metadata.json",
+        "sha256": "8ece07211ab69818f40b298f697c42421a44353c930a5640635944f60d1da532"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true
+      }
+    },
+    "native_enabled": {
+      "path": "validation/extension/high-lemon/native-completion.xml",
+      "sha256": "090627233ef0f28b1e741863e4081f11c629ac84f9a290a562eaccd938710ab4",
+      "tests": 219,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 219,
+      "seconds": 5.359,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-lemon/native-completion.xml.native.metadata.json",
+        "sha256": "297259c0f490f52305e9bc13605aeb4e059481ff2130c915ca22ee2a35ad989c"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_disabled": {
+      "path": "validation/extension/high-lemon/off-completion.xml",
+      "sha256": "c497ed0e8c4513cfd24a08b6d5738432becb416f6c4564e76cf8dd99b11607d5",
+      "tests": 178,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 178,
+      "seconds": 5.213,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-lemon/off-completion.xml.native.metadata.json",
+        "sha256": "17d75e71730ae264bf3211cfaf00c83e440dfc909cf65bed73c08f2a79858e13"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_combined": {
+      "path": "validation/extension/high-lemon/combined-completion.xml",
+      "sha256": "84dd146a8eab4c6defb19d1f257f33b15ec160edfcc1f20a55b116ebc84fa1a0",
+      "tests": 337,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 337,
+      "seconds": 7.999,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-lemon/combined-completion.xml.native.metadata.json",
+        "sha256": "79fc6f7d596ce52161d13f9577aa3f316a48f412dd85289ae6a28fabf778cb2d"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "gpu_regression": {
+      "path": "validation/extension/high-lemon/cugraph-regression.xml",
+      "sha256": "44b3902fcffaed9e044e6326abf95e5ecdfd7160d960113902239c08d8dc0903",
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 68,
+      "seconds": 1.356,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-lemon/cugraph-regression.xml.native.metadata.json",
+        "sha256": "ce0dae194cbe81d2eb307522e416a8441a44dbd4f9b6fa34e92e50327ca4dcac"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "catalog": {
+      "path": "validation/extension/high-lemon/catalog-checks.xml",
+      "sha256": "9b7c08b3da40c354963e709415cb5029a266245356c324083cfe9c175ab69390",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 36,
+      "seconds": 5.774,
+      "failed_cases": []
+    }
+  },
+  "builds": {
+    "enabled": {
+      "directory": "/tmp/graphmine-ext3-lemon",
+      "implementation_sha256": "8c7fccacf1e1fb1f8aa6d23750054a69c01a988696465a782321c9c7e3110e61",
+      "native_library_sha256": "f5ec1dcb30d2a7afaa7f0e366be1213995f0089d7e7b7c071c76d53ad67e3e0b",
+      "inventory_sha256": "8c7fccacf1e1fb1f8aa6d23750054a69c01a988696465a782321c9c7e3110e61"
+    },
+    "disabled": {
+      "directory": "/tmp/graphmine-ext3-lemon-off/runtime",
+      "implementation_sha256": "89f8cc49edc2994a8133d7044d6aa566d320a67903740c2062ed88f77e60b49a",
+      "native_library_sha256": "5e8cbae093e9619a332f318f3933285bc2a0a8c246f000cf0145c330744cccc8",
+      "inventory_sha256": "89f8cc49edc2994a8133d7044d6aa566d320a67903740c2062ed88f77e60b49a"
+    },
+    "combined": {
+      "directory": "/tmp/graphmine-ext3-lemon-combined",
+      "implementation_sha256": "0fad1a20c498f47dbe1d759b84718997b3b80ddbc33ccb9a92adbc1d6779f344",
+      "native_library_sha256": "00afd039a3bc3f8b8efcf61f8841476709eef3f463a16e2ee3e8b12f3e5f2246",
+      "inventory_sha256": "0fad1a20c498f47dbe1d759b84718997b3b80ddbc33ccb9a92adbc1d6779f344"
+    }
+  },
+  "independent_cpu_oracles": {
+    "oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-lemon/oracles/centrality-cpu.json",
+          "sha256": "d09b45fe89c51a80822770aa93e7e6b1f20ab1f9d59e8311047939f647963b83",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/centrality-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/cpu.json",
+          "sha256": "d86a4339db8eca5d28e7c3ec20bf253cdb0e43002221c8043cb3e2457350cf79",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/flow-cpu.json",
+          "sha256": "7f3e4402b99e3e250dcce1808043dd02081ab0b3ee28a8039a321afc2c0cc3cc",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/flow-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/matching-cpu.json",
+          "sha256": "04bb0095f6447454def443297806222d56de11d970872b3c8a5e8f40ae1c4b9b",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/matching-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/mining-cpu.json",
+          "sha256": "5dc90c73e8be28099b15c3cd1b9aa81c0629884137fecc4521b904be3f55078c",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/mining-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/reference-cpu.json",
+          "sha256": "1cefc9bac814f4aaa8f9398caa1e53c9e36cc4fdf7e7fe093c390832ddd7d545",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/reference-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/selection-cpu.json",
+          "sha256": "87d4b3bc92b5dfc692d2546c5f283bfe931ad10ab7a4f93d20514daa12976c45",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/selection-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/oracles/structure-cpu.json",
+          "sha256": "7b9cad972f19bbe59be456cefc9ae5e8bd24fe5892b8a2285ac7507259203d86",
+          "metadata": {
+            "path": "validation/extension/high-lemon/oracles/structure-cpu.json.metadata.json",
+            "sha256": "4a178647b8da0f90f1518f8ede11c4d12ee9305b46dcc8c97befbd8ca2908a75"
+          }
+        }
+      ]
+    },
+    "off-oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-lemon/off-oracles/centrality-cpu.json",
+          "sha256": "28abad86d1a38df800725eea1345ab5fb755b30f05dabe649129d4890f5f9421",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/cpu.json",
+          "sha256": "3d2259550a2c38a25d9c9f194d1e5abe13d01f3ccadd7c908348c2435cdaa6cb",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/flow-cpu.json",
+          "sha256": "2e9f5067977a69a3a6bd2fd33fc8f4367e10b56820eb3ca6f9dd5490df2f231a",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/flow-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/matching-cpu.json",
+          "sha256": "8bfd2b36eca295ac8214e38e3ae6eeea92ac235cf6327e7a9b990f0824576abc",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/matching-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/mining-cpu.json",
+          "sha256": "bf26e731fb446ef23e9c4d9df13d5221234dfda319d5c5039250b3f2ac7da656",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/mining-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/reference-cpu.json",
+          "sha256": "5c19035445d3b82fd1e2eb17d4012442f3ee8bb29cd6ee7f38f0f25729a21ac3",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/reference-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/selection-cpu.json",
+          "sha256": "c642172bbfd773870f27c7e6432ea30d65dc27bafd89c3c882ff995adb8143da",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/selection-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/off-oracles/structure-cpu.json",
+          "sha256": "d55914915251752180c8aa1034a48295dd422d37dfbd85362928e47bd09e2e88",
+          "metadata": {
+            "path": "validation/extension/high-lemon/off-oracles/structure-cpu.json.metadata.json",
+            "sha256": "fc109404cca7c0f44e4a84f5ecf8351c5dc26eded08d348180a51963bf47f72c"
+          }
+        }
+      ]
+    },
+    "combined-oracles": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/centrality-cpu.json",
+          "sha256": "98713da51ccd10ea7bbaa9ed9802c323d76d111bf28ccc32ddd1c8d78b279a2f",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/cpu.json",
+          "sha256": "b28ba006de96c4b2c2d3da8962db674fff8be6f1f5585a5f32d20dcb712fd60f",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/flow-cpu.json",
+          "sha256": "2e508e61359479f8d8c9a23ba7f94da608a3784133301910e36c06c356e77761",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/flow-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/matching-cpu.json",
+          "sha256": "c7e5ff86b363ce3c7e85448225f11a2c0a5de3fada8a3255c6ea86faaee2698f",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/matching-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/mining-cpu.json",
+          "sha256": "c2223173d5f55fcbf0ea490c27e2290437b0e2b9ac7f8fdd1463425ab36ee633",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/mining-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/reference-cpu.json",
+          "sha256": "9952d1c81fc4f5310827fd9bf01850bb5b19466de7257ce1a4c945e1b0a513e9",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/reference-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/selection-cpu.json",
+          "sha256": "1791d5b7a2a37d3d93582e66185745f9326895fbd05eb9aca7f8a00a1bdd7e6f",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/selection-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        },
+        {
+          "path": "validation/extension/high-lemon/combined-oracles/structure-cpu.json",
+          "sha256": "77b48c983a717b1511b2c324dda259a52e8c89f06563c70f77e898158945a7e8",
+          "metadata": {
+            "path": "validation/extension/high-lemon/combined-oracles/structure-cpu.json.metadata.json",
+            "sha256": "76752a138392fcbbfcb880b739c89e7aeef00ae38f64666628b5629dac261ee6"
+          }
+        }
+      ]
+    }
+  },
+  "native_audit": {
+    "enabled": {
+      "path": "validation/extension/high-lemon/native-audit.json",
+      "sha256": "3194c05451eaef0bc551036f1c36bf3a0cbd321970b8cf3cc156e74da37386d1",
+      "verified_cpu_profiles": 83
+    },
+    "disabled": {
+      "path": "validation/extension/high-lemon/off-audit.json",
+      "sha256": "ba6b8d20b315c565c5b5da742f5068220e4ddbd33bbc38d93763938ece69d8b0",
+      "verified_cpu_profiles": 82
+    },
+    "combined": {
+      "path": "validation/extension/high-lemon/combined-admission.json",
+      "sha256": "c110ad11acad78f771820932fa4406e743baf9ae013d9a68b805c4a79dd1c0a4",
+      "verified_cpu_profiles": 90,
+      "verified_gpu_profiles": 4
+    }
+  },
+  "installed_consumers": {
+    "path": "validation/extension/high-lemon/installed/summary.json",
+    "sha256": "4fe780bbe9e67b44146d80629042698b42eadf64e2192ca87f0667dfe793b4d9",
+    "passed_calls": 6,
+    "languages": [
+      "C",
+      "C++17"
+    ],
+    "target": "GraphMine::runtime",
+    "abi": 2,
+    "no_python_or_child_execve": true
+  },
+  "stubs": {
+    "path": "validation/extension/high-lemon/stubs.json",
+    "sha256": "822d93261505dfc72d3d1d6d5026b666ad6647823edeb183a57d422053c58bcf"
+  },
+  "native_execution_evidence": {
+    "path": "catalog/native_execution_evidence.json",
+    "sha256": "6e1701cf26196962e61dde68723fb0c589d0d233b0ddfc28e0a4de1ff57e65c6"
+  },
+  "python_audit": {
+    "path": "catalog/python_analytics_coverage.json",
+    "sha256": "38ffcbe81cecb6cdcf0f2153ad09ef1e050bf493faf3bfd4a44becba84fa8d64"
+  },
+  "tier_parity": {
+    "report": "validation/python_analytics/cpu-native-ingestion.xml",
+    "passed": 29,
+    "skipped_gpu": 3,
+    "new_lemon_cases": 6,
+    "scope": "Nonnegative native LEMON versus public NetworkX twin, directed/undirected and typed sources; signed fixtures separately compare exhaustive simple paths and NetworkX Bellman-Ford"
+  },
+  "validation_cadence": {
+    "user_directive_applied": true,
+    "development_graph_vertices_maximum": 7,
+    "full_python_completed_runs": 1,
+    "full_agent_completed_runs": 1,
+    "new_checks": [
+      {
+        "check": "admission-combined",
+        "started_utc": "2026-12-05T22:55:14.220424+00:00",
+        "wall_seconds": 3.223,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "/tmp/graphmine-lemon-combined-admission.py"
+        ],
+        "log": "/tmp/graphmine-lemon-combined-admission.log",
+        "reused": false
+      },
+      {
+        "check": "agent-device-policy",
+        "started_utc": "2026-12-05T23:09:10.484290+00:00",
+        "wall_seconds": 3.797,
+        "exit_code": 1,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-c",
+          "agent/pyproject.toml",
+          "agent/tests/test_analytics_planning.py::test_planner_preserves_device_policy_through_native_validation[gpu]",
+          "--junitxml=validation/extension/high-lemon/agent-device-policy.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-agent-device-policy.log",
+        "reused": false
+      },
+      {
+        "check": "agent-full",
+        "started_utc": "2026-12-05T22:53:34.137898+00:00",
+        "wall_seconds": 1305.035,
+        "exit_code": 1,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-c",
+          "agent/pyproject.toml",
+          "agent/tests",
+          "--junitxml=validation/extension/high-lemon/agent-full.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-agent-full.log",
+        "reused": false
+      },
+      {
+        "check": "agent-planning-followup",
+        "started_utc": "2026-12-05T23:15:56.920316+00:00",
+        "wall_seconds": 227.56,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/bin/python",
+          "/tmp/graphmine-lemon-planning-check.py"
+        ],
+        "log": "/tmp/graphmine-lemon-agent-planning-followup.log",
+        "reused": false
+      },
+      {
+        "check": "audit-combined",
+        "started_utc": "2026-12-05T22:54:02.796078+00:00",
+        "wall_seconds": 2.818,
+        "exit_code": 1,
+        "command": [
+          "python3",
+          "tools/audit_native_runtime.py",
+          "--cpu-build",
+          "/tmp/graphmine-ext3-lemon-combined",
+          "--cpu-only",
+          "--output",
+          "validation/extension/high-lemon/combined-audit.json"
+        ],
+        "log": "/tmp/graphmine-lemon-combined-audit.log",
+        "reused": false
+      },
+      {
+        "check": "audit-disabled",
+        "started_utc": "2026-12-05T22:54:02.795719+00:00",
+        "wall_seconds": 0.89,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tools/audit_native_runtime.py",
+          "--cpu-build",
+          "/tmp/graphmine-ext3-lemon-off/runtime",
+          "--cpu-only",
+          "--output",
+          "validation/extension/high-lemon/off-audit.json"
+        ],
+        "log": "/tmp/graphmine-lemon-off-audit.log",
+        "reused": false
+      },
+      {
+        "check": "audit-enabled",
+        "started_utc": "2026-12-05T22:54:02.795294+00:00",
+        "wall_seconds": 0.515,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tools/audit_native_runtime.py",
+          "--cpu-build",
+          "/tmp/graphmine-ext3-lemon",
+          "--cpu-only",
+          "--output",
+          "validation/extension/high-lemon/native-audit.json"
+        ],
+        "log": "/tmp/graphmine-lemon-native-audit.log",
+        "reused": false
+      },
+      {
+        "check": "catalog-checks",
+        "started_utc": "2026-12-05T22:51:58.949283+00:00",
+        "wall_seconds": 6.037,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_family_taxonomy.py",
+          "--junitxml=validation/extension/high-lemon/catalog-checks.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-catalog-checks.log",
+        "reused": false
+      },
+      {
+        "check": "combined-completion",
+        "started_utc": "2026-12-05T22:51:59.082136+00:00",
+        "wall_seconds": 8.427,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "library/tests/test_native_networkit_extension.py",
+          "library/tests/test_native_lemon_extension.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/combined-completion.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-combined-completion.log",
+        "reused": false
+      },
+      {
+        "check": "combined-oracles",
+        "started_utc": "2026-12-05T22:52:07.513052+00:00",
+        "wall_seconds": 21.06,
+        "exit_code": 0,
+        "reused": false,
+        "build": "/tmp/graphmine-ext3-lemon-combined",
+        "reports": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/combined-oracles",
+        "command": "tools.validate_native_runtime.validate(build, cpu, 0, output)"
+      },
+      {
+        "check": "disabled-completion",
+        "started_utc": "2026-12-05T22:51:59.064182+00:00",
+        "wall_seconds": 5.722,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/off-completion.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-disabled-completion.log",
+        "reused": false
+      },
+      {
+        "check": "disabled-oracles",
+        "started_utc": "2026-12-05T22:52:04.789938+00:00",
+        "wall_seconds": 16.077,
+        "exit_code": 0,
+        "reused": false,
+        "build": "/tmp/graphmine-ext3-lemon-off/runtime",
+        "reports": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/off-oracles",
+        "command": "tools.validate_native_runtime.validate(build, cpu, 0, output)"
+      },
+      {
+        "check": "enabled-completion",
+        "started_utc": "2026-12-05T22:51:59.031754+00:00",
+        "wall_seconds": 5.83,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "library/tests/test_native_lemon_extension.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/native-completion.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-enabled-completion.log",
+        "reused": false
+      },
+      {
+        "check": "enabled-oracles",
+        "started_utc": "2026-12-05T22:52:04.865702+00:00",
+        "wall_seconds": 15.309,
+        "exit_code": 0,
+        "reused": false,
+        "build": "/tmp/graphmine-ext3-lemon",
+        "reports": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lemon/validation/extension/high-lemon/oracles",
+        "command": "tools.validate_native_runtime.validate(build, cpu, 0, output)"
+      },
+      {
+        "check": "gpu-regression",
+        "started_utc": "2026-12-05T22:52:02.244764+00:00",
+        "wall_seconds": 1.856,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_cugraph_extension.py",
+          "--junitxml=validation/extension/high-lemon/cugraph-regression.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-cugraph-regression.log",
+        "reused": false
+      },
+      {
+        "check": "installed-consumers",
+        "started_utc": "2026-12-05T22:52:01.050664+00:00",
+        "wall_seconds": 0.381,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tools/validate_lemon_install.py",
+          "--prefix",
+          "/tmp/graphmine-ext3-lemon-install",
+          "--output",
+          "validation/extension/high-lemon/installed"
+        ],
+        "log": "/tmp/graphmine-lemon-installed-final.log",
+        "reused": false
+      },
+      {
+        "check": "python-audit",
+        "started_utc": "2026-12-05T23:02:54.814474+00:00",
+        "wall_seconds": 0.119,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "tools/audit_python_analytics.py"
+        ],
+        "log": "/tmp/graphmine-lemon-python-audit.json",
+        "reused": false
+      },
+      {
+        "check": "python-full",
+        "started_utc": "2026-12-05T22:52:39.359023+00:00",
+        "wall_seconds": 552.052,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "python/graphmine/tests",
+          "--junitxml=validation/python_analytics/cpu-native-ingestion.xml"
+        ],
+        "log": "/tmp/graphmine-lemon-python-full.log",
+        "reused": false
+      }
+    ],
+    "reused_checks": [
+      {
+        "check": "ctest-standalone.log",
+        "status": "passed",
+        "tests": 53,
+        "wall_seconds": 3.8,
+        "reused": true,
+        "reason": "Core solver, native CTest sources and build options are unchanged. Reused after the family-validator-only source identity refresh; current public-API/oracle reports independently bind the final binaries.",
+        "sha256": "e12fb199bc168de08794d0e159136782a09ed0b74246f8797e916cecd7bc3df5"
+      },
+      {
+        "check": "ctest-root.log",
+        "status": "passed",
+        "tests": 59,
+        "wall_seconds": 4.24,
+        "reused": true,
+        "reason": "Core solver, native CTest sources and build options are unchanged. Reused after the family-validator-only source identity refresh; current public-API/oracle reports independently bind the final binaries.",
+        "sha256": "6a6c53ad2b04444a8359447f6dd40b5ad90f34ea0e5355af771a6d7ba1cc7e8e"
+      },
+      {
+        "check": "frontend",
+        "status": "passed",
+        "unit_tests": 39,
+        "unit_seconds": 0.096153387,
+        "total_wall_seconds": null,
+        "reused": true,
+        "reason": "Frontend source, locked dependencies and API contract sources are unchanged. Contracts check and TypeScript check passed; their durations were not recorded.",
+        "sha256": "56b3854121c33f72fb45b88d172d9eba914ff85ec9cff937c845b81b3e7ac6bf"
+      }
+    ],
+    "superseded": {
+      "path": "validation/extension/high-lemon/superseded-before-validator-fix/summary.json",
+      "sha256": "1809ee04694fdc9c3d5af218c5b065cfdd39e862c05611cba240baf2ac2dcf5c"
+    },
+    "setup_corrections": [
+      "The family checker attempted to decode a byte-preserved upstream file as UTF-8. It now excludes pinned upstream snapshots while continuing to scan application callers and provenance. Hashed build identities and affected native reports were refreshed; the pre-refresh Python run was interrupted, not claimed passing.",
+      "The first CPU audit lacked the explicit native-library environment variable. The corrected invocation passed.",
+      "A CUDA-off-only audit rejected the CUDA-linked combined build by design. Its matching execution admission was checked separately and passed."
+    ],
+    "performance_benchmarks_and_model_training": "Deferred to Phase 6; no production selection change",
+    "next_batch_configuration": "Use a representative CPU-only build for broad agent regression and run the GPU-specific checks separately; the combined build increased the dependency-verification workload and exposed an unrelated-profile GPU test prerequisite."
+  },
+  "metadata_checks": [
+    "generate_families --check",
+    "validate_families",
+    "sync_problem_contracts",
+    "build_site_catalog --check",
+    "build_catalog.mjs",
+    "git diff --check"
+  ],
+  "limitations": [
+    "Known Studio .quality-stars browser failure; dataset-studio is unchanged and out of scope.",
+    "Optional GPU/browser/database skips are reported, not claimed passed.",
+    "GPU regression validates four cuGraph extension profiles on one previously validated GPU, not all historical GPU implementations.",
+    "Only CSV 39 is completed in this LEMON batch; lower-priority LEMON rows remain planned.",
+    "S2 private-submodule choice is approved; S3 for embedded fork sources and other license-gated code remains pending.",
+    "Production selection stays on native ordering; performance benchmarks and model training remain Phase 6."
+  ],
+  "evidence_storage": "Detailed reports are ignored local artifacts. Checked-in hashes identify these runs; missing or stale reports cannot confer execution admission elsewhere."
+}
