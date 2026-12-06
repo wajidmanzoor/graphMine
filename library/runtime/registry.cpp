@@ -125,6 +125,10 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object mt_backend{{"id", "mt-kahypar"}, {"device", "cpu"}, {"compiled", mt_kahypar_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "Mt-KaHyPar"},
+        {"quality", "approximate"}, {"license", "MIT AND Apache-2.0 AND BSD-3-Clause"},
+        {"source", "https://github.com/kahypar/mt-kahypar"}, {"source_commit", "efbd81d1d93f2177096d181946fcb2fc0ca3a997"}};
     const json::object metis_backend{{"id", "metis"}, {"device", "cpu"}, {"compiled", metis_compiled()},
         {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
         {"quality", "approximate"}, {"license", "Apache-2.0"},
@@ -569,8 +573,9 @@ const std::vector<Problem>& definitions() {
              "infeasibility when no partition qualifies; exponential search obeys work budgets.",
              {{"num_parts", parameter("integer", nullptr, true)},
               {"imbalance_tolerance", real(0.03, 0)},
-              {"objective", choice("cut_net", {"cut_net", "connectivity_minus_one"})}},
-             {{"partition", port("vertex_partition")}}, {}),
+              {"objective", choice("cut_net", {"cut_net", "connectivity_minus_one"})},
+              {"solution_quality", choice("exact", {"exact", "approximate"})}},
+             {{"partition", port("vertex_partition")}}, {mt_backend}),
          nullptr, hypergraph_partitioning},
         {card("subgraph-isomorphism", "subgraph_isomorphism",
               "Find matches for a supplied graph pattern",

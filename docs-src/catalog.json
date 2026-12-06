@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "ee9ab2aebda45eba17855c8d81bad0ecd73ba89a1415da3d33ce1e9b14b009eb",
+  "native_implementation_sha256": "c71d8b10f9534a0aec798e2ba247e372548ba1979de708f5c3e09451dd912975",
   "source_sha256": {
-    "catalog/algo.json": "af14dcccf5eab2a9f1092679df7bde0c7a6e93ecba3cd3403808f7036ff1e899",
-    "catalog/artifact_sources.json": "6b078e8119409099d9e01dc378ada160b46058770587665bd279136f4f753164",
+    "catalog/algo.json": "83305c7c3c8177aad25e4e37adeb4da1f5766abcf615f3e6806f7df91e710cf1",
+    "catalog/artifact_sources.json": "8a8b478139c7c124ba538cd9871d26779eb5bd3d8f03d526200303c682d83daf",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
     "catalog/problems.json": "0488bcd4053b25aa3ce6b2df9be90f7a60b5ce7cf3e60a7ff5a7dbfe8d5739d6",
@@ -63,7 +63,7 @@
     "problems/51_knowledge_graph_embedding/problem.json": "a1ae9084252a22d88ff810a6430e91787c03b7a8235ad1999cb5219871b50825",
     "problems/52_node_classification_regression/problem.json": "24cca68d063f9f91fc0ae9a427a8eff68f557561dece9245c571982a17d79795",
     "problems/53_graph_classification_regression/problem.json": "798204b807ab6cbf358b15b4ca0a1d1bd9aa8af67f3ec494a3972591e7578642",
-    "problems/54_hypergraph_partitioning/problem.json": "e72833fff5924e4eff85ebb328fb65a45e0b2746ade898b51cd56124b9315e39",
+    "problems/54_hypergraph_partitioning/problem.json": "6b52b9b609cab59d19b42df73ad684d8c73e3314cb9dc6fe33238a1687d950a7",
     "problems/55_spectral_graph_sparsification/problem.json": "b17f66799153c24e6d862d51f4cfc02c51ab0b3f6b34dc1e328e23639f999f1f",
     "problems/56_biconnected_components/problem.json": "77c6934bc41b6bba18314de22d1ee2c2fba436d311093db29f1de4a5921793a9",
     "problems/57_temporal_fastest_paths/problem.json": "1a17251cea7896fd375b9ca9d3101071cfb1330f4e13e099c9cd8edbd16e0382",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 236
+    "research_algorithms": 235
   },
   "families": [
     {
@@ -2877,16 +2877,6 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "2022_parallel_k_clique_counting",
-          "title": "Parallel K-Clique Counting on GPUs",
-          "year": 2022,
-          "venue": "ACM ICS 2022",
-          "publication_url": "https://arxiv.org/abs/2104.13209",
-          "code_url": "https://github.com/ssmoha7/KCGPU",
-          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2023_graphset",
           "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
           "year": 2023,
@@ -2894,6 +2884,16 @@
           "publication_url": "https://doi.org/10.1145/3581784.3613213",
           "code_url": "https://github.com/sth1997/GraphSet",
           "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2023_graphset/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2022_parallel_k_clique_counting",
+          "title": "Parallel K-Clique Counting on GPUs",
+          "year": 2022,
+          "venue": "ACM ICS 2022",
+          "publication_url": "https://arxiv.org/abs/2104.13209",
+          "code_url": "https://github.com/ssmoha7/KCGPU",
+          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
           "note": null
         },
         {
@@ -4537,6 +4537,17 @@
               "cut_net",
               "connectivity_minus_one"
             ]
+          },
+          {
+            "name": "solution_quality",
+            "type": "enum",
+            "required": false,
+            "default": "exact",
+            "allowed_values": [
+              "exact",
+              "approximate"
+            ],
+            "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
           }
         ],
         "required_outputs": [
@@ -4643,6 +4654,16 @@
           "publication_url": "https://arxiv.org/abs/2607.00055",
           "code_url": "https://github.com/NVlabs/HySpecPro",
           "collection_metadata": "problems/54_hypergraph_partitioning/papers/2026_hyspecpro/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_mt_kahypar_partition",
+          "title": "Mt-KaHyPar deterministic multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned Mt-KaHyPar 1.7.1 source",
+          "publication_url": "https://arxiv.org/abs/2106.08696",
+          "code_url": "https://github.com/kahypar/mt-kahypar",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -5307,16 +5328,6 @@
         "personalized-pagerank"
       ],
       "research_algorithms": [
-        {
-          "paper_id": "2017_gunrock_ppr",
-          "title": "Gunrock: GPU Graph Analytics",
-          "year": 2017,
-          "venue": "ACM Transactions on Parallel Computing",
-          "publication_url": "https://arxiv.org/abs/1701.01170",
-          "code_url": "https://github.com/gunrock/gunrock",
-          "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2017_gunrock_ppr/metadata.json",
-          "note": null
-        },
         {
           "paper_id": "2019_graphblast_seeded_diffusion",
           "title": "GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU",
@@ -7006,16 +7017,6 @@
           "publication_url": "https://www.usenix.org/conference/osdi22/presentation/chen",
           "code_url": "https://github.com/chenxuhao/GraphMiner",
           "collection_metadata": "problems/11_graph_motif_counting/papers/2022_g2miner/metadata.json",
-          "note": null
-        },
-        {
-          "paper_id": "2023_graphset",
-          "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
-          "year": 2023,
-          "venue": "SC 2023",
-          "publication_url": "https://doi.org/10.1145/3581784.3613213",
-          "code_url": "https://github.com/sth1997/GraphSet",
-          "collection_metadata": "problems/11_graph_motif_counting/papers/2023_graphset/metadata.json",
           "note": null
         },
         {
@@ -16573,6 +16574,16 @@
             "cut_net",
             "connectivity_minus_one"
           ]
+        },
+        "solution_quality": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "exact",
+          "choices": [
+            "exact",
+            "approximate"
+          ]
         }
       },
       "output_ports": {
@@ -16596,6 +16607,29 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "mt-kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Mt-KaHyPar",
+          "quality": "approximate",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/mt-kahypar/upstream/LICENSE"
           }
         },
         {
@@ -19041,7 +19075,7 @@
         {
           "id": "kamis",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "KaMIS",

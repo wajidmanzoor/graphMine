@@ -256,7 +256,9 @@ json::object execute(const json::object& request) {
   auto result = graph ? (original_extension_backend(problem, backend)
                             ? original_extension_run(problem, *graph, parameters, backend, device, work)
                             : problem_handler(problem)(*graph, parameters, backend, device, work))
-                      : input_problem_handler(problem)(request.at("graph"), parameters, work);
+                      : (problem == "hypergraph-partitioning"
+                         ? hypergraph_partitioning_backend(request.at("graph"), parameters, backend, work)
+                         : input_problem_handler(problem)(request.at("graph"), parameters, work));
   work.tick(0);
   const auto& fingerprint = work.input_fingerprint;
   for (auto& port : result.at("ports").as_object()) {

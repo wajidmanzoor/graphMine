@@ -86,6 +86,9 @@ json::object kplex_count(const Graph&, const json::object&, const std::string&, 
 json::object private_fastqc(const Graph&, const json::object&, int, Work&);
 bool kamis_compiled() noexcept;
 std::vector<VertexIndex> kamis_call(const std::vector<std::vector<VertexIndex>>&, double, std::uint64_t, Work&);
+bool mt_kahypar_compiled() noexcept;
+json::object mt_kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
+json::object hypergraph_partitioning_backend(const json::value&, const json::object&, const std::string&, Work&);
 bool metis_compiled() noexcept;
 json::object metis_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
 bool lagraph_compiled() noexcept;

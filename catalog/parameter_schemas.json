@@ -2314,6 +2314,14 @@
           "cut_net",
           "connectivity_minus_one"
         ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
       }
     },
     "required": [

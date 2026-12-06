@@ -209,3 +209,20 @@ The root license is MIT. Argtable uses BSD-3-Clause, and the bundled matching
 source carries BSD-3-Clause-LBNL including its additional enhancements paragraph.
 The root/Argtable licenses and embedded matching/LinearTime notice-bearing sources
 are installed verbatim. See `library/third_party/kamis/PROVENANCE.json`.
+## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
+
+`GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
+native worker. It defaults OFF. Source and dependency pins/notices are in
+`library/third_party/mt-kahypar/PROVENANCE.json`. The source includes MIT
+Mt-KaHyPar/shared-resources/WHFC, BSD-3-Clause CLI11 and Apache-2.0 oneTBB.
+Initialize all five submodules before enabling the option. Verified packages
+are reused through `GRAPHMINE_NATIVE_DEPENDENCY_CACHE`; dependency fetches in
+the upstream recipe are redirected to the pinned local repositories.
+
+The `mt-kahypar` backend requires `solution_quality=approximate`, supports
+cut-net and connectivity-minus-one without graph projection, and restores typed
+IDs. Positive integral weights and conservative signed-32-bit arithmetic
+bounds are required. Output coverage, nonempty parts, exact upper balance and
+the incidence objective are independently checked. Failures never certify
+infeasibility or optimality. Existing exact default behavior remains intact.
+Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
