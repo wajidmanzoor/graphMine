@@ -19,9 +19,9 @@
   "scope": {
     "unified_problem_count": 141,
     "unified_backend_count": 331,
-    "catalog_topic_count": 125,
+    "catalog_topic_count": 126,
     "library_supported_topic_count": 22,
-    "library_unsupported_topic_count": 103,
+    "library_unsupported_topic_count": 104,
     "runnable_problem_count": 24,
     "validated_backend_count": 38,
     "passing_validation_workload_count": 24,
@@ -1664,6 +1664,13 @@
       "library_status": "no_validated_backend",
       "problem_ids": [],
       "problem_ref": "#/problems/124"
+    },
+    "graph_reordering": {
+      "name": "Graph reordering",
+      "category": "preparation",
+      "library_status": "no_validated_backend",
+      "problem_ids": [],
+      "problem_ref": "#/problems/125"
     }
   },
   "problem_index": {
@@ -20520,6 +20527,104 @@
           ],
           "performance": [
             "wall time",
+            "peak memory"
+          ]
+        }
+      }
+    },
+    {
+      "source": "problems/126_graph_reordering/problem.json",
+      "intent_signals": [
+        "graph reordering",
+        "graph reordering"
+      ],
+      "library_support": {
+        "available": false,
+        "status": "no_validated_backend",
+        "problem_ids": [],
+        "validated_backend_count": 0,
+        "reason": "This formal topic has no adapter in the legacy class manifest. Consult the unified runtime catalog for additional executable profiles."
+      },
+      "validation_workloads": [],
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "graph_reordering",
+        "name": "Graph reordering",
+        "category": "preparation",
+        "problem_statement": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Project to simple undirected topology.",
+            "Drop loops and collapse duplicate and reciprocal edges.",
+            "Preserve every vertex, including isolates."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "method",
+            "type": "enum",
+            "required": false,
+            "default": "rcm",
+            "allowed_values": [
+              "rcm"
+            ],
+            "description": "Reverse Cuthill-McKee with upstream pseudoperipheral starting vertices."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "ordering",
+            "type": "table",
+            "description": "Rows {position,vertex} in permutation order."
+          },
+          {
+            "name": "mapping",
+            "type": "table",
+            "description": "Rows {vertex,position} in original canonical vertex order."
+          },
+          {
+            "name": "bandwidth",
+            "type": "scalar",
+            "description": "Maximum absolute returned-position difference across normalized edges, or zero for no edges."
+          }
+        ],
+        "optional_outputs": [],
+        "solution_semantics": {
+          "objective": "Produce the declared heuristic permutation; lower adjacency bandwidth is a diagnostic objective.",
+          "exactness": "Approximate heuristic. No minimum-bandwidth or guaranteed-improvement claim.",
+          "duplicate_policy": "Each typed vertex appears once.",
+          "ordering": "Positions form exactly0..n-1; mapping is the inverse of ordering.",
+          "executable_profiles": {
+            "graph-reordering/boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
+          }
+        },
+        "validation_rules": [
+          "Ordering is a bijection on original typed vertex IDs.",
+          "Reported bandwidth equals the maximum position separation of normalized edges.",
+          "Empty graphs produce empty tables and zero bandwidth."
+        ],
+        "edge_cases": [
+          "Disconnected components and isolated vertices are retained.",
+          "Input weights do not affect the order.",
+          "Directed inputs use the undirected projection."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "permutation validity",
+            "bandwidth diagnostic recomputation"
+          ],
+          "performance": [
+            "runtime",
             "peak memory"
           ]
         }
