@@ -680,10 +680,7 @@
       "direction": "undirected",
       "weights": "ignored",
       "unit_weight_mode": false,
-      "needs": [
-        "k",
-        "minimum_size"
-      ]
+      "needs": []
     }
   }
 }
