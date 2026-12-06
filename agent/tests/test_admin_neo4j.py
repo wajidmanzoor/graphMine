@@ -169,21 +169,33 @@ def test_status_and_noop_never_wake_and_member_is_denied(control):
     assert not p.calls
 
 
-def test_switch_blocks_new_admission_and_waits_for_live_sessions(control):
+def test_switch_blocks_new_admission_and_waits_for_live_sessions(control, monkeypatch):
     p = control
-    entered, release = threading.Event(), threading.Event()
+    entered, release, draining = threading.Event(), threading.Event(), threading.Event()
+    controller = BackendSwitch(p.runtime)
+    original_emit = controller.emit
+    def observe_phase(target, phase, message):
+        original_emit(target, phase, message)
+        if phase == "draining":
+            draining.set()
+    monkeypatch.setattr(controller, "emit", observe_phase)
     def live():
         with session(p.runtime.settings):
             entered.set()
-            assert release.wait(3)
+            release.wait()
     with ThreadPoolExecutor(max_workers=2) as workers:
         operation = workers.submit(live)
-        assert entered.wait(1)
-        switch = workers.submit(BackendSwitch(p.runtime).switch, "iu-remote")
-        deadline = time.monotonic() + 1
-        while not switching(p.runtime.settings) and time.monotonic() < deadline:
-            time.sleep(.01)
         try:
+            assert entered.wait(10), "Live session did not acquire its lease"
+            switch = workers.submit(controller.switch, "iu-remote")
+            # Polling switching() takes a shared admission lock and can itself
+            # reject the switch's nonblocking exclusive acquisition. Observe
+            # the existing phase emitted only after admission is fenced.
+            switch.add_done_callback(lambda _: draining.set())
+            assert draining.wait(10), "Switch did not reach session draining"
+            if switch.done():
+                switch.result()  # Surface the worker's real exception.
+                pytest.fail("Switch completed before the live session released its lease")
             assert switching(p.runtime.settings) and not p.calls
             with pytest.raises(AnalyticsError) as error:
                 with session(p.runtime.settings):
@@ -193,8 +205,8 @@ def test_switch_blocks_new_admission_and_waits_for_live_sessions(control):
                 p.runtime.database_jobs.enqueue("query", "missing")
         finally:
             release.set()
-        operation.result(2)
-        assert switch.result(3)["active_backend"] == "iu-remote"
+        operation.result(10)
+        assert switch.result(10)["active_backend"] == "iu-remote"
 
 
 def test_another_switch_is_rejected_and_recorded(control):
