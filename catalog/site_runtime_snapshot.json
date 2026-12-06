@@ -358,7 +358,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "a61b554587e771dace483036d2f194620d0b394230d8bc799de0e6c6a64366a9",
+    "python/graphmine/graphmine/_catalog.json": "d8df8d75e0b304c82242d39e7e13386571fd3a5032f88bbbaf429480fd3364b6",
     "python/graphmine/graphmine/_families.py": "c7c94272c13a215277a57787b10bf7b3f5a063fbdc827858da3449cdcb769622",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -4569,7 +4569,7 @@
           {
             "id": "gbolt",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "gBolt",
@@ -4813,7 +4813,7 @@
           {
             "id": "cuvs",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuVS",
@@ -4825,7 +4825,7 @@
           {
             "id": "faiss",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "FAISS HNSW",
@@ -4896,7 +4896,7 @@
           {
             "id": "mt-kahypar",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "Mt-KaHyPar",
@@ -4908,7 +4908,7 @@
           {
             "id": "kahypar",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "KaHyPar",
@@ -6212,7 +6212,7 @@
           {
             "id": "networkit-label-propagation-lpa",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -6225,7 +6225,7 @@
           {
             "id": "lagraph",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C/C++",
             "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -6237,7 +6237,7 @@
           {
             "id": "infomap",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "Infomap",
@@ -6249,7 +6249,7 @@
           {
             "id": "libcugraph-ensemble-clustering-ecg",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -6261,7 +6261,7 @@
           {
             "id": "libcugraph-leiden-community-detection",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -6273,7 +6273,7 @@
           {
             "id": "libcugraph-louvain-modularity-optimization",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -6285,7 +6285,7 @@
           {
             "id": "networkit-louvain-leiden-networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -6414,7 +6414,7 @@
           {
             "id": "metis",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C/C++",
             "library": "METIS / GKlib",
@@ -6632,7 +6632,7 @@
           {
             "id": "cuplex",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cugraph-gthinker",
@@ -6693,7 +6693,7 @@
           {
             "id": "fastqc",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cugraph-gthinker",
@@ -7047,8 +7047,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "exact",
@@ -7105,7 +7105,7 @@
           {
             "id": "libcugraph-vertex-triangle-counting",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7181,8 +7181,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "lemon",
@@ -7285,8 +7285,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "boost-johnson-s-all",
@@ -7373,8 +7373,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "exact",
@@ -7416,8 +7416,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "ecl-scc",
@@ -7523,8 +7523,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "numerical",
@@ -7584,7 +7584,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7664,8 +7664,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "turbo-bc",
@@ -7676,7 +7676,7 @@
           {
             "id": "libcugraph-sampled-betweenness",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7688,7 +7688,7 @@
           {
             "id": "networkit-brandes-betweenness",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7763,7 +7763,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7775,7 +7775,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7870,7 +7870,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7882,7 +7882,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7948,7 +7948,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8022,7 +8022,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8093,7 +8093,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8169,7 +8169,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8182,7 +8182,7 @@
           {
             "id": "lagraph",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C/C++",
             "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -8234,7 +8234,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -8369,8 +8369,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "kpar",
@@ -8450,13 +8450,13 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "libcugraph-overlap-coefficient-link",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -8468,7 +8468,7 @@
           {
             "id": "libcugraph-sorensen-dice-link",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -8638,8 +8638,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "stochastic",
@@ -8786,8 +8786,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "exact",
@@ -9336,8 +9336,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "acctd",
@@ -9397,8 +9397,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
-            "source_commit": null
+            "compiled": true,
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "kcore-gpu",
@@ -9409,7 +9409,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -9490,7 +9490,7 @@
           {
             "id": "kamis",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "KaMIS",
@@ -9639,7 +9639,7 @@
           {
             "id": "nauty",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C",
             "library": "nauty & Traces",
@@ -10076,7 +10076,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10128,7 +10128,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10213,7 +10213,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10292,7 +10292,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10309,7 +10309,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "0e09f769b1208efdc50f2e2ab8e6038e7cbc82eec2103f9b107c00f43b80b861",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
     "python_runtime_required": false,
     "file_readers": [
       {

@@ -143,7 +143,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (python; optional), `networkx` (python; optional), `networkx-subgraph-ego-graph` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (python; optional), `networkx` (python; optional), `networkx-subgraph-ego-graph` (python; optional), `pyg` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -195,7 +195,7 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `faiss` (optional build), `scipy` (python; optional) | `cuvs` (optional build) | Numerical |
+| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `faiss`, `scipy` (python; optional) | `cuvs` | Numerical |
 
 **`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
 
@@ -339,7 +339,7 @@ P follows the declared walk rule; biased walks may also depend on the previous v
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `networkx` (python; optional), `numpy` (python; optional) | `libcugraph` (optional build) | Stochastic |
+| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `networkx` (python; optional), `numpy` (python; optional) | `libcugraph` | Stochastic |
 
 **`random-walks`** — Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.
 
