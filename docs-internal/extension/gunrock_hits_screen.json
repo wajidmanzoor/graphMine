@@ -1,0 +1,85 @@
+{
+  "csv_id": 217,
+  "problem": "hits",
+  "backend_id": "gunrock",
+  "registered": false,
+  "status": "deferred: unchanged upstream correctness counterexamples",
+  "source_pin": "386d04450b9ae11097e9789a648042d4d310f199",
+  "modern_pin": "748f79e66cc26762cd3f99422b028e742a737bde",
+  "source_files": 604,
+  "source_tree_hash": "b1cb95804132b235fbdfcc90c209fbff0176d485e9c2a756cd83da1f2570f014",
+  "build": {
+    "passed": true,
+    "algorithm_source_changes": 0,
+    "method": "Unchanged hits_app.cu included once with its four original utility translation units; original double template instantiated, L1 normalization,10000 iterations,1e-12 stopping tolerance.",
+    "dependencies": "Exact ModernGPU and RapidJSON commits named in the pinned Gunrock CMake; archive hashes in dependency_receipts.json.",
+    "wall_seconds": 16.144708003033884
+  },
+  "checks": [
+    {
+      "device": 0,
+      "device_visible": "0",
+      "exit_code": 0,
+      "wall_seconds": 4.111890728934668,
+      "expected_cases": 38,
+      "observed_cases": 38,
+      "passed": 31
+    },
+    {
+      "device": 1,
+      "device_visible": "1",
+      "exit_code": "timeout",
+      "wall_seconds": 55.05928462394513,
+      "expected_cases": 38,
+      "observed_cases": 14,
+      "passed": 13
+    }
+  ],
+  "counterexample": {
+    "name": "random-3-False-1",
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "description": "Three-vertex undirected path (equivalently any relabeling); simultaneous hub/authority iteration oscillates. Returned vector has residual2/3 and Rayleigh singular value4/3 versus independent SVD sqrt(2).",
+    "gpu0": {
+      "case": "random-3-False-1",
+      "passed": false,
+      "residual_l1": 0.6666666666666666,
+      "mass_error": 0.0,
+      "singular_value": 1.3333333333333333,
+      "svd_oracle": 1.4142135623730951,
+      "upstream_ms": 912.614107131958
+    },
+    "gpu1": {
+      "case": "random-3-False-1",
+      "passed": false,
+      "residual_l1": 0.6666666666666666,
+      "mass_error": 0.0,
+      "singular_value": 1.3333333333333333,
+      "svd_oracle": 1.4142135623730951,
+      "upstream_ms": 4341.521978378296
+    }
+  },
+  "additional_findings": [
+    "Three directed cases also fail the independent output checks; the upstream stop condition tests hub change only.",
+    "GPU1 run timed out at55s after14/38 observed cases. This is an incomplete run, not a passing second-device result.",
+    "The modern pinned HITS source resets all vectors to zero and its normalization functors do not write back; source-only screen is retained."
+  ],
+  "decision": "Do not register either pinned HITS implementation. No algorithm patch or solver substitution was made. A corrected original upstream implementation is required.",
+  "evidence": "validation/extension/gunrock-hits-screen"
+}

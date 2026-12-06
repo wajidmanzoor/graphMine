@@ -1,0 +1,20 @@
+[
+  {
+    "name": "moderngpu",
+    "repository": "moderngpu/moderngpu",
+    "commit": "2b3985541c8e88a133769598c406c33ddde9d0a5",
+    "archive_url": "https://codeload.github.com/moderngpu/moderngpu/tar.gz/2b3985541c8e88a133769598c406c33ddde9d0a5",
+    "archive_sha256": "86159f76e091a9388b1a2aba50e367bd055d8d9a066009c2a533a62809ba033f",
+    "source": "/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5",
+    "role": "exact dependency revision named by unchanged legacy Gunrock CMakeLists.txt"
+  },
+  {
+    "name": "rapidjson",
+    "repository": "Tencent/rapidjson",
+    "commit": "4b3d7c2f42142f10b888e580c515f60ca98e2ee9",
+    "archive_url": "https://codeload.github.com/Tencent/rapidjson/tar.gz/4b3d7c2f42142f10b888e580c515f60ca98e2ee9",
+    "archive_sha256": "c15868d741097f0c62bff387865cdee5e0b6f8a982fa63d53d46e187440f9733",
+    "source": "/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9",
+    "role": "exact dependency revision named by unchanged legacy Gunrock CMakeLists.txt"
+  }
+]

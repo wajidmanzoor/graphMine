@@ -71,7 +71,7 @@ CSV-to-backend mappings, and a batch evidence report for every covered row.
 | Medium | 63 | 79 | 142 |
 | **Total** | **220** | **224** | **444** |
 
-The action ledger has 393 `integrate`, 29 `already-present`, 20 `defer`
+The action ledger has 392 `integrate`, 29 `already-present`, 21 `defer`
 (including Rabbit Order) and two duplicate `reject` rows. An action describes
 planned disposition, not test completion. The original supplied inventory has
 148 problems; its 444 rows are implementation candidates, not 444 distinct
@@ -126,9 +126,10 @@ binaries remained unchanged.
 
 ## Remaining high-priority work
 
-Three High rows remain planned: Gunrock HITS (217), Ripples influence
-maximization (220), and igraph canonical labeling/isomorphism (247).
-Three are explicitly deferred from inspected upstream behavior: GBBS density
+Two High rows remain planned: Ripples influence maximization (220) and
+igraph canonical labeling/isomorphism (247). Four are explicitly deferred
+from inspected upstream behavior: Gunrock HITS (217; next-batch execution
+[screen](gunrock_hits_screen.json)), GBBS density
 without a vertex-set witness (112), NetworKit KADABRA correctness/termination
 failures (185), and no direct cuGraph clustering/transitivity entrypoint (437).
 The other 42 High rows have fixture-backed profiles, subject to the scope
@@ -200,3 +201,12 @@ See [the approved cadence](PLAN.md#validation-cadence-user-update-2026-12-05).
 The full [integration plan](integration_plan.csv) contains pins, files, flags,
 limits and evidence paths for every row. [PLAN.md](PLAN.md) preserves the approved
 Phase 0 design and its historical counts; this status is the current checkpoint.
+
+## Next-batch Gunrock HITS screen
+
+Legacy Gunrock HITS builds unchanged, but seven of 38 GPU0 fixtures fail
+independent residual and singular-value checks. GPU1 reproduces the same
+three-vertex counterexample, then reaches its 55-second deadline after 14
+observed cases. The newer pin also has source-level initialization and
+normalization defects. Row217 is deferred; no backend or completed row was
+added. See [the report](gunrock_hits_screen.json) and its retained raw probes.
