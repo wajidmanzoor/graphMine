@@ -16,7 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from .analytics import AnalyticsError, _key
 from .database import RecordNotFound
 
-# Every native problem has an intentional presentation contract. Adding an
+# Every public problem has an intentional presentation contract. Adding an
 # algorithm requires adding a contract (the catalog coverage test enforces it).
 _PROFILES = [
     (
@@ -204,6 +204,41 @@ _PROFILES = [
     ("graph", "Canonical graph or correspondence", ["graph", "mapping_table", "table"],
      "graph-isomorphism-canonical-labeling", ["mapping", "canonical_graph", "canonical_mapping", "isomorphic"]),
     ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
+    ("scores", "Recorded centrality scores", ["score_table", "table"],
+     "edge-betweenness-centrality citation-disruption-index current-flow-centrality other-centralities structural-holes subgraph-centrality bipartite-measures reciprocity", ["scores", "value", "pairs"]),
+    ("scalar", "Recorded graph measure", ["metric", "table"],
+     "average-path-length-efficiency small-world-coefficients degree-assortativity-distribution", ["value", "rows"]),
+    ("scalar", "Spanning tree count", ["metric", "table"], "spanning-tree-count", ["count"]),
+    ("scalar", "Realizability decision", ["metric", "table"], "degree-sequence-realizability", ["realizable"]),
+    ("scalar", "Graph class decision", ["metric", "table"], "graph-class-recognition", ["recognized"]),
+    ("scalar", "Recorded polynomial", ["metric", "table"], "graph-polynomials", ["expression", "terms"]),
+    ("scalar", "Community quality measures", ["table"], "community-quality-metrics", ["metrics"]),
+    ("scores", "Rich club coefficients", ["table"], "rich-club-coefficient", ["rows"]),
+    ("vertices", "Selected group", ["membership", "table"], "group-centrality", ["vertices", "value"]),
+    ("vertices", "Dominating set", ["membership", "table"], "minimum-dominating-set", ["vertices", "cost"]),
+    ("vertices", "Broadcast centers", ["membership", "table"], "tree-broadcast", ["centers", "time"]),
+    ("groups", "Returned groups", ["group", "group_sizes", "membership", "table"],
+     "global-min-cut maximum-cut k-edge-vertex-connected-components dag-layering", ["groups", "value"]),
+    ("groups", "Voronoi cells", ["group", "membership", "table"], "graph-voronoi-cells", ["cells", "unreachable"]),
+    ("groups", "Tree decomposition bags", ["group", "membership", "table"], "treewidth-tree-decomposition", ["bags", "tree_edges", "width", "chordal"]),
+    ("graph", "Returned graph", ["graph", "table"],
+     "transitive-reduction-condensation graph-spanners min-spanning-arborescence graph-generators graph-summarization line-graph-projection", ["graph", "mapping", "groups", "weight"]),
+    ("graph", "Cut tree", ["graph", "table"], "gomory-hu-tree", ["tree"]),
+    ("edges", "Returned edges", ["edge_table", "table"], "edge-augmentation maximal-matching minimum-edge-cover", ["edges", "size"]),
+    ("path", "Disjoint path witnesses", ["path", "path_steps", "table"], "disjoint-paths", ["paths", "count"]),
+    ("path", "Eulerian traversal", ["path_steps", "table"], "eulerian-path", ["edges", "graph"]),
+    ("ordered", "Hamiltonian vertex order", ["ordered_list", "table"], "hamiltonian-path", ["vertices"]),
+    ("ordered", "Traveling salesperson route", ["ordered_list", "table"], "traveling-salesperson", ["route", "weight"]),
+    ("path", "Recorded cycle witnesses", ["path_steps", "table"], "cycle-basis-girth", ["cycles", "girth"]),
+    ("path", "Negative cycle witness", ["path_steps", "table"], "negative-cycles-min-mean-cycle", ["cycle", "detected"]),
+    ("mapping", "Immediate dominators", ["mapping_table", "table"], "dominator-tree", ["dominators"]),
+    ("pairs", "Ancestor pairs", ["pair_table", "table"], "lowest-common-ancestor", ["rows"]),
+    ("pairs", "Sampled nonedges", ["pair_table", "table"], "negative-edge-sampling", ["pairs", "count"]),
+    ("pairs", "Resistance distances", ["pair_table", "table"], "resistance-distance", ["pairs", "value"]),
+    ("flow", "Recorded minimum-cost flow", ["table", "metric"], "min-cost-flow", ["flows", "cost"]),
+    ("graph", "Planarity certificate", ["table", "graph"], "planarity", ["planar", "embedding", "counterexample"]),
+    ("graph", "Causal query evidence", ["table", "graph"], "causal-dag-queries", ["separated", "triples", "graph"]),
+    ("positions", "Spectral coordinates", ["coordinates", "table"], "spectral-embedding", ["positions"]),
 ]
 PROFILES = {
     problem: {
