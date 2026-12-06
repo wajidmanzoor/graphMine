@@ -373,5 +373,10 @@
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
     "notation": "S is a vertex subset with at least minimum_size vertices. k counts the vertex itself among its allowed non-neighbors.",
     "question": "How many maximal k-plexes of size at least q are in this graph?"
+  },
+  "graph_isomorphism_canonical_labeling": {
+    "formula": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+    "question": "Compute tree isomorphism."
   }
 }

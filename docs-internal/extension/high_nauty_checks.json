@@ -76,8 +76,8 @@
     },
     "stub": {
       "error": {
-        "code": "invalid_input",
-        "message": "Missing required field: allows_self_loops"
+        "code": "backend_unavailable",
+        "message": "Selected native backend was not compiled"
       }
     },
     "native_oracles": {
@@ -133,6 +133,6 @@
     "validation/extension/high-nauty/native-completion.xml.native.metadata.json": "a7a422272f2ea5d4e4ad871c1376c745ebcf08e6d7abb01d77be318ea56d75d0",
     "validation/extension/high-nauty/python-focused.xml": "56f88bce4fd162aa5dca7ff78ea891fbddda6a8d122a47edec3271fa124a7087",
     "validation/extension/high-nauty/python-focused.xml.metadata.json": "b4e2ca6f7f3c218e50ecdd55913a88b9010cf3ed9fa593a5ae592b2dc774660f",
-    "validation/extension/high-nauty/stub.json": "1af1a8a4b61efc0b8712eb786ae667ea759aaa9cc3e374a1f4f99209f307fd22"
+    "validation/extension/high-nauty/stub.json": "6a2d7765789c568d8b48637d2c3e6586f3b27b4c3ceb82c1dfc0752051ef82b0"
   }
 }

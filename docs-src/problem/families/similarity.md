@@ -18,6 +18,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Link Prediction](#link_prediction)
 - [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs)
 - [Pairwise Network Alignment](#network_alignment)
+- [Compare graphs and compute canonical labels](#graph_isomorphism_canonical_labeling)
 
 ## SimRank and General Vertex-to-Vertex Structural Similarity {#simrank_vertex_similarity}
 
@@ -210,3 +211,46 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
+
+## Compare graphs and compute canonical labels {#graph_isomorphism_canonical_labeling}
+
+Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.
+
+$$
+Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+
+**Example question:** “Compute tree isomorphism.”
+
+**Input assumptions.** direction: mode dependent; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `nauty` | — | Exact |
+
+**`graph-isomorphism-canonical-labeling`** — Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-isomorphism-canonical-labeling INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_isomorphism_canonical_labeling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/125_graph_isomorphism_canonical_labeling/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Nauty dense canonical labeling. Research reference, date not recorded · [Author code](https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz).

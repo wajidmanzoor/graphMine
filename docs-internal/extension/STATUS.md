@@ -575,7 +575,7 @@ optional vertex types, typed mappings and canonical graph workflow chaining.
 The official archive and Apache-2.0 notices are retained with an immutable hash.
 
 38 focused cases (including all directed and undirected three-vertex graphs),
-308 native completion tests,42 oracle suites,53 enabled and59 CUDA-off CTests,
-two installed C/C++ comparisons,four traced worker launches,and75 focused Python
+308 native completion tests, 42 oracle suites, 53 enabled and 59 CUDA-off CTests,
+two installed C/C++ comparisons, four traced worker launches, and 75 focused Python
 checks passed. [The batch report](high_nauty_checks.json) records limits and hashes.
-CSV246 remains fixtures-passed pending the shared broad Python/agent checkpoint.
+CSV 246 remains fixtures-passed pending the shared broad Python/agent checkpoint.
