@@ -61,7 +61,10 @@
     "objective": "min_{empty!=S!=V}sum_{u in S,v notin S}w_uv; vertex mode minimizes separator cardinality.",
     "exactness": "exact",
     "normalization": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "global-min-cut/boost": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights."
+    }
   },
   "validation_rules": [
     "Reject unsupported direction and parameter modes.",

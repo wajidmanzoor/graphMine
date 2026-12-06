@@ -151,7 +151,7 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -176,6 +176,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Novel GPU-Based Method for the Generalized Maximum Flow Topic](https://www.mdpi.com/2079-3197/13/2/40). Computation (MDPI) 13(2):40, 2025.
 - [Accelerating Push-Relabel Algorithm on GPU via Two-Level Parallelism Paradigm and Efficient CSR Designs](https://github.com/NTUDDSNLab/WBPR). IEEE HPEC 2025, 2025 · [Author code](https://github.com/NTUDDSNLab/WBPR).
 - [Dinic / Edmonds–Karp / Boykov–Kolmogorov — NetworkX](https://doi.org/10.1109/TPAMI.2004.60). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Edmonds-Karp maximum flow — Boost Graph](https://doi.org/10.1109/TPAMI.2004.60). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [Push-relabel maximum flow — Boost Graph](https://doi.org/10.1145/48014.61051). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Minimum and Maximum Spanning Trees and Forests {#spanning_tree_forest}
 
@@ -337,7 +339,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
+| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `boost`, `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
 
 **`global-min-cut`** — Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.
 
@@ -360,6 +362,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Stoer–Wagner, Nagamochi–Ibaraki — NetworkX](https://doi.org/10.1145/263867.263872). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [All minimum vertex cuts (Kanevsky) — NetworkX](https://doi.org/10.1145/263867.263872). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Stoer-Wagner minimum cut — Boost Graph](https://doi.org/10.1145/263867.263872). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Gomory-Hu cut tree {#gomory_hu_tree}
 

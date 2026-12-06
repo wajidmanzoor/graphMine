@@ -15,6 +15,9 @@ gpu = ["cugraph-cu12==26.10.0", "nx-cugraph-cu12==26.10.0"]
 pyg = ["torch==2.14.1", "torch-geometric @ https://codeload.github.com/pyg-team/pytorch_geometric/tar.gz/79d33965a40b7fa83616a9f598a0f8619f25d939"]
 dgl = ["torch==2.14.1", "numpy>=2,<3", "scipy>=1.14,<2", "networkx>=3.7,<4", "packaging", "pandas", "psutil>=5.8", "pydantic>=2", "pyyaml", "requests", "tqdm"]
 sklearn = ["scikit-learn==1.9.1", "numpy>=2,<3", "scipy>=1.14,<2", "networkx>=3.7,<4"]
+
+scipy-extension = ["scipy==1.18.1", "numpy>=2,<3", "networkx>=3.7,<4"]
+cupy = ["cupy-cuda12x==14.2.0", "numpy>=2,<3", "networkx>=3.7,<4"]
 test = ["pytest>=8.3,<10"]
 
 [project.scripts]

@@ -76,7 +76,11 @@
     "objective": "Compute the shortest distance for each requested pair.",
     "exactness": "Exact within numeric tolerance. Batched SSSP and matrix-based implementations must return the same distances.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-    "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+    "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+    "executable_profiles": {
+      "many-source-shortest-paths/boost-johnson-s-all": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+      "many-source-shortest-paths/boost-floyd-warshall": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+    }
   },
   "validation_rules": [
     "Compare against repeated CPU Dijkstra or Floyd-Warshall.",

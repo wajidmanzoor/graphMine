@@ -1,15 +1,15 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "f54b5c80f460a676683a07bf21f52bf70d453625de69b55f509ce151ae489d03",
+  "native_implementation_sha256": "6eb0ce9d7e7814777d842ec3eed159f51b6f8f9acaba53a4de9663484397b167",
   "source_sha256": {
-    "catalog/algo.json": "aa12bbf627dacdd9174060899fb3721f87c8671e1902a1ee868df9a62738da03",
-    "catalog/artifact_sources.json": "08a19abcbdaa427d1ec59fa0352f6622782b63089a68f5d82652f5b25ea3facc",
+    "catalog/algo.json": "33ab9f1d80d15833efabc4be387558053380477f3744a5836f661a0ba1eacc02",
+    "catalog/artifact_sources.json": "e32bbf088053af7a2376ec4fa162b738149e9d022752ebefbf79afaa55154411",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "3301e54feae65176a94ffdac928ff69757508a7a3ef8ad2f1a2d301895dcf827",
-    "catalog/problems.json": "29ea344b4a2952b37e6fedb120ac43c2f23562f88b218d8f869f812992336fbc",
+    "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
+    "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "a6d8b2ec9993742d2ada215233cba1ec3717caf3c7dc13c67c011559d52de0b5",
+    "catalog/topics.json": "b509e5c992822f7a2fcfc58d4ad1c86a4dcd734022659374f2c4cd54fcc9398f",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "17ed588e7e9382f64c09d1f27ca6159fb4508427b44b8c2888505a4e8ad221a6",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -21,12 +21,12 @@
     "problems/09_maximal_biclique_enumeration/problem.json": "65ed65ac12072384c894d4a28839753988fe2350c83190e3fc89b08aeb9bca4b",
     "problems/100_causal_dag_queries/problem.json": "03458686ca72a1ffb0f23b5954da07766c7480d343f0d258a4a307647164f5c2",
     "problems/101_dag_layering/problem.json": "030c4da7a352dca9d80884514e102e5192d964e6bc3530db9fb4e1d59b851137",
-    "problems/102_dominator_tree/problem.json": "d9ac121d01b1c8b6ad24f94cb147f52b9ee1b3e8a62aea0be555a7e11b38fc63",
+    "problems/102_dominator_tree/problem.json": "ef646bdcf3c94648cc6479401faba4856116c5edd74258d7f00f41f8b9c6c0a6",
     "problems/103_eulerian_path/problem.json": "849ed016c2a6c204c03fa22de7b976edbd8facedb67bd97aacebef3ed950c5ad",
     "problems/104_hamiltonian_path/problem.json": "34c257e770099a694535ad62d11d376f9a9e1236dbd244375b96b877347b0330",
     "problems/105_lowest_common_ancestor/problem.json": "02ec75b7f5627361de2ce4d331e3eccc6f297772b5f9f67fc239d2519d2b1499",
-    "problems/106_negative_cycles_min_mean_cycle/problem.json": "d19a004417c5d3f499bcbfe668986e138dbe36291ea96db6223e10dee1807d65",
-    "problems/107_transitive_reduction_condensation/problem.json": "3d018ac9808b32fe08f033c75a8d6d2a0e10617d24dcc11979d057399fb06194",
+    "problems/106_negative_cycles_min_mean_cycle/problem.json": "4d3cb7031c6038071beb324f599c90286af2e1ee0795e4a524a4e586dffd9bf5",
+    "problems/107_transitive_reduction_condensation/problem.json": "519231cb084b93afe7a52f45c5733d2f45a8cddcadaae7f769f235f67a7876ef",
     "problems/108_traveling_salesperson/problem.json": "a9a4194af805baade69e8b4c1b1b85d365d47fa36aadad47b37b7c7c4a4b223e",
     "problems/109_tree_broadcast/problem.json": "bcee77dfdfd1c4cd93df97b8f736fce1c23ca9b0b23816b7d364deb5cc5f3d92",
     "problems/10_triangle_counting_listing/problem.json": "a509acd42c99b4b4ebe1727246900891fc5f894a59bc19396562f6c6d0f2fb72",
@@ -47,8 +47,9 @@
     "problems/123_resistance_distance/problem.json": "188b17beabbf10c6ef300126d22d2139b834828670879a14d6ec0400cb906377",
     "problems/124_spectral_embedding/problem.json": "2159ae970ee63958502036e3680726eb656685a7ab35e0653a7bf11fb960063e",
     "problems/125_graph_isomorphism_canonical_labeling/problem.json": "3b7729ef963259fe19ee20b31891ee4c20be900cb7e7255dc5e637c201361a55",
+    "problems/126_graph_reordering/problem.json": "9346733b0496c735438d32882127f1cb42bad369f6c3b989b314cb0560a349aa",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
-    "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
+    "problems/13_subgraph_isomorphism/problem.json": "b5164ef84441ebebc164ef89af8c3ce41e1a54940ea82826bf4e917e0a308d8c",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
     "problems/16_community_detection/problem.json": "893aaea278c551b563545881635a7fda3bbab3768a9d8bb376c6c330c8c37fa1",
@@ -57,25 +58,25 @@
     "problems/19_link_prediction/problem.json": "0292b5632a6cb4610fb70118ddb16c6a1dea7ac387f20b0b574d078096ecd75e",
     "problems/20_graph_anomaly_detection/problem.json": "00c19126f14106a749cf90068c335bf7ad35a86d89f55ac27fea879258845e9a",
     "problems/21_personalized_pagerank_rwr/problem.json": "59317489023917ce6848869e0639f5aaf92840438420715c72896c31e2932109",
-    "problems/22_max_flow_min_cut/problem.json": "021eaca83c9356b451e9fdd6cec954156afb354f94f461349c99f62fd3a7158d",
+    "problems/22_max_flow_min_cut/problem.json": "dfb7c7b306449c8a5178cf36b03c812f403152b79e9b58cb8d98a5267ca11150",
     "problems/23_butterfly_counting_bipartite/problem.json": "4a8fb678a028f580a96c0bba7a1426c4593c839eaab760b884d57f697ab27da0",
     "problems/24_graph_edit_distance_mcs/problem.json": "6bd2f0b023264b57c9518286e01f4d08c19b76104fc603807273ecfd66fb3f5f",
     "problems/25_network_alignment/problem.json": "1fd9ef2550cb17468e38eeaa793fd595bed0c495f5ebea17cc59cdd4a488776b",
-    "problems/26_hop_constrained_cycle_path_enumeration/problem.json": "e2d1ff5849b3adb7e999a53a5d56e290b1c80581994b7875d1735378d9b7210a",
+    "problems/26_hop_constrained_cycle_path_enumeration/problem.json": "4b1b8262b0e8db67fd4d9f3ac2c0acf7f1ae9c83f5c6cb7452318ea6a969ee87",
     "problems/27_group_steiner_tree/problem.json": "99d77a6582c95ec09ab949f51b4737ca1c2aef7c5017727fa61665b49d374c00",
     "problems/28_influence_maximization/problem.json": "b595e41980af0fe2837dfb6cb5edf5b75ea74fcc9142e18808b65cf4cdc5cf0a",
     "problems/29_simrank_vertex_similarity/problem.json": "3a12b3547f310857fb4ec883988ca4dfef0c1150eb031ee6e89abfed52086bac",
     "problems/30_balanced_graph_partitioning/problem.json": "8a342c5a781a457b4bc05586a21b930ae731d2e25b4417a6e23d73d441436d64",
-    "problems/31_bipartite_matching_assignment/problem.json": "d515fbe48cbf69957ae696bcdbc12824f0bab089f246dee4ea060f5b61350c72",
+    "problems/31_bipartite_matching_assignment/problem.json": "265af42b183cd5b858b6f53341be54942ae724a1b610d9e677d55c5325642d5c",
     "problems/32_signed_network_structural_balance/problem.json": "482e0f966dcca379d9ee09abde3800c7560c2e23930c4ff55bed11cf95fa2484",
     "problems/33_transitive_closure_reachability/problem.json": "3ad2e0a61b09f4ff566b97144aec5b2fe09643281664a0f4bc9aa73b192b262c",
     "problems/34_entity_resolution_blocking/problem.json": "03dfecbb16dafe2f4ad02bce964d0c828a03a5e8fe3c2cbb7cfa3d3308753db9",
     "problems/35_connected_components/problem.json": "5339cf1568fe8f13851a57bbdcbbe38113a378cae2a03a541fcb970c2b38aaa1",
-    "problems/36_graph_layout_force_directed/problem.json": "ea8ddf8d01a8a1cd7d4e205981b8466a33afb343dc6ca2b1aa564e5e780db3ca",
+    "problems/36_graph_layout_force_directed/problem.json": "e82c96173bc2048b468185ec269b5a94653a32eccd496864f3636a9eb8cf4401",
     "problems/37_null_model_significance_testing/problem.json": "09013c64967f91369db6fe24f370d6a819bb739c52ad2d11413d7514b2499f19",
     "problems/38_breadth_first_search/problem.json": "a69220f4c64b827fdff540c5f8a58a61ce0114467d1027689d1f18e42311646f",
-    "problems/39_single_source_shortest_paths/problem.json": "9231a04706217911382d536375dbaeec7051ec4929a722310f3eeb068cfc3498",
-    "problems/40_many_source_shortest_paths/problem.json": "daf0d3c430306af707ba5c62eb49a20027c017660d95cab55629da533e1f716a",
+    "problems/39_single_source_shortest_paths/problem.json": "99b8ddd837c40beca8df298c3c86556c0e1c377e92df0efe813ee84c263ac8c8",
+    "problems/40_many_source_shortest_paths/problem.json": "d0ca017d534ddded58fae141fc78f86e544a218c03614f7b43dd3d1292a00ad0",
     "problems/41_spanning_tree_forest/problem.json": "f16ecc8f20cad828111d96f4a527dd88b3cc80f9afd1d7b70a14cad0ab24e959",
     "problems/42_maximal_independent_set/problem.json": "1362d407a545918eeff29622261924f6beefbd300c14f311739a9aa4985dbb89",
     "problems/43_vertex_coloring/problem.json": "732ba73c15c525ecf11d604de0c6ffd42eaeb754c7b6d030233004d9de43b7ac",
@@ -120,14 +121,14 @@
     "problems/82_rich_club_coefficient/problem.json": "2e5c4fabeff8b0cd061affbe380bde6d72fa96b6fb2b8dcb9b86b1e5ce4e9329",
     "problems/83_small_world_coefficients/problem.json": "cce528dbe826f0e3a7fddf567e8c762fb5a9542c5c8415d561dc5244af998b82",
     "problems/84_bipartite_measures/problem.json": "f52696abba2971cb1fc8ac9a3c451ea5f161225dd037446ad796e6061d4092d5",
-    "problems/85_planarity/problem.json": "a0d3114e2b0b7671706dbf1049bd65ffafd7807a58f3f1a77dea723e1a7c83b7",
+    "problems/85_planarity/problem.json": "29e902233a504db9a66c4315a1e4bd050754f35ee7c75403634de53c8d1fa510",
     "problems/86_treewidth_tree_decomposition/problem.json": "087cbc2236ca742f1d441c5ac544738928f6d12d6b984a279ac1f7ec86ea4f75",
     "problems/87_cycle_basis_girth/problem.json": "aa45cf9e1847d5fb7bbc11db909e97311bd36294a25af0848ccc58932a9deecb",
     "problems/88_degree_sequence_realizability/problem.json": "ad2a4bbf9ef85e14b2a0921e9b20d1bf379f57f9f1595a7b69a6075549ea6aae",
     "problems/89_graph_class_recognition/problem.json": "b557d3aab5a38d0defc1405b36f8a8cecee658d1816529bbd345387f9c1aa063",
     "problems/90_graph_polynomials/problem.json": "127a6ff4230473af824532d53c502d29a50642d5e55d311bda6bc99906d9a80d",
     "problems/91_disjoint_paths/problem.json": "783fbceb22cb693133219083970482da404182ffe2d8c3d00d6bd009b889d4a6",
-    "problems/92_global_min_cut/problem.json": "4965be6103ac4298a821d51401bc16ba22b0b20352d9b2b2a5556706f7fb15b0",
+    "problems/92_global_min_cut/problem.json": "722571715dc7419ab2baf5a901602258fff2f0558096e22c8d1c9a8a877d860e",
     "problems/93_gomory_hu_tree/problem.json": "c5f2ad0d51a5d38bbc01f6238fd5dfd36e48999bd61bc797b96ebe32950a837f",
     "problems/94_k_edge_vertex_connected_components/problem.json": "ea07c697e964ef7a993e998e50249f83daa2ae3dbd6da86e66d1cf6208dcab87",
     "problems/95_edge_augmentation/problem.json": "85cc00d540625a50c70760043742c2e140ad77950540d4d56babe2df04f770ff",
@@ -138,10 +139,10 @@
   },
   "counts": {
     "families": 16,
-    "formal_problems": 125,
+    "formal_problems": 126,
     "utility_problems": 1,
-    "operations": 141,
-    "research_algorithms": 406
+    "operations": 142,
+    "research_algorithms": 427
   },
   "families": [
     {
@@ -342,7 +343,8 @@
         "negative-edge-sampling",
         "graph-generators",
         "line-graph-projection",
-        "graph-summarization"
+        "graph-summarization",
+        "graph-reordering"
       ]
     },
     {
@@ -753,7 +755,10 @@
           "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
           "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
           "negative_cycles": "With allow_negative, any source-reachable negative cycle in the normalized graph rejects the request, even if a cutoff hides affected vertices. Unreachable negative cycles do not invalidate source distances.",
-          "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination."
+          "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination.",
+          "executable_profiles": {
+            "single-source-shortest-paths/boost-bidirectional-dijkstra-point": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering."
+          }
         },
         "validation_rules": [
           "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
@@ -899,6 +904,16 @@
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "boost-extension-42",
+          "title": "A* with zero admissible heuristic — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
+          "code_url": "https://github.com/boostorg/graph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -987,7 +1002,11 @@
           "objective": "Compute the shortest distance for each requested pair.",
           "exactness": "Exact within numeric tolerance. Batched SSSP and matrix-based implementations must return the same distances.",
           "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-          "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+          "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+          "executable_profiles": {
+            "many-source-shortest-paths/boost-johnson-s-all": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+            "many-source-shortest-paths/boost-floyd-warshall": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+          }
         },
         "validation_rules": [
           "Compare against repeated CPU Dijkstra or Floyd-Warshall.",
@@ -1075,6 +1094,26 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1145/321992.321993",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-29",
+          "title": "Johnson all-pairs shortest paths — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/321992.321993",
+          "code_url": "https://github.com/boostorg/graph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-32",
+          "title": "Floyd-Warshall all-pairs shortest paths — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/367766.368168",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -1601,7 +1640,10 @@
           "objective": "Enumerate every simple path or cycle meeting the task definition and max_hops without omission, up to result_limit and chronological_order_required.",
           "exactness": "complete=true requires no qualifying path/cycle within scope was omitted; complete=false is only acceptable when result_limit truncated output.",
           "duplicate_policy": "Each distinct edge sequence is returned once; a cycle and its distinct rotations starting at different edges are considered the same cycle and returned once using a canonical start edge.",
-          "ordering": "paths_or_cycles have no required global ordering unless result_limit is set, in which case shorter paths/cycles are prioritized before truncation."
+          "ordering": "paths_or_cycles have no required global ordering unless result_limit is set, in which case shorter paths/cycles are prioritized before truncation.",
+          "executable_profiles": {
+            "bounded-paths-cycles/boost": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim."
+          }
         },
         "validation_rules": [
           "Every returned sequence is a valid walk in the normalized graph with no repeated vertex (except the shared start/end vertex of a cycle).",
@@ -1682,6 +1724,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1137/0204007",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-7",
+          "title": "Hawick-James elementary circuits — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1137/0204007",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -2431,7 +2483,11 @@
           "objective": "Maximize source-to-sink flow under edge capacities and optional vertex throughput limits. Vertex splitting defines the mixed cut; unspecified vertex capacities cannot constrain flow.",
           "exactness": "Exact mode requires optimal=true and max_flow_value == min_cut_value within tolerance.",
           "duplicate_policy": "Multiple minimum cuts may exist; return one unless alternates are explicitly requested.",
-          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment."
+          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment.",
+          "executable_profiles": {
+            "max-flow-min-cut/boost-dinic-edmonds-karp": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+            "max-flow-min-cut/boost-push-relabel": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+          }
         },
         "validation_rules": [
           "flow_assignment satisfies every original directed capacity, with opposite oriented assignments for undirected edges, and conservation at every non-terminal vertex.",
@@ -2504,6 +2560,26 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1109/TPAMI.2004.60",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-94",
+          "title": "Edmonds-Karp maximum flow — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1109/TPAMI.2004.60",
+          "code_url": "https://github.com/boostorg/graph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-97",
+          "title": "Push-relabel maximum flow — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/48014.61051",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -8390,7 +8466,10 @@
           "objective": "Enumerate all injective mappings satisfying structural, directional, inducedness, and attribute constraints.",
           "exactness": "Every returned mapping is exact; complete=true requires exhaustive matching.",
           "duplicate_policy": "Distinct query-to-data mappings are distinct results, even when query automorphisms map to the same data vertex set.",
-          "ordering": "Mapping order is irrelevant."
+          "ordering": "Mapping order is irrelevant.",
+          "executable_profiles": {
+            "subgraph-isomorphism/boost": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete."
+          }
         },
         "validation_rules": [
           "Mappings are injective.",
@@ -8449,6 +8528,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-289",
+          "title": "VF2 induced/noninduced matching — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1109/TPAMI.2004.75",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -8875,7 +8964,10 @@
           "objective": "Select a matching optimal under the declared objective: maximize |matching_edges| for maximum_cardinality, maximize total weight for maximum_weight, or minimize total weight for minimum_cost.",
           "exactness": "Exact mode requires optimal=true; this problem admits polynomial-time exact algorithms (augmenting paths, Hungarian algorithm), so approximate mode is only for extreme scale and must disclose approximation_bound.",
           "duplicate_policy": "Each vertex appears in at most one entry of matching_edges.",
-          "ordering": "matching_edges is an unordered set."
+          "ordering": "matching_edges is an unordered set.",
+          "executable_profiles": {
+            "bipartite-matching/boost": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained."
+          }
         },
         "validation_rules": [
           "matching_edges forms a valid matching (no two edges share an endpoint) in the normalized bipartite graph.",
@@ -8955,6 +9047,26 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1137/0202019",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_bipartite_matching_scipy",
+          "title": "Pinned SciPy bipartite-matching scipy",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-296",
+          "title": "Checked Edmonds cardinality matching — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1137/0202019",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -11141,7 +11253,10 @@
           "objective": "Minimize the declared force_model's total energy function over vertex_positions in the stated dimensions.",
           "exactness": "This problem has no exact mode and no unique global optimum; solution_quality=converged requires meeting the iteration's own stated tolerance, and solution_quality=approximate permits a fixed iteration budget with final_energy disclosed.",
           "duplicate_policy": "Not applicable; vertex_positions assigns exactly one coordinate vector per vertex.",
-          "ordering": "Not applicable."
+          "ordering": "Not applicable.",
+          "executable_profiles": {
+            "force-directed-layout/boost": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling."
+          }
         },
         "validation_rules": [
           "Every vertex has a position vector of exactly dimensions real-valued coordinates.",
@@ -11215,6 +11330,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-336",
+          "title": "Kamada-Kawai layout — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": null,
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -11401,6 +11526,56 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lanczos_lobpcg_sparse_eigensolvers",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lobpcg",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lobpcg",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lanczos_lobpcg_sparse",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lobpcg",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lobpcg",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_cupy_numpy_compatible",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
           "collection_metadata": null,
           "note": null
         }
@@ -13802,128 +13977,6 @@
       ]
     },
     {
-      "id": "negative_edge_sampling",
-      "title": "Negative edge sampling",
-      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-      "contract": "problems/121_negative_edge_sampling/problem.json",
-      "name": "Negative edge sampling",
-      "family": "preparation",
-      "spec": {
-        "schema_version": "1.0.0",
-        "topic_id": "negative_edge_sampling",
-        "name": "Negative edge sampling",
-        "category": "preparation",
-        "problem_statement": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-        "graph_input": {
-          "format": "canonical_edge_list_v1",
-          "schema_ref": "../graph_input.schema.json",
-          "cardinality": "single_graph",
-          "requirements": {
-            "direction": "directed_or_undirected",
-            "weights": "ignored",
-            "timestamps": "ignored",
-            "vertex_attributes": "as_declared",
-            "edge_attributes": "as_declared"
-          },
-          "normalization": [
-            "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
-          ]
-        },
-        "problem_inputs": [
-          {
-            "name": "count",
-            "type": "integer",
-            "required": true,
-            "description": "count"
-          },
-          {
-            "name": "seed",
-            "type": "integer",
-            "required": false,
-            "default": 0,
-            "description": "seed"
-          },
-          {
-            "name": "distribution",
-            "type": "enum",
-            "required": false,
-            "default": "uniform",
-            "allowed_values": [
-              "uniform",
-              "upstream"
-            ],
-            "description": "distribution"
-          }
-        ],
-        "required_outputs": [],
-        "optional_outputs": [
-          {
-            "name": "pairs",
-            "type": "table",
-            "description": "Typed table port for the selected mode."
-          },
-          {
-            "name": "count",
-            "type": "scalar",
-            "description": "Typed scalar port for the selected mode."
-          }
-        ],
-        "solution_semantics": {
-          "objective": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-          "exactness": "exact",
-          "normalization": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
-        },
-        "validation_rules": [
-          "Reject unsupported direction and parameter modes.",
-          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-          "Report approximation status and pinned upstream source provenance."
-        ],
-        "edge_cases": [
-          "Undefined mathematical quantities follow the null or error policy stated above.",
-          "Empty and disconnected inputs follow the selected upstream function domain.",
-          "Loop and parallel-edge policies are explicit in the problem statement."
-        ],
-        "evaluation_metrics": {
-          "correctness": [
-            "independent small fixture",
-            "typed external IDs",
-            "public API provenance"
-          ],
-          "performance": [
-            "wall time",
-            "peak memory"
-          ]
-        }
-      },
-      "operation_ids": [
-        "negative-edge-sampling"
-      ],
-      "research_algorithms": [
-        {
-          "paper_id": "2026_pyg_negative_edge_sampling_pyg",
-          "title": "Pinned PyTorch Geometric negative-edge-sampling pyg",
-          "year": 2026,
-          "venue": "PyTorch Geometric 2.9.0 source pin",
-          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
-          "code_url": "https://github.com/pyg-team/pytorch_geometric",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "networkx-extension-364",
-          "title": "Negative edge sampling (non-edges for link-prediction training) — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        }
-      ]
-    },
-    {
       "id": "current_flow_centrality",
       "title": "Current-flow centrality",
       "description": "Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.",
@@ -14942,7 +14995,10 @@
           "objective": "G is planar iff it has an embedding in the plane with no edge crossings.",
           "exactness": "exact",
           "normalization": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "planarity/boost": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -14977,6 +15033,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.7155/jgaa.00091",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-423",
+          "title": "Boyer-Myrvold planarity — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.7155/jgaa.00091",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -15677,7 +15743,10 @@
           "objective": "min_{empty!=S!=V}sum_{u in S,v notin S}w_uv; vertex mode minimizes separator cardinality.",
           "exactness": "exact",
           "normalization": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "global-min-cut/boost": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -15722,6 +15791,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1145/263867.263872",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-80",
+          "title": "Stoer-Wagner minimum cut — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/263867.263872",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -16660,7 +16739,10 @@
           "objective": "d dominates v iff every source-v path contains d.",
           "exactness": "exact",
           "normalization": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "dominator-tree/boost": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -16695,6 +16777,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1145/357062.357071",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-22",
+          "title": "Lengauer-Tarjan dominators — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/357062.357071",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -17044,7 +17136,10 @@
           "objective": "Exists cycle C with sum_{e in C}w_e<0.",
           "exactness": "exact",
           "normalization": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "negative-cycles-min-mean-cycle/boost": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -17079,6 +17174,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1016/0012-365X(78)90011-0",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-36",
+          "title": "Bellman-Ford negative-cycle detection — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1016/0012-365X(78)90011-0",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -17143,7 +17248,10 @@
           "objective": "Reduction preserves DAG reachability; condensation quotients by strongly connected components.",
           "exactness": "exact",
           "normalization": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "transitive-reduction-condensation/boost": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -17178,6 +17286,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "boost-extension-57",
+          "title": "Transitive reduction and SCC condensation — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": null,
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -18614,6 +18732,128 @@
       ]
     },
     {
+      "id": "negative_edge_sampling",
+      "title": "Negative edge sampling",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "contract": "problems/121_negative_edge_sampling/problem.json",
+      "name": "Negative edge sampling",
+      "family": "preparation",
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "negative_edge_sampling",
+        "name": "Negative edge sampling",
+        "category": "preparation",
+        "problem_statement": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "as_declared",
+            "edge_attributes": "as_declared"
+          },
+          "normalization": [
+            "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "count",
+            "type": "integer",
+            "required": true,
+            "description": "count"
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "description": "seed"
+          },
+          {
+            "name": "distribution",
+            "type": "enum",
+            "required": false,
+            "default": "uniform",
+            "allowed_values": [
+              "uniform",
+              "upstream"
+            ],
+            "description": "distribution"
+          }
+        ],
+        "required_outputs": [],
+        "optional_outputs": [
+          {
+            "name": "pairs",
+            "type": "table",
+            "description": "Typed table port for the selected mode."
+          },
+          {
+            "name": "count",
+            "type": "scalar",
+            "description": "Typed scalar port for the selected mode."
+          }
+        ],
+        "solution_semantics": {
+          "objective": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+          "exactness": "exact",
+          "normalization": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+        },
+        "validation_rules": [
+          "Reject unsupported direction and parameter modes.",
+          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+          "Report approximation status and pinned upstream source provenance."
+        ],
+        "edge_cases": [
+          "Undefined mathematical quantities follow the null or error policy stated above.",
+          "Empty and disconnected inputs follow the selected upstream function domain.",
+          "Loop and parallel-edge policies are explicit in the problem statement."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "independent small fixture",
+            "typed external IDs",
+            "public API provenance"
+          ],
+          "performance": [
+            "wall time",
+            "peak memory"
+          ]
+        }
+      },
+      "operation_ids": [
+        "negative-edge-sampling"
+      ],
+      "research_algorithms": [
+        {
+          "paper_id": "2026_pyg_negative_edge_sampling_pyg",
+          "title": "Pinned PyTorch Geometric negative-edge-sampling pyg",
+          "year": 2026,
+          "venue": "PyTorch Geometric 2.9.0 source pin",
+          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
+          "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-364",
+          "title": "Negative edge sampling (non-edges for link-prediction training) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
+    },
+    {
       "id": "graph_summarization",
       "title": "SNAP aggregation and dedensification",
       "description": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
@@ -19107,6 +19347,112 @@
           "venue": null,
           "publication_url": null,
           "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "graph_reordering",
+      "title": "Graph reordering",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "contract": "problems/126_graph_reordering/problem.json",
+      "name": "Graph reordering",
+      "family": "preparation",
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "graph_reordering",
+        "name": "Graph reordering",
+        "category": "preparation",
+        "problem_statement": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Project to simple undirected topology.",
+            "Drop loops and collapse duplicate and reciprocal edges.",
+            "Preserve every vertex, including isolates."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "method",
+            "type": "enum",
+            "required": false,
+            "default": "rcm",
+            "allowed_values": [
+              "rcm"
+            ],
+            "description": "Reverse Cuthill-McKee with upstream pseudoperipheral starting vertices."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "ordering",
+            "type": "table",
+            "description": "Rows {position,vertex} in permutation order."
+          },
+          {
+            "name": "mapping",
+            "type": "table",
+            "description": "Rows {vertex,position} in original canonical vertex order."
+          },
+          {
+            "name": "bandwidth",
+            "type": "scalar",
+            "description": "Maximum absolute returned-position difference across normalized edges, or zero for no edges."
+          }
+        ],
+        "optional_outputs": [],
+        "solution_semantics": {
+          "objective": "Produce the declared heuristic permutation; lower adjacency bandwidth is a diagnostic objective.",
+          "exactness": "Approximate heuristic. No minimum-bandwidth or guaranteed-improvement claim.",
+          "duplicate_policy": "Each typed vertex appears once.",
+          "ordering": "Positions form exactly0..n-1; mapping is the inverse of ordering.",
+          "executable_profiles": {
+            "graph-reordering/boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
+          }
+        },
+        "validation_rules": [
+          "Ordering is a bijection on original typed vertex IDs.",
+          "Reported bandwidth equals the maximum position separation of normalized edges.",
+          "Empty graphs produce empty tables and zero bandwidth."
+        ],
+        "edge_cases": [
+          "Disconnected components and isolated vertices are retained.",
+          "Input weights do not affect the order.",
+          "Directed inputs use the undirected projection."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "permutation validity",
+            "bandwidth diagnostic recomputation"
+          ],
+          "performance": [
+            "runtime",
+            "peak memory"
+          ]
+        }
+      },
+      "operation_ids": [
+        "graph-reordering"
+      ],
+      "research_algorithms": [
+        {
+          "paper_id": "boost-extension-349",
+          "title": "Reverse Cuthill-McKee ordering — Boost Graph",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": "https://doi.org/10.1145/2882903.2915220",
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -19827,6 +20173,34 @@
           }
         },
         {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "objective": {
+              "choices": [
+                "maximum_cardinality"
+              ]
+            },
+            "weight_mode": {
+              "choices": [
+                "unweighted"
+              ]
+            },
+            "scope": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -19905,6 +20279,28 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices_per_side": 1000,
+            "max_edges": 100000,
+            "weights": "integers with absolute value<=1e9; exact totals<=1e12",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -20067,6 +20463,42 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "task": {
+              "choices": [
+                "all_cycles"
+              ]
+            },
+            "parallel_edge_policy": {
+              "choices": [
+                "collapse_first"
+              ]
+            },
+            "chronological_order_required": {
+              "choices": [
+                false
+              ]
+            },
+            "scope": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim.",
+            "max_hops": {
+              "maximum": 1024
+            },
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
           }
         },
         {
@@ -22599,7 +23031,8 @@
       "problem_id": "dominator_tree",
       "family": "paths",
       "title": "Dominator tree",
-      "description": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "description": "Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "input_kind": "graph",
       "parameters": {
         "source": {
           "kind": "vertex_id",
@@ -22608,11 +23041,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "dominators": {
           "type": "table",
@@ -22620,6 +23048,24 @@
         }
       },
       "backends": [
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -22636,10 +23082,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "dynamic-triangle-counting",
@@ -23580,6 +24030,49 @@
           }
         },
         {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "approximate",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report",
+            "force_model": {
+              "choices": [
+                "kamada_kawai"
+              ]
+            },
+            "dimensions": {
+              "choices": [
+                2
+              ]
+            },
+            "random_seed": {
+              "choices": [
+                0
+              ]
+            },
+            "force_tolerance": {
+              "choices": [
+                1e-06
+              ]
+            },
+            "solution_quality": {
+              "choices": [
+                "approximate"
+              ]
+            },
+            "scope": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -23846,6 +24339,7 @@
       "family": "connectivity",
       "title": "Global minimum cuts",
       "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -23870,11 +24364,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx-all-minimum-vertex",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "value": {
           "type": "scalar",
@@ -23886,6 +24375,29 @@
         }
       },
       "backends": [
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": {
+              "choices": [
+                "edge"
+              ]
+            },
+            "scope": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
         {
           "id": "networkx-all-minimum-vertex",
           "device": "cpu",
@@ -23908,7 +24420,8 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -23933,10 +24446,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "gomory-hu-tree",
@@ -25518,6 +26035,62 @@
           }
         }
       ]
+    },
+    {
+      "id": "graph-reordering",
+      "problem_id": "graph_reordering",
+      "family": "preparation",
+      "title": "Reorder graph vertices",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "input_kind": "graph",
+      "parameters": {
+        "method": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "rcm",
+          "choices": [
+            "rcm"
+          ]
+        }
+      },
+      "output_ports": {
+        "ordering": {
+          "type": "table",
+          "availability": "runtime_checked"
+        },
+        "mapping": {
+          "type": "table",
+          "availability": "runtime_checked"
+        },
+        "bandwidth": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "approximate",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "heuristic",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        }
+      ],
+      "quality": "heuristic",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "graph-signal-denoising",
@@ -28110,6 +28683,75 @@
           }
         },
         {
+          "id": "cupy-cupy-numpy-compatible",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lanczos-lobpcg-sparse",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lobpcg",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -28149,6 +28791,56 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "eigsh",
+            "iteration_cap": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lobpcg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "lobpcg",
+            "iteration_cap": 1000,
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -28737,6 +29429,42 @@
           }
         },
         {
+          "id": "boost-johnson-s-all",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "boost-floyd-warshall",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "cugraph",
           "device": "gpu",
           "runtime": "python",
@@ -28942,6 +29670,42 @@
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report",
             "license_file": "library/src/backends/expansion/upstream/ecl_flow/LICENSE"
+          }
+        },
+        {
+          "id": "boost-dinic-edmonds-karp",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "boost-push-relabel",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
           }
         },
         {
@@ -30619,7 +31383,8 @@
       "problem_id": "negative_cycles_min_mean_cycle",
       "family": "paths",
       "title": "Negative-cycle detection",
-      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      "input_kind": "graph",
       "parameters": {
         "source": {
           "kind": "vertex_id",
@@ -30629,11 +31394,6 @@
           "nullable": true
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "detected": {
           "type": "scalar",
@@ -30645,6 +31405,29 @@
         }
       },
       "backends": [
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source": {
+              "choices": [
+                null
+              ]
+            },
+            "scope": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -30661,10 +31444,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "negative-edge-sampling",
@@ -32680,7 +33467,8 @@
       "problem_id": "planarity",
       "family": "structure",
       "title": "Planarity and planar embedding",
-      "description": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "description": "Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "input_kind": "graph",
       "parameters": {
         "counterexample": {
           "kind": "boolean",
@@ -32690,11 +33478,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "planar": {
           "type": "scalar",
@@ -32711,6 +33494,24 @@
       },
       "backends": [
         {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -32726,10 +33527,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "quasi-cliques",
@@ -34269,6 +35074,29 @@
           }
         },
         {
+          "id": "boost-bidirectional-dijkstra-point",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "weight_policy": {
+              "choices": [
+                "nonnegative"
+              ]
+            },
+            "scope": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "cugraph",
           "device": "gpu",
           "runtime": "python",
@@ -35039,6 +35867,35 @@
           }
         },
         {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "vertex_predicates": {
+              "choices": [
+                []
+              ]
+            },
+            "edge_predicates": {
+              "choices": [
+                []
+              ]
+            },
+            "scope": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete.",
+            "query_vertices_maximum": 128,
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "gmatch",
           "device": "gpu",
           "compiled": false,
@@ -35622,6 +36479,7 @@
       "family": "paths",
       "title": "Transitive reduction and condensation",
       "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -35635,11 +36493,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "graph": {
           "type": "graph",
@@ -35651,6 +36504,24 @@
         }
       },
       "backends": [
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "scope": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping.",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -35667,10 +36538,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "traveling-salesperson",

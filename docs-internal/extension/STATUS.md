@@ -70,6 +70,27 @@ independent eigenspace and NetworkX parity checks pass. Native Python-only metho
 rejection is now explicit.353 originalPythonfiles and69 testedbinary hashes are
 locked. [Checks, reuse and timings](sklearn_checks.json). Shared checkpoint pending.
 
+## SciPy focused acceptance
+
+CSV294/378 passed92 focused checks and82 installed-wheel checks. Assignment
+objectives were checked by exhaustive enumeration; sparse eigenpairs were checked
+against independent dense matrices and nativeLAPACK, including isolates and parallel
+weights. The source-verified1.18.1 release replaces the inventory HEAD. Integer
+assignment limits and original Lanczos zero-operator rejection are explicit.
+No native source changed: the DGL CUDA-off build and its53CTest checks were reused,
+with fresh public-API native parity in this batch. [Measured report](scipy_checks.json).
+Full shared regression and model-selection gates remain pending.
+
+## CuPy focused acceptance
+
+CSV377/379 passed49 focused GPU/catalog checks and39 installed-wheel GPU checks.
+Original dense, Lanczos and LOBPCG solves ran on GPU; independent host matrices
+and nativeLAPACK checked eigenvalues, residuals and orthogonality. All335Python
+source files match the release;62 tested nativewheel hashes are locked.
+The nativeCPU parity build was reused without recompilation because this batch
+changes no native source. [Checks, reused work and timings](cupy_checks.json).
+Full shared regression and model-selection gates remain pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately
@@ -691,6 +712,10 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 138 CSV candidates have passed focused public API fixtures: 22 previously source-present rows and 116 newly registered backends. This batch adds 51 Python-only problem contracts, each with catalog metadata, documentation and three routing examples. All ten High NetworkX rows are included. No candidate is marked done yet: installed consumer checks, final-head CI and the shared broad regression gate remain pending.
 
 Evidence: `validation/extension/networkx/focused.xml`, its source-bound metadata and `networkx_checks.json`. The pinned source is verified at runtime and the core package still imports without optional libraries. Approximation labels and unsupported literature variants are recorded per row. Several CSV algorithm attributions were corrected without altering upstream code.
+
+## Remaining Boost.Graph batch (2026-12-06)
+
+15 candidates have passed 28 new focused native public API checks; the complete focused Boost run also rechecked 51 existing cases, for 79 passing checks. Source commit `e62d023c0bef25b748f4b3d8a5af0e4769bfa627` remains unchanged and hash locked. RCM adds formal problem126 with a typed-ID permutation, inverse mapping and bandwidth diagnostic; Kamada-Kawai and RCM are honestly approximate. All other profiles use exact discrete semantics with explicit bounded integer restrictions where needed. Attribution corrections and supported modes are recorded in `integration_plan.csv` and backend limits. None is marked done before the shared final-head native, installed-consumer and CI gates.
 
 ## High-priority FAISS focused acceptance
 

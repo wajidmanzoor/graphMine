@@ -2010,7 +2010,10 @@
           "objective": "Enumerate all injective mappings satisfying structural, directional, inducedness, and attribute constraints.",
           "exactness": "Every returned mapping is exact; complete=true requires exhaustive matching.",
           "duplicate_policy": "Distinct query-to-data mappings are distinct results, even when query automorphisms map to the same data vertex set.",
-          "ordering": "Mapping order is irrelevant."
+          "ordering": "Mapping order is irrelevant.",
+          "executable_profiles": {
+            "subgraph-isomorphism/boost": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete."
+          }
         },
         "validation_rules": [
           "Mappings are injective.",
@@ -2870,7 +2873,11 @@
           "objective": "Maximize source-to-sink flow under edge capacities and optional vertex throughput limits. Vertex splitting defines the mixed cut; unspecified vertex capacities cannot constrain flow.",
           "exactness": "Exact mode requires optimal=true and max_flow_value == min_cut_value within tolerance.",
           "duplicate_policy": "Multiple minimum cuts may exist; return one unless alternates are explicitly requested.",
-          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment."
+          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment.",
+          "executable_profiles": {
+            "max-flow-min-cut/boost-dinic-edmonds-karp": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+            "max-flow-min-cut/boost-push-relabel": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+          }
         },
         "validation_rules": [
           "flow_assignment satisfies every original directed capacity, with opposite oriented assignments for undirected edges, and conservation at every non-terminal vertex.",
@@ -3434,7 +3441,10 @@
           "objective": "Select a matching optimal under the declared objective: maximize |matching_edges| for maximum_cardinality, maximize total weight for maximum_weight, or minimize total weight for minimum_cost.",
           "exactness": "Exact mode requires optimal=true; this problem admits polynomial-time exact algorithms (augmenting paths, Hungarian algorithm), so approximate mode is only for extreme scale and must disclose approximation_bound.",
           "duplicate_policy": "Each vertex appears in at most one entry of matching_edges.",
-          "ordering": "matching_edges is an unordered set."
+          "ordering": "matching_edges is an unordered set.",
+          "executable_profiles": {
+            "bipartite-matching/boost": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained."
+          }
         },
         "validation_rules": [
           "matching_edges forms a valid matching (no two edges share an endpoint) in the normalized bipartite graph.",

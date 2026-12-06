@@ -41,9 +41,9 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`planarity`](../explorer.md#problem/planarity) | `networkx` (python; optional) | — | Exact |
+| [`planarity`](../explorer.md#problem/planarity) | `boost`, `networkx` (python; optional) | — | Exact |
 
-**`planarity`** — Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.
+**`planarity`** — Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.
 
 ### Run it
 
@@ -63,6 +63,7 @@ The [problem details](../explorer.md#problem/planarity) list required parameters
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Boyer–Myrvold planarity test and embedding — NetworkX](https://doi.org/10.7155/jgaa.00091). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Boyer-Myrvold planarity — Boost Graph](https://doi.org/10.7155/jgaa.00091). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Tree decomposition and chordality {#treewidth_tree_decomposition}
 

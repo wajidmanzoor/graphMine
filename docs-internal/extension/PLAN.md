@@ -662,6 +662,10 @@ It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
 
+## Boost.Graph graph-reordering contract
+
+CSV349 adds `graph-reordering` to preparation as formal126. Reverse Cuthill-McKee returns a permutation and inverse mapping plus measured adjacency bandwidth; it is a heuristic without a minimum-bandwidth or improvement guarantee. No new family is needed. Gorder and Rabbit Order are not included.
+
 
 ## Remaining public cuGraph C APIs
 
@@ -715,3 +719,11 @@ CSV353/416 use pinned unchanged CPU runtime, original example models and subgrap
 ## Scikit-learn focused acceptance
 
 CSV150/386 add original spectral clustering and contract-compatible spectral embedding at verifiedrelease1.9.1. Independent objective/eigenspace, installed-package and CUDA-off checks passed. Full checkpoint remains pending. [Measured report](sklearn_checks.json).
+
+## SciPy focused acceptance
+
+CSV294/378 add original Jonker–Volgenant assignment, Lanczos and LOBPCG with verified release source and explicit bounds. Public/installed API and independent parity checks passed; native build reused unchanged. Shared checkpoint remains pending. [Measured report](scipy_checks.json).
+
+## CuPy focused acceptance
+
+CSV377/379 add original GPUdense/Lanczos/LOBPCG profiles with independentCPU verification, source/binary locks and explicitGPU dispatch. Shared checkpoint remains pending. [Measured report](cupy_checks.json).
