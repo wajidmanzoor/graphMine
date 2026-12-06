@@ -88,7 +88,9 @@ const std::vector<Problem>& definitions() {
       return p;
     };
     const json::array gpu{
-        json::object{{"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_compiled()}}};
+        json::object{{"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_compiled()},
+          {"source_commit", cugraph_extension_compiled()
+              ? json::value("8ff922fabf4521cf540a7ac3cfae857f7edc6f10") : json::value(nullptr)}}};
     const json::array cpp_gpu{json::object{
         {"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_cpp_compiled()}}};
     const auto seed = parameter("integer", nullptr, false, true);

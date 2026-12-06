@@ -84,6 +84,23 @@ def test_explicit_python_never_calls_native_dispatch(monkeypatch):
         graphmine.run("triangle-counting", graph, backend="networkx", allowed_backends=["cpp"])
 
 
+@pytest.mark.parametrize("live_revision", ["a" * 40, None])
+def test_native_result_uses_loaded_library_identity(monkeypatch, live_revision):
+    document = deepcopy(packaged_catalog())
+    card = next(c for c in document["problems"] if c["id"] == "triangle-counting")
+    backend = next(b for b in card["backends"] if b["id"] == "cpp")
+    backend["source_commit"] = "b" * 40
+    monkeypatch.setattr("graphmine.catalog.packaged_catalog", lambda: document)
+    monkeypatch.setattr("graphmine.dispatch.native_request", lambda request: {
+        "problem": "triangle-counting", "quality": "exact", "result": {"count": 1},
+        "ports": {}, "backend": {"id": "cpp", "runtime": "native", "language": "C++",
+                                 "library": "loaded native build", "source_commit": live_revision}})
+    result = graphmine.run("triangle-counting", Graph.from_edges([(0, 1), (1, 2), (2, 0)]),
+                          backend="cpp", device="cpu")
+    assert result["backend"]["source_commit"] == live_revision
+    assert result["backend"]["library"] == "loaded native build"
+
+
 def test_explicit_missing_python_dependency_never_falls_back(monkeypatch):
     from graphmine import reference
     def missing(name):
