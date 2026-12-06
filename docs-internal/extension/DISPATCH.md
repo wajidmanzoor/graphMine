@@ -100,3 +100,31 @@ mode needs neither a binary nor installed optional Python packages.
 ## NetworkX extension profiles
 
 New Python-only profiles require an explicit backend until measured automatic size bounds are accepted. This batch does not enable automatic execution for large or exponential NetworkX routines. Every explicit NetworkX execution verifies the pinned source lock and reports the requested backend identity; unsupported modes fail instead of selecting another implementation.
+
+## Offline extension comparisons
+
+`tools/benchmark_backends.py` resolves the device from each unified backend record.
+Native CPU libraries and source-verified Python twins can be compared in the same
+paired collection. `--gpu-index 1` retains the application analytics device; an
+explicit available index chooses another device, and `--gpu-index none` collects
+CPU comparisons only. Per-device process leases, memory admission and telemetry
+use that requested physical device. Application GPU scheduling still defaults to1.
+
+Python participation requires an explicit `--runtime-evidence` report from
+`tools/validate_offline_python_twins.py`. It admits only NetworkX triangle counts,
+connected components and standard degree centrality on undirected graphs within
+256 vertices and4096 edges, with the exact validated parameters. Twenty-seven
+independent fixture comparisons check typed IDs and values, including empty
+graphs and sizes up to256. The report binds all packaged Python source/contract
+bytes, the upstream pin and native implementation. Each observation records this
+source identity; model training rejects observations from different Python
+sources. The application correctness gate is unchanged.
+
+`benchmarks/extension_checkpoint.json` defines six seeded graph snapshots across
+three graph generators and two sizes, one paired repetition and three problems.
+Only actually admitted and input-feasible backends are timed. The existing1800s
+per-attempt deadline is retained. Collection and training use dedicated external
+data/model directories; no production pointer or selection mode is changed. The
+model includes the full current feature/backend list and holds out graph snapshots.
+This bounded grid measures its declared scope; it does not establish timing
+coverage for every new profile or justify live activation.
