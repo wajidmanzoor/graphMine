@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -74,6 +75,10 @@ int main() {
              'edges': [{'id': i, 'source': ids[i], 'target': ids[(i+1) % 3]} for i in range(3)]}
     cases = [('degree-centrality', 'libcugraph', {}),
              ('triangle-counting', 'libcugraph-vertex-triangle-counting', {'mode': 'enumerate'})]
+    cases += [('eigenvector-centrality', 'libcugraph', {'tolerance': 1e-9, 'max_iterations': 10000}),
+              ('katz-centrality', 'libcugraph', {'alpha': .1, 'beta': 2, 'tolerance': 1e-9, 'max_iterations': 10000}),
+              ('hits', 'libcugraph', {'tolerance': 1e-9, 'max_iterations': 10000}),
+              ('betweenness-centrality', 'libcugraph-sampled-betweenness', {'sample_size': 3, 'random_seed': 19})]
     cases += [('link-prediction', backend, {'scoring_measure': measure,
                'exclude_existing_edges': False, 'candidate_pairs': [[0, '0']]})
               for measure, backend in [('overlap', 'libcugraph-overlap-coefficient-link'),
@@ -120,6 +125,14 @@ int main() {
                 assert {r['vertex']: r['score'] for r in row['ports']['scores']['value']} == dict.fromkeys(ids, 1)
             elif problem == 'link-prediction':
                 assert row['ports']['pairs']['value'][0]['score'] == .5
+            elif problem in {'eigenvector-centrality', 'katz-centrality', 'hits', 'betweenness-centrality'}:
+                expected = 1/3 if problem == 'hits' else 0 if problem == 'betweenness-centrality' else 1/math.sqrt(3)
+                for name in ['hubs', 'authorities'] if problem == 'hits' else ['scores']:
+                    scores = {r['vertex']: r['score'] for r in row['ports'][name]['value']}
+                    assert scores.keys() == set(ids)
+                    assert all(math.isclose(value, expected, abs_tol=1e-8, rel_tol=1e-8) for value in scores.values()), scores
+                if problem == 'betweenness-centrality':
+                    assert set(row['result']['score_definition']['sampled_sources']) == set(ids)
             else:
                 groups = row['ports']['groups']['value']
                 assert len(groups) == 1 and set(groups[0]['vertices']) == set(ids)
