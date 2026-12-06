@@ -426,7 +426,8 @@ make a backend selectable without applicable execution evidence.
 ### Validation cadence (user update, 2026-12-05)
 
 The user requested removal of redundant checks and small-graph testing to
-accelerate integration. Apply the following cadence to extension batches:
+accelerate integration, then asked for a further speedup after the first 14
+validated candidates. Apply the following cadence to extension batches:
 
 - During development, run the changed backend's public-API fixtures, independent
   oracle/parity checks, and tests of affected routing or contracts. Prefer
@@ -434,9 +435,15 @@ accelerate integration. Apply the following cadence to extension batches:
   retain cases for direction, weights, loops, duplicate edges, typed IDs,
   disconnected inputs and rejected profiles where applicable. Larger fixtures
   need a specific boundary, convergence, cancellation or regression to cover.
-- Finish a dependency batch before running broad regression suites. Run the
-  complete Python and agent suites once for the stable batch; do not repeat them
-  for each backend, documentation edit, status update or PR-description change.
+- Group consecutive dependency batches into a shared regression checkpoint.
+  Run the complete Python and agent suites once after several libraries are
+  stable, rather than once per dependency. Keep individual branches/PRs and
+  small public-API, oracle, parity and installed-consumer checks for each library.
+  Until the shared checkpoint passes, label those plan rows as awaiting the
+  checkpoint rather than done. The checkpoint report must identify every
+  included implementation and its actual build configuration.
+  Do not repeat broad suites for each backend, documentation edit, status update
+  or PR-description change.
   Following a failure or relevant source/build/dependency change, rerun the
   affected checks and record which results remain valid.
 - Reuse incremental builds. Run installed-consumer, missing-dependency and
@@ -630,6 +637,10 @@ public-API, independent oracle and installed C/C++ consumer checks. Broad Python
 and agent checks run once for the stable batch. The full agent configuration
 is CPU-only with NetworKit enabled; GPU regression is separate. Unchanged
 frontend unit/TypeScript checks are reused with 137 matching source/input hashes,
-while API contracts are freshly checked. Final results and timings will be
-recorded in `high_boost_checks.json`; the plan rows remain in progress until
-these completion checks finish.
+while API contracts are freshly checked. The final report `high_boost_checks.json` records one completed Python run
+(29,859 passed, 3 skipped; 522.8 s wall) and one completed agent run
+(2,454 passed, 63 skipped, one known Studio failure; 1,011.2 s wall). No broad
+rerun was needed. Native, installed, disabled, CUDA-off and GPU compatibility
+checks passed. CSV 38 and 197 are done; 14 candidates are completed overall,
+with 337 integrations still planned. Performance benchmarks and model training
+remain in Phase 6.

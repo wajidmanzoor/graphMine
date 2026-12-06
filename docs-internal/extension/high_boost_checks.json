@@ -1,0 +1,1244 @@
+{
+  "schema_version": 1,
+  "phase": "3",
+  "batch": "high-boost",
+  "branch": "ext/3-high-boost",
+  "base_branch": "expandLib",
+  "base_merge": "d8191cee4a7e618ae3aefd20a8908017c054f773",
+  "implementation_commit": "99ce60bc8586f7de7e621f6ab4e23999745c1db3",
+  "closed_candidate_ids": [
+    38,
+    197
+  ],
+  "catalog": {
+    "families": 16,
+    "problems": 89,
+    "native_pairs": 155,
+    "python_pairs": 86,
+    "total_pairs": 241,
+    "new_problems": []
+  },
+  "counts": {
+    "actions": {
+      "integrate": 351,
+      "already-present": 29,
+      "defer": 62,
+      "reject": 2
+    },
+    "status": {
+      "integrate": 337,
+      "already-present": 29,
+      "defer": 62,
+      "done": 14,
+      "reject": 2
+    },
+    "by_tag": {
+      "Duplicate backend": {
+        "integrate": 127,
+        "already-present": 29,
+        "defer": 33,
+        "reject": 2
+      },
+      "New algorithm": {
+        "integrate": 91,
+        "done": 4,
+        "defer": 20
+      },
+      "New problem": {
+        "integrate": 119,
+        "defer": 9,
+        "done": 10
+      }
+    },
+    "by_library": {
+      "python library": {
+        "integrate": 166,
+        "already-present": 29,
+        "defer": 6
+      },
+      "native (C++/CUDA library)": {
+        "integrate": 171,
+        "defer": 53,
+        "done": 14,
+        "reject": 2
+      },
+      "java library": {
+        "defer": 2
+      },
+      "matlab library": {
+        "defer": 1
+      }
+    }
+  },
+  "upstream": {
+    "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+    "source": "https://github.com/boostorg/graph",
+    "selected_files": 202,
+    "unchanged_snapshot": true,
+    "license": "BSL-1.0",
+    "patches": [],
+    "provenance": {
+      "path": "library/third_party/boost_graph/PROVENANCE.json",
+      "sha256": "d29d293f43cf84a7b9af1ac05dedaa03c0c176e275962ecf85e3f464fad2f1e2"
+    },
+    "source_lock": {
+      "path": "library/third_party/boost_graph/SOURCE_LOCK.json",
+      "sha256": "b9ce1e6f1d459bc68b7ea92d9ef98772d952fcac2afd19abe1936a314e7fa929"
+    },
+    "source_comparison": {
+      "path": "validation/extension/high-boost/source-comparison.json",
+      "sha256": "c463370580324d3cdeb36967d87a697b1638e7f8a0a7e80b223aafba8c45bb95"
+    },
+    "boost_common_headers_tested": "1.83.0",
+    "build": "Pinned Graph headers before existing Boost common headers; header-only C++17 adapters in GraphMine::runtime; no optional compiled GraphML/distributed libraries"
+  },
+  "contracts": [
+    {
+      "candidate": 38,
+      "backend": "boost-bellman-ford-negative",
+      "problem": "single-source-shortest-paths",
+      "quality": "exact",
+      "entrypoint": "boost::bellman_ford_shortest_paths",
+      "mode": "existing explicit weight_policy=allow_negative",
+      "arithmetic": "Exact rational operation traits over native binary64 edge values",
+      "negative_cycles": "Reject source-reachable cycles after normalization; ignore unreachable cycles",
+      "cutoff": "Nonnegative inclusive filter on final distances; retained rows can have predecessors outside the cutoff"
+    },
+    {
+      "candidate": 197,
+      "backend": "boost",
+      "problem": "closeness-centrality",
+      "quality": "exact",
+      "entrypoints": [
+        "boost::dijkstra_shortest_paths",
+        "boost::closeness_centrality"
+      ],
+      "normalization": "Wasserman-Faust by default, standard only when every vertex reaches all others",
+      "direction": "incoming, outgoing or undirected projection; drop loops and minimum parallel length",
+      "weights": "unit or strictly positive lengths",
+      "arithmetic": "long double accumulation; finite float64 outputs",
+      "scope": "complete score vector; no specialized top-k pruning"
+    }
+  ],
+  "checks": {
+    "native_enabled": {
+      "path": "validation/extension/high-boost/native-completion.xml",
+      "sha256": "3fdfa1204256df9d00853871513b9650bc725c5b343d725cac124e4222978579",
+      "tests": 388,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 388,
+      "seconds": 8.247,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-boost/native-completion.xml.native.metadata.json",
+        "sha256": "f7b5307a0625d655ba8cea7181f50b4f5b9b00ca20f8aa7881784eb499107a4f"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_disabled": {
+      "path": "validation/extension/high-boost/off-completion.xml",
+      "sha256": "ee1eed5c8be3fed8cebb008911faf05a5844e280e56a4f6e34f9e2367ba78487",
+      "tests": 219,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 219,
+      "seconds": 5.497,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-boost/off-completion.xml.native.metadata.json",
+        "sha256": "040e559a857126e1ddfd29cdec700e1782ebbdbdebad8bb547cf7470e5ec66db"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "native_combined": {
+      "path": "validation/extension/high-boost/combined-completion.xml",
+      "sha256": "50094fcc4b513a03a16f06481ad3963729811c7c71c649d6f026644cbf2bba3e",
+      "tests": 388,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 388,
+      "seconds": 7.756,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-boost/combined-completion.xml.native.metadata.json",
+        "sha256": "0a4ea82e99189ef200972c8b8e07140c46eff356ef94c47b79e7682c0c27afb4"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "gpu_regression": {
+      "path": "validation/extension/high-boost/cugraph-regression.xml",
+      "sha256": "f739cf2a96b0f3f6def339857ec697a46819e084871b73af187529501b76d5a2",
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 68,
+      "seconds": 1.459,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/extension/high-boost/cugraph-regression.xml.native.metadata.json",
+        "sha256": "33069faebc077470441271c316598093ae0e1ac54636115d0b99587cee5a8dc5"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "build_unchanged_during_run": true,
+        "workers_unchanged_during_run": true
+      }
+    },
+    "catalog": {
+      "path": "validation/extension/high-boost/catalog-checks.xml",
+      "sha256": "a81d91e5d695a114522e1389c5837c8a13b64396bb0c942ce9164885d1b59671",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 36,
+      "seconds": 5.464,
+      "failed_cases": []
+    },
+    "ctest_standalone": {
+      "path": "validation/extension/high-boost/ctest-standalone.xml",
+      "sha256": "6e5fe65b7027b584b45d147c4f5b54a97fad9669d5a29c198b94d5759baafa92",
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 53,
+      "seconds": 15.0,
+      "failed_cases": []
+    },
+    "ctest_root_cuda_off": {
+      "path": "validation/extension/high-boost/ctest-root.xml",
+      "sha256": "e42e984e4f850e30546ea4da47e7a212eba3d22c4c641134e09a4fedeab27f45",
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 17,
+      "passed": 59,
+      "seconds": 15.0,
+      "failed_cases": []
+    },
+    "python_full": {
+      "path": "validation/python_analytics/cpu-native-ingestion.xml",
+      "sha256": "4ab9dce83c2d378aa667543c723532e654a025df3cb1314de01edb1eab215b71",
+      "tests": 29862,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "disabled": 0,
+      "passed": 29859,
+      "seconds": 518.376,
+      "failed_cases": [],
+      "metadata": {
+        "path": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
+        "sha256": "9bdd3d0cf1995e6bf500522544f3b5ca91bf022708ca8ec3cfe30dcbb0ed6236"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      }
+    },
+    "agent_full": {
+      "path": "validation/extension/high-boost/agent-full.xml",
+      "sha256": "8ca9d49361ce46fba7922fc6ca339982de58da3268c537b52f46d1eea31d192c",
+      "tests": 2518,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 63,
+      "disabled": 0,
+      "passed": 2454,
+      "seconds": 1008.587,
+      "failed_cases": [
+        "tests.test_capture_review_browser::test_two_turn_review_copy_validation_corrections_and_keyboard"
+      ],
+      "metadata": {
+        "path": "validation/extension/high-boost/agent-full.xml.metadata.json",
+        "sha256": "5417b4e9fa9a41a83eb3e3c80248aca2efad37000b96639e1fca4e64b5823cca"
+      },
+      "unchanged": {
+        "sources_unchanged_during_run": true
+      }
+    }
+  },
+  "builds": {
+    "enabled": {
+      "directory": "/tmp/graphmine-ext3-boost",
+      "implementation_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220",
+      "native_library_sha256": "745b23126e8a1fb0eb857d17546f5349aa05dc38b10e759c6d099ca6f2a1d3ea",
+      "inventory_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220"
+    },
+    "disabled": {
+      "directory": "/tmp/graphmine-ext3-boost-off/runtime",
+      "implementation_sha256": "60e7d5ee83750472d00d2ae4328de6d069478bff9be3f4d5689b4eb0147cf0ec",
+      "native_library_sha256": "be4ea2270e993c5487b102915ef700932f3915e52c6cb5dc23d00dc52af94206",
+      "inventory_sha256": "60e7d5ee83750472d00d2ae4328de6d069478bff9be3f4d5689b4eb0147cf0ec"
+    },
+    "combined": {
+      "directory": "/tmp/graphmine-ext3-boost-combined",
+      "implementation_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220",
+      "native_library_sha256": "a61c9756997fb088ee249027bc32785d6e4f879dfbb8d2516c25bf59fa8c7fbb",
+      "inventory_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220"
+    }
+  },
+  "independent_cpu_oracles": {
+    "native": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-boost/native-oracles/centrality-cpu.json",
+          "sha256": "16d842c9fa7aef19b058cb4a055c8f7b4d24bec91afef1e8861fd773e84653aa",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/cpu.json",
+          "sha256": "ed8f4fe157a25e0bf8f1e5eb834c3f6b11740d217e2099601169dc703603d224",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/flow-cpu.json",
+          "sha256": "1e0d81d1d772a0d22145565b02e461a796ceedd3f57c3e431aba97c4b7716379",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/flow-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/matching-cpu.json",
+          "sha256": "deb3d3373e5d2a852e3ecac9b3990551c4a4853b2c996e993d13bb93ef5daf41",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/matching-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/mining-cpu.json",
+          "sha256": "a737d83c77d8ab6e563f521db1828456fab76ca11a0cb5645a3894f7767072fa",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/mining-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/reference-cpu.json",
+          "sha256": "0deb824b7a4b660c10d778b49d3d19b96156fe442a8d66f0c5b48d7bc7be8efb",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/reference-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/selection-cpu.json",
+          "sha256": "8b1a2848b51a4c70afa37ab281c798b3292b16692075e951ccb77ef43d78c66c",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/selection-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/native-oracles/structure-cpu.json",
+          "sha256": "0cd2695d6c48ccd058e9f0a056742df09a5f0bc466ce98ab0b6face90356fd00",
+          "metadata": {
+            "path": "validation/extension/high-boost/native-oracles/structure-cpu.json.metadata.json",
+            "sha256": "e9a0754e5b68c192f8bf2222d815ef8b76fd8c524279b704e11fb4f4f570f54b"
+          }
+        }
+      ]
+    },
+    "off": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-boost/off-oracles/centrality-cpu.json",
+          "sha256": "6004e5bc73ffb0aaadb814b8af49a0fb37c77a78f96a2632b7e568b61896313e",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/cpu.json",
+          "sha256": "2a015a8830c66bb686acb5c903fc05c4e9b8a08ab07b2ff8234361a7c94f424b",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/flow-cpu.json",
+          "sha256": "e0f4a318e7cf95d000c9bb5a493200a1b89dfd72927809345ab7e98d2e84ceeb",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/flow-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/matching-cpu.json",
+          "sha256": "9333e62b13951c55a7fad43bd53d874ce2e60318186698246c1e593797f7a656",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/matching-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/mining-cpu.json",
+          "sha256": "3ee3ef9eae3404b6f67e69b6fb39ab8cd509d58063ac61d975dc0f5f2a7f13a4",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/mining-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/reference-cpu.json",
+          "sha256": "2bef9e1d174082f48bc7ca764edd9f964e0b652f7f48cf9c2c9bdca854ce30e5",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/reference-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/selection-cpu.json",
+          "sha256": "1892f89ed362b24f0f1cfc95c820c54cef745752955dca4a058b5ad2d8c5040c",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/selection-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/off-oracles/structure-cpu.json",
+          "sha256": "a4960e5aee4d75862db524557a3868d78fef68befa173588f26ce5cb7208b430",
+          "metadata": {
+            "path": "validation/extension/high-boost/off-oracles/structure-cpu.json.metadata.json",
+            "sha256": "896a039726d3f9cc0c2abcb53ac0001a173b1e7464c03324e9477819da49423c"
+          }
+        }
+      ]
+    },
+    "combined": {
+      "suites": 42,
+      "passed_requests": 129076,
+      "reports": [
+        {
+          "path": "validation/extension/high-boost/combined-oracles/centrality-cpu.json",
+          "sha256": "16d842c9fa7aef19b058cb4a055c8f7b4d24bec91afef1e8861fd773e84653aa",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/centrality-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/cpu.json",
+          "sha256": "ed8f4fe157a25e0bf8f1e5eb834c3f6b11740d217e2099601169dc703603d224",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/flow-cpu.json",
+          "sha256": "1e0d81d1d772a0d22145565b02e461a796ceedd3f57c3e431aba97c4b7716379",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/flow-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/matching-cpu.json",
+          "sha256": "deb3d3373e5d2a852e3ecac9b3990551c4a4853b2c996e993d13bb93ef5daf41",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/matching-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/mining-cpu.json",
+          "sha256": "a737d83c77d8ab6e563f521db1828456fab76ca11a0cb5645a3894f7767072fa",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/mining-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/reference-cpu.json",
+          "sha256": "0deb824b7a4b660c10d778b49d3d19b96156fe442a8d66f0c5b48d7bc7be8efb",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/reference-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/selection-cpu.json",
+          "sha256": "8b1a2848b51a4c70afa37ab281c798b3292b16692075e951ccb77ef43d78c66c",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/selection-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        },
+        {
+          "path": "validation/extension/high-boost/combined-oracles/structure-cpu.json",
+          "sha256": "0cd2695d6c48ccd058e9f0a056742df09a5f0bc466ce98ab0b6face90356fd00",
+          "metadata": {
+            "path": "validation/extension/high-boost/combined-oracles/structure-cpu.json.metadata.json",
+            "sha256": "b0efd1ea5e692f741ef9fc70c318b773d611d0631c117e03b08de50548fa8e95"
+          }
+        }
+      ]
+    }
+  },
+  "native_audits": {
+    "enabled": {
+      "path": "validation/extension/high-boost/native-audit.json",
+      "sha256": "f4dfd8055f7bf715530b3772b9f55b5c7ee7a5112c3eb245b5dc1b4f8c6a941d",
+      "verified_cpu_profiles": 92
+    },
+    "disabled": {
+      "path": "validation/extension/high-boost/off-audit.json",
+      "sha256": "ab14ced68d2844d27b6b39944bda1381570e33eb52411849cf64e24dd28e7a6a",
+      "verified_cpu_profiles": 83
+    },
+    "combined": {
+      "path": "validation/extension/high-boost/combined-admission.json",
+      "sha256": "866c503a7e69c2ad2c43731365d2d67cea20f3fe6751afbd1d2d1c1943ff0a2a",
+      "verified_cpu_profiles": 92,
+      "verified_gpu_profiles": 4
+    }
+  },
+  "installed_consumers": {
+    "path": "validation/extension/high-boost/installed/summary.json",
+    "sha256": "f9e52179d3695ba8c4ea915e59f497d51d1409f79a38a73d1d08a6124ad6acc8",
+    "passed_calls": 10,
+    "languages": [
+      "C",
+      "C++17"
+    ],
+    "abi": 2,
+    "no_python_or_child_execve": true,
+    "existing_lemon_harness_regression": {
+      "path": "validation/extension/high-boost/installed-lemon/summary.json",
+      "sha256": "d4c188a4abab2d952d27de3c2d62c1cab163dbc2a6bc68ae668b2966fae7b398",
+      "passed_calls": 6
+    }
+  },
+  "stubs": {
+    "path": "validation/extension/high-boost/stubs.json",
+    "sha256": "1800af3741738bdfa093e656a53e7bb13c26e528acbeb84256be4f20bb420fea"
+  },
+  "native_execution_evidence": {
+    "path": "catalog/native_execution_evidence.json",
+    "sha256": "db148ad2b213a118452bd9793c0bf99072531f4efa8c653b8b5903d68a4964c6"
+  },
+  "python_audit": {
+    "path": "catalog/python_analytics_coverage.json",
+    "sha256": "2d2d942a9fd52fe1508984816a0fea55d6bb97fcd3ffd228931a706d03bebe43"
+  },
+  "tier_parity": {
+    "report": "validation/python_analytics/cpu-native-ingestion.xml",
+    "passed": 37,
+    "skipped_gpu": 3,
+    "new_boost_cases": 8,
+    "scope": "Native nonnegative distances versus public NetworkX twin; native closeness versus exact upstream NetworkX; signed costs independently checked against exhaustive paths and NetworkX Bellman-Ford"
+  },
+  "validation_cadence": {
+    "user_directive_applied": true,
+    "development_graph_vertices_maximum": 7,
+    "full_python_completed_runs": 1,
+    "full_agent_completed_runs": 1,
+    "full_agent_configuration": "CPU-only with NetworKit, LEMON and Boost enabled; GPU regression separate",
+    "new_checks": [
+      {
+        "check": "agent-full",
+        "started_utc": "2026-12-05T23:44:09.420747+00:00",
+        "wall_seconds": 1011.202,
+        "exit_code": 1,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-c",
+          "agent/pyproject.toml",
+          "agent/tests",
+          "--junitxml=validation/extension/high-boost/agent-full.xml"
+        ],
+        "log": "/tmp/graphmine-boost-agent-full.log",
+        "reused": false
+      },
+      {
+        "check": "catalog-checks",
+        "started_utc": "2026-12-05T23:41:23.898030+00:00",
+        "wall_seconds": 5.692,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_family_taxonomy.py",
+          "--junitxml=validation/extension/high-boost/catalog-checks.xml"
+        ],
+        "log": "/tmp/graphmine-boost-catalog-checks.log",
+        "reused": false
+      },
+      {
+        "check": "combined-build",
+        "started_utc": "2026-12-05T23:39:15.237989+00:00",
+        "wall_seconds": 124.523,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "--build",
+          "/tmp/graphmine-ext3-boost-combined",
+          "--parallel",
+          "6"
+        ],
+        "log": "/tmp/graphmine-boost-combined-build.log",
+        "reused": false
+      },
+      {
+        "check": "combined-completion",
+        "started_utc": "2026-12-05T23:42:13.508740+00:00",
+        "wall_seconds": 8.238,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "library/tests/test_native_lemon_extension.py",
+          "library/tests/test_native_networkit_extension.py",
+          "library/tests/test_native_boost_extension.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/combined-completion.xml"
+        ],
+        "log": "/tmp/graphmine-boost-combined-completion.log",
+        "reused": false
+      },
+      {
+        "check": "combined-configure",
+        "started_utc": "2026-12-05T23:38:33.181458+00:00",
+        "wall_seconds": 1.246,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "-S",
+          "library/runtime",
+          "-B",
+          "/tmp/graphmine-ext3-boost-combined",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DGRAPHMINE_WITH_BOOST_GRAPH=ON",
+          "-DGRAPHMINE_WITH_LEMON=ON",
+          "-DGRAPHMINE_WITH_NETWORKIT=ON",
+          "-DGRAPHMINE_NATIVE_CUGRAPH=ON",
+          "-DGRAPHMINE_NATIVE_CUGRAPH_CPP=OFF",
+          "-DGRAPHMINE_RAPIDS_ROOT=/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages"
+        ],
+        "log": "/tmp/graphmine-boost-combined-configure.log",
+        "reused": false
+      },
+      {
+        "check": "combined-oracles",
+        "started_utc": "2026-12-05T23:41:52.372821+00:00",
+        "wall_seconds": 21.112,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-c",
+          "from pathlib import Path; from tools.validate_native_runtime import validate; import sys; validate(Path(sys.argv[1]), \"cpu\", 0, Path(sys.argv[2]))",
+          "/tmp/graphmine-ext3-boost-combined",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/combined-oracles"
+        ],
+        "log": "/tmp/graphmine-boost-combined-oracles.log",
+        "reused": false
+      },
+      {
+        "check": "cpu-build",
+        "started_utc": "2026-12-05T23:37:33.678911+00:00",
+        "wall_seconds": 82.435,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "--build",
+          "/tmp/graphmine-ext3-boost",
+          "--parallel",
+          "8"
+        ],
+        "log": "/tmp/graphmine-boost-cpu-build.log",
+        "reused": false
+      },
+      {
+        "check": "cpu-configure",
+        "started_utc": "2026-12-05T23:37:20.442757+00:00",
+        "wall_seconds": 0.979,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "-S",
+          "library/runtime",
+          "-B",
+          "/tmp/graphmine-ext3-boost",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DGRAPHMINE_WITH_BOOST_GRAPH=ON",
+          "-DGRAPHMINE_WITH_LEMON=ON",
+          "-DGRAPHMINE_WITH_NETWORKIT=ON",
+          "-DGRAPHMINE_NATIVE_CUGRAPH=OFF"
+        ],
+        "log": "/tmp/graphmine-boost-cpu-configure.log",
+        "reused": false
+      },
+      {
+        "check": "ctest-root",
+        "started_utc": "2026-12-05T23:40:21.206733+00:00",
+        "wall_seconds": 15.168,
+        "exit_code": 0,
+        "command": [
+          "ctest",
+          "--test-dir",
+          "/tmp/graphmine-ext3-boost-off",
+          "--output-on-failure",
+          "--output-junit",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/ctest-root.xml"
+        ],
+        "log": "/tmp/graphmine-boost-ctest-root.log",
+        "reused": false
+      },
+      {
+        "check": "ctest-standalone",
+        "started_utc": "2026-12-05T23:40:21.207181+00:00",
+        "wall_seconds": 15.307,
+        "exit_code": 0,
+        "command": [
+          "ctest",
+          "--test-dir",
+          "/tmp/graphmine-ext3-boost",
+          "--output-on-failure",
+          "--output-junit",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/ctest-standalone.xml"
+        ],
+        "log": "/tmp/graphmine-boost-ctest-standalone.log",
+        "reused": false
+      },
+      {
+        "check": "cugraph-regression",
+        "started_utc": "2026-12-05T23:41:55.212258+00:00",
+        "wall_seconds": 1.908,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_cugraph_extension.py",
+          "--junitxml=validation/extension/high-boost/cugraph-regression.xml"
+        ],
+        "log": "/tmp/graphmine-boost-cugraph-regression.log",
+        "reused": false
+      },
+      {
+        "check": "development-fixtures",
+        "started_utc": "2026-12-05T23:36:07.127378+00:00",
+        "wall_seconds": 0.653,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_boost_extension.py",
+          "--junitxml=validation/extension/high-boost/development-fixtures.xml"
+        ],
+        "log": "/tmp/graphmine-boost-fixtures.log",
+        "reused": false
+      },
+      {
+        "check": "disabled-stubs",
+        "started_utc": "2026-12-05T23:42:18.282291+00:00",
+        "wall_seconds": 0.061,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "-"
+        ],
+        "log": "/tmp/graphmine-boost-disabled-stubs.log",
+        "reused": false
+      },
+      {
+        "check": "frontend-contracts",
+        "started_utc": "2026-12-05T23:40:20.058815+00:00",
+        "wall_seconds": 1.788,
+        "exit_code": 0,
+        "command": [
+          "npm",
+          "run",
+          "contracts:check",
+          "--prefix",
+          "agent/frontend"
+        ],
+        "log": "/tmp/graphmine-boost-frontend-contracts.log",
+        "reused": false
+      },
+      {
+        "check": "install",
+        "started_utc": "2026-12-05T23:39:32.384504+00:00",
+        "wall_seconds": 0.017,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "--install",
+          "/tmp/graphmine-ext3-boost",
+          "--prefix",
+          "/tmp/graphmine-ext3-boost-install"
+        ],
+        "log": "/tmp/graphmine-boost-install.log",
+        "reused": false
+      },
+      {
+        "check": "installed-consumers",
+        "started_utc": "2026-12-05T23:39:52.263426+00:00",
+        "wall_seconds": 0.652,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tools/validate_lemon_install.py",
+          "--prefix",
+          "/tmp/graphmine-ext3-boost-install",
+          "--output",
+          "validation/extension/high-boost/installed",
+          "--dependency",
+          "boost_graph"
+        ],
+        "log": "/tmp/graphmine-boost-installed-consumers.log",
+        "reused": false
+      },
+      {
+        "check": "installed-lemon-tool-regression",
+        "started_utc": "2026-12-05T23:41:30.937387+00:00",
+        "wall_seconds": 0.638,
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tools/validate_lemon_install.py",
+          "--prefix",
+          "/tmp/graphmine-ext3-boost-install",
+          "--output",
+          "validation/extension/high-boost/installed-lemon"
+        ],
+        "log": "/tmp/graphmine-boost-installed-lemon.log",
+        "reused": false
+      },
+      {
+        "check": "native-audit",
+        "started_utc": "2026-12-05T23:44:03.043994+00:00",
+        "wall_seconds": 1.103,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "tools/audit_native_runtime.py",
+          "--cpu-only",
+          "--cpu-build",
+          "/tmp/graphmine-ext3-boost",
+          "--output",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/native-audit.json"
+        ],
+        "log": "/tmp/graphmine-boost-native-audit.log",
+        "reused": false
+      },
+      {
+        "check": "native-completion",
+        "started_utc": "2026-12-05T23:39:48.956281+00:00",
+        "wall_seconds": 8.752,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "library/tests/test_native_lemon_extension.py",
+          "library/tests/test_native_networkit_extension.py",
+          "library/tests/test_native_boost_extension.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/native-completion.xml"
+        ],
+        "log": "/tmp/graphmine-boost-native-completion.log",
+        "reused": false
+      },
+      {
+        "check": "native-oracles",
+        "started_utc": "2026-12-05T23:39:31.256986+00:00",
+        "wall_seconds": 17.675,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-c",
+          "from pathlib import Path; from tools.validate_native_runtime import validate; import sys; validate(Path(sys.argv[1]), \"cpu\", 0, Path(sys.argv[2]))",
+          "/tmp/graphmine-ext3-boost",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/native-oracles"
+        ],
+        "log": "/tmp/graphmine-boost-native-oracles.log",
+        "reused": false
+      },
+      {
+        "check": "off-audit",
+        "started_utc": "2026-12-05T23:44:04.173286+00:00",
+        "wall_seconds": 0.635,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "tools/audit_native_runtime.py",
+          "--cpu-only",
+          "--cpu-build",
+          "/tmp/graphmine-ext3-boost-off/runtime",
+          "--output",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/off-audit.json"
+        ],
+        "log": "/tmp/graphmine-boost-off-audit.log",
+        "reused": false
+      },
+      {
+        "check": "off-build",
+        "started_utc": "2026-12-05T23:38:18.220366+00:00",
+        "wall_seconds": 67.039,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "--build",
+          "/tmp/graphmine-ext3-boost-off",
+          "--parallel",
+          "6"
+        ],
+        "log": "/tmp/graphmine-boost-off-build.log",
+        "reused": false
+      },
+      {
+        "check": "off-completion",
+        "started_utc": "2026-12-05T23:40:33.563453+00:00",
+        "wall_seconds": 6.098,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "library/tests/test_native_extended.py",
+          "library/tests/test_native_original_gpu.py",
+          "library/tests/test_native_learning.py",
+          "library/tests/test_native_record_queries.py",
+          "library/tests/test_native_application_contracts.py",
+          "library/tests/test_native_table_projection.py",
+          "library/tests/test_native_lemon_extension.py",
+          "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/off-completion.xml"
+        ],
+        "log": "/tmp/graphmine-boost-off-completion.log",
+        "reused": false
+      },
+      {
+        "check": "off-configure",
+        "started_utc": "2026-12-05T23:37:21.508647+00:00",
+        "wall_seconds": 4.028,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "-S",
+          "library",
+          "-B",
+          "/tmp/graphmine-ext3-boost-off",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DGRAPHMINE_ENABLE_CUDA=OFF",
+          "-DGRAPHMINE_WITH_BOOST_GRAPH=OFF",
+          "-DGRAPHMINE_WITH_LEMON=ON",
+          "-DGRAPHMINE_WITH_NETWORKIT=OFF",
+          "-DGRAPHMINE_NATIVE_CUGRAPH=OFF"
+        ],
+        "log": "/tmp/graphmine-boost-off-configure.log",
+        "reused": false
+      },
+      {
+        "check": "off-configure",
+        "started_utc": "2026-12-05T23:37:50.562281+00:00",
+        "wall_seconds": 0.351,
+        "exit_code": 0,
+        "command": [
+          "cmake",
+          "-S",
+          "library",
+          "-B",
+          "/tmp/graphmine-ext3-boost-off",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DGRAPHMINE_ENABLE_CUDA_BACKENDS=OFF",
+          "-DGRAPHMINE_WITH_BOOST_GRAPH=OFF",
+          "-DGRAPHMINE_WITH_LEMON=ON",
+          "-DGRAPHMINE_WITH_NETWORKIT=OFF",
+          "-DGRAPHMINE_NATIVE_CUGRAPH=OFF"
+        ],
+        "log": "/tmp/graphmine-boost-off-configure-corrected.log",
+        "reused": false
+      },
+      {
+        "check": "off-oracles",
+        "started_utc": "2026-12-05T23:40:16.988793+00:00",
+        "wall_seconds": 16.551,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-c",
+          "from pathlib import Path; from tools.validate_native_runtime import validate; import sys; validate(Path(sys.argv[1]), \"cpu\", 0, Path(sys.argv[2]))",
+          "/tmp/graphmine-ext3-boost-off/runtime",
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-boost/validation/extension/high-boost/off-oracles"
+        ],
+        "log": "/tmp/graphmine-boost-off-oracles.log",
+        "reused": false
+      },
+      {
+        "check": "python-audit",
+        "started_utc": "2026-12-05T23:53:36.265407+00:00",
+        "wall_seconds": 0.132,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "tools/audit_python_analytics.py",
+          "--write"
+        ],
+        "log": "/tmp/graphmine-boost-python-audit.log",
+        "reused": false
+      },
+      {
+        "check": "python-full",
+        "started_utc": "2026-12-05T23:44:06.501710+00:00",
+        "wall_seconds": 522.821,
+        "exit_code": 0,
+        "command": [
+          "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "python/graphmine/tests",
+          "--junitxml=validation/python_analytics/cpu-native-ingestion.xml"
+        ],
+        "log": "/tmp/graphmine-boost-python-full.log",
+        "reused": false
+      }
+    ],
+    "reused_checks": [
+      {
+        "check": "frontend unit tests and TypeScript",
+        "status": "passed",
+        "unit_tests": 39,
+        "unit_seconds": 0.096153387,
+        "total_wall_seconds": null,
+        "reused": true,
+        "reference_branch": "ext/3-high-lemon",
+        "reference_commit": "4c956d54d9fd78be5e2e6dcc66db2a6843aa2e86",
+        "reference_report": "docs-internal/extension/high_lemon_checks.json",
+        "reason": "All tracked frontend sources, generated types, test inputs, loaded static scripts and locked dependencies are byte-identical. API contract generation is checked separately against the new catalog.",
+        "source_files": {
+          "agent/frontend/admin-neo4j.js": "0b4805313797f5935c01060d609a4c04c1f9888c90279bf9c91594384b94dd5c",
+          "agent/frontend/build.mjs": "92a42cbfa3967c7a7209e81d202453135133198b5dd09cf55acdadeac031031a",
+          "agent/frontend/generate-contracts.mjs": "c0e17a1cb34fcbd50f1c12d1e122d0aace2d80832553d18d1c6a11ac54b40b99",
+          "agent/frontend/generated/api.d.ts": "4e88133fc9cad26eef60b5a95f1abd372afda74a855a8a57aee91ea26ff373fe",
+          "agent/frontend/layout-worker.mjs": "7912de114b00faee723debfd005bea69a26092fb0d86c6b75242ef8784437c9f",
+          "agent/frontend/package-lock.json": "3535f70f5cf82e6d7ebaa4675bf03374c7d778dd41fbba35f7b69d21ac8a965d",
+          "agent/frontend/package.json": "658d7e0f5a75dc0eb5584c5e274e25d3fd1d69935854e8ae519029ae250a1ba1",
+          "agent/frontend/tests/admin-neo4j.test.cjs": "7644dcacd01971aeff2d6ef78f86465edf27d1f8434bdda0e1f9c95bd8d25017",
+          "agent/frontend/tests/contracts.ts": "091d40c7ef121b223d2f2d27aa6320bb93354210cca9d6f14b7dafa7d0207680",
+          "agent/frontend/tests/model-activity.test.cjs": "fe8d114cf3df7159b615c3e9bcdb5f4b16e321d85fc0f20d603c538cf162fd4d",
+          "agent/frontend/tests/neo4j-drafts.test.cjs": "ebbefe9e553883645632458c81e244c879062d70cdec70cdd0e29c8f2d75be11",
+          "agent/frontend/tests/option-quality.test.cjs": "a9a7865526f271f7f051342c3bf742bf02b8063450ffd86d61175f9ff6da8cb9",
+          "agent/frontend/tests/transport.test.cjs": "262ee22a58694309b2d0773a4cf83ac123e91be2fb40aa9d319a47a5f479d359",
+          "agent/frontend/tests/view-style.test.cjs": "da885e9cdccce882adc5cbc2ebe0e93805129b765beefc96aaa165c1fc676ea8",
+          "agent/frontend/tsconfig.json": "5c51cb9da2df918e97fd99e0a42ddcc2966356cbc03b5a7f491da293409346af",
+          "agent/frontend/types/browser.d.ts": "ed48eadcee21caaa07798abbbb777f7a5c0abec0a6efc968d7ec4da11ea2dc33",
+          "agent/frontend/types/client.d.ts": "29d32d4f805484c8775aacb225a28416255a3c92a2597070f62a1e98ef8a4722",
+          "agent/frontend/types/workspace.d.ts": "52a02106fc5d65c729665cd515303ad65e9e2be23758aa34f79158abed9518bb",
+          "agent/graphmine_agent/static/account.css": "5791a7f91681aa1ee15cef674dddada5fbb4127dcdec9467ee02114b45a1fe31",
+          "agent/graphmine_agent/static/account.js": "92bd2df09ffdf080a9d8af61859228c76810636340e8934d3d55110da60f9fd3",
+          "agent/graphmine_agent/static/admin-manage.js": "568059a3a9698a7f43748e9b95c24752873f0931089fbf50c3a79d0162ee89ca",
+          "agent/graphmine_agent/static/admin-monitor.js": "473ffc264a052b6ee2803c54d8be1ee790ad697be779eb9cf82923542dcc797e",
+          "agent/graphmine_agent/static/admin-neo4j.js": "0b4805313797f5935c01060d609a4c04c1f9888c90279bf9c91594384b94dd5c",
+          "agent/graphmine_agent/static/admin-semantic.js": "6c2a7c9a8e0632a87cf22ac4eb7e691c27889b5fee269d40bb1a47b8c84995e8",
+          "agent/graphmine_agent/static/admin-work.js": "ed94f50c98ba51fd13b09018bcbb75b240c0014cd028af0d40d813eea7333f1e",
+          "agent/graphmine_agent/static/admin.css": "c08ceac522436a77458557851ec28fd3c37a57b39886c2e0b37bd8ef51601805",
+          "agent/graphmine_agent/static/admin.html": "3843ece1582dcf3b8444ee760867febf92280ecabe9af4482b2477a94521ef36",
+          "agent/graphmine_agent/static/admin.js": "b3bbb993bb497d4af5bd99401ae26fdb57acc4cb708374cddad61d5b5abb386c",
+          "agent/graphmine_agent/static/analytics-accessibility.css": "2c66430c9509c2052be714a281bf134a99fb4fd1dd7ae175a81beafa71860f39",
+          "agent/graphmine_agent/static/analytics-activity.js": "aab85386741b412318f24af03bdcb40840c6aa4f52fdd504fc7e2c465bb1b006",
+          "agent/graphmine_agent/static/analytics-async.js": "098643bcd3a651c9430f223f3d2efb3027a620f231c848d11227141b1a8fe37a",
+          "agent/graphmine_agent/static/analytics-benchmark-datasets.js": "bb87e08ab9d3a20e5d562fc1810c6202f595651756f84fc44a3519fdbcfcc724",
+          "agent/graphmine_agent/static/analytics-chat.css": "481ab8cf42fa7c7512309efb8d44404e47d9478821bc8586a73e183b63c454aa",
+          "agent/graphmine_agent/static/analytics-client.js": "916cb288282f1d97fe5797616c73e2449569f1af6b85bf00bb0a8f88c59aa92b",
+          "agent/graphmine_agent/static/analytics-commands.js": "6f3e2ef017d7d62928513da96b6409ed1b09580f306a315f6670c6c92cf8f618",
+          "agent/graphmine_agent/static/analytics-connection-settings.js": "f58f13ea8c500bfaf6707479696d5d5ef2e8c47fc77ffaf193724aa240e7c34d",
+          "agent/graphmine_agent/static/analytics-connectors.js": "6d0130a8de7198422e7227f0e4369c875d1814bcaf10c995588134390a3e9d4b",
+          "agent/graphmine_agent/static/analytics-controls.js": "e5318495a2f03f26767a2f76765a2fa37d9bd7b8c68be887c49e9bbd15021feb",
+          "agent/graphmine_agent/static/analytics-conversation.css": "8d96391639f27488c4e237a8163e1b7459990d9369a8db85f8c1823a957f3b41",
+          "agent/graphmine_agent/static/analytics-cypher-tools.js": "3044b79e1b263db32f66fdc98e1b950c8b6598531be6b2fc442268b914b870ca",
+          "agent/graphmine_agent/static/analytics-data-layout.js": "1d53872248950a9abe6d1c985ad0cd81a7b196d936b2a04c225881d3faf0e9cc",
+          "agent/graphmine_agent/static/analytics-data-source.js": "f43c34aabcf88f3b1adbf705a9237f47abfaba4566a0066ef7f5fd83ef45add3",
+          "agent/graphmine_agent/static/analytics-database.css": "7f173d931f367412a69f69ce6cdcf4dc6b8b90f9897a1520070bd780ac916250",
+          "agent/graphmine_agent/static/analytics-database.js": "c5423fb31cb57dca7904725fdd3d3a66be09d6d528cf512e5dd4afaf49c3f0d4",
+          "agent/graphmine_agent/static/analytics-editor.js": "7f36eab4544d2098895cd59b372db50046b82264a72d2506ef9d6dfa4c87a755",
+          "agent/graphmine_agent/static/analytics-exploration.js": "ccd1b01fc71db72b08704277553ba59b888af81e5f217f006771839f40780aba",
+          "agent/graphmine_agent/static/analytics-explorer.js": "2327f8491cacf54a5dabba1faa7678dab4e83eecf095fccf63aa9be82373588d",
+          "agent/graphmine_agent/static/analytics-graph-library.js": "d1f96e0aceff1b46d30c470211f74a543e835de68b7bf37a0edbbcbb2281451d",
+          "agent/graphmine_agent/static/analytics-import.js": "209c65507736deab628a228f190ad2b90542919fee32a768157dbc192c0917bc",
+          "agent/graphmine_agent/static/analytics-incremental.js": "bfab8a2c4d611241c3b5b1ad90b411afbf3530ec23311bfeeb77ba78b5061346",
+          "agent/graphmine_agent/static/analytics-library.js": "0619a4e14ec21dfd99e1f9c40bb498978bdd5018fe8b992b7ef0d6b3d70d061f",
+          "agent/graphmine_agent/static/analytics-markdown.js": "407bbce27cd7a542d3b6e37258b9d71ee42a02c563d5f7c785a3569617f9c1d7",
+          "agent/graphmine_agent/static/analytics-navigation.js": "12cee1fa794d94a146cbdead130d40cd8d29980afa5b0bdb96a10cf37de9e990",
+          "agent/graphmine_agent/static/analytics-options.js": "539097088508c46563e22352ca400092f90079f722d8211253f4f13708bdd0e8",
+          "agent/graphmine_agent/static/analytics-outputs.js": "dde3b76540a48d5e65dfb6dc2f1f42cc0bf7864abd674a6800667a8c7015de6e",
+          "agent/graphmine_agent/static/analytics-polling.js": "213457a38eecbb80af1d87e616f5fb17160342998e47e977d8dfd4dcfd9043e0",
+          "agent/graphmine_agent/static/analytics-projects.js": "23963f5e5de7b8e748fecf7d85ac284344fccdd2dbafaac35b7cc1147e95b494",
+          "agent/graphmine_agent/static/analytics-query-drafts.js": "cd4e256027e14a3dd3834c897aa15430a72ebcbb448dc7c80d7395165c18681e",
+          "agent/graphmine_agent/static/analytics-query-editor.js": "519a5d4a00aab80bb1bb9a82a0e0485ccdf0df66e519acb0ffb7fc845381c09b",
+          "agent/graphmine_agent/static/analytics-query-progress.js": "d0abb637cba84b96e70f14e3546290a0e655c51d531b58d9b306dfadab89ea59",
+          "agent/graphmine_agent/static/analytics-query-table.js": "c92aaea19639495c773b7f35d7c51ba30abe12316105e7761dc5c64fa6a439ce",
+          "agent/graphmine_agent/static/analytics-release.js": "bfd597084f6b8b0822dd0d4720d04de0cb5fbe460709f89ddfe2ae4518f60193",
+          "agent/graphmine_agent/static/analytics-rendering.js": "0b0e503d0fd6c59f8159f9c7d051488289f570bf37451b11b2b5bef2ac8f678d",
+          "agent/graphmine_agent/static/analytics-result-context.css": "325d2eb565157d2f9dc68a33ebfd56b44e7003f0419d40738245f3a4737c9c9e",
+          "agent/graphmine_agent/static/analytics-result-context.js": "4246135f4892b83ff15b7547748ac321038dd5b8ac0f4cf7e3020c80ae2d0d01",
+          "agent/graphmine_agent/static/analytics-result-views.js": "a5f49a27b90e9687864088716851d66f24e77b18e262c7109d772a2b4e3a423e",
+          "agent/graphmine_agent/static/analytics-schema-explorer.js": "91099594718f571a97a14fa1ae89213e5c373a5f447093f130cb58f873a5b407",
+          "agent/graphmine_agent/static/analytics-semantic-details.js": "2486f674e3f107f1d2976dc615d1d44146ae3bbb660352430d049a7b0458bd1c",
+          "agent/graphmine_agent/static/analytics-semantic.css": "944cb2ce72ff2ddd26e9f5bf349ffba0e0b5235494175ac71a13a3a67605059b",
+          "agent/graphmine_agent/static/analytics-semantic.js": "03ebdc7c5fda75e463101d39a69520bc9311d7ecebe7b38f14beeed5665c915e",
+          "agent/graphmine_agent/static/analytics-sessions.js": "dbd26f1456504958242ed011e3582fcae8fb2c79a01ad950188b07f5b92e1d71",
+          "agent/graphmine_agent/static/analytics-shell.css": "fd2c3e9103bcf50ee634027c0b32fa8dbdfbe952d8136b0408ae745ced2e0c20",
+          "agent/graphmine_agent/static/analytics-shell.js": "26daf69681b878030b8300cf99bd0507f17ec001fefae8540e09e80dd67aa5f3",
+          "agent/graphmine_agent/static/analytics-source-settings.js": "d97a0d8dba8d4f1bbaff7384fa96a2e38a17c91a57a39c102d8add4ff11f5ee1",
+          "agent/graphmine_agent/static/analytics-table-mappings.js": "299cb69745e0898a73a7ae65273ebcbef6d8efb13ee81ebdfe1722012473bcb5",
+          "agent/graphmine_agent/static/analytics-templates.js": "7733f0134ec5a7e5d8d8a4c2e1a511c9bd8821a5904ef2828e19f938da6b1f3a",
+          "agent/graphmine_agent/static/analytics-transport.js": "9d8dc35f34937a01c9cb3bdd834df29fe46696e17085ff386dbc49d29ca64cb1",
+          "agent/graphmine_agent/static/analytics-ui.js": "e89d71ccd612180bfebff0df442efba61d16504220213ca68ec20b33020a0014",
+          "agent/graphmine_agent/static/analytics-view-alternates.js": "c2a825c871d391360d522f0df279d52ae37cab2b36e3fb28dafc72851b65d16e",
+          "agent/graphmine_agent/static/analytics-view-charts.js": "74a28f6e7fb429cb129402d86ba9551882cda1b411a2a9d0dc09421387198a1d",
+          "agent/graphmine_agent/static/analytics-view-geometry.js": "5d0dd3b4b4711fe71865f220a6b4822ecaaaa46a94af0b617210d499db5ec039",
+          "agent/graphmine_agent/static/analytics-view-style.js": "8aaceec6a2941bba7f6691b777a0d653be9022d0a1b8edca8533c0f705bef8ff",
+          "agent/graphmine_agent/static/analytics-visualization.css": "4794de2426d9bd46b2b609d73cf6d7771cb04395eb29f5f70443de0c416771be",
+          "agent/graphmine_agent/static/analytics-visualization.js": "79871578a0a5006f064950399859658cc08baa0df2c5b24d6b4b351994364e52",
+          "agent/graphmine_agent/static/analytics-wire.js": "fedd9f5c24aa812d9d682fb3099b1c3c3878287ad2d5f1b79af2badac8e04e9d",
+          "agent/graphmine_agent/static/analytics-workspace-graph.js": "c084f74d6392abb705922a28e76cfecf1b364fb8b434ce3fa19599d366cab809",
+          "agent/graphmine_agent/static/analytics-workspace-tools.js": "f3bce15f5081dde9f0bbc68b15908601c6df198c6892990e98884c79a08ff50b",
+          "agent/graphmine_agent/static/analytics-workspace.css": "6558809977475ec7eea25bc78e4c28b954f44397fa2118ca72ed4375952b7018",
+          "agent/graphmine_agent/static/analytics.css": "e9a9a852aba6ce94ecd1a0b62e388d4d9a830b70fea8dd8967139286ba9da80f",
+          "agent/graphmine_agent/static/analytics.html": "9ff2ecbb74bd30edf024ba7e5bed29cd1d7b6ae795c3e94c3997fd0c5028aa26",
+          "agent/graphmine_agent/static/app.js": "aa6580bcb33266a710576b9d24c05c1f56342542ed82943a74042be910bcd146",
+          "agent/graphmine_agent/static/feedback-fields.js": "d17006ecd308ed7e271739e1d70e0a94f3a66d870acad878173c51b76919eb00",
+          "agent/graphmine_agent/static/index.html": "f0e88e39902504217fa8c4bc2580d6febeddb70775c4e7e738fcb7dcd486e16b",
+          "agent/graphmine_agent/static/project-viewer.js": "980a73b5f0d03122a47ff7735dc7368d4de2130a0aa59b88b5f6dd211b693e25",
+          "agent/graphmine_agent/static/projects.css": "c3939826eab8690cac004b360905cce8019e639c19be4a0413d40e743638cf50",
+          "agent/graphmine_agent/static/projects.html": "1e2f08ee08cb71ab27864fe132f38a9c2e844646da614a0093e5054ac3308cf6",
+          "agent/graphmine_agent/static/projects.js": "44c8e618d4bc73781493c862e5d12a03354465043496f6fa587727f45784e22a",
+          "agent/graphmine_agent/static/sample-team-connections.csv": "dd047624c651b248609ee95d4452f3f95155c989bb4b8e6945a23081f9773986",
+          "agent/graphmine_agent/static/shared.html": "0e1f968583fd3c2dee35d944f923046432841ec2b76d7c6f7562670160d70f6f",
+          "agent/graphmine_agent/static/shared.js": "5c494d3ca0afb90d6bf2fde2a6d3571fd363f4f8a57aab8de3e89c7b858a852b",
+          "agent/graphmine_agent/static/styles.css": "cf512a15c8da3fd82d464aced73e84de59d9a5f17a0d6d42438b42b1045e91e1",
+          "agent/graphmine_agent/static/vendor/Inter-LICENSE.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+          "agent/graphmine_agent/static/vendor/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "agent/graphmine_agent/static/vendor/base64-arraybuffer.LICENSE": "f3eca6ff762533fa5a77caf954a143e48afa204668cf97dce758c45a9e006be3",
+          "agent/graphmine_agent/static/vendor/cose-base.LICENSE": "5fb3cf4a14c3c5af6e473a192df8bca10c77754e3a0c6492c79fb92a76a5478a",
+          "agent/graphmine_agent/static/vendor/css-line-break.LICENSE": "ce1ee0539f7fe1f7b75b76d121e674cb897c709c3e24ddba7f9a10fe2d0d88a5",
+          "agent/graphmine_agent/static/vendor/cytoscape-elk.LICENSE": "0ce4ff4d3a334ae70cf389e0e9095b6ea6ef7110b27d2728a32bb5a7f84ed064",
+          "agent/graphmine_agent/static/vendor/cytoscape-fcose.LICENSE": "2837634f403949215760fcdd2fa1ed0c64875d02099ecc8318c704b852f1421d",
+          "agent/graphmine_agent/static/vendor/cytoscape.LICENSE": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
+          "agent/graphmine_agent/static/vendor/cytoscape.min.js": "5f3b5b529546d5af1fc5628590af033b74511a5b6f789f5f4682845863228b91",
+          "agent/graphmine_agent/static/vendor/elkjs.LICENSE": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9",
+          "agent/graphmine_agent/static/vendor/graph-layouts.min.js": "42e63451a8460ac1f73887673932cb2b7fdae610788d693614572d94da047da9",
+          "agent/graphmine_agent/static/vendor/html2canvas.LICENSE": "86200ce4e92d9a22c41c8647a55f7a5fddff304ff89b4d36ecc699ed8c123d2c",
+          "agent/graphmine_agent/static/vendor/html2canvas.min.js": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
+          "agent/graphmine_agent/static/vendor/images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+          "agent/graphmine_agent/static/vendor/images/layers.png": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+          "agent/graphmine_agent/static/vendor/images/marker-icon-2x.png": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+          "agent/graphmine_agent/static/vendor/images/marker-icon.png": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+          "agent/graphmine_agent/static/vendor/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
+          "agent/graphmine_agent/static/vendor/layout-base.LICENSE": "eabb762d8a95109a39c9be3247325529a5239a7aca327d909c3ccdc41f3a06bf",
+          "agent/graphmine_agent/static/vendor/layout-worker.min.js": "5e9d2912fa5ea80965d597b6e50bbe272868d9a544efabbecef03ebb20a9fe09",
+          "agent/graphmine_agent/static/vendor/leaflet.LICENSE": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb",
+          "agent/graphmine_agent/static/vendor/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+          "agent/graphmine_agent/static/vendor/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+          "agent/graphmine_agent/static/vendor/text-segmentation.LICENSE": "8b00952cd8d0f5cbbefb13576778e1185dc963943151353d90c4e14a5a4caf40",
+          "agent/graphmine_agent/static/vendor/utrie.LICENSE": "8b00952cd8d0f5cbbefb13576778e1185dc963943151353d90c4e14a5a4caf40",
+          "agent/graphmine_agent/static/vendor/vega-embed.LICENSE": "32df67148f0fc3db0eb9e263a7b75d07f1eb14c61955005a4a39c6918d10d137",
+          "agent/graphmine_agent/static/vendor/vega-embed.min.js": "b1455caba2fb1a72fb46025ba0ba1316e2dbc7f0dd40a3f6040172bf9c08ba91",
+          "agent/graphmine_agent/static/vendor/vega-interpreter.LICENSE": "63727832aaf62004a2b249c933e327f3c90caf49e41a72f4bf436edf632cbda8",
+          "agent/graphmine_agent/static/vendor/vega-interpreter.js": "8fe2d65cdd285ba9aad9c25347d2368a1cabcfa9b297c3948fd4e4af440c0ecc",
+          "agent/graphmine_agent/static/vendor/vega-lite-schema.json": "4f11cd379b7cac0ddee17eefea84c028bd41619ace28778acf843c009e43abd2",
+          "agent/graphmine_agent/static/vendor/vega-lite.LICENSE": "f618900fd0d64046963b29f40590cdd1e341a2f41449f99110d82fd81fea808c",
+          "agent/graphmine_agent/static/vendor/vega-lite.min.js": "35a9821df838825b05a6a73e9414b58747a1b18321583858ed903c66393a5c7e",
+          "agent/graphmine_agent/static/vendor/vega-manifest.json": "69a0b875049608e80fa4a1f2e1ae096845dc64214c7642e836bec30d76864b8f",
+          "agent/graphmine_agent/static/vendor/vega.LICENSE": "63727832aaf62004a2b249c933e327f3c90caf49e41a72f4bf436edf632cbda8",
+          "agent/graphmine_agent/static/vendor/vega.min.js": "8f6a3587cf8d4f42c7e08120e3eb05d067e746d554e39d2dcf52acc0bd5ba28f",
+          "tools/export_api_schema.py": "9c5e26e22c5ca7bc619e9fa1aade8d737a325c7c2e1f2a912dca697220633216"
+        }
+      }
+    ],
+    "setup_notes": {
+      "path": "validation/extension/high-boost/setup-notes.json",
+      "sha256": "ebc14c462749756ee60d6bfe9da582367503f63f7d5e87711a36b901098d8fdc"
+    },
+    "timing_scope": "Observed wall times, with independent checks sometimes overlapping; not performance benchmarks or speedup claims",
+    "performance_benchmarks_and_model_training": "Deferred to Phase 6; production remains on native ordering"
+  },
+  "metadata_checks": [
+    "generate_families --check",
+    "validate_families",
+    "sync_problem_contracts",
+    "build_site_catalog --check",
+    "build_catalog.mjs",
+    "git diff --check"
+  ],
+  "limitations": [
+    "Known Studio .quality-stars browser failure; dataset-studio is unchanged and out of scope.",
+    "Optional GPU/browser/database skips are reported, not claimed passed.",
+    "Combined GPU regression covers four public cuGraph extension profiles on one previously validated GPU, not every historical GPU backend.",
+    "Only High Boost candidates 38 and 197 close in this batch; lower-priority rows remain planned.",
+    "S2 private-submodule choice is approved; S3 for embedded fork code and other license-gated candidates remains pending."
+  ],
+  "evidence_storage": "Detailed reports are ignored local artifacts. Checked-in hashes identify these runs; missing or stale reports cannot confer execution admission elsewhere."
+}
