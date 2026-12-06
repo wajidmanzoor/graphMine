@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "bootstrap_examples_per_problem": 3,
+  "repeats": 1,
+  "timeout_seconds": 1800,
+  "max_candidates": null,
+  "max_output_items": null,
+  "generated_grid": {
+    "families": [
+      "erdos_renyi",
+      "power_law",
+      "planted_dense"
+    ],
+    "sizes": [
+      32,
+      128
+    ],
+    "average_degrees": [
+      4
+    ],
+    "seed": 20261206
+  },
+  "special_graphs": [],
+  "neo4j_extracts": {
+    "edge_limits": [],
+    "datasets": []
+  },
+  "bootstrap_general_graphs": [
+    "erdos_renyi-32-4"
+  ],
+  "problems": {
+    "triangle-counting": {
+      "graph_tag": "general",
+      "parameters": {
+        "mode": "count"
+      }
+    },
+    "connected-components": {
+      "graph_tag": "general"
+    },
+    "degree-centrality": {
+      "graph_tag": "general"
+    }
+  }
+}

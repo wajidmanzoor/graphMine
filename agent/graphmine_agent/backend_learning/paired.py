@@ -56,16 +56,18 @@ def preflight(request_path):
     if implementation_hash() != request['implementation_sha256']:
         raise ValueError('Implementation changed before pair admission')
     install(evidence, Path(request['data_dir']) / 'reports/paired-evidence.json')
-    card = next(c for c in evidence.capabilities(Path(request['repository_root']))['problems'] if c['id'] == request['problem'])
+    from .offline_runtime import capabilities, request_capabilities
+    card = next(c for c in capabilities(Path(request['repository_root']), request.get('runtime_evidence'))['problems'] if c['id'] == request['problem'])
     allowed = [b['id'] for b in card['backends'] if b.get('verified') and
                (b['device'] == 'cpu' or request['gpu_uuid'] in b.get('verified_devices', []))]
     parameters = safe_parameters(request['parameters'], algorithm(request['problem']).parameters)
     features = graph_features(data, input_kind=card.get('input_kind', 'graph'))
-    caps = native_request(dict(command='backend_capabilities', problem=request['problem'], graph=data,
+    caps = request_capabilities(dict(command='backend_capabilities', problem=request['problem'], graph=data,
         parameters=request['parameters'], budget=request['budget'], device='auto', backend='auto',
-        allowed_backends=allowed, gpu_device=0))
+        allowed_backends=allowed, gpu_device=0), card)
     hw = hardware_snapshot(leased_gpu_uuid=request['gpu_uuid'])
     hw['backend_memory_safety'] = request['memory_safety']
+    hw['benchmark_gpu_index'] = request.get('gpu_index', 1)
     candidates = filter_candidates(request['problem'], caps['candidates'], features, parameters, hw,
         output_estimate=request['budget'].get('max_output_items') or max(100000, features['n'], features['m']),
         implementation=request['implementation_sha256'], data_dir=request['data_dir'])
@@ -134,11 +136,14 @@ async def collect_pairs(*, cards, selection, config, settings, arguments, direct
                                 graph_fingerprint=graph_meta['snapshot_fingerprint'], comparison_id=comparison,
                                 repetition=repetition, is_evaluation=is_evaluation, data_dir=str(data_dir),
                                 repository_root=str(bench.ROOT), implementation_sha256=implementation, gpu_uuid=gpu['uuid'],
+                                gpu_index=gpu.get('index', 1), benchmark_gpu_index=gpu.get('index', 1),
+                                runtime_evidence=str(arguments.runtime_evidence.resolve()) if getattr(arguments, 'runtime_evidence', None) else None,
+                                runtime_source_sha256=next((b['offline_source_sha256'] for b in card['backends'] if b.get('offline_source_sha256')), None),
                                 memory_safety=settings.backend_memory_safety, load_regime=regime)
                             lock = None
                             try:
-                                while lock is None:
-                                    lock = GPULock.acquire(data_dir)
+                                while gpu['uuid'] is not None and lock is None:
+                                    lock = GPULock.acquire(data_dir, gpu_index=gpu.get('index', 1))
                                     if lock is None:
                                         await asyncio.sleep(1)
                                 admission = await admit_pair(job, directory, python=python, library=library)
@@ -155,7 +160,7 @@ async def collect_pairs(*, cards, selection, config, settings, arguments, direct
                                         raise ValueError('Benchmark code or implementation changed')
                                     attempt = dict(job, run_id=str(uuid4()), backend=backend,
                                         benchmark_pair_id=digest([base, regime, backend]), benchmark_attempt_key=key,
-                                        backend_order=order, gpu_uuid=None if backend == 'cpp' else gpu['uuid'])
+                                        backend_order=order, gpu_uuid=None if next(b['device'] for b in card['backends'] if b['id'] == backend) == 'cpu' else gpu['uuid'])
                                     row = bench.initial_row(attempt, graph, card, attempt['gpu_uuid'])
                                     row = await bench.run_attempt(attempt, row, directory, python=python, library=library, lock=lock)
                                     await bench.publish(logger, row, directory)

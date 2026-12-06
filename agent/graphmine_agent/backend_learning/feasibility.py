@@ -13,7 +13,7 @@ def feasible(problem, backend, features, parameters, hardware):
     Backend-specific input support and declared limits come from the native API.
     This function only applies generic limits, lease and memory rules to them.
     """
-    if not backend.get("compiled"):
+    if not backend.get("compiled") and not backend.get("available"):
         return False, "not_compiled"
     if not backend.get("admitted"):
         return False, "not_admitted"
@@ -31,9 +31,10 @@ def feasible(problem, backend, features, parameters, hardware):
     if backend.get("device") == "cpu":
         free = hardware.get("free_ram_bytes")
     elif backend.get("device") == "gpu":
-        if hardware.get("leased_gpu_index") != 1:
+        allowed_index = hardware.get("benchmark_gpu_index", 1)
+        if hardware.get("leased_gpu_index") != allowed_index or allowed_index is None:
             return False, "gpu_1_lease_required"
-        gpu = next((g for g in hardware.get("gpus", []) if g.get("index") == 1), {})
+        gpu = next((g for g in hardware.get("gpus", []) if g.get("index") == allowed_index), {})
         free = gpu.get("free_memory_bytes")
     else:
         return False, "unknown_device"
