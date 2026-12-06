@@ -20,6 +20,7 @@ from graphmine_agent.backend_learning import benchmark_graphs as graphs
 from graphmine_agent.backend_learning import benchmark_profiles as profiles
 from graphmine_agent.backend_learning import storage
 from graphmine_agent.backend_learning.leases import GPULock
+from test_analytics_scheduler import private_gpu_lease_directory  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[2]
 IMPLEMENTATION = "a" * 64
