@@ -129,10 +129,7 @@ const std::vector<Problem>& definitions() {
         {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
         {"quality", "approximate"}, {"license", "Apache-2.0"},
         {"source", "https://github.com/KarypisLab/METIS"},
-        {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"},
-        {"limits", json::object{{"solution_quality", "approximate required"}, {"objective", "edge_cut only"},
-          {"weights", "positive integers; per-kind totals <= 2^29-1"},
-          {"balance", "both bounds and nonempty parts independently checked; solver failure is not an infeasibility certificate"}}}};
+        {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
