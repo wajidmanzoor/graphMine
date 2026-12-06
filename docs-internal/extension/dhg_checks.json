@@ -1,0 +1,101 @@
+{
+  "scope": {
+    "candidate_ids": [
+      404,
+      405,
+      406
+    ],
+    "profiles": {
+      "hypergraph-node-learning": [
+        "deephypergraph-hnhn-hypergraph-networks",
+        "deephypergraph-hypergcn-new-method",
+        "deephypergraph-hypergraph-neural-networks"
+      ]
+    },
+    "new_problems": []
+  },
+  "status": "6 focused public API checks, one installed-package smoke and optional-extra absence check passed; aggregate checkpoint pending",
+  "source": {
+    "source_url": "https://github.com/iMoonLab/DeepHypergraph",
+    "commit": "b4f80211c2173b890d2779539683a3a65c4648ac",
+    "version": "0.9.7",
+    "license": "Apache-2.0",
+    "archive_sha256": "728ff55da5ac80efc8b023de650869fb96134fb8b548a3429acfa0a48c4541e4",
+    "torch_commit": "5c4886908584029761b579af026dcfb627c84070",
+    "tested_dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "torch": "2.14.1+cpu"
+    },
+    "support_wheel_sha256": {
+      "alembic-1.20.1-py3-none-any.whl": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+      "colorlog-6.12.0-py3-none-any.whl": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e",
+      "contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+      "cycler-0.12.1-py3-none-any.whl": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118",
+      "greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "975736b002ed080d124cf81a79cb7e05cb26d6b3f5c7a7b651c0fcce70353aa1",
+      "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+      "mako-1.4.3-py3-none-any.whl": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+      "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27",
+      "optuna-5.1.0-py3-none-any.whl": "aba6a73d32e4ccf58c00ea70a60bf5bcece6b34defb024474dddd0962dc070b1",
+      "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "pyparsing-3.3.3-py3-none-any.whl": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+      "python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "e2a8b2602a100a9c57ce82e9f346360f26348f4da1ec288f7c72b1b08c4e3ca0"
+    }
+  },
+  "source_file_count": 120,
+  "unchanged_original_entrypoints": [
+    "dhg.models.HNHN",
+    "dhg.models.HyperGCN",
+    "dhg.models.HGNN",
+    "dhg.Hypergraph",
+    "dhg.Graph.from_hypergraph_hypergcn"
+  ],
+  "checks": {
+    "public_API": {
+      "passed": 6,
+      "skipped": 0,
+      "report": "validation/extension/dhg/focused.xml"
+    },
+    "independent_oracles": [
+      "NumPy two-layer HNHN vertex-edge-vertex mean propagation, original nonlinearities and affine tensors",
+      "NumPy HGNN symmetric normalized incidence operator and original affine tensors",
+      "NumPy cached HyperGCN normalized weighted graph operator and original affine tensors",
+      "Direct mean cross entropy from returned train probabilities"
+    ],
+    "properties": [
+      "typed IDs and original full-model state retained",
+      "held-out labels cannot change fitted state or predictions",
+      "dynamic mediator HyperGCN replays inference from saved CPU RNG",
+      "singleton/isolated cases, declared rejected domains and early work budget",
+      "Nested attribute paths preserve the shared feature/target/split contract"
+    ],
+    "scope": "Focused small fixtures only; no broad regression or full wheel matrix",
+    "installed_package": {
+      "status": "passed",
+      "installed_public_API_smokes": 1,
+      "absent_extra_check": 1,
+      "package_wiring_files_byte_checked": [
+        "algorithms/dhg_learning.py",
+        "upstream/dhg/PROVENANCE.json",
+        "upstream/dhg/LICENSE",
+        "_catalog.json",
+        "registry.py"
+      ],
+      "wheel_sha256": "92aabccd636f3adc8bfc033a7622ab1f7f40b516a7d8ce81a34ffdafe2319b97",
+      "import_proof": {
+        "package": "/tmp/graphmine-ext7-dhg-final-installed/graphmine/__init__.py",
+        "backend": "deephypergraph-hypergraph-neural-networks",
+        "quality": "learned_estimate",
+        "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac"
+      },
+      "scope": "One installed-package public API smoke plus absence check; no full wheel matrix"
+    }
+  },
+  "limits": "Original complete two-layer CPU float32 classification models; unit distinct hyperedges. Native behavior unchanged; GPU collection entries remain research-only.",
+  "runtime": "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so",
+  "native_sources_unchanged": true,
+  "environment": "/tmp/graphmine-dhg-checkpoint-venv/bin/python"
+}

@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+dhg = ["dhg @ https://codeload.github.com/iMoonLab/DeepHypergraph/tar.gz/b4f80211c2173b890d2779539683a3a65c4648ac#sha256=728ff55da5ac80efc8b023de650869fb96134fb8b548a3429acfa0a48c4541e4", "torch==2.14.1", "numpy==2.5.5", "scipy==1.18.1", "optuna==5.1.0", "matplotlib==3.11.2"]
 reference = ["networkx @ https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c#sha256=25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9", "sympy>=1.13,<2", "numpy>=2,<3", "scipy>=1.14,<2", "cvxpy>=1.6,<2", "gudhi>=3.11,<4", "rapidfuzz>=3.14,<4", "igraph>=1,<2"]
 gpu = ["cugraph-cu12==26.10.0", "nx-cugraph-cu12==26.10.0"]
 pyg = ["torch==2.14.1", "torch-geometric @ https://codeload.github.com/pyg-team/pytorch_geometric/tar.gz/79d33965a40b7fa83616a9f598a0f8619f25d939"]

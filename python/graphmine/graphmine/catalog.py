@@ -155,6 +155,7 @@ def parameter_schemas(document):
 
 
 _PYTHON_SOURCES = {
+    "dhg": ("Apache-2.0", "https://github.com/iMoonLab/DeepHypergraph"),
     "scikit-learn": ("BSD-3-Clause", "https://github.com/scikit-learn/scikit-learn"),
     "cupy": ("MIT", "https://github.com/cupy/cupy"),
     "dgl": ("Apache-2.0", "https://github.com/dmlc/dgl"),
@@ -251,6 +252,12 @@ def python_catalog(contracts=None):
             else: limits.update(max_vertices=4000, max_edges=50000, num_eigenpairs="k<n; LOBPCG also n>=5k", zero_laplacian="unsupported by Lanczos; supported by LOBPCG", solver="lobpcg" if bid == "scipy-lobpcg" else "eigsh", iteration_cap=1000 if bid == "scipy-lobpcg" else 10000)
         if provider == "cupy":
             limits.update(dependency_extra="cupy", source_pin_status="335 unchanged upstream Python files and tested wheel binaries verified", max_vertices=4000, max_edges=50000, num_eigenpairs="k<=n for dense; k<n for sparse, LOBPCG n>=5k", verification="CPU absolute residual and orthogonality checks after original GPU solver")
+        if provider == "dhg":
+            from .algorithms.dhg_learning import MODELS
+            model_name = next(name for name, (backend_id, _) in MODELS.items() if backend_id == bid)
+            limits.update(dependency_extra="dhg", source_pin_status="120 unchanged original Python files, PyTorch revision and tested NumPy/SciPy versions verified", license_file="graphmine/upstream/dhg/LICENSE", min_vertices=2, max_vertices=2000, min_hyperedges=1, max_hyperedges=10000, max_incidences=50000, max_features=256, classes="2..32 train-represented classes", layers=2, max_hidden_channels=256, max_epochs=1000, arithmetic="CPU float32", hyperedge_weights="unit only", duplicate_hyperedges="rejected", dropout=0.5, batch_normalization=False, training="full batch SGD, fixed epochs, training-only labels/preprocessing", inference="state_dict, preprocessing, cached HyperGCN graph and CPU RNG state retained")
+            limits["parameters"].update(task={"choices":["classification"]}, model={"choices":[model_name]})
+            limits["hypergraph_transformation"] = "Original HyperGCN feature-dependent pairs or mediators; fast cache or dynamic per-layer recomputation. Hyperedges require >=2 members, >=3 with mediators." if model_name == "dhg_hypergcn" else "Original incidence propagation; singleton edges and isolates retained"
         if provider == "dgl":
             limits.update(dependency_extra="dgl", runtime_install="tools/build_dgl_dependencies.py (the extra installs prerequisites only)", source_pin_status="Pinned Python source, original example models and source-build receipt verified", max_vertices=10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["dgl_gcn", "dgl_graphsage", "dgl_gat"], layers=2, fixed_dropout="original GCN/GraphSAGE0.5; GAT0.6", sage_aggregation="gcn", gat_heads=[8,1])
@@ -269,7 +276,7 @@ def python_catalog(contracts=None):
             "id": bid, "device": "gpu" if gpu else "cpu",
             "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "dc1552a32f5489bdf6a5a721dfd952a92d47d934" if provider == "cupy" else "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac" if provider == "dhg" else "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "dc1552a32f5489bdf6a5a721dfd952a92d47d934" if provider == "cupy" else "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

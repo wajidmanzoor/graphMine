@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 122,
-  "validated_backend_count": 255,
+  "problem_count": 123,
+  "validated_backend_count": 260,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -9161,6 +9161,217 @@
         }
       ],
       "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5"
+    },
+    {
+      "id": "hypergraph-node-learning",
+      "research_problem": "hypergraph_node_learning",
+      "usage": "graphmine.run(\"hypergraph-node-learning\", hypergraph, backend=BACKEND, parameters={\"model\": MODEL})",
+      "backends": [
+        {
+          "id": "deephypergraph-hnhn-hypergraph-networks",
+          "display_name": "DHG original HNHN complete model",
+          "topic": "hypergraph_node_learning",
+          "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "dhg",
+          "license": "Apache-2.0",
+          "source": "https://github.com/iMoonLab/DeepHypergraph",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_hypergraph",
+            "typed_external_ids",
+            "unchanged_complete_upstream_model",
+            "training_only_labels",
+            "reproducible_inference_state"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model": {
+                "choices": [
+                  "dhg_hnhn"
+                ]
+              }
+            },
+            "dependency_extra": "dhg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "120 unchanged original Python files, PyTorch revision and tested NumPy/SciPy versions verified",
+            "license_file": "graphmine/upstream/dhg/LICENSE",
+            "min_vertices": 2,
+            "max_vertices": 2000,
+            "min_hyperedges": 1,
+            "max_hyperedges": 10000,
+            "max_incidences": 50000,
+            "max_features": 256,
+            "classes": "2..32 train-represented classes",
+            "layers": 2,
+            "max_hidden_channels": 256,
+            "max_epochs": 1000,
+            "arithmetic": "CPU float32",
+            "hyperedge_weights": "unit only",
+            "duplicate_hyperedges": "rejected",
+            "dropout": 0.5,
+            "batch_normalization": false,
+            "training": "full batch SGD, fixed epochs, training-only labels/preprocessing",
+            "inference": "state_dict, preprocessing, cached HyperGCN graph and CPU RNG state retained",
+            "hypergraph_transformation": "Original incidence propagation; singleton edges and isolates retained",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "extension_csv_ids": [
+            404
+          ],
+          "completion_gate": "focused_public_API_passed; aggregate_regression_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/dhg/focused.xml",
+            "docs-internal/extension/dhg_checks.json"
+          ]
+        },
+        {
+          "id": "deephypergraph-hypergcn-new-method",
+          "display_name": "DHG original HyperGCN complete model",
+          "topic": "hypergraph_node_learning",
+          "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "dhg",
+          "license": "Apache-2.0",
+          "source": "https://github.com/iMoonLab/DeepHypergraph",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_hypergraph",
+            "typed_external_ids",
+            "unchanged_complete_upstream_model",
+            "training_only_labels",
+            "reproducible_inference_state"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model": {
+                "choices": [
+                  "dhg_hypergcn"
+                ]
+              }
+            },
+            "dependency_extra": "dhg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "120 unchanged original Python files, PyTorch revision and tested NumPy/SciPy versions verified",
+            "license_file": "graphmine/upstream/dhg/LICENSE",
+            "min_vertices": 2,
+            "max_vertices": 2000,
+            "min_hyperedges": 1,
+            "max_hyperedges": 10000,
+            "max_incidences": 50000,
+            "max_features": 256,
+            "classes": "2..32 train-represented classes",
+            "layers": 2,
+            "max_hidden_channels": 256,
+            "max_epochs": 1000,
+            "arithmetic": "CPU float32",
+            "hyperedge_weights": "unit only",
+            "duplicate_hyperedges": "rejected",
+            "dropout": 0.5,
+            "batch_normalization": false,
+            "training": "full batch SGD, fixed epochs, training-only labels/preprocessing",
+            "inference": "state_dict, preprocessing, cached HyperGCN graph and CPU RNG state retained",
+            "hypergraph_transformation": "Original HyperGCN feature-dependent pairs or mediators; fast cache or dynamic per-layer recomputation. Hyperedges require >=2 members, >=3 with mediators.",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "extension_csv_ids": [
+            405
+          ],
+          "completion_gate": "focused_public_API_passed; aggregate_regression_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/dhg/focused.xml",
+            "docs-internal/extension/dhg_checks.json"
+          ]
+        },
+        {
+          "id": "deephypergraph-hypergraph-neural-networks",
+          "display_name": "DHG original HGNN complete model",
+          "topic": "hypergraph_node_learning",
+          "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "dhg",
+          "license": "Apache-2.0",
+          "source": "https://github.com/iMoonLab/DeepHypergraph",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_hypergraph",
+            "typed_external_ids",
+            "unchanged_complete_upstream_model",
+            "training_only_labels",
+            "reproducible_inference_state"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model": {
+                "choices": [
+                  "dhg_hgnn"
+                ]
+              }
+            },
+            "dependency_extra": "dhg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "120 unchanged original Python files, PyTorch revision and tested NumPy/SciPy versions verified",
+            "license_file": "graphmine/upstream/dhg/LICENSE",
+            "min_vertices": 2,
+            "max_vertices": 2000,
+            "min_hyperedges": 1,
+            "max_hyperedges": 10000,
+            "max_incidences": 50000,
+            "max_features": 256,
+            "classes": "2..32 train-represented classes",
+            "layers": 2,
+            "max_hidden_channels": 256,
+            "max_epochs": 1000,
+            "arithmetic": "CPU float32",
+            "hyperedge_weights": "unit only",
+            "duplicate_hyperedges": "rejected",
+            "dropout": 0.5,
+            "batch_normalization": false,
+            "training": "full batch SGD, fixed epochs, training-only labels/preprocessing",
+            "inference": "state_dict, preprocessing, cached HyperGCN graph and CPU RNG state retained",
+            "hypergraph_transformation": "Original incidence propagation; singleton edges and isolates retained",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "extension_csv_ids": [
+            406
+          ],
+          "completion_gate": "focused_public_API_passed; aggregate_regression_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/dhg/focused.xml",
+            "docs-internal/extension/dhg_checks.json"
+          ]
+        }
+      ]
     }
   ]
 }

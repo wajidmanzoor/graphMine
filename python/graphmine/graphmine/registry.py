@@ -96,6 +96,7 @@ def _load_unlocked():
             nx_cugraph_extension,
             pyg_learning,
             dgl_learning,
+            dhg_learning,
             sklearn_spectral,
 
             scipy_extension,

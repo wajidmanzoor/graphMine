@@ -383,7 +383,7 @@
   },
   "hypergraph_node_learning": {
     "formula": "\\hat y_v=f_\\theta(H,X)_v",
-    "notation": "H preserves hyperedge incidence; predictions follow the declared hypergraph model.",
+    "notation": "H preserves hyperedge incidence; predictions follow the declared hypergraph model. Optional DHG models dhg_hnhn/dhg_hypergcn/dhg_hgnn are original two-layer CPU float32 classifiers with unit distinct hyperedges and explicit train-only labels. HyperGCN alone applies its declared original feature-dependent pair/mediator projection. Native hgnn-linear-v1 defaults and regression remain unchanged.",
     "question": "Predict vertex labels using these multiway relationships."
   },
   "graph_condensation": {

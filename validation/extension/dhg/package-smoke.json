@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "installed_public_API_smokes": 1,
+  "absent_extra_check": 1,
+  "package_wiring_files_byte_checked": [
+    "algorithms/dhg_learning.py",
+    "upstream/dhg/PROVENANCE.json",
+    "upstream/dhg/LICENSE",
+    "_catalog.json",
+    "registry.py"
+  ],
+  "wheel_sha256": "92aabccd636f3adc8bfc033a7622ab1f7f40b516a7d8ce81a34ffdafe2319b97",
+  "import_proof": {
+    "package": "/tmp/graphmine-ext7-dhg-final-installed/graphmine/__init__.py",
+    "backend": "deephypergraph-hypergraph-neural-networks",
+    "quality": "learned_estimate",
+    "source_commit": "b4f80211c2173b890d2779539683a3a65c4648ac"
+  },
+  "scope": "One installed-package public API smoke plus absence check; no full wheel matrix"
+}

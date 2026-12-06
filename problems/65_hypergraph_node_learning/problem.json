@@ -57,7 +57,7 @@
       "name": "model",
       "type": "string",
       "required": true,
-      "description": "Declared architecture, hyperparameters, preprocessing and checkpoint."
+      "description": "Explicit architecture: native hgnn-linear-v1 remains unchanged. Optional DHG CPU models dhg_hnhn, dhg_hypergcn and dhg_hgnn run their original complete two-layer classification models."
     },
     {
       "name": "seed",
@@ -65,6 +65,13 @@
       "required": false,
       "description": "Training and inference seed.",
       "default": 0
+    },
+    {
+      "name": "model_parameters",
+      "type": "object",
+      "required": false,
+      "default": {},
+      "description": "Backend-specific training settings. Native settings remain unchanged. DHG: layers=2, hidden_channels=16, optimizer=gradient_descent, epochs=100, learning_rate=0.01, l2=0, tolerance=1e-6, standardize=true, prediction_split=all; HyperGCN also fast=true and use_mediator=false. DHG classification only, CPU float32, original dropout0.5 and no batch normalization; fixed epochs and final gradient tolerance diagnostic."
     }
   ],
   "required_outputs": [
@@ -89,13 +96,19 @@
     "objective": "Train or evaluate a declared hypergraph neural model to predict vertex labels or targets while preserving hyperedge incidence.",
     "exactness": "Statistical learning with declared split, seed and tolerance; no deterministic optimum claim.",
     "duplicate_policy": "Each external vertex ID occurs once; output multiplicities follow the declared task.",
-    "ordering": "No ordering among equally valid solutions is required."
+    "ordering": "No ordering among equally valid solutions is required.",
+    "backend_domains": {
+      "native": "Existing hgnn-linear-v1 weighted incidence means and classification/regression remain unchanged.",
+      "dhg": "Original HNHN/HGNN/HyperGCN complete models. Unit-weight, distinct hyperedge incidence sets;2..2000 vertices,1..10000 hyperedges,<=50000 incidences,<=256 features,2..32 training classes. HyperGCN requires size>=2, or>=3 with mediators; its original cached or dynamic feature-dependent projection is explicit. Other models retain singletons. Isolated vertices follow each original model convention."
+    }
   },
   "validation_rules": [
     "Retain hyperedges and incidence IDs; any clique or mediator expansion must be declared as a model transformation.",
     "Only training labels influence fitting; validation selects hyperparameters and test labels are held out.",
     "Verify prediction dimensions, finite outputs and classification probability normalization.",
-    "Reproduce inference on a small hypergraph using the same parameters; do not require trained models to have identical accuracy."
+    "Reproduce inference on a small hypergraph using the same parameters; do not require trained models to have identical accuracy.",
+    "DHG model state records every original tensor, train-only preprocessing, typed vertex order, original incidence, CPU RNG state for inference and the cached graph when using fast HyperGCN.",
+    "DHG full-batch SGD uses only train labels; held-out labels affect metrics only. A numerical gradient tolerance is diagnostic after the requested fixed epoch count."
   ],
   "edge_cases": [
     "Singleton hyperedges and isolated vertices are legal with a declared model convention.",
@@ -120,5 +133,5 @@
     "hypergraph neural network",
     "learn hypergraph labels"
   ],
-  "research_only": true
+  "research_only": false
 }
