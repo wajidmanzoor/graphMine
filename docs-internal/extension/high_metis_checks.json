@@ -1,0 +1,346 @@
+{
+  "scope": "CSV 135: native approximate METIS balanced partitioning",
+  "implementation_commit": "485a73369209c780e14a00ec5114731e878af43b",
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "metis": {
+      "upstream": "https://github.com/KarypisLab/METIS",
+      "commit": "f86e4e1cd6f891a22676845f6f38a278b028919c",
+      "source_form": "unchanged pinned public git submodule",
+      "license": "Apache-2.0",
+      "license_path": "upstream/LICENSE",
+      "license_sha256": "64ab947d7b289ad76e935adff51b31e4ac160df7dfad24480dbaa452e39bbe79",
+      "patches": [],
+      "validation": "Pending focused and shared checkpoint acceptance."
+    },
+    "gklib": {
+      "upstream": "https://github.com/KarypisLab/GKlib",
+      "commit": "a4aeab508ee27ae102ce9b5fcc268615d07eb400",
+      "source_form": "unchanged pinned public git submodule",
+      "license": "Apache-2.0",
+      "license_path": "upstream/LICENSE.txt",
+      "license_sha256": "b276d6ed5ce46439ab1f9708d24726763c1c245049579ba7aef96f0b8f952444",
+      "patches": [],
+      "validation": "Pending focused and shared checkpoint acceptance."
+    }
+  },
+  "checks": {
+    "enabled_completion": {
+      "tests": 299,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cuda_off_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused_python": {
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 34
+    },
+    "oracles": {
+      "suites_per_build": 42,
+      "requests_per_build": 129076,
+      "builds": [
+        "enabled",
+        "CUDA-off"
+      ]
+    },
+    "ctest": {
+      "enabled_passed": 53,
+      "cuda_off_passed": 59,
+      "disabled_gpu_tests": 17
+    },
+    "installed_consumer": {
+      "scope": "Installed C and C++17 targets, native metis profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-metis-install/libexec/graphmine/graphmine-worker-metis": "3db9cdf977d398f7644d97cb95352b8d4163787e36b2ccc546ff95eafdacdbf2",
+        "/tmp/graphmine-ext3-metis-install/lib/libgraphmine_runtime.so.2.0.0": "e2fcf3aea407c912c3d1428da07776f432ec5437752b5fda742ef161362332cc"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "ec0338e59be4c86373bd456f4f2f087bd58c5074b410a0bdcafab6ddc5c583b3",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "63a60275a33744993c3b5bf94cdeb7216693b104a6908ec074a95de255847b63",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-metis/validation/extension/high-metis/installed/c-execve.log",
+          "execve_sha256": "67179c5d022f528f8b2ff278b64684ad65cdd5b871b13a41c6306f6d06f33dd8",
+          "results_sha256": "24097262fe72c0fc725e0c4409873a8d517ae9c1a549cf5ebaf7bbd78c4b13fe"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "1411c313cf269f594ff61d5f8fb865a5a632367c15b057a46422b370323a4a74",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-metis/validation/extension/high-metis/installed/cpp-execve.log",
+          "execve_sha256": "6c0cae7c8d42de5fb167bf76c1cf21153581e9f8141de3d34e213c4535b7b774",
+          "results_sha256": "caadec6a9ded893a578b1e9d4db1f1cf893a477ab951bddb5273f50029e66beb"
+        }
+      ]
+    },
+    "disabled_stub": {
+      "passed": 1,
+      "code": "backend_unavailable",
+      "build": "/tmp/graphmine-ext3-metis-off/runtime"
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "verification_issues": []
+    },
+    "family_catalog_site_contracts": "passed"
+  },
+  "native_workers": {
+    "binaries": {
+      "/tmp/graphmine-ext3-metis/graphmine-worker-metis": "3db9cdf977d398f7644d97cb95352b8d4163787e36b2ccc546ff95eafdacdbf2"
+    },
+    "dependencies": {
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+    }
+  },
+  "timings": [
+    {
+      "check": "audit",
+      "started_utc": "2026-12-06T01:05:01.376172+00:00",
+      "wall_seconds": 0.771,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-metis",
+        "--output",
+        "validation/extension/high-metis/audit.json"
+      ],
+      "log": "/tmp/graphmine-metis-audit.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-completion",
+      "started_utc": "2026-12-06T01:03:45.139342+00:00",
+      "wall_seconds": 7.04,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "library/tests/test_native_metis_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-metis/validation/extension/high-metis/enabled-completion.xml"
+      ],
+      "log": "/tmp/graphmine-metis-enabled-completion.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-ctest",
+      "started_utc": "2026-12-06T01:03:45.139396+00:00",
+      "wall_seconds": 3.838,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-metis",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-metis-enabled-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-oracles",
+      "started_utc": "2026-12-06T01:03:45.139551+00:00",
+      "wall_seconds": 16.272,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-metis'),\"cpu\",0,Path(\"validation/extension/high-metis/enabled-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-metis-enabled-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "installed",
+      "started_utc": "2026-12-06T01:04:47.890691+00:00",
+      "wall_seconds": 0.396,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/validate_networkit_install.py",
+        "--dependency",
+        "metis",
+        "--prefix",
+        "/tmp/graphmine-ext3-metis-install",
+        "--output",
+        "validation/extension/high-metis/installed"
+      ],
+      "log": "/tmp/graphmine-metis-installed.log",
+      "reused": false
+    },
+    {
+      "check": "off-completion",
+      "started_utc": "2026-12-06T01:03:45.139975+00:00",
+      "wall_seconds": 6.25,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-metis/validation/extension/high-metis/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-metis-off-completion.log",
+      "reused": false
+    },
+    {
+      "check": "off-ctest",
+      "started_utc": "2026-12-06T01:03:51.414692+00:00",
+      "wall_seconds": 3.84,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-metis-off",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-metis-off-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "off-oracles",
+      "started_utc": "2026-12-06T01:03:49.004108+00:00",
+      "wall_seconds": 16.531,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-metis-off/runtime'),\"cpu\",0,Path(\"validation/extension/high-metis/off-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-metis-off-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T01:04:48.374358+00:00",
+      "wall_seconds": 0.796,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/high-metis/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-metis-python-focused.log",
+      "reused": false
+    }
+  ],
+  "dependency_reuse": "Verified METIS/GKlib static cache reused on subsequent builds; no dependency rebuild. Initial build time was not measured. No full Python/agent rerun in this batch.",
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "performance_and_model_training": "Phase 6 only"
+  },
+  "limits": [
+    "Approximate edge_cut only; exact/default requests are rejected for explicit METIS.",
+    "Positive integral vertex and edge weights, counts and per-kind totals <= 2^29-1; idx_t and real_t are 64 bits.",
+    "All nonempty parts, exact lower/upper balance bounds and objective are independently checked. Upstream failure or inadmissible output never certifies infeasibility.",
+    "METIS can return an empty part under a permissive upper bound; such output is rejected."
+  ],
+  "development_corrections": [
+    "Corrected fixture vertex-weight rows and explicit parallel/loop metadata to match the existing canonical contract.",
+    "Kept backend limits in the unified capability metadata to preserve shared/native catalog consistency.",
+    "Created oracle output directories before calling the lower-level runner."
+  ],
+  "evidence_artifacts": {
+    "validation/extension/high-metis/audit.json": "c2f40e15d2ce38fbcb532f70204d753e7538d5058a3c7220c8267e5d7e5ad428",
+    "validation/extension/high-metis/development-final.xml": "2eac0b1bcdc7592db274fb50de58fd1febe67ff6997eb8e4e86a603f08d2f831",
+    "validation/extension/high-metis/development-final.xml.native.metadata.json": "5193a76f28b3aec6bd2408f3ce1fed9866d37450bde476e952d914c035628970",
+    "validation/extension/high-metis/development-fixed.xml": "6211132ce036df6f48336c73a30ec49e2c5f252ebedab96fe853c66c6bc90b16",
+    "validation/extension/high-metis/development-fixed.xml.native.metadata.json": "0334c8a6322c6e3a7c6162939658c9f2f7647c080beceac921a63fbe32044c3a",
+    "validation/extension/high-metis/development.xml": "d4c1c67bcc38ed2c7b34ef890474f6a6b8e710242bc6960a505237dee1d38b44",
+    "validation/extension/high-metis/development.xml.native.metadata.json": "5b706cee345a3935aeafbcc4d07762255de6cb995f70c218d3d766045ce5b085",
+    "validation/extension/high-metis/enabled-completion.xml": "4ae476ef6e631c71537b5d61aa581a3fb4d168b05da06a12c4de832a2ef82896",
+    "validation/extension/high-metis/enabled-completion.xml.native.metadata.json": "bf9580a549ba57b746e5242a85b69b44723251fb4e4d10b93a8f1419d57967ad",
+    "validation/extension/high-metis/enabled-oracles/centrality-cpu.json": "427b0aab0a1ea75ec07bc4b55ed4b0ec185c4578f23e7004dc7e2c0e1ce14e20",
+    "validation/extension/high-metis/enabled-oracles/centrality-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/cpu.json": "876f3574a0721c1deda1e022ccc11389317d605f9c390ebc4e1d9f14da0a76ab",
+    "validation/extension/high-metis/enabled-oracles/cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/flow-cpu.json": "c38f451d9cfbab9b5ef70a94b82f9a6a6c2a9b526c1d4d14d1485f21cfbdda12",
+    "validation/extension/high-metis/enabled-oracles/flow-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/matching-cpu.json": "0897d19a83d5300d6ea1e749acd6382e4d72ad1d51ed10f52d0af638514cfd8f",
+    "validation/extension/high-metis/enabled-oracles/matching-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/mining-cpu.json": "15bdc5ccb2fef1480e828940bdbf1ac31ab80dc347ef728a4a1586a42d454fef",
+    "validation/extension/high-metis/enabled-oracles/mining-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/reference-cpu.json": "26d867cb4838f23f445547adb373741aecb4e0715e3373043b6b43ca6e8937f5",
+    "validation/extension/high-metis/enabled-oracles/reference-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/selection-cpu.json": "11236d51fc43f93b7f80d3e0095d9b3b81b0cb21ec17a914d8b6168d5b914612",
+    "validation/extension/high-metis/enabled-oracles/selection-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/enabled-oracles/structure-cpu.json": "8b75617266359ecbf1eeed01ad65615dc31f6d37a8fe42a64925e455d70e65b5",
+    "validation/extension/high-metis/enabled-oracles/structure-cpu.json.metadata.json": "d21ca5549b1fbadf44383a364711ed5c76296e2097fca6dbb12829c5cafb15cc",
+    "validation/extension/high-metis/installed/c-results.json": "24097262fe72c0fc725e0c4409873a8d517ae9c1a549cf5ebaf7bbd78c4b13fe",
+    "validation/extension/high-metis/installed/cpp-results.json": "caadec6a9ded893a578b1e9d4db1f1cf893a477ab951bddb5273f50029e66beb",
+    "validation/extension/high-metis/installed/summary.json": "de5d5e476002bbf0784524710b403e1611aeee79931dbaed5697444036f956ce",
+    "validation/extension/high-metis/off-completion.xml": "d2d840c68f0b33b187576ede4b454308eabfadbef847fd5fdc5c5a50be277fe9",
+    "validation/extension/high-metis/off-completion.xml.native.metadata.json": "cb89ba4084266e9e45b9b8fd05cdb8852b9ebc0bbf9e560459efebd95054c36d",
+    "validation/extension/high-metis/off-oracles/centrality-cpu.json": "bd29dbb13db619ecf31752eea1eb868d65d6102249349321faded67817d22adc",
+    "validation/extension/high-metis/off-oracles/centrality-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/cpu.json": "d2602bcc40a1bb8790d174759a854198b68b771a21dfb73e0b6ee220bb41d90c",
+    "validation/extension/high-metis/off-oracles/cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/flow-cpu.json": "7dba9098962814fe4a2f7a79951a6c232728442727e7ec004bdb03f158a9c673",
+    "validation/extension/high-metis/off-oracles/flow-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/matching-cpu.json": "93afc1da8bc0eac471db25cfd439737afc75f7b2ae7896bf6ad3e9a8640aaa6c",
+    "validation/extension/high-metis/off-oracles/matching-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/mining-cpu.json": "1433a9fd280d5909d146280deb757c89f5294da1caa8ce4d3cbd058f009e83b1",
+    "validation/extension/high-metis/off-oracles/mining-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/reference-cpu.json": "d6580d59dfd74c48a76dac26ffbaae4a0e700cac1021ac47877eb286c4b155c0",
+    "validation/extension/high-metis/off-oracles/reference-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/selection-cpu.json": "2e867eedc3c87d146f2f8f8419dd975fe669acdda5b47629ca55b695555589af",
+    "validation/extension/high-metis/off-oracles/selection-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/off-oracles/structure-cpu.json": "0f12601ab7d34ff5b1b71e63b10e9593007fef296508f8af3e7f85d352769631",
+    "validation/extension/high-metis/off-oracles/structure-cpu.json.metadata.json": "31c1601575b25b1090d49df6b54d427f2d62b327eff14b3b646b9181aafb2498",
+    "validation/extension/high-metis/python-focused.xml": "ca54ae71bd839c632432073f1fc35a20c6d109765b1a17883c05ad33a5fb929b",
+    "validation/extension/high-metis/python-focused.xml.metadata.json": "c13772af4ce0875277b2f00e6f04e698ced08ffdbdfb8235a3d12a42dcbb772f",
+    "validation/extension/high-metis/stubs.json": "9411d8295566ed5f7f387ba932fd7bd43e7170220831a3350c813972a74096f4",
+    "validation/extension/high-metis/timings/audit.json": "4e8ffce1cb7f9f5a7ac48c00816ed2e086badccc3ec2f0a524b6f36e7b059c62",
+    "validation/extension/high-metis/timings/enabled-completion.json": "aeb56ff32821ebddf80b732c90e167892045542f8b3a19d79dd8e9d4a1127eaa",
+    "validation/extension/high-metis/timings/enabled-ctest.json": "f246b7865c0c68312fb5c7a280d9ec98dd6985fe376ac6ca887447b823ad9828",
+    "validation/extension/high-metis/timings/enabled-oracles.json": "82d7334be81dfe92fe341f5d1f14c77dacd774841a581c73e734e86d73a5948d",
+    "validation/extension/high-metis/timings/installed.json": "4c9e8ae3111823bcb084ce77aab5832a32526e083f279cc4dc2e3e4db163cbaf",
+    "validation/extension/high-metis/timings/off-completion.json": "b795275bc9c6ad20887d9312a65662e8437f5cb53b9fcb653c5bd1136d941d48",
+    "validation/extension/high-metis/timings/off-ctest.json": "d551a62f9aa237089f857ed51ec0ed50aff9adff532c36d4fdcde0becc0a9fb1",
+    "validation/extension/high-metis/timings/off-oracles.json": "882c6ff96f5144bed8042b6692dba8825e8af5c77f0a0693cee2a97e8182d7c0",
+    "validation/extension/high-metis/timings/python-focused.json": "4bebe89cc1bc10ac47feafba0d21363337c4d81ed86a4b9af6096cfa793b49e3"
+  }
+}

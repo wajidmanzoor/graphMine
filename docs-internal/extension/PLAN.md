@@ -653,3 +653,11 @@ The pinned Charikar, BKV12 and Greedy++ entry points return scalar density only.
 The required vertex-set witness is absent, so CSV 112 is deferred under the
 unchanged-upstream rule. Other GBBS rows remain planned. See
 [the source review](high_gbbs_review.json). No runtime checks were needed or claimed.
+
+## High-priority METIS completion checkpoint
+
+CSV 135 now has a pinned optional native adapter and passed focused public-API,
+installed-consumer, worker containment, oracle, catalog and CUDA-off checks.
+It remains pending the shared broad regression checkpoint. METIS and GKlib
+static packages are reused with source/compiler/recipe/installed-file checks.
+[Measured results and limits](high_metis_checks.json).

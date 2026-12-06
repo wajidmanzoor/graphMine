@@ -60,5 +60,5 @@ invocation.
 ## Extension METIS (CSV 135)
 
 Optional isolated native `METIS_PartGraphKway` adapter implemented at pinned
-METIS/GKlib revisions. Focused public API, installed-consumer, OFF-build and
-shared regression acceptance are pending. See `docs-internal/extension/STATUS.md`.
+METIS/GKlib revisions. Focused public API, installed-consumer, OFF-build, evidence and oracle
+checks passed; shared broad regression acceptance remains pending. See `docs-internal/extension/STATUS.md`.
