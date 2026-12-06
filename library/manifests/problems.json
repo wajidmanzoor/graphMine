@@ -376,6 +376,11 @@
       "id": "maximal_k_plex_counting",
       "title": "Maximal k-plex counting",
       "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter."
+    },
+    {
+      "id": "graph_isomorphism_canonical_labeling",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs."
     }
   ]
 }

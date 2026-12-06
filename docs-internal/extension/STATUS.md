@@ -564,3 +564,18 @@ runtime, algorithm or source-bound validation input. All three jobs in final
 [CI run 47529561409](https://github.com/wajidmanzoor/graphMine/actions/runs/47529561409)
 passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
+
+
+## High nauty focused acceptance
+
+CSV 246 uses unchanged nauty 2.9.3 `densenauty` in an isolated native CPU worker.
+It shares the new isomorphism problem and tree default with the NetworkX batch;
+explicit general-isomorphism and canonical-labeling modes preserve direction,
+optional vertex types, typed mappings and canonical graph workflow chaining.
+The official archive and Apache-2.0 notices are retained with an immutable hash.
+
+38 focused cases (including all directed and undirected three-vertex graphs),
+308 native completion tests,42 oracle suites,53 enabled and59 CUDA-off CTests,
+two installed C/C++ comparisons,four traced worker launches,and75 focused Python
+checks passed. [The batch report](high_nauty_checks.json) records limits and hashes.
+CSV246 remains fixtures-passed pending the shared broad Python/agent checkpoint.

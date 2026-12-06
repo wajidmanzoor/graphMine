@@ -681,6 +681,13 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "graph-isomorphism-canonical-labeling": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

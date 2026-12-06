@@ -196,3 +196,20 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 `GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
+
+### nauty 2.9.3 (CSV 246)
+
+Optional isolated native CPU worker calls unchanged `densenauty` from the
+official https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz archive, SHA-256
+`9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b`.
+The full official archive is retained with its Apache-2.0 COPYRIGHT and license.
+`GRAPHMINE_WITH_NAUTY` builds upstream configure/make without algorithm edits;
+compiler configuration, generated header and installed artifacts are recorded
+in the verified reusable cache.
+
+The shared graph-isomorphism-canonical-labeling contract keeps `mode=tree`
+and adds explicit canonical_labeling and isomorphism modes. General modes
+preserve direction and optional vertex type colors; loops are dropped, parallel
+edges collapse, and weights/edge labels are ignored. Canonical forms use the
+`nauty-2.9.3-dense-v1` namespace. Each dense matrix is limited to 128 MiB, with
+two matrices plus upstream workspace. Outer deadlines cancel the worker group.

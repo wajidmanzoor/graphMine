@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 34,
-  "validated_backend_count": 57,
+  "problem_count": 35,
+  "validated_backend_count": 58,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1260,6 +1260,39 @@
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
           ]
+        }
+      ]
+    },
+    {
+      "id": "graph-isomorphism-canonical-labeling",
+      "research_problem": "graph_isomorphism_canonical_labeling",
+      "backends": [
+        {
+          "id": "nauty",
+          "display_name": "nauty 2.9.3",
+          "topic": "graph_isomorphism_canonical_labeling",
+          "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C",
+          "library": "nauty & Traces",
+          "license": "Apache-2.0",
+          "source": "https://pallini.di.uniroma1.it",
+          "quality": "exact",
+          "capabilities": [
+            "canonical_graph",
+            "isomorphism_mapping"
+          ],
+          "limits": {
+            "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+            "labels": "unlabeled or exact vertex type colors",
+            "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+            "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+            "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+            "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+            "upstream_entrypoint": "densenauty; unchanged upstream algorithms"
+          }
         }
       ]
     }

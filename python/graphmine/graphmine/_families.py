@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "bae87adc200cf6b813b2ece8f8149caf744f2dfed636466c06ec1925f517d2bf"
+SOURCE_SHA256 = "1ef3d6a0f5f65202031821e3784be626edfddfa3c6a59c225575bb0e6561f810"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -100,7 +100,8 @@ FAMILIES = [{'id': 'records',
                'link-prediction',
                'graph-edit-distance',
                'maximum-common-subgraph',
-               'network-alignment']},
+               'network-alignment',
+               'graph-isomorphism-canonical-labeling']},
  {'id': 'motifs',
   'title': 'Counting motifs',
   'description': 'How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? '
@@ -592,7 +593,21 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'unweighted or sum nonnegative weighted parallel edges. '
                                                      'Weighted conservation is the minimum of paired '
                                                      'normalized edge weights.',
-                                      'topic': 'network_alignment'}},
+                                      'topic': 'network_alignment'},
+                'graph-isomorphism-canonical-labeling': {'title': 'Compare graphs and compute canonical '
+                                                                  'labels',
+                                                         'description': 'Exact tree or rooted-tree '
+                                                                        'comparison and explicit general '
+                                                                        'isomorphism or canonical_labeling '
+                                                                        'through pinned nauty. Default tree '
+                                                                        'mode requires nonempty undirected '
+                                                                        'trees. Drop loops, collapse '
+                                                                        'parallel edges, ignore weights and '
+                                                                        'edge labels; optionally preserve '
+                                                                        'vertex type labels. Canonical IDs '
+                                                                        'use a backend/version namespace; '
+                                                                        'mappings retain typed IDs.',
+                                                         'topic': 'graph_isomorphism_canonical_labeling'}},
  'motifs': {'triangle-counting': {'title': 'Count or list triangles',
                                   'description': 'Count three-vertex cliques of an undirected graph. Discard '
                                                  'loops and collapse duplicate edges; weights are ignored. '
@@ -1255,4 +1270,13 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                             'dropped, parallel edges collapsed and weights ignored. Count '
                                             'only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search '
                                             'includes exact CPU fallback. A maximal-set antichain bound must '
-                                            'fit the upstream 64-bit counter.'}}
+                                            'fit the upstream 64-bit counter.'},
+ 'graph_isomorphism_canonical_labeling': {'title': 'Compare graphs and compute canonical labels',
+                                          'description': 'Exact tree or rooted-tree comparison and explicit '
+                                                         'general isomorphism or canonical_labeling through '
+                                                         'pinned nauty. Default tree mode preserves '
+                                                         'AHU-compatible behavior. Drop loops, collapse '
+                                                         'parallel edges, ignore weights and edge labels; '
+                                                         'optionally preserve vertex type labels. Canonical '
+                                                         'IDs use a backend/version namespace; mappings '
+                                                         'preserve original typed IDs.'}}

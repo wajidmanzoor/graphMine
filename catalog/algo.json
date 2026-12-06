@@ -5206,6 +5206,33 @@
       }
     }
   },
+  "graph-isomorphism-canonical-labeling": {
+    "nauty": {
+      "title": "Compare graphs and compute canonical labels — nauty",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "backend_id": "nauty",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C",
+      "library": "nauty & Traces",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://pallini.di.uniroma1.it",
+      "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+        "labels": "unlabeled or exact vertex type colors",
+        "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+        "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+        "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+        "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+        "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
+        "license_file": "library/third_party/nauty/COPYRIGHT"
+      }
+    }
+  },
   "dynamic-triangle-counting": {
     "cpp": {
       "title": "Update triangle counts after an edge batch — cpp",

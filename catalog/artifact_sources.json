@@ -3561,6 +3561,16 @@
       "license": "Apache-2.0",
       "backend_id": "metis",
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
+    },
+    {
+      "topic_id": "graph_isomorphism_canonical_labeling",
+      "paper_id": "nauty_2_9_3",
+      "title": "Nauty dense canonical labeling",
+      "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+      "code_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+      "license_file": "library/third_party/nauty/COPYRIGHT",
+      "license_note": "Apache-2.0; full COPYRIGHT and LICENSE-2.0.txt retained",
+      "research_collection_only": false
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

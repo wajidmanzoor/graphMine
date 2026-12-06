@@ -1,0 +1,15 @@
+{
+  "upstream": "https://pallini.di.uniroma1.it",
+  "version": "2.9.3",
+  "archive_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+  "archive_sha256": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+  "source_form": "unchanged official release archive",
+  "license": "Apache-2.0",
+  "license_paths": [
+    "COPYRIGHT",
+    "LICENSE-2.0.txt"
+  ],
+  "entrypoint": "densenauty",
+  "patches": [],
+  "build": "Upstream configure and make nauty.a; generated platform header retained in verified dependency cache."
+}

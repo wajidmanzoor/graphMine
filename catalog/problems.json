@@ -276,6 +276,11 @@
       "title": "Align two graphs while conserving edges and supplied similarities",
       "description": "Exact bounded global injective assignment covering every vertex of the smaller graph. Maximize topology_weight times conserved edge value plus pair priors. Direction must match. Drop loops and collapse unweighted or sum nonnegative weighted parallel edges. Weighted conservation is the minimum of paired normalized edge weights.",
       "topic": "network_alignment"
+    },
+    "graph-isomorphism-canonical-labeling": {
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "topic": "graph_isomorphism_canonical_labeling"
     }
   },
   "motifs": {

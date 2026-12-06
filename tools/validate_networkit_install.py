@@ -92,8 +92,11 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
+    if dependency == "nauty":
+        cases = [("graph-isomorphism-canonical-labeling", {"mode": "isomorphism", "other_graph": graph})]
+        pin = "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": "nauty" if dependency == "nauty" else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -126,7 +129,11 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "balanced-partitioning":
+            if problem == "graph-isomorphism-canonical-labeling":
+                assert row["result"]["isomorphic"] and len(row["result"]["mapping"]) == 3
+                assert {r["source"] for r in row["result"]["mapping"]} == set(ids)
+                assert {r["target"] for r in row["result"]["mapping"]} == set(ids)
+            elif problem == "balanced-partitioning":
                 groups = row["ports"]["groups"]["value"]
                 assert len(groups) == 2 and set(v for g in groups for v in g["vertices"]) == set(ids)
                 assert row["result"]["edge_cut"] == 2 and row["result"]["balanced"]
@@ -149,7 +156,7 @@ int main(void) {
                 values = {r["vertex"]: r["score"] for r in row["ports"]["scores"]["value"]}
                 assert set(values) == set(ids) and all(abs(v - expected) < 1e-10 for v in values.values())
         trace_text = trace.read_text()
-        assert trace_text.count("libexec/graphmine/graphmine-worker-" + dependency) == len(requests)
+        assert trace_text.count("libexec/graphmine/graphmine-worker-" + dependency) == len(requests) * (2 if dependency == "nauty" else 1)
         assert "python" not in trace_text
         result_file = output / f"{language}-results.json"
         result_file.write_text(json.dumps(rows, indent=2) + "\n")
@@ -162,6 +169,8 @@ int main(void) {
         notices = ["cugraph-gthinker/LICENSE"]
     if dependency == "metis":
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
+    if dependency == "nauty":
+        notices = ["nauty/COPYRIGHT", "nauty/LICENSE-2.0.txt"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -176,6 +185,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "nauty"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

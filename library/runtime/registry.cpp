@@ -125,6 +125,10 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object nauty_backend{{"id","nauty"},{"device","cpu"},{"compiled",nauty_compiled()},
+        {"runtime","native"},{"language","C"},{"library","nauty & Traces"},{"quality","exact"},
+        {"license","Apache-2.0"},{"source","https://pallini.di.uniroma1.it"},
+        {"source_commit","9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"}};
     const json::object metis_backend{{"id", "metis"}, {"device", "cpu"}, {"compiled", metis_compiled()},
         {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
         {"quality", "approximate"}, {"license", "Apache-2.0"},
@@ -1264,6 +1268,17 @@ const std::vector<Problem>& definitions() {
                {"k", parameter("integer", nullptr, false, true)}},
               {{"vertices", port("vertex_set")}}, original_mining_backends("maximum-clique")),
          minimum_vertex_cover}};
+    result.push_back({card("graph-isomorphism-canonical-labeling","graph_isomorphism_canonical_labeling",
+        "Compare graphs and compute canonical labels",
+        "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. "
+        "Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; "
+        "optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+        {{"mode",choice("tree",{"tree","rooted_tree","canonical_labeling","isomorphism"})},
+         {"other_graph",parameter("object",nullptr,false,true)},
+         {"root",parameter("vertex_id",nullptr,false,true)}, {"other_root",parameter("vertex_id",nullptr,false,true)},
+         {"label_semantics",choice("unlabeled",{"unlabeled","vertex_type"})}},
+        {{"isomorphic",port("scalar")},{"mapping",port("cross_graph_mapping")},
+         {"canonical_graph",port("graph")},{"canonical_mapping",port("cross_graph_mapping")}}, {nauty_backend},false),nauty_similarity});
     result.push_back({card("dynamic-triangle-counting", "triangle_counting_listing",
                           "Update triangle counts after an edge batch",
                           "Exact deletion-before-insertion batch on an undirected simple graph. "
