@@ -5483,7 +5483,7 @@
         {
           "checks": [
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_small.log",
               "expected": 0.6041666666666667,
               "name": "small final modularity",
@@ -5491,7 +5491,7 @@
               "passed": true
             },
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_medium.log",
               "expected": 0.7123425030604968,
               "name": "medium final modularity",
@@ -6111,7 +6111,7 @@
               "name": "medium GPU betweenness values",
               "observed": {
                 "max_absolute_error": 0.018807592012308305,
-                "max_relative_error_nonzero": 0.000003990971107375532
+                "max_relative_error_nonzero": 3.990971107375532e-06
               },
               "passed": true
             },
@@ -6139,7 +6139,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-07",
               "name": "small pagerankStaticCuda L1 error",
-              "observed": 1.3013443656006984e-9,
+              "observed": 1.3013443656006984e-09,
               "passed": true
             },
             {
@@ -6160,7 +6160,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-05",
               "name": "small pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 0.0000021702979981219617,
+              "observed": 2.1702979981219617e-06,
               "passed": true
             },
             {
@@ -6181,35 +6181,35 @@
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankStaticCuda L1 error",
-              "observed": 4.046266781918342e-9,
+              "observed": 4.046266781918342e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankNaiveDynamicCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicFrontierCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-05",
               "name": "medium pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 6.349382170238276e-7,
+              "observed": 6.349382170238276e-07,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicTraversalCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
@@ -6880,7 +6880,7 @@
             "name": "convergence_tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "value > 0",
             "description": "L1 residual threshold for declaring convergence in exact_or_converged mode."
           },
@@ -12901,7 +12901,7 @@
             "type": "number",
             "required": false,
             "description": "Positive solver convergence tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           }
         ],
         "required_outputs": [
@@ -13428,7 +13428,7 @@
             "type": "number",
             "required": false,
             "description": "Positive residual and orthogonality tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           },
           {
             "name": "max_iterations",
@@ -13851,7 +13851,7 @@
           },
           "normalization": [
             "Preserve external vertex identities and isolated vertices.",
-            "Reject self-loops and collapse parallel edges only under the declared aggregation rule."
+            "Drop self-loops, collapse parallel edges and ignore edge weights."
           ]
         },
         "problem_inputs": [
@@ -13860,7 +13860,7 @@
             "type": "enum",
             "required": false,
             "description": "Exact optimization or an explicitly heuristic feasible solution.",
-            "default": "heuristic",
+            "default": "exact",
             "allowed_values": [
               "exact",
               "heuristic"
@@ -13870,37 +13870,32 @@
             "name": "time_limit_seconds",
             "type": "number",
             "required": false,
-            "description": "Positive runtime budget; expiry must report incomplete optimization.",
+            "description": "Positive KaMIS search budget; the outer job deadline separately cancels the complete worker. Available only in heuristic mode.",
             "default": 60
           },
           {
             "name": "seed",
             "type": "integer",
             "required": false,
-            "description": "Random seed for heuristic methods.",
+            "description": "Nonnegative seed up to INT32_MAX for KaMIS heuristic mode.",
             "default": 0
           }
         ],
         "required_outputs": [
           {
-            "name": "independent_set",
+            "name": "vertices",
             "type": "array<vertex_id>",
-            "description": "Distinct pairwise nonadjacent vertices."
+            "description": "Distinct pairwise nonadjacent vertices, also returned in the vertex_set port."
           },
           {
-            "name": "cardinality",
+            "name": "size",
             "type": "integer",
-            "description": "Size of the returned set."
+            "description": "Size of the returned independent set."
           },
           {
-            "name": "optimality_proven",
+            "name": "maximum_certified",
             "type": "boolean",
-            "description": "True only if a valid exact proof or exhausted search establishes optimality."
-          },
-          {
-            "name": "termination_reason",
-            "type": "string",
-            "description": "Convergence, exhausted search, timeout, or other explicit reason."
+            "description": "True only for the exact backend; KaMIS heuristic output always returns false."
           }
         ],
         "optional_outputs": [],
@@ -13914,7 +13909,7 @@
           "Check every returned ID and every edge for independent-set feasibility.",
           "On small graphs compare cardinality with exhaustive search.",
           "A maximal independent set is not necessarily maximum; local maximality does not prove optimality.",
-          "Heuristic and learned methods must set optimality_proven=false absent a separate proof."
+          "Heuristic and learned methods must set maximum_certified=false absent a separate proof."
         ],
         "edge_cases": [
           "The empty graph has the empty optimum.",
@@ -13940,7 +13935,7 @@
           "largest independent set",
           "optimize independent set"
         ],
-        "research_only": true
+        "research_only": false
       }
     },
     {
@@ -14544,7 +14539,7 @@
             "name": "tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "finite and >0",
             "description": "Accepted sum of L1 residuals of the normalized hub and authority equations, with a 1e-12 numerical floor."
           },
@@ -17636,7 +17631,7 @@
             "note": "Final modularity matched the independently computed planted-partition modularity (within printed precision).",
             "checks": [
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_small.log",
                 "expected": 0.6041666666666667,
                 "name": "small final modularity",
@@ -17644,7 +17639,7 @@
                 "passed": true
               },
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_medium.log",
                 "expected": 0.7123425030604968,
                 "name": "medium final modularity",
@@ -18448,7 +18443,7 @@
                 "name": "medium GPU betweenness values",
                 "observed": {
                   "max_absolute_error": 0.018807592012308305,
-                  "max_relative_error_nonzero": 0.000003990971107375532
+                  "max_relative_error_nonzero": 3.990971107375532e-06
                 },
                 "passed": true
               },

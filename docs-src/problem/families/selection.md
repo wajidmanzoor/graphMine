@@ -308,3 +308,11 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Vertex coloring — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+
+### KaMIS independent-set heuristic
+
+`maximum-independent-set` keeps exact mode by default. Explicit
+`backend=kamis, mode=heuristic` calls upstream ReduMIS reductions and evolutionary
+search, with optional `time_limit_seconds` and `seed`. The returned vertex set
+is checked for feasibility, and `maximum_certified` is always false. The search
+time parameter is upstream's budget; the job deadline enforces process cancellation.

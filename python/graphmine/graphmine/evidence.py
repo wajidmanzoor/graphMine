@@ -26,7 +26,7 @@ def sha(path):
 def _worker_name(backend):
     if backend.startswith("networkit"):
         return "networkit"
-    if backend in {"lagraph", "metis"}:
+    if backend in {"lagraph", "metis", "kamis"}:
         return backend
     if backend in {"cuplex", "fastqc"}:
         return "cugraph-gthinker"
@@ -44,7 +44,7 @@ def native_worker_inventory(library, catalog, hash_file=None):
                   [directory / "../libexec/graphmine", directory])
     binaries, dependencies = {}, {}
     for name in sorted(enabled):
-        display = {"networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "cugraph-gthinker": "Private cuGraph fork"}[name]
+        display = {"networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "kamis": "KaMIS", "cugraph-gthinker": "Private cuGraph fork"}[name]
         worker = next((p / ("graphmine-worker-" + name) for p in candidates
                        if (p / ("graphmine-worker-" + name)).is_file()), None)
         if worker is None:

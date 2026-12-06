@@ -345,7 +345,7 @@
     },
     "maximum-independent-set": {
       "title": "Find the largest non-conflicting group",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "topic": "maximum_independent_set"
     },
     "minimum-vertex-cover": {

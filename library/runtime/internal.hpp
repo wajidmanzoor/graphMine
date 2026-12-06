@@ -84,6 +84,8 @@ bool cugraph_gthinker_compiled() noexcept;
 json::object cugraph_gthinker_call(const WeightedGraph&, const std::string&, const json::object&, int, Work&);
 json::object kplex_count(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object private_fastqc(const Graph&, const json::object&, int, Work&);
+bool kamis_compiled() noexcept;
+std::vector<VertexIndex> kamis_call(const std::vector<std::vector<VertexIndex>>&, double, std::uint64_t, Work&);
 bool metis_compiled() noexcept;
 json::object metis_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
 bool lagraph_compiled() noexcept;
