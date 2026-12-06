@@ -201,7 +201,7 @@ _PROFILES = [
         "laplacian-eigenpairs",
         ["eigenpairs"],
     ),
-    ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting", ["count"]),
+    ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
 ]
 PROFILES = {
     problem: {
