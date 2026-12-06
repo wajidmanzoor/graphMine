@@ -368,5 +368,10 @@
     "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
     "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
     "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
+  },
+  "maximal_k_plex_counting": {
+    "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
+    "notation": "S is a vertex subset with at least minimum_size vertices. k counts the vertex itself among its allowed non-neighbors.",
+    "question": "How many maximal k-plexes of size at least q are in this graph?"
   }
 }

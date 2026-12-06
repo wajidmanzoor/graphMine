@@ -3336,6 +3336,23 @@
     ],
     "additionalProperties": false
   },
+  "k-plex": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer"
+      },
+      "minimum_size": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "k",
+      "minimum_size"
+    ],
+    "additionalProperties": false
+  },
   "quasi-cliques": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",

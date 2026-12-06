@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link installed C and C++ consumers and verify NetworKit or LAGraph profiles."""
+"""Link installed C and C++ consumers and verify NetworKit, LAGraph or approved private-fork profiles."""
 from __future__ import annotations
 
 import argparse
@@ -84,13 +84,18 @@ int main(void) {
                  ("community-detection", {"method": "label_propagation"})]
     pin = ("7543de1f310371c540c23ff5da82705aa4e94ea0" if dependency == "lagraph"
            else "81664f058c5fab70683cd76e61202e76db0acf91")
+    if dependency == "cugraph-gthinker":
+        cases = [("k-plex", {"k": 2, "minimum_size": 3}),
+                 ("quasi-cliques", {"gamma": .75, "minimum_size": 2})]
+        pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
-                 "device": "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
+                 "backend": ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
                    if k not in {"GRAPHMINE_WORKER_DIR", "LD_LIBRARY_PATH", "LD_PRELOAD"}}
-    environment["CUDA_VISIBLE_DEVICES"] = ""
+    if dependency != "cugraph-gthinker":
+        environment["CUDA_VISIBLE_DEVICES"] = ""
     worker = prefix / ("libexec/graphmine/graphmine-worker-" + dependency)
     libraries = list((prefix / "lib").glob("libgraphmine_runtime.so.*"))
     library = next(p.resolve() for p in libraries if p.is_file())
@@ -100,7 +105,9 @@ int main(void) {
         executable = build / f"consumer_{language}"
         linkage = subprocess.check_output(["ldd", executable], text=True, env=environment)
         assert str(prefix / "lib") in linkage and "not found" not in linkage
-        assert "libpython" not in linkage and "libcuda" not in linkage
+        assert "libpython" not in linkage
+        if dependency != "cugraph-gthinker":
+            assert "libcuda" not in linkage
         trace = output / f"{language}-execve.log"
         result = subprocess.run(["strace", "-f", "-e", "trace=execve", "-o", trace, executable],
                                 input="\n".join(map(json.dumps, requests)) + "\n",
@@ -112,10 +119,15 @@ int main(void) {
             assert "error" not in row, row
             assert row["backend"]["id"] == request["backend"]
             assert row["backend"]["source_commit"] == pin
-            assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == "cpu"
+            assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "community-detection":
+            if problem == "k-plex":
+                assert row["ports"]["count"]["value"] == 1
+            elif problem == "quasi-cliques":
+                groups = row["ports"]["groups"]["value"]
+                assert len(groups) == 1 and set(groups[0]["vertices"]) == set(ids)
+            elif problem == "community-detection":
                 groups = row["ports"]["groups"]["value"]
                 assert len(groups) == 1 and set(groups[0]["vertices"]) == set(ids)
                 assert row["result"]["quality_score"] == 0
@@ -137,6 +149,8 @@ int main(void) {
     assert before == {p: sha(p) for p in before}
     notices = (["networkit/" + p for p in ["License.txt", "tlx/LICENSE", "ttmath/COPYRIGHT", "dhb/LICENSE"]]
                if dependency == "networkit" else ["lagraph/LICENSE", "lagraph/deps/json_h/LICENSE", "graphblas/LICENSE", "graphblas/cpu_features/LICENSE"])
+    if dependency == "cugraph-gthinker":
+        notices = ["cugraph-gthinker/LICENSE"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -151,6 +165,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

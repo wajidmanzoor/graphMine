@@ -499,6 +499,30 @@
       "problems": [
         "local-clustering-coefficient"
       ]
+    },
+    {
+      "id": "extension-kplex-count",
+      "family": "dense",
+      "question": "Count all maximal 3-plexes with at least five vertices.",
+      "problems": [
+        "k-plex"
+      ]
+    },
+    {
+      "id": "extension-kplex-missing-neighbors",
+      "family": "dense",
+      "question": "How many maximal groups of at least three vertices let each member miss at most one neighbor inside its group?",
+      "problems": [
+        "k-plex"
+      ]
+    },
+    {
+      "id": "extension-kplex-near-miss",
+      "family": "dense",
+      "question": "Find every maximal completely connected vertex group, with no missing connections.",
+      "problems": [
+        "maximal-cliques"
+      ]
     }
   ]
 }

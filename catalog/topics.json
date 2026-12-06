@@ -294,5 +294,9 @@
   "local_clustering_coefficient": {
     "title": "Local Clustering Coefficient and Transitivity",
     "description": "Measure the fraction of adjacent neighbor pairs around each vertex, their mean over all vertices, and global transitivity."
+  },
+  "maximal_k_plex_counting": {
+    "title": "Maximal k-plex counting",
+    "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter."
   }
 }

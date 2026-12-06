@@ -159,3 +159,16 @@ def test_lagraph_clustering_matches_upstream_python_twin(directed):
     ref.add_edges_from(edges)
     result = run("local-clustering-coefficient", graph, backend="lagraph", device="cpu")
     assert {r["vertex"]: r["score"] for r in result["ports"]["scores"]["value"]} == pytest.approx(nx.clustering(ref), abs=1e-12)
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_PRIVATE_FORK") != "1",
+                   reason="Approved private-fork parity requires its native GPU worker")
+@pytest.mark.parametrize("gamma", [.5, .75, 1.])
+def test_private_fastqc_matches_exact_scipy_twin(gamma):
+    pytest.importorskip("scipy")
+    graph = Graph.from_edges([(0, "0"), ("0", "end"), ("end", 0)], vertices=[0, "0", "end", "isolate"])
+    parameters = {"gamma": gamma, "minimum_size": 2}
+    native = run("quasi-cliques", graph, backend="fastqc", device="gpu", parameters=parameters)
+    python = run("quasi-cliques", graph, backend="scipy", device="cpu", parameters=parameters)
+    assert {frozenset(r["vertices"]) for r in native["ports"]["groups"]["value"]} == {
+        frozenset(r["vertices"]) for r in python["ports"]["groups"]["value"]}

@@ -1,15 +1,15 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "f4b6dfa98bbf2016d258c5682f1a3b0e333b8e6bf238ac87fbabaa27242adf15",
+  "native_implementation_sha256": "c9727c28ef0d03a37051512447b39cd14a19ec4df25c9de40034bf0f4f9268f5",
   "source_sha256": {
-    "catalog/algo.json": "e2ffb636b1c0f4c64a34e6014a7249e38277eae4bb2d2c642b4ddb6d911d50f0",
-    "catalog/artifact_sources.json": "93e298135b380c0345fc0531a4a3b03f2b5c1c4d0e910f05f87a10ed375223ef",
+    "catalog/algo.json": "d643e81c68001241b8cb37b9c1a0b2f87abdee77a08f1327bdba1da6706f07fa",
+    "catalog/artifact_sources.json": "3daae02f5a404b3084d3a6b95e4d27535ee09728a87e5c6a58bbef2a74c22a8f",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "9da25851e7059bed5d4d2da30e485bc8160ce7f23a5746989c4cbc846731ce70",
-    "catalog/problems.json": "0d5c79315a2b47b75bd8946f600fe33525313739aecb6815f617ca2029eb6265",
+    "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
+    "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "b39883e27a55d0dd21707a6dd8b1af1036e00101129068a36ee626c7292d334d",
+    "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -82,14 +82,15 @@
     "problems/70_graph_condensation/problem.json": "8beddd9a02fd6f3168b6a327e0e4a6ffebe3b258fc7d5bb90f13d31abe36865e",
     "problems/71_hits_hubs_authorities/problem.json": "9fbe578ac340405e04ad5e9b815daa3fcf51adb19831fc50cc08a3950ee21df7",
     "problems/72_eccentricity_diameter_radius/problem.json": "a7a3ff404e26f0710c7e964cd3517ccc6c0625d01a3ee0274d4f65a025da43fe",
-    "problems/73_local_clustering_coefficient/problem.json": "8df974f5daea9975fb7c969e8b5e1b2e5c4fc752e554def9816158e2f89eeadf"
+    "problems/73_local_clustering_coefficient/problem.json": "8df974f5daea9975fb7c969e8b5e1b2e5c4fc752e554def9816158e2f89eeadf",
+    "problems/74_maximal_k_plex_counting/problem.json": "cf5a08aa55f85287b2c069fc9b1319a8045c6646b78648895949f4d23b300dae"
   },
   "counts": {
     "families": 16,
-    "formal_problems": 73,
+    "formal_problems": 74,
     "utility_problems": 1,
-    "operations": 89,
-    "research_algorithms": 232
+    "operations": 90,
+    "research_algorithms": 234
   },
   "families": [
     {
@@ -152,7 +153,8 @@
         "densest-subgraph",
         "densest-k-subgraph",
         "k-core",
-        "k-truss"
+        "k-truss",
+        "k-plex"
       ]
     },
     {
@@ -3187,6 +3189,16 @@
           "publication_url": "https://doi.org/10.1109/BigData66926.2025.11401709",
           "code_url": "https://github.com/Mike12041204/cuQC",
           "collection_metadata": "problems/04_quasi_clique_mining/papers/2025_cuqc/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_private_fastqc",
+          "title": "cugraph::detail::mqc::fqc_search and finish_result",
+          "year": 2026,
+          "venue": "Pinned private cuGraph fork source",
+          "publication_url": null,
+          "code_url": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -12088,6 +12100,105 @@
           "note": null
         }
       ]
+    },
+    {
+      "id": "maximal_k_plex_counting",
+      "title": "Maximal k-plex counting",
+      "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.",
+      "contract": "problems/74_maximal_k_plex_counting/problem.json",
+      "name": "Maximal k-plex counting",
+      "family": "dense",
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "maximal_k_plex_counting",
+        "name": "Maximal k-plex counting",
+        "category": "dense",
+        "problem_statement": "Count the inclusion-maximal vertex subsets S with |S| >= minimum_size and deg_S(v) >= |S|-k for every v in S. Maximality is relative to all vertices of the graph, not a bounded maximum size.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Drop self-loops.",
+            "Collapse parallel undirected edges.",
+            "Retain isolated vertices and use canonical dense IDs for upstream input."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "k",
+            "type": "integer",
+            "required": true,
+            "constraints": "2 <= k <= 8",
+            "description": "A set vertex may miss at most k-1 neighbors among the other vertices."
+          },
+          {
+            "name": "minimum_size",
+            "type": "integer",
+            "required": true,
+            "constraints": "minimum_size >= 2*k-1",
+            "description": "Minimum size of a counted maximal set."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Number of qualifying inclusion-maximal k-plexes."
+          }
+        ],
+        "optional_outputs": [],
+        "solution_semantics": {
+          "exactness": "Exact count within the declared integer and algorithm domain. No materialized sets are claimed.",
+          "maximality": "No proper superset of a counted set satisfies the k-plex degree condition.",
+          "counter_range": "Unchecked upstream uint64 counters are protected by the antichain upper bound C(n,max(minimum_size,floor(n/2))) <= UINT64_MAX. Reject an unprovably safe count range. A minimum larger than n gives zero.",
+          "execution": "Single GPU with unchanged upstream CPU fallback for larger roots and k=6..8; report actual GPU use and CPU/GPU counts."
+        },
+        "validation_rules": [
+          "Count equals independent exhaustive subset enumeration on small fixtures.",
+          "Changing external ID types or ordering preserves the count.",
+          "Unsupported parameters or count ranges are rejected before search.",
+          "No complete result is returned after job deadline failure."
+        ],
+        "edge_cases": [
+          "Empty and too-small graphs return zero.",
+          "Isolates are retained; weights and edge multiplicity do not affect counts.",
+          "A complete graph of sufficient size has one maximal k-plex."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "count parity",
+            "normalization invariance",
+            "honest overflow and mode limits"
+          ],
+          "performance": [
+            "end-to-end time",
+            "peak memory"
+          ]
+        }
+      },
+      "operation_ids": [
+        "k-plex"
+      ],
+      "research_algorithms": [
+        {
+          "paper_id": "2026_private_cuplex",
+          "title": "cugraph::detail::kplex::count",
+          "year": 2026,
+          "venue": "Pinned private cuGraph fork source",
+          "publication_url": null,
+          "code_url": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     }
   ],
   "operations": [
@@ -13324,7 +13435,7 @@
         {
           "id": "lagraph",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -17014,6 +17125,59 @@
       "evidence_status": "requires_matching_validation_report"
     },
     {
+      "id": "k-plex",
+      "problem_id": "maximal_k_plex_counting",
+      "family": "dense",
+      "title": "Count maximal k-plex vertex sets",
+      "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.",
+      "input_kind": "graph",
+      "parameters": {
+        "k": {
+          "kind": "integer",
+          "required": true,
+          "nullable": false
+        },
+        "minimum_size": {
+          "kind": "integer",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "output_ports": {
+        "count": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "cuplex",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cugraph-gthinker",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+          "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved",
+            "k": "2 through 8",
+            "minimum_size": ">=2*k-1",
+            "counter": "uint64; conservative maximal-set bound enforced",
+            "cpu_fallback": "k>=6 and larger roots; actual counts reported",
+            "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE"
+          }
+        }
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
       "id": "k-truss",
       "problem_id": "k_truss_decomposition",
       "family": "dense",
@@ -17824,7 +17988,7 @@
         {
           "id": "lagraph",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -20772,6 +20936,28 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "fastqc",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cugraph-gthinker",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+          "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "gamma": "[0.5,1]; float64 thresholds must equal the decimal-rational contract for all candidate sizes",
+            "maximal_only": "true required",
+            "maximum_size": "null or >=vertex_count; global maximality only",
+            "native_worker_result_budget": "64 MiB before maximality; reject overflow",
+            "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved",
+            "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE"
           }
         },
         {

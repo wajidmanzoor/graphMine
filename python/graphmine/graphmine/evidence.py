@@ -23,19 +23,28 @@ def sha(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
+def _worker_name(backend):
+    if backend.startswith("networkit"):
+        return "networkit"
+    if backend == "lagraph":
+        return "lagraph"
+    if backend in {"cuplex", "fastqc"}:
+        return "cugraph-gthinker"
+    return None
+
+
 def native_worker_inventory(library, catalog, hash_file=None):
-    """Hash selected native CPU workers and dependencies, including overrides."""
+    """Hash selected native workers and dependencies, including overrides."""
     hash_file = hash_file or sha
-    enabled = {name for name in ("networkit", "lagraph")
-               if any(b.get("compiled") and b["id"].startswith(name)
-                      for c in catalog["problems"] for b in c["backends"])}
+    enabled = {_worker_name(b["id"]) for c in catalog["problems"] for b in c["backends"]
+               if b.get("compiled") and _worker_name(b["id"]) is not None}
     directory = Path(library).absolute().parent
     override = os.environ.get("GRAPHMINE_WORKER_DIR")
     candidates = ([Path(override)] if override is not None else
                   [directory / "../libexec/graphmine", directory])
     binaries, dependencies = {}, {}
     for name in sorted(enabled):
-        display = "NetworKit" if name == "networkit" else "LAGraph"
+        display = {"networkit": "NetworKit", "lagraph": "LAGraph", "cugraph-gthinker": "Private cuGraph fork"}[name]
         worker = next((p / ("graphmine-worker-" + name) for p in candidates
                        if (p / ("graphmine-worker-" + name)).is_file()), None)
         if worker is None:
@@ -140,14 +149,14 @@ def verify_report(root, report, implementation, binary, hash_file=None):
         ):
             raise ValueError("Sources or build changed during verification")
         _check_hashes(root, metadata["source_files"], hash_file)
-        observed_workers = {name for name in ("networkit", "lagraph")
-                            if any(key.rsplit(":", 1)[-1].startswith(name)
-                                   for key in metadata.get("observed_problems", {}))}
+        observed_workers = {_worker_name(key.rsplit(":", 1)[-1])
+                            for key in metadata.get("observed_problems", {})
+                            if _worker_name(key.rsplit(":", 1)[-1]) is not None}
         worker_files = metadata.get("native_workers", {})
         bound_workers = {Path(name).name for name in worker_files.get("binaries", {})}
         for name in observed_workers:
             if ("graphmine-worker-" + name) not in bound_workers or not metadata.get("workers_unchanged_during_run"):
-                display = "NetworKit" if name == "networkit" else "LAGraph"
+                display = {"networkit": "NetworKit", "lagraph": "LAGraph", "cugraph-gthinker": "Private cuGraph fork"}[name]
                 raise ValueError(f"{display} reports must bind the executed worker")
         for files in worker_files.values():
             for name, digest in files.items():

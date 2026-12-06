@@ -160,8 +160,9 @@ json::object densest_k_subgraph(const Graph& graph, const json::object& args, co
                                 int, Work& work) {
   return density(graph, args, work, true);
 }
-json::object quasi_cliques(const Graph& graph, const json::object& args, const std::string&, int,
+json::object quasi_cliques(const Graph& graph, const json::object& args, const std::string& backend, int device,
                            Work& work) {
+  if (backend == "fastqc") return private_fastqc(graph,args,device,work);
   using namespace family_util;
   fields(args, {"gamma", "minimum_size", "maximum_size", "maximal_only"},
          {"gamma", "minimum_size"});

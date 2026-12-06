@@ -1,4 +1,13 @@
-# Extension status — LAGraph focused checks passed; S3 approved
+# Extension status — private fork integration in progress
+
+Boost PR #14 passed all final CI jobs and merged into `expandLib` as
+`c2904f7b`. LAGraph passed all three final CI jobs and merged as `1b0fbf9b` through [PR #15](https://github.com/wajidmanzoor/graphMine/pull/15),
+with focused acceptance complete and the shared broad checkpoint pending.
+The active branch is `ext/3-high-cugraph-fork`; the private submodule is now
+present at the reviewed pin, under the approved S2/S3 arrangement. The GraphMine adapters passed 60 focused GPU checks, including an exact
+CPU-fallback case, and 84 focused Python evidence/parity checks. Installed
+C and C++17 consumers made four verified GPU calls. Broad checkpoint
+acceptance is still pending, so no additional candidate is marked done.
 
 ## Latest user instructions — 2026-12-06 UTC
 
@@ -96,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 399 rows marked integrate, 29 source-present records, 14 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 2 LAGraph candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 4 LAGraph/private-fork candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |

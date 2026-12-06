@@ -1,6 +1,6 @@
 # GraphMine migration status
 
-The unified catalog currently declares 89 problems, 157 native backend pairs
+The unified catalog currently declares 90 problems, 159 native backend pairs
 and 86 Python profiles. Execution requires matching validation evidence for the
 selected build; these are declaration counts, not a claim that every optional
 backend is compiled or validated on this machine. Current batch completion and

@@ -125,6 +125,12 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const auto fork_backend = [](const char* id) {
+      return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
+          {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
+          {"quality","exact"},{"license","NOASSERTION"},
+          {"source_commit","5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"}};
+    };
     auto clustering_backends = networkit_exact;
     clustering_backends.push_back(lagraph_backend("exact"));
     auto shortest_path_backends = gpu;
@@ -852,6 +858,13 @@ const std::vector<Problem>& definitions() {
                {"solution_quality", choice("exact", {"exact", "approximate"})}},
               {{"vertices", port("vertex_set")}}, {}),
          densest_k_subgraph},
+        {card("k-plex", "maximal_k_plex_counting", "Count maximal k-plex vertex sets",
+              "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. "
+              "Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. "
+              "Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. "
+              "A maximal-set antichain bound must fit the upstream 64-bit counter.",
+              {{"k", parameter("integer", nullptr, true)}, {"minimum_size", parameter("integer", nullptr, true)}},
+              {{"count",port("scalar")}}, {fork_backend("cuplex")}, false), kplex_count},
         {card("quasi-cliques", "quasi_clique_mining",
               "Find groups meeting a minimum internal-degree fraction",
               "Exact gamma quasi-cliques on an undirected simple projection. Thresholds use "
@@ -861,7 +874,7 @@ const std::vector<Problem>& definitions() {
                {"minimum_size", parameter("integer", nullptr, true)},
                {"maximum_size", positive(nullptr, true)},
                {"maximal_only", parameter("boolean", true)}},
-              {{"groups", port("vertex_groups")}}, {}),
+              {{"groups", port("vertex_groups")}}, {fork_backend("fastqc")}),
          quasi_cliques},
         {card("maximal-bicliques", "maximal_biclique_enumeration",
               "Find completely connected groups across two sides",

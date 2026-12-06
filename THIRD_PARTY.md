@@ -164,3 +164,26 @@ algorithms and builds pristine source copies. GraphBLAS uses a compact static
 CPU build with JIT, OpenMP and CUDA disabled. `tools/build_lagraph_dependencies.py`
 reuses packages only when the pins, recipe, compiler, source and installed-file
 hashes match. No source download occurs during a build.
+
+## Private cugraph-gthinker fork
+
+`GRAPHMINE_WITH_CUGRAPH_GTHINKER=ON` builds unchanged CuPlex-v2 and FastQC
+entrypoints from the approved private SSH submodule at
+`5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e`. The option defaults OFF.
+The repository contains the gitlink and GraphMine adapters; initializing the
+source requires access to `yanlab19870714/cugraph-gthinker`.
+
+The fork root carries Apache-2.0. Original embedded CuPlex/FastQC permission
+records remain unresolved in the source review. The user approved S3 inclusion
+on 2026-12-06; this approval is recorded without reclassifying those terms as
+permissive. Registry entries use `NOASSERTION` and link the provenance review.
+The root license is installed from the private checkout during an enabled build.
+
+The isolated native C++20/CUDA worker compiles the pinned private search sources
+unchanged against installed RMM/RAFT 26.10 headers and native libraries. It links
+no libcugraph shared library, so it does not combine cuGraph 26.10 and 26.12 ABIs.
+The tested RMM pin is `5ab042503a8c01efa3dba058cbdc9405b84aacfb`; RAFT is
+`2f4f4470d80445fc06a1393199609dfe00608145` (Apache-2.0). Their native distribution
+paths are build/runtime prerequisites. This uses the upstream CSR-level solver
+entrypoints, including their pruning and maximality routines; GraphMine changes
+no upstream algorithm source. The native runtime remains C++17/C ABI 2.

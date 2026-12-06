@@ -120,4 +120,5 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/hits_hubs_authorities"></span>
 <span id="problem/eccentricity_diameter_radius"></span>
 <span id="problem/local_clustering_coefficient"></span>
+<span id="problem/maximal_k_plex_counting"></span>
 </div>

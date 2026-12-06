@@ -1,0 +1,20 @@
+{
+  "upstream": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+  "commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+  "source_form": "private git submodule; source is not republished in GraphMine",
+  "s2": "private submodule approved by user",
+  "s3": "user approved inclusion on 2026-12-06 after gate and review-list explanation",
+  "license": "Apache-2.0 at fork root; embedded CuPlex/FastQC original-source terms unresolved",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+  "license_review": "docs-internal/extension/private_fork_review.json",
+  "patches": [],
+  "entrypoints": {
+    "cuplex": "cugraph::detail::kplex::count",
+    "fastqc": [
+      "cugraph::detail::mqc::fqc_search",
+      "cugraph::detail::mqc::finish_result"
+    ]
+  },
+  "build_review": "CuPlex unchanged driver and kernels compile and a GPU triangle probe passed using installed RAPIDS 26.10 headers/libraries; no libcugraph shared library is linked. FastQC build probe in progress. Public GraphMine completion pending."
+}

@@ -2228,6 +2228,31 @@
       }
     }
   },
+  "k-plex": {
+    "cuplex": {
+      "title": "Count maximal k-plex vertex sets — cuplex",
+      "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.",
+      "backend_id": "cuplex",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cugraph-gthinker",
+      "quality": "exact",
+      "license": "NOASSERTION",
+      "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+      "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved",
+        "k": "2 through 8",
+        "minimum_size": ">=2*k-1",
+        "counter": "uint64; conservative maximal-set bound enforced",
+        "cpu_fallback": "k>=6 and larger roots; actual counts reported",
+        "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE"
+      }
+    }
+  },
   "quasi-cliques": {
     "cpp": {
       "title": "Find groups meeting a minimum internal-degree fraction — cpp",
@@ -2244,6 +2269,29 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "fastqc": {
+      "title": "Find groups meeting a minimum internal-degree fraction — fastqc",
+      "description": "Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.",
+      "backend_id": "fastqc",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cugraph-gthinker",
+      "quality": "exact",
+      "license": "NOASSERTION",
+      "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+      "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "gamma": "[0.5,1]; float64 thresholds must equal the decimal-rational contract for all candidate sizes",
+        "maximal_only": "true required",
+        "maximum_size": "null or >=vertex_count; global maximality only",
+        "native_worker_result_budget": "64 MiB before maximality; reject overflow",
+        "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved",
+        "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE"
       }
     },
     "cuqc": {

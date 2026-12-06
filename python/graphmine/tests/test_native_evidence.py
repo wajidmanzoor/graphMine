@@ -169,13 +169,13 @@ def test_cached_repository_path_rejects_redirection_outside_root(tmp_path):
 
 
 @pytest.mark.parametrize("mutation", ["replaced_worker", "override", "missing", "dependency", "unrecorded"])
-@pytest.mark.parametrize("worker_name", ["networkit", "lagraph"])
-def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mutation, worker_name):
+@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("cugraph-gthinker","cuplex")])
+def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mutation, worker_name, backend_name):
     from graphmine import evidence
     root, inventory, _, _ = gate
     library = evidence.native_library()
     catalog = library.catalog()
-    catalog["problems"][0]["backends"].append({"id": worker_name, "compiled": True, "device": "cpu"})
+    catalog["problems"][0]["backends"].append({"id": backend_name, "compiled": True, "device": "cpu"})
     worker = root / ("graphmine-worker-" + worker_name)
     worker.write_bytes(b"synthetic CPU worker")
     monkeypatch.delenv("GRAPHMINE_WORKER_DIR", raising=False)
@@ -202,14 +202,14 @@ def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mut
 
 
 @pytest.mark.parametrize("mutation", ["missing_hashes", "changed_worker", "changed_during_test"])
-@pytest.mark.parametrize("worker_name", ["networkit", "lagraph"])
-def test_cpu_report_requires_unchanged_executed_worker(gate, mutation, worker_name):
+@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("cugraph-gthinker","cuplex")])
+def test_cpu_report_requires_unchanged_executed_worker(gate, mutation, worker_name, backend_name):
     root, inventory, metadata, _ = gate
     build = inventory["builds"][0]
     row = build["reports"][0]
     worker = root / ("graphmine-worker-" + worker_name)
     worker.write_bytes(b"synthetic only")
-    metadata.update(observed_problems={"synthetic-profile:" + worker_name: 1},
+    metadata.update(observed_problems={"synthetic-profile:" + backend_name: 1},
                     native_workers={"binaries": {str(worker): sha(worker)}, "dependencies": {}},
                     workers_unchanged_during_run=True)
     if mutation == "missing_hashes":

@@ -674,6 +674,16 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "k-plex": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": [
+        "k",
+        "minimum_size"
+      ]
     }
   }
 }

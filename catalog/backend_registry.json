@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 32,
-  "validated_backend_count": 54,
+  "problem_count": 33,
+  "validated_backend_count": 56,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -142,6 +142,33 @@
             "maximal_sets",
             "gamma_at_least_one_half",
             "single_gpu"
+          ]
+        },
+        {
+          "id": "fastqc",
+          "display_name": "FastQC private fork",
+          "topic": "quasi_clique_mining",
+          "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+          "validated": true,
+          "capabilities": [
+            "global maximal gamma quasi-clique sets",
+            "upstream GPU/CPU hybrid search"
+          ],
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cugraph-gthinker",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "limits": {
+            "gamma": "[0.5,1]; float64 thresholds must equal the decimal-rational contract for all candidate sizes",
+            "maximal_only": "true required",
+            "maximum_size": "null or >=vertex_count; global maximality only",
+            "native_worker_result_budget": "64 MiB before maximality; reject overflow",
+            "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved"
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_private_fork_checks.json"
           ]
         }
       ]
@@ -1155,6 +1182,40 @@
           "validation_reports": [
             "validation/extension/high-boost/native-completion.xml",
             "validation/extension/high-boost/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k-plex",
+      "research_problem": "maximal_k_plex_counting",
+      "usage": "graphmine run k-plex --backend cuplex --k 2 --minimum-size 3",
+      "backends": [
+        {
+          "id": "cuplex",
+          "display_name": "CuPlex-v2 private fork",
+          "topic": "maximal_k_plex_counting",
+          "source_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+          "validated": true,
+          "capabilities": [
+            "count-only maximal k-plexes",
+            "single GPU with explicit upstream CPU fallback"
+          ],
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cugraph-gthinker",
+          "quality": "exact",
+          "license": "NOASSERTION",
+          "source": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+          "limits": {
+            "license_review": "Apache-2.0 root; original embedded-source terms unresolved; S3 inclusion approved",
+            "k": "2 through 8",
+            "minimum_size": ">=2*k-1",
+            "counter": "uint64; conservative maximal-set bound enforced",
+            "cpu_fallback": "k>=6 and larger roots; actual counts reported"
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_private_fork_checks.json"
           ]
         }
       ]
