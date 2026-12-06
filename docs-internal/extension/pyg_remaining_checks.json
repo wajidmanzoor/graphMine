@@ -21,7 +21,7 @@
       ]
     }
   },
-  "status": "121 focused fixtures passed (55 new, 66 existing PyG); installed consumer and aggregate checkpoint pending",
+  "status": "121 focused and121 installed fixtures passed; next aggregate regression and exact-head CI pending",
   "source": {
     "commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
     "license": "MIT",
@@ -32,7 +32,8 @@
       "benchmark/sag_pool.py": "e0e317fbff389a9131f41f730c1929fc46ebe1aeb20373a135eadd3e4df9adaf"
     },
     "upstream_changes": false,
-    "reused_dependency_environment": "/tmp/graphmine-extension-checkpoint-venv/bin/python"
+    "reused_dependency_environment": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "package_source_commit": "059396cb23ed40612b58e9d1f71c31c9bed4a525"
   },
   "contracts": {
     "existing_ids_preserved": true,
@@ -69,5 +70,22 @@
     "new_profile_tests": 55,
     "existing_pyg_regression_tests": 66
   },
-  "aggregate_regressions": "not run; pending next shared freeze"
+  "aggregate_regressions": "not run; pending next shared freeze",
+  "installed": {
+    "tests": 121,
+    "new_profile_tests": 55,
+    "existing_pyg_regression_tests": 66,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "summary": "validation/extension/pyg-remaining/installed-summary.json",
+    "junit": "validation/extension/pyg-remaining/installed.xml",
+    "verified_package_file_count": 122,
+    "byte_identical_to_committed_source": true,
+    "wheel_sha256": "ed7418afc5f115c402b8dda335c5d05524cb3e59065abafd58eeff7a35a3d314",
+    "optional_extra_absence": "passed in isolated interpreter with site packages disabled",
+    "native_library_sha256": "10759dbfd3e2e0ac28bf8dd7e72353fb02dbceb6baab0d5000602b3986a440cc",
+    "runtime_unchanged_during_run": true
+  },
+  "catalog_validation": "Unified generated catalog check and142-problem family validation passed"
 }

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "/dev/null",
+    "--rootdir",
+    "/tmp/graphmine-ext7-pyg-installed/tests",
+    "--confcutdir",
+    "/tmp/graphmine-ext7-pyg-installed/tests",
+    "-p",
+    "cpu_installed_plugin",
+    "-p",
+    "no:cacheprovider",
+    "--import-mode=importlib",
+    "-q",
+    "/tmp/graphmine-ext7-pyg-installed/tests/cpu/test_pyg_extension.py",
+    "/tmp/graphmine-ext7-pyg-installed/tests/cpu/test_pyg_graph_extension.py",
+    "--junitxml",
+    "/tmp/graphmine-ext7-pyg-installed/cpu.xml"
+  ],
+  "seconds": 6.746635606046766,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-ext7-pyg-installed/cpu-pytest.log"
+}

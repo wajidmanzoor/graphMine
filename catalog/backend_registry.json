@@ -8871,7 +8871,7 @@
             "validation/extension/pyg-remaining/focused.xml",
             "validation/extension/pyg-remaining/installed.xml"
           ],
-          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "completion_gate": "focused_and_installed_fixtures_passed; next_aggregate_regression_and_final_head_CI_pending",
           "extension_csv_ids": [
             342
           ]
@@ -9281,7 +9281,7 @@
             "validation/extension/pyg-remaining/focused.xml",
             "validation/extension/pyg-remaining/installed.xml"
           ],
-          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "completion_gate": "focused_and_installed_fixtures_passed; next_aggregate_regression_and_final_head_CI_pending",
           "extension_csv_ids": [
             400
           ]
@@ -9349,7 +9349,7 @@
             "validation/extension/pyg-remaining/focused.xml",
             "validation/extension/pyg-remaining/installed.xml"
           ],
-          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "completion_gate": "focused_and_installed_fixtures_passed; next_aggregate_regression_and_final_head_CI_pending",
           "extension_csv_ids": [
             401
           ]
@@ -9417,7 +9417,7 @@
             "validation/extension/pyg-remaining/focused.xml",
             "validation/extension/pyg-remaining/installed.xml"
           ],
-          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "completion_gate": "focused_and_installed_fixtures_passed; next_aggregate_regression_and_final_head_CI_pending",
           "extension_csv_ids": [
             402
           ]

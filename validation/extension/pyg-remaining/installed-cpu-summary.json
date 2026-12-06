@@ -1,0 +1,42 @@
+{
+  "source_commit": "059396cb23ed40612b58e9d1f71c31c9bed4a525",
+  "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+  "test_counts": {
+    "tests": 121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "/tmp/graphmine-ext7-pyg-runtime/libgraphmine_runtime.so.2.0.0",
+  "runtime_sha256": "10759dbfd3e2e0ac28bf8dd7e72353fb02dbceb6baab0d5000602b3986a440cc",
+  "runtime_unchanged": true,
+  "installed_package_unchanged": true,
+  "loaded_modules_file": "/tmp/graphmine-ext7-pyg-installed/cpu-loaded-modules.json",
+  "junit": "/tmp/graphmine-ext7-pyg-installed/cpu.xml",
+  "execution": {
+    "command": [
+      "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "--rootdir",
+      "/tmp/graphmine-ext7-pyg-installed/tests",
+      "--confcutdir",
+      "/tmp/graphmine-ext7-pyg-installed/tests",
+      "-p",
+      "cpu_installed_plugin",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "-q",
+      "/tmp/graphmine-ext7-pyg-installed/tests/cpu/test_pyg_extension.py",
+      "/tmp/graphmine-ext7-pyg-installed/tests/cpu/test_pyg_graph_extension.py",
+      "--junitxml",
+      "/tmp/graphmine-ext7-pyg-installed/cpu.xml"
+    ],
+    "seconds": 6.746635606046766,
+    "exit_code": 0,
+    "log": "/tmp/graphmine-ext7-pyg-installed/cpu-pytest.log"
+  }
+}
