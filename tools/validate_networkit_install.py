@@ -92,13 +92,13 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
-    if dependency == "mt-kahypar":
-        pin = "efbd81d1d93f2177096d181946fcb2fc0ca3a997"
+    if dependency in {"mt-kahypar", "kahypar"}:
+        pin = "d207276070d176097273f7d4ee94043067eb97f0" if dependency == "kahypar" else "efbd81d1d93f2177096d181946fcb2fc0ca3a997"
         graph = {"graph": {"id": "installed-hyper"}, "vertices": [{"id":v} for v in ids],
                  "hyperedges":[{"id":0,"vertices":ids}]}
         cases = [("hypergraph-partitioning", {"num_parts":2,"solution_quality":"approximate","imbalance_tolerance":.34})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "mt-kahypar" if dependency == "mt-kahypar" else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": dependency if dependency in {"mt-kahypar", "kahypar"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -175,6 +175,10 @@ int main(void) {
     if dependency == "mt-kahypar":
         notices = ["mt-kahypar/upstream/LICENSE", "mt-kahypar/dependencies/tbb/LICENSE.txt",
                    "mt-kahypar/dependencies/cli11/LICENSE", "mt-kahypar/dependencies/shared/LICENSE", "mt-kahypar/dependencies/whfc/LICENSE"]
+    if dependency == "kahypar":
+        notices = ["kahypar/upstream/LICENSE.txt", "kahypar/upstream/external_tools/WHFC/LICENSE",
+                   "kahypar/upstream/external_tools/googletest/LICENSE", "kahypar/upstream/external_tools/kahypar-shared-resources/LICENSE",
+                   "kahypar/PROGRAM_OPTIONS_LICENSE.txt"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -189,6 +193,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "mt-kahypar"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "mt-kahypar", "kahypar"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

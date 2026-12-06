@@ -125,6 +125,10 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object kahypar_backend{{"id", "kahypar"}, {"device", "cpu"}, {"compiled", kahypar_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "KaHyPar"},
+        {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
+        {"source", "https://github.com/kahypar/kahypar"}, {"source_commit", "d207276070d176097273f7d4ee94043067eb97f0"}};
     const json::object mt_backend{{"id", "mt-kahypar"}, {"device", "cpu"}, {"compiled", mt_kahypar_compiled()},
         {"runtime", "native"}, {"language", "C++"}, {"library", "Mt-KaHyPar"},
         {"quality", "approximate"}, {"license", "MIT AND Apache-2.0 AND BSD-3-Clause"},
@@ -568,7 +572,7 @@ const std::vector<Problem>& definitions() {
               {"imbalance_tolerance", real(0.03, 0)},
               {"objective", choice("cut_net", {"cut_net", "connectivity_minus_one"})},
               {"solution_quality", choice("exact", {"exact", "approximate"})}},
-             {{"partition", port("vertex_partition")}}, {mt_backend}),
+             {{"partition", port("vertex_partition")}}, {mt_backend, kahypar_backend}),
          nullptr, hypergraph_partitioning},
         {card("subgraph-isomorphism", "subgraph_isomorphism",
               "Find matches for a supplied graph pattern",

@@ -84,6 +84,8 @@ bool cugraph_gthinker_compiled() noexcept;
 json::object cugraph_gthinker_call(const WeightedGraph&, const std::string&, const json::object&, int, Work&);
 json::object kplex_count(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object private_fastqc(const Graph&, const json::object&, int, Work&);
+bool kahypar_compiled() noexcept;
+json::object kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
 bool mt_kahypar_compiled() noexcept;
 json::object mt_kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
 json::object hypergraph_partitioning_backend(const json::value&, const json::object&, const std::string&, Work&);

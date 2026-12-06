@@ -169,7 +169,7 @@ def test_cached_repository_path_rejects_redirection_outside_root(tmp_path):
 
 
 @pytest.mark.parametrize("mutation", ["replaced_worker", "override", "missing", "dependency", "unrecorded"])
-@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("metis","metis"), ("mt-kahypar","mt-kahypar"), ("cugraph-gthinker","cuplex")])
+@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("metis","metis"), ("mt-kahypar","mt-kahypar"), ("kahypar","kahypar"), ("cugraph-gthinker","cuplex")])
 def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mutation, worker_name, backend_name):
     from graphmine import evidence
     root, inventory, _, _ = gate
@@ -202,7 +202,7 @@ def test_native_cpu_worker_selection_is_bound_to_evidence(gate, monkeypatch, mut
 
 
 @pytest.mark.parametrize("mutation", ["missing_hashes", "changed_worker", "changed_during_test"])
-@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("metis","metis"), ("mt-kahypar","mt-kahypar"), ("cugraph-gthinker","cuplex")])
+@pytest.mark.parametrize("worker_name,backend_name", [("networkit","networkit"), ("lagraph","lagraph"), ("metis","metis"), ("mt-kahypar","mt-kahypar"), ("kahypar","kahypar"), ("cugraph-gthinker","cuplex")])
 def test_cpu_report_requires_unchanged_executed_worker(gate, mutation, worker_name, backend_name):
     root, inventory, metadata, _ = gate
     build = inventory["builds"][0]
