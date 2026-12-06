@@ -217,12 +217,12 @@ These papers study this topic. A paper or linked repository does not by itself e
 Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.
 
 $$
-Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+G and H are isomorphic when a bijection f:V(G)→V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.
 $$
 
-G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.
 
-**Example question:** “Compute tree isomorphism.”
+**Example question:** “Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?”
 
 **Input assumptions.** direction: mode dependent; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
 

@@ -375,8 +375,8 @@
     "question": "How many maximal k-plexes of size at least q are in this graph?"
   },
   "graph_isomorphism_canonical_labeling": {
-    "formula": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-    "question": "Compute tree isomorphism."
+    "formula": "G and H are isomorphic when a bijection f:V(G)→V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.",
+    "notation": "G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.",
+    "question": "Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?"
   }
 }
