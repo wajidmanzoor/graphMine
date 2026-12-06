@@ -1,0 +1,529 @@
+{
+  "scope": "High CSV 122/133: approved private gitlink, unchanged CuPlex and FastQC native entrypoints",
+  "implementation_commit": "1906b133960d7e6676a543d1c4f79552171ff23b",
+  "branch": "ext/3-high-cugraph-fork",
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+    "commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+    "source_form": "private git submodule; source is not republished in GraphMine",
+    "s2": "private submodule approved by user",
+    "s3": "user approved inclusion on 2026-12-06 after gate and review-list explanation",
+    "license": "Apache-2.0 at fork root; embedded CuPlex/FastQC original-source terms unresolved",
+    "license_path": "upstream/LICENSE",
+    "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+    "license_review": "docs-internal/extension/private_fork_review.json",
+    "patches": [],
+    "entrypoints": {
+      "cuplex": "cugraph::detail::kplex::count",
+      "fastqc": [
+        "cugraph::detail::mqc::fqc_search",
+        "cugraph::detail::mqc::finish_result"
+      ]
+    },
+    "build_review": "CuPlex unchanged driver and kernels compile and a GPU triangle probe passed using installed RAPIDS 26.10 headers/libraries; no libcugraph shared library is linked. FastQC build probe in progress. Public GraphMine completion pending."
+  },
+  "build": {
+    "runtime": "C++17 / C ABI 2",
+    "worker": "C++20 / CUDA 12.8.93, architecture 89",
+    "rmm_commit": "5ab042503a8c01efa3dba058cbdc9405b84aacfb",
+    "raft_commit": "2f4f4470d80445fc06a1393199609dfe00608145",
+    "libcugraph_linked": false,
+    "upstream_algorithm_patches": [],
+    "dependency_reuse": "Existing pinned RMM/RAFT 26.10 native distributions; no full RAPIDS rebuild. Original private solver sources compile separately."
+  },
+  "checks": {
+    "gpu_completion": {
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cpu_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "off_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused_python": {
+      "tests": 101,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 17
+    },
+    "oracles": {
+      "per_build_suites": 42,
+      "per_build_requests": 129076,
+      "builds": [
+        "enabled CPU",
+        "root CUDA-off"
+      ]
+    },
+    "ctest": {
+      "enabled_passed": 53,
+      "cuda_off_passed": 59,
+      "disabled_gpu_checks": 17
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native cugraph-gthinker profiles",
+      "passed_calls": 4,
+      "binaries": {
+        "/tmp/graphmine-ext3-private-install/libexec/graphmine/graphmine-worker-cugraph-gthinker": "48f269db59b8daa2678738afde0cfd326396c1929db1836b891e8b64ca6950b5",
+        "/tmp/graphmine-ext3-private-install/lib/libgraphmine_runtime.so.2.0.0": "d8329eb7687f48c904f6a58461847f8adcb3613273c6ccdeb63d241beb33afe1"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "19b1cfbe40b7453d24447a0316aad77836704f3be0d0bf7e6def65882228d9a3",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 2,
+          "executable_sha256": "fa7645df4b18fa8117c55e9aaff93b5090c66884839d8d006fda9e4b6afafb49",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/installed/c-execve.log",
+          "execve_sha256": "1e994e8f57db99ead18a9cd189bba70e7c9aab284e19d7b9ba80753eca8ffbd5",
+          "results_sha256": "1f92145424e87aa97a96403ce0f8762ec699d68319e3bdd4bf57785c54c54842"
+        },
+        {
+          "language": "cpp",
+          "requests": 2,
+          "executable_sha256": "e0e8e24bcbb3caf594840000a3b31e839046752f2e10c43bbfc87f11c6f8e2d8",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/installed/cpp-execve.log",
+          "execve_sha256": "41963ff47f230126110c458971dd805ed99cd788fc02130d5ccf921810561ead",
+          "results_sha256": "3721428787b0ac1cd60007c4d1c5984400f1a1896722a1fb33ae212a0ce94832"
+        }
+      ]
+    },
+    "off_stubs": {
+      "calls": [
+        {
+          "problem": "k-plex",
+          "backend": "cuplex",
+          "status": "backend_unavailable"
+        },
+        {
+          "problem": "quasi-cliques",
+          "backend": "fastqc",
+          "status": "backend_unavailable"
+        }
+      ],
+      "wall_seconds": 0.015,
+      "library_sha256": "7ee56d707ee83ae8a9dad7b0c07fcf75b394e4c03ce416c9c5c3022066d09de9"
+    },
+    "cpu_audit": {
+      "verified_cpu_profiles": 85,
+      "verification_issues": []
+    },
+    "gpu_admission": {
+      "profiles": [
+        {
+          "problem": "k-plex",
+          "backend": "cuplex",
+          "verified": true,
+          "hardware": {
+            "device_ordinal": 0,
+            "name": "NVIDIA RTX 6000 Ada Generation",
+            "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+            "cuda_runtime": 12080,
+            "cuda_driver": 12080
+          },
+          "evidence": [
+            "validation/extension/high-private-fork/gpu-completion.xml"
+          ]
+        },
+        {
+          "problem": "quasi-cliques",
+          "backend": "fastqc",
+          "verified": true,
+          "hardware": {
+            "device_ordinal": 0,
+            "name": "NVIDIA RTX 6000 Ada Generation",
+            "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+            "cuda_runtime": 12080,
+            "cuda_driver": 12080
+          },
+          "evidence": [
+            "validation/extension/high-private-fork/gpu-completion.xml"
+          ]
+        }
+      ],
+      "wall_seconds": 0.292,
+      "verification_issues": []
+    }
+  },
+  "fixtures": {
+    "general_maximum_vertices": 7,
+    "smallest_k6_cpu_fallback_vertices": 11,
+    "oracles": "Exhaustive Python subset enumeration; FastQC also matched the exact registered SciPy backend."
+  },
+  "shared_checkpoint": {
+    "full_python": "pending; shared with following libraries",
+    "full_agent": "pending; shared with following libraries",
+    "lagraph_ci": "PR #15 all three jobs passed at 12096967436073ccf2f848dbf9bfa0831eb99e29; merged 1b0fbf9b; covers earlier source, not this implementation"
+  },
+  "development_corrections": [
+    "Fixed a missing closing namespace in the new CUDA adapter.",
+    "An initial development run had 55 passing output checks but failed the source-stability guard because another edit overlapped it; the stable final 60-test run supersedes it.",
+    "Added missing topic_id metadata for site generation.",
+    "The CUDA-free audit was initially invoked against the enabled GPU build; it was corrected to the separately validated root CUDA-off build."
+  ],
+  "known_limits": [
+    "Private repository access is required to enable this dependency.",
+    "Root Apache-2.0 does not resolve original embedded-source permission records; S3 inclusion is approved and license NOASSERTION is retained.",
+    "CuPlex counter safety uses a conservative maximal-set antichain bound.",
+    "FastQC supports global maximality only and rejects float/decimal threshold differences.",
+    "The user requested a four-hour completion window ending approximately 04:19 UTC; unfinished or unrun work remains labeled accordingly."
+  ],
+  "timings": [
+    {
+      "check": "build-off",
+      "started_utc": "2026-12-06T00:44:16.698623+00:00",
+      "wall_seconds": 68.122,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-private-off",
+        "--parallel",
+        "6"
+      ],
+      "log": "/tmp/graphmine-private-build-off.log",
+      "reused": false
+    },
+    {
+      "check": "configure-off",
+      "started_utc": "2026-12-06T00:44:15.936722+00:00",
+      "wall_seconds": 0.739,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "-S",
+        "library",
+        "-B",
+        "/tmp/graphmine-ext3-private-off",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGRAPHMINE_ENABLE_CUDA_BACKENDS=OFF",
+        "-DGRAPHMINE_WITH_CUGRAPH_GTHINKER=OFF",
+        "-DGRAPHMINE_WITH_LAGRAPH=OFF",
+        "-DGRAPHMINE_WITH_NETWORKIT=OFF"
+      ],
+      "log": "/tmp/graphmine-private-configure-off.log",
+      "reused": false
+    },
+    {
+      "check": "cpu-completion",
+      "started_utc": "2026-12-06T00:44:14.793352+00:00",
+      "wall_seconds": 6.329,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/cpu-completion.xml"
+      ],
+      "log": "/tmp/graphmine-private-cpu-completion.log",
+      "reused": false
+    },
+    {
+      "check": "ctest-enabled",
+      "started_utc": "2026-12-06T00:44:37.367005+00:00",
+      "wall_seconds": 4.242,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-private",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-private-ctest-enabled.log",
+      "reused": false
+    },
+    {
+      "check": "ctest-off",
+      "started_utc": "2026-12-06T00:45:24.844716+00:00",
+      "wall_seconds": 4.139,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-private-off",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-private-ctest-off.log",
+      "reused": false
+    },
+    {
+      "check": "evidence",
+      "started_utc": "2026-12-06T00:45:24.312025+00:00",
+      "wall_seconds": 0.967,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/build_native_execution_evidence.py",
+        "--build",
+        "/tmp/graphmine-ext3-private",
+        "--reports",
+        "validation/extension/high-private-fork/oracles",
+        "--junit",
+        "validation/extension/high-private-fork/cpu-completion.xml",
+        "--junit",
+        "validation/extension/high-private-fork/gpu-completion.xml"
+      ],
+      "log": "/tmp/graphmine-private-evidence.log",
+      "reused": false
+    },
+    {
+      "check": "gpu-completion",
+      "started_utc": "2026-12-06T00:41:50.230053+00:00",
+      "wall_seconds": 5.096,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_private_fork_extension.py",
+        "--junitxml=validation/extension/high-private-fork/gpu-completion.xml"
+      ],
+      "log": "/tmp/graphmine-private-gpu-completion.log",
+      "reused": false
+    },
+    {
+      "check": "install",
+      "started_utc": "2026-12-06T00:44:41.633297+00:00",
+      "wall_seconds": 0.024,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--install",
+        "/tmp/graphmine-ext3-private",
+        "--prefix",
+        "/tmp/graphmine-ext3-private-install"
+      ],
+      "log": "/tmp/graphmine-private-install.log",
+      "reused": false
+    },
+    {
+      "check": "installed-consumer",
+      "started_utc": "2026-12-06T00:45:24.310013+00:00",
+      "wall_seconds": 2.029,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/validate_networkit_install.py",
+        "--dependency",
+        "cugraph-gthinker",
+        "--prefix",
+        "/tmp/graphmine-ext3-private-install",
+        "--output",
+        "validation/extension/high-private-fork/installed"
+      ],
+      "log": "/tmp/graphmine-private-installed-consumer.log",
+      "reused": false
+    },
+    {
+      "check": "off-audit",
+      "started_utc": "2026-12-06T00:47:19.174458+00:00",
+      "wall_seconds": 1.014,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-private-off/runtime",
+        "--output",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/cpu-audit.json"
+      ],
+      "log": "/tmp/graphmine-private-off-audit.log",
+      "reused": false
+    },
+    {
+      "check": "off-completion",
+      "started_utc": "2026-12-06T00:46:56.242929+00:00",
+      "wall_seconds": 5.527,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-private-off-completion.log",
+      "reused": false
+    },
+    {
+      "check": "off-evidence",
+      "started_utc": "2026-12-06T00:47:17.452239+00:00",
+      "wall_seconds": 1.699,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/build_native_execution_evidence.py",
+        "--build",
+        "/tmp/graphmine-ext3-private-off/runtime",
+        "--reports",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/off-oracles",
+        "--junit",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cugraph-fork/validation/extension/high-private-fork/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-private-off-evidence.log",
+      "reused": false
+    },
+    {
+      "check": "off-oracles",
+      "started_utc": "2026-12-06T00:47:01.792828+00:00",
+      "wall_seconds": 15.635,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-private-off/runtime\"), \"cpu\", 0, Path(\"validation/extension/high-private-fork/off-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-private-off-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "oracles",
+      "started_utc": "2026-12-06T00:44:21.145472+00:00",
+      "wall_seconds": 16.197,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-private\"), \"cpu\", 0, Path(\"validation/extension/high-private-fork/oracles\"))"
+      ],
+      "log": "/tmp/graphmine-private-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T00:44:44.700317+00:00",
+      "wall_seconds": 2.284,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/high-private-fork/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-private-python-focused.log",
+      "reused": false
+    }
+  ],
+  "native_worker_hashes": {
+    "binaries": {
+      "/tmp/graphmine-ext3-private/graphmine-worker-cugraph-gthinker": "4cdfb766185d7583bf44da7fcb5d340f6664bc0c8bf02bda70231968b9d08ba8"
+    },
+    "dependencies": {
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12": "256e6409e4f06f618e1fb53d4844a6b81cdded1013afa8ade40c22f99eb133b7",
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/librmm/lib64/librmm.so": "583120f5f81d720b56c7778fe9b67425911044b3470e15a2c27009ff96c0e378",
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/rapids_logger/lib64/librapids_logger.so": "f18caaf7d1889e71a6f0216f7de092168b02249ed9d19f7c8a2df171a130d429",
+      "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+    }
+  },
+  "evidence_artifacts": {
+    "validation/extension/high-private-fork/cpu-audit.json": "92503e2ea4e8e32d1755efabdfa7c94aefb3f96b7e13f884f886ca6bb05aef2c",
+    "validation/extension/high-private-fork/cpu-completion.xml": "c1e6ae425d47d99e6152c4759e712a083cc7e64b4b5e8323f610fdb464046020",
+    "validation/extension/high-private-fork/cpu-completion.xml.native.metadata.json": "f655724ec042b87d38508f9a569e2b2cb3b34da610d5c7a49a9d5973342aa065",
+    "validation/extension/high-private-fork/development.xml": "212d66fe947c275d07c8ea37428482644646f02218c2c65dba03617800191dba",
+    "validation/extension/high-private-fork/development.xml.native.metadata.json": "0122ccdc4a0ae6a2e93ad65efff262ea9f5a533bca7a2c257c88fecedcd3e77b",
+    "validation/extension/high-private-fork/gpu-admission.json": "70fec1da08b8e50a41d442e0c67c5ac3d5424595b3b5625cbd01350fa7945a6e",
+    "validation/extension/high-private-fork/gpu-completion.xml": "eb39c6996a5df2a48f76084851cd867e767682fd0fbc024c6dd4fea3964e2a91",
+    "validation/extension/high-private-fork/gpu-completion.xml.native.metadata.json": "3cd11a064579962ecf49a8e6d94c75bbe62ac35e737e95173ddd0b42c3391b8c",
+    "validation/extension/high-private-fork/installed/c-results.json": "1f92145424e87aa97a96403ce0f8762ec699d68319e3bdd4bf57785c54c54842",
+    "validation/extension/high-private-fork/installed/cpp-results.json": "3721428787b0ac1cd60007c4d1c5984400f1a1896722a1fb33ae212a0ce94832",
+    "validation/extension/high-private-fork/installed/summary.json": "b71608641a0b0edabb0cfbb3100733a47322b53870d234a4c4dc3cb42514cec2",
+    "validation/extension/high-private-fork/off-completion.xml": "4339d1a15b566d8cab488561ccc3cbae4a8616889fa0c8ac0a4af16b93b01582",
+    "validation/extension/high-private-fork/off-completion.xml.native.metadata.json": "ac33102fcaa6ee94b721c8c04f75ace5e8219748cafd86d0a68360074e8573dd",
+    "validation/extension/high-private-fork/off-oracles/centrality-cpu.json": "d50d168a90a7cc28d094b26cb924c0c56f4c85f84ce5857e70b5d97aaa3a4b00",
+    "validation/extension/high-private-fork/off-oracles/centrality-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/cpu.json": "00bb8d081760256e6d70045a309bb4cb505306bb00e2290f0e1c482bc7bf78ec",
+    "validation/extension/high-private-fork/off-oracles/cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/flow-cpu.json": "ece1685b1b818a1e72e196841822b2d534712b76e122fdaeb38073506aef81c7",
+    "validation/extension/high-private-fork/off-oracles/flow-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/matching-cpu.json": "987a1fd198e51d9a06eb2d7ca8a8d19678835d9fa8f418bbafab8e638c20773f",
+    "validation/extension/high-private-fork/off-oracles/matching-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/mining-cpu.json": "37777eb757e13307d9f7e88980c6443b5254c7c69670b6ece931580e42ca2473",
+    "validation/extension/high-private-fork/off-oracles/mining-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/reference-cpu.json": "5d4fa75f90fd9b5900075caa6954bbc62db541e9f93b654054a78f069c597b17",
+    "validation/extension/high-private-fork/off-oracles/reference-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/selection-cpu.json": "9712956fb619d8d27fbac4f2124aead603104627ee644a539c7b1cfd866c12c3",
+    "validation/extension/high-private-fork/off-oracles/selection-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/off-oracles/structure-cpu.json": "53ea4af2a82e755e426810a6c766c5a16f7ecb666165030b170b0bc82be9aa0a",
+    "validation/extension/high-private-fork/off-oracles/structure-cpu.json.metadata.json": "c55ea1864c46af78eb09b335a9a0cc9fbcfc3e91eb357462bcd6878098148bb0",
+    "validation/extension/high-private-fork/oracles/centrality-cpu.json": "f8237062a59aefe75d8777d2ed7da9a3e48d9b2928101eba85dc50b4ac923057",
+    "validation/extension/high-private-fork/oracles/centrality-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/cpu.json": "1cde7f5c1e1fc4e5e47cf696097356821aed6120fd29854b19e723a5c35512b9",
+    "validation/extension/high-private-fork/oracles/cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/flow-cpu.json": "6c004f529c6965edbfa5034695aaa5856f862f9ba982a8bb64ae36da6f211265",
+    "validation/extension/high-private-fork/oracles/flow-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/matching-cpu.json": "06a3bf1d21f74c8ca24858d6d07f979448e781aa2f044996dec57d3dc92fe48e",
+    "validation/extension/high-private-fork/oracles/matching-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/mining-cpu.json": "1708429bcb0b8c955d60ac2ccf130c8c346cb35c03f6f660fa8b996fc06df03f",
+    "validation/extension/high-private-fork/oracles/mining-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/reference-cpu.json": "17c2c5f55ea5362ece43faef62dbbfd4e8b8837798b1eea87ff2b97ecfccf38c",
+    "validation/extension/high-private-fork/oracles/reference-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/selection-cpu.json": "ecdd01f136b73b5f3915a447fc4ecb92758a4ef69d2e813113aadcd751bcbe22",
+    "validation/extension/high-private-fork/oracles/selection-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/oracles/structure-cpu.json": "d4f52c1d7db43ac0ba423eb2c86089dc4d576ff1dcd29a60a713cf054580e3aa",
+    "validation/extension/high-private-fork/oracles/structure-cpu.json.metadata.json": "e6f50d2e2f31eaf916c98e72859277cb6c3cb09e235779bbf57f6ed4d02e27cd",
+    "validation/extension/high-private-fork/python-focused.xml": "42137aff53f7ff342caa25da4028f6ea1ed434258b651dd6c66bf11c6323363b",
+    "validation/extension/high-private-fork/python-focused.xml.metadata.json": "da3610db31ec9038bb276ca284d24cef84f72d9bff5a79b106202e93c740cb53",
+    "validation/extension/high-private-fork/stubs.json": "d34a39553ef681c2899eadd56c57d393ff305f0d22aaaf30539e7a0c8268ba0f",
+    "validation/extension/high-private-fork/timings/build-off.json": "116b4e3b4372f6d8118660dfc0413cc88193280d88cb687de7ae6d861866ef6c",
+    "validation/extension/high-private-fork/timings/configure-off.json": "feb2630151668918d70106afd10f0050e79a80c31fe1657766cec58d40bdd140",
+    "validation/extension/high-private-fork/timings/cpu-completion.json": "0a588e598d20ccfd13012a676b4c116cca738852957bbe131222c2c1ac4aeb86",
+    "validation/extension/high-private-fork/timings/ctest-enabled.json": "e782b55576aa324c99efa9a8fe7fa461b24f9be77bcf3e2700cb60e19727408d",
+    "validation/extension/high-private-fork/timings/ctest-off.json": "2daf17601e528ba5f8def848ef1509b0998b30d7bc175522eeb80c79103c6840",
+    "validation/extension/high-private-fork/timings/evidence.json": "53c888bb90456ea4a706d4ce94d8c1ec781191ad7db45a4c179fb096c477ac12",
+    "validation/extension/high-private-fork/timings/gpu-completion.json": "f4260961d181e252bce1fc3f04060450a1dfe73045c0c6ebfd1a9574360a90d3",
+    "validation/extension/high-private-fork/timings/install.json": "70cc9cc898803ca2212449aa30ea60a03d494c2b708fc3e27975da859d8aaa80",
+    "validation/extension/high-private-fork/timings/installed-consumer.json": "f2caba3dbccdc6227dd294f40ce7aa416ffe85f4456f311f739635244cb38ada",
+    "validation/extension/high-private-fork/timings/off-audit.json": "137fdcff49962ee1ea16ff8ebbd456bc966905c97afb55308c724c820d474ead",
+    "validation/extension/high-private-fork/timings/off-completion.json": "71a658e6d85704338b6214f2957e1b7fcd8913be7bb966293dd7ca1063f151c9",
+    "validation/extension/high-private-fork/timings/off-evidence.json": "7efa735549cffca4dac6a7f625fe8ed828b33357114dfa9fb162ae86f179fbb9",
+    "validation/extension/high-private-fork/timings/off-oracles.json": "e090e119a54ef376c44340c04c87ba76008916b5096e3a7b5da537f5ec88b8dd",
+    "validation/extension/high-private-fork/timings/oracles.json": "d2fa76e034d0b522c6f150bb9143fbfc159ec806ef0d7fb0b1734f4497e5b9d0",
+    "validation/extension/high-private-fork/timings/python-focused.json": "81d7f4d7ec2f4a2e27f844c64335e602fff0f9493a189107d5a901a14953fa62"
+  }
+}
