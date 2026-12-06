@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "structural_holes",
+  "name": "Structural holes",
+  "category": "importance",
+  "problem_statement": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "optional",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "constraint",
+      "allowed_values": [
+        "constraint",
+        "effective_size"
+      ],
+      "description": "mode"
+    },
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted",
+        "edge_weight"
+      ],
+      "description": "weight mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "scores",
+      "type": "vertex_scores",
+      "description": "Typed vertex scores port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "c(v)=sum_j (p_vj+sum_q p_vq p_qj)^2",
+    "exactness": "exact",
+    "normalization": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

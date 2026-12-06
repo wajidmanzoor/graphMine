@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "k_edge_vertex_connected_components",
+  "name": "Higher-order connected components",
+  "category": "connectivity",
+  "problem_statement": "Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "edge",
+      "allowed_values": [
+        "edge",
+        "vertex"
+      ],
+      "description": "mode"
+    },
+    {
+      "name": "k",
+      "type": "integer",
+      "required": false,
+      "default": 2,
+      "description": "k"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Vertices share a k-component if the selected pair connectivity is at least k.",
+    "exactness": "exact",
+    "normalization": "Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

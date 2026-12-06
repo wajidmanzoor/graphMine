@@ -201,6 +201,8 @@ _PROFILES = [
         "laplacian-eigenpairs",
         ["eigenpairs"],
     ),
+    ("graph", "Canonical graph or correspondence", ["graph", "mapping_table", "table"],
+     "graph-isomorphism-canonical-labeling", ["mapping", "canonical_graph", "canonical_mapping", "isomorphic"]),
     ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
 ]
 PROFILES = {

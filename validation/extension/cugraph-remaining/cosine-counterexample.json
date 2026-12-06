@@ -1,0 +1,75 @@
+{
+  "csv_id": 253,
+  "status": "contract mismatch; not accepted",
+  "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "source_file": "/tmp/cugraph-8ff922fabf4521cf540a7ac3cfae857f7edc6f10/cpp/src/link_prediction/detail/similarity_impl.cuh",
+  "source_sha256": "c7e2cf60f79cfa97ba0d4c05f03f92643e7e80bd384d3af8a7d809bc876ea111",
+  "graph": {
+    "graph": {
+      "id": "graph",
+      "directed": false,
+      "allows_self_loops": false,
+      "allows_parallel_edges": false
+    },
+    "vertices": [
+      {
+        "id": "a"
+      },
+      {
+        "id": "b"
+      },
+      {
+        "id": "c"
+      }
+    ],
+    "edges": [
+      {
+        "id": 0,
+        "source": "a",
+        "target": "b"
+      },
+      {
+        "id": 1,
+        "source": "b",
+        "target": "c"
+      },
+      {
+        "id": 2,
+        "source": "c",
+        "target": "a"
+      }
+    ]
+  },
+  "request_parameters": {
+    "scoring_measure": "cosine",
+    "candidate_pairs": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "exclude_existing_edges": false,
+    "top_k": null
+  },
+  "expected_standard_neighborhood_cosine": 0.5,
+  "actual_upstream_score": 1.0,
+  "native_provenance": {
+    "id": "libcugraph-cosine-neighborhood-link",
+    "device": "gpu",
+    "implementation_language": "c++/cuda",
+    "python_runtime_required": false,
+    "runtime": "native",
+    "language": "CUDA/C++",
+    "library": "cuGraph",
+    "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+    "quality": "exact",
+    "hardware": {
+      "device_ordinal": 0,
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "cuda_runtime": 12090,
+      "cuda_driver": 12080
+    }
+  },
+  "explanation": "Pinned unweighted COSINE explicitly returns an indicator of nonempty neighborhood intersection, not intersection/sqrt(degree_u*degree_v). Weighted path normalizes only intersected coordinates and is not a repair for this contract."
+}

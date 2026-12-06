@@ -18,6 +18,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Link Prediction](#link_prediction)
 - [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs)
 - [Pairwise Network Alignment](#network_alignment)
+- [Compare graphs and compute canonical labels](#graph_isomorphism_canonical_labeling)
 
 ## SimRank and General Vertex-to-Vertex Structural Similarity {#simrank_vertex_similarity}
 
@@ -86,9 +87,9 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `libcugraph-overlap-coefficient-link` (optional build), `libcugraph-sorensen-dice-link` (optional build), `cugraph` (python; optional) | Numerical |
 
-**`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.
+**`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
 ### Run it
 
@@ -111,6 +112,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Jaccard link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Overlap-coefficient link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Sorensen-Dice link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_overlap_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_sorensen_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Graph Edit Distance and Maximum Common Subgraph {#graph_edit_distance_mcs}
 
@@ -210,3 +214,47 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
+
+## Compare graphs and compute canonical labels {#graph_isomorphism_canonical_labeling}
+
+Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.
+
+$$
+G and H are isomorphic when a bijection f:V(G)→V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.
+$$
+
+G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.
+
+**Example question:** “Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?”
+
+**Input assumptions.** direction: mode dependent; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `nauty` (optional build), `networkx` (python; optional) | — | Exact |
+
+**`graph-isomorphism-canonical-labeling`** — Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-isomorphism-canonical-labeling INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_isomorphism_canonical_labeling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/125_graph_isomorphism_canonical_labeling/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Rooted / unrooted tree isomorphism (AHU) — NetworkX](https://doi.org/10.1016/j.jsc.2013.09.003). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Nauty dense canonical labeling. Research reference, date not recorded · [Author code](https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz).

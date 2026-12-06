@@ -54,4 +54,18 @@ std::vector<double> cugraph_spectral_centrality(const WeightedGraph&, bool, doub
 HitsScores cugraph_hits_scores(const WeightedGraph&, double, std::uint64_t, int, Work&) {
   throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
 }
+std::vector<double> cugraph_similarity(const WeightedGraph&,
+    const std::vector<std::pair<VertexIndex, VertexIndex>>&, const std::string&, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+std::vector<std::uint64_t> cugraph_degrees(const WeightedGraph&, bool, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+std::vector<std::uint64_t> cugraph_vertex_triangles(const WeightedGraph&, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
+std::vector<std::size_t> cugraph_communities(const WeightedGraph&, const std::string&,
+    double, std::uint64_t, int, Work&) {
+  throw Failure("backend_unavailable", "libcugraph is not linked in this native build");
+}
 }  // namespace graphmine::runtime

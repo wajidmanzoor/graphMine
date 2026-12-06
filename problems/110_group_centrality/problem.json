@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "group_centrality",
+  "name": "Group centrality",
+  "category": "importance",
+  "problem_statement": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "optional",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "closeness",
+      "allowed_values": [
+        "closeness",
+        "betweenness",
+        "degree",
+        "greedy_betweenness"
+      ],
+      "description": "mode"
+    },
+    {
+      "name": "vertices",
+      "type": "array",
+      "required": false,
+      "default": [],
+      "description": "vertices"
+    },
+    {
+      "name": "k",
+      "type": "integer",
+      "required": false,
+      "default": 1,
+      "description": "k"
+    },
+    {
+      "name": "normalized",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "normalized"
+    },
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted",
+        "edge_weight"
+      ],
+      "description": "weight mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    },
+    {
+      "name": "vertices",
+      "type": "vertex_set",
+      "description": "Typed vertex set port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+    "exactness": "approximate",
+    "normalization": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

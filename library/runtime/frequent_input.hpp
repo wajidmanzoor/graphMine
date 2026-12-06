@@ -12,6 +12,8 @@ struct FrequentInput {
   };
   std::vector<Edge> edges;
 };
+struct CanonicalPattern { std::string key; json::object graph; };
+CanonicalPattern canonical_pattern(const FrequentInput&, const family_util::Vertices&, const family_util::Vertices&, Work&);
 std::shared_ptr<const ViewResult> frequent_collection_view(const json::value&, Work&);
 FrequentInput frequent_member_input(const Graph&, const CsrView&, const std::string& vertex_field,
     const std::string& edge_field, const std::string& loops, const std::string& parallel, Work&);

@@ -11,7 +11,7 @@
   },
   "single_source_shortest_paths": {
     "formula": "d(s,v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)",
-    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman–Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
+    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman\u2013Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
     "question": "What is the lowest-cost route from this location?"
   },
   "many_source_shortest_paths": {
@@ -367,7 +367,7 @@
   "local_clustering_coefficient": {
     "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
     "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
-    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
+    "question": "How often are a vertex\u2019s neighbors connected, and how clustered is the whole graph?"
   },
   "maximal_k_plex_counting": {
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
@@ -378,5 +378,255 @@
     "formula": "b(e)=sum_{s,t} sigma_st(e)/sigma_st",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
     "question": "Compute edge betweenness centrality."
+  },
+  "current_flow_centrality": {
+    "formula": "Solve L x=b for unit source-target currents.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.",
+    "question": "Compute current-flow centrality."
+  },
+  "structural_holes": {
+    "formula": "c(v)=sum_j (p_vj+sum_q p_vq p_qj)^2",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+    "question": "Compute structural holes."
+  },
+  "subgraph_centrality": {
+    "formula": "SC(v)=(exp(A))_vv; Estrada=trace(exp(A))",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.",
+    "question": "Compute subgraph centrality and estrada index."
+  },
+  "average_path_length_efficiency": {
+    "formula": "L=sum_{u!=v} d(u,v)/(n(n-1)); E=sum_{u!=v} 1/d(u,v)/(n(n-1))",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.",
+    "question": "Compute average path length and efficiency."
+  },
+  "degree_assortativity_distribution": {
+    "formula": "P(k)=|{v:degree(v)=k}|; s(G)=sum_{uv in E}degree(u)degree(v)",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+    "question": "Compute degree distribution and assortativity."
+  },
+  "reciprocity": {
+    "formula": "r=|{(u,v) in E:(v,u) in E}|/|E|",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.",
+    "question": "Compute directed reciprocity."
+  },
+  "rich_club_coefficient": {
+    "formula": "phi(k)=2 E_{>k}/(N_{>k}(N_{>k}-1))",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.",
+    "question": "Compute rich-club coefficient."
+  },
+  "small_world_coefficients": {
+    "formula": "sigma=(C/C_random)/(L/L_random); omega=L_random/L-C/C_lattice",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.",
+    "question": "Compute small-world coefficients."
+  },
+  "bipartite_measures": {
+    "formula": "c(u,v)=|N(u) intersect N(v)|/|N(u) union N(v)|",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.",
+    "question": "Compute bipartite clustering and redundancy."
+  },
+  "planarity": {
+    "formula": "G is planar iff it has an embedding in the plane with no edge crossings.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+    "question": "Compute planarity and planar embedding."
+  },
+  "treewidth_tree_decomposition": {
+    "formula": "width(T)=max_{bag B in T}|B|-1",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+    "question": "Compute tree decomposition and chordality."
+  },
+  "cycle_basis_girth": {
+    "formula": "girth(G)=min_{simple cycles C}|C|",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact cycle basis, minimum unweighted cycle basis, girth, or chordless cycles of a simple undirected graph. Drop loops, collapse parallel edges and ignore weights. Basis rows are vertex sets; chordless rows preserve cyclic order. Acyclic girth is null. Restore typed IDs.",
+    "question": "Compute cycle basis and girth."
+  },
+  "degree_sequence_realizability": {
+    "formula": "Exists simple G with sorted degrees d iff sum d is even and sum_{i<=k}d_i<=k(k-1)+sum_{i>k}min(d_i,k).",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+    "question": "Compute degree sequence realizability."
+  },
+  "graph_class_recognition": {
+    "formula": "Return the selected graph-class predicate P(G).",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact recognition of regular, strongly regular, distance regular, threshold, or asteroidal-triple-free simple undirected graphs. Drop loops, collapse parallel edges and ignore weights. Only the selected predicate is asserted; perfect-graph recognition is not provided by this upstream revision.",
+    "question": "Compute graph class recognition."
+  },
+  "graph_polynomials": {
+    "formula": "Chromatic P_G(q)=number of proper q-colorings.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+    "question": "Compute chromatic and tutte polynomials."
+  },
+  "disjoint_paths": {
+    "formula": "Maximize the number of mutually edge- or internally vertex-disjoint s-t paths.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+    "question": "Compute disjoint paths."
+  },
+  "global_min_cut": {
+    "formula": "min_{empty!=S!=V}sum_{u in S,v notin S}w_uv; vertex mode minimizes separator cardinality.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+    "question": "Compute global minimum cuts."
+  },
+  "gomory_hu_tree": {
+    "formula": "lambda_G(u,v)=minimum edge weight on the u-v tree path.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Gomory-Hu tree encoding pairwise minimum cuts in an undirected nonnegative-capacity graph. Drop loops and sum parallel edge weights, using unit capacity when absent. Preserve all typed IDs; empty input is unsupported. Tree edge weights are pairwise cut values.",
+    "question": "Compute gomory-hu cut tree."
+  },
+  "k_edge_vertex_connected_components": {
+    "formula": "Vertices share a k-component if the selected pair connectivity is at least k.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+    "question": "Compute higher-order connected components."
+  },
+  "edge_augmentation": {
+    "formula": "Find F subset nonedges such that edge_connectivity(G+F)>=k.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Find an unweighted augmentation to reach k-edge connectivity on simple undirected topology. Drop loops and collapse parallel edges. NetworkX is optimal for k=1 or k=2 and approximate for larger k; returned added pairs use existing typed IDs and are independently checked for k-edge connectivity.",
+    "question": "Compute edge-connectivity augmentation."
+  },
+  "graph_spanners": {
+    "formula": "d_G(u,v)<=d_H(u,v)<=stretch*d_G(u,v).",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded Baswana-Sen stretch spanner of simple undirected topology with nonnegative edge lengths. Drop loops and keep minimum parallel length. Return an original-vertex subgraph; stretch is a distance guarantee and edge sparsity is randomized, without a minimum-edge optimum claim.",
+    "question": "Compute graph spanner."
+  },
+  "min_spanning_arborescence": {
+    "formula": "Minimize or maximize sum_{e in T}w_e over spanning directed arborescences T.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Edmonds minimum or maximum spanning arborescence of a directed weighted graph. Drop loops, keep minimum or maximum parallel edge weight for the selected objective, and allow negative weights. The root is selected by the solver; no fixed-root claim. Reject infeasible inputs; preserve typed IDs.",
+    "question": "Compute minimum spanning arborescence."
+  },
+  "spanning_tree_count": {
+    "formula": "Number of spanning trees equals a cofactor determinant of the Laplacian.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Matrix-tree theorem count on simple unweighted undirected topology, or rooted out-arborescences of directed topology. Drop loops and collapse parallel edges; directed input requires a root. The determinant is numerical, returned as a finite float without rounding or an arbitrary-precision count claim.",
+    "question": "Compute spanning tree count."
+  },
+  "min_cost_flow": {
+    "formula": "min sum_e cost_e flow_e subject to capacity bounds and vertex demands.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact integer network-simplex minimum-cost flow on directed simple topology. Canonical edge weight is integral cost; attributes.capacity is a nonnegative integer (default one). Vertex demand rows cover all vertices and sum to zero. Drop loops, reject parallel arcs, preserve typed IDs, and report infeasibility explicitly.",
+    "question": "Compute minimum-cost flow."
+  },
+  "causal_dag_queries": {
+    "formula": "X is d-separated from Y conditional on Z iff no active trail connects them.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.",
+    "question": "Compute causal dag queries."
+  },
+  "dag_layering": {
+    "formula": "layer(v)=0 for sources, else 1+max_{u->v}layer(u).",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+    "question": "Compute dag generations and antichains."
+  },
+  "dominator_tree": {
+    "formula": "d dominates v iff every source-v path contains d.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+    "question": "Compute dominator tree."
+  },
+  "eulerian_path": {
+    "formula": "A trail uses every normalized edge exactly once.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.",
+    "question": "Compute eulerian path and eulerization."
+  },
+  "hamiltonian_path": {
+    "formula": "A path contains every tournament vertex exactly once.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.",
+    "question": "Compute tournament hamiltonian path."
+  },
+  "lowest_common_ancestor": {
+    "formula": "Return a common ancestor with no descendant that is also a common ancestor.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.",
+    "question": "Compute lowest common ancestors."
+  },
+  "negative_cycles_min_mean_cycle": {
+    "formula": "Exists cycle C with sum_{e in C}w_e<0.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
+    "question": "Compute negative-cycle detection."
+  },
+  "transitive_reduction_condensation": {
+    "formula": "Reduction preserves DAG reachability; condensation quotients by strongly connected components.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+    "question": "Compute transitive reduction and condensation."
+  },
+  "traveling_salesperson": {
+    "formula": "Approximate min sum of route lengths while visiting all vertices.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.",
+    "question": "Compute approximate traveling salesperson."
+  },
+  "tree_broadcast": {
+    "formula": "Minimize time until all tree vertices are informed when each informed vertex contacts at most one neighbor per time unit.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+    "question": "Compute tree broadcast time and center."
+  },
+  "group_centrality": {
+    "formula": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+    "question": "Compute group centrality."
+  },
+  "other_centralities": {
+    "formula": "NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.",
+    "question": "Compute additional centrality measures."
+  },
+  "citation_disruption_index": {
+    "formula": "Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.",
+    "question": "Compute citation disruption index."
+  },
+  "maximal_matching": {
+    "formula": "Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.",
+    "question": "Compute maximal matching."
+  },
+  "minimum_dominating_set": {
+    "formula": "NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.",
+    "question": "Compute approximate minimum dominating set."
+  },
+  "minimum_edge_cover": {
+    "formula": "Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.",
+    "question": "Compute minimum edge cover."
+  },
+  "community_quality_metrics": {
+    "formula": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+    "question": "Compute community quality metrics."
+  },
+  "graph_voronoi_cells": {
+    "formula": "Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.",
+    "question": "Compute graph voronoi cells."
+  },
+  "maximum_cut": {
+    "formula": "Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.",
+    "question": "Compute approximate maximum cut."
+  },
+  "graph_generators": {
+    "formula": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+    "question": "Compute random graph generators."
+  },
+  "line_graph_projection": {
+    "formula": "Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
+    "question": "Compute line graph and bipartite projection."
+  },
+  "negative_edge_sampling": {
+    "formula": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+    "question": "Compute negative edge sampling."
+  },
+  "graph_summarization": {
+    "formula": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
+    "question": "Compute snap aggregation and dedensification."
+  },
+  "resistance_distance": {
+    "formula": "Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.",
+    "question": "Compute resistance distance and kemeny constant."
+  },
+  "spectral_embedding": {
+    "formula": "NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+    "question": "Compute laplacian spectral embedding."
+  },
+  "graph_isomorphism_canonical_labeling": {
+    "formula": "G and H are isomorphic when a bijection f:V(G)\u2192V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.",
+    "notation": "G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.",
+    "question": "Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?"
   }
 }

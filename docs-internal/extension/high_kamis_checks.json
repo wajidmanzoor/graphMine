@@ -1,0 +1,130 @@
+{
+  "csv_ids": [
+    309
+  ],
+  "status": "fixtures passed; shared regression checkpoint pending",
+  "branch": "ext/3-high-kamis",
+  "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+  "upstream_changes": [],
+  "native_build": "/tmp/graphmine-ext3-kamis",
+  "cuda_off_build": "/tmp/graphmine-ext3-kamis-off",
+  "dependency_cache": "/tmp/graphmine-native-dependencies/kamis-40e0743a6235fc37d6a0c79c/install",
+  "validation": {
+    "development": {
+      "tests": "27",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.953"
+    },
+    "native_completion": {
+      "tests": "297",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.794"
+    },
+    "python_focused": {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "34",
+      "time": "0.498"
+    },
+    "enabled_ctest": {
+      "passed": 53,
+      "seconds": 4.25
+    },
+    "root_cuda_off_ctest": {
+      "passed": 59,
+      "disabled_gpu_checks": 17,
+      "seconds": 4.12
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native kamis profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-kamis-install/libexec/graphmine/graphmine-worker-kamis": "73725f11ad15dabf4f78be93c3731eee7270f333a7c7be2188a1a97a71b36bf3",
+        "/tmp/graphmine-ext3-kamis-install/lib/libgraphmine_runtime.so.2.0.0": "2e5d035aee9e9b878934a7c814092c223b5d4df11b2ca0f52b87d50696f998f6"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "9c9f573f50e026c1607748742e1d62ad17b39c7038d93bc077364a7c38f3765a",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "8745f9c70564dafc5994ee3c6b76a4f76307c4511db95b0709ae1f12a792e229",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kamis/validation/extension/high-kamis/installed/c-execve.log",
+          "execve_sha256": "24f0d90d8717809bb0a1418d9f047cfc55f1df8983f74a4c7f726128a753bb98",
+          "results_sha256": "14ca5b2b10d8a59382e47418d8e8fa82b05e6ed8df9e132f22c1afd1d41682cf"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "cba0be7e84b86523affaed7db8b8005fdb285889a5a64af869a5a2a078f6835a",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kamis/validation/extension/high-kamis/installed/cpp-execve.log",
+          "execve_sha256": "6cd99773877dc57d111267b6265caf7a9ae49cd442b685d6346fbe8639d5df97",
+          "results_sha256": "2298cda3d5187add165ddc6175f12c27e22f07832f7dfec30dcbbc3c695629b7"
+        }
+      ]
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "issues": []
+    },
+    "stub": {
+      "disabled_request_status": "backend_unavailable",
+      "build": "/tmp/graphmine-ext3-kamis-off/runtime",
+      "cuda_enabled": false
+    },
+    "family_validator": "16 families; 90 problems; passed",
+    "generated_catalog_check": "passed",
+    "python_analytics_audit": "command exited 0; historical absent evidence remains reported"
+  },
+  "shared_checkpoint": {
+    "python": "pending",
+    "agent": "pending"
+  },
+  "limits": [
+    "Explicit mode=heuristic only; exact remains the default and no optimum is certified.",
+    "Undirected simple projection, weights ignored, loops dropped and duplicates collapsed.",
+    "Vertices/arcs <=2^29-1 and seed <=INT32_MAX.",
+    "Upstream time_limit_seconds is a search limit; outer timeout cancels the entire worker group.",
+    "Empty input is returned trivially without launching upstream."
+  ],
+  "initial_corrections": [
+    "Installed tracing required the authorized unsandboxed runner because ptrace is blocked inside the sandbox.",
+    "Formal topic described a heuristic default and unrelated output field names; synchronized with the existing native exact default and typed vertex output."
+  ],
+  "dependency_reuse": "Verified cache reuse observed on final no-change build; all tracked upstream bytes checked against manifest. No broad Python/agent regression repeated.",
+  "evidence_artifacts": {
+    "validation/extension/high-kamis/audit.json": "372407a521a3a38bc29b231a14daff25efd91a2883cb5c81bc55e56b54de128b",
+    "validation/extension/high-kamis/development.xml": "baf5d852fa328df242a71bf3c93d0101488e3a080a057c59911510c1ea91fdc2",
+    "validation/extension/high-kamis/development.xml.native.metadata.json": "ef56a147d6ac76f40d5bcc8ae65d9d74bbaa7eab4027bb57a7afd2ab643ffb1c",
+    "validation/extension/high-kamis/enabled-oracles/centrality-cpu.json": "81983382d1f45c33c87c155966b9de94dc40aadab62dc66142b443b76894181d",
+    "validation/extension/high-kamis/enabled-oracles/centrality-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/cpu.json": "65fb24d15cb9276cf2ed34a8036e7cde040c4547f72bd112587d70b3f047e980",
+    "validation/extension/high-kamis/enabled-oracles/cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/flow-cpu.json": "53874ce1d82813a4367a6b7791e34881ad7bb98f169abd5f09c31cfeef364686",
+    "validation/extension/high-kamis/enabled-oracles/flow-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/matching-cpu.json": "357ebf7bc74401f1a211112c8db54eb7206fc162ca939cb7e27a13570dd8cc30",
+    "validation/extension/high-kamis/enabled-oracles/matching-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/mining-cpu.json": "0d329b2e244e5cdc1616d2e9f3fcfb1e63b737e44d776ea17de8d83d65fa97cc",
+    "validation/extension/high-kamis/enabled-oracles/mining-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/reference-cpu.json": "17740a16cdbe4482ac2b551965976050832ed052ee1e6e38206ba163d57c938f",
+    "validation/extension/high-kamis/enabled-oracles/reference-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/selection-cpu.json": "3c534432f0f4180da41dfe8eeda9cf4aa57e30ae49bda9533e64faa434d74737",
+    "validation/extension/high-kamis/enabled-oracles/selection-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/enabled-oracles/structure-cpu.json": "92fb9dbb6a93bc94f0842e141459b03c7787f5cbab190841500e13543681b158",
+    "validation/extension/high-kamis/enabled-oracles/structure-cpu.json.metadata.json": "8597d14a3e73c2782b6ea2a95daf026a115b13c79c94ffeada58b5ffb39c5566",
+    "validation/extension/high-kamis/installed/c-results.json": "14ca5b2b10d8a59382e47418d8e8fa82b05e6ed8df9e132f22c1afd1d41682cf",
+    "validation/extension/high-kamis/installed/cpp-results.json": "2298cda3d5187add165ddc6175f12c27e22f07832f7dfec30dcbbc3c695629b7",
+    "validation/extension/high-kamis/installed/summary.json": "a46379d4a950d5c46d09fa1d229260802b922606df9bb650ad12f543aef3edde",
+    "validation/extension/high-kamis/native-completion.xml": "39bcbdbd1f92a5e23230d22aeeeaa7f04b1907440d4f8dd5c2118ebc6a2cc4a5",
+    "validation/extension/high-kamis/native-completion.xml.native.metadata.json": "e509925c0d183ce333475dec08ec9a6324b37435a6d65312e3c53590fb4d1b02",
+    "validation/extension/high-kamis/python-focused.xml": "2e3273645b85dc7bcc95b9c9afffc0c23a9d7f34af18bf6719aa987239048bbc",
+    "validation/extension/high-kamis/python-focused.xml.metadata.json": "63e82ac3a0208f3510892477135d129e588b2f13e1dd0ea0fb5f68f383d32a7d",
+    "validation/extension/high-kamis/stub.json": "bb0fe51628be44e4330b5b901fe5afcd33c132066d1b08f9de163b354a78376d"
+  }
+}

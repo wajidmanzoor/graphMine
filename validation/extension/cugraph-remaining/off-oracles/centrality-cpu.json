@@ -1,0 +1,42 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 14,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "degree",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 10632,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "betweenness",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2658,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "weighted",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2916,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "boundaries",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 39,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  }
+]

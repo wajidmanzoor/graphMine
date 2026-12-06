@@ -1,0 +1,17 @@
+{
+  "check": "gpu-focused",
+  "started_utc": "2026-12-06T01:49:22.984380+00:00",
+  "wall_seconds": 2.507,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "library/tests/test_native_cugraph_remaining.py",
+    "library/tests/test_native_cugraph_extension.py",
+    "--junitxml=validation/extension/cugraph-remaining/gpu-focused.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-gpu-focused.log",
+  "reused": false
+}

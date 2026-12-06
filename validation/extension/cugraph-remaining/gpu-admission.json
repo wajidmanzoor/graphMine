@@ -1,0 +1,40 @@
+{
+  "profiles": [
+    {
+      "problem": "community-detection",
+      "backend": "libcugraph-ensemble-clustering-ecg",
+      "verified": true
+    },
+    {
+      "problem": "community-detection",
+      "backend": "libcugraph-leiden-community-detection",
+      "verified": true
+    },
+    {
+      "problem": "community-detection",
+      "backend": "libcugraph-louvain-modularity-optimization",
+      "verified": true
+    },
+    {
+      "problem": "triangle-counting",
+      "backend": "libcugraph-vertex-triangle-counting",
+      "verified": true
+    },
+    {
+      "problem": "degree-centrality",
+      "backend": "libcugraph",
+      "verified": true
+    },
+    {
+      "problem": "link-prediction",
+      "backend": "libcugraph-overlap-coefficient-link",
+      "verified": true
+    },
+    {
+      "problem": "link-prediction",
+      "backend": "libcugraph-sorensen-dice-link",
+      "verified": true
+    }
+  ],
+  "verification_issues": []
+}

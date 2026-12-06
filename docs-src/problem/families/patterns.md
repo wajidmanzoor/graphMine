@@ -62,6 +62,7 @@ The [problem details](../explorer.md#problem/subgraph_isomorphism) list required
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [gMatch: A Fast GPU-Based Subgraph Matching System](https://arxiv.org/abs/2604.10601). PVLDB 2026, 2026 · [Author code](https://github.com/SJTU-Liquid/gMatch).
+- [VF2 / VF2++ / VF3 and GPU matchers — NetworkX](https://doi.org/10.1109/TPAMI.2004.75). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Frequent Subgraph Mining {#frequent_subgraph_mining}
 
@@ -85,9 +86,9 @@ A pattern is frequent when its graph-collection support reaches the declared thr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `igraph` (python; optional) | — | Exact |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `gbolt` (optional build), `igraph` (python; optional) | — | Exact |
 
-**`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
+**`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
 
 ### Run it
 
@@ -106,7 +107,7 @@ The [problem details](../explorer.md#problem/frequent_subgraph_mining) list requ
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- gBolt gSpan native CPU integration. Research reference, date not recorded · [Author code](https://github.com/Jokeren/gBolt).
 
 ## Frequent Subgraphs in One Labeled Graph {#single_graph_frequent_subgraph_mining}
 
