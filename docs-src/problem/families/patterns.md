@@ -40,7 +40,7 @@ f is injective; induced mode also preserves nonedges, and declared label predica
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp`, `networkx` (python; optional) | `gmatch` (optional build) | Exact |
+| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp`, `networkx` (python; optional), `networkx-ismags-symmetry-aware` (python; optional) | `gmatch` (optional build) | Exact |
 
 **`subgraph-isomorphism`** — Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.
 
@@ -62,6 +62,8 @@ The [problem details](../explorer.md#problem/subgraph_isomorphism) list required
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [gMatch: A Fast GPU-Based Subgraph Matching System](https://arxiv.org/abs/2604.10601). PVLDB 2026, 2026 · [Author code](https://github.com/SJTU-Liquid/gMatch).
+- [VF2 / VF2++ / VF3 and GPU matchers — NetworkX](https://doi.org/10.1109/TPAMI.2004.75). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- ISMAGS (symmetry-aware matching) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Frequent Subgraph Mining {#frequent_subgraph_mining}
 

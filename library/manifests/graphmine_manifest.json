@@ -924,6 +924,25 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "A valid known lower bound on the optimal clique size."
+          },
+          {
+            "name": "objective",
+            "type": "enum",
+            "required": false,
+            "default": "cardinality",
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "allowed_values": [
+              "cardinality",
+              "vertex_weight"
+            ]
+          },
+          {
+            "name": "vertex_weights",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -959,7 +978,8 @@
         "validation_rules": [
           "Every returned set is a clique.",
           "Every returned clique has maximum_size vertices.",
-          "optimal=true is valid only when no larger clique exists."
+          "optimal=true is valid only when no larger clique exists.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "An empty graph has maximum_size 0 and one empty solution conventionally represented by an empty clique list.",
@@ -978,6 +998,9 @@
             "end-to-end time",
             "peak memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective."
         }
       }
     },
@@ -1368,9 +1391,22 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "Optionally materialize the vertices and edges of one k-core in addition to the full decomposition."
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "core",
+            "description": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port.",
+            "allowed_values": [
+              "core",
+              "onion",
+              "corona"
+            ]
           }
         ],
-        "required_outputs": [
+        "required_outputs": [],
+        "optional_outputs": [
           {
             "name": "core_number_by_vertex",
             "type": "map<vertex_id,integer>",
@@ -1380,9 +1416,7 @@
             "name": "degeneracy",
             "type": "integer",
             "description": "Maximum core number in the graph."
-          }
-        ],
-        "optional_outputs": [
+          },
           {
             "name": "requested_core_vertices",
             "type": "array<vertex_id>",
@@ -1408,7 +1442,8 @@
         "validation_rules": [
           "Every vertex assigned core c belongs to the c-core.",
           "No vertex belongs to a core with order greater than its reported core number.",
-          "The requested k-core equals vertices with core number at least k."
+          "The requested k-core equals vertices with core number at least k.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Isolated vertices have core number zero.",
@@ -1427,6 +1462,9 @@
             "peak memory",
             "edges processed per second"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port."
         }
       }
     },
@@ -2205,9 +2243,11 @@
               "louvain",
               "leiden",
               "ecg",
-              "infomap"
+              "infomap",
+              "asynchronous_fluid",
+              "girvan_newman"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
           },
           {
             "name": "label_propagation_iterations",
@@ -2224,6 +2264,14 @@
             "default": 0,
             "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
             "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
+          },
+          {
+            "name": "num_communities",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -2272,7 +2320,10 @@
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
           "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
-          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
+          "executable_profiles": {
+            "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+          }
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -2392,6 +2443,44 @@
               "approximate"
             ],
             "description": "Whether approximation or sampling is permitted for expensive measures."
+          },
+          {
+            "name": "ranking_model",
+            "type": "enum",
+            "required": false,
+            "default": "pagerank",
+            "description": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "allowed_values": [
+              "pagerank",
+              "birank"
+            ]
+          },
+          {
+            "name": "normalization",
+            "type": "enum",
+            "required": false,
+            "default": "standard",
+            "description": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "allowed_values": [
+              "standard",
+              "bipartite"
+            ]
+          },
+          {
+            "name": "sources",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
+          },
+          {
+            "name": "targets",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -2433,7 +2522,10 @@
             "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). baseline_mode=uniform remains the default. Explicit baseline_mode=neighbor_offset instead solves z=alpha*A^T*z + alpha*A^T*1 + beta*1, as implemented by the pinned NetworKit routine; alpha must be strictly positive for that backend. Verify the normalized residual against its nonuniform positive baseline, without changing the upstream iteration. NetworKit likewise requires explicit max_iterations=null and honors the job deadline; the default capped uniform-beta profile is unchanged.",
             "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance.",
             "closeness-centrality": "For the chosen incoming/outgoing/undirected-projection distances, let r(v) count reachable vertices including v and S(v) sum their positive distances. wasserman_faust (default) gives (r-1)^2/((n-1)*S), or zero when S=0. standard gives (n-1)/S and requires connected/strongly connected input; singleton scores zero. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. Return complete float64 scores and typed IDs.",
-            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively."
+            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively.",
+            "pagerank/networkx": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "degree-centrality/networkx": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "betweenness-centrality/networkx": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged."
           }
         },
         "validation_rules": [
@@ -3193,7 +3285,10 @@
           "objective": "Choose seed_set of size seed_set_size maximizing expected_spread under diffusion_model, where expected_spread is the expectation over the model's randomness of the number of eventually-activated vertices.",
           "exactness": "Exact computation of expected_spread is #P-hard in general; guarantee_met=true requires the disclosed approximation_guarantee and failure_probability to hold under the estimation_method's established theoretical bounds.",
           "duplicate_policy": "seed_set contains each vertex at most once.",
-          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence."
+          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence.",
+          "executable_profiles": {
+            "influence-maximization/networkx": "NetworkX VoteRank is a heuristic seed selector for explicit independent-cascade probabilities restricted to zero or one. Drop zero-probability arcs, require exactly the requested seed count from upstream, and certify deterministic spread by reachability. No fractional-probability influence approximation ratio is claimed."
+          }
         },
         "validation_rules": [
           "seed_set has exactly seed_set_size distinct vertices that exist in the graph.",

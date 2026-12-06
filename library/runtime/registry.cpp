@@ -738,7 +738,7 @@ const std::vector<Problem>& definitions() {
               "no drawing optimality claim. Project direction, drop loops, collapse unweighted or "
               "sum weighted parallels.",
               {{"dimensions", parameter("integer", 2)},
-               {"force_model", choice("fruchterman_reingold", {"fruchterman_reingold"})},
+               {"force_model", choice("fruchterman_reingold", {"fruchterman_reingold", "kamada_kawai"})},
                {"weight_mode", weights},
                {"iterations", parameter("integer", 50)},
                {"random_seed", parameter("integer", 0)},
@@ -782,7 +782,9 @@ const std::vector<Problem>& definitions() {
               "bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, "
               "ignore weights. Single-source output excludes itself. Top-k ports explicitly "
               "disclose omitted pairs.",
-              {{"query_mode", parameter("string", nullptr, true)},
+              {{"similarity_measure", choice("simrank", {"simrank", "panther"})},
+               {"path_length", positive(5)}, {"random_seed", parameter("integer", 0)},
+               {"query_mode", parameter("string", nullptr, true)},
                {"source_vertex", parameter("vertex_id", nullptr, false, true)},
                {"target_vertex", parameter("vertex_id", nullptr, false, true)},
                {"decay_factor", real(0.8, 0, 1)},
@@ -854,8 +856,9 @@ const std::vector<Problem>& definitions() {
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap"})},
-               {"label_propagation_iterations", positive(1000)}},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman"})},
+               {"label_propagation_iterations", positive(1000)},
+               {"num_communities", parameter("integer", nullptr, false, true)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
               {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend,
                extension_backend("libcugraph-ensemble-clustering-ecg", "approximate"),
@@ -1025,17 +1028,21 @@ const std::vector<Problem>& definitions() {
               "Shortest paths between selected vertex sets",
               "Selected origins and destinations, or all vertices for null. Nonnegative lengths, "
               "minimum parallel length and preserved direction; CPU exact costs and GPU float64 "
-              "costs.",
+              "costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; "
+              "negative cycles are rejected.",
               {{"origins", parameter("array", nullptr, false, true)},
                {"destinations", parameter("array", nullptr, false, true)},
-               {"weight_mode", choice("edge_weight", {"edge_weight", "unweighted"})}},
+               {"weight_mode", choice("edge_weight", {"edge_weight", "unweighted"})},
+               {"weight_policy", choice("nonnegative", {"nonnegative", "allow_negative"})}},
               {{"distances", port("table")}}, gpu),
          many_shortest_paths},
         {card("spanning-tree-forest", "spanning_tree_forest", "Minimum or maximum spanning forest",
               "Undirected weighted forests with isolates retained. Negative lengths are allowed. "
-              "Keep minimum or maximum parallel weights according to the objective; discard loops.",
-              {{"objective", choice("minimum", {"minimum", "maximum"})},
-               {"require_connected", parameter("boolean", false)}},
+              "Keep minimum or maximum parallel weights according to the objective; discard loops. "
+              "Explicit random_uniform or random_product samples a connected spanning tree through "
+              "NetworkX; seed controls replay and no optimization is claimed.",
+              {{"objective", choice("minimum", {"minimum", "maximum", "random_uniform", "random_product"})},
+               {"require_connected", parameter("boolean", false)}, {"seed", parameter("integer", 0)}},
               {{"vertices", port("vertex_set")}, {"edges", port("edge_set")}}, gpu),
          spanning_forest},
         {card("connected-components", "connected_components", "Connected vertex groups",
@@ -1053,7 +1060,8 @@ const std::vector<Problem>& definitions() {
         {card("pagerank", "centrality_influential_node_mining", "PageRank influence scores",
               "Directed random-walk scores with uniform restart and dangling distribution. Drop "
               "loops, sum parallel weights and independently verify the fixed-point residual.",
-              {{"alpha", real(0.85, 0, 1)},
+              {{"ranking_model", choice("pagerank", {"pagerank", "birank"})},
+               {"alpha", real(0.85, 0, 1)},
                {"tolerance", real(1e-9, 0)},
                {"max_iterations", positive(1000)},
                {"weight_mode", weights}},
@@ -1065,6 +1073,7 @@ const std::vector<Problem>& definitions() {
               "semantics. Drop loops, collapse duplicate edges and ignore weights. Optional "
               "normalization divides by n-1; isolates score zero.",
               {{"normalized", parameter("boolean", true)},
+               {"normalization", choice("standard", {"standard", "bipartite"})},
                {"direction_mode",
                 choice("outgoing", {"outgoing", "incoming", "both", "undirected_projection"})}},
               {{"scores", port("vertex_scores")}}, spectral_gpu),
@@ -1076,7 +1085,9 @@ const std::vector<Problem>& definitions() {
               "weighted paths; GPU profiles use unweighted paths with declared floating-point "
               "arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
               {{"normalized", parameter("boolean", true)}, {"weight_mode", weights},
-               {"sample_size", positive(nullptr, true)}, {"random_seed", parameter("integer", 42)}},
+               {"sample_size", positive(nullptr, true)}, {"random_seed", parameter("integer", 42)},
+               {"sources", parameter("array", nullptr, false, true)},
+               {"targets", parameter("array", nullptr, false, true)}},
               {{"scores", port("vertex_scores")}}, betweenness_backends),
          betweenness},
         {card("eigenvector-centrality", "centrality_influential_node_mining",
@@ -1115,11 +1126,12 @@ const std::vector<Problem>& definitions() {
               networkit_exact, false), eccentricity_diameter_radius},
         {card("local-clustering-coefficient", "local_clustering_coefficient",
               "Measure neighbor clustering and transitivity",
-              "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
-              {{"direction_mode", choice("undirected_projection", {"undirected_projection"})},
+              "Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+              {{"mode", choice("triangle", {"triangle", "square", "generalized_degree"})},
+               {"direction_mode", choice("undirected_projection", {"undirected_projection"})},
                {"weight_mode", choice("unweighted", {"unweighted"})}},
               {{"scores", port("vertex_scores")}, {"transitivity", port("scalar")},
-               {"average_clustering", port("scalar")}}, clustering_backends, false), local_clustering_coefficient},
+               {"average_clustering", port("scalar")}, {"generalized_degree", port("table")}}, clustering_backends, false), local_clustering_coefficient},
         {card("hits", "hits_hubs_authorities", "Rank hubs and authorities",
               "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
               {{"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
@@ -1150,7 +1162,7 @@ const std::vector<Problem>& definitions() {
               {{"scoring_measure",
                 choice("jaccard",
                        {"jaccard", "common_neighbors", "adamic_adar", "resource_allocation",
-                        "preferential_attachment", "sorensen", "overlap", "cosine"})},
+                        "preferential_attachment", "sorensen", "overlap", "cosine", "community_common_neighbors", "community_resource_allocation", "within_inter_cluster"})},
                {"candidate_pairs", parameter("array", nullptr, false, true)},
                {"exclude_existing_edges", parameter("boolean", true)},
                {"top_k", positive(nullptr, true)}},
@@ -1258,8 +1270,12 @@ const std::vector<Problem>& definitions() {
         {card("maximum-clique", "maximum_clique", "Find the largest fully connected group",
               "Exact maximum clique, optionally all tied optima. Undirected simple projection; "
               "loops, duplicate edges and weights ignored. Original GPU witnesses are checked by "
-              "native coloring or exact search; ties use native materialization.",
-              {{"return_all_ties", parameter("boolean", false)}},
+              "native coloring or exact search; ties use native materialization. Explicit vertex_weight "
+              "uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties "
+              "must be false and edge weights remain ignored.",
+              {{"return_all_ties", parameter("boolean", false)},
+               {"objective", choice("cardinality", {"cardinality", "vertex_weight"})},
+               {"vertex_weights", parameter("array", nullptr, false, true)}},
               {{"groups", port("vertex_groups")}, {"vertices", port("vertex_set")}},
               original_mining_backends("maximum-clique")),
          maximum_clique},
@@ -1294,8 +1310,11 @@ const std::vector<Problem>& definitions() {
          truss},
         {card("k-core", "k_core_decomposition", "Find the well-connected core",
               "Exact core numbers and optional selected vertices. Undirected simple projection; "
-              "loops, duplicate edges and weights ignored. Isolates have core number zero.",
-              {{"requested_k", parameter("integer", nullptr, false, true)}},
+              "loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit "
+              "onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. "
+              "The Python NetworkX profile supplies these distinct modes.",
+              {{"requested_k", parameter("integer", nullptr, false, true)},
+               {"mode", choice("core", {"core", "onion", "corona"})}},
               {{"scores", port("vertex_scores")}, {"vertices", port("vertex_set")}}, core_backends),
          core_numbers},
         {card("maximum-independent-set", "maximum_independent_set",
@@ -1311,8 +1330,9 @@ const std::vector<Problem>& definitions() {
               "Cover every connection with as few vertices as possible",
               "Exact minimum vertex cover, or decision against k, from a maximum independent set. "
               "Undirected simple projection; loops, duplicate edges and weights ignored. Native "
-              "complement construction and search are bounded.",
-              {{"mode", choice("exact", {"exact", "decision"})},
+              "complement construction and search are bounded. Explicit approximate mode uses the "
+              "NetworkX local-ratio 2-approximation and does not certify minimality.",
+              {{"mode", choice("exact", {"exact", "decision", "approximate"})},
                {"k", parameter("integer", nullptr, false, true)}},
               {{"vertices", port("vertex_set")}}, original_mining_backends("maximum-clique")),
          minimum_vertex_cover}};

@@ -17,6 +17,6 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y cmake libboost-json-dev libssl-dev liblapack-dev libicu-dev
-        python -m pip install -c agent/constraints-cpu.txt -e 'agent[test,databases]' -e 'python/graphmine[test]' networkx scipy rapidfuzz cvxpy gudhi
+        python -m pip install -c agent/constraints-cpu.txt -e 'agent[test,databases]' -e 'python/graphmine[test]' 'networkx @ https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c' scipy rapidfuzz cvxpy gudhi 'sympy>=1.13,<2'
         npm ci --prefix agent/frontend
         npm ci --prefix agent/visualization

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "treewidth_tree_decomposition",
+  "name": "Tree decomposition and chordality",
+  "category": "structure",
+  "problem_statement": "Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "min_fill",
+      "allowed_values": [
+        "min_fill",
+        "min_degree",
+        "chordal"
+      ],
+      "description": "mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "width",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    },
+    {
+      "name": "bags",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    },
+    {
+      "name": "tree_edges",
+      "type": "table",
+      "description": "Typed table port for the selected mode."
+    },
+    {
+      "name": "chordal",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "width(T)=max_{bag B in T}|B|-1",
+    "exactness": "approximate",
+    "normalization": "Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

@@ -86,6 +86,22 @@ def _load_unlocked():
             temporal,
             topology,
             traversal,
+            networkx_centrality,
+            networkx_measures,
+            networkx_existing,
+            networkx_structure,
+            networkx_connectivity,
+            networkx_paths,
+            networkx_selection,
+            networkx_communities,
+            networkx_preparation,
+            networkx_spectral,
+            networkx_similarity,
+            networkx_motifs,
+            networkx_records,
+            networkx_comparison,
+            networkx_modes,
+            networkx_learning,
         )
         # The reference API has always offered these GPU profiles. Keep their
         # public ID distinct from native libcugraph and register each pair.

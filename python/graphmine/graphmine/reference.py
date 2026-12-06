@@ -29,7 +29,8 @@ _CPU_BACKENDS = frozenset(
 def implementation_hash() -> str:
     digest = hashlib.sha256()
     root = Path(__file__).parent
-    for path in sorted(root.rglob("*.py")):
+    paths = [*root.rglob("*.py"), *(p for p in (root / "upstream").rglob("*") if p.is_file())]
+    for path in sorted(paths):
         digest.update(str(path.relative_to(root)).encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()
@@ -85,6 +86,9 @@ def run(
     provider_version = platform.python_version() if definition.library == "python" else version(definition.library)
     if backend != "cugraph" and provider_version is None:
         raise BackendUnavailable(f"Install the {definition.library} dependency for {problem}/{definition.backend}")
+    if definition.library == "networkx" and backend != "cugraph":
+        from .algorithms._networkx import verify_source
+        verify_source()
     provenance = {
         "id": definition.backend,
         "device": "cpu",

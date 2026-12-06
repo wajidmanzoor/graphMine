@@ -73,6 +73,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Wedge-Parallel Triangle Counting for GPUs](https://doi.org/10.1007/978-3-031-99872-0_1). Euro-Par 2025, 2025 · [Author code](https://github.com/jeffreyspaan/wedge-parallel-triangle-counting).
 - cuGraph Vertex triangle counting — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Exact Triangle Counting for Dynamic Graphs on GPU](https://doi.org/10.1109/TPDS.2025.3627974). IEEE TPDS, 2026 · [Author code](https://github.com/WXZ0v0/EDTC).
+- triangles — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Pinned cuGraph cugraph_triangle_count. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs {#butterfly_counting_bipartite}
@@ -97,7 +98,7 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `gamma-butterfly` (optional build) | Exact |
+| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional), `networkx-bipartite-butterflies` (python; optional) | `graphminer` (optional build), `gamma-butterfly` (optional build) | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
@@ -122,6 +123,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
 - [Efficient Load-Balanced Butterfly Counting on GPU](https://doi.org/10.14778/3551793.3551806). PVLDB 15(11), 2022.
 - [Accelerating Biclique Counting on GPU](https://arxiv.org/abs/2403.07858). IEEE ICDE 2024, 2024.
+- bipartite.butterflies — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graphlet Counting {#graphlet_counting}
 
@@ -192,7 +194,7 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional), `networkx-4-5-cycle` (python; optional), `networkx-triadic-census-16` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
 
@@ -215,6 +217,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [DuMato: A Dynamic GPU System for Graph Pattern Mining](https://doi.org/10.1016/j.jpdc.2024.104903). Journal of Parallel and Distributed Computing, 2024 · [Author code](https://github.com/samuelbferraz/DuMato).
+- Triadic census (16 directed triads) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- 4- and 5-cycle counting — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Temporal Motif Mining {#temporal_motif_mining}
 
@@ -261,3 +265,4 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Everest: GPU-Accelerated System for Mining Temporal Motifs](https://www.vldb.org/pvldb/vol17/p162-yuan.pdf). PVLDB, 2024 · [Author code](https://github.com/yichao-yuan-99/Everest).
 - [Mayura: Exploiting Similarities in Motifs for Temporal Co-Mining](https://arxiv.org/abs/2507.14813). PVLDB, 2025 · [Author code](https://github.com/singam-sanjay/Mayura).
+- Time-respecting VF2 matcher — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

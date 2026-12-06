@@ -72,6 +72,12 @@ def main():
     args = parser.parse_args()
     _, document = read_taxonomy()
     if args.native_json:
+        # A native build embeds only native runnable membership. Python-only
+        # problems remain in the unified catalog and its generated modules.
+        native = set(registry_problems(ROOT))
+        document = deepcopy(document)
+        for family in document["families"]:
+            family["problems"] = [p for p in family["problems"] if p in native]
         args.native_json.write_text(json.dumps({**problem_metadata(ROOT), **document}, ensure_ascii=False))
         return
     content = generated_source()

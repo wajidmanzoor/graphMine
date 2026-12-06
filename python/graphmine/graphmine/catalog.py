@@ -227,13 +227,19 @@ def python_catalog(contracts=None):
                   "dependency_extra": "gpu" if bid == "cugraph" else None if provider == "python" else "reference",
                   "evidence_status": "requires_matching_validation_report",
                   "source_pin_status": "installed distribution version recorded per execution"}
+        if provider == "networkx":
+            from .algorithms._networkx import PROFILE_LIMITS
+            limits["parameters"].update(PROFILE_LIMITS.get((identifier,bid),{}))
+            limits["source_pin_status"] = "installed Python source hashes verified against pinned upstream archive before execution"
+            limits["license_file"] = "graphmine/upstream/networkx/LICENSE.txt"
         if canonical:
             limits["contract_adapter"] = "legacy-reference-v1"
         card["backends"] = [{
             "id": bid, "device": "gpu" if bid == "cugraph" else "cpu",
             "runtime": "python", "language": "Python/CUDA" if bid == "cugraph" else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else None,
+            "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

@@ -16,13 +16,14 @@ def record_execution_evidence(request):
     def snapshot():
         return {
             str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted([*root.rglob("*.py"), root / "graphmine/_catalog.json"])
+            for path in sorted([*root.rglob("*.py"), root / "graphmine/_catalog.json",
+                                *(p for p in (root / "graphmine/upstream").rglob("*") if p.is_file())])
         }
 
     before = snapshot()
 
     def contracts():
-        paths = sorted((repository / "problems").glob("[0-9][0-9]_*/problem.json"))
+        paths = sorted((repository / "problems").glob("[0-9]*_*/problem.json"))
         paths += sorted((repository / "problems").glob("*_input.schema.json"))
         paths.append(root / "pyproject.toml")
         return {

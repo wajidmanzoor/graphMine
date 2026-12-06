@@ -86,7 +86,7 @@ This illustrates an upper-tail empirical test; the declared null model, tail, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp`, `networkx` (python; optional) | — | Statistical estimate |
+| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp`, `networkx` (python; optional), `networkx-configuration-model-double` (python; optional) | — | Statistical estimate |
 
 **`null-model-significance`** — Uniform G(n,m), or uniform stub pairing conditioned on simplicity and exact degree invariants. Dense fixed-degree graphs use complement sampling. Preserve direction, discard loops and collapse duplicates. Statistics: triangles, directed triangles, k-cliques, density or a supplied-partition modularity. Report every sample, population standard deviation and declared empirical tail; no hidden pseudocount.
 
@@ -107,4 +107,4 @@ The [problem details](../explorer.md#problem/null_model_significance_testing) li
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- configuration_model, double_edge_swap, gnm_random_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
