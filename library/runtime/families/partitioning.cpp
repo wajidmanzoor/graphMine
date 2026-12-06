@@ -285,7 +285,7 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
   std::vector<std::size_t> selected;
   std::vector<Exact> best_sizes;
   Exact best_cut = 0;
-  partitions(n, k, k, work, [&](const auto& parts) {
+  const auto evaluate = [&](const auto& parts) {
     work.tick(n);
     std::vector<Exact> sizes(k, 0), boundary(k, 0);
     for (VertexIndex v = 0; v < n; ++v) sizes[parts[v]] += weights[v];
@@ -310,7 +310,54 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
       best_sizes = sizes;
       best_cut = cut;
     }
-  });
+  };
+  if (backend == "metis") {
+    if (quality != "approximate" || objective != "edge_cut")
+      throw Failure("unsupported_input", "METIS requires approximate edge_cut partitioning");
+    constexpr std::int64_t limit = (std::int64_t{1} << 29) - 1;
+    if (n > static_cast<std::size_t>(limit) || normalized.size() > static_cast<std::size_t>(limit))
+      throw Failure("unsupported_input", "METIS vertex/edge count exceeds 2^29-1");
+    const auto integral = [&](const Exact& value) {
+      if (value <= 0 || value > limit)
+        throw Failure("unsupported_input", "METIS weights must be positive integers with totals <= 2^29-1");
+      const auto integer = value.convert_to<std::int64_t>();
+      if (value != integer) throw Failure("unsupported_input", "METIS requires integral weights");
+      return integer;
+    };
+    json::array vertex_weights, input_edges;
+    if (total > limit) throw Failure("unsupported_input", "METIS vertex-weight total exceeds 2^29-1");
+    for (const auto& weight : weights) { work.tick(); vertex_weights.push_back(integral(weight)); }
+    Exact edge_total = 0;
+    for (const auto& edge : normalized) {
+      work.tick(); edge_total += edge.weight;
+      if (edge_total > limit) throw Failure("unsupported_input", "METIS edge-weight total exceeds 2^29-1");
+      input_edges.push_back(json::array{edge.u, edge.v, integral(edge.weight)});
+    }
+    // Upstream balances only an upper floating-point target. Validate the
+    // original exact lower AND upper bounds independently before returning.
+    const double upper_ratio = std::min(Exact(1 + tolerance), Exact(n)).convert_to<double>();
+    const auto response = metis_call(n, input_edges,
+        {{"num_parts", k}, {"vertex_weights", vertex_weights}, {"upper_ratio", upper_ratio}}, work);
+    const auto& labels = response.at("assignment").as_array();
+    if (labels.size() != n) throw Failure("backend_failure", "METIS assignment omitted vertices");
+    std::vector<std::size_t> parts;
+    std::map<std::uint64_t, std::size_t> canonical;
+    for (const auto& label : labels) {
+      work.tick(); const auto id = uint(label, "METIS partition label");
+      if (id >= k) throw Failure("backend_failure", "METIS returned an invalid part label");
+      auto [it, inserted] = canonical.emplace(id, canonical.size());
+      parts.push_back(it->second);
+    }
+    if (canonical.size() != k)
+      throw Failure("backend_failure", "METIS did not produce the requested nonempty parts; infeasibility is not certified");
+    evaluate(parts);
+    if (!best)
+      throw Failure("backend_failure", "METIS output violates GraphMine's exact lower or upper balance bound; infeasibility is not certified");
+    if (best_cut != exact_number(response.at("edge_cut"), "METIS cut"))
+      throw Failure("backend_failure", "METIS edge cut disagrees with the independently recomputed objective");
+  } else {
+    partitions(n, k, k, work, evaluate);
+  }
   json::object resolved{
       {"num_parts", k},
       {"balance_mode", balance_mode},
@@ -342,11 +389,17 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
                     {"balanced", true},
                     {"part_sizes", sizes},
                     {"part_sizes_exact", sizes_exact},
-                    {"optimal", true}};
+                    {"optimal", backend != "metis"}};
   exact_field(data, "objective_value", *best);
   exact_field(data, "edge_cut", best_cut);
   exact_field(data, "imbalance_ratio", deviation);
-  return assignment_output(graph, selected, resolved, data, work);
+  auto result = assignment_output(graph, selected, resolved, data, work,
+                                  backend == "metis" ? "approximate" : "exact");
+  if (backend == "metis") result["diagnostics"] = json::object{
+      {"solver", "unchanged METIS_PartGraphKway"}, {"seed", 0},
+      {"independent_check", "partition coverage, nonempty parts, exact balance bounds and edge cut"},
+      {"optimality", "not certified"}};
+  return result;
 }
 json::object signed_balance(const Graph& graph, const json::object& args, const std::string&, int,
                             Work& work) {

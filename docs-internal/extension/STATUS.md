@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 4 LAGraph/private-fork candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -124,6 +124,22 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority METIS batch
+
+CSV 135 passed focused acceptance using the unchanged METIS k-way partitioner
+and GKlib in an isolated native CPU worker, default OFF. This is approximate
+edge-cut minimization; exact default behavior remains unchanged. The adapter
+checks both balance bounds, nonempty parts, restored IDs and the objective.
+
+299 enabled and 270 CUDA-off completion checks passed (7.0/6.3 s including
+harness startup); both builds passed 42 oracle suites / 129,076 requests
+(16.3/16.5 s). CTest passed 53 enabled and 59 CUDA-off checks, with 17 GPU
+checks disabled. Two installed C/C++17 calls passed with native worker traces
+(0.4 s). Focused Python: 75 passed, 34 optional-backend skips (0.8 s). The native
+audit admitted 86 CPU profiles with no issues. Dependency cache reuse was
+verified; no broad Python/agent run was repeated. This fifth focused candidate
+awaits the shared checkpoint. [Batch evidence](high_metis_checks.json).
 
 ## High-priority GBBS source review
 

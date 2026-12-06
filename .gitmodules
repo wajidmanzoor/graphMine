@@ -13,3 +13,9 @@
 [submodule "cugraph-gthinker"]
 	path = library/third_party/cugraph-gthinker/upstream
 	url = git@github.com:yanlab19870714/cugraph-gthinker.git
+[submodule "graphmine-metis"]
+	path = library/third_party/metis/upstream
+	url = https://github.com/KarypisLab/METIS.git
+[submodule "graphmine-gklib"]
+	path = library/third_party/gklib/upstream
+	url = https://github.com/KarypisLab/GKlib.git

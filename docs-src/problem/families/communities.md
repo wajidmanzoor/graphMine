@@ -186,7 +186,7 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `scipy` (python; optional) | — | Exact |
+| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `scipy` (python; optional) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -210,6 +210,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [G-kway: Multilevel GPU-Accelerated k-way Graph Partitioner using Task Graph Parallelism](https://doi.org/10.1145/3649329.3656238). ACM/IEEE DAC 2024 (journal version: ACM TODAES 2025), 2024.
 - [HyperG: Multilevel GPU-Accelerated k-way Hypergraph Partitioner](https://doi.org/10.1145/3658617.3697551). ACM/IEEE ICCAD 2024, 2024.
 - [iG-kway: Incremental k-way Graph Partitioning on GPU](https://www.researchgate.net/publication/395608469_iG-kway_Incremental_k-way_Graph_Partitioning_on_GPU). ACM/IEEE DAC 2025, 2025.
+- METIS multilevel k-way partitioning — unchanged upstream API. Pinned METIS source, 2026 · [Author code](https://github.com/KarypisLab/METIS).
 
 ## Balanced Hypergraph Partitioning {#hypergraph_partitioning}
 

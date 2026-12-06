@@ -125,6 +125,11 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object metis_backend{{"id", "metis"}, {"device", "cpu"}, {"compiled", metis_compiled()},
+        {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
+        {"quality", "approximate"}, {"license", "Apache-2.0"},
+        {"source", "https://github.com/KarypisLab/METIS"},
+        {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
@@ -823,7 +828,7 @@ const std::vector<Problem>& definitions() {
                {"edge_weight_mode", weights},
                {"objective", choice("edge_cut", {"edge_cut", "normalized_cut"})},
                {"solution_quality", choice("exact", {"exact", "approximate"})}},
-              {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}}, {}),
+              {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}}, {metis_backend}),
          balanced_partitioning},
         {card("signed-balance", "signed_network_structural_balance",
               "Check balance or minimize frustrated connections",

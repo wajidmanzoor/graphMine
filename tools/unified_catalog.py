@@ -21,6 +21,7 @@ def native_sources():
         "library/runtime", "library/include", "library/src", "library/cmake", "library/CMakeLists.txt",
         "library/third_party/cugraph/PROVENANCE.json", "library/third_party/cugraph-gthinker/PROVENANCE.json",
         "library/third_party/networkit/PROVENANCE.json",
+        "library/third_party/metis/PROVENANCE.json", "library/third_party/gklib/PROVENANCE.json",
         "library/third_party/lagraph/PROVENANCE.json", "library/third_party/graphblas/PROVENANCE.json",
         "library/third_party/lemon/PROVENANCE.json", "library/third_party/lemon/SOURCE_LOCK.json",
         "library/third_party/lemon/upstream",

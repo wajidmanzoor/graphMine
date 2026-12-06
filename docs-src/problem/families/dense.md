@@ -238,7 +238,7 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc`, `cuqc` (optional build) | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc` (optional build), `cuqc` (optional build) | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -469,7 +469,7 @@ S is a vertex subset with at least minimum_size vertices. k counts the vertex it
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` | Exact |
+| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` (optional build) | Exact |
 
 **`k-plex`** — Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.
 

@@ -82,14 +82,18 @@ int main(void) {
     if dependency == "lagraph":
         cases = [("local-clustering-coefficient", {}),
                  ("community-detection", {"method": "label_propagation"})]
+    if dependency == "metis":
+        cases = [("balanced-partitioning", {"num_parts": 2, "solution_quality": "approximate", "imbalance_tolerance": .34})]
     pin = ("7543de1f310371c540c23ff5da82705aa4e94ea0" if dependency == "lagraph"
            else "81664f058c5fab70683cd76e61202e76db0acf91")
     if dependency == "cugraph-gthinker":
         cases = [("k-plex", {"k": 2, "minimum_size": 3}),
                  ("quasi-cliques", {"gamma": .75, "minimum_size": 2})]
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
+    if dependency == "metis":
+        pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -122,7 +126,12 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "k-plex":
+            if problem == "balanced-partitioning":
+                groups = row["ports"]["groups"]["value"]
+                assert len(groups) == 2 and set(v for g in groups for v in g["vertices"]) == set(ids)
+                assert row["result"]["edge_cut"] == 2 and row["result"]["balanced"]
+                assert row["backend"]["quality"] == "approximate" and not row["result"]["optimal"]
+            elif problem == "k-plex":
                 assert row["ports"]["count"]["value"] == 1
             elif problem == "quasi-cliques":
                 groups = row["ports"]["groups"]["value"]
@@ -151,6 +160,8 @@ int main(void) {
                if dependency == "networkit" else ["lagraph/LICENSE", "lagraph/deps/json_h/LICENSE", "graphblas/LICENSE", "graphblas/cpu_features/LICENSE"])
     if dependency == "cugraph-gthinker":
         notices = ["cugraph-gthinker/LICENSE"]
+    if dependency == "metis":
+        notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -165,6 +176,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

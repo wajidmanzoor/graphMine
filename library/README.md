@@ -300,3 +300,16 @@ the contract's decimal-rational thresholds. IDs and group statistics are
 restored and independently checked. Result storage before maximality is limited
 to 64 MiB; exhausting it fails rather than returning partial sets. The private
 source and embedded-license review are recorded in THIRD_PARTY.md.
+
+### Optional METIS partitioning
+
+Initialize `library/third_party/metis/upstream` and `library/third_party/gklib/upstream`,
+then configure with `-DGRAPHMINE_WITH_METIS=ON`. Reuse packages across builds with
+`-DGRAPHMINE_NATIVE_DEPENDENCY_CACHE=/path/to/cache`. The static dependency
+recipe checks source pins, source bytes, compiler identity and installed hashes.
+The public `balanced-partitioning` backend `metis` requires
+`solution_quality=approximate` and `objective=edge_cut`. It accepts undirected
+graphs and positive integral weights; counts and per-kind weight totals must
+fit `2^29-1`. Both exact balance bounds and all nonempty parts are checked
+after the unchanged solver returns. A solver failure does not certify
+infeasibility. The worker inherits the job deadline and hides CUDA devices.

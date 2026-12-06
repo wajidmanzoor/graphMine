@@ -2049,6 +2049,32 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "metis": {
+      "title": "Split a graph into balanced groups with few crossing edges — metis",
+      "description": "Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.",
+      "backend_id": "metis",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "METIS / GKlib",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/KarypisLab/METIS",
+      "source_commit": "f86e4e1cd6f891a22676845f6f38a278b028919c",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "solution_quality": "approximate explicitly required",
+        "objective": "edge_cut only",
+        "direction": "undirected",
+        "weights": "positive integral vertex/edge weights; loops dropped; parallel edges collapsed or summed",
+        "integer_range": "vertices, edges, sum vertex weights and sum edge weights <= 2^29-1; internal idx_t/real_t are 64 bits",
+        "balance": "nonempty parts and exact decimal-rational lower/upper bounds independently verified; failure is not an infeasibility certificate",
+        "seed": 0,
+        "threads": 1,
+        "license_file": "library/third_party/metis/upstream/LICENSE"
+      }
+    },
     "scipy": {
       "title": "Split a graph into balanced groups with few crossing edges — scipy",
       "description": "Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.",
