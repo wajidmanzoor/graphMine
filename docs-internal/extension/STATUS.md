@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 6 LAGraph/private-fork/METIS/cuVS candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -124,6 +124,16 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority cuVS batch
+
+CSV 357 uses the unchanged cuVS 26.10.0 IVF-Flat C API in an isolated GPU worker,
+with explicit approximate search. Native exact search remains the default.
+Every returned neighbor index is checked, self-neighbors removed, original IDs
+restored and distances recomputed from original feature vectors. The upstream
+package and source were repinned together; NN-Descent row359 remains separate.
+Focused GPU fixtures and measured recall are in [the batch report](high_cuvs_checks.json).
+The shared broad Python/agent checkpoint remains pending.
 
 ## High-priority METIS batch
 

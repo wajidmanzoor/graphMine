@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "df4e39bc6bedcaca3d62bce6de13e8b074fa2c7f95b8a5c639fd4f5e2270402e",
+  "native_implementation_sha256": "932c2acc54da08f011653b80005c04bc6c0eaaf25bb41b6b1663067821d64c10",
   "source_sha256": {
-    "catalog/algo.json": "49541366e6581ef19a512accc200cbe89bb5a071881668e2473580c5200b3aec",
-    "catalog/artifact_sources.json": "92a3f2e6d3a2bbe67f9c9f8bb61ddff5298a0e579289c0a8e8f6c1f15c4f1f3c",
+    "catalog/algo.json": "73f6a738b4f514cf384a5a529bf37e97bc38d537146eab4f2ed9b53bcf34a5ab",
+    "catalog/artifact_sources.json": "0b6059636e91827302ba32942f8a7c2538b5347b95c6dcc4fc5af5f2d05837fe",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
-    "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
+    "catalog/problems.json": "4b277a444062e2a9b8a9c23dd4e3497ca09002e49d5ef2e46251e5ec748c81bb",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 235
+    "research_algorithms": 236
   },
   "families": [
     {
@@ -9206,6 +9206,16 @@
           "code_url": "https://github.com/rapidsai/cuvs",
           "collection_metadata": "problems/64_knn_graph_construction/papers/2021_cuvs_nn_descent/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "cuvs_ivf_flat",
+          "title": "cuVS native IVF-Flat approximate neighbor search",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cuvs",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -12309,7 +12319,7 @@
         {
           "id": "metis",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "METIS / GKlib",
@@ -17458,7 +17468,7 @@
       "problem_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Connect nearby feature vectors",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "input_kind": "feature_vectors",
       "parameters": {
         "k": {
@@ -17524,6 +17534,31 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cuvs",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuVS",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cuvs",
+          "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "approximate explicitly required; exact default is not substituted",
+            "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "normalization": "cosine search normalizes a copy; returned distances use original features",
+            "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+            "ties": "input order among retrieved candidates",
+            "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+            "precision": "approximate membership; no nearest-neighbor certificate",
+            "license_file": "library/third_party/cuvs/upstream/LICENSE"
           }
         },
         {

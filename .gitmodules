@@ -19,3 +19,6 @@
 [submodule "graphmine-gklib"]
 	path = library/third_party/gklib/upstream
 	url = https://github.com/KarypisLab/GKlib.git
+[submodule "graphmine-cuvs"]
+	path = library/third_party/cuvs/upstream
+	url = https://github.com/rapidsai/cuvs.git

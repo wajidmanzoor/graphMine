@@ -196,3 +196,18 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 `GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
+
+## cuVS IVF-Flat (optional native GPU worker)
+
+CSV 357 uses unchanged cuVS at `24ee1bf1cb17cad0ac611e39643af39ee1870124`
+(26.10.0), matching the installed official `libcuvs-cu12` distribution. This
+replaces the provisional research-source pin for this API integration. The
+original NN-Descent research record retains its own pin. `GRAPHMINE_WITH_CUVS`
+defaults OFF. The build verifies the source gitlink, pristine checkout, package
+GIT_COMMIT and public C headers. cuVS itself is reused, not rebuilt locally.
+
+The isolated native worker calls `cuvsIvfFlatBuild` and `cuvsIvfFlatSearch`.
+DLPack 0.8 header/LICENSE are unchanged at `365b823cedb281cd0240ca601aba9b78771f91a3`.
+Both licenses are Apache-2.0 and installed with the consumer. Runtime evidence
+records the actual worker and linked native dependency hashes. No Python runtime
+or Python cuVS call is used.

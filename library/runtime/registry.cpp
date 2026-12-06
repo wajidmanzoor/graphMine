@@ -130,6 +130,11 @@ const std::vector<Problem>& definitions() {
         {"quality", "approximate"}, {"license", "Apache-2.0"},
         {"source", "https://github.com/KarypisLab/METIS"},
         {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
+    const json::object cuvs_backend{{"id", "cuvs"}, {"device", "gpu"}, {"compiled", cuvs_compiled()},
+        {"runtime", "native"}, {"language", "CUDA/C++"}, {"library", "cuVS"},
+        {"quality", "approximate"}, {"license", "Apache-2.0"},
+        {"source", "https://github.com/rapidsai/cuvs"},
+        {"source_commit", "24ee1bf1cb17cad0ac611e39643af39ee1870124"}};
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
@@ -542,16 +547,16 @@ const std::vector<Problem>& definitions() {
               {{"instances", port("temporal_occurrence_collection")}}, {}),
          temporal_motifs},
         {card("knn-graph", "knn_graph_construction", "Connect nearby feature vectors",
-              "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with "
-              "self-exclusion and input-order tie breaking. Directed, union or mutual "
-              "symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical "
-              "distances even when approximate is requested; preserves typed vector IDs.",
+              "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion "
+              "and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit "
+              "approximate search. Directed, union or mutual symmetrization. Cosine rejects zero "
+              "vectors. Distances are recomputed from original features.",
               {{"k", parameter("integer", nullptr, true)},
                {"distance",
                 choice("squared_euclidean", {"squared_euclidean", "euclidean", "cosine"})},
                {"search_mode", choice("exact", {"exact", "approximate"})},
                {"symmetrization", choice("directed", {"directed", "union", "mutual"})}},
-              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {}),
+              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {cuvs_backend}),
          nullptr, knn_graph},
         {card(
              "hypergraph-partitioning", "hypergraph_partitioning",

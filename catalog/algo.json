@@ -880,7 +880,7 @@
   "knn-graph": {
     "cpp": {
       "title": "Connect nearby feature vectors — cpp",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -895,9 +895,35 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "cuvs": {
+      "title": "Connect nearby feature vectors — cuvs",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "backend_id": "cuvs",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuVS",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cuvs",
+      "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "search_mode": "approximate explicitly required; exact default is not substituted",
+        "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+        "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+        "normalization": "cosine search normalizes a copy; returned distances use original features",
+        "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+        "ties": "input order among retrieved candidates",
+        "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+        "precision": "approximate membership; no nearest-neighbor certificate",
+        "license_file": "library/third_party/cuvs/upstream/LICENSE"
+      }
+    },
     "scipy": {
       "title": "Connect nearby feature vectors — scipy",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "scipy",
       "device": "cpu",
       "runtime": "python",
