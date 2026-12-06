@@ -31,11 +31,13 @@ def test_runtime_report_rejects_changed_sources_and_mismatched_pin(monkeypatch, 
 
 
 def test_cpu_library_candidate_needs_no_gpu_lease():
-    from graphmine_agent.backend_learning.feasibility import feasible
+    from graphmine_agent.backend_learning.feasibility import feasible, native_choice
     backend = {"id": "boost", "device": "cpu", "compiled": True, "admitted": True,
                "feasible": True, "limits": {"n": 100, "m": 1000}, "predicted_peak_memory_bytes": 100}
     assert feasible("connected-components", backend, {"n": 3, "m": 2}, {},
                     {"free_ram_bytes": 10000, "leased_gpu_index": None}) == (True, None)
+    assert native_choice([{"id": "cpp", "device": "cpu", "feasible": False}, backend]) == "boost"
+    assert native_choice([{"id": "cpp", "device": "cpu", "feasible": True}, backend]) == "cpp"
 
 
 def test_offline_gpu_index_is_explicit_and_application_default_remains_one():

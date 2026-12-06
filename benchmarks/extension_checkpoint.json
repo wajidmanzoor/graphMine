@@ -20,7 +20,41 @@
     ],
     "seed": 20261206
   },
-  "special_graphs": [],
+  "special_graphs": [
+    {
+      "id": "tiny-erdos_renyi",
+      "source": "generated",
+      "generator": "erdos_renyi",
+      "n": 8,
+      "average_degree": 2,
+      "seed": 20261220,
+      "tags": [
+        "tiny"
+      ]
+    },
+    {
+      "id": "tiny-power_law",
+      "source": "generated",
+      "generator": "power_law",
+      "n": 8,
+      "average_degree": 2,
+      "seed": 20261221,
+      "tags": [
+        "tiny"
+      ]
+    },
+    {
+      "id": "tiny-planted_dense",
+      "source": "generated",
+      "generator": "planted_dense",
+      "n": 8,
+      "average_degree": 2,
+      "seed": 20261222,
+      "tags": [
+        "tiny"
+      ]
+    }
+  ],
   "neo4j_extracts": {
     "edge_limits": [],
     "datasets": []
@@ -29,6 +63,18 @@
     "erdos_renyi-32-4"
   ],
   "problems": {
+    "breadth-first-search": {
+      "graph_tag": "general"
+    },
+    "single-source-shortest-paths": {
+      "graph_tag": "general"
+    },
+    "many-source-shortest-paths": {
+      "graph_tag": "general",
+      "parameters": {
+        "weight_mode": "unweighted"
+      }
+    },
     "triangle-counting": {
       "graph_tag": "general",
       "parameters": {
@@ -40,6 +86,48 @@
     },
     "degree-centrality": {
       "graph_tag": "general"
+    },
+    "pagerank": {
+      "graph_tag": "general"
+    },
+    "betweenness-centrality": {
+      "graph_tag": "general"
+    },
+    "spanning-tree-forest": {
+      "graph_tag": "general"
+    },
+    "k-core": {
+      "graph_tag": "general"
+    },
+    "link-prediction": {
+      "graph_tag": "general",
+      "parameters": {
+        "top_k": 10,
+        "exclude_existing_edges": false
+      },
+      "parameter_grid": {
+        "scoring_measure": [
+          "jaccard",
+          "overlap",
+          "sorensen"
+        ]
+      }
+    },
+    "max-flow-min-cut": {
+      "graph_tag": "general",
+      "parameters": {
+        "capacity_mode": "unit_capacity"
+      }
+    },
+    "local-clustering-coefficient": {
+      "graph_tag": "general"
+    },
+    "balanced-partitioning": {
+      "graph_tag": "tiny",
+      "parameters": {
+        "num_parts": 2,
+        "solution_quality": "approximate"
+      }
     }
   }
 }

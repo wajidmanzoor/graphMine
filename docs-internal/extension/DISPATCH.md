@@ -108,21 +108,23 @@ Native CPU libraries and source-verified Python twins can be compared in the sam
 paired collection. `--gpu-index 1` retains the application analytics device; an
 explicit available index chooses another device, and `--gpu-index none` collects
 CPU comparisons only. Per-device process leases, memory admission and telemetry
-use that requested physical device. Application GPU scheduling still defaults to1.
+use that requested physical device. Application GPU scheduling still defaults to 1.
 
 Python participation requires an explicit `--runtime-evidence` report from
 `tools/validate_offline_python_twins.py`. It admits only NetworkX triangle counts,
 connected components and standard degree centrality on undirected graphs within
-256 vertices and4096 edges, with the exact validated parameters. Twenty-seven
+256 vertices and 4096 edges, with the exact validated parameters. Twenty-seven
 independent fixture comparisons check typed IDs and values, including empty
-graphs and sizes up to256. The report binds all packaged Python source/contract
+graphs and sizes up to 256. The report binds all packaged Python source/contract
 bytes, the upstream pin and native implementation. Each observation records this
 source identity; model training rejects observations from different Python
 sources. The application correctness gate is unchanged.
 
 `benchmarks/extension_checkpoint.json` defines six seeded graph snapshots across
-three graph generators and two sizes, one paired repetition and three problems.
-Only actually admitted and input-feasible backends are timed. The existing1800s
+three graph generators and two sizes, three additional tiny partitioning fixtures,
+one paired repetition and fourteen graph problem profiles. The link-prediction
+profile tests Jaccard, overlap and Sørensen parameters separately.
+Only actually admitted and input-feasible backends are timed. The existing 1800-second
 per-attempt deadline is retained. Collection and training use dedicated external
 data/model directories; no production pointer or selection mode is changed. The
 model includes the full current feature/backend list and holds out graph snapshots.

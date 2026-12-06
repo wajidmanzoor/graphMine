@@ -70,4 +70,4 @@ def native_choice(candidates, requested_backend="auto"):
     if requested_backend != "auto":
         return next((c["id"] for c in candidates if c["id"] == requested_backend and c["feasible"]), None)
     return next((c["id"] for c in candidates if c["device"] == "gpu" and c["feasible"]),
-                next((c["id"] for c in candidates if c["id"] == "cpp" and c["feasible"]), None))
+                next((c["id"] for c in candidates if c["device"] == "cpu" and c["feasible"]), None))

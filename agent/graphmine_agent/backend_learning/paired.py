@@ -148,7 +148,7 @@ async def collect_pairs(*, cards, selection, config, settings, arguments, direct
                                         await asyncio.sleep(1)
                                 admission = await admit_pair(job, directory, python=python, library=library)
                                 backends = admission['eligible']
-                                if not backends or limit is not None and totals[problem] + len(backends) > limit:
+                                if len(backends) < 2 or limit is not None and totals[problem] + len(backends) > limit:
                                     continue  # A bootstrap cap must never truncate a pair.
                                 random.Random(digest([comparison, config['generated_grid']['seed']])).shuffle(backends)
                                 job.update(pair_context=admission['context'], paired_eligible_backends=backends)
