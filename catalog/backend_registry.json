@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 35,
-  "validated_backend_count": 59,
+  "validated_backend_count": 60,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1342,6 +1342,41 @@
           "validation_reports": [
             "validation/extension/high-mt-kahypar/enabled-completion.xml",
             "validation/extension/high-mt-kahypar/installed/summary.json"
+          ]
+        },
+        {
+          "id": "kahypar",
+          "display_name": "KaHyPar hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaHyPar",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-kahypar/enabled-completion.xml",
+            "validation/extension/high-kahypar/installed/summary.json"
           ]
         }
       ]

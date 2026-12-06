@@ -1,0 +1,58 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 48,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "maximal",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 4104,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "maximum",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2052,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "fixed",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 18468,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "core",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 4104,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "optimization",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 3078,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  },
+  {
+    "suite": "boundaries",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 161,
+    "failed": 0,
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34"
+  }
+]

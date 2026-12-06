@@ -226,3 +226,21 @@ bounds are required. Output coverage, nonempty parts, exact upper balance and
 the incidence objective are independently checked. Failures never certify
 infeasibility or optimality. Existing exact default behavior remains intact.
 Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
+
+## Optional KaHyPar hypergraph partitioning (CSV 167)
+
+The user approved S3 inclusion. `GRAPHMINE_WITH_KAHYPAR=ON` builds unchanged
+GPL-3.0-or-later KaHyPar in an isolated native worker; it defaults OFF. Source,
+nested dependency pins and license hashes are recorded in
+`library/third_party/kahypar/PROVENANCE.json`. Initialize the KaHyPar, WHFC,
+shared-resources, googletest and Boost.ProgramOptions submodules. The pinned
+Boost 1.83 ProgramOptions source uses system Boost 1.83 foundation headers;
+their actual compiled hashes are retained and verified before cache reuse.
+`GRAPHMINE_NATIVE_DEPENDENCY_CACHE` reuses the verified native package.
+
+The backend requires `solution_quality=approximate`, uses the original cut/km1
+kKaHyPar_sea20 presets and seed zero, and preserves original incidence and IDs.
+Positive integer weights and conservative signed integer bounds apply. Coverage,
+nonempty parts, exact balance and objective are independently verified. Failures
+do not certify infeasibility. Installed packages retain upstream and dependency
+notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.

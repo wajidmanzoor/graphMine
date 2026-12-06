@@ -4375,6 +4375,28 @@
           }
         },
         {
+          "id": "kahypar",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaHyPar",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/kahypar/upstream/LICENSE.txt"
+          }
+        },
+        {
           "id": "scipy",
           "device": "cpu",
           "runtime": "python",
@@ -11679,7 +11701,7 @@
       "evidence_status": "requires_matching_validation_report"
     }
   ],
-  "native_implementation_sha256": "c71d8b10f9534a0aec798e2ba247e372548ba1979de708f5c3e09451dd912975",
+  "native_implementation_sha256": "a9bc70e62d32b923a74cb7a1965e233f65c7c6ed7849171928a3cdc310323871",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "0488bcd4053b25aa3ce6b2df9be90f7a60b5ce7cf3e60a7ff5a7dbfe8d5739d6",
@@ -11689,6 +11711,7 @@
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
+    "library/cmake/KaHyPar.cmake": "f8eb66f4b84bb6bc059abfba9783fc2f5022dc9913b5b07ec429ed501ff8d46d",
     "library/cmake/KaMIS.cmake": "399e985aab1aa40360ab1a2bf19e58bf298f82f6e4f50b52bdfee894f0312e5c",
     "library/cmake/LAGraph.cmake": "262dc9c8c7c5a2b3f915922165b45b97862942febf5b8c2b9faa1fc907f34dd7",
     "library/cmake/Lemon.cmake": "6c30f669a2c2b28bedf5fdcc120105bb58ef3af4d5366dbc12a3d5463999fda5",
@@ -11719,7 +11742,7 @@
     "library/include/graphmine/runtime_c.h": "228af698dd32fe186ecb8a12570b4f69bc494f73d6976cb4ef2c616e4b27acd7",
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
-    "library/runtime/CMakeLists.txt": "0a10dc003e5353e6dd0648202d66655005195bcf59528bdd39abc1c0df85fe9b",
+    "library/runtime/CMakeLists.txt": "04d1bfa1d331bca0568aa9ae9caf8279b59f30c87db42929c412a989b2eaf857",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -11749,7 +11772,7 @@
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
-    "library/runtime/families/construction.cpp": "8af58d7b2fcc8df37fe86f1cda539a6842d43eb300e6fee91ee2d160934d0ecc",
+    "library/runtime/families/construction.cpp": "ec3f08f9bd365cf1ea9859b2ef1ec6eb02fd917fe2d30dadfa5bfd828eeaee89",
     "library/runtime/families/density.cpp": "65e2b8ae9597dd81939806e5698bba497d113baf68f0c69bf488d60ce404d74c",
     "library/runtime/families/embeddings.cpp": "8a1521409b6e971388b335ad21b1f8aaf7c29df665e32104148237c496f69a87",
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
@@ -11794,7 +11817,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "7ef91bc391ccd8190052dac789df2e7960ec9890d9c1b77589276bc64723d0b9",
+    "library/runtime/internal.hpp": "89a2accd717a8705ceecba4b0efa20f1af0ad9c07a9cd44a4f3a497353786750",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -11816,7 +11839,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "8f9ed89b8527567c3723a6d0785a1a3b10ee93cb6b5cd64a83a1ab9c4ad57de5",
+    "library/runtime/registry.cpp": "c5f926dedfb7a20bc2283632b8c7fec6cc4f7a1eccb6a8c8299d23e3e2a8931c",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "2a91b7b1a811976c9ae041c89c9ffbfa1a33c2432a135fe83257b322fda3522f",
@@ -11850,6 +11873,10 @@
     "library/runtime/thirdparty/cugraph_gthinker_solver.hpp": "7360d01b5c1d0cc9dbc8280d25298aff1b009f8746a2c9d904c526fe638b6575",
     "library/runtime/thirdparty/cugraph_gthinker_stub.cpp": "71267bdb9f3b4d67f5d5a6b9f0639f3751af645ea51f82f087da84d05b56504e",
     "library/runtime/thirdparty/cugraph_gthinker_worker.cpp": "e1c0840103551c1bf06de748d6f46a6e710f5ec5b7eba44a46970d1b13238e6b",
+    "library/runtime/thirdparty/kahypar.cpp": "49055ad3e7c78169dbccb31bfefe09bc7243562974c456db1ec265936b06d66f",
+    "library/runtime/thirdparty/kahypar_protocol.hpp": "087c0ef51cd60e030384dbe450f09a2aaf4bda752ab0188bc46da03a36f564d1",
+    "library/runtime/thirdparty/kahypar_stub.cpp": "909a6aed74c0e67c307f4cede0802e5027d61b2c26370623b715aec38c51d996",
+    "library/runtime/thirdparty/kahypar_worker.cpp": "0a9333d6a7b57a15ba0015cc9b3a47fd621a4a1aeb5991fa88485d648b4f10f9",
     "library/runtime/thirdparty/kamis.cpp": "0941769ba17eac0d7165159bd3deda735c6dc9168b80f5f190c7ef4e6c8e39bc",
     "library/runtime/thirdparty/kamis_stub.cpp": "7e32372945cd76ded5a394134dcb3eac38582f37ccccade4b132ac41f77fc7c7",
     "library/runtime/thirdparty/lagraph.cpp": "211e673cc02c6502b641672b5537e6479249e06df0fc69682316524465500f5d",
@@ -12201,6 +12228,7 @@
     "library/third_party/cugraph/PROVENANCE.json": "3a56ab30fade244fa3a50ceb601ea28c1440285646422ab4f27e440618b4d581",
     "library/third_party/gklib/PROVENANCE.json": "6d57807d93030d3e30c03aad82d81ca60f0aa242aab23b3c82518c0c6f35931f",
     "library/third_party/graphblas/PROVENANCE.json": "c3fc963b08ce6ffe95315c98b36b860d3e393dc3f5a63aba5c58fb2dda978c3c",
+    "library/third_party/kahypar/PROVENANCE.json": "4cfb2560b5c1052b4f97399a5e5943be9af749065c918336330b8f701d917e85",
     "library/third_party/lagraph/PROVENANCE.json": "7a7c6c3d3800e33c17a0da286d70f5685702d52f7f1ac891347422390788749b",
     "library/third_party/lemon/PROVENANCE.json": "4df6e2e86cd76805c8fe301b419b9c8f2356e0ba13576d33416f0c6a84b25895",
     "library/third_party/lemon/SOURCE_LOCK.json": "d537aefab623a89276dd61ca75a29ab97719f90140c1559ae2b4532bc61f319e",
@@ -12342,6 +12370,6 @@
     "library/third_party/networkit/PROVENANCE.json": "0b7bb8b0b7e664eb0a6ca9b76b4f82c24a832c37c509641fae340ca6cbbb0596",
     "tools/family_catalog.py": "24f1426c8abc6d950d6047fade8d73c6cd87e357462c3a31e46149e86646b605",
     "tools/generate_families.py": "fdc4547c8bc1e7c2f524b10c555cf2a8f2eb0457e675b9fe445093eed411a95c",
-    "tools/validate_families.py": "1de7fc24f22d0e75816bf82c1caaf7f4551e965797743903faee5bc27ec2a1a3"
+    "tools/validate_families.py": "2281a820494aed14fb4d25f99ecab3e32c7904b111b10e75a148546a43a5c2ee"
   }
 }

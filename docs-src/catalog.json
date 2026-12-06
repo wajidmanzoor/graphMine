@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "c71d8b10f9534a0aec798e2ba247e372548ba1979de708f5c3e09451dd912975",
+  "native_implementation_sha256": "a9bc70e62d32b923a74cb7a1965e233f65c7c6ed7849171928a3cdc310323871",
   "source_sha256": {
-    "catalog/algo.json": "83305c7c3c8177aad25e4e37adeb4da1f5766abcf615f3e6806f7df91e710cf1",
-    "catalog/artifact_sources.json": "8a8b478139c7c124ba538cd9871d26779eb5bd3d8f03d526200303c682d83daf",
+    "catalog/algo.json": "2ac1dd2c3507233dcb663e83303d9accda72efcc20d7dbec606f3ed9ba8f1faa",
+    "catalog/artifact_sources.json": "fa898d57e0dc378ba3a32b9de7fda9bc7d29c25c862efc4ffb6e44197cbf85b5",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
     "catalog/problems.json": "0488bcd4053b25aa3ce6b2df9be90f7a60b5ce7cf3e60a7ff5a7dbfe8d5739d6",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 235
+    "research_algorithms": 236
   },
   "families": [
     {
@@ -4663,6 +4663,16 @@
           "venue": "Pinned Mt-KaHyPar 1.7.1 source",
           "publication_url": "https://arxiv.org/abs/2106.08696",
           "code_url": "https://github.com/kahypar/mt-kahypar",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_kahypar_partition",
+          "title": "KaHyPar multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned KaHyPar source",
+          "publication_url": "https://doi.org/10.1145/3529090",
+          "code_url": "https://github.com/kahypar/kahypar",
           "collection_metadata": null,
           "note": null
         }
@@ -16630,6 +16640,29 @@
             "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
             "failure": "no optimality or infeasibility certificate",
             "license_file": "library/third_party/mt-kahypar/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaHyPar",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/kahypar/upstream/LICENSE.txt"
           }
         },
         {

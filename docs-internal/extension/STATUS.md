@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 7 LAGraph/private-fork/METIS/Mt-KaHyPar/KaMIS candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 8 LAGraph/private-fork/METIS/Mt-KaHyPar/KaMIS/KaHyPar candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -124,6 +124,17 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority KaHyPar batch
+
+CSV 167 passed focused acceptance: 28 backend cases, 298 enabled and 270
+CUDA-off completion cases, both 42 oracle suites / 129,076 requests, all enabled
+CTest checks, 91 focused Python checks with 34 optional skips and two traced
+installed C/C++ calls. The optional GPL-3.0-or-later worker uses unchanged
+pinned KaHyPar and original cut/km1 presets. Exact balance and objective
+checks enforce the existing explicit approximate contract.
+[Measured report and dependency reuse](high_kahypar_checks.json).
+Broad Python/agent acceptance remains pending at the shared checkpoint.
 
 ## High-priority KaMIS batch
 

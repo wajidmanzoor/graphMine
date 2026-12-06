@@ -37,3 +37,9 @@
 [submodule "graphmine-mt-whfc"]
 	path = library/third_party/mt-kahypar/dependencies/whfc
 	url = https://github.com/larsgottesbueren/WHFC.git
+[submodule "graphmine-kahypar"]
+	path = library/third_party/kahypar/upstream
+	url = https://github.com/kahypar/kahypar.git
+[submodule "graphmine-kahypar-program-options"]
+	path = library/third_party/kahypar/program_options
+	url = https://github.com/boostorg/program_options.git

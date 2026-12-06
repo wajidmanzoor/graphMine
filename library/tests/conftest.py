@@ -27,6 +27,7 @@ COMPLETION_MODULES = {
     "test_native_metis_extension.py",
     "test_native_kamis_extension.py",
     "test_native_mt_kahypar_extension.py",
+    "test_native_kahypar_extension.py",
     "test_native_private_fork_extension.py",
 }
 

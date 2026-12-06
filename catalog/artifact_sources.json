@@ -3560,6 +3560,23 @@
       "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
       "backend_id": "mt-kahypar",
       "execution_validation": "See docs-internal/extension/high_mt_kahypar_checks.json for focused and shared checkpoint status."
+    },
+    {
+      "topic_id": "hypergraph_partitioning",
+      "paper_id": "2026_kahypar_partition",
+      "year": 2026,
+      "venue": "Pinned KaHyPar source",
+      "publication_url": "https://doi.org/10.1145/3529090",
+      "code_url": "https://github.com/kahypar/kahypar",
+      "code_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+      "license_file": "library/third_party/kahypar/upstream/LICENSE.txt",
+      "license_note": "User approved S3 inclusion. GPL-3.0-or-later optional worker; unchanged MIT, BSD-3-Clause and BSL-1.0 dependencies with notices retained.",
+      "research_collection_only": false,
+      "title": "KaHyPar multilevel hypergraph partitioning",
+      "vendored_code_root": "library/third_party/kahypar/upstream",
+      "license": "GPL-3.0-or-later",
+      "backend_id": "kahypar",
+      "execution_validation": "See docs-internal/extension/high_kahypar_checks.json for focused and shared checkpoint status."
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

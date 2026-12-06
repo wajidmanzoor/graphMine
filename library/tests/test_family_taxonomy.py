@@ -206,7 +206,8 @@ def test_reference_scan_allows_dataset_families_and_stage_names(tmp_path, taxono
 
 
 @pytest.mark.parametrize("relative", ["third_party/dependency/compiler.hpp",
-                                     "library/third_party/lemon/upstream/lemon/bellman_ford.h"])
+                                     "library/third_party/lemon/upstream/lemon/bellman_ford.h",
+                                     "library/third_party/kahypar/program_options/example/options_description.cpp"])
 def test_reference_scan_ignores_vendor_families_but_checks_application_callers(tmp_path, taxonomy, relative):
     vendor = tmp_path / relative
     vendor.parent.mkdir(parents=True)
