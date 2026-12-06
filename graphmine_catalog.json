@@ -5131,6 +5131,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
