@@ -21,7 +21,8 @@ from .result_layout import compact_groups
 from .registry import reference_algorithm as algorithm
 
 _backend_configuration_lock = RLock()
-_GPU_BACKENDS = frozenset({"cugraph", "nx-cugraph"})
+from .backends.cupy import BACKENDS as _CUPY_BACKENDS
+_GPU_BACKENDS = frozenset({"cugraph", "nx-cugraph"}) | _CUPY_BACKENDS
 _CPU_BACKENDS = frozenset(
     {"networkx", "numpy", "scipy", "cvxpy", "gudhi", "rapidfuzz", "igraph", "python"}
 )
@@ -109,8 +110,13 @@ def run(
         from .backends import cugraph
 
         try:
-            provenance = cugraph.prepare(problem, args, graph, backend_id=backend or "cugraph")
-            selected = "cugraph"
+            if backend in _CUPY_BACKENDS:
+                from .backends.cupy import prepare
+                provenance = prepare(backend)
+                selected = "cupy"
+            else:
+                provenance = cugraph.prepare(problem, args, graph, backend_id=backend or "cugraph")
+                selected = "cugraph"
         except (UnsupportedProblem, BackendUnavailable) as exc:
             if device == "gpu":
                 raise

@@ -1930,6 +1930,81 @@
             "validation/extension/scipy/focused.xml",
             "validation/extension/scipy/installed.xml"
           ]
+        },
+        {
+          "id": "cupy-lanczos-lobpcg-sparse",
+          "display_name": "Pinned CuPy cupy-lanczos-lobpcg-sparse",
+          "topic": "graph_laplacian_eigenpairs",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls",
+            "host_residual_certification"
+          ],
+          "validation_reports": [
+            "validation/extension/cupy/focused.xml",
+            "validation/extension/cupy/installed.xml"
+          ]
+        },
+        {
+          "id": "cupy-lobpcg",
+          "display_name": "Pinned CuPy cupy-lobpcg",
+          "topic": "graph_laplacian_eigenpairs",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls",
+            "host_residual_certification"
+          ],
+          "validation_reports": [
+            "validation/extension/cupy/focused.xml",
+            "validation/extension/cupy/installed.xml"
+          ]
+        },
+        {
+          "id": "cupy-cupy-numpy-compatible",
+          "display_name": "Pinned CuPy cupy-cupy-numpy-compatible",
+          "topic": "graph_laplacian_eigenpairs",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls",
+            "host_residual_certification"
+          ],
+          "validation_reports": [
+            "validation/extension/cupy/focused.xml",
+            "validation/extension/cupy/installed.xml"
+          ]
         }
       ]
     }

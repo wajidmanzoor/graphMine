@@ -3,8 +3,8 @@
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
   "native_implementation_sha256": "5690ca66d29405559fd0ce0884d3d4ded9ac92adae8b87b7e4a5f1f03613d020",
   "source_sha256": {
-    "catalog/algo.json": "2f02949730492f665882a0f897ad890b01f8ef3d0a2cf03fc0c5dd7ddb1091e2",
-    "catalog/artifact_sources.json": "2991f3c54343a52ddb34838445b2a45832b138addc626323cec8333be9ee070f",
+    "catalog/algo.json": "d5b45a87e04655e663d53bceb4b3d58b548a43cbe433d088abb3d05343b8bea4",
+    "catalog/artifact_sources.json": "cf4b98de36a36439ea8ece1c8d1f43b8e61e5ee74120316da2064e0cfc773782",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "bb731375dac80b7579360dc6324f4818e9d934143432d2b1da8778d4af51278b",
     "catalog/problems.json": "46a74d9f11a6bc22cfdbb171325e99220f88a2ed84d1264618938509a0540522",
@@ -92,7 +92,7 @@
     "formal_problems": 76,
     "utility_problems": 1,
     "operations": 92,
-    "research_algorithms": 259
+    "research_algorithms": 262
   },
   "families": [
     {
@@ -10258,6 +10258,36 @@
           "code_url": "https://github.com/scipy/scipy",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lanczos_lobpcg_sparse",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lobpcg",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lobpcg",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_cupy_numpy_compatible",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -18575,6 +18605,75 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cupy-cupy-numpy-compatible",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lanczos-lobpcg-sparse",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lobpcg",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {

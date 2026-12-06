@@ -40,7 +40,7 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp`, `scipy` (python; optional), `scipy-lanczos-lobpcg-sparse-eigensolvers` (python; optional), `scipy-lobpcg` (python; optional) | — | Numerical |
+| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp`, `scipy` (python; optional), `scipy-lanczos-lobpcg-sparse-eigensolvers` (python; optional), `scipy-lobpcg` (python; optional) | `cupy-cupy-numpy-compatible` (python; optional), `cupy-lanczos-lobpcg-sparse` (python; optional), `cupy-lobpcg` (python; optional) | Numerical |
 
 **`laplacian-eigenpairs`** — Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.
 
@@ -66,6 +66,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 - [Pinned SciPy laplacian-eigenpairs scipy-lobpcg](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
+- [Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- [Pinned CuPy Laplacian eigenpairs cupy-lobpcg](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- [Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
 
 ## Graph Signal Denoising and Trend Filtering {#graph_signal_denoising}
 
