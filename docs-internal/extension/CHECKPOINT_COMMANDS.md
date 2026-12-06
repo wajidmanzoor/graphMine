@@ -94,9 +94,12 @@ and `off-cpu.xml`. Use full repository-relative report paths in actual commands.
 Both records go to the same `catalog/native_execution_evidence.json`.
 
 Run `tools/audit_extension_checkpoint.py --build /tmp/graphmine-ext6-native-all
---output validation/extension/checkpoint/final/all-audit.json`. It verifies source
+--output validation/extension/checkpoint/final/all-audit.json
+--gpu-uuid GPU-177a4150-e6ff-62d9-810f-166fe6a4575b
+--gpu-uuid GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7`. It verifies source
 hashes, binaries, dependencies, all worker identities, and current admission for
-every compiled CPU/GPU profile. Run the existing `tools/audit_native_runtime.py
+every compiled CPU/GPU profile, including each GPU profile on both required
+devices. Run the existing `tools/audit_native_runtime.py
 --cpu-build /tmp/graphmine-ext6-native-off/runtime --cpu-only` with the native
 library environment pointed at the CUDA-off runtime for an independent CUDA-free
 linkage/admission audit. Finally refresh `tools/build_site_catalog.py` with the
