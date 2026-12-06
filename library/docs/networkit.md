@@ -128,3 +128,38 @@ before the cap. The existing exact modularity calculation is applied as a
 diagnostic to the returned partition. No equivalence to a Louvain partition or
 modularity optimum is claimed. Parallel strengths sum in weighted mode; unweighted duplicate records collapse.
 Weights must be nonnegative. Singleton and isolated vertices remain represented.
+
+## Remaining-candidate profiles
+
+The same unchanged source pin and isolated worker also expose seven additional
+profiles. `networkit` core decomposition supports undirected `mode=core`;
+`networkit-brandes-betweenness` computes all-source vertex scores; and
+`networkit` edge betweenness computes all-source edge scores. Both Brandes
+profiles use positive path lengths, discard loops, collapse parallel lengths by
+minimum, and apply the shared raw/normalized ordered-pair conventions.
+
+`networkit-louvain-leiden-networkit` preserves the published proposed backend ID,
+but calls **PLM Louvain only**. It requires `method=objective_optimization`,
+`quality_function=modularity`, and `solution_quality=heuristic`. The native layer
+independently evaluates its partition using exact-rational modularity; it does
+not claim an optimal partition or a Leiden implementation.
+
+The `networkit` group-centrality backend measures a supplied group with upstream
+`GroupCloseness.scoreOfGroup`; it supports undirected positive lengths and does
+not select a greedy group. Degree assortativity requires explicit
+`mode=assortativity` and undirected input. The adapter supplies both orientations
+of each simple edge to the upstream numeric Pearson routine so its sample is
+the undirected endpoint-pair distribution. Undefined correlations are null.
+
+Community-quality metrics support supplied unweighted partitions at resolution
+one. Upstream `Modularity` and `Coverage` produce those metrics; unweighted
+performance is the algebraic count of intra-partition edges and inter-partition
+nonedges divided by all unordered pairs. Cut/conductance modes remain unavailable
+for this backend. Empty Brandes input returns the contract's empty vector before
+calling upstream's empty-graph-sensitive implementation.
+
+Focused evidence is in `validation/extension/networkit-remaining/`: 34 new cases,
+118 prior-profile regression cases, and 28 installed C/C++ requests covering all
+14 NetworKit profiles. These are focused checks; completion still requires the
+shared final-head regressions and CI. Nine other NetworKit CSV rows remain pending,
+as recorded in `docs-internal/extension/networkit_remaining_checks.json`.

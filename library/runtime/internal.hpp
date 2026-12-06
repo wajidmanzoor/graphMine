@@ -80,6 +80,7 @@ Search cpu_bfs(const std::vector<std::vector<VertexIndex>>& adjacency, VertexInd
 
 bool cugraph_compiled() noexcept;
 bool networkit_compiled() noexcept;
+json::object networkit_extension(const std::string&, const Graph&, const json::object&, Work&);
 bool cugraph_gthinker_compiled() noexcept;
 json::object cugraph_gthinker_call(const WeightedGraph&, const std::string&, const json::object&, int, Work&);
 json::object kplex_count(const Graph&, const json::object&, const std::string&, int, Work&);

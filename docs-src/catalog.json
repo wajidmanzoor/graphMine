@@ -1,9 +1,9 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "6eb0ce9d7e7814777d842ec3eed159f51b6f8f9acaba53a4de9663484397b167",
+  "native_implementation_sha256": "a28c903e515d1bb630709fd6ada697ad390c795b45d660f56e3f391530449cfa",
   "source_sha256": {
-    "catalog/algo.json": "33ab9f1d80d15833efabc4be387558053380477f3744a5836f661a0ba1eacc02",
+    "catalog/algo.json": "8d296dbd002c0f3df61d5efe6ce76405d31e5cd628039bbf7d3dcc354b5dee6d",
     "catalog/artifact_sources.json": "e32bbf088053af7a2376ec4fa162b738149e9d022752ebefbf79afaa55154411",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
@@ -19872,7 +19872,7 @@
           "id": "turbo-bc",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original all-source GPU Brandes kernels, float32 accumulation",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "turbo-bc",
@@ -19904,6 +19904,35 @@
             "normalization": "source-conditioned estimate",
             "sampling": "2 <= k <= n; k != n-1; unweighted; no confidence guarantee",
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "networkit-brandes-betweenness",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled Brandes; positive weighted distances or hops; normalized or raw",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "sample_size": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
           }
         },
         {
@@ -21083,7 +21112,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -21413,7 +21442,7 @@
         {
           "id": "networkit-label-propagation-lpa",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -21555,6 +21584,45 @@
             "threshold": 1e-07,
             "seed": "only zero; upstream exposes no seed argument",
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "networkit-louvain-leiden-networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "approximate",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unchanged PLM Louvain only, heuristic modularity objective_optimization, resolution>0; one thread; no Leiden claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
           }
         },
         {
@@ -21999,6 +22067,7 @@
       "family": "communities",
       "title": "Community quality metrics",
       "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -22045,11 +22114,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "metrics": {
           "type": "table",
@@ -22057,6 +22121,45 @@
         }
       },
       "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted supplied partition only; modularity at resolution1 and coverage; performance by exact pair-count reduction",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "partition"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -22073,10 +22176,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "connected-components",
@@ -22399,6 +22506,7 @@
       "family": "measures",
       "title": "Degree distribution and assortativity",
       "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -22414,11 +22522,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx-degree-distribution-assortativity",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "value": {
           "type": "scalar",
@@ -22430,6 +22533,36 @@
         }
       },
       "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Explicit mode=assortativity only; undirected degree correlation; undefined is null",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "assortativity"
+                ]
+              }
+            },
+            "conversion": "Both orientations of each undirected simple edge; upstream numeric Pearson correlation over original degrees",
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
         {
           "id": "networkx-degree-distribution-assortativity",
           "device": "cpu",
@@ -22454,7 +22587,8 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -22479,10 +22613,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "degree-centrality",
@@ -23226,7 +23364,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -23326,6 +23464,7 @@
       "family": "importance",
       "title": "Edge betweenness centrality",
       "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "input_kind": "graph",
       "parameters": {
         "normalized": {
           "kind": "boolean",
@@ -23346,11 +23485,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "scores": {
           "type": "edge_scores",
@@ -23358,6 +23492,29 @@
         }
       },
       "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled edge Brandes; positive lengths; drop loops; min parallel length",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {},
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -23374,7 +23531,8 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -23399,10 +23557,14 @@
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
-            "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "edge-filter",
@@ -23690,7 +23852,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -26488,6 +26650,7 @@
       "family": "importance",
       "title": "Group centrality",
       "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -26536,11 +26699,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "approximate",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "value": {
           "type": "scalar",
@@ -26552,6 +26710,35 @@
         }
       },
       "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "approximate",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Supplied-group closeness only; undirected positive lengths; no greedy selection claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "closeness"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -26568,10 +26755,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "approximate",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "group-steiner-tree",
@@ -26786,7 +26977,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -27646,7 +27837,7 @@
           "id": "graphset",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "graphset",
@@ -27664,7 +27855,7 @@
           "id": "gamma",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "repaired original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gamma",
@@ -27681,7 +27872,7 @@
           "id": "kcgpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "repaired original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "kcgpu",
@@ -27797,7 +27988,7 @@
           "id": "kcore-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU peeling kernels",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "kcore-gpu",
@@ -27808,6 +27999,35 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted undirected core mode only",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
           }
         },
         {
@@ -28224,7 +28444,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -29197,7 +29417,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -29994,7 +30214,7 @@
           "id": "rdmce",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "rdmce",
@@ -30012,7 +30232,7 @@
           "id": "mce-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "mce-gpu",
@@ -30030,7 +30250,7 @@
           "id": "g2-aimd",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "g2-aimd",
@@ -30257,7 +30477,7 @@
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -30275,7 +30495,7 @@
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -30293,7 +30513,7 @@
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -30672,7 +30892,7 @@
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -30689,7 +30909,7 @@
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -30706,7 +30926,7 @@
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -31067,7 +31287,7 @@
           "id": "cuda-ms",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -31084,7 +31304,7 @@
           "id": "gpu-maximum-clique",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -31101,7 +31321,7 @@
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
           "compiled": false,
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -35031,7 +35251,7 @@
         {
           "id": "lemon",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "LEMON",

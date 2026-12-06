@@ -1,0 +1,99 @@
+{
+  "library": "NetworKit",
+  "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+  "license": "MIT",
+  "candidate_count": 7,
+  "csv_ids": [
+    116,
+    156,
+    162,
+    188,
+    206,
+    212,
+    430
+  ],
+  "new_native_cpu_pairs": 7,
+  "status": "focused-fixtures-and-installed-consumers-passed; shared-completion-gate-pending",
+  "focused_test_count": 152,
+  "new_profile_test_count": 34,
+  "existing_profile_regression_test_count": 118,
+  "installed_c_cpp_calls": 28,
+  "focused_report": "validation/extension/networkit-remaining/focused.xml",
+  "focused_metadata": "validation/extension/networkit-remaining/focused.xml.native.metadata.json",
+  "installed_report": "validation/extension/networkit-remaining/installed/summary.json",
+  "remaining_csv_ids": [
+    41,
+    78,
+    177,
+    199,
+    233,
+    251,
+    346,
+    384,
+    435
+  ],
+  "profiles": [
+    {
+      "csv_id": 116,
+      "problem": "k-core",
+      "backend": "networkit",
+      "scope": "Unweighted undirected core mode only"
+    },
+    {
+      "csv_id": 156,
+      "problem": "community-detection",
+      "backend": "networkit-louvain-leiden-networkit",
+      "scope": "Unchanged PLM Louvain only, heuristic modularity objective_optimization, resolution>0; one thread; no Leiden claim"
+    },
+    {
+      "csv_id": 162,
+      "problem": "community-quality-metrics",
+      "backend": "networkit",
+      "scope": "Unweighted supplied partition only; modularity at resolution1 and coverage; performance by exact pair-count reduction"
+    },
+    {
+      "csv_id": 188,
+      "problem": "betweenness-centrality",
+      "backend": "networkit-brandes-betweenness",
+      "scope": "All-source unsampled Brandes; positive weighted distances or hops; normalized or raw"
+    },
+    {
+      "csv_id": 206,
+      "problem": "edge-betweenness-centrality",
+      "backend": "networkit",
+      "scope": "All-source unsampled edge Brandes; positive lengths; drop loops; min parallel length"
+    },
+    {
+      "csv_id": 212,
+      "problem": "group-centrality",
+      "backend": "networkit",
+      "scope": "Supplied-group closeness only; undirected positive lengths; no greedy selection claim"
+    },
+    {
+      "csv_id": 430,
+      "problem": "degree-assortativity-distribution",
+      "backend": "networkit",
+      "scope": "Explicit mode=assortativity only; undirected degree correlation; undefined is null"
+    }
+  ],
+  "notes": [
+    "No upstream solver source changed. Existing NetworKit/tlx/ttmath/dhb immutable pins and installed license notices reused.",
+    "PLM is Louvain only, without a Leiden claim; one thread, native exact-rational modularity certificate, no optimum claim.",
+    "Group centrality is supplied-group closeness only. Greedy group selection remains unsupported; no greedy betweenness claim.",
+    "Numeric assortativity consumes a symmetric directed representation of the undirected endpoint-pair distribution, preserving the unchanged upstream Pearson routine.",
+    "Partition quality initializes the upstream Partition from its complete label vector; coverage/modularity use upstream APIs, while performance is an algebraic pair-count reduction.",
+    "Empty Brandes vectors follow the shared empty-result convention without invoking upstream run(), whose empty-graph execution terminates.",
+    "Nine other NetworKit CSV rows remain pending; registration of these seven supported profiles does not claim all named subalgorithms in their CSV cells."
+  ],
+  "remaining_gates": [
+    "shared final-head regressions",
+    "final-head CI",
+    "shared catalog/evidence refresh"
+  ],
+  "focused_catalog_test_count": 10,
+  "generation_checks": [
+    "unified catalog current",
+    "site catalog current",
+    "126 formal topics / 142 problems / 16 families validated"
+  ]
+}
