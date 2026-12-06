@@ -197,6 +197,18 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
 
+## KaMIS ReduMIS (optional native CPU worker)
+
+CSV 309 pins the unchanged public KaMIS submodule at
+`2e4b3861b8063f05e8520434b97ce59e21ca49e7`. `GRAPHMINE_WITH_KAMIS` defaults
+OFF. The upstream `redumis` executable is installed as `graphmine-worker-kamis`;
+GraphMine converts the normalized graph to METIS text and checks its membership
+mask. No upstream source is patched. The build disables host-specific `-march=native`.
+
+The root license is MIT. Argtable uses BSD-3-Clause, and the bundled matching
+source carries BSD-3-Clause-LBNL including its additional enhancements paragraph.
+The root/Argtable licenses and embedded matching/LinearTime notice-bearing sources
+are installed verbatim. See `library/third_party/kamis/PROVENANCE.json`.
 ## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
 
 `GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
