@@ -81,7 +81,11 @@ def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
-bound_files = [root / 'catalog/native_execution_evidence.json', build / 'graphmine-native', build / 'libgraphmine_runtime.so']
+bound_files = [build / 'graphmine-native', build / 'libgraphmine_runtime.so']
+if args.suite == 'agent':
+    bound_files.append(root / 'catalog/native_execution_evidence.json')
+# Python correctness observes real calls and binds package/contracts itself.
+# The independently produced native admission inventory may arrive concurrently.
 metadata['bound_files'] = {str(p): digest(p) for p in bound_files}
 metadata['started_utc'] = datetime.now(timezone.utc).isoformat()
 start = time.monotonic()
