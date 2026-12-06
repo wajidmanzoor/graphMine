@@ -3534,6 +3534,16 @@
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
     },
     {
+      "topic_id": "frequent_subgraph_mining",
+      "paper_id": "gbolt_gspan",
+      "title": "gBolt gSpan native CPU integration",
+      "code_url": "https://github.com/Jokeren/gBolt",
+      "code_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+      "license_file": "library/third_party/gbolt/upstream/LICENSE",
+      "license_note": "BSD-2-Clause; pinned cxxopts MIT notice also installed",
+      "research_collection_only": false
+    },
+    {
       "topic_id": "knn_graph_construction",
       "paper_id": "cuvs_ivf_flat",
       "title": "cuVS native IVF-Flat approximate neighbor search",

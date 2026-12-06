@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "aff0f81ac55812623e1fc833fab9c50e0a76e21577dd298e5570e3b34e20bb3b",
+  "native_implementation_sha256": "51d4ab32a8d7af746d96c0125f531154205604c78ee87adb46b7fc63c2acca6d",
   "source_sha256": {
-    "catalog/algo.json": "680db3f564b26ae55910a3f027f8af18e89760335b61f947dad652ffd2f15541",
-    "catalog/artifact_sources.json": "dfd6a7a9f499bda8c219266518148044e71ff787274809ae4c666dc16ba8600f",
+    "catalog/algo.json": "761fcc14c24a057eaf28451a73676d568c0f0a5e3e6b56d8ff7e589be6283d69",
+    "catalog/artifact_sources.json": "45f26f5f7144fab9ce6dc96ee7cc664e8303ef117f9d05a40b99f7f95ce4c887",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
     "catalog/problems.json": "679c47f5c5b0dc9ff49225179783308598d03ba8e68625f3cc5657f320e08e2a",
@@ -23,7 +23,7 @@
     "problems/11_graph_motif_counting/problem.json": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
-    "problems/14_frequent_subgraph_mining/problem.json": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
+    "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
     "problems/16_community_detection/problem.json": "4ecda564aacebed42065323dddaa03f65e042c87829c350e34f88a855ff17b7a",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 238
+    "research_algorithms": 239
   },
   "families": [
     {
@@ -7394,6 +7394,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
@@ -7494,7 +7501,18 @@
       "operation_ids": [
         "frequent-subgraphs"
       ],
-      "research_algorithms": []
+      "research_algorithms": [
+        {
+          "paper_id": "gbolt_gspan",
+          "title": "gBolt gSpan native CPU integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/Jokeren/gBolt",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     },
     {
       "id": "single_graph_frequent_subgraph_mining",
@@ -14799,7 +14817,7 @@
       "problem_id": "frequent_subgraph_mining",
       "family": "patterns",
       "title": "Mine patterns shared across graph transactions",
-      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
       "input_kind": "graph_collection",
       "parameters": {
         "minimum_support_fraction": {
@@ -14873,6 +14891,12 @@
           "required": false,
           "nullable": false,
           "default": false
+        },
+        "connected_only": {
+          "kind": "boolean",
+          "required": false,
+          "nullable": false,
+          "default": false
         }
       },
       "output_ports": {
@@ -14900,6 +14924,35 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "gbolt",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "gBolt",
+          "quality": "exact",
+          "license": "BSD-2-Clause AND MIT",
+          "source": "https://github.com/Jokeren/gBolt",
+          "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "connected_only": "true required",
+            "induced": "false required",
+            "direction": "undirected only",
+            "support": "exact decimal rational post-filter over upstream transaction-presence counts",
+            "labels": "typed JSON vertex types and edge types encoded bijectively",
+            "canonicalization": "existing native-lexicographic-v1",
+            "upstream_enumeration": "upstream enumerates every connected size; bounds are output filters; deadline and 64 MiB output bound apply",
+            "numeric": "INT32_MAX transactions/vertices/edges",
+            "license_files": [
+              "library/third_party/gbolt/upstream/LICENSE",
+              "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
+            ],
+            "license_file": "library/third_party/gbolt/upstream/LICENSE"
           }
         },
         {

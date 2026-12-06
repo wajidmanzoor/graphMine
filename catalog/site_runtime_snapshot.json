@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "680db3f564b26ae55910a3f027f8af18e89760335b61f947dad652ffd2f15541",
+    "catalog/algo.json": "761fcc14c24a057eaf28451a73676d568c0f0a5e3e6b56d8ff7e589be6283d69",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -9,6 +9,7 @@
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
     "library/cmake/CuVS.cmake": "931cf0a827f35c5615c608887c6ad4abf611e8ff03ae7d65e66ed91c15a36606",
+    "library/cmake/GBolt.cmake": "37857e570344251aa4d3904835759149a4a217bf0f66f81ab8e07025d19b9291",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
     "library/cmake/Infomap.cmake": "ee8b511471f07d195814a6c8aa32e5d13a9bf1267fd87f8fce6aca7d08da14df",
@@ -48,7 +49,7 @@
     "library/manifests/graphmine_manifest.json": "507fa9f04fd5c630db84166214afe30ede4f3a81741eb995bbda66960eabbfcd",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
     "library/manifests/problems.json": "40934fe801e45ba3709d002fb0250a60754248aa42e6b18052bd1cd5c4cf3149",
-    "library/runtime/CMakeLists.txt": "42d60902fa4a99e6c142b6ec63f509307563f0c938f4ab41cf0c1c9936cb7d50",
+    "library/runtime/CMakeLists.txt": "3a3f889b89fbccd136776c235f64d90a001a743cb7a36042882589bb03e183b3",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -84,7 +85,7 @@
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "0966c23345f7d2e06acab3694aec55e45ae07c57de23e310a614f344e32813aa",
     "library/runtime/families/flow.cpp": "3189b9094cb342364c763185cdb63e10a68807ee09d33a0d3d0bd789376e732f",
-    "library/runtime/families/frequent_patterns.cpp": "c36f65157c26410b8e39319fada39ace7907215196f84c748e47f8f83ff9f461",
+    "library/runtime/families/frequent_patterns.cpp": "c1f417bfab5ee362cb536ef46a22db9372d581dcb8579fef733bd89563456bc0",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
     "library/runtime/families/influence.cpp": "7e963fae699a5d8d320bdc05a64675d61dd891cf1f75e49345d339769778e780",
@@ -117,13 +118,13 @@
     "library/runtime/filtration_input.hpp": "144c926681e0f548d111e66cd3eabb8b0d5fdf8c0ef8cd5751b8bf68334c9372",
     "library/runtime/flow_input.hpp": "c06e0ea5b10dfc764d208224d0eb5f099ed57f335dcfcba37595b7e2dc2d8570",
     "library/runtime/force_layout.hpp": "b177fc6e052c766d4f9c0b169766699f4fa69d19bbf8552fab2ec6b979596607",
-    "library/runtime/frequent_input.hpp": "f2aa0d2a0944883031da63e05757ad34f9047b367f72084d1a26e70c6de0de76",
+    "library/runtime/frequent_input.hpp": "ffed947b3ea6675d088c6df661fc4b9c76549c428a59f9917cc7d5bd58427799",
     "library/runtime/gpu_stub.cpp": "b44d731dcf7d51b93bd9db638e8f7a4acfd4bada42f1cb6ebc91ea65b5c85adc",
     "library/runtime/graph_output.cpp": "94495ac21efaa32a766078ac208ea17b16cb03b3f9d3145e0b66a0e25b7475d2",
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "401443f18cadd5d1b56cc5d4e157ac864a8218e3779443cf22e0dbde2a5595ba",
+    "library/runtime/internal.hpp": "2ff8428e3c3425e60430001ce40a4d7868a517e456e10a9c8d301d220476210e",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -145,10 +146,10 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "1c03d96af8bde26b7dd79a36a779630f9bba50cd110518a81c21b7cd434462e4",
+    "library/runtime/registry.cpp": "31240da58a084738dbe864cacede1b750237394c647bf5f99dd663c49a6b3b24",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
-    "library/runtime/runtime.cpp": "c0041af5d4ccf5440a14ccfe14d782f8f14037b5d09a12521d35eade2c774a1f",
+    "library/runtime/runtime.cpp": "59b864bdb40911c5d00da6612b082e7e34a6a40adc3123583835fd88d0b7a248",
     "library/runtime/sampling_input.hpp": "e7bf3c6c4ec5445f05b44d9cf022f8d4515fef5a5314e7f672f42685f7860e32",
     "library/runtime/signed_input.hpp": "f5ffa1c95db572f1f9426d19088e9861ea447497d78e9451e2a714db6b680c9f",
     "library/runtime/sparsification_input.hpp": "dfd5c8cdaa2094fac70c617daf9bcfa4faed7fc95366fb4de2f520880e2e10ab",
@@ -184,6 +185,9 @@
     "library/runtime/thirdparty/cuvs_protocol.hpp": "b22908865b3300b9588760602f030b61adf1f02ca29b305ee5c65d5c1869af0f",
     "library/runtime/thirdparty/cuvs_stub.cpp": "f345e6c1de0e4f5eec820b4cc80dc3224d772cd56f451b05995431c3e38eada6",
     "library/runtime/thirdparty/cuvs_worker.cpp": "dfae412e0b82f6b3b28d6a63457525839e14eb6221fcf8e135bb5e670ea19f9d",
+    "library/runtime/thirdparty/gbolt.cpp": "dee8c0d2b6eebadcbd59343c38aaa6d753ae2c46d5085a6201c31a25b3ae1fc1",
+    "library/runtime/thirdparty/gbolt_patterns.cpp": "3d3d8c052b2fd03f9d3f20b387afabf4fc09c8746d290e857a697c7279f4c664",
+    "library/runtime/thirdparty/gbolt_stub.cpp": "25d0f871df96d06b61947e4e79ba2358cca5547490eea5d5d5192c724235ede9",
     "library/runtime/thirdparty/infomap.cpp": "d6378f0c8e4cf6b5988dc5cb1b0f307791c18d7eff1219de53978f24c8d020ed",
     "library/runtime/thirdparty/infomap_protocol.hpp": "c437f4acad3465dc568fafb3d30fab57c339532b3a75ac67a44fa55d6000f0a9",
     "library/runtime/thirdparty/infomap_stub.cpp": "5d300f460ca4170454ee07f1535e8c3ebf62276e56f28baaeaca4fb9e714da46",
@@ -340,7 +344,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "8e8493cf388473b2f7449bce1ea664a6de232a2d181e9ce42487e36bfa7bfdcd",
+    "python/graphmine/graphmine/_catalog.json": "e1a6e2e004a666594fafd3b7bd7161db13325df26c3d7d9f335bcf6ad9f32f30",
     "python/graphmine/graphmine/_families.py": "cd536125f85dddfc9035e453f31936c58ca900c6756e8779efa51d6fa1a635a4",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -356,7 +360,7 @@
     "python/graphmine/graphmine/algorithms/density.py": "ba874353e794748c33df53cb560701c58bb62c174e8a775c0bb7c3102a5c8a29",
     "python/graphmine/graphmine/algorithms/entity_resolution.py": "fc33700e6baa20212187973290e3d5a03967a71a69aa142a9e8556da532fff71",
     "python/graphmine/graphmine/algorithms/enumeration.py": "bee50f48ab16b8e9aab4f8372050bcfc1a9011e74c40758aed8c4a601b958c26",
-    "python/graphmine/graphmine/algorithms/frequent_patterns.py": "86e522c4cebfa6c0815a1cb2802e967928002b1b1d94bc52a92f42ae73be0620",
+    "python/graphmine/graphmine/algorithms/frequent_patterns.py": "e1018ac57ab99b590eaccf75673b595025550487dfe67a4aff82e80b58df6fc1",
     "python/graphmine/graphmine/algorithms/graph_comparison.py": "8aa74c5ab9f4db413b7a6558e9d5dfeb5663eff347b55c6f74623fb25ee22719",
     "python/graphmine/graphmine/algorithms/hypergraphs.py": "954854c1d19c32a49c03a3e7e97b0bb780f70767f5a4b04174457a617efd8bb5",
     "python/graphmine/graphmine/algorithms/influence.py": "9731eaf9e90a9d9212a2fc3c845c360a04fe84a16dc159964a832eb2cafa6637",
@@ -383,7 +387,7 @@
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "4a1278cb1389ea10b0966a643d6b3b19f83ed2db93a7fdb1c582919be33e20af",
+    "python/graphmine/graphmine/evidence.py": "a2aae8f53311b9e9275ee9aa16b1db70cb63effb469dbc8d1535313500cf8b4b",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
@@ -4023,7 +4027,7 @@
         "topic_id": "frequent_subgraph_mining",
         "family": "patterns",
         "title": "Mine patterns shared across graph transactions",
-        "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+        "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
         "input_kind": "graph_collection",
         "parameters": {
           "minimum_support_fraction": {
@@ -4097,6 +4101,12 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "connected_only": {
+            "kind": "boolean",
+            "required": false,
+            "nullable": false,
+            "default": false
           }
         },
         "output_ports": {
@@ -4114,6 +4124,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "gbolt",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C++",
+            "library": "gBolt",
+            "quality": "exact",
+            "license": "BSD-2-Clause AND MIT",
+            "source": "https://github.com/Jokeren/gBolt",
+            "source_commit": "83774d171c99fc22756d790c39d0158ec613e786"
           }
         ],
         "quality": "exact",
@@ -8771,7 +8793,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "aff0f81ac55812623e1fc833fab9c50e0a76e21577dd298e5570e3b34e20bb3b",
+    "implementation_sha256": "51d4ab32a8d7af746d96c0125f531154205604c78ee87adb46b7fc63c2acca6d",
     "python_runtime_required": false,
     "file_readers": [
       {

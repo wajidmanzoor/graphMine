@@ -626,6 +626,20 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
 
 
+## High gBolt focused acceptance
+
+CSV 283 calls unchanged pinned gSpan through an isolated native CPU executable.
+Explicit `connected_only=true` and `induced=false` distinguish its supported
+undirected-pattern scope from the existing default, which includes disconnected
+patterns. Typed labels, supporting transaction IDs, native canonical pattern IDs,
+and exact support thresholds are preserved. The pinned cxxopts build uses a
+compiler-supplied standard header; no upstream source bytes changed.
+
+33 focused checks, 303 native completion checks, 42 oracle suites, 53 enabled
+and 59 CUDA-off CTests, two installed C/C++ consumers, and 2,375 focused Python
+checks passed. [The batch report](high_gbolt_checks.json) records hashes and limits.
+CSV 283 is fixtures-passed pending the shared broad Python/agent checkpoint.
+
 The KaMIS PR now includes the resolved Mt-KaHyPar/expandLib stack. Shared
 build flags, worker evidence names and installed-consumer cases are unions;
 a matching CUDA-off catalog binary regenerated the combined catalog/site files.

@@ -92,6 +92,10 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
+    if dependency == "gbolt":
+        cases = [("frequent-subgraphs", {"minimum_support_fraction": 1, "maximum_edges": 1, "connected_only": True, "include_supporting_graph_ids": True})]
+        pin = "83774d171c99fc22756d790c39d0158ec613e786"
+        graph = {"dataset_id": "installed-gbolt", "graphs": [graph]}
     if dependency == "cuvs":
         cases = [("knn-graph", {"k": 1, "search_mode": "approximate"})]
         pin = "24ee1bf1cb17cad0ac611e39643af39ee1870124"
@@ -109,7 +113,7 @@ int main(void) {
         pin = "6f0dc9547eddc810169c7b13423babbabc5ab31a"
         cases = [("community-detection", {"method":"infomap","seed":1})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency in {"cugraph-gthinker", "cuvs"} else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -142,7 +146,10 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "knn-graph":
+            if problem == "frequent-subgraphs":
+                assert row["result"]["frequent_pattern_count"] == 1
+                assert row["result"]["patterns"][0]["supporting_graph_ids"] == ["installed-networkit"]
+            elif problem == "knn-graph":
                 neighbors_result = row["ports"]["neighbors"]["value"]
                 assert len(neighbors_result) == 3 and [r["vertex"] for r in neighbors_result] == ids
                 assert all(len(r["neighbors"]) == 1 and r["neighbors"][0] != r["vertex"] for r in neighbors_result)
@@ -195,6 +202,8 @@ int main(void) {
         notices = ["cugraph-gthinker/LICENSE"]
     if dependency == "metis":
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
+    if dependency == "gbolt":
+        notices = ["gbolt/LICENSE", "gbolt/extern/cxxopts/LICENSE"]
     if dependency == "cuvs":
         notices = ["cuvs/LICENSE", "dlpack/LICENSE"]
     if dependency == "kamis":
@@ -223,6 +232,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

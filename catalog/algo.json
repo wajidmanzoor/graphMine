@@ -696,7 +696,7 @@
   "frequent-subgraphs": {
     "cpp": {
       "title": "Mine patterns shared across graph transactions — cpp",
-      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -711,9 +711,39 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "gbolt": {
+      "title": "Mine patterns shared across graph transactions — gbolt",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "backend_id": "gbolt",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "gBolt",
+      "quality": "exact",
+      "license": "BSD-2-Clause AND MIT",
+      "source": "https://github.com/Jokeren/gBolt",
+      "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "connected_only": "true required",
+        "induced": "false required",
+        "direction": "undirected only",
+        "support": "exact decimal rational post-filter over upstream transaction-presence counts",
+        "labels": "typed JSON vertex types and edge types encoded bijectively",
+        "canonicalization": "existing native-lexicographic-v1",
+        "upstream_enumeration": "upstream enumerates every connected size; bounds are output filters; deadline and 64 MiB output bound apply",
+        "numeric": "INT32_MAX transactions/vertices/edges",
+        "license_files": [
+          "library/third_party/gbolt/upstream/LICENSE",
+          "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
+        ],
+        "license_file": "library/third_party/gbolt/upstream/LICENSE"
+      }
+    },
     "igraph": {
       "title": "Mine patterns shared across graph transactions — igraph",
-      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
       "backend_id": "igraph",
       "device": "cpu",
       "runtime": "python",

@@ -125,6 +125,11 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object gbolt_backend{{"id", "gbolt"}, {"device", "cpu"}, {"compiled", gbolt_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "gBolt"},
+        {"quality", "exact"}, {"license", "BSD-2-Clause AND MIT"},
+        {"source", "https://github.com/Jokeren/gBolt"},
+        {"source_commit", "83774d171c99fc22756d790c39d0158ec613e786"}};
     const json::object infomap_backend{{"id", "infomap"}, {"device", "cpu"}, {"compiled", infomap_compiled()},
         {"runtime", "native"}, {"language", "C++"}, {"library", "Infomap"},
         {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
@@ -516,7 +521,9 @@ const std::vector<Problem>& definitions() {
         {card("frequent-subgraphs", "frequent_subgraph_mining",
               "Mine patterns shared across graph transactions",
               "Exact bounded native enumeration of simple labeled directed or undirected patterns, "
-              "including disconnected and isolated vertices. Support counts transactions once. "
+              "including disconnected and isolated vertices by default; connected_only restricts patterns. "
+              "gBolt requires connected_only=true and induced=false on undirected transactions. "
+              "Support counts transactions once. "
               "Native lexicographic canonicalization has its own stable pattern IDs. Positive "
               "support fraction uses exact decimal comparison. Explicit loop and parallel "
               "policies; no Python runtime.",
@@ -531,8 +538,9 @@ const std::vector<Problem>& definitions() {
                        {"unlabeled", "vertex_type", "edge_type", "vertex_and_edge_type"})},
                {"self_loops", choice("reject", {"reject", "drop"})},
                {"parallel_edges", choice("reject", {"reject", "collapse"})},
-               {"include_supporting_graph_ids", parameter("boolean", false)}},
-              {{"patterns", port("pattern_collection")}, {"count", port("scalar")}}, {}),
+               {"include_supporting_graph_ids", parameter("boolean", false)},
+               {"connected_only", parameter("boolean", false)}},
+              {{"patterns", port("pattern_collection")}, {"count", port("scalar")}}, {gbolt_backend}),
          nullptr, frequent_subgraphs},
         {card("single-graph-frequent-subgraphs", "single_graph_frequent_subgraph_mining",
               "Mine frequent labeled patterns within a graph",
