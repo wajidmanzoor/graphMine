@@ -1,0 +1,30 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Found the following ICU libraries:
+--   uc (required): /usr/lib/x86_64-linux-gnu/libicuuc.so
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/graphmine-ext3-cugraph-remaining
+[0/4] Re-checking globbed directories...
+[1/25] Building CXX object CMakeFiles/graphmine_runtime.dir/representation_cache.cpp.o
+[2/25] Building CXX object CMakeFiles/graphmine_runtime.dir/view_profiles.cpp.o
+[3/25] Building CXX object CMakeFiles/graphmine_runtime.dir/families/patterns.cpp.o
+[4/25] Building CXX object CMakeFiles/graphmine_runtime.dir/runtime.cpp.o
+[5/25] Building CXX object CMakeFiles/graphmine_runtime.dir/families/graphlets.cpp.o
+[6/25] Building CXX object CMakeFiles/graphmine_runtime.dir/families/common.cpp.o
+[7/25] Building CXX object CMakeFiles/graphmine_runtime.dir/registry.cpp.o
+[8/25] Linking CXX shared library libgraphmine_runtime.so.2.0.0
+[9/25] Creating library symlink libgraphmine_runtime.so.1 libgraphmine_runtime.so
+[10/25] Linking CXX shared library libgraphmine_normalizer_audit.so
+[11/25] Linking CXX executable graphmine_cpu_views_golden
+[12/25] Linking CXX executable graphmine_normalizer_golden
+[13/25] Linking CXX executable graphmine-native
+[14/25] Linking CXX executable graphmine_views_test
+[15/25] Linking CXX executable graphmine_selection_test
+[16/25] Linking CXX executable graphmine_matching_test
+[17/25] Linking CXX executable graphmine_flow_test
+[18/25] Linking CXX executable graphmine_runtime_test
+[19/25] Linking CXX executable graphmine_reference_test
+[20/25] Linking CXX executable graphmine_mining_test
+[21/25] Linking CXX executable graphmine_structure_test
+[22/25] Linking CXX executable graphmine_centrality_test

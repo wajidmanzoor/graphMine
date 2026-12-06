@@ -1,0 +1,26 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 22,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  },
+  {
+    "suite": "bfs",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 4608,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  },
+  {
+    "suite": "triangles",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2048,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  }
+]

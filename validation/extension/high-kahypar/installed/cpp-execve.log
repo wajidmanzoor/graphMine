@@ -1,0 +1,5 @@
+3339104 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/installed/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7ffd8eab4bc8 /* 54 vars */) = 0
+3339105 execve("/tmp/graphmine-ext3-kahypar-install/lib/../libexec/graphmine/graphmine-worker-kahypar", ["/tmp/graphmine-ext3-kahypar-inst"..., "/tmp/graphmine-worker-6JfeJY/req"..., "/tmp/graphmine-worker-6JfeJY/res"...], 0x5750496b2ab0 /* 56 vars */) = 0
+3339105 +++ exited with 0 +++
+3339104 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3339105, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3339104 +++ exited with 0 +++

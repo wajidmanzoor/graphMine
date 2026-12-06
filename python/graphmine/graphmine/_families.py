@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "fcc75abbae4f5ea4f087ff6d81b79e42f0db3b257e599ae53a74d9dd68cbfe93"
+SOURCE_SHA256 = "5c4a2f2dadbd61ec006a57c37e2da377c415d365c9afb4589756c9d54f6693f6"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -182,9 +182,9 @@ FAMILIES = [{'id': 'records',
                'neighborhood-sampling',
                'random-walks',
                'force-directed-layout',
+               'negative-edge-sampling',
                'graph-generators',
                'line-graph-projection',
-               'negative-edge-sampling',
                'graph-summarization',
                'graph-reordering']},
  {'id': 'spectral',
@@ -894,15 +894,19 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'Weighted conservation is the minimum of paired '
                                                      'normalized edge weights.',
                                       'topic': 'network_alignment'},
-                'graph-isomorphism-canonical-labeling': {'title': 'Tree isomorphism',
-                                                         'description': 'Exact AHU rooted or unrooted '
-                                                                        'isomorphism between two nonempty '
-                                                                        'simple undirected trees. Drop '
-                                                                        'loops, collapse parallel edges, and '
-                                                                        'ignore weights and labels. Return a '
-                                                                        'typed source-to-target mapping when '
-                                                                        'isomorphic. General graph canonical '
-                                                                        'labeling is not claimed.',
+                'graph-isomorphism-canonical-labeling': {'title': 'Compare graphs and compute canonical '
+                                                                  'labels',
+                                                         'description': 'Exact tree or rooted-tree '
+                                                                        'comparison and explicit general '
+                                                                        'isomorphism or canonical_labeling '
+                                                                        'through pinned nauty. Default tree '
+                                                                        'mode requires nonempty undirected '
+                                                                        'trees. Drop loops, collapse '
+                                                                        'parallel edges, ignore weights and '
+                                                                        'edge labels; optionally preserve '
+                                                                        'vertex type labels. Canonical IDs '
+                                                                        'use a backend/version namespace; '
+                                                                        'mappings retain typed IDs.',
                                                          'topic': 'graph_isomorphism_canonical_labeling'}},
  'motifs': {'triangle-counting': {'title': 'Count or list triangles',
                                   'description': 'Count three-vertex cliques of an undirected graph. Discard '
@@ -1001,10 +1005,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'preserve isolates.',
                                            'topic': 'maximal_independent_set'},
                'maximum-independent-set': {'title': 'Find the largest non-conflicting group',
-                                           'description': 'Exact maximum independent set via maximum clique '
-                                                          'of the complement. Undirected simple projection; '
-                                                          'loops, duplicate edges and weights ignored. '
-                                                          'Complement construction and search are bounded.',
+                                           'description': 'Maximum independent set with exact default or '
+                                                          'explicit heuristic mode. Undirected simple '
+                                                          'projection; loops, duplicate edges and weights '
+                                                          'ignored. Exact complement search is bounded; '
+                                                          'heuristic output never certifies optimality.',
                                            'topic': 'maximum_independent_set'},
                'minimum-vertex-cover': {'title': 'Cover every connection with as few vertices as possible',
                                         'description': 'Exact minimum vertex cover, or decision against k, '
@@ -1070,12 +1075,12 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'native materialization.',
                                       'topic': 'induced_subgraph_ego_extraction'},
                  'knn-graph': {'title': 'Connect nearby feature vectors',
-                               'description': 'Native exhaustive pairwise Euclidean, squared Euclidean or '
-                                              'cosine distances with self-exclusion and input-order tie '
-                                              'breaking. Directed, union or mutual symmetrization. Cosine '
-                                              'rejects zero vectors. Exact neighbor search under numerical '
-                                              'distances even when approximate is requested; preserves typed '
-                                              'vector IDs.',
+                               'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
+                                              'graphs with self-exclusion and typed vector IDs. Exact '
+                                              'exhaustive search is the default; FAISS HNSW and cuVS require '
+                                              'explicit approximate search. Directed, union or mutual '
+                                              'symmetrization. Cosine rejects zero vectors. Distances are '
+                                              'recomputed from original features.',
                                'topic': 'knn_graph_construction'},
                  'spectral-sparsification': {'title': 'Sample fewer edges and measure every Laplacian '
                                                       'distortion direction',
@@ -1116,6 +1121,18 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'direction, drop loops, collapse unweighted or sum '
                                                           'weighted parallels.',
                                            'topic': 'graph_layout_force_directed'},
+                 'negative-edge-sampling': {'title': 'Negative edge sampling',
+                                            'description': 'Sampling without replacement from missing '
+                                                           'nonloop pairs on simple directed or undirected '
+                                                           'topology. The default distribution=uniform is '
+                                                           'uniform; explicit upstream uses the selected '
+                                                           "backend's distribution without a uniformity "
+                                                           'guarantee. Drop loops, collapse parallel edges '
+                                                           'and ignore weights. Return exactly count pairs '
+                                                           'with original typed IDs; directed pairs retain '
+                                                           'orientation. Reject count above the available '
+                                                           'nonedge count.',
+                                            'topic': 'negative_edge_sampling'},
                  'graph-generators': {'title': 'Random graph generators',
                                       'description': 'Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark '
                                                      'generation using upstream NetworkX. Canonical input '
@@ -1136,18 +1153,6 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'projection restores original typed vertex IDs and '
                                                           'uses common-neighbor counts as weights.',
                                            'topic': 'line_graph_projection'},
-                 'negative-edge-sampling': {'title': 'Negative edge sampling',
-                                            'description': 'Sampling without replacement from missing '
-                                                           'nonloop pairs on simple directed or undirected '
-                                                           'topology. The default distribution=uniform is '
-                                                           'uniform; explicit upstream uses the selected '
-                                                           "backend's distribution without a uniformity "
-                                                           'guarantee. Drop loops, collapse parallel edges '
-                                                           'and ignore weights. Return exactly count pairs '
-                                                           'with original typed IDs; directed pairs retain '
-                                                           'orientation. Reject count above the available '
-                                                           'nonedge count.',
-                                            'topic': 'negative_edge_sampling'},
                  'graph-summarization': {'title': 'SNAP aggregation and dedensification',
                                          'description': 'NetworkX SNAP aggregation by declared node/edge '
                                                         'attributes, or dedensification at a degree '
@@ -2073,13 +2078,15 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                        'centered and rescaled by NetworkX to the requested scale. Repeated '
                                        'eigenvalues permit nonunique rotations/signs; dimensions must be '
                                        'smaller than vertex count.'},
- 'graph_isomorphism_canonical_labeling': {'title': 'Tree isomorphism',
-                                          'description': 'Exact AHU rooted or unrooted isomorphism between '
-                                                         'two nonempty simple undirected trees. Drop loops, '
-                                                         'collapse parallel edges, and ignore weights and '
-                                                         'labels. Return a typed source-to-target mapping '
-                                                         'when isomorphic. General graph canonical labeling '
-                                                         'is not claimed.'},
+ 'graph_isomorphism_canonical_labeling': {'title': 'Compare graphs and compute canonical labels',
+                                          'description': 'Exact tree or rooted-tree comparison and explicit '
+                                                         'general isomorphism or canonical_labeling through '
+                                                         'pinned nauty. Default tree mode preserves '
+                                                         'AHU-compatible behavior. Drop loops, collapse '
+                                                         'parallel edges, ignore weights and edge labels; '
+                                                         'optionally preserve vertex type labels. Canonical '
+                                                         'IDs use a backend/version namespace; mappings '
+                                                         'preserve original typed IDs.'},
  'graph_reordering': {'title': 'Graph reordering',
                       'description': 'Return a complete vertex permutation and inverse position mapping for '
                                      'a declared reordering heuristic. Reverse Cuthill-McKee uses the simple '

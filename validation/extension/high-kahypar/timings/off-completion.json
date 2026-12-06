@@ -1,0 +1,23 @@
+{
+  "check": "off-completion",
+  "started_utc": "2026-12-06T01:35:17.141050+00:00",
+  "wall_seconds": 6.315,
+  "exit_code": 0,
+  "command": [
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "library/tests/test_native_extended.py",
+    "library/tests/test_native_original_gpu.py",
+    "library/tests/test_native_learning.py",
+    "library/tests/test_native_record_queries.py",
+    "library/tests/test_native_application_contracts.py",
+    "library/tests/test_native_table_projection.py",
+    "library/tests/test_native_lemon_extension.py",
+    "library/tests/test_native_boost_extension.py",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/off-completion.xml"
+  ],
+  "log": "/tmp/graphmine-kahypar-off-completion.log",
+  "reused": false
+}

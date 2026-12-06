@@ -46,9 +46,9 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa`, `lagraph` (optional build), `networkit-louvain-leiden-networkit`, `networkx` (python; optional), `networkx-asynchronous-fluid-communities` (python; optional), `networkx-girvan-newman-edge` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa`, `lagraph` (optional build), `infomap` (optional build), `networkit-louvain-leiden-networkit`, `networkx` (python; optional), `networkx-asynchronous-fluid-communities` (python; optional), `networkx-girvan-newman-edge` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional), `sklearn` (python; optional) | `libcugraph-ensemble-clustering-ecg` (optional build), `libcugraph-leiden-community-detection` (optional build), `libcugraph-louvain-modularity-optimization` (optional build), `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build), `nx-cugraph` (python; optional) | Parameter dependent |
 
-**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.
+**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.
 
 ### Run it
 
@@ -74,12 +74,18 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU-Accelerated Multilevel Graph Clustering: A Parallel Perspective on Louvain and Leiden](https://arxiv.org/abs/2608.01503). IEEE IPDPS 2026, 2026 · [Author code](https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering).
 - NetworKit community-detection — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - LAGraph CDLP — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
+- [Infomap map equation community detection](https://doi.org/10.1073/pnas.0706851105). PNAS, 2008 · [Author code](https://github.com/mapequation/infomap).
+- [Pinned nx-cugraph community-detection](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Label propagation (LPA / CDLP) — NetworkX](https://doi.org/10.1103/PhysRevE.76.036106). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Greedy modularity (Clauset–Newman–Moore) — NetworkX](https://doi.org/10.1103/PhysRevE.70.066111). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- Asynchronous fluid communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Fast label propagation (Traag 2023) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- [Girvan–Newman (edge betweenness) — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - louvain_communities / leiden_communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_ecg. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_leiden. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_louvain. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Asynchronous fluid communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Girvan–Newman (edge betweenness) — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Pinned scikit-learn community-detection](https://github.com/scikit-learn/scikit-learn). scikit-learn1.9.1, 2026 · [Author code](https://github.com/scikit-learn/scikit-learn).
 
 ## Seeded Local Community Detection {#seeded_local_community_detection}
 
@@ -246,7 +252,7 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `scipy` (python; optional) | — | Exact |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `mt-kahypar` (optional build), `kahypar` (optional build), `scipy` (python; optional) | — | Exact |
 
 **`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.
 
@@ -272,6 +278,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - FastPartitioner GPU hypergraph refinement — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/sparcityeu/FastPartitioner).
 - [HGNN-Part: A High-Quality Hypergraph Partitioner Based on Hypergraph Generative Model](https://doi.org/10.23919/DATE69613.2026.11539511). DATE 2026, 2026 · [Author code](https://github.com/THU-numbda/HGNN-Part).
 - [HySpecPro: Scalable Hypergraph Partitioning via Spectral Projection Optimization](https://arxiv.org/abs/2607.00055). Research preprint, 2026 · [Author code](https://github.com/NVlabs/HySpecPro).
+- [Mt-KaHyPar deterministic multilevel hypergraph partitioning](https://arxiv.org/abs/2106.08696). Pinned Mt-KaHyPar 1.7.1 source, 2026 · [Author code](https://github.com/kahypar/mt-kahypar).
+- [KaHyPar multilevel hypergraph partitioning](https://doi.org/10.1145/3529090). Pinned KaHyPar source, 2026 · [Author code](https://github.com/kahypar/kahypar).
 
 ## Signed Network Structural Balance and Frustration Minimization {#signed_network_structural_balance}
 

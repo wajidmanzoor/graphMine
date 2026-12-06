@@ -689,6 +689,13 @@
       "unit_weight_mode": true,
       "needs": []
     },
+    "negative-edge-sampling": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
     "current-flow-centrality": {
       "input_kind": "graph",
       "direction": "undirected",
@@ -1004,13 +1011,6 @@
       "unit_weight_mode": false,
       "needs": []
     },
-    "negative-edge-sampling": {
-      "input_kind": "graph",
-      "direction": "either",
-      "weights": "ignored",
-      "unit_weight_mode": false,
-      "needs": []
-    },
     "graph-summarization": {
       "input_kind": "graph",
       "direction": "either",
@@ -1034,7 +1034,7 @@
     },
     "graph-isomorphism-canonical-labeling": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []

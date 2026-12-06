@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 398 integrate, 29 source-present, 15 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): S3 inclusion approved; 396 integrate, 29 source-present, 17 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
@@ -665,3 +665,65 @@ static packages are reused with source/compiler/recipe/installed-file checks.
 ## Boost.Graph graph-reordering contract
 
 CSV349 adds `graph-reordering` to preparation as formal126. Reverse Cuthill-McKee returns a permutation and inverse mapping plus measured adjacency bandwidth; it is a heuristic without a minimum-bandwidth or improvement guarantee. No new family is needed. Gorder and Rabbit Order are not included.
+
+
+## Remaining public cuGraph C APIs
+
+CSV 146, 157, 158, 202, 254, 255 and 276 add unchanged pinned ECG, Leiden,
+Louvain, degree, overlap, Sørensen and per-vertex triangle calls. They reuse the
+existing cuGraph 26.10 native package at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`.
+Focused native fixtures, exact-twin parity, both CTest configurations, CUDA-off
+checks and installed C/C++ consumer calls passed. These seven rows remain
+`fixtures passed; awaiting shared regression checkpoint`, not done.
+
+Source review found 16 remaining C APIs and six C++-only APIs. No elementary
+cycle entrypoint was found at the verified pin (CSV 9). Pinned unweighted
+cosine returns shared-neighbor presence rather than GraphMine's cosine
+normalization (CSV 253); the real triangle counterexample is preserved.
+Both are deferred. Other screened APIs remain planned and unvalidated.
+See `cugraph_remaining_review.json` and `cugraph_remaining_checks.json`.
+
+## Mt-KaHyPar focused acceptance and parallel throughput
+
+CSV 166 passed focused native/consumer/oracle/CUDA-off checks; shared broad
+acceptance remains pending. `solution_quality=approximate` explicitly selects
+heuristic upstream partitioning while the existing exact default is preserved.
+The user approved parallel agents for larger library batches, with a single
+shared full-regression checkpoint. See [evidence](high_mt_kahypar_checks.json).
+
+## KaHyPar focused acceptance
+
+CSV 167 passed focused native, installed-consumer, oracle and CUDA-off checks.
+S3-approved GPL-3.0-or-later remains optional OFF. Original presets and
+incidence are unchanged; shared broad acceptance is pending. See
+[measured checks and reused dependency package](high_kahypar_checks.json).
+
+## Infomap focused acceptance
+
+CSV141 passed focused map-equation, native, consumer and CUDA-off checks.
+S3-approved optional GPL source remains unchanged. Shared broad gate pending.
+[Measured acceptance and dependency reuse](high_infomap_checks.json).
+
+## nx-cugraph focused acceptance
+
+Five new GPU profiles and seven existing candidate profiles passed pinned public-API and installed-wheel checks. Three additional profiles are deferred for specific upstream API/correctness limitations. The one shared broad regression checkpoint remains pending. [Measured evidence and pin correction](nx_cugraph_checks.json).
+
+## PyTorch Geometric focused acceptance
+
+CSV 354/363/415/418 use the exact planned unchanged source pin. Four explicit backend profiles passed public-API, installed-wheel, native-learning and CUDA-off checks. Full shared regression and model-selection gates remain pending. [Measured report](pyg_checks.json).
+
+## DGL focused acceptance
+
+CSV353/416 use pinned unchanged CPU runtime, original example models and subgraph APIs. The optional prerequisite extra plus source builder is documented. Public and installed API checks passed; shared regression and Phase6 remain pending. [Measured report](dgl_checks.json).
+
+## Scikit-learn focused acceptance
+
+CSV150/386 add original spectral clustering and contract-compatible spectral embedding at verifiedrelease1.9.1. Independent objective/eigenspace, installed-package and CUDA-off checks passed. Full checkpoint remains pending. [Measured report](sklearn_checks.json).
+
+## SciPy focused acceptance
+
+CSV294/378 add original Jonker–Volgenant assignment, Lanczos and LOBPCG with verified release source and explicit bounds. Public/installed API and independent parity checks passed; native build reused unchanged. Shared checkpoint remains pending. [Measured report](scipy_checks.json).
+
+## CuPy focused acceptance
+
+CSV377/379 add original GPUdense/Lanczos/LOBPCG profiles with independentCPU verification, source/binary locks and explicitGPU dispatch. Shared checkpoint remains pending. [Measured report](cupy_checks.json).

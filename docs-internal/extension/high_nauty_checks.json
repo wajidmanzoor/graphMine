@@ -1,0 +1,138 @@
+{
+  "csv_ids": [
+    246
+  ],
+  "status": "fixtures passed; shared regression checkpoint pending",
+  "branch": "ext/3-high-nauty",
+  "source_pin": "nauty 2.9.3 archive SHA256 9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+  "upstream_changes": [],
+  "native_build": "/tmp/graphmine-ext3-nauty",
+  "cuda_off_build": "/tmp/graphmine-ext3-nauty-off",
+  "dependency_cache": "/tmp/graphmine-native-dependencies/nauty-a7aed6c76c4bcae5819a976c/install",
+  "validation": {
+    "development": {
+      "tests": "37",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.435"
+    },
+    "native_completion": {
+      "tests": "308",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.601"
+    },
+    "python_focused": {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "34",
+      "time": "0.555"
+    },
+    "focused_tests_in_final_completion": 38,
+    "enabled_ctest": {
+      "passed": 53,
+      "seconds": 3.53
+    },
+    "root_cuda_off_ctest": {
+      "passed": 59,
+      "disabled_gpu_checks": 17,
+      "seconds": 3.52
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native nauty profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-nauty-install/libexec/graphmine/graphmine-worker-nauty": "9e8649426d7f73382a445382f2f8fc29b4d1c4536d3ac9fd4af28a695529683f",
+        "/tmp/graphmine-ext3-nauty-install/lib/libgraphmine_runtime.so.2.0.0": "1bb8c774de030381f20a46648bcb2ec6b823720452dab9cad78089ac38dacf1b"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "7274471fdd3b918a6386ab1634639a61a0016ef36781197240beea7992444195",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "cffebd07759abdaeebc9909fcef7d97e730a42e169677b59e31a68b7238b70a8",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-nauty/validation/extension/high-nauty/installed/c-execve.log",
+          "execve_sha256": "23bcf95908ef3d2a3d8e9f9d02c55fa7d675642b740e9e60356868911c580f5f",
+          "results_sha256": "f6a056783a06f4a2439b4183f862fe265d316a41531013667305d7c8c1c69dfd"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "5a6ff070a36e78b660675c2e485901bacdad4e1caa5bb2deee9e4540a322e00d",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-nauty/validation/extension/high-nauty/installed/cpp-execve.log",
+          "execve_sha256": "c0ff8751d8c01f8652e47903bc66cf0d89dd808fcb51f46a616ba2c0916a1642",
+          "results_sha256": "00f15593aaccb8206daeac11e9a28d9ca66dc20ce4616e60fbe4895c8c972e10"
+        }
+      ]
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "issues": []
+    },
+    "stub": {
+      "error": {
+        "code": "backend_unavailable",
+        "message": "Selected native backend was not compiled"
+      }
+    },
+    "native_oracles": {
+      "suites": 42,
+      "requests": 129076
+    },
+    "family_validator": "16 families; 91 problems; passed"
+  },
+  "shared_checkpoint": {
+    "python": "pending",
+    "agent": "pending"
+  },
+  "contract": "Reuses problems/125_graph_isomorphism_canonical_labeling agreed with concurrent NetworkX AHU batch. Default tree, optional paired roots preserved; explicit isomorphism/canonical_labeling modes and conditional canonical_graph/canonical_mapping outputs added.",
+  "limits": [
+    "General modes support simple directed/undirected graphs, including empty/disconnected; loops dropped, parallel edges collapsed; weights and edge labels ignored.",
+    "Exact vertex type colors are optional; tree modes require nonempty undirected trees.",
+    "Canonical forms are comparable only within nauty-2.9.3-dense-v1 namespace and same declared options. Full canonical serialization, not hash alone, decides isomorphism.",
+    "Two dense matrices, maximum128MiB each, plus upstream workspace; outer timeout cancels worker process group.",
+    "Native source_commit metadata contains the supported bare64-character archive hash, with archive provenance explicit.",
+    "Canonical vertices are synthetic integers0..n-1; mappings preserve original typed source/target IDs."
+  ],
+  "initial_corrections": [
+    "Directed default options require the public nautinv.h declaration; included it with unchanged upstream library.",
+    "Catalog accepts immutable40/64-character source pins; removed sha256 prefix from source_commit metadata and retained archive identity in provenance.",
+    "Formal-contract test assumed two-digit folders and native-only implementations; now finds numeric directories of any length and checks unified application profiles.",
+    "Installed comparison launches two workers per request, one for each graph; final trace check accounts for four worker launches over two C/C++ requests."
+  ],
+  "dependency_reuse": "Verified archive hash, compiler/options/recipe identity, unchanged upstream C source bytes and installed artifact hashes; cache reuse observed. Broad Python/agent regression deferred.",
+  "evidence_artifacts": {
+    "validation/extension/high-nauty/audit.json": "fdf109cfcaecab6a7d39b0251efc186f59cd929d0f0de50938452df8e4eaeecf",
+    "validation/extension/high-nauty/development.xml": "45e3a364477d4c7966bcae7bf5a325065700dd2a4882d4fc86cc940f5feac057",
+    "validation/extension/high-nauty/development.xml.native.metadata.json": "429347a151b832ae4afdeab322bc3d61c17e016db53d8fa52e45eef51f423cf5",
+    "validation/extension/high-nauty/enabled-oracles/centrality-cpu.json": "028dc3285d40337ca8612e4cf5e17b09c4707768bc2dbc623c4393a230ea0204",
+    "validation/extension/high-nauty/enabled-oracles/centrality-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/cpu.json": "2dadaad7267639851a932daa92da46c8fa61d4a82631bcbbde2f30cd7b385588",
+    "validation/extension/high-nauty/enabled-oracles/cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/flow-cpu.json": "403d55c28b326164f59ba540332a029c1a7c50b6a17fc6619819cad62fab9644",
+    "validation/extension/high-nauty/enabled-oracles/flow-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/matching-cpu.json": "048d8734b3e329477d3928384a9a3668806443aa66b1da6e0c9088bb041badc9",
+    "validation/extension/high-nauty/enabled-oracles/matching-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/mining-cpu.json": "88ad89741a2d0b1b86d8fc99b9b91350f2385dfcad070d8868591fd0ec4a7ea8",
+    "validation/extension/high-nauty/enabled-oracles/mining-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/reference-cpu.json": "217b8504af418983df1779f7accccc7014eab3b2b6e576f2ba4ba3153f244260",
+    "validation/extension/high-nauty/enabled-oracles/reference-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/selection-cpu.json": "aaea6562a9575cbe9fd76dccc485256d0a803399b1b65db42f9fe8c2d7370fe4",
+    "validation/extension/high-nauty/enabled-oracles/selection-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/enabled-oracles/structure-cpu.json": "c416fd7a0960aee42b5bcab7d47138dab8b231d47a310e1a7bfa586310d3bdf3",
+    "validation/extension/high-nauty/enabled-oracles/structure-cpu.json.metadata.json": "f0a9c1a33fa0a1171d70ab487123d5d3ebbfc10ae6d9a68a7dd0f97a7b0f79e8",
+    "validation/extension/high-nauty/installed/c-results.json": "f6a056783a06f4a2439b4183f862fe265d316a41531013667305d7c8c1c69dfd",
+    "validation/extension/high-nauty/installed/cpp-results.json": "00f15593aaccb8206daeac11e9a28d9ca66dc20ce4616e60fbe4895c8c972e10",
+    "validation/extension/high-nauty/installed/summary.json": "75776723e9df67263b28ab6c7eb5a0abdbbbdff76142e1633d5f9da92927eb7b",
+    "validation/extension/high-nauty/native-completion.xml": "7e932ad039dad49ba2d690028fada7d9cd658380e45c1e9ed196139e292f25b2",
+    "validation/extension/high-nauty/native-completion.xml.native.metadata.json": "a7a422272f2ea5d4e4ad871c1376c745ebcf08e6d7abb01d77be318ea56d75d0",
+    "validation/extension/high-nauty/python-focused.xml": "56f88bce4fd162aa5dca7ff78ea891fbddda6a8d122a47edec3271fa124a7087",
+    "validation/extension/high-nauty/python-focused.xml.metadata.json": "b4e2ca6f7f3c218e50ecdd55913a88b9010cf3ed9fa593a5ae592b2dc774660f",
+    "validation/extension/high-nauty/stub.json": "6a2d7765789c568d8b48637d2c3e6586f3b27b4c3ceb82c1dfc0752051ef82b0"
+  }
+}

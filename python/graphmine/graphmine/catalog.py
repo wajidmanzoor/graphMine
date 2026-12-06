@@ -155,6 +155,10 @@ def parameter_schemas(document):
 
 
 _PYTHON_SOURCES = {
+    "scikit-learn": ("BSD-3-Clause", "https://github.com/scikit-learn/scikit-learn"),
+    "cupy": ("MIT", "https://github.com/cupy/cupy"),
+    "dgl": ("Apache-2.0", "https://github.com/dmlc/dgl"),
+    "torch-geometric": ("MIT", "https://github.com/pyg-team/pytorch_geometric"),
     "networkx": ("BSD-3-Clause", "https://github.com/networkx/networkx"),
     "numpy": ("BSD-3-Clause", "https://github.com/numpy/numpy"),
     "scipy": ("BSD-3-Clause", "https://github.com/scipy/scipy"),
@@ -163,6 +167,7 @@ _PYTHON_SOURCES = {
     "gudhi": ("MIT AND GPL-3.0-or-later", "https://github.com/GUDHI/gudhi-devel"),
     "igraph": ("GPL-2.0-or-later", "https://github.com/igraph/python-igraph"),
     "python": ("NOASSERTION", "GraphMine"),
+    "nx-cugraph": ("Apache-2.0", "https://github.com/rapidsai/nx-cugraph"),
     "cugraph": ("Apache-2.0", "https://github.com/rapidsai/nx-cugraph"),
 }
 
@@ -218,15 +223,41 @@ def python_catalog(contracts=None):
     cards = []
     for reference in reference_algorithms(include_backends=True):
         identifier, bid = reference["id"], reference["backend_id"]
-        provider = "cugraph" if bid == "cugraph" else reference["library"]
+        provider = "cugraph" if bid == "cugraph" else "nx-cugraph" if bid == "nx-cugraph" else reference["library"]
+        from .reference import _GPU_BACKENDS
+        gpu = bid in _GPU_BACKENDS
         license_id, source = _PYTHON_SOURCES.get(provider, ("NOASSERTION", provider))
         canonical = shared.get(identifier)
         card = deepcopy(canonical or reference)
         limits = {"profile_quality": reference["quality"],
                   "parameters": reference_limits(reference, canonical),
-                  "dependency_extra": "gpu" if bid == "cugraph" else None if provider == "python" else "reference",
+                  "dependency_extra": "gpu" if gpu else None if provider == "python" else "reference",
                   "evidence_status": "requires_matching_validation_report",
                   "source_pin_status": "installed distribution version recorded per execution"}
+        if bid in {"cugraph", "nx-cugraph"} and identifier != "spanning-tree-forest":
+            limits["source_pin_status"] = "71 installed Python source hashes and native dependency commit verified before execution"
+            limits["license_file"] = "graphmine/upstream/nx_cugraph/LICENSE"
+        if bid == "nx-cugraph":
+            from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
+            limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
+        if provider == "scikit-learn":
+            limits.update(dependency_extra="sklearn", source_pin_status="353 unchanged original Python files and tested wheel binaries verified", max_vertices=1000, min_vertices=3, max_edges=50000, connectivity="connected positive-strength support")
+            if identifier == "community-detection": limits["parameters"].update(method={"choices":["spectral"]},solution_quality={"choices":["heuristic"]},quality_function={"choices":["modularity"]},resolution={"const":1},num_communities={"required":True,"minimum":2})
+            else: limits.update(dimensions="dimensions+1<vertex_count", normalization="unnormalized Laplacian, upstream NetworkX centering and scale")
+        scipy_extension = (identifier == "bipartite-matching" and bid == "scipy") or bid in {"scipy-lanczos-lobpcg-sparse-eigensolvers", "scipy-lobpcg"}
+        if scipy_extension:
+            limits.update(dependency_extra="scipy-extension", source_pin_status="Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified")
+            if identifier == "bipartite-matching": limits.update(max_vertices_per_side=1000, max_edges=100000, weights="integers with absolute value<=1e9; exact totals<=1e12")
+            else: limits.update(max_vertices=4000, max_edges=50000, num_eigenpairs="k<n; LOBPCG also n>=5k", zero_laplacian="unsupported by Lanczos; supported by LOBPCG", solver="lobpcg" if bid == "scipy-lobpcg" else "eigsh", iteration_cap=1000 if bid == "scipy-lobpcg" else 10000)
+        if provider == "cupy":
+            limits.update(dependency_extra="cupy", source_pin_status="335 unchanged upstream Python files and tested wheel binaries verified", max_vertices=4000, max_edges=50000, num_eigenpairs="k<=n for dense; k<n for sparse, LOBPCG n>=5k", verification="CPU absolute residual and orthogonality checks after original GPU solver")
+        if provider == "dgl":
+            limits.update(dependency_extra="dgl", runtime_install="tools/build_dgl_dependencies.py (the extra installs prerequisites only)", source_pin_status="Pinned Python source, original example models and source-build receipt verified", max_vertices=10000, max_edges=100000)
+            if identifier == "node-learning": limits.update(architectures=["dgl_gcn", "dgl_graphsage", "dgl_gat"], layers=2, fixed_dropout="original GCN/GraphSAGE0.5; GAT0.6", sage_aggregation="gcn", gat_heads=[8,1])
+        if provider == "torch-geometric":
+            limits.update(dependency_extra="pyg", source_pin_status="656 unchanged upstream Python files and PyTorch revision verified", max_vertices=4000 if identifier == "negative-edge-sampling" else 10000, max_edges=100000)
+            if identifier == "node-learning": limits.update(architectures=["sgconv"] if bid == "pyg-sgconv" else ["gcn", "graphsage", "gat"], max_features=256, max_layers=16, max_hidden_channels=256, max_epochs=10000)
+            if identifier == "negative-edge-sampling": limits["parameters"]["distribution"] = {"choices":["upstream"]}
         if provider == "networkx":
             from .algorithms._networkx import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get((identifier,bid),{}))
@@ -235,11 +266,10 @@ def python_catalog(contracts=None):
         if canonical:
             limits["contract_adapter"] = "legacy-reference-v1"
         card["backends"] = [{
-            "id": bid, "device": "gpu" if bid == "cugraph" else "cpu",
-            "runtime": "python", "language": "Python/CUDA" if bid == "cugraph" else "Python",
+            "id": bid, "device": "gpu" if gpu else "cpu",
+            "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else None,
-            "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "dc1552a32f5489bdf6a5a721dfd952a92d47d934" if provider == "cupy" else "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

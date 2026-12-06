@@ -136,6 +136,12 @@ The upstream license is retained beside the font as `Inter-LICENSE.txt`.
 
 CSV rows 184, 208, 216 and 224 use the unchanged public cuGraph submodule at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (26.10.0), under [Apache-2.0](library/third_party/cugraph/upstream/LICENSE). [Provenance](library/third_party/cugraph/PROVENANCE.json) records the source archive and license hashes. GraphMine links the upstream native distribution and compiles only its own adapters; no upstream patch is applied.
 
+Rows 146, 157, 158, 202, 254, 255 and 276 reuse that same pinned source and
+native distribution for ECG, Leiden, Louvain, degrees, overlap, Sørensen and
+per-vertex triangle counts. Community methods are explicit heuristic modes;
+the remaining profiles preserve the existing exact graph contracts. Pinned
+cosine semantics differ from GraphMine's definition, so row 253 is deferred.
+
 ## NetworKit extension adapters
 
 CSV rows 142, 196, 210, 214, 226, 433 and 438 use the unchanged public
@@ -200,3 +206,280 @@ defaults OFF. No upstream patch or algorithm rewrite is applied.
 ## NetworkX extension batch
 
 NetworkX is installed from unchanged public commit `b09a78d3536eb08b0874abe621c22eb7771a5c7c` (3.7.1rc0.dev0), under the [BSD-3-Clause license](python/graphmine/graphmine/upstream/networkx/LICENSE.txt). The [provenance lock](python/graphmine/graphmine/upstream/networkx/PROVENANCE.json) records the source archive SHA-256 and every shipped non-test Python source hash. The `reference` extra pins that archive; execution refuses a different source tree before recording the commit. No upstream patch is applied. SymPy supplies unchanged symbolic arithmetic for NetworkX graph polynomials. The Python runtime also uses its existing NumPy/SciPy dependencies.
+
+### FAISS CPU HNSW (CSV 358)
+
+Optional native CPU backend calls unchanged `IndexHNSWFlat::add/search` at
+`07979b10e64d39a611196483f103b2d7b349b5f7` from https://github.com/facebookresearch/faiss.
+The MIT license is retained and installed. `GRAPHMINE_WITH_FAISS` builds the
+generic CPU static library with GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK,
+compiler and source bytes are recorded in the verified dependency cache.
+The adapter requires explicit approximate search, preserving exact default.
+CSV 358's CUDA tier is corrected to native C++ CPU for this HNSW entrypoint;
+GPU IVF/CAGRA are not included. Distances are recomputed from original features
+for retrieved candidates; candidate membership remains approximate.
+### nauty 2.9.3 (CSV 246)
+
+Optional isolated native CPU worker calls unchanged `densenauty` from the
+official https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz archive, SHA-256
+`9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b`.
+The full official archive is retained with its Apache-2.0 COPYRIGHT and license.
+`GRAPHMINE_WITH_NAUTY` builds upstream configure/make without algorithm edits;
+compiler configuration, generated header and installed artifacts are recorded
+in the verified reusable cache.
+
+The shared graph-isomorphism-canonical-labeling contract keeps `mode=tree`
+and adds explicit canonical_labeling and isomorphism modes. General modes
+preserve direction and optional vertex type colors; loops are dropped, parallel
+edges collapse, and weights/edge labels are ignored. Canonical forms use the
+`nauty-2.9.3-dense-v1` namespace. Each dense matrix is limited to 128 MiB, with
+two matrices plus upstream workspace. Outer deadlines cancel the worker group.
+### gBolt (CSV 283)
+
+Optional native CPU backend uses unchanged gSpan executable at
+`83774d171c99fc22756d790c39d0158ec613e786` from https://github.com/Jokeren/gBolt,
+under BSD-2-Clause. Its cxxopts submodule is pinned at
+`a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5`, MIT. Both notices are installed.
+Enable `GRAPHMINE_WITH_GBOLT`; initialize the gBolt and nested cxxopts submodules.
+The serial upstream CLI runs in an isolated worker; `connected_only=true` and
+`induced=false` are required. Typed labels and transaction IDs are restored;
+existing native canonicalization and exact support filtering preserve output semantics.
+The build supplies the omitted `<limits>` include through compiler configuration,
+with no source modifications; provenance/cache checks cover both upstream pins.
+## cuVS IVF-Flat (optional native GPU worker)
+
+CSV 357 uses unchanged cuVS at `24ee1bf1cb17cad0ac611e39643af39ee1870124`
+(26.10.0), matching the installed official `libcuvs-cu12` distribution. This
+replaces the provisional research-source pin for this API integration. The
+original NN-Descent research record retains its own pin. `GRAPHMINE_WITH_CUVS`
+defaults OFF. The build verifies the source gitlink, pristine checkout, package
+GIT_COMMIT and public C headers. cuVS itself is reused, not rebuilt locally.
+
+The isolated native worker calls `cuvsIvfFlatBuild` and `cuvsIvfFlatSearch`.
+DLPack 0.8 header/LICENSE are unchanged at `365b823cedb281cd0240ca601aba9b78771f91a3`.
+Both licenses are Apache-2.0 and installed with the consumer. Runtime evidence
+records the actual worker and linked native dependency hashes. No Python runtime
+or Python cuVS call is used.
+## KaMIS ReduMIS (optional native CPU worker)
+
+CSV 309 pins the unchanged public KaMIS submodule at
+`2e4b3861b8063f05e8520434b97ce59e21ca49e7`. `GRAPHMINE_WITH_KAMIS` defaults
+OFF. The upstream `redumis` executable is installed as `graphmine-worker-kamis`;
+GraphMine converts the normalized graph to METIS text and checks its membership
+mask. No upstream source is patched. The build disables host-specific `-march=native`.
+
+The root license is MIT. Argtable uses BSD-3-Clause, and the bundled matching
+source carries BSD-3-Clause-LBNL including its additional enhancements paragraph.
+The root/Argtable licenses and embedded matching/LinearTime notice-bearing sources
+are installed verbatim. See `library/third_party/kamis/PROVENANCE.json`.
+## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
+
+`GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
+native worker. It defaults OFF. Source and dependency pins/notices are in
+`library/third_party/mt-kahypar/PROVENANCE.json`. The source includes MIT
+Mt-KaHyPar/shared-resources/WHFC, BSD-3-Clause CLI11 and Apache-2.0 oneTBB.
+Initialize all five submodules before enabling the option. Verified packages
+are reused through `GRAPHMINE_NATIVE_DEPENDENCY_CACHE`; dependency fetches in
+the upstream recipe are redirected to the pinned local repositories.
+
+The `mt-kahypar` backend requires `solution_quality=approximate`, supports
+cut-net and connectivity-minus-one without graph projection, and restores typed
+IDs. Positive integral weights and conservative signed-32-bit arithmetic
+bounds are required. Output coverage, nonempty parts, exact upper balance and
+the incidence objective are independently checked. Failures never certify
+infeasibility or optimality. Existing exact default behavior remains intact.
+Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
+
+## Optional KaHyPar hypergraph partitioning (CSV 167)
+
+The user approved S3 inclusion. `GRAPHMINE_WITH_KAHYPAR=ON` builds unchanged
+GPL-3.0-or-later KaHyPar in an isolated native worker; it defaults OFF. Source,
+nested dependency pins and license hashes are recorded in
+`library/third_party/kahypar/PROVENANCE.json`. Initialize the KaHyPar, WHFC,
+shared-resources, googletest and Boost.ProgramOptions submodules. The pinned
+Boost 1.83 ProgramOptions source uses system Boost 1.83 foundation headers;
+their actual compiled hashes are retained and verified before cache reuse.
+`GRAPHMINE_NATIVE_DEPENDENCY_CACHE` reuses the verified native package.
+
+The backend requires `solution_quality=approximate`, uses the original cut/km1
+kKaHyPar_sea20 presets and seed zero, and preserves original incidence and IDs.
+Positive integer weights and conservative signed integer bounds apply. Coverage,
+nonempty parts, exact balance and objective are independently verified. Failures
+do not certify infeasibility. Installed packages retain upstream and dependency
+notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.
+
+## Optional Infomap community detection (CSV 141)
+
+S3-approved `GRAPHMINE_WITH_INFOMAP=ON` builds unchanged pinned GPL-3.0-or-later
+Infomap in a native worker; default OFF. Its source pin and bundled MIT notices
+are in `library/third_party/infomap/PROVENANCE.json`. The verified static package
+cache avoids recompiling unchanged source. Build-time Python is not used during
+execution; installed C/C++17 consumers call the same native worker.
+
+Select `method=infomap`, `solution_quality=heuristic`, `quality_function=modularity`,
+`resolution=1` and an explicit positive uint32 `seed`. Upstream two-level
+undirected flow and one trial minimize map-equation codelength. The existing
+quality score remains diagnostic modularity; `codelength_bits` reports the actual
+Infomap objective. Both values are independently checked on the normalized
+original graph. Positive normalized weights, at least one vertex and finite
+float64 degree totals are required. Isolates retain typed IDs. No global optimum
+is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.
+
+## Pinned nx-cugraph extension
+
+The optional `graphmine[gpu]` extra pins nx-cugraph/cuGraph 26.10.0. All 71
+upstream Python source files and the linked pylibcugraph source revision are
+verified before execution. Apache-2.0 notices and source hashes are packaged
+in `graphmine/upstream/nx_cugraph`. CUDA execution calls the original upstream
+functions; CPU materialization and independent residual/objective checks are
+adapter work. Canonical strengths are explicitly converted as float64 before upstream calls to avoid its default float32 input conversion. Existing CPU imports do not need these optional packages.
+
+The `nx-cugraph` backend adds eigenvector, Katz, HITS, Louvain, and unweighted
+edge betweenness. Eigenvector requires positive edges and finite iteration caps.
+Katz supports uniform baseline only because this upstream version ignores vector beta; it uses the conservative alpha*maximum incoming strength<1 certificate and
+checks the returned normalized fixed point with the recovered scale. HITS
+requires positive transitions for nonempty input. Louvain supports heuristic
+modularity; upstream ignores its seed, so only default 0 is accepted and no
+repeatability guarantee is made. SCC, general induced subgraphs and additional
+link-prediction measures remain deferred for specific upstream API limitations.
+See `docs-internal/extension/nx_cugraph_checks.json` for measured validation.
+
+## Pinned PyTorch Geometric extension
+
+`graphmine[pyg]` pins unchanged PyG source commit
+`79d33965a40b7fa83616a9f598a0f8619f25d939` (2.9.0), with MIT license,
+656 verified source files, and the tested PyTorch 2.14.1 revision. The PyTorch
+notice is retained beside the source lock. Core imports need neither package.
+
+Node-learning backends `pyg-gcn-graphsage-gat` and `pyg-sgconv` require explicit
+architecture `gcn`, `graphsage`, `gat`, or `sgconv`. They call upstream PyG models
+and torch.optim.SGD, use CPU float64, and report learned estimates. Native `sgc`
+keeps its existing behavior. Features are standardized using training vertices
+only; evaluation labels are used only for split metrics. Saved JSON weights can
+be loaded into the original model. GraphSAGE uses its original root projection;
+GCN/GAT/SGConv receive one self edge, with upstream automatic self-edge insertion
+disabled. Parallel topology is collapsed and edge weights are ignored. The models
+use zero dropout and the upstream default activation between hidden layers.
+
+The `pyg` induced-subgraph profile calls upstream subgraph/k_hop_subgraph and
+preserves original edge instances and attributes. Negative-edge sampling requires
+explicit `distribution=upstream`: upstream rejection sampling is not guaranteed
+uniform, and a short draw fails instead of claiming completeness. A zero-count
+request returns the empty boundary result because upstream creates an invalid
+float index tensor for that case. The shared uniform default is unchanged.
+
+CPU bounds: 10,000 vertices, 100,000 edges; learning has at most 256 features and
+hidden channels, 16 layers and 10,000 epochs. Dense negative sampling is limited
+to 4,000 vertices. No GPU acceleration or globally optimal learning is claimed.
+See `docs-internal/extension/pyg_checks.json` for validation and timing evidence.
+
+## Pinned DGL CPU extension
+
+DGL commit `3d16000b4170fa741ed9e9667f22ba84d3493026` provides CPU
+node/ego extraction and the original two-layer GCN, GAT and GraphSAGE example
+models. `graphmine[dgl]` installs prerequisite packages; install DGL itself with
+`tools/build_dgl_dependencies.py --source <checkout> --core-build <build>
+--graphbolt-build <build> --target <import-directory> --work <package-work>`.
+Run the builder with the pinned Torch2.14.1 interpreter and put the target
+on its Python path. The builder verifies source and submodule pins, builds the
+CPU core and GraphBolt, packages the original Python source, and records native
+binary hashes. `--reuse-builds` checks the source and CMake settings before reuse.
+GraphBolt uses a compiler launcher to append C++20 for Torch2.14 headers; no
+upstream source is patched. Apache2 DGL/model terms and dependency license
+snapshots are retained in `python/graphmine/graphmine/upstream/dgl/`.
+
+The `dgl-gcn-graphsage-gat` node-learning backend requires explicit architecture
+`dgl_gcn`, `dgl_gat` or `dgl_graphsage`, exactly two layers, CPU float64,
+and the original model dropout (0.5/0.6), GAT heads (8/1) and GraphSAGE gcn
+aggregation. Feature scaling and fitting use training rows only; held-out
+labels affect metrics only. Model weights reload into the original classes.
+These are learned estimates with no convergence or global-optimum certificate.
+Graphs are limited to10000 vertices/100000 edges, features/hidden channels256
+and epochs10000. Existing nativeSGC and PyG model defaults are unchanged.
+
+The `dgl` induced-subgraph backend preserves loops, parallel edge instances,
+weights, attributes and typed IDs. Direction changes ego discovery only.
+Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
+unintegrated. Optional import and source/build mismatch report unavailable.
+[Validation and measured timings](../../docs-internal/extension/dgl_checks.json).
+
+## Pinned scikit-learn spectral methods
+
+The `sklearn` extra pins original scikit-learn1.9.1, source commit
+`866c0f51e7560ef0303cbcc5f159df5382ea9e3f`. All353 installed non-test Python
+files match the original source, and69 Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The BSD3 license is retained
+in `python/graphmine/graphmine/upstream/sklearn/`. This verified release replaces
+the inventory HEAD; no upstream source was changed.
+
+The `sklearn` community-detection backend requires explicit `method=spectral`,
+`solution_quality=heuristic` and `num_communities` satisfying2<=k<n. Original
+SpectralClustering uses normalized-Laplacian spectral relaxation and kmeans
+with10 starts, precomputed affinity and the supplied uint32 seed. Modularity
+at resolution1 is a diagnostic score only; normalized cut is also recomputed.
+There is no balanced-cut or global-optimality certificate. Nondefault label
+propagation controls, exact quality and CPM are rejected.
+
+The `sklearn` spectral-embedding backend calls original spectral_embedding
+with `norm_laplacian=False`, `drop_first=True`, fixed seed0 and ARPACK, then
+original NetworkX rescale_layout to reproduce the shared centering/scale contract.
+Require dimensions+1<n to retain the upstream ARPACK path. Signs/rotations of
+eigenvectors are nonunique; tests compare the resulting eigenspaces.
+
+Both profiles require connected positive-strength support,3..1000 vertices
+and at most50000 input edges. Drop loops; collapse unweighted parallels or sum
+weighted strengths; retain typed IDs. Existing native/default methods are
+unchanged. Native requests for Python-only spectral/fluid/Girvan–Newman methods
+now reject explicitly, including when num_communities is absent.
+See `docs-internal/extension/sklearn_checks.json` for validation and timings.
+
+## Pinned SciPy extension
+
+The `scipy-extension` extra pins SciPy1.18.1 at source revision
+`e4e854eaa8f18d807cd3496028e257e36caa93cc`. The adapters verify88 original
+Python source files and the tested Linuxx86_64 CPython3.12 LSAP/ARPACK binaries.
+Different binary builds need a new verified lock. The original BSD license and
+LSAP attribution are retained in `graphmine/upstream/scipy`. The inventory HEAD
+was replaced by this installed, source-verified release; no upstream code changed.
+
+Bipartite matching backend `scipy` calls `scipy.optimize.linear_sum_assignment`.
+It accepts integer costs/weights with magnitude<=1e9, at most1000 vertices per
+side and100000 input edges. Its objective sums are bounded by1e12, preserving
+integer arithmetic in binary64. Optional zero-cost dummy columns represent
+unmatched vertices; required coverage matches the smaller side or returns
+infeasible without a witness. Selected original edge IDs and typed vertex IDs
+are restored. Unsupported fractional/large weights fail explicitly.
+
+Laplacian eigenpair backends `scipy-lanczos-lobpcg-sparse-eigensolvers` (eigsh)
+and `scipy-lobpcg` call original sparse solvers with fixed seeded initial vectors.
+Both check absolute residuals and orthogonality independently. They require k<n,
+up to4000 vertices/50000 edges; LOBPCG requires n>=5k to avoid upstream dense
+fallback. Lanczos rejects an identically zero Laplacian because originalARPACK
+fails that input; LOBPCG and the existing dense profile support it. Iteration
+caps are10000/1000, and unmet tolerance fails. Existing dense/native parameters
+and default solver behavior remain unchanged. See `docs-internal/extension/scipy_checks.json`.
+
+## Pinned CuPy GPU eigenpairs
+
+`graphmine[cupy]` pins the original CuPyCUDA12 release14.2.0, source commit
+`dc1552a32f5489bdf6a5a721dfd952a92d47d934`. All335 installed Python files
+match that source archive;62 tested Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The MIT license is retained
+in `python/graphmine/graphmine/upstream/cupy/`. This verified release replaces
+the inventory HEAD; no original source was changed.
+
+Laplacian eigenpairs expose three explicit GPU profiles:
+`cupy-lanczos-lobpcg-sparse` calls original `cupyx.scipy.sparse.linalg.eigsh`,
+`cupy-lobpcg` calls original `cupyx.scipy.sparse.linalg.lobpcg`, and
+`cupy-cupy-numpy-compatible` calls original `cupy.linalg.eigh`. Canonical
+normalization occurs on CPU; eigenvalue solving occurs on GPU; returned
+residuals and orthogonality are checked on CPU before success.
+
+Bounds are4000 vertices/50000 edges, finite float64 nonnegative weights,
+undirected graphs, rejected loops and summed parallels. Dense allows k<=n;
+sparse requires k<n; LOBPCG also requires n>=5k to prevent upstream dense
+fallback. Sparse iteration caps are10000/1000 with seeded initial vectors;
+failed residual or orthogonality tolerance returns an error. Typed vertex order
+is restored. Explicit CPU device requests reject these backends, and missing
+CuPy/GPU reports unavailable. Existing native/CPU defaults are unchanged.
+See `docs-internal/extension/cupy_checks.json` for tests, hashes and timings.

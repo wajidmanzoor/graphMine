@@ -397,11 +397,31 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
 json::object maximum_independent_set(const Graph& graph, const json::object& args,
                                      const std::string& backend, int device, Work& work) {
   fields(args, {"mode", "time_limit_seconds", "seed"});
+  require(!graph.directed(), "Maximum independent set requires an undirected graph");
+  const auto mode = args.contains("mode") ? string(args.at("mode"), "mode") : "exact";
+  const auto adj = clique_input(graph, independent_profile, backend, work);
+  if (backend == "kamis") {
+    if (mode != "heuristic")
+      throw Failure("unsupported_input", "KaMIS requires explicit mode=heuristic; it does not certify a maximum");
+    const auto seconds = args.contains("time_limit_seconds") ? number(args.at("time_limit_seconds"), "time_limit_seconds") : 60.0;
+    require(seconds > 0, "time_limit_seconds must be positive");
+    const auto seed = args.contains("seed") ? uint(args.at("seed"), "seed") : 0;
+    const auto selected = kamis_call(adj, seconds, seed, work);
+    const auto vertices = external(graph, selected);
+    work.output(vertices.size());
+    return {{"parameters", {{"mode", mode}, {"time_limit_seconds", seconds}, {"seed", seed}}},
+        {"result", {{"vertices", vertices}, {"size", vertices.size()}, {"maximum_certified", false}}},
+        {"ports", {{"vertices", result_port("vertex_set", vertices)}}},
+        {"complete", true}, {"quality", "approximate"},
+        {"diagnostics", {{"algorithm", "upstream ReduMIS; full kernelization and evolutionary search"},
+                         {"optimality", "not certified"}, {"termination", "upstream returned a feasible heuristic solution"},
+                         {"time_limit_semantics", "upstream search limit; job deadline cancels the entire worker"}}}};
+  }
   require(!args.contains("time_limit_seconds") || number(args.at("time_limit_seconds"), "time_limit_seconds") == 60.0, "This exact backend uses the public work budget, not heuristic time_limit_seconds");
   require(!args.contains("seed") || uint(args.at("seed"), "seed") == 0, "seed applies only to heuristic independent-set backends");
-  require(!graph.directed(), "Maximum independent set requires an undirected graph");
-  require(!args.contains("mode") || args.at("mode") == "exact", "Only exact mode is supported");
-  const auto adj = clique_input(graph, independent_profile, backend, work);
+  if (mode != "exact") throw Failure("unsupported_input", "This backend supports only mode=exact");
+  if (args.contains("time_limit_seconds") || args.contains("seed"))
+    throw Failure("unsupported_input", "time_limit_seconds and seed require a heuristic backend");
   const auto sets = maximum(complement(adj, work), false, backend, device, work);
   const auto vertices = sets.empty() ? json::array{} : external(graph, sets.front());
   work.output(vertices.size());

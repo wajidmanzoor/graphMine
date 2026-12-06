@@ -17,11 +17,11 @@
     "regeneration_command": "node tools/build_catalog.mjs"
   },
   "scope": {
-    "unified_problem_count": 142,
-    "unified_backend_count": 384,
-    "catalog_topic_count": 126,
+    "unified_problem_count": 141,
+    "unified_backend_count": 331,
+    "catalog_topic_count": 125,
     "library_supported_topic_count": 22,
-    "library_unsupported_topic_count": 104,
+    "library_unsupported_topic_count": 103,
     "runnable_problem_count": 24,
     "validated_backend_count": 38,
     "passing_validation_workload_count": 24,
@@ -1659,18 +1659,11 @@
       "problem_ref": "#/problems/123"
     },
     "graph_isomorphism_canonical_labeling": {
-      "name": "Tree isomorphism",
+      "name": "Graph isomorphism and canonical labeling",
       "category": "similarity",
       "library_status": "no_validated_backend",
       "problem_ids": [],
       "problem_ref": "#/problems/124"
-    },
-    "graph_reordering": {
-      "name": "Graph reordering",
-      "category": "preparation",
-      "library_status": "no_validated_backend",
-      "problem_ids": [],
-      "problem_ref": "#/problems/125"
     }
   },
   "problem_index": {
@@ -4613,7 +4606,7 @@
           {
             "name": "per_vertex_count",
             "type": "map<vertex_id,integer>",
-            "description": "Triangles containing each vertex."
+            "description": "Triangles containing each vertex. The pinned cuGraph vertex-count profile exposes these integer counts as a complete typed scores port; global count and optional groups retain their existing meanings."
           },
           {
             "name": "per_edge_count",
@@ -5536,6 +5529,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
@@ -5888,7 +5888,7 @@
         {
           "checks": [
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_small.log",
               "expected": 0.6041666666666667,
               "name": "small final modularity",
@@ -5896,7 +5896,7 @@
               "passed": true
             },
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_medium.log",
               "expected": 0.7123425030604968,
               "name": "medium final modularity",
@@ -6214,7 +6214,7 @@
             "name": "resolution",
             "type": "number",
             "required": false,
-            "default": 1,
+            "default": 1.0,
             "constraints": "value > 0",
             "description": "Resolution parameter controlling the preferred community scale."
           },
@@ -6248,10 +6248,15 @@
             "allowed_values": [
               "objective_optimization",
               "label_propagation",
+              "louvain",
+              "leiden",
+              "ecg",
+              "infomap",
               "asynchronous_fluid",
-              "girvan_newman"
+              "girvan_newman",
+              "spectral"
             ],
-            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -6262,11 +6267,19 @@
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
           },
           {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
+          },
+          {
             "name": "num_communities",
             "type": "integer",
             "required": false,
             "default": null,
-            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim.",
+            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Required2<=k<n for spectral mode.",
             "nullable": true
           }
         ],
@@ -6302,6 +6315,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -6310,14 +6328,18 @@
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
           "executable_profiles": {
             "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
-          }
+          },
+          "spectral": "Explicit method=spectral uses unchanged pinned scikit-learn SpectralClustering, precomputed nonnegative symmetric affinity, normalized Laplacian, ARPACK embedding and kmeans(n_init=10). Requires heuristic quality, num_communities and diagnostic modularity at resolution1. No balance/global-optimality certificate. Original normalized-cut value independently recomputed; connected support only."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",
@@ -6529,7 +6551,7 @@
               "name": "medium GPU betweenness values",
               "observed": {
                 "max_absolute_error": 0.018807592012308305,
-                "max_relative_error_nonzero": 0.000003990971107375532
+                "max_relative_error_nonzero": 3.990971107375532e-06
               },
               "passed": true
             },
@@ -6557,7 +6579,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-07",
               "name": "small pagerankStaticCuda L1 error",
-              "observed": 1.3013443656006984e-9,
+              "observed": 1.3013443656006984e-09,
               "passed": true
             },
             {
@@ -6578,7 +6600,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-05",
               "name": "small pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 0.0000021702979981219617,
+              "observed": 2.1702979981219617e-06,
               "passed": true
             },
             {
@@ -6599,35 +6621,35 @@
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankStaticCuda L1 error",
-              "observed": 4.046266781918342e-9,
+              "observed": 4.046266781918342e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankNaiveDynamicCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicFrontierCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-05",
               "name": "medium pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 6.349382170238276e-7,
+              "observed": 6.349382170238276e-07,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicTraversalCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
@@ -7346,7 +7368,7 @@
             "name": "convergence_tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "value > 0",
             "description": "L1 residual threshold for declaring convergence in exact_or_converged mode."
           },
@@ -12613,7 +12635,7 @@
             "name": "model_definition",
             "type": "object",
             "required": true,
-            "description": "Architecture, loss, optimizer and training/inference budget."
+            "description": "Explicit architecture: native sgc retains mean-message/readout semantics; PyG gcn, graphsage, gat, sgconv call upstream models with optional hidden_channels. NetworkX harmonic_function/local_global_consistency use epochs as propagation iterations (default 30), ignore validated features, and fix LGC alpha to 0.99. Other fields declare loss, optimizer, normalization and budget. Explicit dgl_gcn/dgl_graphsage/dgl_gat use unchanged pinned two-layer DGL example models with original dropout and GAT heads; DGL GraphSAGE uses its gcn aggregator. These are separate architecture profiles from PyG."
           }
         ],
         "required_outputs": [
@@ -12643,7 +12665,9 @@
         "validation_rules": [
           "Disjoint label splits prevent training on evaluation labels.",
           "Prediction shapes match the declared task.",
-          "Recompute metrics from predictions and held-out targets."
+          "Recompute metrics from predictions and held-out targets.",
+          "Optional learned GNN architectures are approximate estimators, with CPU device and exact source provenance recorded.",
+          "Fit feature scaling on training vertices only. Preserve model weights as JSON for independent reload and metric checks."
         ],
         "edge_cases": [
           "Isolated vertices require a declared aggregation convention.",
@@ -12856,6 +12880,17 @@
               "cut_net",
               "connectivity_minus_one"
             ]
+          },
+          {
+            "name": "solution_quality",
+            "type": "enum",
+            "required": false,
+            "default": "exact",
+            "allowed_values": [
+              "exact",
+              "approximate"
+            ],
+            "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
           }
         ],
         "required_outputs": [
@@ -13455,7 +13490,7 @@
             "type": "number",
             "required": false,
             "description": "Positive solver convergence tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           }
         ],
         "required_outputs": [
@@ -13982,7 +14017,7 @@
             "type": "number",
             "required": false,
             "description": "Positive residual and orthogonality tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           },
           {
             "name": "max_iterations",
@@ -14405,7 +14440,7 @@
           },
           "normalization": [
             "Preserve external vertex identities and isolated vertices.",
-            "Reject self-loops and collapse parallel edges only under the declared aggregation rule."
+            "Drop self-loops, collapse parallel edges and ignore edge weights."
           ]
         },
         "problem_inputs": [
@@ -14424,37 +14459,32 @@
             "name": "time_limit_seconds",
             "type": "number",
             "required": false,
-            "description": "Positive runtime budget; expiry must report incomplete optimization.",
+            "description": "Positive KaMIS search budget; the outer job deadline separately cancels the complete worker. Available only in heuristic mode.",
             "default": 60
           },
           {
             "name": "seed",
             "type": "integer",
             "required": false,
-            "description": "Random seed for heuristic methods.",
+            "description": "Nonnegative seed up to INT32_MAX for KaMIS heuristic mode.",
             "default": 0
           }
         ],
         "required_outputs": [
           {
-            "name": "independent_set",
+            "name": "vertices",
             "type": "array<vertex_id>",
-            "description": "Distinct pairwise nonadjacent vertices."
+            "description": "Distinct pairwise nonadjacent vertices, also returned in the vertex_set port."
           },
           {
-            "name": "cardinality",
+            "name": "size",
             "type": "integer",
-            "description": "Size of the returned set."
+            "description": "Size of the returned independent set."
           },
           {
-            "name": "optimality_proven",
+            "name": "maximum_certified",
             "type": "boolean",
-            "description": "True only if a valid exact proof or exhausted search establishes optimality."
-          },
-          {
-            "name": "termination_reason",
-            "type": "string",
-            "description": "Convergence, exhausted search, timeout, or other explicit reason."
+            "description": "True only for the exact backend; KaMIS heuristic output always returns false."
           }
         ],
         "optional_outputs": [],
@@ -14471,7 +14501,7 @@
           "Check every returned ID and every edge for independent-set feasibility.",
           "On small graphs compare cardinality with exhaustive search.",
           "A maximal independent set is not necessarily maximum; local maximality does not prove optimality.",
-          "Heuristic and learned methods must set optimality_proven=false absent a separate proof."
+          "Heuristic and learned methods must set maximum_certified=false absent a separate proof."
         ],
         "edge_cases": [
           "The empty graph has the empty optimum.",
@@ -14497,7 +14527,7 @@
           "largest independent set",
           "optimize independent set"
         ],
-        "research_only": true
+        "research_only": false
       }
     },
     {
@@ -15106,7 +15136,7 @@
             "name": "tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "finite and >0",
             "description": "Accepted sum of L1 residuals of the normalized hub and authority equations, with a 1e-12 numerical floor."
           },
@@ -19442,7 +19472,7 @@
             "name": "resolution",
             "type": "number",
             "required": false,
-            "default": 1,
+            "default": 1.0,
             "description": "resolution"
           },
           {
@@ -20369,23 +20399,24 @@
       "spec": {
         "schema_version": "1.0.0",
         "topic_id": "graph_isomorphism_canonical_labeling",
-        "name": "Tree isomorphism",
+        "name": "Graph isomorphism and canonical labeling",
         "category": "similarity",
-        "problem_statement": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+        "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "mode_dependent",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+            "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+            "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+            "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
           ]
         },
         "problem_inputs": [
@@ -20439,25 +20470,42 @@
         "optional_outputs": [
           {
             "name": "isomorphic",
-            "type": "scalar",
-            "description": "Typed scalar port for the selected mode."
+            "type": "boolean",
+            "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
           },
           {
             "name": "mapping",
             "type": "cross_graph_mapping",
-            "description": "Typed cross graph mapping port for the selected mode."
+            "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+          },
+          {
+            "name": "canonical_graph",
+            "type": "graph",
+            "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+          },
+          {
+            "name": "canonical_mapping",
+            "type": "cross_graph_mapping",
+            "description": "Original typed source IDs to canonical integer targets."
+          },
+          {
+            "name": "canonical_id",
+            "type": "string",
+            "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
           }
         ],
         "solution_semantics": {
-          "objective": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+          "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
           "exactness": "exact",
-          "normalization": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+          "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+          "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
         },
         "validation_rules": [
-          "Reject unsupported direction and parameter modes.",
-          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-          "Report approximation status and pinned upstream source provenance."
+          "Validate canonical relabeling against original normalized adjacency and labels.",
+          "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+          "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+          "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
         ],
         "edge_cases": [
           "Undefined mathematical quantities follow the null or error policy stated above.",
@@ -20472,104 +20520,6 @@
           ],
           "performance": [
             "wall time",
-            "peak memory"
-          ]
-        }
-      }
-    },
-    {
-      "source": "problems/126_graph_reordering/problem.json",
-      "intent_signals": [
-        "graph reordering",
-        "graph reordering"
-      ],
-      "library_support": {
-        "available": false,
-        "status": "no_validated_backend",
-        "problem_ids": [],
-        "validated_backend_count": 0,
-        "reason": "No implementation for this topic passed the validation gate, so GraphMine does not expose an problem for it."
-      },
-      "validation_workloads": [],
-      "spec": {
-        "schema_version": "1.0.0",
-        "topic_id": "graph_reordering",
-        "name": "Graph reordering",
-        "category": "preparation",
-        "problem_statement": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
-        "graph_input": {
-          "format": "canonical_edge_list_v1",
-          "schema_ref": "../graph_input.schema.json",
-          "cardinality": "single_graph",
-          "requirements": {
-            "direction": "directed_or_undirected",
-            "weights": "ignored",
-            "timestamps": "ignored",
-            "vertex_attributes": "ignored",
-            "edge_attributes": "ignored"
-          },
-          "normalization": [
-            "Project to simple undirected topology.",
-            "Drop loops and collapse duplicate and reciprocal edges.",
-            "Preserve every vertex, including isolates."
-          ]
-        },
-        "problem_inputs": [
-          {
-            "name": "method",
-            "type": "enum",
-            "required": false,
-            "default": "rcm",
-            "allowed_values": [
-              "rcm"
-            ],
-            "description": "Reverse Cuthill-McKee with upstream pseudoperipheral starting vertices."
-          }
-        ],
-        "required_outputs": [
-          {
-            "name": "ordering",
-            "type": "table",
-            "description": "Rows {position,vertex} in permutation order."
-          },
-          {
-            "name": "mapping",
-            "type": "table",
-            "description": "Rows {vertex,position} in original canonical vertex order."
-          },
-          {
-            "name": "bandwidth",
-            "type": "scalar",
-            "description": "Maximum absolute returned-position difference across normalized edges, or zero for no edges."
-          }
-        ],
-        "optional_outputs": [],
-        "solution_semantics": {
-          "objective": "Produce the declared heuristic permutation; lower adjacency bandwidth is a diagnostic objective.",
-          "exactness": "Approximate heuristic. No minimum-bandwidth or guaranteed-improvement claim.",
-          "duplicate_policy": "Each typed vertex appears once.",
-          "ordering": "Positions form exactly0..n-1; mapping is the inverse of ordering.",
-          "executable_profiles": {
-            "graph-reordering/boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
-          }
-        },
-        "validation_rules": [
-          "Ordering is a bijection on original typed vertex IDs.",
-          "Reported bandwidth equals the maximum position separation of normalized edges.",
-          "Empty graphs produce empty tables and zero bandwidth."
-        ],
-        "edge_cases": [
-          "Disconnected components and isolated vertices are retained.",
-          "Input weights do not affect the order.",
-          "Directed inputs use the undirected projection."
-        ],
-        "evaluation_metrics": {
-          "correctness": [
-            "permutation validity",
-            "bandwidth diagnostic recomputation"
-          ],
-          "performance": [
-            "runtime",
             "peak memory"
           ]
         }
@@ -20806,9 +20756,7 @@
       "topic_reference": "#/problems/1",
       "problem_inputs": [
         "return_all_ties",
-        "known_lower_bound",
-        "objective",
-        "vertex_weights"
+        "known_lower_bound"
       ],
       "cpp": {
         "header": "graphmine/problems/maximum_clique.hpp",
@@ -21477,8 +21425,7 @@
       ],
       "topic_reference": "#/problems/6",
       "problem_inputs": [
-        "requested_k",
-        "mode"
+        "requested_k"
       ],
       "cpp": {
         "header": "graphmine/problems/k_core.hpp",
@@ -23225,8 +23172,7 @@
         "weight_mode",
         "solution_quality",
         "method",
-        "label_propagation_iterations",
-        "num_communities"
+        "label_propagation_iterations"
       ],
       "cpp": {
         "header": "graphmine/problems/community_detection.hpp",
@@ -23272,7 +23218,7 @@
             "note": "Final modularity matched the independently computed planted-partition modularity (within printed precision).",
             "checks": [
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_small.log",
                 "expected": 0.6041666666666667,
                 "name": "small final modularity",
@@ -23280,7 +23226,7 @@
                 "passed": true
               },
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_medium.log",
                 "expected": 0.7123425030604968,
                 "name": "medium final modularity",
@@ -24003,11 +23949,7 @@
         "weight_semantics",
         "top_k",
         "measure_parameters",
-        "solution_quality",
-        "ranking_model",
-        "normalization",
-        "sources",
-        "targets"
+        "solution_quality"
       ],
       "cpp": {
         "header": "graphmine/problems/betweenness_centrality.hpp",
@@ -24088,7 +24030,7 @@
                 "name": "medium GPU betweenness values",
                 "observed": {
                   "max_absolute_error": 0.018807592012308305,
-                  "max_relative_error_nonzero": 0.000003990971107375532
+                  "max_relative_error_nonzero": 3.990971107375532e-06
                 },
                 "passed": true
               },
@@ -28794,90 +28736,6 @@
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
     },
     {
-      "topic_id": "graph_record_queries",
-      "paper_id": "networkx-extension-1",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "common_neighbors — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_record_queries",
-      "paper_id": "networkx-extension-2",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "ego_graph / bfs_layers — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_record_queries",
-      "paper_id": "networkx-extension-4",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "all_simple_paths / all_shortest_paths — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_record_queries",
-      "paper_id": "networkx-extension-5",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "subgraph / edge_subgraph / ego_graph — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "hop_constrained_cycle_path_enumeration",
       "paper_id": "networkx-extension-6",
       "year": 2026,
@@ -29068,27 +28926,6 @@
     },
     {
       "topic_id": "many_source_shortest_paths",
-      "paper_id": "networkx-extension-30",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": "https://doi.org/10.1145/321992.321993",
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Johnson's all-pairs (negative weights) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-johnson-s-all",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "many_source_shortest_paths",
       "paper_id": "networkx-extension-33",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -29152,27 +28989,6 @@
     },
     {
       "topic_id": "single_source_shortest_paths",
-      "paper_id": "networkx-extension-43",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "A* / bidirectional Dijkstra (point-to-point) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-bidirectional-dijkstra-point",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "single_source_shortest_paths",
       "paper_id": "networkx-extension-51",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -29190,27 +29006,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "top_k_critical_paths_dag",
-      "paper_id": "networkx-extension-52",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "dag_longest_path (k=1 only) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-dag-longest-path-k-1-only",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -29614,27 +29409,6 @@
     },
     {
       "topic_id": "spanning_tree_forest",
-      "paper_id": "networkx-extension-106",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Random spanning tree sampling — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-random-spanning-tree",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "spanning_tree_forest",
       "paper_id": "networkx-extension-110",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -29694,27 +29468,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "k_core_decomposition",
-      "paper_id": "networkx-extension-115",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Onion layers, k-corona — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-onion-layers-k",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -29782,27 +29535,6 @@
     },
     {
       "topic_id": "maximum_clique",
-      "paper_id": "networkx-extension-130",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Maximum weight clique — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-maximum-weight-clique",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "maximum_clique",
       "paper_id": "networkx-extension-131",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -29841,48 +29573,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-kernighan-lin-bisection",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "balanced_graph_partitioning",
-      "paper_id": "networkx-extension-139",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Lukes tree partitioning — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-lukes-tree-partitioning",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "balanced_graph_partitioning",
-      "paper_id": "networkx-extension-140",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Spectral modularity bipartition / greedy node swap — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-spectral-modularity-bipartition",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -29929,27 +29619,6 @@
     },
     {
       "topic_id": "community_detection",
-      "paper_id": "networkx-extension-151",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Asynchronous fluid communities — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-asynchronous-fluid-communities",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "community_detection",
       "paper_id": "networkx-extension-152",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -29967,27 +29636,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-label-propagation-traag",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "community_detection",
-      "paper_id": "networkx-extension-154",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": "https://doi.org/10.1073/pnas.122653799",
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Girvan–Newman (edge betweenness) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-girvan-newman-edge",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -30097,27 +29745,6 @@
     },
     {
       "topic_id": "centrality_influential_node_mining",
-      "paper_id": "networkx-extension-186",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Subset betweenness (chosen sources / targets) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-subset-betweenness-chosen",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "centrality_influential_node_mining",
       "paper_id": "networkx-extension-194",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -30198,27 +29825,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "centrality_influential_node_mining",
-      "paper_id": "networkx-extension-201",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Bipartite-normalized degree / closeness / betweenness — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-bipartite-normalized-degree",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -30348,27 +29954,6 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
-      "topic_id": "influence_maximization",
-      "paper_id": "networkx-extension-221",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "VoteRank — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-voterank",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "centrality_influential_node_mining",
       "paper_id": "networkx-extension-227",
       "year": 2026,
@@ -30408,27 +29993,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "centrality_influential_node_mining",
-      "paper_id": "networkx-extension-229",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "BiRank (bipartite ranking) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-birank-bipartite-ranking",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -30516,27 +30080,6 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
-      "topic_id": "graph_edit_distance_mcs",
-      "paper_id": "networkx-extension-245",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "graph_edit_distance / optimize_graph_edit_distance — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-graph-edit-distance-optimize-graph-edit-distance",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "graph_isomorphism_canonical_labeling",
       "paper_id": "networkx-extension-248",
       "year": 2026,
@@ -30559,27 +30102,6 @@
     },
     {
       "topic_id": "link_prediction",
-      "paper_id": "networkx-extension-252",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-community-aware-scores",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "link_prediction",
       "paper_id": "networkx-extension-257",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -30597,90 +30119,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_edit_distance_mcs",
-      "paper_id": "networkx-extension-258",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "ISMAGS.largest_common_subgraph — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-ismags-largest-common-subgraph",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "simrank_vertex_similarity",
-      "paper_id": "networkx-extension-261",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Panther (random-path similarity) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-panther-random-path",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "simrank_vertex_similarity",
-      "paper_id": "networkx-extension-262",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "simrank_similarity — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-simrank-similarity",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "butterfly_counting_bipartite",
-      "paper_id": "networkx-extension-263",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "bipartite.butterflies — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-bipartite-butterflies",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -30789,27 +30227,6 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
-      "topic_id": "subgraph_isomorphism",
-      "paper_id": "networkx-extension-291",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "ISMAGS (symmetry-aware matching) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-ismags-symmetry-aware",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "bipartite_matching_assignment",
       "paper_id": "networkx-extension-295",
       "year": 2026,
@@ -30894,27 +30311,6 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
-      "topic_id": "maximum_independent_set",
-      "paper_id": "networkx-extension-313",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-ramsey-approximation",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "minimum_dominating_set",
       "paper_id": "networkx-extension-314",
       "year": 2026,
@@ -30954,27 +30350,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "minimum_vertex_cover",
-      "paper_id": "networkx-extension-316",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "2-approximation (matching / local ratio) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-2-approximation-matching-local-ratio",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -31063,27 +30438,6 @@
     },
     {
       "topic_id": "graph_layout_force_directed",
-      "paper_id": "networkx-extension-337",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Kamada–Kawai — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-kamada-kawai",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_layout_force_directed",
       "paper_id": "networkx-extension-340",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -31101,27 +30455,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "graph_coarsening",
-      "paper_id": "networkx-extension-344",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "quotient_graph (supplied partition) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-quotient-graph-supplied-partition",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -31332,27 +30665,6 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-configuration-model-double",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "node_classification_regression",
-      "paper_id": "networkx-extension-417",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": null,
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Harmonic function / label spreading (no training) — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -31608,27 +30920,6 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
-      "topic_id": "local_clustering_coefficient",
-      "paper_id": "networkx-extension-441",
-      "year": 2026,
-      "venue": "Pinned NetworkX source",
-      "publication_url": "https://doi.org/10.1038/30918",
-      "code_url": "https://github.com/networkx/networkx",
-      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
-      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
-      "research_collection_only": false,
-      "title": "Square clustering, generalized degree — NetworkX",
-      "vendored_code_root": null,
-      "source_distribution": {
-        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
-      },
-      "license": "BSD-3-Clause",
-      "backend_id": "networkx-square-clustering-generalized",
-      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
       "topic_id": "reciprocity",
       "paper_id": "networkx-extension-442",
       "year": 2026,
@@ -31690,261 +30981,6 @@
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
-    },
-    {
-      "topic_id": "hop_constrained_cycle_path_enumeration",
-      "paper_id": "boost-extension-7",
-      "title": "Hawick-James elementary circuits — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1137/0204007",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "dominator_tree",
-      "paper_id": "boost-extension-22",
-      "title": "Lengauer-Tarjan dominators — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/357062.357071",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "many_source_shortest_paths",
-      "paper_id": "boost-extension-29",
-      "title": "Johnson all-pairs shortest paths — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/321992.321993",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost-johnson-s-all",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "many_source_shortest_paths",
-      "paper_id": "boost-extension-32",
-      "title": "Floyd-Warshall all-pairs shortest paths — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/367766.368168",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost-floyd-warshall",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "negative_cycles_min_mean_cycle",
-      "paper_id": "boost-extension-36",
-      "title": "Bellman-Ford negative-cycle detection — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1016/0012-365X(78)90011-0",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "single_source_shortest_paths",
-      "paper_id": "boost-extension-42",
-      "title": "A* with zero admissible heuristic — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost-bidirectional-dijkstra-point",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "transitive_reduction_condensation",
-      "paper_id": "boost-extension-57",
-      "title": "Transitive reduction and SCC condensation — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": null,
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "global_min_cut",
-      "paper_id": "boost-extension-80",
-      "title": "Stoer-Wagner minimum cut — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/263867.263872",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "max_flow_min_cut",
-      "paper_id": "boost-extension-94",
-      "title": "Edmonds-Karp maximum flow — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1109/TPAMI.2004.60",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost-dinic-edmonds-karp",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "max_flow_min_cut",
-      "paper_id": "boost-extension-97",
-      "title": "Push-relabel maximum flow — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/48014.61051",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost-push-relabel",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "subgraph_isomorphism",
-      "paper_id": "boost-extension-289",
-      "title": "VF2 induced/noninduced matching — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1109/TPAMI.2004.75",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "bipartite_matching_assignment",
-      "paper_id": "boost-extension-296",
-      "title": "Checked Edmonds cardinality matching — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1137/0202019",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "graph_layout_force_directed",
-      "paper_id": "boost-extension-336",
-      "title": "Kamada-Kawai layout — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": null,
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "graph_reordering",
-      "paper_id": "boost-extension-349",
-      "title": "Reverse Cuthill-McKee ordering — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.1145/2882903.2915220",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
-    },
-    {
-      "topic_id": "planarity",
-      "paper_id": "boost-extension-423",
-      "title": "Boyer-Myrvold planarity — Boost Graph",
-      "year": 2026,
-      "venue": "Pinned Boost.Graph source",
-      "publication_url": "https://doi.org/10.7155/jgaa.00091",
-      "code_url": "https://github.com/boostorg/graph",
-      "code_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
-      "license": "BSL-1.0",
-      "license_file": "library/third_party/boost_graph/upstream/LICENSE",
-      "vendored_code_root": "library/third_party/boost_graph/upstream",
-      "license_note": "Unchanged202-file source snapshot with source-lock verification; no upstream patches. Existing Boost foundation supplies common headers.",
-      "research_collection_only": false,
-      "backend_id": "boost",
-      "execution_validation": "Focused public API fixtures passed; final shared checkpoint pending."
     }
   ]
 }

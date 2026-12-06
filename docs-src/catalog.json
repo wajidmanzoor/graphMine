@@ -1,15 +1,15 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "d725b0558c48b877e25ce9151a5a9315115989036f6cbf51b3aaaba044565bcd",
+  "native_implementation_sha256": "a28c903e515d1bb630709fd6ada697ad390c795b45d660f56e3f391530449cfa",
   "source_sha256": {
-    "catalog/algo.json": "127ba39a6505e5ca1892389244789c547d7c905bbfe963eaaa9d0aa3a47a894f",
-    "catalog/artifact_sources.json": "cc63f40adad4d2cdddca90e5080cff50241befb6c4775a8f380e028ded78322c",
+    "catalog/algo.json": "8d296dbd002c0f3df61d5efe6ce76405d31e5cd628039bbf7d3dcc354b5dee6d",
+    "catalog/artifact_sources.json": "e32bbf088053af7a2376ec4fa162b738149e9d022752ebefbf79afaa55154411",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "ef180c7f341ab33d4543df2e520f73c91d51911c1c2d4b12dc6a6dc5d9893cb1",
-    "catalog/problems.json": "7f6cfa5201e9e6d014c04d82c4db5a4acc4723e60fd5f1777aaa51c6c1dfffc5",
+    "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
+    "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "2c055a1f67f2661f3109cb20a772446a9b211a840ea396a3c256cc816f69ef1d",
+    "catalog/topics.json": "b509e5c992822f7a2fcfc58d4ad1c86a4dcd734022659374f2c4cd54fcc9398f",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "17ed588e7e9382f64c09d1f27ca6159fb4508427b44b8c2888505a4e8ad221a6",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -29,7 +29,7 @@
     "problems/107_transitive_reduction_condensation/problem.json": "519231cb084b93afe7a52f45c5733d2f45a8cddcadaae7f769f235f67a7876ef",
     "problems/108_traveling_salesperson/problem.json": "a9a4194af805baade69e8b4c1b1b85d365d47fa36aadad47b37b7c7c4a4b223e",
     "problems/109_tree_broadcast/problem.json": "bcee77dfdfd1c4cd93df97b8f736fce1c23ca9b0b23816b7d364deb5cc5f3d92",
-    "problems/10_triangle_counting_listing/problem.json": "69e6e9cb5fea4e989042b63b479eaf9602bd608a730596eade9704d0729608ab",
+    "problems/10_triangle_counting_listing/problem.json": "a509acd42c99b4b4ebe1727246900891fc5f894a59bc19396562f6c6d0f2fb72",
     "problems/110_group_centrality/problem.json": "43852744a72b4ec2ad354072fd38c3472884a497e504ca66aba63599a20dfe93",
     "problems/111_other_centralities/problem.json": "e4b96a956b0d3596e0b775c108d3f31e59db1dc6fffb1f945923146e98d152c7",
     "problems/112_citation_disruption_index/problem.json": "9d85e0a52ebf96f9e3be72cc78515bcb5c708d07fee3587734b420175a2923cf",
@@ -46,13 +46,13 @@
     "problems/122_graph_summarization/problem.json": "3168defb195180fc5b49e123804dfb362cfab934306c1f19f74377b9b56461b2",
     "problems/123_resistance_distance/problem.json": "188b17beabbf10c6ef300126d22d2139b834828670879a14d6ec0400cb906377",
     "problems/124_spectral_embedding/problem.json": "2159ae970ee63958502036e3680726eb656685a7ab35e0653a7bf11fb960063e",
-    "problems/125_graph_isomorphism_canonical_labeling/problem.json": "19b43c67268aa48702e64bf9b803c0ae11c44532f3d3fde9c6a1862d3fa0f77f",
+    "problems/125_graph_isomorphism_canonical_labeling/problem.json": "3b7729ef963259fe19ee20b31891ee4c20be900cb7e7255dc5e637c201361a55",
     "problems/126_graph_reordering/problem.json": "9346733b0496c735438d32882127f1cb42bad369f6c3b989b314cb0560a349aa",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "b5164ef84441ebebc164ef89af8c3ce41e1a54940ea82826bf4e917e0a308d8c",
-    "problems/14_frequent_subgraph_mining/problem.json": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
+    "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "92b02b5296b88f132241216c4b0feb443f27d28866c095aba0dc9e9c6d6ccd88",
+    "problems/16_community_detection/problem.json": "893aaea278c551b563545881635a7fda3bbab3768a9d8bb376c6c330c8c37fa1",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "1d74e2ac2ccc1afd96937e881fe1f33330900f8557e4a7d0c86f65276a4204ce",
     "problems/19_link_prediction/problem.json": "0292b5632a6cb4610fb70118ddb16c6a1dea7ac387f20b0b574d078096ecd75e",
@@ -88,9 +88,9 @@
     "problems/49_seeded_local_community_detection/problem.json": "158c962054dc83a59b02b065ebf20c9ee49b6a9d72ca7749a1b90c3fca8b8cc8",
     "problems/50_node_embedding/problem.json": "85ce1e87538d531b931edb760d626bfbb39fd046e304b0ca687312a9c7eafd82",
     "problems/51_knowledge_graph_embedding/problem.json": "a1ae9084252a22d88ff810a6430e91787c03b7a8235ad1999cb5219871b50825",
-    "problems/52_node_classification_regression/problem.json": "24cca68d063f9f91fc0ae9a427a8eff68f557561dece9245c571982a17d79795",
+    "problems/52_node_classification_regression/problem.json": "b7ae548f0b3f76e1fcd4ee86e190eb89588784e6704225d6036c05bf36b3a1fc",
     "problems/53_graph_classification_regression/problem.json": "798204b807ab6cbf358b15b4ca0a1d1bd9aa8af67f3ec494a3972591e7578642",
-    "problems/54_hypergraph_partitioning/problem.json": "e72833fff5924e4eff85ebb328fb65a45e0b2746ade898b51cd56124b9315e39",
+    "problems/54_hypergraph_partitioning/problem.json": "6b52b9b609cab59d19b42df73ad684d8c73e3314cb9dc6fe33238a1687d950a7",
     "problems/55_spectral_graph_sparsification/problem.json": "b17f66799153c24e6d862d51f4cfc02c51ab0b3f6b34dc1e328e23639f999f1f",
     "problems/56_biconnected_components/problem.json": "77c6934bc41b6bba18314de22d1ee2c2fba436d311093db29f1de4a5921793a9",
     "problems/57_temporal_fastest_paths/problem.json": "1a17251cea7896fd375b9ca9d3101071cfb1330f4e13e099c9cd8edbd16e0382",
@@ -102,7 +102,7 @@
     "problems/63_graph_laplacian_eigenpairs/problem.json": "a7b699dc2dc65010054eb48b3ce2af2fd679415155c461bf4955590a58d646e7",
     "problems/64_knn_graph_construction/problem.json": "b8cc8ffd050fd811872eb0be6569c30a45bda03a5b15584a3c673e7ab7417c05",
     "problems/65_hypergraph_node_learning/problem.json": "993628e16571b076cae5b50f3690b026ed41ce0a7221e81fd6ebff577698b425",
-    "problems/66_maximum_independent_set/problem.json": "082f4d6c9c355399d9c70d93217fa34b30c91082f0ae3333fc7231b70e678c5e",
+    "problems/66_maximum_independent_set/problem.json": "ee9a653744f0be66c0e13428666226b5aebbb11efd76e698edb2e303edebf0f2",
     "problems/67_persistent_homology/problem.json": "50e2ad823e15eadf042cba33d7ab7f2d725407bb05ff4349032338abe8e6e2b3",
     "problems/68_single_graph_frequent_subgraph_mining/problem.json": "7d25a947d219adda1bef7b63b94031266819082fc7b36b0f24b6f6f9ef9ad307",
     "problems/69_minimum_vertex_cover/problem.json": "95c24c17f6b09106fb144effe4bba2a70cce6251afe714d3874ce5366b4e3aba",
@@ -142,7 +142,7 @@
     "formal_problems": 126,
     "utility_problems": 1,
     "operations": 142,
-    "research_algorithms": 388
+    "research_algorithms": 427
   },
   "families": [
     {
@@ -340,9 +340,9 @@
         "neighborhood-sampling",
         "random-walks",
         "force-directed-layout",
+        "negative-edge-sampling",
         "graph-generators",
         "line-graph-projection",
-        "negative-edge-sampling",
         "graph-summarization",
         "graph-reordering"
       ]
@@ -645,6 +645,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_breadth_first_search",
+          "title": "Pinned nx-cugraph breadth-first-search",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-18",
           "title": "bfs_layers / shortest_path_length — NetworkX",
           "year": 2026,
@@ -856,8 +866,28 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_single_source_shortest_paths",
+          "title": "Pinned nx-cugraph single-source-shortest-paths",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-40",
           "title": "Bellman–Ford (negative weights) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-51",
+          "title": "single_source_dijkstra — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -871,16 +901,6 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "networkx-extension-51",
-          "title": "single_source_dijkstra — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -1058,21 +1078,21 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-30",
-          "title": "Johnson's all-pairs (negative weights) — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": "https://doi.org/10.1145/321992.321993",
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "networkx-extension-33",
           "title": "Floyd–Warshall — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1145/367766.368168",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-30",
+          "title": "Johnson's all-pairs (negative weights) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1145/321992.321993",
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -2711,8 +2731,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-106",
-          "title": "Random spanning tree sampling — NetworkX",
+          "paper_id": "networkx-extension-110",
+          "title": "minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -2721,8 +2741,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-110",
-          "title": "minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX",
+          "paper_id": "networkx-extension-106",
+          "title": "Random spanning tree sampling — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -3210,8 +3230,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-130",
-          "title": "Maximum weight clique — NetworkX",
+          "paper_id": "networkx-extension-131",
+          "title": "max_weight_clique (unweighted) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -3220,8 +3240,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-131",
-          "title": "max_weight_clique (unweighted) — NetworkX",
+          "paper_id": "networkx-extension-130",
+          "title": "Maximum weight clique — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -3348,16 +3368,6 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "2022_parallel_k_clique_counting",
-          "title": "Parallel K-Clique Counting on GPUs",
-          "year": 2022,
-          "venue": "ACM ICS 2022",
-          "publication_url": "https://arxiv.org/abs/2104.13209",
-          "code_url": "https://github.com/ssmoha7/KCGPU",
-          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2023_graphset",
           "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
           "year": 2023,
@@ -3365,6 +3375,16 @@
           "publication_url": "https://doi.org/10.1145/3581784.3613213",
           "code_url": "https://github.com/sth1997/GraphSet",
           "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2023_graphset/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2022_parallel_k_clique_counting",
+          "title": "Parallel K-Clique Counting on GPUs",
+          "year": 2022,
+          "venue": "ACM ICS 2022",
+          "publication_url": "https://arxiv.org/abs/2104.13209",
+          "code_url": "https://github.com/ssmoha7/KCGPU",
+          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
           "note": null
         },
         {
@@ -4142,8 +4162,18 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-115",
-          "title": "Onion layers, k-corona — NetworkX",
+          "paper_id": "2026_nx_cugraph_k_core",
+          "title": "Pinned nx-cugraph k-core",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-121",
+          "title": "core_number / k_core — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -4152,8 +4182,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-121",
-          "title": "core_number / k_core — NetworkX",
+          "paper_id": "networkx-extension-115",
+          "title": "Onion layers, k-corona — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -4388,10 +4418,15 @@
             "allowed_values": [
               "objective_optimization",
               "label_propagation",
+              "louvain",
+              "leiden",
+              "ecg",
+              "infomap",
               "asynchronous_fluid",
-              "girvan_newman"
+              "girvan_newman",
+              "spectral"
             ],
-            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -4402,11 +4437,19 @@
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
           },
           {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
+          },
+          {
             "name": "num_communities",
             "type": "integer",
             "required": false,
             "default": null,
-            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim.",
+            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Required2<=k<n for spectral mode.",
             "nullable": true
           }
         ],
@@ -4442,6 +4485,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -4450,14 +4498,18 @@
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
           "executable_profiles": {
             "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
-          }
+          },
+          "spectral": "Explicit method=spectral uses unchanged pinned scikit-learn SpectralClustering, precomputed nonnegative symmetric affinity, normalized Laplacian, ARPACK embedding and kmeans(n_init=10). Requires heuristic quality, num_communities and diagnostic modularity at resolution1. No balance/global-optimality certificate. Original normalized-cut value independently recomputed; connected support only."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",
@@ -4554,6 +4606,26 @@
           "note": null
         },
         {
+          "paper_id": "2008_infomap",
+          "title": "Infomap map equation community detection",
+          "year": 2008,
+          "venue": "PNAS",
+          "publication_url": "https://doi.org/10.1073/pnas.0706851105",
+          "code_url": "https://github.com/mapequation/infomap",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_community_detection",
+          "title": "Pinned nx-cugraph community-detection",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-144",
           "title": "Label propagation (LPA / CDLP) — NetworkX",
           "year": 2026,
@@ -4574,8 +4646,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-151",
-          "title": "Asynchronous fluid communities — NetworkX",
+          "paper_id": "networkx-extension-152",
+          "title": "Fast label propagation (Traag 2023) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -4584,8 +4656,48 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-152",
-          "title": "Fast label propagation (Traag 2023) — NetworkX",
+          "paper_id": "networkx-extension-160",
+          "title": "louvain_communities / leiden_communities — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_146_cugraph",
+          "title": "Pinned cuGraph cugraph_ecg",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_157_cugraph",
+          "title": "Pinned cuGraph cugraph_leiden",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_158_cugraph",
+          "title": "Pinned cuGraph cugraph_louvain",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-151",
+          "title": "Asynchronous fluid communities — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -4604,12 +4716,12 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-160",
-          "title": "louvain_communities / leiden_communities — NetworkX",
+          "paper_id": "2026_sklearn_community_detection",
+          "title": "Pinned scikit-learn community-detection",
           "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
+          "venue": "scikit-learn1.9.1",
+          "publication_url": "https://github.com/scikit-learn/scikit-learn",
+          "code_url": "https://github.com/scikit-learn/scikit-learn",
           "collection_metadata": null,
           "note": null
         }
@@ -5190,6 +5302,17 @@
               "cut_net",
               "connectivity_minus_one"
             ]
+          },
+          {
+            "name": "solution_quality",
+            "type": "enum",
+            "required": false,
+            "default": "exact",
+            "allowed_values": [
+              "exact",
+              "approximate"
+            ],
+            "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
           }
         ],
         "required_outputs": [
@@ -5296,6 +5419,26 @@
           "publication_url": "https://arxiv.org/abs/2607.00055",
           "code_url": "https://github.com/NVlabs/HySpecPro",
           "collection_metadata": "problems/54_hypergraph_partitioning/papers/2026_hyspecpro/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_mt_kahypar_partition",
+          "title": "Mt-KaHyPar deterministic multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned Mt-KaHyPar 1.7.1 source",
+          "publication_url": "https://arxiv.org/abs/2106.08696",
+          "code_url": "https://github.com/kahypar/mt-kahypar",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_kahypar_partition",
+          "title": "KaHyPar multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned KaHyPar source",
+          "publication_url": "https://doi.org/10.1145/3529090",
+          "code_url": "https://github.com/kahypar/kahypar",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -5811,12 +5954,42 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-186",
-          "title": "Subset betweenness (chosen sources / targets) — NetworkX",
+          "paper_id": "2026_nx_cugraph_extension",
+          "title": "Pinned nx-cugraph centrality/community extensions and existing GPU profiles",
           "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_betweenness_centrality",
+          "title": "Pinned nx-cugraph betweenness-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_pagerank",
+          "title": "Pinned nx-cugraph pagerank",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_katz_centrality",
+          "title": "Pinned nx-cugraph katz-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         },
@@ -5836,16 +6009,6 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1007/BF02289527",
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "networkx-extension-201",
-          "title": "Bipartite-normalized degree / closeness / betweenness — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -5891,8 +6054,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-229",
-          "title": "BiRank (bipartite ranking) — NetworkX",
+          "paper_id": "networkx-extension-235",
+          "title": "pagerank — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -5901,8 +6064,38 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-235",
-          "title": "pagerank — NetworkX",
+          "paper_id": "extension_csv_202_cugraph",
+          "title": "Pinned cuGraph cugraph_degrees",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-186",
+          "title": "Subset betweenness (chosen sources / targets) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-201",
+          "title": "Bipartite-normalized degree / closeness / betweenness — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-229",
+          "title": "BiRank (bipartite ranking) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -6102,16 +6295,6 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "2017_gunrock_ppr",
-          "title": "Gunrock: GPU Graph Analytics",
-          "year": 2017,
-          "venue": "ACM Transactions on Parallel Computing",
-          "publication_url": "https://arxiv.org/abs/1701.01170",
-          "code_url": "https://github.com/gunrock/gunrock",
-          "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2017_gunrock_ppr/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2019_graphblast_seeded_diffusion",
           "title": "GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU",
           "year": 2019,
@@ -6139,6 +6322,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2026_cugraph_personalized_pagerank/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_personalized_pagerank",
+          "title": "Pinned nx-cugraph personalized-pagerank",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -6794,8 +6987,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-252",
-          "title": "Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX",
+          "paper_id": "networkx-extension-257",
+          "title": "jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -6804,8 +6997,28 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-257",
-          "title": "jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX",
+          "paper_id": "extension_csv_254_cugraph",
+          "title": "Pinned cuGraph cugraph_overlap_coefficients",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_255_cugraph",
+          "title": "Pinned cuGraph cugraph_sorensen_coefficients",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-252",
+          "title": "Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -7312,7 +7525,7 @@
           {
             "name": "per_vertex_count",
             "type": "map<vertex_id,integer>",
-            "description": "Triangles containing each vertex."
+            "description": "Triangles containing each vertex. The pinned cuGraph vertex-count profile exposes these integer counts as a complete typed scores port; global count and optional groups retain their existing meanings."
           },
           {
             "name": "per_edge_count",
@@ -7427,12 +7640,32 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_triangle_counting",
+          "title": "Pinned nx-cugraph triangle-counting",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-282",
           "title": "triangles — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_276_cugraph",
+          "title": "Pinned cuGraph cugraph_triangle_count",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": null,
           "note": null
         }
@@ -7941,16 +8174,6 @@
           "note": null
         },
         {
-          "paper_id": "2023_graphset",
-          "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
-          "year": 2023,
-          "venue": "SC 2023",
-          "publication_url": "https://doi.org/10.1145/3581784.3613213",
-          "code_url": "https://github.com/sth1997/GraphSet",
-          "collection_metadata": "problems/11_graph_motif_counting/papers/2023_graphset/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2024_dumato",
           "title": "DuMato: A Dynamic GPU System for Graph Pattern Mining",
           "year": 2024,
@@ -8352,6 +8575,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
@@ -8452,7 +8682,18 @@
       "operation_ids": [
         "frequent-subgraphs"
       ],
-      "research_algorithms": []
+      "research_algorithms": [
+        {
+          "paper_id": "gbolt_gspan",
+          "title": "gBolt gSpan native CPU integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/Jokeren/gBolt",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     },
     {
       "id": "single_graph_frequent_subgraph_mining",
@@ -8810,6 +9051,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_scipy_bipartite_matching_scipy",
+          "title": "Pinned SciPy bipartite-matching scipy",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "boost-extension-296",
           "title": "Checked Edmonds cardinality matching — Boost Graph",
           "year": 2026,
@@ -9163,7 +9414,7 @@
           },
           "normalization": [
             "Preserve external vertex identities and isolated vertices.",
-            "Reject self-loops and collapse parallel edges only under the declared aggregation rule."
+            "Drop self-loops, collapse parallel edges and ignore edge weights."
           ]
         },
         "problem_inputs": [
@@ -9182,37 +9433,32 @@
             "name": "time_limit_seconds",
             "type": "number",
             "required": false,
-            "description": "Positive runtime budget; expiry must report incomplete optimization.",
+            "description": "Positive KaMIS search budget; the outer job deadline separately cancels the complete worker. Available only in heuristic mode.",
             "default": 60
           },
           {
             "name": "seed",
             "type": "integer",
             "required": false,
-            "description": "Random seed for heuristic methods.",
+            "description": "Nonnegative seed up to INT32_MAX for KaMIS heuristic mode.",
             "default": 0
           }
         ],
         "required_outputs": [
           {
-            "name": "independent_set",
+            "name": "vertices",
             "type": "array<vertex_id>",
-            "description": "Distinct pairwise nonadjacent vertices."
+            "description": "Distinct pairwise nonadjacent vertices, also returned in the vertex_set port."
           },
           {
-            "name": "cardinality",
+            "name": "size",
             "type": "integer",
-            "description": "Size of the returned set."
+            "description": "Size of the returned independent set."
           },
           {
-            "name": "optimality_proven",
+            "name": "maximum_certified",
             "type": "boolean",
-            "description": "True only if a valid exact proof or exhausted search establishes optimality."
-          },
-          {
-            "name": "termination_reason",
-            "type": "string",
-            "description": "Convergence, exhausted search, timeout, or other explicit reason."
+            "description": "True only for the exact backend; KaMIS heuristic output always returns false."
           }
         ],
         "optional_outputs": [],
@@ -9229,7 +9475,7 @@
           "Check every returned ID and every edge for independent-set feasibility.",
           "On small graphs compare cardinality with exhaustive search.",
           "A maximal independent set is not necessarily maximum; local maximality does not prove optimality.",
-          "Heuristic and learned methods must set optimality_proven=false absent a separate proof."
+          "Heuristic and learned methods must set maximum_certified=false absent a separate proof."
         ],
         "edge_cases": [
           "The empty graph has the empty optimum.",
@@ -9255,7 +9501,7 @@
           "largest independent set",
           "optimize independent set"
         ],
-        "research_only": true
+        "research_only": false
       },
       "operation_ids": [
         "maximum-independent-set"
@@ -9289,6 +9535,16 @@
           "publication_url": "https://proceedings.mlr.press/v267/alkhouri25a.html",
           "code_url": "https://github.com/ledenmat/pCQO-mis-benchmark",
           "collection_metadata": "problems/66_maximum_independent_set/papers/2025_pcqo_reference/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "kamis_redumis",
+          "title": "KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/KarlsruheMIS/KaMIS",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -10150,6 +10406,26 @@
           "note": null
         },
         {
+          "paper_id": "2026_pyg_induced_subgraph_pyg",
+          "title": "Pinned PyTorch Geometric induced-subgraph pyg",
+          "year": 2026,
+          "venue": "PyTorch Geometric 2.9.0 source pin",
+          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
+          "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_dgl_induced_subgraph",
+          "title": "Pinned DGL induced-subgraph",
+          "year": 2026,
+          "venue": "DGL2.5 pinned original CPU build",
+          "publication_url": "https://github.com/dmlc/dgl",
+          "code_url": "https://github.com/dmlc/dgl",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-356",
           "title": "subgraph / ego_graph — NetworkX",
           "year": 2026,
@@ -10331,6 +10607,26 @@
           "publication_url": "https://doi.org/10.1145/3459637.3482344",
           "code_url": "https://github.com/rapidsai/cuvs",
           "collection_metadata": "problems/64_knn_graph_construction/papers/2021_cuvs_nn_descent/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "cuvs_ivf_flat",
+          "title": "cuVS native IVF-Flat approximate neighbor search",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cuvs",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "faiss_hnsw",
+          "title": "FAISS CPU HNSW native integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/facebookresearch/faiss",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -11018,8 +11314,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-337",
-          "title": "Kamada–Kawai — NetworkX",
+          "paper_id": "networkx-extension-340",
+          "title": "spring_layout (Fruchterman–Reingold) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -11028,8 +11324,8 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-340",
-          "title": "spring_layout (Fruchterman–Reingold) — NetworkX",
+          "paper_id": "networkx-extension-337",
+          "title": "Kamada–Kawai — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
@@ -11230,6 +11526,56 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lanczos_lobpcg_sparse_eigensolvers",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lobpcg",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lobpcg",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lanczos_lobpcg_sparse",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lobpcg",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lobpcg",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_cupy_numpy_compatible",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
           "collection_metadata": null,
           "note": null
         }
@@ -11919,7 +12265,7 @@
             "name": "model_definition",
             "type": "object",
             "required": true,
-            "description": "Architecture, loss, optimizer and training/inference budget."
+            "description": "Explicit architecture: native sgc retains mean-message/readout semantics; PyG gcn, graphsage, gat, sgconv call upstream models with optional hidden_channels. NetworkX harmonic_function/local_global_consistency use epochs as propagation iterations (default 30), ignore validated features, and fix LGC alpha to 0.99. Other fields declare loss, optimizer, normalization and budget. Explicit dgl_gcn/dgl_graphsage/dgl_gat use unchanged pinned two-layer DGL example models with original dropout and GAT heads; DGL GraphSAGE uses its gcn aggregator. These are separate architecture profiles from PyG."
           }
         ],
         "required_outputs": [
@@ -11949,7 +12295,9 @@
         "validation_rules": [
           "Disjoint label splits prevent training on evaluation labels.",
           "Prediction shapes match the declared task.",
-          "Recompute metrics from predictions and held-out targets."
+          "Recompute metrics from predictions and held-out targets.",
+          "Optional learned GNN architectures are approximate estimators, with CPU device and exact source provenance recorded.",
+          "Fit feature scaling on training vertices only. Preserve model weights as JSON for independent reload and metric checks."
         ],
         "edge_cases": [
           "Isolated vertices require a declared aggregation convention.",
@@ -12001,6 +12349,36 @@
           "publication_url": "https://arxiv.org/abs/1706.02216",
           "code_url": "https://github.com/pyg-team/pytorch_geometric",
           "collection_metadata": "problems/52_node_classification_regression/papers/2017_pyg_graphsage/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_pyg_node_learning_pyg_gcn_graphsage_gat",
+          "title": "Pinned PyTorch Geometric node-learning pyg-gcn-graphsage-gat",
+          "year": 2026,
+          "venue": "PyTorch Geometric 2.9.0 source pin",
+          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
+          "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_pyg_node_learning_pyg_sgconv",
+          "title": "Pinned PyTorch Geometric node-learning pyg-sgconv",
+          "year": 2026,
+          "venue": "PyTorch Geometric 2.9.0 source pin",
+          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
+          "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_dgl_node_learning",
+          "title": "Pinned DGL node-learning",
+          "year": 2026,
+          "venue": "DGL2.5 pinned original CPU build",
+          "publication_url": "https://github.com/dmlc/dgl",
+          "code_url": "https://github.com/dmlc/dgl",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -13057,6 +13435,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_hits",
+          "title": "Pinned nx-cugraph hits",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-219",
           "title": "HITS hubs and authorities — NetworkX",
           "year": 2026,
@@ -13566,6 +13954,16 @@
         "edge-betweenness-centrality"
       ],
       "research_algorithms": [
+        {
+          "paper_id": "2026_nx_cugraph_edge_betweenness_centrality",
+          "title": "Pinned nx-cugraph edge-betweenness-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
         {
           "paper_id": "networkx-extension-207",
           "title": "Brandes edge betweenness — NetworkX",
@@ -18434,6 +18832,16 @@
       ],
       "research_algorithms": [
         {
+          "paper_id": "2026_pyg_negative_edge_sampling_pyg",
+          "title": "Pinned PyTorch Geometric negative-edge-sampling pyg",
+          "year": 2026,
+          "venue": "PyTorch Geometric 2.9.0 source pin",
+          "publication_url": "https://github.com/pyg-team/pytorch_geometric",
+          "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-364",
           "title": "Negative edge sampling (non-edges for link-prediction training) — NetworkX",
           "year": 2026,
@@ -18770,36 +19178,47 @@
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "2026_sklearn_spectral_embedding",
+          "title": "Pinned scikit-learn spectral-embedding",
+          "year": 2026,
+          "venue": "scikit-learn1.9.1",
+          "publication_url": "https://github.com/scikit-learn/scikit-learn",
+          "code_url": "https://github.com/scikit-learn/scikit-learn",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
     {
       "id": "graph_isomorphism_canonical_labeling",
-      "title": "Tree isomorphism",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs.",
       "contract": "problems/125_graph_isomorphism_canonical_labeling/problem.json",
-      "name": "Tree isomorphism",
+      "name": "Compare graphs and compute canonical labels",
       "family": "similarity",
       "spec": {
         "schema_version": "1.0.0",
         "topic_id": "graph_isomorphism_canonical_labeling",
-        "name": "Tree isomorphism",
+        "name": "Graph isomorphism and canonical labeling",
         "category": "similarity",
-        "problem_statement": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+        "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "mode_dependent",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+            "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+            "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+            "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
           ]
         },
         "problem_inputs": [
@@ -18853,25 +19272,42 @@
         "optional_outputs": [
           {
             "name": "isomorphic",
-            "type": "scalar",
-            "description": "Typed scalar port for the selected mode."
+            "type": "boolean",
+            "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
           },
           {
             "name": "mapping",
             "type": "cross_graph_mapping",
-            "description": "Typed cross graph mapping port for the selected mode."
+            "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+          },
+          {
+            "name": "canonical_graph",
+            "type": "graph",
+            "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+          },
+          {
+            "name": "canonical_mapping",
+            "type": "cross_graph_mapping",
+            "description": "Original typed source IDs to canonical integer targets."
+          },
+          {
+            "name": "canonical_id",
+            "type": "string",
+            "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
           }
         ],
         "solution_semantics": {
-          "objective": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+          "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
           "exactness": "exact",
-          "normalization": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+          "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+          "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
         },
         "validation_rules": [
-          "Reject unsupported direction and parameter modes.",
-          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-          "Report approximation status and pinned upstream source provenance."
+          "Validate canonical relabeling against original normalized adjacency and labels.",
+          "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+          "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+          "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
         ],
         "edge_cases": [
           "Undefined mathematical quantities follow the null or error policy stated above.",
@@ -18901,6 +19337,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1016/j.jsc.2013.09.003",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "nauty_2_9_3",
+          "title": "Nauty dense canonical labeling",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
           "collection_metadata": null,
           "note": null
         }
@@ -19497,7 +19943,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -19530,7 +19976,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -19861,6 +20308,28 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices_per_side": 1000,
+            "max_edges": 100000,
+            "weights": "integers with absolute value<=1e9; exact totals<=1e12",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -20223,14 +20692,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -20865,7 +21335,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -20919,8 +21389,13 @@
           "choices": [
             "objective_optimization",
             "label_propagation",
+            "louvain",
+            "leiden",
+            "ecg",
+            "infomap",
             "asynchronous_fluid",
-            "girvan_newman"
+            "girvan_newman",
+            "spectral"
           ]
         },
         "label_propagation_iterations": {
@@ -21010,6 +21485,105 @@
             "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
             "quality_score": "diagnostic modularity at resolution 1; not an optimization claim",
             "license_file": "library/third_party/lagraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "infomap",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Infomap",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim",
+            "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt"
+          }
+        },
+        {
+          "id": "libcugraph-ensemble-clustering-ecg",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_ecg",
+            "method": "ecg explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "ensemble_size": 16,
+            "min_weight": 0.05,
+            "quality_score": "diagnostic modularity of original weights",
+            "resolution": "0 < resolution <= 1",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-leiden-community-detection",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_leiden",
+            "method": "leiden explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "theta": 1.0,
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-louvain-modularity-optimization",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_louvain",
+            "method": "louvain explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "seed": "only zero; upstream exposes no seed argument",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -21391,6 +21965,93 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "spectral"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "resolution": {
+                "const": 1
+              },
+              "num_communities": {
+                "required": true,
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -21608,7 +22269,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -21621,7 +22282,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -22018,6 +22680,32 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "libcugraph",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_degrees",
+            "arithmetic": "int32 upstream counts; exact rational normalization",
+            "direction_modes": [
+              "outgoing",
+              "incoming",
+              "both",
+              "undirected_projection"
+            ],
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -22846,6 +23534,32 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -23179,6 +23893,30 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -23578,7 +24316,7 @@
       "problem_id": "frequent_subgraph_mining",
       "family": "patterns",
       "title": "Mine patterns shared across graph transactions",
-      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
       "input_kind": "graph_collection",
       "parameters": {
         "minimum_support_fraction": {
@@ -23652,6 +24390,12 @@
           "required": false,
           "nullable": false,
           "default": false
+        },
+        "connected_only": {
+          "kind": "boolean",
+          "required": false,
+          "nullable": false,
+          "default": false
         }
       },
       "output_ports": {
@@ -23679,6 +24423,35 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "gbolt",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "gBolt",
+          "quality": "exact",
+          "license": "BSD-2-Clause AND MIT",
+          "source": "https://github.com/Jokeren/gBolt",
+          "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "connected_only": "true required",
+            "induced": "false required",
+            "direction": "undirected only",
+            "support": "exact decimal rational post-filter over upstream transaction-presence counts",
+            "labels": "typed JSON vertex types and edge types encoded bijectively",
+            "canonicalization": "existing native-lexicographic-v1",
+            "upstream_enumeration": "upstream enumerates every connected size; bounds are output filters; deadline and 64 MiB output bound apply",
+            "numeric": "INT32_MAX transactions/vertices/edges",
+            "license_files": [
+              "library/third_party/gbolt/upstream/LICENSE",
+              "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
+            ],
+            "license_file": "library/third_party/gbolt/upstream/LICENSE"
           }
         },
         {
@@ -24945,60 +25718,51 @@
       "id": "graph-isomorphism-canonical-labeling",
       "problem_id": "graph_isomorphism_canonical_labeling",
       "family": "similarity",
-      "title": "Tree isomorphism",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "tree",
           "choices": [
             "tree",
             "rooted_tree",
             "canonical_labeling",
             "isomorphism"
-          ],
-          "nullable": false
+          ]
         },
         "other_graph": {
           "kind": "object",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "root": {
           "kind": "vertex_id",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "other_root": {
           "kind": "vertex_id",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "label_semantics": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "unlabeled",
           "choices": [
             "unlabeled",
             "vertex_type"
-          ],
-          "nullable": false
+          ]
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "isomorphic": {
           "type": "scalar",
@@ -25007,9 +25771,41 @@
         "mapping": {
           "type": "cross_graph_mapping",
           "availability": "runtime_checked"
+        },
+        "canonical_graph": {
+          "type": "graph",
+          "availability": "runtime_checked"
+        },
+        "canonical_mapping": {
+          "type": "cross_graph_mapping",
+          "availability": "runtime_checked"
         }
       },
       "backends": [
+        {
+          "id": "nauty",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C",
+          "library": "nauty & Traces",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://pallini.di.uniroma1.it",
+          "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+            "labels": "unlabeled or exact vertex type colors",
+            "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+            "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+            "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+            "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+            "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
+            "license_file": "library/third_party/nauty/COPYRIGHT"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -25038,10 +25834,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "graph-learning",
@@ -26294,6 +27094,26 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -26468,6 +27288,16 @@
             "cut_net",
             "connectivity_minus_one"
           ]
+        },
+        "solution_quality": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "exact",
+          "choices": [
+            "exact",
+            "approximate"
+          ]
         }
       },
       "output_ports": {
@@ -26491,6 +27321,52 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "mt-kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Mt-KaHyPar",
+          "quality": "approximate",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/mt-kahypar/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaHyPar",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/kahypar/upstream/LICENSE.txt"
           }
         },
         {
@@ -26613,7 +27489,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -26626,7 +27502,30 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "dgl",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "dgl",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+            "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+            "max_vertices": 10000,
+            "max_edges": 100000,
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -26667,6 +27566,27 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -27118,7 +28038,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -27131,7 +28051,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -27387,14 +28308,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -27566,6 +28488,38 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              },
+              "baseline_mode": {
+                "choices": [
+                  "uniform"
+                ]
+              },
+              "alpha": {
+                "note": "alpha times maximum incoming strength must be <1; conservative contraction certificate"
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -27577,7 +28531,7 @@
       "problem_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Connect nearby feature vectors",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "input_kind": "feature_vectors",
       "parameters": {
         "k": {
@@ -27643,6 +28597,56 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cuvs",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuVS",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cuvs",
+          "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "approximate explicitly required; exact default is not substituted",
+            "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "normalization": "cosine search normalizes a copy; returned distances use original features",
+            "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+            "ties": "input order among retrieved candidates",
+            "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+            "precision": "approximate membership; no nearest-neighbor certificate",
+            "license_file": "library/third_party/cuvs/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "faiss",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "quality": "approximate",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API.",
+            "license_file": "library/third_party/faiss/upstream/LICENSE"
           }
         },
         {
@@ -27899,6 +28903,75 @@
           }
         },
         {
+          "id": "cupy-cupy-numpy-compatible",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lanczos-lobpcg-sparse",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lobpcg",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -27938,6 +29011,56 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "eigsh",
+            "iteration_cap": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lobpcg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "lobpcg",
+            "iteration_cap": 1000,
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -28014,7 +29137,7 @@
       "problem_id": "link_prediction",
       "family": "similarity",
       "title": "Score potential links from local neighborhoods",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "input_kind": "graph",
       "parameters": {
         "scoring_measure": {
@@ -28096,6 +29219,50 @@
           }
         },
         {
+          "id": "libcugraph-overlap-coefficient-link",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_overlap_coefficients",
+            "scoring_measure": "overlap required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-sorensen-dice-link",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_sorensen_coefficients",
+            "scoring_measure": "sorensen required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
           "id": "cugraph",
           "device": "gpu",
           "runtime": "python",
@@ -28103,7 +29270,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -28116,7 +29283,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -28186,7 +29354,7 @@
       "implementation_language": "c++/cuda",
       "evidence_status": "requires_matching_validation_report",
       "gpu_limitations": [
-        "Only scoring_measure=jaccard"
+        "Each dedicated cuGraph backend requires its declared scoring_measure"
       ]
     },
     {
@@ -28524,7 +29692,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -28543,7 +29711,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -29669,7 +30838,7 @@
       "problem_id": "maximum_independent_set",
       "family": "selection",
       "title": "Find the largest non-conflicting group",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -29710,12 +30879,12 @@
           "runtime": "native",
           "language": "C++",
           "library": "graphmine-native",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "GraphMine",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -29727,12 +30896,12 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "cuda-ms",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -29744,12 +30913,12 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "gpu-maximum-clique",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -29761,13 +30930,37 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "maximum-clique-on-gpu",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "kamis",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaMIS",
+          "quality": "approximate",
+          "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+          "source": "https://github.com/KarlsruheMIS/KaMIS",
+          "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": "heuristic explicitly required; default exact requests rejected",
+            "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+            "direction": "undirected",
+            "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+            "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+            "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+            "threads": 1,
+            "license_file": "library/third_party/kamis/upstream/LICENSE"
           }
         },
         {
@@ -29833,7 +31026,7 @@
           }
         }
       ],
-      "quality": "exact",
+      "quality": "backend_dependent",
       "implementation_language": "c++/cuda",
       "evidence_status": "requires_matching_validation_report"
     },
@@ -30554,6 +31747,32 @@
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
           }
+        },
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "distribution": {
+                "choices": [
+                  "upstream"
+                ]
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 4000,
+            "max_edges": 100000
+          }
         }
       ]
     },
@@ -31084,7 +32303,7 @@
       "problem_id": "node_classification_regression",
       "family": "learning",
       "title": "Train a graph-based vertex classifier or regressor",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "input_kind": "graph",
       "parameters": {
         "task": {
@@ -31299,7 +32518,16 @@
             "properties": {
               "architecture": {
                 "enum": [
-                  "sgc"
+                  "sgc",
+                  "gcn",
+                  "graphsage",
+                  "gat",
+                  "sgconv",
+                  "dgl_gcn",
+                  "dgl_graphsage",
+                  "dgl_gat",
+                  "harmonic_function",
+                  "local_global_consistency"
                 ]
               },
               "direction": {
@@ -31310,6 +32538,10 @@
                 ]
               },
               "epochs": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "hidden_channels": {
                 "minimum": 1,
                 "type": "integer"
               },
@@ -31400,6 +32632,40 @@
           }
         },
         {
+          "id": "dgl-gcn-graphsage-gat",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "dgl",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+            "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "dgl_gcn",
+              "dgl_graphsage",
+              "dgl_gat"
+            ],
+            "layers": 2,
+            "fixed_dropout": "original GCN/GraphSAGE0.5; GAT0.6",
+            "sage_aggregation": "gcn",
+            "gat_heads": [
+              8,
+              1
+            ],
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -31416,6 +32682,64 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg-gcn-graphsage-gat",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "gcn",
+              "graphsage",
+              "gat"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg-sgconv",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "sgconv"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -31949,7 +33273,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -31962,7 +33286,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -32278,7 +33603,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -32307,7 +33632,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -33998,7 +35324,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -34014,7 +35340,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -34452,6 +35779,30 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+          }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
+            "dimensions": "dimensions+1<vertex_count",
+            "normalization": "unnormalized Laplacian, upstream NetworkX centering and scale"
           }
         }
       ]
@@ -35601,7 +36952,7 @@
       "problem_id": "triangle_counting_listing",
       "family": "motifs",
       "title": "Count or list triangles",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -35630,6 +36981,10 @@
         "groups": {
           "type": "vertex_groups",
           "availability": "runtime_checked"
+        },
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
         }
       },
       "backends": [
@@ -35647,6 +37002,29 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "libcugraph-vertex-triangle-counting",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_triangle_count",
+            "max_vertices": 65536,
+            "count": "sum upstream per-vertex counts / 3",
+            "enumeration": "native CPU materialization independently checked against GPU count",
+            "vertex_counts": "result.vertex_triangle_counts contains typed vertex IDs and exact counts",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -35689,7 +37067,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -35702,7 +37080,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },

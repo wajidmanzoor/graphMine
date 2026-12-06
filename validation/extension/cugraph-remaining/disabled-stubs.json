@@ -1,0 +1,37 @@
+[
+  {
+    "problem": "degree-centrality",
+    "backend": "libcugraph",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "triangle-counting",
+    "backend": "libcugraph-vertex-triangle-counting",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "link-prediction",
+    "backend": "libcugraph-overlap-coefficient-link",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "link-prediction",
+    "backend": "libcugraph-sorensen-dice-link",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "community-detection",
+    "backend": "libcugraph-ensemble-clustering-ecg",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "community-detection",
+    "backend": "libcugraph-leiden-community-detection",
+    "code": "backend_unavailable"
+  },
+  {
+    "problem": "community-detection",
+    "backend": "libcugraph-louvain-modularity-optimization",
+    "code": "backend_unavailable"
+  }
+]

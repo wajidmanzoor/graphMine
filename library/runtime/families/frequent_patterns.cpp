@@ -56,11 +56,6 @@ FrequentInput single_frequent_input(const Graph& graph, const std::string& vf,
   const auto built=consume_view(graph,single_profile,work,ViewBudget::algorithm_owned);
   return frequent_member_input(graph,std::get<CsrView>(built->view),vf,"","reject",parallel,work);
 }
-namespace {
-struct CanonicalPattern {
-  std::string key;
-  json::object graph;
-};
 CanonicalPattern canonical_pattern(const Labeled& host, const Vertices& vertices,
                                    const Vertices& chosen, Work& work) {
   std::vector<std::size_t> inverse(host.labels.size(), 0);
@@ -126,6 +121,7 @@ CanonicalPattern canonical_pattern(const Labeled& host, const Vertices& vertices
            {"vertices", best_vertices},
            {"edges", best_edges}}};
 }
+namespace {
 bool connected(const Labeled& host, const Vertices& vertices, const Vertices& edges, Work& work) {
   if (vertices.empty()) return false;
   std::map<VertexIndex, Vertices> adj;
@@ -150,7 +146,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
   fields(args,
          {"minimum_support_fraction", "minimum_edges", "maximum_edges", "minimum_vertices",
           "maximum_vertices", "induced", "label_semantics", "self_loops", "parallel_edges",
-          "include_supporting_graph_ids"},
+          "include_supporting_graph_ids", "connected_only"},
          {"minimum_support_fraction", "maximum_edges"});
   const auto collection = graph_collection(input, work);
   const auto support =
@@ -172,6 +168,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
                              : "",
                     ef = (semantics == "edge_type" || semantics == "vertex_and_edge_type") ? "type"
                                                                                            : "";
+  const bool connected_only = boolean(args, "connected_only", false);
   const bool induced = boolean(args, "induced", false),
              include_ids = boolean(args, "include_supporting_graph_ids", false);
   struct Record {
@@ -196,6 +193,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
           if (members.count(host.edges[i].u) && members.count(host.edges[i].v)) inside.push_back(i);
         }
         auto save = [&](const Vertices& chosen) {
+          if (connected_only && !connected(host, vertices, chosen, work)) return true;
           const auto pattern = canonical_pattern(host, vertices, chosen, work);
           if (seen.insert(pattern.key).second) {
             auto [it, inserted] = records.emplace(pattern.key, Record{pattern.graph, {}});
@@ -250,7 +248,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
                           {"label_semantics", semantics},
                           {"self_loops", loops},
                           {"parallel_edges", parallel},
-                          {"include_supporting_graph_ids", include_ids}};
+                          {"include_supporting_graph_ids", include_ids}, {"connected_only", connected_only}};
   auto result = output(parameters,
                        {{"patterns", patterns},
                         {"complete", true},

@@ -43,11 +43,11 @@ Each unordered triple is counted once after the contract's normalization.
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` (optional build) | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting` (optional build), `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
-**`triangle-counting`** — Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.
+**`triangle-counting`** — Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.
 
 ### Run it
 
@@ -73,7 +73,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Wedge-Parallel Triangle Counting for GPUs](https://doi.org/10.1007/978-3-031-99872-0_1). Euro-Par 2025, 2025 · [Author code](https://github.com/jeffreyspaan/wedge-parallel-triangle-counting).
 - cuGraph Vertex triangle counting — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Exact Triangle Counting for Dynamic Graphs on GPU](https://doi.org/10.1109/TPDS.2025.3627974). IEEE TPDS, 2026 · [Author code](https://github.com/WXZ0v0/EDTC).
+- [Pinned nx-cugraph triangle-counting](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - triangles — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_triangle_count. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs {#butterfly_counting_bipartite}
 
@@ -215,7 +217,6 @@ The [problem details](../explorer.md#problem/graph_motif_counting) list required
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
-- [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
 - [DuMato: A Dynamic GPU System for Graph Pattern Mining](https://doi.org/10.1016/j.jpdc.2024.104903). Journal of Parallel and Distributed Computing, 2024 · [Author code](https://github.com/samuelbferraz/DuMato).
 - Triadic census (16 directed triads) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - 4- and 5-cycle counting — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

@@ -1168,7 +1168,16 @@
         "properties": {
           "architecture": {
             "enum": [
-              "sgc"
+              "sgc",
+              "gcn",
+              "graphsage",
+              "gat",
+              "sgconv",
+              "dgl_gcn",
+              "dgl_graphsage",
+              "dgl_gat",
+              "harmonic_function",
+              "local_global_consistency"
             ]
           },
           "direction": {
@@ -1179,6 +1188,10 @@
             ]
           },
           "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hidden_channels": {
             "minimum": 1,
             "type": "integer"
           },
@@ -2154,6 +2167,10 @@
       "include_supporting_graph_ids": {
         "type": "boolean",
         "default": false
+      },
+      "connected_only": {
+        "type": "boolean",
+        "default": false
       }
     },
     "required": [
@@ -2313,6 +2330,14 @@
         "enum": [
           "cut_net",
           "connectivity_minus_one"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
         ]
       }
     },
@@ -3190,8 +3215,13 @@
         "enum": [
           "objective_optimization",
           "label_propagation",
+          "louvain",
+          "leiden",
+          "ecg",
+          "infomap",
           "asynchronous_fluid",
-          "girvan_newman"
+          "girvan_newman",
+          "spectral"
         ]
       },
       "label_propagation_iterations": {
@@ -4788,6 +4818,81 @@
     "required": [],
     "additionalProperties": false
   },
+  "graph-isomorphism-canonical-labeling": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "tree",
+        "enum": [
+          "tree",
+          "rooted_tree",
+          "canonical_labeling",
+          "isomorphism"
+        ]
+      },
+      "other_graph": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "other_root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label_semantics": {
+        "type": "string",
+        "default": "unlabeled",
+        "enum": [
+          "unlabeled",
+          "vertex_type"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "dynamic-triangle-counting": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5922,86 +6027,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {},
-    "required": [],
-    "additionalProperties": false
-  },
-  "graph-isomorphism-canonical-labeling": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "tree",
-        "enum": [
-          "tree",
-          "rooted_tree",
-          "canonical_labeling",
-          "isomorphism"
-        ]
-      },
-      "other_graph": {
-        "anyOf": [
-          {
-            "type": "object",
-            "description": "",
-            "default": null
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "root": {
-        "anyOf": [
-          {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string",
-                "minLength": 1
-              }
-            ],
-            "description": "",
-            "default": null
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "other_root": {
-        "anyOf": [
-          {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string",
-                "minLength": 1
-              }
-            ],
-            "description": "",
-            "default": null
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
-      "label_semantics": {
-        "type": "string",
-        "description": "",
-        "default": "unlabeled",
-        "enum": [
-          "unlabeled",
-          "vertex_type"
-        ]
-      }
-    },
     "required": [],
     "additionalProperties": false
   },

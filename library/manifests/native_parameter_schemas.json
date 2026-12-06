@@ -1433,7 +1433,16 @@
       "properties": {
         "architecture": {
           "enum": [
-            "sgc"
+            "sgc",
+            "gcn",
+            "graphsage",
+            "gat",
+            "sgconv",
+            "dgl_gcn",
+            "dgl_graphsage",
+            "dgl_gat",
+            "harmonic_function",
+            "local_global_consistency"
           ]
         },
         "direction": {
@@ -1444,6 +1453,10 @@
           ]
         },
         "epochs": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "hidden_channels": {
           "minimum": 1,
           "type": "integer"
         },

@@ -61,6 +61,13 @@ def _load_unlocked():
             anomalies,
             bipartite,
             centrality,
+            nx_cugraph_extension,
+            pyg_learning,
+            dgl_learning,
+            sklearn_spectral,
+
+            scipy_extension,
+            cupy_spectral,
             construction,
             density,
             entity_resolution,

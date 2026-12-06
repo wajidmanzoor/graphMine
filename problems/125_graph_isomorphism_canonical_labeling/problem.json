@@ -1,23 +1,24 @@
 {
   "schema_version": "1.0.0",
   "topic_id": "graph_isomorphism_canonical_labeling",
-  "name": "Tree isomorphism",
+  "name": "Graph isomorphism and canonical labeling",
   "category": "similarity",
-  "problem_statement": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+  "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph",
     "requirements": {
-      "direction": "undirected",
+      "direction": "mode_dependent",
       "weights": "ignored",
       "timestamps": "ignored",
       "vertex_attributes": "as_declared",
       "edge_attributes": "as_declared"
     },
     "normalization": [
-      "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+      "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+      "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+      "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
     ]
   },
   "problem_inputs": [
@@ -71,25 +72,42 @@
   "optional_outputs": [
     {
       "name": "isomorphic",
-      "type": "scalar",
-      "description": "Typed scalar port for the selected mode."
+      "type": "boolean",
+      "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
     },
     {
       "name": "mapping",
       "type": "cross_graph_mapping",
-      "description": "Typed cross graph mapping port for the selected mode."
+      "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+    },
+    {
+      "name": "canonical_graph",
+      "type": "graph",
+      "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+    },
+    {
+      "name": "canonical_mapping",
+      "type": "cross_graph_mapping",
+      "description": "Original typed source IDs to canonical integer targets."
+    },
+    {
+      "name": "canonical_id",
+      "type": "string",
+      "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
     }
   ],
   "solution_semantics": {
-    "objective": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+    "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
     "exactness": "exact",
-    "normalization": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+    "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+    "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
   },
   "validation_rules": [
-    "Reject unsupported direction and parameter modes.",
-    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-    "Report approximation status and pinned upstream source provenance."
+    "Validate canonical relabeling against original normalized adjacency and labels.",
+    "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+    "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+    "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
   ],
   "edge_cases": [
     "Undefined mathematical quantities follow the null or error policy stated above.",

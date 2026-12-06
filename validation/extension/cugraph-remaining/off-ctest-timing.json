@@ -1,0 +1,16 @@
+{
+  "check": "off-ctest",
+  "started_utc": "2026-12-06T01:50:02.766996+00:00",
+  "wall_seconds": 7.647,
+  "exit_code": 0,
+  "command": [
+    "ctest",
+    "--test-dir",
+    "/tmp/graphmine-ext3-cugraph-remaining-off",
+    "--output-on-failure",
+    "-j",
+    "2"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-off-ctest.log",
+  "reused": false
+}

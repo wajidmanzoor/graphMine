@@ -1,0 +1,74 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 29,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "independent",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2286,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "coloring",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2200,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "subgraphs",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 13762,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "walks",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 1788,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "sampling",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 2304,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "probability",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 7,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "boundaries",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 16,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  },
+  {
+    "suite": "large",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 11,
+    "failed": 0,
+    "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e"
+  }
+]

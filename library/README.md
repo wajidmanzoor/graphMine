@@ -313,3 +313,72 @@ graphs and positive integral weights; counts and per-kind weight totals must
 fit `2^29-1`. Both exact balance bounds and all nonempty parts are checked
 after the unchanged solver returns. A solver failure does not certify
 infeasibility. The worker inherits the job deadline and hides CUDA devices.
+
+### Optional FAISS CPU HNSW
+
+Initialize `library/third_party/faiss/upstream`, install a C++20 compiler and
+native BLAS/LAPACK libraries, then configure `-DGRAPHMINE_WITH_FAISS=ON`.
+The unchanged generic CPU static library is cached with source, compiler,
+build-option and numeric-library identities. The public installed API remains
+C/C++17; only the isolated dependency worker needs C++20.
+
+Use `backend=faiss`, `device=cpu`, and `search_mode=approximate` for `knn-graph`.
+The exact default remains `cpp`. HNSW uses float32 candidate search with M=32,
+efConstruction=80 and efSearch=max(32,k+1); it widens the search only when too few
+distinct non-self candidates return. Distances are recomputed from original
+features; squared Euclidean, Euclidean, cosine and all three symmetrizations
+are supported. Cosine rejects zero vectors. Input order breaks ties only among
+retrieved candidates. This profile implements CPU HNSW; GPU IVF/CAGRA coverage
+remains outstanding. CUDA is hidden from the deadline-controlled worker.
+## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
+
+`GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
+native worker. It defaults OFF. Source and dependency pins/notices are in
+`library/third_party/mt-kahypar/PROVENANCE.json`. The source includes MIT
+Mt-KaHyPar/shared-resources/WHFC, BSD-3-Clause CLI11 and Apache-2.0 oneTBB.
+Initialize all five submodules before enabling the option. Verified packages
+are reused through `GRAPHMINE_NATIVE_DEPENDENCY_CACHE`; dependency fetches in
+the upstream recipe are redirected to the pinned local repositories.
+
+The `mt-kahypar` backend requires `solution_quality=approximate`, supports
+cut-net and connectivity-minus-one without graph projection, and restores typed
+IDs. Positive integral weights and conservative signed-32-bit arithmetic
+bounds are required. Output coverage, nonempty parts, exact upper balance and
+the incidence objective are independently checked. Failures never certify
+infeasibility or optimality. Existing exact default behavior remains intact.
+Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
+
+## Optional KaHyPar hypergraph partitioning (CSV 167)
+
+The user approved S3 inclusion. `GRAPHMINE_WITH_KAHYPAR=ON` builds unchanged
+GPL-3.0-or-later KaHyPar in an isolated native worker; it defaults OFF. Source,
+nested dependency pins and license hashes are recorded in
+`library/third_party/kahypar/PROVENANCE.json`. Initialize the KaHyPar, WHFC,
+shared-resources, googletest and Boost.ProgramOptions submodules. The pinned
+Boost 1.83 ProgramOptions source uses system Boost 1.83 foundation headers;
+their actual compiled hashes are retained and verified before cache reuse.
+`GRAPHMINE_NATIVE_DEPENDENCY_CACHE` reuses the verified native package.
+
+The backend requires `solution_quality=approximate`, uses the original cut/km1
+kKaHyPar_sea20 presets and seed zero, and preserves original incidence and IDs.
+Positive integer weights and conservative signed integer bounds apply. Coverage,
+nonempty parts, exact balance and objective are independently verified. Failures
+do not certify infeasibility. Installed packages retain upstream and dependency
+notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.
+
+## Optional Infomap community detection (CSV 141)
+
+S3-approved `GRAPHMINE_WITH_INFOMAP=ON` builds unchanged pinned GPL-3.0-or-later
+Infomap in a native worker; default OFF. Its source pin and bundled MIT notices
+are in `library/third_party/infomap/PROVENANCE.json`. The verified static package
+cache avoids recompiling unchanged source. Build-time Python is not used during
+execution; installed C/C++17 consumers call the same native worker.
+
+Select `method=infomap`, `solution_quality=heuristic`, `quality_function=modularity`,
+`resolution=1` and an explicit positive uint32 `seed`. Upstream two-level
+undirected flow and one trial minimize map-equation codelength. The existing
+quality score remains diagnostic modularity; `codelength_bits` reports the actual
+Infomap objective. Both values are independently checked on the normalized
+original graph. Positive normalized weights, at least one vertex and finite
+float64 degree totals are required. Isolates retain typed IDs. No global optimum
+is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.
