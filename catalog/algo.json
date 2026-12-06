@@ -939,6 +939,30 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "mt-kahypar": {
+      "title": "Partition hyperedges directly with bounded vertex weights — mt-kahypar",
+      "description": "Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.",
+      "backend_id": "mt-kahypar",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Mt-KaHyPar",
+      "quality": "approximate",
+      "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+      "source": "https://github.com/kahypar/mt-kahypar",
+      "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "solution_quality": "approximate explicitly required",
+        "weights": "positive integral vertex/hyperedge weights",
+        "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+        "preset": "DETERMINISTIC; one thread; seed=0",
+        "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+        "failure": "no optimality or infeasibility certificate",
+        "license_file": "library/third_party/mt-kahypar/upstream/LICENSE"
+      }
+    },
     "scipy": {
       "title": "Partition hyperedges directly with bounded vertex weights — scipy",
       "description": "Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.",
