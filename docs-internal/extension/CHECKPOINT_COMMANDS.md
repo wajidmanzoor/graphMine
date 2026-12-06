@@ -1,5 +1,13 @@
 # Combined native extension checkpoint
 
+The frozen combined run passed on 2026-12-06: 126 CPU and 27 GPU profiles,
+817 CPU fixtures per build, 255 GPU fixtures per device, 42 independent oracle
+suites (129,076 requests) per build, and 100 installed C/C++ calls. All 27 GPU
+profiles have evidence from both required GPU UUIDs. The source-bound audits
+report no missing profiles or verification issues. See
+`validation/extension/checkpoint/final/summary.json`, `all-audit.json`,
+`off-audit.json`, and `artifact-sha256.json` for the complete recorded result.
+
 Run only after merging the final NetworkX and learning contracts into the checkpoint
 worktree. Development preflight reports do not establish final-source acceptance.
 The prepared worktree is `graphMine-ext6-native-checkpoint`; its all-enabled build
@@ -77,7 +85,8 @@ root CUDA-off build, retaining logs. The prepared builds have 53 and59 enabled
 CTest checks, respectively, with17 explicitly disabled legacy GPU checks in the
 CUDA-off root build.
 
-Install the all-enabled build to `/tmp/graphmine-ext6-native-install`. Call
+Install the all-enabled build to `/tmp/graphmine-ext6-native-install` and the
+CUDA-off root build to `/tmp/graphmine-ext6-native-off-install`. Call
 `tools.validate_networkit_install.validate(prefix, output_directory, dependency)`
 for each of `networkit`, `lagraph`, `metis`, `mt-kahypar`, `kahypar`, `kamis`,
 `infomap`, `gbolt`, `nauty`, `faiss`, `cugraph-gthinker`, `cuvs`. The preflight
@@ -85,6 +94,15 @@ passed40 C/C++ calls across these12 workers. Set GPU0 visibility for the parent
 runner; CPU cases hide CUDA themselves. `strace` requires the approved tool
 context. CPU isolation checks the selected worker linkage, allowing the shared
 runtime to expose GPU profiles too.
+
+The final NetworKit expansion raises the isolated-worker checks to 54 calls.
+Also call `tools.validate_cugraph_remaining_install.validate` on the all-enabled
+prefix for 22 public-cuGraph calls, including eigenvector, Katz, HITS, and sampled
+betweenness. Call `tools.validate_lemon_install.validate` on the CUDA-off prefix
+with dependency `lemon` and `boost_graph` for 14 and 10 calls, respectively. These
+direct CPU integrations verify CUDA-free linkage in the installed root build.
+The complete installed checkpoint therefore covers 100 calls across 15
+dependency groups and 12 isolated worker executables.
 
 Build the final application evidence with
 `tools/build_native_execution_evidence.py`: first pass the all-enabled build,
