@@ -1,15 +1,15 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "ad5f841edffb4efd59926b4b289ec523096e37d2a221990486292d5542b0935a",
+  "native_implementation_sha256": "9efa087daaee8818dc523949734eefa97ce5baa70d9990e09e89a07577790bf8",
   "source_sha256": {
-    "catalog/algo.json": "55d1d35ed68f9aadeeb223377dda1fbd3d94fac2901c2d8e17e9d755996629bc",
-    "catalog/artifact_sources.json": "0d5dca8f26e2d6b71dd42a0d7b6dae5b840e6914848266b2c4825243a81c997d",
+    "catalog/algo.json": "48d48fd202c7d7a5d02a57a2032da8dd1789da866175ffd46213af8e43a39573",
+    "catalog/artifact_sources.json": "892cec5b2f285877acbf15ff8e19be196ff22a87d61fe09fd1723c4c80ad7da5",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "d98e389ecdde96e0476fa641e983775a118918815dc6b54575d2f8cb7e83fade",
-    "catalog/problems.json": "d600e172b37c4764a518e5d26009f1bdb8cdda4875fb42711ffbfc03a87374bc",
+    "catalog/problem_reading_guide.json": "4a18ff44ae186c85fe28d4db1e33be8ca45d2da02014a2ea16f9eab9b94e4679",
+    "catalog/problems.json": "acfdaa83de317c93a388c146375a2ef53d57a5e35401a88047666b33324cdc40",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "9b5194797eb65db86ae4342f6f19d0ccab8681dc4d5b25f72977faa329422aa3",
+    "catalog/topics.json": "2667339c1b4e4d4ffeef6d77566c572270f8518a7cecb098799fc1cc1538d33a",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -46,7 +46,7 @@
     "problems/122_graph_summarization/problem.json": "43db4e00fdc416df262f31a5043408f8d5362c74f83ef0c9e37df7fa1eacbceb",
     "problems/123_resistance_distance/problem.json": "188b17beabbf10c6ef300126d22d2139b834828670879a14d6ec0400cb906377",
     "problems/124_spectral_embedding/problem.json": "2159ae970ee63958502036e3680726eb656685a7ab35e0653a7bf11fb960063e",
-    "problems/125_graph_isomorphism_canonical_labeling/problem.json": "19b43c67268aa48702e64bf9b803c0ae11c44532f3d3fde9c6a1862d3fa0f77f",
+    "problems/125_graph_isomorphism_canonical_labeling/problem.json": "3b7729ef963259fe19ee20b31891ee4c20be900cb7e7255dc5e637c201361a55",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
@@ -141,7 +141,7 @@
     "formal_problems": 125,
     "utility_problems": 1,
     "operations": 141,
-    "research_algorithms": 353
+    "research_algorithms": 354
   },
   "families": [
     {
@@ -18221,31 +18221,32 @@
     },
     {
       "id": "graph_isomorphism_canonical_labeling",
-      "title": "Tree isomorphism",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs.",
       "contract": "problems/125_graph_isomorphism_canonical_labeling/problem.json",
-      "name": "Tree isomorphism",
+      "name": "Compare graphs and compute canonical labels",
       "family": "similarity",
       "spec": {
         "schema_version": "1.0.0",
         "topic_id": "graph_isomorphism_canonical_labeling",
-        "name": "Tree isomorphism",
+        "name": "Graph isomorphism and canonical labeling",
         "category": "similarity",
-        "problem_statement": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+        "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "mode_dependent",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+            "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+            "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+            "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
           ]
         },
         "problem_inputs": [
@@ -18299,25 +18300,42 @@
         "optional_outputs": [
           {
             "name": "isomorphic",
-            "type": "scalar",
-            "description": "Typed scalar port for the selected mode."
+            "type": "boolean",
+            "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
           },
           {
             "name": "mapping",
             "type": "cross_graph_mapping",
-            "description": "Typed cross graph mapping port for the selected mode."
+            "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+          },
+          {
+            "name": "canonical_graph",
+            "type": "graph",
+            "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+          },
+          {
+            "name": "canonical_mapping",
+            "type": "cross_graph_mapping",
+            "description": "Original typed source IDs to canonical integer targets."
+          },
+          {
+            "name": "canonical_id",
+            "type": "string",
+            "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
           }
         ],
         "solution_semantics": {
-          "objective": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+          "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
           "exactness": "exact",
-          "normalization": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+          "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+          "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
         },
         "validation_rules": [
-          "Reject unsupported direction and parameter modes.",
-          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-          "Report approximation status and pinned upstream source provenance."
+          "Validate canonical relabeling against original normalized adjacency and labels.",
+          "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+          "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+          "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
         ],
         "edge_cases": [
           "Undefined mathematical quantities follow the null or error policy stated above.",
@@ -18347,6 +18365,16 @@
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1016/j.jsc.2013.09.003",
           "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "nauty_2_9_3",
+          "title": "Nauty dense canonical labeling",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
           "collection_metadata": null,
           "note": null
         }
@@ -23745,60 +23773,51 @@
       "id": "graph-isomorphism-canonical-labeling",
       "problem_id": "graph_isomorphism_canonical_labeling",
       "family": "similarity",
-      "title": "Tree isomorphism",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "tree",
           "choices": [
             "tree",
             "rooted_tree",
             "canonical_labeling",
             "isomorphism"
-          ],
-          "nullable": false
+          ]
         },
         "other_graph": {
           "kind": "object",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "root": {
           "kind": "vertex_id",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "other_root": {
           "kind": "vertex_id",
           "required": false,
-          "description": "",
-          "default": null,
-          "nullable": true
+          "nullable": true,
+          "default": null
         },
         "label_semantics": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "unlabeled",
           "choices": [
             "unlabeled",
             "vertex_type"
-          ],
-          "nullable": false
+          ]
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "isomorphic": {
           "type": "scalar",
@@ -23807,9 +23826,41 @@
         "mapping": {
           "type": "cross_graph_mapping",
           "availability": "runtime_checked"
+        },
+        "canonical_graph": {
+          "type": "graph",
+          "availability": "runtime_checked"
+        },
+        "canonical_mapping": {
+          "type": "cross_graph_mapping",
+          "availability": "runtime_checked"
         }
       },
       "backends": [
+        {
+          "id": "nauty",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C",
+          "library": "nauty & Traces",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://pallini.di.uniroma1.it",
+          "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+            "labels": "unlabeled or exact vertex type colors",
+            "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+            "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+            "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+            "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+            "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
+            "license_file": "library/third_party/nauty/COPYRIGHT"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -23826,10 +23877,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "graph-learning",

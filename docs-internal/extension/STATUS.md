@@ -641,6 +641,20 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 Evidence: `validation/extension/networkx/focused.xml`, its source-bound metadata and `networkx_checks.json`. The pinned source is verified at runtime and the core package still imports without optional libraries. Approximation labels and unsupported literature variants are recorded per row. Several CSV algorithm attributions were corrected without altering upstream code.
 
 
+## High nauty focused acceptance
+
+CSV 246 uses unchanged nauty 2.9.3 `densenauty` in an isolated native CPU worker.
+It shares the new isomorphism problem and tree default with the NetworkX batch;
+explicit general-isomorphism and canonical-labeling modes preserve direction,
+optional vertex types, typed mappings and canonical graph workflow chaining.
+The official archive and Apache-2.0 notices are retained with an immutable hash.
+
+38 focused cases (including all directed and undirected three-vertex graphs),
+308 native completion tests, 42 oracle suites, 53 enabled and 59 CUDA-off CTests,
+two installed C/C++ comparisons, four traced worker launches, and 75 focused Python
+checks passed. [The batch report](high_nauty_checks.json) records limits and hashes.
+CSV 246 remains fixtures-passed pending the shared broad Python/agent checkpoint.
+
 ## Remaining cuGraph acceptance
 
 At this branch's base, 14 candidates are done and 12 candidates have focused

@@ -92,6 +92,9 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
+    if dependency == "nauty":
+        cases = [("graph-isomorphism-canonical-labeling", {"mode": "isomorphism", "other_graph": graph})]
+        pin = "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
     if dependency == "gbolt":
         cases = [("frequent-subgraphs", {"minimum_support_fraction": 1, "maximum_edges": 1, "connected_only": True, "include_supporting_graph_ids": True})]
         pin = "83774d171c99fc22756d790c39d0158ec613e786"
@@ -113,7 +116,7 @@ int main(void) {
         pin = "6f0dc9547eddc810169c7b13423babbabc5ab31a"
         cases = [("community-detection", {"method":"infomap","seed":1})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency in {"cugraph-gthinker", "cuvs"} else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -146,7 +149,11 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "frequent-subgraphs":
+            if problem == "graph-isomorphism-canonical-labeling":
+                assert row["result"]["isomorphic"] and len(row["result"]["mapping"]) == 3
+                assert {r["source"] for r in row["result"]["mapping"]} == set(ids)
+                assert {r["target"] for r in row["result"]["mapping"]} == set(ids)
+            elif problem == "frequent-subgraphs":
                 assert row["result"]["frequent_pattern_count"] == 1
                 assert row["result"]["patterns"][0]["supporting_graph_ids"] == ["installed-networkit"]
             elif problem == "knn-graph":
@@ -189,7 +196,7 @@ int main(void) {
                 values = {r["vertex"]: r["score"] for r in row["ports"]["scores"]["value"]}
                 assert set(values) == set(ids) and all(abs(v - expected) < 1e-10 for v in values.values())
         trace_text = trace.read_text()
-        assert trace_text.count("libexec/graphmine/graphmine-worker-" + dependency) == len(requests)
+        assert trace_text.count("libexec/graphmine/graphmine-worker-" + dependency) == len(requests) * (2 if dependency == "nauty" else 1)
         assert "python" not in trace_text
         result_file = output / f"{language}-results.json"
         result_file.write_text(json.dumps(rows, indent=2) + "\n")
@@ -202,6 +209,8 @@ int main(void) {
         notices = ["cugraph-gthinker/LICENSE"]
     if dependency == "metis":
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
+    if dependency == "nauty":
+        notices = ["nauty/COPYRIGHT", "nauty/LICENSE-2.0.txt"]
     if dependency == "gbolt":
         notices = ["gbolt/LICENSE", "gbolt/extern/cxxopts/LICENSE"]
     if dependency == "cuvs":
@@ -232,6 +241,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

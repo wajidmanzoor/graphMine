@@ -603,14 +603,15 @@ def test_native_condensation_gradient_objective_and_utility(native):
         )
 
 
-def test_native_all_formal_contracts_have_profiles(native):
+def test_all_formal_contracts_have_application_profiles(native):
     catalog = native.catalog()
     formal = [p for p in catalog["topics"] if p["id"] != "graph_record_queries"]
     import json
     expected = {json.loads(path.read_text())["topic_id"]
-                for path in (test_native_extended.ROOT / "problems").glob("[0-9][0-9]_*/problem.json")}
+                for path in (test_native_extended.ROOT / "problems").glob("[0-9]*_*/problem.json")}
     assert {p["id"] for p in formal} == expected
     assert all(topic["problems"] for topic in formal)
+    from graphmine import list_algorithms
     assert {p["id"] for p in formal} <= {
-        op["topic_id"] for op in catalog["problems"]
+        op["topic_id"] for op in list_algorithms()
     }

@@ -6502,6 +6502,55 @@
       }
     }
   },
+  "graph-isomorphism-canonical-labeling": {
+    "nauty": {
+      "title": "Compare graphs and compute canonical labels — nauty",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "backend_id": "nauty",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C",
+      "library": "nauty & Traces",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://pallini.di.uniroma1.it",
+      "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+        "labels": "unlabeled or exact vertex type colors",
+        "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+        "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+        "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+        "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+        "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
+        "license_file": "library/third_party/nauty/COPYRIGHT"
+      }
+    },
+    "networkx": {
+      "title": "Compare graphs and compute canonical labels — networkx",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
   "dynamic-triangle-counting": {
     "cpp": {
       "title": "Update triangle counts after an edge batch — cpp",
@@ -7591,29 +7640,6 @@
     "networkx": {
       "title": "Minimum edge cover — networkx",
       "description": "Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "graph-isomorphism-canonical-labeling": {
-    "networkx": {
-      "title": "Tree isomorphism — networkx",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",

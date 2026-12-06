@@ -629,8 +629,8 @@
     },
     {
       "id": "graph_isomorphism_canonical_labeling",
-      "title": "Tree isomorphism",
-      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed."
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs."
     }
   ]
 }

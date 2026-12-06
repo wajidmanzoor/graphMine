@@ -11,7 +11,7 @@
   },
   "single_source_shortest_paths": {
     "formula": "d(s,v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)",
-    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman–Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
+    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman\u2013Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
     "question": "What is the lowest-cost route from this location?"
   },
   "many_source_shortest_paths": {
@@ -367,7 +367,7 @@
   "local_clustering_coefficient": {
     "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
     "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
-    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
+    "question": "How often are a vertex\u2019s neighbors connected, and how clustered is the whole graph?"
   },
   "maximal_k_plex_counting": {
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
@@ -625,8 +625,8 @@
     "question": "Compute laplacian spectral embedding."
   },
   "graph_isomorphism_canonical_labeling": {
-    "formula": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-    "question": "Compute tree isomorphism."
+    "formula": "G and H are isomorphic when a bijection f:V(G)\u2192V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.",
+    "notation": "G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.",
+    "question": "Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?"
   }
 }

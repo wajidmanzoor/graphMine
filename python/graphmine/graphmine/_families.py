@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "7200f34db2c0c31daf0d561749d81e0d05c3a00ba764fc17d382688819cb3181"
+SOURCE_SHA256 = "bde285c7578c1ad7d2678a720a58ceaa99e5767c270f06b06de3e3adf103a3a1"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -891,15 +891,19 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'Weighted conservation is the minimum of paired '
                                                      'normalized edge weights.',
                                       'topic': 'network_alignment'},
-                'graph-isomorphism-canonical-labeling': {'title': 'Tree isomorphism',
-                                                         'description': 'Exact AHU rooted or unrooted '
-                                                                        'isomorphism between two nonempty '
-                                                                        'simple undirected trees. Drop '
-                                                                        'loops, collapse parallel edges, and '
-                                                                        'ignore weights and labels. Return a '
-                                                                        'typed source-to-target mapping when '
-                                                                        'isomorphic. General graph canonical '
-                                                                        'labeling is not claimed.',
+                'graph-isomorphism-canonical-labeling': {'title': 'Compare graphs and compute canonical '
+                                                                  'labels',
+                                                         'description': 'Exact tree or rooted-tree '
+                                                                        'comparison and explicit general '
+                                                                        'isomorphism or canonical_labeling '
+                                                                        'through pinned nauty. Default tree '
+                                                                        'mode requires nonempty undirected '
+                                                                        'trees. Drop loops, collapse '
+                                                                        'parallel edges, ignore weights and '
+                                                                        'edge labels; optionally preserve '
+                                                                        'vertex type labels. Canonical IDs '
+                                                                        'use a backend/version namespace; '
+                                                                        'mappings retain typed IDs.',
                                                          'topic': 'graph_isomorphism_canonical_labeling'}},
  'motifs': {'triangle-counting': {'title': 'Count or list triangles',
                                   'description': 'Count three-vertex cliques of an undirected graph. Discard '
@@ -2056,10 +2060,12 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                        'centered and rescaled by NetworkX to the requested scale. Repeated '
                                        'eigenvalues permit nonunique rotations/signs; dimensions must be '
                                        'smaller than vertex count.'},
- 'graph_isomorphism_canonical_labeling': {'title': 'Tree isomorphism',
-                                          'description': 'Exact AHU rooted or unrooted isomorphism between '
-                                                         'two nonempty simple undirected trees. Drop loops, '
-                                                         'collapse parallel edges, and ignore weights and '
-                                                         'labels. Return a typed source-to-target mapping '
-                                                         'when isomorphic. General graph canonical labeling '
-                                                         'is not claimed.'}}
+ 'graph_isomorphism_canonical_labeling': {'title': 'Compare graphs and compute canonical labels',
+                                          'description': 'Exact tree or rooted-tree comparison and explicit '
+                                                         'general isomorphism or canonical_labeling through '
+                                                         'pinned nauty. Default tree mode preserves '
+                                                         'AHU-compatible behavior. Drop loops, collapse '
+                                                         'parallel edges, ignore weights and edge labels; '
+                                                         'optionally preserve vertex type labels. Canonical '
+                                                         'IDs use a backend/version namespace; mappings '
+                                                         'preserve original typed IDs.'}}

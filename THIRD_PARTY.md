@@ -207,6 +207,22 @@ defaults OFF. No upstream patch or algorithm rewrite is applied.
 
 NetworkX is installed from unchanged public commit `b09a78d3536eb08b0874abe621c22eb7771a5c7c` (3.7.1rc0.dev0), under the [BSD-3-Clause license](python/graphmine/graphmine/upstream/networkx/LICENSE.txt). The [provenance lock](python/graphmine/graphmine/upstream/networkx/PROVENANCE.json) records the source archive SHA-256 and every shipped non-test Python source hash. The `reference` extra pins that archive; execution refuses a different source tree before recording the commit. No upstream patch is applied. SymPy supplies unchanged symbolic arithmetic for NetworkX graph polynomials. The Python runtime also uses its existing NumPy/SciPy dependencies.
 
+### nauty 2.9.3 (CSV 246)
+
+Optional isolated native CPU worker calls unchanged `densenauty` from the
+official https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz archive, SHA-256
+`9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b`.
+The full official archive is retained with its Apache-2.0 COPYRIGHT and license.
+`GRAPHMINE_WITH_NAUTY` builds upstream configure/make without algorithm edits;
+compiler configuration, generated header and installed artifacts are recorded
+in the verified reusable cache.
+
+The shared graph-isomorphism-canonical-labeling contract keeps `mode=tree`
+and adds explicit canonical_labeling and isomorphism modes. General modes
+preserve direction and optional vertex type colors; loops are dropped, parallel
+edges collapse, and weights/edge labels are ignored. Canonical forms use the
+`nauty-2.9.3-dense-v1` namespace. Each dense matrix is limited to 128 MiB, with
+two matrices plus upstream workspace. Outer deadlines cancel the worker group.
 ### gBolt (CSV 283)
 
 Optional native CPU backend uses unchanged gSpan executable at
