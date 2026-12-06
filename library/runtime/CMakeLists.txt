@@ -370,7 +370,7 @@ else()
   target_sources(graphmine_runtime PRIVATE thirdparty/lagraph_stub.cpp)
 endif()
 if(GRAPHMINE_WITH_BOOST_GRAPH)
-  target_sources(graphmine_runtime PRIVATE thirdparty/boost_graph.cpp)
+  target_sources(graphmine_runtime PRIVATE thirdparty/boost_graph.cpp thirdparty/boost_extension.cpp)
   # This pinned Graph implementation must precede the existing Boost foundation.
   target_include_directories(graphmine_runtime BEFORE PRIVATE "${_graphmine_boost_graph_root}/include")
 else()

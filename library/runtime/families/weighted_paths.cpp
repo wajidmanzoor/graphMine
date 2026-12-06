@@ -164,6 +164,7 @@ json::object numeric_diagnostics(bool exact) {
 
 json::object shortest_paths(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
+  if (backend == "boost-bidirectional-dijkstra-point") return boost_extension("single-source-shortest-paths",graph,args,backend,work);
   if (backend == "lemon") return lemon_shortest_paths(graph, args, work);
   if (backend == "boost-bellman-ford-negative") return boost_bellman_ford(graph, args, work);
   fields(args, {"source", "cutoff", "return_predecessors", "weight_policy"}, {"source"});
@@ -206,6 +207,7 @@ json::object shortest_paths(const Graph& graph, const json::object& args,
 
 json::object many_shortest_paths(const Graph& graph, const json::object& args,
                                  const std::string& backend, int device, Work& work) {
+  if (backend == "boost-johnson-s-all" || backend == "boost-floyd-warshall") return boost_extension("many-source-shortest-paths",graph,args,backend,work);
   fields(args, {"origins", "destinations", "weight_mode", "weight_policy"});
   require(!args.contains("weight_policy") || string(args.at("weight_policy"), "weight_policy") == "nonnegative", "This native backend requires weight_policy=nonnegative");
   const auto mode =

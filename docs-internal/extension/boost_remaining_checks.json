@@ -1,0 +1,47 @@
+{
+  "library": "Boost Graph Library",
+  "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+  "candidate_count": 15,
+  "csv_ids": [
+    7,
+    22,
+    29,
+    32,
+    36,
+    42,
+    57,
+    80,
+    94,
+    97,
+    289,
+    296,
+    336,
+    349,
+    423
+  ],
+  "status": "focused-fixtures-passed; shared-completion-gate-pending",
+  "new_problem_count": 1,
+  "new_formal_contract": "problems/126_graph_reordering/problem.json",
+  "focused_report": "validation/extension/boost/focused.xml",
+  "focused_metadata": "validation/extension/boost/focused.xml.native.metadata.json",
+  "focused_test_count": 79,
+  "quality_counts": {
+    "exact": 13,
+    "approximate": 2
+  },
+  "remaining_gates": [
+    "shared final-head native regressions",
+    "installed-consumer checks",
+    "current final-head CI",
+    "final shared catalog/evidence refresh"
+  ],
+  "notes": [
+    "No upstream solver code changed. Native C++17 adapters call pinned header-only APIs.",
+    "Johnson, Floyd-Warshall, A* and negative-cycle profiles require bounded integer lengths. Flow retains existing exact conservation/residual/cut verification and supports split vertex capacities with bounded integer capacities.",
+    "CSV attributions narrowed: Hawick-James cycles, A* zero heuristic (not bidirectional), Bellman-Ford detection (not min-mean cycle), Stoer-Wagner only, Edmonds-Karp only, checked Edmonds cardinality matching (not Hopcroft-Karp), RCM only (no Gorder/Rabbit).",
+    "Kamada-Kawai and RCM are approximate. No drawing convergence, minimum bandwidth or guaranteed bandwidth improvement claim.",
+    "New RCM contract has three routing examples and independent permutation/bandwidth invariants."
+  ],
+  "new_profile_test_count": 28,
+  "existing_boost_regression_test_count": 51
+}

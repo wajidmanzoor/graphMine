@@ -1365,7 +1365,37 @@ const std::vector<Problem>& definitions() {
                           "vertex. Undirected simple projection. MBE-GPU count is checked against "
                           "bounded native enumeration; no size filtering.", {},
                           {{"count", port("scalar")}}, {}), maximal_biclique_count});
+    result.push_back({card("dominator-tree","dominator_tree","Dominator tree","Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": true, "description": "", "nullable": false}})json").as_object(),json::parse(R"json({"dominators": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("dominator-tree",g,a,b,w);}});
+    result.push_back({card("negative-cycles-min-mean-cycle","negative_cycles_min_mean_cycle","Negative-cycle detection","Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": false, "description": "", "default": null, "nullable": true}})json").as_object(),json::parse(R"json({"detected": {"type": "scalar", "availability": "runtime_checked"}, "cycle": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("negative-cycles-min-mean-cycle",g,a,b,w);}});
+    result.push_back({card("transitive-reduction-condensation","transitive_reduction_condensation","Transitive reduction and condensation","Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "reduction", "choices": ["reduction", "condensation"], "nullable": false}})json").as_object(),json::parse(R"json({"graph": {"type": "graph", "availability": "runtime_checked"}, "mapping": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("transitive-reduction-condensation",g,a,b,w);}});
+    result.push_back({card("global-min-cut","global_min_cut","Global minimum cuts","Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "edge", "choices": ["edge", "all_vertex"], "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"value": {"type": "scalar", "availability": "runtime_checked"}, "groups": {"type": "vertex_groups", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("global-min-cut",g,a,b,w);}});
+    result.push_back({card("planarity","planarity","Planarity and planar embedding","Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      json::parse(R"json({"counterexample": {"kind": "boolean", "required": false, "description": "", "default": false, "nullable": false}})json").as_object(),json::parse(R"json({"planar": {"type": "scalar", "availability": "runtime_checked"}, "embedding": {"type": "table", "availability": "runtime_checked"}, "counterexample": {"type": "edge_set", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("planarity",g,a,b,w);}});
+    auto boost_rcm=boost_backend("boost");boost_rcm["quality"]="approximate";
+    result.push_back({card("graph-reordering","graph_reordering","Reorder graph vertices",
+      "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      {{"method",choice("rcm",{"rcm"})}},{{"ordering",port("table")},{"mapping",port("table")},{"bandwidth",port("scalar")}},json::array{boost_rcm},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("graph-reordering",g,a,b,w);}});
     const auto nested_schemas = json::parse(native_parameter_schemas_json).as_object();
+    for (auto& definition : result) {
+      auto& metadata=definition.metadata;
+      const auto id=string(metadata.at("id"),"problem");
+      auto& backends=metadata.at("backends").as_array();
+      if(id=="many-source-shortest-paths") { backends.push_back(boost_backend("boost-johnson-s-all")); backends.push_back(boost_backend("boost-floyd-warshall")); }
+      if(id=="single-source-shortest-paths") backends.push_back(boost_backend("boost-bidirectional-dijkstra-point"));
+      if(id=="force-directed-layout") { auto b=boost_backend("boost");b["quality"]="approximate";backends.push_back(b); }
+      if(id=="subgraph-isomorphism" || id=="bounded-paths-cycles" || id=="bipartite-matching") backends.push_back(boost_backend("boost"));
+      if(id=="max-flow-min-cut") { backends.push_back(boost_backend("boost-dinic-edmonds-karp")); backends.push_back(boost_backend("boost-push-relabel")); }
+    }
     for (auto& definition : result) {
       auto& metadata = definition.metadata;
       const auto id = string(metadata.at("id"), "problem");
@@ -1486,7 +1516,7 @@ const std::vector<Problem>& definitions() {
         metadata.at("parameters").as_object().at("k").as_object()["minimum"] = 0;
       if (id == "maximum-independent-set") metadata["quality"] = "backend_dependent";
       if (id == "community-detection") metadata["quality"] = "parameter_dependent";
-      if (id == "seeded-local-community" || id == "force-directed-layout")
+      if (id == "seeded-local-community" || id == "force-directed-layout" || id == "graph-reordering")
         metadata["quality"] = "heuristic";
       if (id == "null-model-significance") metadata["quality"] = "statistical_estimate";
       if (id == "pagerank" || id == "personalized-pagerank" || id == "link-prediction" ||
