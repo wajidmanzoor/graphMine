@@ -239,6 +239,7 @@ _PROFILES = [
     ("graph", "Planarity certificate", ["table", "graph"], "planarity", ["planar", "embedding", "counterexample"]),
     ("graph", "Causal query evidence", ["table", "graph"], "causal-dag-queries", ["separated", "triples", "graph"]),
     ("positions", "Spectral coordinates", ["coordinates", "table"], "spectral-embedding", ["positions"]),
+    ("ordered", "Graph vertex reordering", ["ordered_list", "mapping_table", "table"], "graph-reordering", ["ordering", "mapping", "bandwidth"]),
 ]
 PROFILES = {
     problem: {
