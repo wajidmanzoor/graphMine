@@ -147,6 +147,8 @@ std::string backend_support_reason(const std::string& problem, const std::string
       args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
     return "Negative-weight shortest paths require a Bellman-Ford backend";
   if (backend == "lemon" || backend == "boost" || backend.rfind("boost-", 0) == 0) return {};
+  if (backend == "networkit-louvain-leiden-networkit") return {};
+  if (backend == "networkit" && (problem=="k-core" || problem=="edge-betweenness-centrality" || problem=="group-centrality" || problem=="degree-assortativity-distribution" || problem=="community-quality-metrics")) return {};
   if (problem == "community-detection") {
     const bool labels = args.contains("method") && args.at("method") == "label_propagation";
     if (!labels && args.contains("label_propagation_iterations"))
@@ -199,6 +201,7 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
     }
   }
+  if (backend == "networkit-brandes-betweenness") return {};
   if (backend == "fastqc") {
     if (graph.directed()) return "FastQC requires undirected input";
     if (args.contains("maximal_only") && !args.at("maximal_only").as_bool())

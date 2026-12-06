@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 119,
-  "validated_backend_count": 210,
+  "validated_backend_count": 217,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -43,7 +43,7 @@
         },
         {
           "id": "networkx",
-          "display_name": "NetworkX / find_cliques (Bron–Kerbosch)",
+          "display_name": "NetworkX / find_cliques (Bron\u2013Kerbosch)",
           "topic": "maximal_clique_enumeration",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -434,6 +434,47 @@
           "extension_csv_ids": [
             115
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit k-core",
+          "topic": "k_core_decomposition",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted undirected core mode only",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            }
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            116
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -934,7 +975,7 @@
         },
         {
           "id": "networkx-greedy-modularity-clauset",
-          "display_name": "NetworkX / Greedy modularity (Clauset–Newman–Moore)",
+          "display_name": "NetworkX / Greedy modularity (Clauset\u2013Newman\u2013Moore)",
           "topic": "community_detection",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -1147,7 +1188,7 @@
         },
         {
           "id": "networkx-girvan-newman-edge",
-          "display_name": "NetworkX / Girvan–Newman (edge betweenness)",
+          "display_name": "NetworkX / Girvan\u2013Newman (edge betweenness)",
           "topic": "community_detection",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -1201,6 +1242,57 @@
           "extension_csv_ids": [
             154
           ]
+        },
+        {
+          "id": "networkit-louvain-leiden-networkit",
+          "display_name": "NetworKit community-detection",
+          "topic": "community_detection",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unchanged PLM Louvain only, heuristic modularity objective_optimization, resolution>0; one thread; no Leiden claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            }
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            156
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -1340,6 +1432,47 @@
           "extension_csv_ids": [
             186
           ]
+        },
+        {
+          "id": "networkit-brandes-betweenness",
+          "display_name": "NetworKit betweenness-centrality",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled Brandes; positive weighted distances or hops; normalized or raw",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "sample_size": {
+                "choices": [
+                  null
+                ]
+              }
+            }
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            188
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -1416,7 +1549,7 @@
         },
         {
           "id": "networkx-dinic-edmonds-karp-boykov-kolmogorov",
-          "display_name": "NetworkX / Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+          "display_name": "NetworkX / Dinic / Edmonds\u2013Karp / Boykov\u2013Kolmogorov",
           "topic": "max_flow_min_cut",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -1813,7 +1946,7 @@
         },
         {
           "id": "networkx",
-          "display_name": "NetworkX / pagerank(personalization=…)",
+          "display_name": "NetworkX / pagerank(personalization=\u2026)",
           "topic": "personalized_pagerank_rwr",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -2673,7 +2806,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -2707,7 +2840,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -2740,7 +2873,7 @@
         },
         {
           "id": "networkx-bellman-ford-negative",
-          "display_name": "NetworkX / Bellman–Ford (negative weights)",
+          "display_name": "NetworkX / Bellman\u2013Ford (negative weights)",
           "topic": "single_source_shortest_paths",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -2968,7 +3101,7 @@
         },
         {
           "id": "networkx-kernighan-lin-bisection",
-          "display_name": "NetworkX / Kernighan–Lin bisection",
+          "display_name": "NetworkX / Kernighan\u2013Lin bisection",
           "topic": "balanced_graph_partitioning",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -3193,7 +3326,7 @@
         },
         {
           "id": "networkx",
-          "display_name": "NetworkX / Johnson / Hawick–James elementary cycles",
+          "display_name": "NetworkX / Johnson / Hawick\u2013James elementary cycles",
           "topic": "hop_constrained_cycle_path_enumeration",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -3416,7 +3549,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Lengauer–Tarjan",
+          "display_name": "NetworkX / Lengauer\u2013Tarjan",
           "topic": "dominator_tree",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -3607,7 +3740,7 @@
       "backends": [
         {
           "id": "networkx-floyd-warshall",
-          "display_name": "NetworkX / Floyd–Warshall",
+          "display_name": "NetworkX / Floyd\u2013Warshall",
           "topic": "many_source_shortest_paths",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4121,7 +4254,7 @@
       "backends": [
         {
           "id": "networkx-stoer-wagner-nagamochi",
-          "display_name": "NetworkX / Stoer–Wagner, Nagamochi–Ibaraki",
+          "display_name": "NetworkX / Stoer\u2013Wagner, Nagamochi\u2013Ibaraki",
           "topic": "global_min_cut",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4238,7 +4371,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Gomory–Hu tree",
+          "display_name": "NetworkX / Gomory\u2013Hu tree",
           "topic": "gomory_hu_tree",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4280,7 +4413,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Baswana–Sen k-spanner",
+          "display_name": "NetworkX / Baswana\u2013Sen k-spanner",
           "topic": "graph_spanners",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4322,7 +4455,7 @@
       "backends": [
         {
           "id": "networkx-k-edge-k",
-          "display_name": "NetworkX / k-edge / k-vertex connected components (Moody–White k-components)",
+          "display_name": "NetworkX / k-edge / k-vertex connected components (Moody\u2013White k-components)",
           "topic": "k_edge_vertex_connected_components",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4406,7 +4539,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Edmonds / Chu–Liu",
+          "display_name": "NetworkX / Edmonds / Chu\u2013Liu",
           "topic": "min_spanning_arborescence",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4490,7 +4623,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools)",
+          "display_name": "NetworkX / minimum / maximum_spanning_tree (Kruskal, Prim, Bor\u016fvka; also YiGraph tools)",
           "topic": "spanning_tree_forest",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4623,6 +4756,57 @@
           "extension_csv_ids": [
             163
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit community-quality-metrics",
+          "topic": "community_quality_metrics",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted supplied partition only; modularity at resolution1 and coverage; performance by exact pair-count reduction",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "partition"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              }
+            }
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            162
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -4675,7 +4859,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Goemans–Williamson, local search heuristics",
+          "display_name": "NetworkX / Goemans\u2013Williamson, local search heuristics",
           "topic": "maximum_cut",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4764,7 +4948,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / CD index (Funk–Owen-Smith)",
+          "display_name": "NetworkX / CD index (Funk\u2013Owen-Smith)",
           "topic": "citation_disruption_index",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -4970,6 +5154,41 @@
           "extension_csv_ids": [
             207
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit edge-betweenness-centrality",
+          "topic": "edge_betweenness_centrality",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled edge Brandes; positive lengths; drop loops; min parallel length",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {}
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            206
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -5012,6 +5231,47 @@
           "extension_csv_ids": [
             213
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit group-centrality",
+          "topic": "group_centrality",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Supplied-group closeness only; undirected positive lengths; no greedy selection claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "closeness"
+                ]
+              }
+            }
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            212
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -5293,7 +5553,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / jaccard_coefficient, adamic_adar_index, resource_allocation_index …",
+          "display_name": "NetworkX / jaccard_coefficient, adamic_adar_index, resource_allocation_index \u2026",
           "topic": "link_prediction",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -5342,7 +5602,7 @@
         },
         {
           "id": "networkx-community-aware-scores",
-          "display_name": "NetworkX / Community-aware scores (Soundarajan–Hopcroft, WIC)",
+          "display_name": "NetworkX / Community-aware scores (Soundarajan\u2013Hopcroft, WIC)",
           "topic": "link_prediction",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -5536,7 +5796,7 @@
       "backends": [
         {
           "id": "networkx-assignment-problem-hungarian",
-          "display_name": "NetworkX / Assignment problem (Hungarian / Jonker–Volgenant)",
+          "display_name": "NetworkX / Assignment problem (Hungarian / Jonker\u2013Volgenant)",
           "topic": "bipartite_matching_assignment",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -5588,7 +5848,7 @@
         },
         {
           "id": "networkx-hopcroft-karp-max",
-          "display_name": "NetworkX / Hopcroft–Karp (max cardinality)",
+          "display_name": "NetworkX / Hopcroft\u2013Karp (max cardinality)",
           "topic": "bipartite_matching_assignment",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6003,7 +6263,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / spring_layout (Fruchterman–Reingold)",
+          "display_name": "NetworkX / spring_layout (Fruchterman\u2013Reingold)",
           "topic": "graph_layout_force_directed",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6060,7 +6320,7 @@
         },
         {
           "id": "networkx-kamada-kawai",
-          "display_name": "NetworkX / Kamada–Kawai",
+          "display_name": "NetworkX / Kamada\u2013Kawai",
           "topic": "graph_layout_force_directed",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6162,7 +6422,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / R-MAT, Erdős–Rényi, Barabási–Albert, LFR benchmark",
+          "display_name": "NetworkX / R-MAT, Erd\u0151s\u2013R\u00e9nyi, Barab\u00e1si\u2013Albert, LFR benchmark",
           "topic": "graph_generators",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6641,7 +6901,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Erdős–Gallai, Havel–Hakimi",
+          "display_name": "NetworkX / Erd\u0151s\u2013Gallai, Havel\u2013Hakimi",
           "topic": "degree_sequence_realizability",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6767,7 +7027,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Boyer–Myrvold planarity test and embedding",
+          "display_name": "NetworkX / Boyer\u2013Myrvold planarity test and embedding",
           "topic": "planarity",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -6916,7 +7176,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Bipartite clustering (Latapy, Robins–Alexander), node redundancy, spectral bipartivity, maximal extendability",
+          "display_name": "NetworkX / Bipartite clustering (Latapy, Robins\u2013Alexander), node redundancy, spectral bipartivity, maximal extendability",
           "topic": "bipartite_measures",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -7039,6 +7299,48 @@
           "extension_csv_ids": [
             432
           ]
+        },
+        {
+          "id": "networkit",
+          "display_name": "NetworKit degree-assortativity-distribution",
+          "topic": "degree_assortativity_distribution",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "NetworKit",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Explicit mode=assortativity only; undirected degree correlation; undefined is null",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "assortativity"
+                ]
+              }
+            },
+            "conversion": "Both orientations of each undirected simple edge; upstream numeric Pearson correlation over original degrees"
+          },
+          "validation_reports": [
+            "validation/extension/networkit-remaining/focused.xml",
+            "validation/extension/networkit-remaining/installed/summary.json"
+          ],
+          "extension_csv_ids": [
+            430
+          ],
+          "completion_gate": "focused fixtures and installed C/C++ passed; shared final-head regressions and CI pending"
         }
       ]
     },
@@ -7133,7 +7435,7 @@
       "backends": [
         {
           "id": "networkx",
-          "display_name": "NetworkX / Small-world σ and ω",
+          "display_name": "NetworkX / Small-world \u03c3 and \u03c9",
           "topic": "small_world_coefficients",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,
@@ -7603,7 +7905,7 @@
       "backends": [
         {
           "id": "networkx-ramsey-approximation",
-          "display_name": "NetworkX / Ramsey-based clique / independent set approximation (Boppana–Halldórsson)",
+          "display_name": "NetworkX / Ramsey-based clique / independent set approximation (Boppana\u2013Halld\u00f3rsson)",
           "topic": "maximum_independent_set",
           "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
           "validated": true,

@@ -102,14 +102,20 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   }
   std::vector<std::size_t> selected(n);
   std::iota(selected.begin(), selected.end(), 0);
+  const bool plm = backend == "networkit-louvain-leiden-networkit";
+  if(plm) {
+    require(!args.contains("method") || args.at("method")=="objective_optimization", "NetworKit PLM supports method=objective_optimization only");
+    require(objective=="modularity" && requested=="heuristic", "NetworKit PLM supports heuristic modularity only");
+    require(!args.contains("label_propagation_iterations"),"Label iteration limit requires label propagation");
+  }
   const bool labels = backend == "networkit-label-propagation-lpa" || backend == "lagraph";
   const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
   std::optional<std::uint64_t> label_iterations;
-  if (labels) {
+  if (labels || plm) {
     const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
                                      weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
-    const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, weight_mode == "edge_weight", "label_propagation",
-                                        {{"max_iterations", label_limit}, {"seed", seed}}, work);
+    const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, weight_mode == "edge_weight", plm ? "plm" : "label_propagation",
+                                        {{"max_iterations", label_limit}, {"seed", seed}, {"resolution", display_number(resolution)}}, work);
     const auto& assignment = response.at("assignment").as_array();
     if (assignment.size() != n) throw Failure("correctness_mismatch", "Incomplete label-propagation partition");
     for (VertexIndex v = 0; v < n; ++v) {

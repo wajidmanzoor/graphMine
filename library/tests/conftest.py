@@ -21,6 +21,7 @@ COMPLETION_MODULES = {
     "test_native_original_gpu.py",
     "test_native_cugraph_extension.py",
     "test_native_networkit_extension.py",
+    "test_native_networkit_remaining_extension.py",
     "test_native_lemon_extension.py",
     "test_native_boost_extension.py",
     "test_native_boost_remaining_extension.py",

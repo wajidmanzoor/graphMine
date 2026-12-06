@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include <functional>
 #include <numeric>
 #include <queue>
@@ -362,6 +363,10 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
         }
       }
     }
+  } else if (backend == "networkit") {
+    const auto response=networkit_call(weighted_graph(graph,false,true,"min","outgoing",work),false,"core",{},work);
+    const auto& raw=response.at("scores").as_array(); require(raw.size()==values.size(),"Incomplete core vector");
+    for(VertexIndex v=0;v<values.size();++v) { const auto x=number(raw[v],"core"); require(x>=0 && x<=adj[v].size() && x==std::floor(x),"Invalid core number"); values[v]=x; }
   } else if (backend == "libcugraph")
     values = cugraph_core_numbers(weighted_graph(graph, false, false, "collapse", "outgoing", work),
                                   device, work);

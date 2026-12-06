@@ -259,7 +259,7 @@ add_library(graphmine_runtime SHARED runtime.cpp registry.cpp validation.cpp rep
             families/temporal_motifs.cpp families/frequent_patterns.cpp families/construction.cpp
             families/comparison.cpp families/sparsification.cpp families/entity_resolution.cpp families/anomalies.cpp
             learning.cpp families/supervised_learning.cpp families/embeddings.cpp families/geolocation.cpp families/condensation.cpp
-            record_query.cpp families/queries.cpp thirdparty/networkit_measures.cpp thirdparty/cugraph_gthinker_dense.cpp
+            record_query.cpp families/queries.cpp thirdparty/networkit_measures.cpp thirdparty/networkit_extension.cpp thirdparty/cugraph_gthinker_dense.cpp
             graph_output.cpp io/graph_projection.cpp io/table_projection.cpp ../src/core/json.cpp)
 add_library(GraphMine::runtime ALIAS graphmine_runtime)
 if(GRAPHMINE_WITH_CUGRAPH_GTHINKER)
