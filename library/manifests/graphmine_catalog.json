@@ -12075,7 +12075,7 @@
             "name": "model_definition",
             "type": "object",
             "required": true,
-            "description": "Explicit architecture: native sgc retains mean-message/readout semantics; PyG gcn, graphsage, gat, sgconv call upstream models with optional hidden_channels. NetworkX harmonic_function/local_global_consistency use epochs as propagation iterations (default 30), ignore validated features, and fix LGC alpha to 0.99. Other fields declare loss, optimizer, normalization and budget."
+            "description": "Explicit architecture: native sgc retains mean-message/readout semantics; PyG gcn, graphsage, gat, sgconv call upstream models with optional hidden_channels. NetworkX harmonic_function/local_global_consistency use epochs as propagation iterations (default 30), ignore validated features, and fix LGC alpha to 0.99. Other fields declare loss, optimizer, normalization and budget. Explicit dgl_gcn/dgl_graphsage/dgl_gat use unchanged pinned two-layer DGL example models with original dropout and GAT heads; DGL GraphSAGE uses its gcn aggregator. These are separate architecture profiles from PyG."
           }
         ],
         "required_outputs": [

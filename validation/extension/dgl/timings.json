@@ -1,0 +1,44 @@
+[
+  {
+    "name": "focused",
+    "wall_seconds": 6.72253530996386,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "native-learning",
+    "wall_seconds": 0.5910997299943119,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "cuda-off-ctest",
+    "wall_seconds": 14.101584205054678,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "families",
+    "wall_seconds": 5.169301907997578,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "generated-check",
+    "wall_seconds": 0.22544141591060907,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "site-check",
+    "wall_seconds": 0.2851632299134508,
+    "exit_code": 0,
+    "reused": false
+  },
+  {
+    "name": "formal-sync",
+    "wall_seconds": 0.07771276799030602,
+    "exit_code": 0,
+    "reused": false
+  }
+]

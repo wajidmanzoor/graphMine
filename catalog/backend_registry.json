@@ -1734,6 +1734,30 @@
             "validation/extension/pyg/focused.xml",
             "validation/extension/pyg/installed.xml"
           ]
+        },
+        {
+          "id": "dgl-gcn-graphsage-gat",
+          "display_name": "Pinned DGL dgl-gcn-graphsage-gat",
+          "topic": "node_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/dgl/focused.xml",
+            "validation/extension/dgl/installed.xml"
+          ]
         }
       ]
     },
@@ -1764,6 +1788,30 @@
           "validation_reports": [
             "validation/extension/pyg/focused.xml",
             "validation/extension/pyg/installed.xml"
+          ]
+        },
+        {
+          "id": "dgl",
+          "display_name": "Pinned DGL dgl",
+          "topic": "induced_subgraph_ego_extraction",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/dgl/focused.xml",
+            "validation/extension/dgl/installed.xml"
           ]
         }
       ]

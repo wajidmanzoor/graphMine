@@ -1173,6 +1173,9 @@
               "graphsage",
               "gat",
               "sgconv",
+              "dgl_gcn",
+              "dgl_graphsage",
+              "dgl_gat",
               "harmonic_function",
               "local_global_consistency"
             ]

@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "f85c1773dbb1269d9d3cf1f65bffa19a5096086d16e3c01e96d3efe38dd3670a",
+    "catalog/algo.json": "0cea26f962d73e37416c90ef701d980d047de85668466f6b07fc820a53fa3e1c",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -42,9 +42,9 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "bde72c6a2685bba06a9311f53c0f6f0e014be3d50080efb5edd181376e962d68",
+    "library/manifests/graphmine_catalog.json": "9d33bb319757e38adf23aa2d2f7fa9cef5a2203d2ccfc64aea9d2cabc1a7eaf2",
     "library/manifests/graphmine_manifest.json": "507fa9f04fd5c630db84166214afe30ede4f3a81741eb995bbda66960eabbfcd",
-    "library/manifests/native_parameter_schemas.json": "071cf0b46e23d3458d10b42d67de8813ec4a3d1f691634d14903bc3f84a2d76a",
+    "library/manifests/native_parameter_schemas.json": "b2a4320f76f516b84ae8f3a106c2fe58cbeb585400b118cead2cc8f9c96b3d3b",
     "library/manifests/problems.json": "d0b9b279778e209cc423afb8c3743bb230fa3a63f39c7a832c5536235e5d7973",
     "library/runtime/CMakeLists.txt": "ce3fe0f6add40e718f4dc6d9609a90aea547d35e9537f7294867d98c7641058a",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
@@ -143,7 +143,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "47143aa04fff21908fd6838912a8ffaadb6604e99930a90e2fd29a1efbc9ce63",
+    "library/runtime/registry.cpp": "c04b71deea9327a840c2a9dc06d767b77e12f391c0cc2104c2034aa0c5d50dbb",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "2a91b7b1a811976c9ae041c89c9ffbfa1a33c2432a135fe83257b322fda3522f",
@@ -331,7 +331,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "1e90e298e576ad59e9e7c26fefae0150e31bfa77a56e3eec443a9a9e4e44dbf5",
+    "python/graphmine/graphmine/_catalog.json": "b757474bd8d90d13ea9f7f084ac73171415e3aca5b3438df73c650aca3e67cbd",
     "python/graphmine/graphmine/_families.py": "f756eecbe3988eb9339d8d60b2d77c2514693e61727d8c3a5806d3de56ce1a64",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -345,6 +345,7 @@
     "python/graphmine/graphmine/algorithms/centrality.py": "059ceeb443002e7c1964b6e6ef7182c9a1160f5a13a2fdab55e52609b2176786",
     "python/graphmine/graphmine/algorithms/construction.py": "428d37b5c9409441a01040215bf851ac73bb994f7c596f0e2ea754d9a50d8446",
     "python/graphmine/graphmine/algorithms/density.py": "ba874353e794748c33df53cb560701c58bb62c174e8a775c0bb7c3102a5c8a29",
+    "python/graphmine/graphmine/algorithms/dgl_learning.py": "6f66710e06ad91223fabd33ac57ca05f6d20b378c8b23c8be28985c03a871297",
     "python/graphmine/graphmine/algorithms/entity_resolution.py": "fc33700e6baa20212187973290e3d5a03967a71a69aa142a9e8556da532fff71",
     "python/graphmine/graphmine/algorithms/enumeration.py": "bee50f48ab16b8e9aab4f8372050bcfc1a9011e74c40758aed8c4a601b958c26",
     "python/graphmine/graphmine/algorithms/frequent_patterns.py": "86e522c4cebfa6c0815a1cb2802e967928002b1b1d94bc52a92f42ae73be0620",
@@ -359,7 +360,7 @@
     "python/graphmine/graphmine/algorithms/partitioning.py": "7990761f945fb7aaca2dcb0cd248f5ab27bc9fb56f22ff4044939c110d7e1c25",
     "python/graphmine/graphmine/algorithms/paths.py": "666284a2c1e4ef0364ace3698d15503cac901b0840b622ca361c9a9849fa4e82",
     "python/graphmine/graphmine/algorithms/patterns.py": "4926a79b3b29260c0573205ad3bd090010622e6057c63ba7e13ed19c497c1172",
-    "python/graphmine/graphmine/algorithms/pyg_learning.py": "96b804e1b49652e304586075b94eac406bf365db29dcdbb50a02c495fd00b6b2",
+    "python/graphmine/graphmine/algorithms/pyg_learning.py": "df1cb537de3b151d43c012412831b00e731dc0711299593043eb7243e89d0ffc",
     "python/graphmine/graphmine/algorithms/queries.py": "de6a5e60443911389193303707782490978ab55fc94c615de97c0be4012f0a36",
     "python/graphmine/graphmine/algorithms/sampling.py": "f2359be57126ddb68af3ec5b6e42ad3b6d9395de40db32980992cb608971f9ca",
     "python/graphmine/graphmine/algorithms/similarity.py": "5d6fb7186864d67b5de7179c89b2464201a1a081283d68e36445fde895fede2f",
@@ -372,7 +373,7 @@
     "python/graphmine/graphmine/algorithms/traversal.py": "549ee1dd66402d7d2eaf8ecadaa55127ab2f09a5f8d04e847293134c43655180",
     "python/graphmine/graphmine/backends/__init__.py": "b218e3f7e9db44250d8f6e2f805af2dff1526574fcd1e9f1bbed76cffcffc8e4",
     "python/graphmine/graphmine/backends/cugraph.py": "02fd27f78d761a8141b66d9e3ed1b63736fd82a947f7fad001afbc3bfd3331eb",
-    "python/graphmine/graphmine/catalog.py": "109481708ecaa9548d2cea4f92ae7a8abccf6ccd30806f92ee4d78dd6216244f",
+    "python/graphmine/graphmine/catalog.py": "18410832d307f0fec09de221c6b37d2ff0176a5b8197c99ec0c84bc0dd6fd770",
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
@@ -387,9 +388,28 @@
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
     "python/graphmine/graphmine/reference_evidence.py": "5b65e4ccf5dcad46acba635db72659542c87960c8f2a14e1c0753125378684aa",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
-    "python/graphmine/graphmine/registry.py": "150fa2058f1839371e787ef7188dd9f487b0f237a5ea2d87adbb01f2d804c2dc",
+    "python/graphmine/graphmine/registry.py": "43ae24815a488d2bdb1dbbcf8f78910fc8982218e90fdf4fae11c5bc7f7c7d87",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
     "python/graphmine/graphmine/runtime_workers.py": "f8aab7f0c46ebd38e28592cbd953d38d850ee50b1fda1ebf6997116b0ffbf93e",
+    "python/graphmine/graphmine/upstream/dgl/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "python/graphmine/graphmine/upstream/dgl/PROVENANCE.json": "3da8247a3a8a75bb0feb27fa849a22ee2ca4e109e057b4ad50b734fbf171670b",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/GKlib/LICENSE.txt": "81118d7ac02c98ad2d49a8b7d12d24f41e3bef962342f5483bf1b80a79ce1992",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/METIS/LICENSE": "64ab947d7b289ad76e935adff51b31e4ac160df7dfad24480dbaa452e39bbe79",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/cccl/LICENSE": "01b767dcd7d36f42efb608076741cf83f154a995e198028cb698aadc3a43b63b",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/cccl/cub/LICENSE.TXT": "2e15eba2e130f3e80d9e91724c7dce3781ce99316324681ff54b00c1fc9759b3",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/cccl/libcudacxx/LICENSE.TXT": "f2905be651fc32d33ad754a74e318e0a19eae7a134a23b1b1a4eb7496bfc1d93",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/cccl/thrust/LICENSE": "9e42656b2b02223cee05e2344fee5673d9d5b731ac686ad1e3e543ace6ea6b95",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/dlpack/LICENSE": "3e8f6bc39276a586d60c8c5aaece2ff989262181cf2b3d2a128db58f97a9300c",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/dmlc-core/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/nanoflann/COPYING": "f8efea042b89cc7534abf51888747f87595e1616c63f0b42a2ead81da34e0237",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/pcg/LICENSE-APACHE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/pcg/LICENSE-MIT.txt": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/pcg/LICENSE.spdx": "dd1abad919cce6ed5e5da610787f31b1976d161a32f4005d2033652542522666",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/taskflow/LICENSE": "95aae026d5a393ca13c45f213448c194d07868af6149cd8ee0d09a66ac6500ec",
+    "python/graphmine/graphmine/upstream/dgl/dependency_licenses/tsl_robin_map/LICENSE": "11f2c685ba565a31aef1219f63a7a8845602c97bff70016b9e3278dfe51a2ec5",
+    "python/graphmine/graphmine/upstream/dgl/gat.py": "20ee4684c5cb575103faf62be61fb8fc9643abc0853ee5bfe08d788465485be9",
+    "python/graphmine/graphmine/upstream/dgl/gcn.py": "68df11e3dce79d5c73a457fe1921b0d967d0cf60bf5b5c8014bc5c6ce0cbf78a",
+    "python/graphmine/graphmine/upstream/dgl/graphsage.py": "1b348f2c9f95c6f05d1281860c5032fd7925e88368764618e3c8027369d9643f",
     "python/graphmine/graphmine/upstream/nx_cugraph/LICENSE": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
     "python/graphmine/graphmine/upstream/nx_cugraph/PROVENANCE.json": "6e1571532e67bd47da2f6df7a00cfba6f2cab6a91da89db32e6985f141d7f464",
     "python/graphmine/graphmine/upstream/pyg/LICENSE": "89cfb6edc309735916a0c1189dccf761add4af6062ddb34b5a26f60d3efadfea",
@@ -2558,7 +2578,7 @@
         "topic_id": "node_classification_regression",
         "family": "learning",
         "title": "Train a graph-based vertex classifier or regressor",
-        "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+        "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
         "input_kind": "graph",
         "parameters": {
           "task": {
@@ -2778,6 +2798,9 @@
                     "graphsage",
                     "gat",
                     "sgconv",
+                    "dgl_gcn",
+                    "dgl_graphsage",
+                    "dgl_gat",
                     "harmonic_function",
                     "local_global_consistency"
                   ]
@@ -6962,7 +6985,7 @@
             "id": "turbo-bc",
             "device": "gpu",
             "compiled": false,
-            "execution": "original all-source GPU Brandes kernels, float32 accumulation"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "libcugraph-sampled-betweenness",
@@ -8262,19 +8285,19 @@
             "id": "rdmce",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "mce-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "g2-aimd",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8321,19 +8344,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8393,19 +8416,19 @@
             "id": "graphset",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gamma",
             "device": "gpu",
             "compiled": false,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "kcgpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8537,7 +8560,7 @@
             "id": "kcore-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU peeling kernels"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8579,19 +8602,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8641,19 +8664,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -8753,7 +8776,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "5a9c1e66e4e0162330dfd5bbfbf0bfd7a4df9fb4dec337a02d5d15f884a06434",
+    "implementation_sha256": "5690ca66d29405559fd0ce0884d3d4ded9ac92adae8b87b7e4a5f1f03613d020",
     "python_runtime_required": false,
     "file_readers": [
       {
