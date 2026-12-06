@@ -27,6 +27,36 @@ def synchronize(*, write=False, category_only=False):
         path = ROOT / relative
         document = json.loads(path.read_text())
         stale = []
+        if collection == "topics" and not category_only:
+            known = {record["spec"]["topic_id"] for record in document[collection]}
+            supported = {problem["topic_id"] for problem in document["problems"]}
+            for source in sorted((ROOT / "problems").glob("[0-9]*_*/problem.json")):
+                specification = json.loads(source.read_text())
+                topic = specification["topic_id"]
+                if topic in known:
+                    continue
+                if topic in supported:
+                    raise ValueError(f"Missing executable legacy topic requires the catalog builder: {topic}")
+                document[collection].append({
+                    "source": str(source.relative_to(ROOT)),
+                    "intent_signals": specification.get("intent_signals", [
+                        specification["name"].lower(), topic.replace("_", " ")]),
+                    "library_support": {
+                        "available": False, "status": "no_validated_backend",
+                        "problem_ids": [], "validated_backend_count": 0,
+                        "reason": "This formal topic has no adapter in the legacy class manifest. Consult the unified runtime catalog for additional executable profiles.",
+                    },
+                    "validation_workloads": [], "spec": specification,
+                })
+                document["topic_index"][topic] = {
+                    "name": specification["name"], "category": specification["category"],
+                    "library_status": "no_validated_backend", "problem_ids": [],
+                    "problem_ref": f"#/problems/{len(document[collection]) - 1}",
+                }
+                known.add(topic)
+                stale.append(topic)
+            document["scope"]["catalog_topic_count"] = len(document[collection])
+            document["scope"]["library_unsupported_topic_count"] = len(document[collection]) - len(supported)
         if collection == "included_topic_specs":
             # This is the installed legacy class manifest, whose supported
             # topics are declared by its actual executable problem entries.
