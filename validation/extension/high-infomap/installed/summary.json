@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native infomap profiles",
+  "passed_calls": 2,
+  "binaries": {
+    "/tmp/graphmine-ext3-infomap-install/libexec/graphmine/graphmine-worker-infomap": "5a8807f673a6b567082d288dd976d144c84d42776e872a2bbfecc89a5e98bc13",
+    "/tmp/graphmine-ext3-infomap-install/lib/libgraphmine_runtime.so.2.0.0": "5bb0c467ea4b8bf95cac53576949c4b6e0d01809673c0d47434b94ae0bf097c0"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "cb3ad41ffb9c96943db5670fab81287a88825ca38028b4bbbd50b2733205799e",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 1,
+      "executable_sha256": "585b691f1e263a939f9f7b6dab6b9de445d0bac22b0341bc08fd246681ff7ddc",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/installed/c-execve.log",
+      "execve_sha256": "d833881630f1b3576dca8a0dd5ba64d3471a33d595479e863832e4c570aa751b",
+      "results_sha256": "a89c51916f1fae9638b5e2634f6823679ada6af464c69b9e37b262e0aa77cfe6"
+    },
+    {
+      "language": "cpp",
+      "requests": 1,
+      "executable_sha256": "f5fb55d100aacad025dbd72d6bc606ab71021d4d9f3652a26671ea2593377a5d",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/installed/cpp-execve.log",
+      "execve_sha256": "dc4cb0205039851d8a7955a10f06daa10c3aeea945b6b74332d6292db09fe149",
+      "results_sha256": "e6cf955352703369d9628c20f5d499893b49355bd75e21846181702bf1397960"
+    }
+  ]
+}
