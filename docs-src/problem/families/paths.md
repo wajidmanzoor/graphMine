@@ -107,7 +107,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -137,8 +137,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - Boost.Graph bellman ford — unchanged upstream API. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 - [Pinned nx-cugraph single-source-shortest-paths](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - Bellman–Ford (negative weights) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- [A* / bidirectional Dijkstra (point-to-point) — NetworkX](https://doi.org/10.1109/TSSC.1968.300136). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - single_source_dijkstra — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [A* / bidirectional Dijkstra (point-to-point) — NetworkX](https://doi.org/10.1109/TSSC.1968.300136). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [A* with zero admissible heuristic — Boost Graph](https://doi.org/10.1109/TSSC.1968.300136). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
@@ -188,8 +188,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - cuGraph origin-destination shortest distances (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
-- [Johnson's all-pairs (negative weights) — NetworkX](https://doi.org/10.1145/321992.321993). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Floyd–Warshall — NetworkX](https://doi.org/10.1145/367766.368168). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Johnson's all-pairs (negative weights) — NetworkX](https://doi.org/10.1145/321992.321993). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Johnson all-pairs shortest paths — Boost Graph](https://doi.org/10.1145/321992.321993). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 - [Floyd-Warshall all-pairs shortest paths — Boost Graph](https://doi.org/10.1145/367766.368168). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 

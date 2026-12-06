@@ -1434,6 +1434,30 @@
           "extension_csv_ids": [
             154
           ]
+        },
+        {
+          "id": "sklearn",
+          "display_name": "Pinned scikit-learn community-detection",
+          "topic": "community_detection",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/sklearn/focused.xml",
+            "validation/extension/sklearn/installed.xml"
+          ]
         }
       ]
     },
@@ -7393,6 +7417,30 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             387
+          ]
+        },
+        {
+          "id": "sklearn",
+          "display_name": "Pinned scikit-learn spectral-embedding",
+          "topic": "spectral_embedding",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/sklearn/focused.xml",
+            "validation/extension/sklearn/installed.xml"
           ]
         }
       ]
