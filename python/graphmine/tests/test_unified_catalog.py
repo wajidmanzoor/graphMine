@@ -47,6 +47,24 @@ def test_multiple_registrations_preserve_each_backend_and_reject_duplicates(monk
         registry.register(**metadata)(second)
 
 
+@pytest.mark.parametrize("problem,original,alternative", [
+    ("balanced-partitioning", "scipy", "networkx-kernighan-lin-bisection"),
+    ("group-steiner-tree", "scipy", "networkx"),
+    ("laplacian-eigenpairs", "scipy", "networkx"),
+    ("simrank", "scipy", "networkx-panther-random-path"),
+    ("random-walks", "numpy", "networkx"),
+    ("common-neighbors", "python", "networkx"),
+    ("neighbors", "python", "networkx"),
+    ("query-paths", "python", "networkx"),
+    ("query-subgraph", "python", "networkx"),
+])
+def test_new_providers_preserve_original_reference_defaults(problem, original, alternative):
+    default = registry.reference_algorithm(problem)
+    assert default.backend == original
+    assert default is registry.reference_algorithm(problem, original)
+    assert registry.reference_algorithm(problem, alternative).backend == alternative
+
+
 def test_merge_rejects_contract_conflicts_and_duplicate_pairs():
     card = deepcopy(packaged_catalog()["problems"][0])
     card["backends"] = card["backends"][:1]
