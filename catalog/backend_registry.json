@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 34,
+  "problem_count": 35,
   "validated_backend_count": 57,
   "problems": [
     {
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1259,6 +1259,45 @@
           "validation_reports": [
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knn-graph",
+      "research_problem": "knn_graph_construction",
+      "backends": [
+        {
+          "id": "faiss",
+          "display_name": "FAISS CPU HNSW",
+          "topic": "knn_graph_construction",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "quality": "approximate",
+          "capabilities": [
+            "approximate_knn",
+            "typed_neighbor_lists"
+          ],
+          "limits": {
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API."
+          },
+          "validation_reports": [
+            "validation/extension/high-faiss/native-completion.xml",
+            "validation/extension/high-faiss/installed/summary.json",
+            "validation/extension/high-faiss/recall.json"
           ]
         }
       ]

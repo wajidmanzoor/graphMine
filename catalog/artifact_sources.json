@@ -3561,6 +3561,16 @@
       "license": "Apache-2.0",
       "backend_id": "metis",
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
+    },
+    {
+      "topic_id": "knn_graph_construction",
+      "paper_id": "faiss_hnsw",
+      "title": "FAISS CPU HNSW native integration",
+      "code_url": "https://github.com/facebookresearch/faiss",
+      "code_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+      "license_file": "library/third_party/faiss/upstream/LICENSE",
+      "license_note": "MIT; unchanged CPU IndexHNSWFlat implementation",
+      "research_collection_only": false
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

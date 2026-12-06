@@ -125,6 +125,10 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object faiss_backend{{"id","faiss"},{"device","cpu"},{"compiled",faiss_compiled()},
+        {"runtime","native"},{"language","C++"},{"library","FAISS HNSW"},{"quality","approximate"},
+        {"license","MIT"},{"source","https://github.com/facebookresearch/faiss"},
+        {"source_commit","07979b10e64d39a611196483f103b2d7b349b5f7"}};
     const json::object metis_backend{{"id", "metis"}, {"device", "cpu"}, {"compiled", metis_compiled()},
         {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
         {"quality", "approximate"}, {"license", "Apache-2.0"},
@@ -542,16 +546,15 @@ const std::vector<Problem>& definitions() {
               {{"instances", port("temporal_occurrence_collection")}}, {}),
          temporal_motifs},
         {card("knn-graph", "knn_graph_construction", "Connect nearby feature vectors",
-              "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with "
-              "self-exclusion and input-order tie breaking. Directed, union or mutual "
-              "symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical "
-              "distances even when approximate is requested; preserves typed vector IDs.",
+              "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. "
+              "Exact exhaustive search is the default; FAISS HNSW requires explicit approximate search. "
+              "Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
               {{"k", parameter("integer", nullptr, true)},
                {"distance",
                 choice("squared_euclidean", {"squared_euclidean", "euclidean", "cosine"})},
                {"search_mode", choice("exact", {"exact", "approximate"})},
                {"symmetrization", choice("directed", {"directed", "union", "mutual"})}},
-              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {}),
+              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {faiss_backend}),
          nullptr, knn_graph},
         {card(
              "hypergraph-partitioning", "hypergraph_partitioning",

@@ -313,3 +313,20 @@ graphs and positive integral weights; counts and per-kind weight totals must
 fit `2^29-1`. Both exact balance bounds and all nonempty parts are checked
 after the unchanged solver returns. A solver failure does not certify
 infeasibility. The worker inherits the job deadline and hides CUDA devices.
+
+### Optional FAISS CPU HNSW
+
+Initialize `library/third_party/faiss/upstream`, install a C++20 compiler and
+native BLAS/LAPACK libraries, then configure `-DGRAPHMINE_WITH_FAISS=ON`.
+The unchanged generic CPU static library is cached with source, compiler,
+build-option and numeric-library identities. The public installed API remains
+C/C++17; only the isolated dependency worker needs C++20.
+
+Use `backend=faiss`, `device=cpu`, and `search_mode=approximate` for `knn-graph`.
+The exact default remains `cpp`. HNSW uses float32 candidate search with M=32,
+efConstruction=80 and efSearch=max(32,k+1); it widens the search only when too few
+distinct non-self candidates return. Distances are recomputed from original
+features; squared Euclidean, Euclidean, cosine and all three symmetrizations
+are supported. Cosine rejects zero vectors. Input order breaks ties only among
+retrieved candidates. This profile implements CPU HNSW; GPU IVF/CAGRA coverage
+remains outstanding. CUDA is hidden from the deadline-controlled worker.

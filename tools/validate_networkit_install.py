@@ -92,8 +92,13 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
+    if dependency == "faiss":
+        cases = [("knn-graph", {"k": 1, "search_mode": "approximate"})]
+        pin = "07979b10e64d39a611196483f103b2d7b349b5f7"
+        graph = {"dataset_id": "installed-faiss", "dimension": 1,
+                 "vectors": [{"id": identifier, "values": [i]} for i, identifier in enumerate(ids)]}
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": "faiss" if dependency == "faiss" else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -126,7 +131,12 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == request["device"]
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
-            if problem == "balanced-partitioning":
+            if problem == "knn-graph":
+                neighbors = row["ports"]["neighbors"]["value"]
+                assert [r["vertex"] for r in neighbors] == ids
+                assert all(len(r["neighbors"]) == 1 and r["vertex"] not in r["neighbors"] and r["distances"] == [1] for r in neighbors)
+                assert row["backend"]["quality"] == "approximate"
+            elif problem == "balanced-partitioning":
                 groups = row["ports"]["groups"]["value"]
                 assert len(groups) == 2 and set(v for g in groups for v in g["vertices"]) == set(ids)
                 assert row["result"]["edge_cut"] == 2 and row["result"]["balanced"]
@@ -162,6 +172,8 @@ int main(void) {
         notices = ["cugraph-gthinker/LICENSE"]
     if dependency == "metis":
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
+    if dependency == "faiss":
+        notices = ["faiss/LICENSE"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -176,6 +188,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "faiss"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

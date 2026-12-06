@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "df4e39bc6bedcaca3d62bce6de13e8b074fa2c7f95b8a5c639fd4f5e2270402e",
+  "native_implementation_sha256": "8e64c29bc67b8ccd10926f918af6022bbc009bc99e4670cab8ee07f692db29b1",
   "source_sha256": {
-    "catalog/algo.json": "49541366e6581ef19a512accc200cbe89bb5a071881668e2473580c5200b3aec",
-    "catalog/artifact_sources.json": "92a3f2e6d3a2bbe67f9c9f8bb61ddff5298a0e579289c0a8e8f6c1f15c4f1f3c",
+    "catalog/algo.json": "13ed9edb50d828befb625a1eee50b87f68dc48d7cc83b9de0743a60c2f55c8e0",
+    "catalog/artifact_sources.json": "5f8588406f2473d12d89a474c692123aad8bb8256b28e03d7b3f01c33f547d8b",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
-    "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
+    "catalog/problems.json": "47dbc0c143e03a5c0ab024ff0858ec49cee971ab24e4e285b3532d365af95124",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 235
+    "research_algorithms": 236
   },
   "families": [
     {
@@ -9206,6 +9206,16 @@
           "code_url": "https://github.com/rapidsai/cuvs",
           "collection_metadata": "problems/64_knn_graph_construction/papers/2021_cuvs_nn_descent/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "faiss_hnsw",
+          "title": "FAISS CPU HNSW native integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/facebookresearch/faiss",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -12309,7 +12319,7 @@
         {
           "id": "metis",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "METIS / GKlib",
@@ -17458,7 +17468,7 @@
       "problem_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Connect nearby feature vectors",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "input_kind": "feature_vectors",
       "parameters": {
         "k": {
@@ -17524,6 +17534,31 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "faiss",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "quality": "approximate",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API.",
+            "license_file": "library/third_party/faiss/upstream/LICENSE"
           }
         },
         {
