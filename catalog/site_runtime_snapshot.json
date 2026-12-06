@@ -326,7 +326,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "d3f69c3440fcfb85fb735434f535e363423bff8e132f59e75407e9fca9442de2",
+    "python/graphmine/graphmine/_catalog.json": "1f819c9883502e67ae3e20165cec0d361439ceda6f6d16badb9905f54f0833e7",
     "python/graphmine/graphmine/_families.py": "4da3c728df415bb7528431a1ac8a8fdea83359201077323a454bc3426fb8c2eb",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -8706,7 +8706,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "347a931833f160cecec6a0e3e97afd9f09ddbd9f26d318ce8c5a07d632639440",
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34",
     "python_runtime_required": false,
     "file_readers": [
       {
