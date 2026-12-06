@@ -74,17 +74,17 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU-Accelerated Multilevel Graph Clustering: A Parallel Perspective on Louvain and Leiden](https://arxiv.org/abs/2608.01503). IEEE IPDPS 2026, 2026 · [Author code](https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering).
 - NetworKit community-detection — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - LAGraph CDLP — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
-- [Infomap map equation community detection](https://doi.org/10.1073/pnas.0706851105). PNAS, 2008 · [Author code](https://github.com/mapequation/infomap).
-- [Pinned nx-cugraph community-detection](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Label propagation (LPA / CDLP) — NetworkX](https://doi.org/10.1103/PhysRevE.76.036106). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Greedy modularity (Clauset–Newman–Moore) — NetworkX](https://doi.org/10.1103/PhysRevE.70.066111). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Asynchronous fluid communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Fast label propagation (Traag 2023) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Girvan–Newman (edge betweenness) — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - louvain_communities / leiden_communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Infomap map equation community detection](https://doi.org/10.1073/pnas.0706851105). PNAS, 2008 · [Author code](https://github.com/mapequation/infomap).
+- [Pinned nx-cugraph community-detection](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - Pinned cuGraph cugraph_ecg. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - Pinned cuGraph cugraph_leiden. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - Pinned cuGraph cugraph_louvain. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
-- Asynchronous fluid communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- [Girvan–Newman (edge betweenness) — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Seeded Local Community Detection {#seeded_local_community_detection}
 

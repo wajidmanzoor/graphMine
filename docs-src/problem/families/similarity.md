@@ -114,10 +114,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Jaccard link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Overlap-coefficient link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Sorensen-Dice link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Pinned cuGraph cugraph_overlap_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - Pinned cuGraph cugraph_sorensen_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
-- Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Edit Distance and Maximum Common Subgraph {#graph_edit_distance_mcs}
 

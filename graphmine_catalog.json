@@ -19,9 +19,9 @@
   "scope": {
     "unified_problem_count": 141,
     "unified_backend_count": 331,
-    "catalog_topic_count": 125,
+    "catalog_topic_count": 126,
     "library_supported_topic_count": 22,
-    "library_unsupported_topic_count": 103,
+    "library_unsupported_topic_count": 104,
     "runnable_problem_count": 24,
     "validated_backend_count": 38,
     "passing_validation_workload_count": 24,
@@ -1664,6 +1664,13 @@
       "library_status": "no_validated_backend",
       "problem_ids": [],
       "problem_ref": "#/problems/124"
+    },
+    "graph_reordering": {
+      "name": "Graph reordering",
+      "category": "preparation",
+      "library_status": "no_validated_backend",
+      "problem_ids": [],
+      "problem_ref": "#/problems/125"
     }
   },
   "problem_index": {
@@ -5450,7 +5457,10 @@
           "objective": "Enumerate all injective mappings satisfying structural, directional, inducedness, and attribute constraints.",
           "exactness": "Every returned mapping is exact; complete=true requires exhaustive matching.",
           "duplicate_policy": "Distinct query-to-data mappings are distinct results, even when query automorphisms map to the same data vertex set.",
-          "ordering": "Mapping order is irrelevant."
+          "ordering": "Mapping order is irrelevant.",
+          "executable_profiles": {
+            "subgraph-isomorphism/boost": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete."
+          }
         },
         "validation_rules": [
           "Mappings are injective.",
@@ -7664,7 +7674,11 @@
           "objective": "Maximize source-to-sink flow under edge capacities and optional vertex throughput limits. Vertex splitting defines the mixed cut; unspecified vertex capacities cannot constrain flow.",
           "exactness": "Exact mode requires optimal=true and max_flow_value == min_cut_value within tolerance.",
           "duplicate_policy": "Multiple minimum cuts may exist; return one unless alternates are explicitly requested.",
-          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment."
+          "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment.",
+          "executable_profiles": {
+            "max-flow-min-cut/boost-dinic-edmonds-karp": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+            "max-flow-min-cut/boost-push-relabel": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+          }
         },
         "validation_rules": [
           "flow_assignment satisfies every original directed capacity, with opposite oriented assignments for undirected edges, and conservation at every non-terminal vertex.",
@@ -8543,7 +8557,10 @@
           "objective": "Enumerate every simple path or cycle meeting the task definition and max_hops without omission, up to result_limit and chronological_order_required.",
           "exactness": "complete=true requires no qualifying path/cycle within scope was omitted; complete=false is only acceptable when result_limit truncated output.",
           "duplicate_policy": "Each distinct edge sequence is returned once; a cycle and its distinct rotations starting at different edges are considered the same cycle and returned once using a canonical start edge.",
-          "ordering": "paths_or_cycles have no required global ordering unless result_limit is set, in which case shorter paths/cycles are prioritized before truncation."
+          "ordering": "paths_or_cycles have no required global ordering unless result_limit is set, in which case shorter paths/cycles are prioritized before truncation.",
+          "executable_profiles": {
+            "bounded-paths-cycles/boost": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim."
+          }
         },
         "validation_rules": [
           "Every returned sequence is a valid walk in the normalized graph with no repeated vertex (except the shared start/end vertex of a cycle).",
@@ -9694,7 +9711,10 @@
           "objective": "Select a matching optimal under the declared objective: maximize |matching_edges| for maximum_cardinality, maximize total weight for maximum_weight, or minimize total weight for minimum_cost.",
           "exactness": "Exact mode requires optimal=true; this problem admits polynomial-time exact algorithms (augmenting paths, Hungarian algorithm), so approximate mode is only for extreme scale and must disclose approximation_bound.",
           "duplicate_policy": "Each vertex appears in at most one entry of matching_edges.",
-          "ordering": "matching_edges is an unordered set."
+          "ordering": "matching_edges is an unordered set.",
+          "executable_profiles": {
+            "bipartite-matching/boost": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained."
+          }
         },
         "validation_rules": [
           "matching_edges forms a valid matching (no two edges share an endpoint) in the normalized bipartite graph.",
@@ -10637,7 +10657,10 @@
           "objective": "Minimize the declared force_model's total energy function over vertex_positions in the stated dimensions.",
           "exactness": "This problem has no exact mode and no unique global optimum; solution_quality=converged requires meeting the iteration's own stated tolerance, and solution_quality=approximate permits a fixed iteration budget with final_energy disclosed.",
           "duplicate_policy": "Not applicable; vertex_positions assigns exactly one coordinate vector per vertex.",
-          "ordering": "Not applicable."
+          "ordering": "Not applicable.",
+          "executable_profiles": {
+            "force-directed-layout/boost": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling."
+          }
         },
         "validation_rules": [
           "Every vertex has a position vector of exactly dimensions real-valued coordinates.",
@@ -11059,7 +11082,10 @@
           "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
           "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
           "negative_cycles": "With allow_negative, any source-reachable negative cycle in the normalized graph rejects the request, even if a cutoff hides affected vertices. Unreachable negative cycles do not invalidate source distances.",
-          "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination."
+          "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination.",
+          "executable_profiles": {
+            "single-source-shortest-paths/boost-bidirectional-dijkstra-point": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering."
+          }
         },
         "validation_rules": [
           "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",
@@ -11193,7 +11219,11 @@
           "objective": "Compute the shortest distance for each requested pair.",
           "exactness": "Exact within numeric tolerance. Batched SSSP and matrix-based implementations must return the same distances.",
           "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-          "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+          "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+          "executable_profiles": {
+            "many-source-shortest-paths/boost-johnson-s-all": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+            "many-source-shortest-paths/boost-floyd-warshall": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+          }
         },
         "validation_rules": [
           "Compare against repeated CPU Dijkstra or Floyd-Warshall.",
@@ -16568,7 +16598,10 @@
           "objective": "G is planar iff it has an embedding in the plane with no edge crossings.",
           "exactness": "exact",
           "normalization": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "planarity/boost": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -17247,7 +17280,10 @@
           "objective": "min_{empty!=S!=V}sum_{u in S,v notin S}w_uv; vertex mode minimizes separator cardinality.",
           "exactness": "exact",
           "normalization": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "global-min-cut/boost": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -18140,7 +18176,10 @@
           "objective": "d dominates v iff every source-v path contains d.",
           "exactness": "exact",
           "normalization": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "dominator-tree/boost": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -18492,7 +18531,10 @@
           "objective": "Exists cycle C with sum_{e in C}w_e<0.",
           "exactness": "exact",
           "normalization": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "negative-cycles-min-mean-cycle/boost": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -18583,7 +18625,10 @@
           "objective": "Reduction preserves DAG reachability; condensation quotients by strongly connected components.",
           "exactness": "exact",
           "normalization": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+          "executable_profiles": {
+            "transitive-reduction-condensation/boost": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping."
+          }
         },
         "validation_rules": [
           "Reject unsupported direction and parameter modes.",
@@ -20480,6 +20525,104 @@
           ],
           "performance": [
             "wall time",
+            "peak memory"
+          ]
+        }
+      }
+    },
+    {
+      "source": "problems/126_graph_reordering/problem.json",
+      "intent_signals": [
+        "graph reordering",
+        "graph reordering"
+      ],
+      "library_support": {
+        "available": false,
+        "status": "no_validated_backend",
+        "problem_ids": [],
+        "validated_backend_count": 0,
+        "reason": "This formal topic has no adapter in the legacy class manifest. Consult the unified runtime catalog for additional executable profiles."
+      },
+      "validation_workloads": [],
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "graph_reordering",
+        "name": "Graph reordering",
+        "category": "preparation",
+        "problem_statement": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Project to simple undirected topology.",
+            "Drop loops and collapse duplicate and reciprocal edges.",
+            "Preserve every vertex, including isolates."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "method",
+            "type": "enum",
+            "required": false,
+            "default": "rcm",
+            "allowed_values": [
+              "rcm"
+            ],
+            "description": "Reverse Cuthill-McKee with upstream pseudoperipheral starting vertices."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "ordering",
+            "type": "table",
+            "description": "Rows {position,vertex} in permutation order."
+          },
+          {
+            "name": "mapping",
+            "type": "table",
+            "description": "Rows {vertex,position} in original canonical vertex order."
+          },
+          {
+            "name": "bandwidth",
+            "type": "scalar",
+            "description": "Maximum absolute returned-position difference across normalized edges, or zero for no edges."
+          }
+        ],
+        "optional_outputs": [],
+        "solution_semantics": {
+          "objective": "Produce the declared heuristic permutation; lower adjacency bandwidth is a diagnostic objective.",
+          "exactness": "Approximate heuristic. No minimum-bandwidth or guaranteed-improvement claim.",
+          "duplicate_policy": "Each typed vertex appears once.",
+          "ordering": "Positions form exactly0..n-1; mapping is the inverse of ordering.",
+          "executable_profiles": {
+            "graph-reordering/boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
+          }
+        },
+        "validation_rules": [
+          "Ordering is a bijection on original typed vertex IDs.",
+          "Reported bandwidth equals the maximum position separation of normalized edges.",
+          "Empty graphs produce empty tables and zero bandwidth."
+        ],
+        "edge_cases": [
+          "Disconnected components and isolated vertices are retained.",
+          "Input weights do not affect the order.",
+          "Directed inputs use the undirected projection."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "permutation validity",
+            "bandwidth diagnostic recomputation"
+          ],
+          "performance": [
+            "runtime",
             "peak memory"
           ]
         }

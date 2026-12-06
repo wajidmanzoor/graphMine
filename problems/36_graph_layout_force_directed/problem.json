@@ -116,7 +116,10 @@
     "objective": "Minimize the declared force_model's total energy function over vertex_positions in the stated dimensions.",
     "exactness": "This problem has no exact mode and no unique global optimum; solution_quality=converged requires meeting the iteration's own stated tolerance, and solution_quality=approximate permits a fixed iteration budget with final_energy disclosed.",
     "duplicate_policy": "Not applicable; vertex_positions assigns exactly one coordinate vector per vertex.",
-    "ordering": "Not applicable."
+    "ordering": "Not applicable.",
+    "executable_profiles": {
+      "force-directed-layout/boost": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling."
+    }
   },
   "validation_rules": [
     "Every vertex has a position vector of exactly dimensions real-valued coordinates.",
