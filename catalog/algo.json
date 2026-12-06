@@ -880,7 +880,7 @@
   "knn-graph": {
     "cpp": {
       "title": "Connect nearby feature vectors — cpp",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -895,9 +895,35 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "cuvs": {
+      "title": "Connect nearby feature vectors — cuvs",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "backend_id": "cuvs",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuVS",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cuvs",
+      "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "search_mode": "approximate explicitly required; exact default is not substituted",
+        "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+        "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+        "normalization": "cosine search normalizes a copy; returned distances use original features",
+        "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+        "ties": "input order among retrieved candidates",
+        "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+        "precision": "approximate membership; no nearest-neighbor certificate",
+        "license_file": "library/third_party/cuvs/upstream/LICENSE"
+      }
+    },
     "scipy": {
       "title": "Connect nearby feature vectors — scipy",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "scipy",
       "device": "cpu",
       "runtime": "python",
@@ -5092,78 +5118,103 @@
   "maximum-independent-set": {
     "cpp": {
       "title": "Find the largest non-conflicting group — cpp",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
       "language": "C++",
       "library": "graphmine-native",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "GraphMine",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "cuda-ms": {
       "title": "Find the largest non-conflicting group — cuda-ms",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "cuda-ms",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "cuda-ms",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "gpu-maximum-clique": {
       "title": "Find the largest non-conflicting group — gpu-maximum-clique",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "gpu-maximum-clique",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "maximum-clique-on-gpu": {
       "title": "Find the largest non-conflicting group — maximum-clique-on-gpu",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "maximum-clique-on-gpu",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "kamis": {
+      "title": "Find the largest non-conflicting group — kamis",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
+      "backend_id": "kamis",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "KaMIS",
+      "quality": "approximate",
+      "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+      "source": "https://github.com/KarlsruheMIS/KaMIS",
+      "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "mode": "heuristic explicitly required; default exact requests rejected",
+        "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+        "direction": "undirected",
+        "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+        "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+        "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+        "threads": 1,
+        "license_file": "library/third_party/kamis/upstream/LICENSE"
       }
     },
     "networkx": {
       "title": "Find the largest non-conflicting group — networkx",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -5175,7 +5226,23 @@
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
-        "parameters": {},
+        "parameters": {
+          "mode": {
+            "choices": [
+              "exact"
+            ]
+          },
+          "time_limit_seconds": {
+            "choices": [
+              60.0
+            ]
+          },
+          "seed": {
+            "choices": [
+              0
+            ]
+          }
+        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed distribution version recorded per execution",

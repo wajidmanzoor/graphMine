@@ -142,6 +142,18 @@ const std::vector<Problem>& definitions() {
         {"quality", "approximate"}, {"license", "Apache-2.0"},
         {"source", "https://github.com/KarypisLab/METIS"},
         {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
+    const json::object cuvs_backend{{"id", "cuvs"}, {"device", "gpu"}, {"compiled", cuvs_compiled()},
+        {"runtime", "native"}, {"language", "CUDA/C++"}, {"library", "cuVS"},
+        {"quality", "approximate"}, {"license", "Apache-2.0"},
+        {"source", "https://github.com/rapidsai/cuvs"},
+        {"source_commit", "24ee1bf1cb17cad0ac611e39643af39ee1870124"}};
+    auto independent_backends = original_mining_backends("maximum-clique");
+    independent_backends.push_back(json::object{{"id", "kamis"}, {"device", "cpu"},
+        {"compiled", kamis_compiled()}, {"runtime", "native"}, {"language", "C++"},
+        {"library", "KaMIS"}, {"quality", "approximate"},
+        {"license", "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause"},
+        {"source", "https://github.com/KarlsruheMIS/KaMIS"},
+        {"source_commit", "2e4b3861b8063f05e8520434b97ce59e21ca49e7"}});
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
@@ -554,16 +566,16 @@ const std::vector<Problem>& definitions() {
               {{"instances", port("temporal_occurrence_collection")}}, {}),
          temporal_motifs},
         {card("knn-graph", "knn_graph_construction", "Connect nearby feature vectors",
-              "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with "
-              "self-exclusion and input-order tie breaking. Directed, union or mutual "
-              "symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical "
-              "distances even when approximate is requested; preserves typed vector IDs.",
+              "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion "
+              "and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit "
+              "approximate search. Directed, union or mutual symmetrization. Cosine rejects zero "
+              "vectors. Distances are recomputed from original features.",
               {{"k", parameter("integer", nullptr, true)},
                {"distance",
                 choice("squared_euclidean", {"squared_euclidean", "euclidean", "cosine"})},
                {"search_mode", choice("exact", {"exact", "approximate"})},
                {"symmetrization", choice("directed", {"directed", "union", "mutual"})}},
-              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {}),
+              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {cuvs_backend}),
          nullptr, knn_graph},
         {card(
              "hypergraph-partitioning", "hypergraph_partitioning",
@@ -1263,11 +1275,12 @@ const std::vector<Problem>& definitions() {
          core_numbers},
         {card("maximum-independent-set", "maximum_independent_set",
               "Find the largest non-conflicting group",
-              "Exact maximum independent set via maximum clique of the complement. Undirected "
-              "simple projection; loops, duplicate edges and weights ignored. Complement "
-              "construction and search are bounded.",
-              {{"mode", choice("exact", {"exact"})}}, {{"vertices", port("vertex_set")}},
-              original_mining_backends("maximum-clique")),
+              "Maximum independent set with exact default or explicit heuristic mode. Undirected "
+              "simple projection; loops, duplicate edges and weights ignored. Exact complement "
+              "search is bounded; heuristic output never certifies optimality.",
+              {{"mode", choice("exact", {"exact", "heuristic"})},
+               {"time_limit_seconds", real(60.0, 0.000001)}, {"seed", parameter("integer", 0)}},
+              {{"vertices", port("vertex_set")}}, independent_backends),
          maximum_independent_set},
         {card("minimum-vertex-cover", "minimum_vertex_cover",
               "Cover every connection with as few vertices as possible",
@@ -1413,6 +1426,7 @@ const std::vector<Problem>& definitions() {
         metadata.at("parameters").as_object().at("requested_k").as_object()["minimum"] = 0;
       if (id == "minimum-vertex-cover")
         metadata.at("parameters").as_object().at("k").as_object()["minimum"] = 0;
+      if (id == "maximum-independent-set") metadata["quality"] = "backend_dependent";
       if (id == "community-detection") metadata["quality"] = "parameter_dependent";
       if (id == "seeded-local-community" || id == "force-directed-layout")
         metadata["quality"] = "heuristic";

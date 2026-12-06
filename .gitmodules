@@ -19,6 +19,12 @@
 [submodule "graphmine-gklib"]
 	path = library/third_party/gklib/upstream
 	url = https://github.com/KarypisLab/GKlib.git
+[submodule "graphmine-cuvs"]
+	path = library/third_party/cuvs/upstream
+	url = https://github.com/rapidsai/cuvs.git
+[submodule "graphmine-kamis"]
+	path = library/third_party/kamis/upstream
+	url = https://github.com/KarlsruheMIS/KaMIS.git
 [submodule "graphmine-mt-kahypar"]
 	path = library/third_party/mt-kahypar/upstream
 	url = https://github.com/kahypar/mt-kahypar.git

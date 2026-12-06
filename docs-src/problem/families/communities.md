@@ -43,7 +43,7 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa` (optional build), `lagraph` (optional build), `infomap`, `networkx` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa` (optional build), `lagraph` (optional build), `infomap` (optional build), `networkx` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
 
 **`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.
 

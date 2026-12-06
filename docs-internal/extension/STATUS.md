@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 8 LAGraph/private-fork/METIS/Mt-KaHyPar/KaHyPar/Infomap candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 10 LAGraph/private-fork/METIS/Mt-KaHyPar/KaMIS/KaHyPar/cuVS/Infomap candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -136,6 +136,16 @@ retaining diagnostic modularity and the existing defaults.
 [Measured report and reused native package](high_infomap_checks.json).
 Full Python/agent regression remains pending at the shared checkpoint.
 
+## High-priority cuVS batch
+
+CSV 357 uses the unchanged cuVS 26.10.0 IVF-Flat C API in an isolated GPU worker,
+with explicit approximate search. Native exact search remains the default.
+Every returned neighbor index is checked, self-neighbors removed, original IDs
+restored and distances recomputed from original feature vectors. The upstream
+package and source were repinned together; NN-Descent row359 remains separate.
+Focused GPU fixtures and measured recall are in [the batch report](high_cuvs_checks.json).
+The shared broad Python/agent checkpoint remains pending.
+
 ## High-priority KaHyPar batch
 
 CSV 167 passed focused acceptance: 28 backend cases, 298 enabled and 270
@@ -146,6 +156,17 @@ pinned KaHyPar and original cut/km1 presets. Exact balance and objective
 checks enforce the existing explicit approximate contract.
 [Measured report and dependency reuse](high_kahypar_checks.json).
 Broad Python/agent acceptance remains pending at the shared checkpoint.
+
+## High-priority KaMIS batch
+
+CSV 309 adds the pinned unchanged ReduMIS executable in an optional native CPU
+worker. Exact remains the default; `mode=heuristic` is required for KaMIS and
+returns `maximum_certified=false`. The adapter independently checks membership
+and isolated vertices. Focused fixtures passed; the shared Python/agent checkpoint
+is pending. Source-level notices include MIT, BSD-3-Clause and BSD-3-Clause-LBNL.
+The formal topic had contradicted the runtime default and output names; it now
+matches the runtime contract and describes the explicit heuristic mode.
+[Batch evidence](high_kamis_checks.json).
 
 ## High-priority Mt-KaHyPar batch
 
@@ -603,3 +624,12 @@ runtime, algorithm or source-bound validation input. All three jobs in final
 [CI run 47529561409](https://github.com/wajidmanzoor/graphMine/actions/runs/47529561409)
 passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
+
+
+The KaMIS PR now includes the resolved Mt-KaHyPar/expandLib stack. Shared
+build flags, worker evidence names and installed-consumer cases are unions;
+a matching CUDA-off catalog binary regenerated the combined catalog/site files.
+The immutable library reports retain their original source snapshots. Combined
+native execution evidence and full Python/agent acceptance will be rebuilt at
+the shared checkpoint; the merge does not claim that old evidence covers new
+combined sources.
