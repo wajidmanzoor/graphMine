@@ -200,3 +200,13 @@ See [the approved cadence](PLAN.md#validation-cadence-user-update-2026-12-05).
 The full [integration plan](integration_plan.csv) contains pins, files, flags,
 limits and evidence paths for every row. [PLAN.md](PLAN.md) preserves the approved
 Phase 0 design and its historical counts; this status is the current checkpoint.
+
+## Next-checkpoint NetworkX dominator correction
+
+An igraph comparison exposed the pinned NetworkX root convention: upstream
+omits the source from its parent map, while GraphMine requires root → itself.
+The adapter now restores that entry; unreachable vertices remain null. Three
+public-API regressions failed before the fix, and all 52 NetworkX extension
+checks pass afterward (6.53 s). Upstream source is unchanged. This corrects an
+existing profile and adds no completed row; the next aggregate checkpoint
+must refresh package-bound evidence. See [the report](networkx_dominator_fix.json).

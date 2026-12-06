@@ -190,6 +190,19 @@ def test_connectivity_cuts_paths_and_tree_oracles():
     assert r['result']['cost']==10 and all(row['flow']==2 for row in r['result']['flows'])
 
 
+@pytest.mark.parametrize('source, expected', [
+    (A, [(A, A), (B, A), (C, None)]),
+    (B, [(A, None), (B, B), (C, None)]),
+    (C, [(A, None), (B, None), (C, C)]),
+])
+def test_dominator_root_and_unreachable_vertices_keep_typed_ids(source, expected):
+    g=graph([(A,B)],[A,B,C],True)
+    result=invoke('dominator-tree',g,source=source)
+    rows=[{'vertex':vertex,'immediate_dominator':parent} for vertex,parent in expected]
+    assert result['result']['dominators']==rows
+    assert result['ports']['dominators']['value']==rows
+
+
 def test_dag_traversal_and_route_oracles():
     collider=graph([(A,C),(B,C)],[A,B,C],True)
     assert invoke('causal-dag-queries',collider,x=[A],y=[B])['result']['separated'] is True

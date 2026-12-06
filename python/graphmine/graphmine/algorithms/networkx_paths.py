@@ -44,7 +44,10 @@ def layering(graph,args,work,backend):
 def dominators(graph,args,work,backend):
     import networkx as nx
     if not graph.directed:raise GraphMineError("Dominators require directed input")
-    g=topology(graph,direction="preserve");values=nx.immediate_dominators(g,graph.index(args["source"]))
+    g=topology(graph,direction="preserve");root=graph.index(args["source"])
+    values=nx.immediate_dominators(g,root)
+    # NetworkX omits the root; the shared GraphMine contract includes it.
+    values[root]=root
     return output({"dominators":[{"vertex":graph.vertex_id(v),"immediate_dominator":graph.vertex_id(values[v]) if v in values else None} for v in g]},{"dominators":"table"})
 
 
