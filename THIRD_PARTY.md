@@ -218,6 +218,36 @@ The adapter requires explicit approximate search, preserving exact default.
 CSV 358's CUDA tier is corrected to native C++ CPU for this HNSW entrypoint;
 GPU IVF/CAGRA are not included. Distances are recomputed from original features
 for retrieved candidates; candidate membership remains approximate.
+### igraph 1.0.0 (CSV 23, 147, 153, 155, 241, 247, 267)
+
+Optional `GRAPHMINE_WITH_IGRAPH=ON` builds an isolated native CPU worker from
+unchanged igraph at `b9b573902ccbe393a78252ab5e94c7876ed92597`.
+The official 1.0.0 release archive is retained with SHA-256
+`91e23e080634393dec4dfb02c2ae53ac4e3837172bb9047d32e39380b16c0bb0`.
+Its 2,506 source files match the Git pin; 61 generated official release files
+provide the parsers and documentation. No upstream source patch is applied.
+The build recipe verifies the archive, compiler, options and installed file
+hashes before reusing a prepared static dependency. The worker needs neither
+Python nor CUDA. The disabled build advertises the same profiles as unavailable.
+
+The adapters call original igraph APIs for BLISS canonical labeling and
+isomorphism, Lengauer–Tarjan dominators, fastgreedy modularity, Girvan–Newman,
+Walktrap, Burt constraint and directed triad census. CSV 247's nauty/Traces name
+is corrected to BLISS; canonical forms have their own backend/version namespace.
+CSV 241 covers constraint only: effective size is not implemented. The existing
+connected-motif contract exposes 13 connected triad classes, not all 16 census
+classes, with no instance-list or embedding-count claim. Community methods
+return heuristic partitions with independently recomputed modularity; Walktrap
+uses four steps and Girvan–Newman requires connected unweighted input.
+
+igraph's general sources are GPL-2.0-or-later. Its `bliss.cc` wrapper carries a
+GPL version 2 notice and bundled BLISS carries LGPL-3.0-or-later notices.
+Other bundled file-level terms, including Infomap, remain in the complete
+unchanged source archive. `COPYING`, `AUTHORS`, the archive, selected original
+notices, build receipt and provenance are installed with the worker. See
+`library/third_party/igraph/PROVENANCE.json`; this is an approved optional GPL
+dependency, with no permissive-license claim.
+
 ### nauty 2.9.3 (CSV 246)
 
 Optional isolated native CPU worker calls unchanged `densenauty` from the

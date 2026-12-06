@@ -5338,6 +5338,43 @@
           }
         },
         {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_triad_census",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              },
+              "list_instances": {
+                "choices": [
+                  false
+                ]
+              },
+              "occurrence_identity": {
+                "choices": [
+                  "unique_vertex_set_and_mapping_class"
+                ]
+              }
+            },
+            "scope": "directed connected three-vertex motif queries cover 13 of 16 census classes; disconnected motifs, instance listing and all_embeddings are rejected",
+            "counts": "choose(n,3) must not exceed 2^53-1; integer census values are checked before conversion",
+            "normalization": "drop loops; collapse parallel arcs; ignore weights and labels",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
           "id": "graphminer",
           "device": "gpu",
           "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -7508,7 +7545,7 @@
       "topic_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; explicit walktrap uses the pinned igraph random-walk hierarchy. ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -7568,7 +7605,8 @@
             "infomap",
             "asynchronous_fluid",
             "girvan_newman",
-            "spectral"
+            "spectral",
+            "walktrap"
           ]
         },
         "label_propagation_iterations": {
@@ -7750,6 +7788,155 @@
             "threshold": 1e-07,
             "seed": "only zero; upstream exposes no seed argument",
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "igraph-greedy-modularity-clauset",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_fastgreedy, igraph_vector_which_max, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "num_communities": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "hierarchy": "upstream maximum-modularity cut; no global optimum certification",
+            "trajectory_selection": "Select first maximum from the upstream modularity trajectory, including its final cut; the pinned membership shortcut omits that final cut. Empty/edgeless membership remains the original upstream singleton result.",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "igraph-girvan-newman-edge",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_edge_betweenness, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "girvan_newman"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "graph": "connected undirected graph with at least two vertices",
+            "hierarchy": "shared default means first split (two communities); explicit num_communities>=2 requests upstream hierarchy cut",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "igraph-walktrap",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_walktrap, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "walktrap"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "walk_length": 4,
+            "hierarchy": "null num_communities selects upstream maximum-modularity cut; explicit count selects upstream hierarchy cut",
+            "weights": "Nonnegative strengths; every nonisolated vertex must have positive weighted strength, matching upstream Walktrap. Isolated vertices and edgeless graphs are supported.",
+            "license_file": "library/third_party/igraph/COPYING"
           }
         },
         {
@@ -14976,7 +15163,7 @@
       "topic_id": "graph_isomorphism_canonical_labeling",
       "family": "similarity",
       "title": "Compare graphs and compute canonical labels",
-      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty or igraph BLISS. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -15060,6 +15247,29 @@
             "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
             "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
             "license_file": "library/third_party/nauty/COPYRIGHT"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_canonical_permutation (IGRAPH_BLISS_FL), igraph_permute_vertices",
+            "labels": "unlabeled or exact vertex type colors",
+            "normalization": "drop loops; collapse parallel edges; ignore weights and edge labels",
+            "modes": "tree, rooted_tree, canonical_labeling, isomorphism; preserve shared default tree",
+            "canonical_namespace": "igraph-1.0.0-bliss-fl-v1; compare canonical forms only within this backend/version/options",
+            "vertices": "at most INT32_MAX",
+            "csv_correction": "CSV says nauty / Traces; pinned igraph implements BLISS, not nauty or Traces",
+            "license_file": "library/third_party/igraph/COPYING"
           }
         },
         {
@@ -15268,6 +15478,25 @@
             "evidence_status": "requires_matching_validation_report",
             "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents.",
             "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_dominator_tree",
+            "graph": "directed unweighted simple projection; drop loops and collapse parallel arcs",
+            "root": "root dominates itself; unreachable vertices have null immediate_dominator",
+            "license_file": "library/third_party/igraph/COPYING"
           }
         },
         {
@@ -16171,6 +16400,94 @@
       "evidence_status": "requires_matching_validation_report"
     },
     {
+      "id": "structural-holes",
+      "problem_id": "structural-holes",
+      "topic_id": "structural_holes",
+      "family": "importance",
+      "title": "Structural holes",
+      "description": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+      "input_kind": "graph",
+      "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "constraint",
+          "choices": [
+            "constraint",
+            "effective_size"
+          ]
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ]
+        }
+      },
+      "output_ports": {
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_constraint",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "constraint"
+                ]
+              }
+            },
+            "scope": "constraint only; effective_size has no established original upstream entrypoint and is rejected",
+            "normalization": "preserve direction; drop loops; collapse unit edges or sum nonnegative edge strengths; undefined scores are null",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        }
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
       "id": "graph-voronoi-cells",
       "problem_id": "graph-voronoi-cells",
       "topic_id": "graph_voronoi_cells",
@@ -16917,70 +17234,6 @@
         },
         "pairs": {
           "type": "table",
-          "availability": "runtime_checked"
-        }
-      },
-      "backends": [
-        {
-          "id": "networkx",
-          "device": "cpu",
-          "runtime": "python",
-          "language": "Python",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "quality": "exact",
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          }
-        }
-      ]
-    },
-    {
-      "id": "structural-holes",
-      "problem_id": "structural-holes",
-      "topic_id": "structural_holes",
-      "family": "importance",
-      "title": "Structural holes",
-      "description": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
-      "parameters": {
-        "mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "constraint",
-          "choices": [
-            "constraint",
-            "effective_size"
-          ],
-          "nullable": false
-        },
-        "weight_mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "unweighted",
-          "choices": [
-            "unweighted",
-            "edge_weight"
-          ],
-          "nullable": false
-        }
-      },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
-      "output_ports": {
-        "scores": {
-          "type": "vertex_scores",
           "availability": "runtime_checked"
         }
       },
@@ -18802,7 +19055,7 @@
       ]
     }
   ],
-  "native_implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+  "native_implementation_sha256": "475c736e89896802c89272a087511d920ef393db37fdaaef9ae66cfe2d635252",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -18815,6 +19068,7 @@
     "library/cmake/GBolt.cmake": "37857e570344251aa4d3904835759149a4a217bf0f66f81ab8e07025d19b9291",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
+    "library/cmake/IGraph.cmake": "3bc6648e664d3be56dce8ca8bbcca3de12f0d87a3033347a481b7db63013b1f4",
     "library/cmake/Infomap.cmake": "ee8b511471f07d195814a6c8aa32e5d13a9bf1267fd87f8fce6aca7d08da14df",
     "library/cmake/KaHyPar.cmake": "f8eb66f4b84bb6bc059abfba9783fc2f5022dc9913b5b07ec429ed501ff8d46d",
     "library/cmake/KaMIS.cmake": "399e985aab1aa40360ab1a2bf19e58bf298f82f6e4f50b52bdfee894f0312e5c",
@@ -18848,7 +19102,7 @@
     "library/include/graphmine/runtime_c.h": "228af698dd32fe186ecb8a12570b4f69bc494f73d6976cb4ef2c616e4b27acd7",
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
-    "library/runtime/CMakeLists.txt": "c100538a6da06984fe564046aebc36def9e136703322434457f2705f9a01df07",
+    "library/runtime/CMakeLists.txt": "1ea140b32d8a2764fc55b9ff52a0721cefffa826b03442ad44b427389b7dcbd3",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -18874,7 +19128,7 @@
     "library/runtime/families/centrality_measures.cpp": "a4dbd429cae417acbce2b7eec47ae38bdcdffebc85ed455a92946b2020d837a8",
     "library/runtime/families/cliques.cpp": "3b9224a299b81f73d3d75ef6f708022d5eecec7d2d3ff375bcb5f7cfd85edf97",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "2136594c20779e80e518db4c36e99e15e08738fc37490fc791129d1d37857759",
+    "library/runtime/families/common.cpp": "6a2b3cadfa726a9c7d73b4ecb25311a60420be4d372c1313678056d22498e2e1",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -18892,9 +19146,9 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "1f5982f221bc13768f08cbf53c7a5e4ac683839bf59ce547916b0f3eb4a18b71",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "67b1240649b109f4296f10a0159f79f353df715efd985285b8f8c32634b15e4b",
+    "library/runtime/families/partitioning.cpp": "7b8d57a5e52d713276803fba53af304f6cc60ddc16d7a05643c63166c4524ae6",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
-    "library/runtime/families/pattern_matching.cpp": "848535168e5e98c9b833adeac4aebb45f4afb7bc0dc96fbd110157f997f30e91",
+    "library/runtime/families/pattern_matching.cpp": "0cd2c12edf2ad3dc419e7497f909c0139368e31e57a9ab197eab5a6b6a4d9db8",
     "library/runtime/families/patterns.cpp": "a61e56b2eb87936205b08f44387ceb097e7e2a8fe1cbcf818b59b0e7aa05f402",
     "library/runtime/families/queries.cpp": "b2f250b94834770aa81153c210cee5d4b6d44b45492adc1a42721672154d2e25",
     "library/runtime/families/reachability.cpp": "90ba7c2b0ad818b82e320b90105286067db48278d142062dbfa579e21c84e399",
@@ -18923,7 +19177,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "55aa7e3f80bfccc2b773ca6511d4b920b8e53b760e161c7be4ee794a555cc1d7",
+    "library/runtime/internal.hpp": "1b7f451d7bfd273a990dafb7ef6d710f08893865fae047843314681cc10eb0b6",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -18945,7 +19199,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "bb2fc2f8ce69835a90d0779ebb5dffac3974efbd81efb687659f3d433a997868",
+    "library/runtime/registry.cpp": "b60e9b7e65639a1d2925f3aa3ea50204970b6d320b02b52fdefb9a1a78305055",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -18993,6 +19247,11 @@
     "library/runtime/thirdparty/gbolt.cpp": "dee8c0d2b6eebadcbd59343c38aaa6d753ae2c46d5085a6201c31a25b3ae1fc1",
     "library/runtime/thirdparty/gbolt_patterns.cpp": "3d3d8c052b2fd03f9d3f20b387afabf4fc09c8746d290e857a697c7279f4c664",
     "library/runtime/thirdparty/gbolt_stub.cpp": "25d0f871df96d06b61947e4e79ba2358cca5547490eea5d5d5192c724235ede9",
+    "library/runtime/thirdparty/igraph.cpp": "595525d2e06e76fd984e13f8d4ec3e6de0cd08d1aa9dbd3fed5f6c89b6ff9fff",
+    "library/runtime/thirdparty/igraph_extension.cpp": "256028e27873de332b1677a7f7c097c923c8f03bd8a49699ea549f23806cc85d",
+    "library/runtime/thirdparty/igraph_protocol.hpp": "40f1f8e1038e70ac9f8b1f7b3996cea3787d23e83f071f81c0162d0f350cc55d",
+    "library/runtime/thirdparty/igraph_stub.cpp": "551bf83d6ccc19a0eb63df9d60456d5a61278dd103a197448384e17da85ab811",
+    "library/runtime/thirdparty/igraph_worker.cpp": "9d3e6f7f209019f53c54ad585128d6c5372995c3ef32c7f69d636d169173c98f",
     "library/runtime/thirdparty/infomap.cpp": "d6378f0c8e4cf6b5988dc5cb1b0f307791c18d7eff1219de53978f24c8d020ed",
     "library/runtime/thirdparty/infomap_protocol.hpp": "c437f4acad3465dc568fafb3d30fab57c339532b3a75ac67a44fa55d6000f0a9",
     "library/runtime/thirdparty/infomap_stub.cpp": "5d300f460ca4170454ee07f1535e8c3ebf62276e56f28baaeaca4fb9e714da46",
@@ -19019,7 +19278,7 @@
     "library/runtime/thirdparty/mt_kahypar_worker.cpp": "b3a7180a224e159d3de31bed15626c0c6d745b2bc3813a7fe2aa0c2a72f085fd",
     "library/runtime/thirdparty/nauty.cpp": "9a159a71f77459136fccad69c3abd197daf38db5c1571f4fd84267fcf0beee3a",
     "library/runtime/thirdparty/nauty_protocol.hpp": "633ec446688b3a5e7198dfa5ab445920742939cf73c97e560932de0198a5b1cd",
-    "library/runtime/thirdparty/nauty_similarity.cpp": "534106fcbcd8948943384edc695c8e70e4cef03ff9be2fedb549868e3fb0c6b2",
+    "library/runtime/thirdparty/nauty_similarity.cpp": "0047a50bf740f4189c2d79584f874b7e788ed749f963b7617fb5b65cf0300fad",
     "library/runtime/thirdparty/nauty_stub.cpp": "66ee8af91a5f50c221de49acc85667b02c90fa8bb0ad2303de05148b998b28c5",
     "library/runtime/thirdparty/nauty_worker.cpp": "2a425cda6c9e4c275490cfe07072588b430a445dc0df87db02bd5af4b651fa88",
     "library/runtime/thirdparty/networkit.cpp": "72b300fb51632804bd2f64b0db9d8c53a1123eb56fca39c8ca68c8a91e184e88",

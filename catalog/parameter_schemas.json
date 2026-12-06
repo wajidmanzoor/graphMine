@@ -3221,7 +3221,8 @@
           "infomap",
           "asynchronous_fluid",
           "girvan_newman",
-          "spectral"
+          "spectral",
+          "walktrap"
         ]
       },
       "label_propagation_iterations": {
@@ -5177,6 +5178,30 @@
     "required": [],
     "additionalProperties": false
   },
+  "structural-holes": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "constraint",
+        "enum": [
+          "constraint",
+          "effective_size"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "graph-voronoi-cells": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5484,32 +5509,6 @@
         "type": "boolean",
         "description": "",
         "default": true
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "structural-holes": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "constraint",
-        "enum": [
-          "constraint",
-          "effective_size"
-        ]
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
       }
     },
     "required": [],

@@ -4,14 +4,14 @@
 namespace graphmine::runtime {
 namespace {
 using namespace family_util;
-const ViewProfile topology{"graph-isomorphism-canonical-labeling:nauty:simple", {"graph-isomorphism-canonical-labeling"},
+const ViewProfile topology{"graph-isomorphism-canonical-labeling:canonical:simple", {"graph-isomorphism-canonical-labeling"},
   R"({"kind":"csr","direction":"keep","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 struct Canonical { json::object graph; json::array mapping; std::vector<VertexIndex> order; std::string key; };
-Canonical canonicalize(const Graph& graph,const std::string& semantics,const json::value& root,bool tree,Work& work) {
+Canonical canonicalize(const Graph& graph,const std::string& semantics,const json::value& root,bool tree,const std::string& backend,Work& work) {
   const auto built=consume_view(graph,topology,work,ViewBudget::algorithm_owned);
   const auto& view=std::get<CsrView>(built->view);
   const auto n=view.vertices.to_original.size();
-  if(n>INT32_MAX)throw Failure("unsupported_input","Nauty requires INT32_MAX vertices");
+  if(n>INT32_MAX)throw Failure("unsupported_input","Canonical-labeling profiles support at most INT32_MAX vertices");
   json::array edges,colors;
   std::set<std::pair<std::size_t,std::size_t>> pairs;
   for(std::size_t u=0;u<n;++u)for(auto p=view.offsets[u];p<view.offsets[u+1];++p) {
@@ -39,15 +39,19 @@ Canonical canonicalize(const Graph& graph,const std::string& semantics,const jso
   }
   int color=0;for(auto& entry:palette)entry.second=color++;
   for(const auto& key:color_keys)colors.push_back(palette.at(key));
-  const auto response=nauty_call(n,edges,colors,graph.directed(),work);
+  json::object response;
+  if(backend=="igraph") {
+    json::array weighted_edges;for(const auto& edge:edges){auto row=edge.as_array();row.push_back(1.0);weighted_edges.push_back(row);}
+    response=igraph_call(n,weighted_edges,graph.directed(),false,"canonical",{{"colors",colors}},work);
+  } else response=nauty_call(n,edges,colors,graph.directed(),work);
   const auto& raw_order=response.at("order").as_array();
-  if(raw_order.size()!=n)throw Failure("backend_failure","Nauty lost a canonical vertex");
+  if(raw_order.size()!=n)throw Failure("backend_failure","Canonical-labeling backend lost a vertex");
   std::vector<VertexIndex> order,inverse(n);
   std::vector<bool> seen(n,false);
   json::array vertices,mapping,canonical_colors;
   for(std::size_t i=0;i<n;++i) {
-    const auto old=uint(raw_order[i],"Nauty order");
-    if(old>=n || seen[old])throw Failure("backend_failure","Invalid nauty canonical permutation");
+    const auto old=uint(raw_order[i],"canonical order");
+    if(old>=n || seen[old])throw Failure("backend_failure","Invalid canonical permutation");
     seen[old]=true;inverse[old]=i;order.push_back(view.vertices.to_original[old]);
     json::object vertex{{"id",i}};
     if(semantics=="vertex_type" && !labels[old].is_null())vertex["type"]=labels[old];
@@ -61,26 +65,26 @@ Canonical canonicalize(const Graph& graph,const std::string& semantics,const jso
   }
   for(const auto& value:response.at("canonical_edges").as_array()) {
     const auto& row=value.as_array();
-    if(row.size()!=2)throw Failure("backend_failure","Invalid nauty canonical edge");
+    if(row.size()!=2)throw Failure("backend_failure","Invalid canonical edge");
     auto u=uint(row[0],"canonical source"),v=uint(row[1],"canonical target");
     if(u>=n || v>=n || u==v || (!graph.directed() && u>v) || !actual.emplace(u,v).second)
-      throw Failure("backend_failure","Invalid or repeated nauty canonical edge");
+      throw Failure("backend_failure","Invalid or repeated canonical edge");
   }
-  if(expected!=actual)throw Failure("backend_failure","Nauty canonical edges disagree with its permutation");
+  if(expected!=actual)throw Failure("backend_failure","Canonical edges disagree with the returned permutation");
   json::array canonical_edges,edge_key;
   for(const auto& [u,v]:actual) {
     edge_key.push_back(json::array{u,v});
     canonical_edges.push_back(json::object{{"id",canonical_edges.size()},{"source",u},{"target",v}});
   }
-  const auto key=json::serialize(json::array{"nauty-2.9.3-dense-v1",graph.directed(),semantics,canonical_colors,edge_key});
-  json::object result{{"graph",{{"id","canonical:nauty:"+input_fingerprint(json::value(key))},
+  const auto key=json::serialize(json::array{backend=="igraph"?"igraph-1.0.0-bliss-fl-v1":"nauty-2.9.3-dense-v1",graph.directed(),semantics,canonical_colors,edge_key});
+  json::object result{{"graph",{{"id","canonical:"+backend+":"+input_fingerprint(json::value(key))},
         {"directed",graph.directed()},{"allows_self_loops",false},{"allows_parallel_edges",false}}},
       {"vertices",vertices},{"edges",canonical_edges}};
   work.output(vertices.size()+mapping.size()+canonical_edges.size());
   return {result,mapping,order,key};
 }
 }
-json::object nauty_similarity(const Graph& graph,const json::object& args,const std::string&,int,Work& work) {
+json::object nauty_similarity(const Graph& graph,const json::object& args,const std::string& backend,int,Work& work) {
   using namespace family_util;
   fields(args,{"mode","other_graph","root","other_root","label_semantics"});
   const auto mode=choice(args,"mode","tree",{"tree","rooted_tree","canonical_labeling","isomorphism"}),
@@ -94,7 +98,7 @@ json::object nauty_similarity(const Graph& graph,const json::object& args,const 
   if(!tree && !root.is_null())throw Failure("unsupported_input","Roots are supported in tree modes only");
   require(mode=="canonical_labeling" || !other_input.is_null(),"Comparison mode requires other_graph");
   require(mode!="canonical_labeling" || other_input.is_null(),"Canonical labeling takes one graph");
-  const auto first=canonicalize(graph,semantics,root,tree,work);
+  const auto first=canonicalize(graph,semantics,root,tree,backend,work);
   json::object data{{"canonical_graph",first.graph},{"canonical_mapping",first.mapping},
       {"canonical_id",first.graph.at("graph").as_object().at("id")}};
   auto canonical_mapping=result_port("cross_graph_mapping",first.mapping);
@@ -102,7 +106,7 @@ json::object nauty_similarity(const Graph& graph,const json::object& args,const 
   json::object ports{{"canonical_graph",result_port("graph",first.graph)},{"canonical_mapping",canonical_mapping}};
   if(!other_input.is_null()) {
     const auto other=parse_graph(other_input);
-    const auto second=canonicalize(other,semantics,other_root,tree,work);
+    const auto second=canonicalize(other,semantics,other_root,tree,backend,work);
     const bool same=first.key==second.key;
     json::array mapping;
     if(same)for(std::size_t i=0;i<first.order.size();++i)
@@ -115,7 +119,7 @@ json::object nauty_similarity(const Graph& graph,const json::object& args,const 
     work.output(first.order.size()*3+first.graph.at("edges").as_array().size()+mapping.size());
   }
   auto result=output({{"mode",mode},{"other_graph",other_input},{"root",root},{"other_root",other_root},{"label_semantics",semantics}},data,ports);
-  result["diagnostics"]=json::object{{"canonical_namespace","nauty-2.9.3-dense-v1"},
+  result["diagnostics"]=json::object{{"canonical_namespace",backend=="igraph"?"igraph-1.0.0-bliss-fl-v1":"nauty-2.9.3-dense-v1"},
       {"normalization","drop loops; collapse parallel edges; ignore weights and edge labels; optional vertex type colors"},
       {"canonical_vertex_namespace","synthetic 0..n-1; canonical_mapping source IDs retain original types"},
       {"mapping_uniqueness","automorphisms can produce different valid vertex correspondences"}};

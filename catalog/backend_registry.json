@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 122,
-  "validated_backend_count": 255,
+  "validated_backend_count": 264,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1549,6 +1549,197 @@
           "validation_reports": [
             "validation/extension/sklearn/focused.xml",
             "validation/extension/sklearn/installed.xml"
+          ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph-greedy-modularity-clauset",
+          "display_name": "igraph / Clauset\u2013Newman\u2013Moore",
+          "topic": "community_detection",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_community_fastgreedy, igraph_vector_which_max, igraph_community_to_membership",
+            "evidence_status": "requires_matching_validation_report",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "num_communities": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "hierarchy": "upstream maximum-modularity cut; no global optimum certification",
+            "trajectory_selection": "Select first maximum from the upstream modularity trajectory, including its final cut; the pinned membership shortcut omits that final cut. Empty/edgeless membership remains the original upstream singleton result."
+          },
+          "extension_csv_ids": [
+            147
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
+          ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph-girvan-newman-edge",
+          "display_name": "igraph / Girvan\u2013Newman",
+          "topic": "community_detection",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_community_edge_betweenness, igraph_community_to_membership",
+            "evidence_status": "requires_matching_validation_report",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "girvan_newman"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "graph": "connected undirected graph with at least two vertices",
+            "hierarchy": "shared default means first split (two communities); explicit num_communities>=2 requests upstream hierarchy cut"
+          },
+          "extension_csv_ids": [
+            153
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
+          ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph-walktrap",
+          "display_name": "igraph / Walktrap",
+          "topic": "community_detection",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_community_walktrap, igraph_community_to_membership",
+            "evidence_status": "requires_matching_validation_report",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "walktrap"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "walk_length": 4,
+            "hierarchy": "null num_communities selects upstream maximum-modularity cut; explicit count selects upstream hierarchy cut",
+            "weights": "Nonnegative strengths; every nonisolated vertex must have positive weighted strength, matching upstream Walktrap. Isolated vertices and edgeless graphs are supported."
+          },
+          "extension_csv_ids": [
+            155
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
           ]
         }
       ]
@@ -4079,6 +4270,39 @@
           "validation_reports": [
             "validation/extension/boost/focused.xml"
           ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph",
+          "display_name": "igraph / Lengauer\u2013Tarjan",
+          "topic": "dominator_tree",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_dominator_tree",
+            "evidence_status": "requires_matching_validation_report",
+            "graph": "directed unweighted simple projection; drop loops and collapse parallel arcs",
+            "root": "root dominates itself; unreachable vertices have null immediate_dominator"
+          },
+          "extension_csv_ids": [
+            23
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
+          ]
         }
       ]
     },
@@ -6003,6 +6227,46 @@
           "extension_csv_ids": [
             242
           ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph",
+          "display_name": "igraph / Burt constraint",
+          "topic": "structural_holes",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_constraint",
+            "evidence_status": "requires_matching_validation_report",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "constraint"
+                ]
+              }
+            },
+            "scope": "constraint only; effective_size has no established original upstream entrypoint and is rejected",
+            "normalization": "preserve direction; drop loops; collapse unit edges or sum nonnegative edge strengths; undefined scores are null"
+          },
+          "extension_csv_ids": [
+            241
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
+          ]
         }
       ]
     },
@@ -6126,6 +6390,43 @@
             "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
             "upstream_entrypoint": "densenauty; unchanged upstream algorithms"
           }
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph",
+          "display_name": "igraph / BLISS canonical labeling",
+          "topic": "graph_isomorphism_canonical_labeling",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_canonical_permutation (IGRAPH_BLISS_FL), igraph_permute_vertices",
+            "evidence_status": "requires_matching_validation_report",
+            "labels": "unlabeled or exact vertex type colors",
+            "normalization": "drop loops; collapse parallel edges; ignore weights and edge labels",
+            "modes": "tree, rooted_tree, canonical_labeling, isomorphism; preserve shared default tree",
+            "canonical_namespace": "igraph-1.0.0-bliss-fl-v1; compare canonical forms only within this backend/version/options",
+            "vertices": "at most INT32_MAX",
+            "csv_correction": "CSV says nauty / Traces; pinned igraph implements BLISS, not nauty or Traces"
+          },
+          "extension_csv_ids": [
+            247
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
+          ]
         }
       ]
     },
@@ -6379,6 +6680,57 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             270
+          ]
+        },
+        {
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "completion_gate": "focused_fixture_and_installed_consumer_passed; next_aggregate_regressions_pending",
+          "id": "igraph",
+          "display_name": "igraph / connected induced triad census",
+          "topic": "graph_motif_counting",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "typed_external_ids",
+            "unchanged_pinned_upstream"
+          ],
+          "limits": {
+            "upstream_entrypoint": "igraph_triad_census",
+            "evidence_status": "requires_matching_validation_report",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              },
+              "list_instances": {
+                "choices": [
+                  false
+                ]
+              },
+              "occurrence_identity": {
+                "choices": [
+                  "unique_vertex_set_and_mapping_class"
+                ]
+              }
+            },
+            "scope": "directed connected three-vertex motif queries cover 13 of 16 census classes; disconnected motifs, instance listing and all_embeddings are rejected",
+            "counts": "choose(n,3) must not exceed 2^53-1; integer census values are checked before conversion",
+            "normalization": "drop loops; collapse parallel arcs; ignore weights and labels"
+          },
+          "extension_csv_ids": [
+            267
+          ],
+          "validation_reports": [
+            "validation/extension/igraph/focused.xml",
+            "validation/extension/igraph/installed/summary.json"
           ]
         }
       ]

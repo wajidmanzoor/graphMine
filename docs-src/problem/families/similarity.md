@@ -89,7 +89,7 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional), `networkx-community-aware-scores` (python; optional) | `libcugraph`, `libcugraph-overlap-coefficient-link`, `libcugraph-sorensen-dice-link`, `cugraph` (python; optional) | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional), `networkx-community-aware-scores` (python; optional) | `libcugraph` (optional build), `libcugraph-overlap-coefficient-link` (optional build), `libcugraph-sorensen-dice-link` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
@@ -240,9 +240,9 @@ G and H are normalized simple graphs. Source and target mappings retain typed ex
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `nauty`, `networkx` (python; optional) | — | Exact |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `nauty`, `igraph`, `networkx` (python; optional) | — | Exact |
 
-**`graph-isomorphism-canonical-labeling`** — Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.
+**`graph-isomorphism-canonical-labeling`** — Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty or igraph BLISS. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.
 
 ### Run it
 
@@ -263,3 +263,4 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Rooted / unrooted tree isomorphism (AHU) — NetworkX](https://doi.org/10.1016/j.jsc.2013.09.003). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Nauty dense canonical labeling. Research reference, date not recorded · [Author code](https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz).
+- igraph 1.0.0 native APIs; BLISS canonical labeling. Research reference, date not recorded · [Author code](https://github.com/igraph/igraph).

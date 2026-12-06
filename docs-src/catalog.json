@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+  "native_implementation_sha256": "475c736e89896802c89272a087511d920ef393db37fdaaef9ae66cfe2d635252",
   "source_sha256": {
-    "catalog/algo.json": "b4bcd1cfc34ecd347027351c7757f7d55ff31e3ea3528e1173a871e50f2f7e92",
-    "catalog/artifact_sources.json": "4b9bd1c8d570a76d864ec831be3b314de08e57c7dae6e50a917c61c86bb52335",
+    "catalog/algo.json": "879b367a616800c43cf2407f77f14b83a34b8d5de0a0e681e11efa5b51fe0d23",
+    "catalog/artifact_sources.json": "842ff35d9352d802da7cb6b88f2b223ba2f4dc3918d76f9143c47519e5841d40",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -52,7 +52,7 @@
     "problems/13_subgraph_isomorphism/problem.json": "b5164ef84441ebebc164ef89af8c3ce41e1a54940ea82826bf4e917e0a308d8c",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "893aaea278c551b563545881635a7fda3bbab3768a9d8bb376c6c330c8c37fa1",
+    "problems/16_community_detection/problem.json": "e3d551ee1a1b6b3a087877be24e98f4f6cf64cc59fed4580e76534a8282f731c",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "1d74e2ac2ccc1afd96937e881fe1f33330900f8557e4a7d0c86f65276a4204ce",
     "problems/19_link_prediction/problem.json": "0292b5632a6cb4610fb70118ddb16c6a1dea7ac387f20b0b574d078096ecd75e",
@@ -142,7 +142,7 @@
     "formal_problems": 126,
     "utility_problems": 1,
     "operations": 142,
-    "research_algorithms": 429
+    "research_algorithms": 430
   },
   "families": [
     {
@@ -4444,9 +4444,10 @@
               "infomap",
               "asynchronous_fluid",
               "girvan_newman",
-              "spectral"
+              "spectral",
+              "walktrap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only. Explicit walktrap uses the unchanged igraph four-step random-walk hierarchy, choosing its maximum-modularity cut when num_communities is null or the requested attainable cut otherwise. No global optimum is certified."
           },
           {
             "name": "label_propagation_iterations",
@@ -19369,6 +19370,16 @@
           "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "igraph_1_0_0_native",
+          "title": "igraph 1.0.0 native APIs; BLISS canonical labeling",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/igraph/igraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -19631,7 +19642,7 @@
         {
           "id": "metis",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "METIS / GKlib",
@@ -19875,7 +19886,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -19909,7 +19920,7 @@
         {
           "id": "libcugraph-sampled-betweenness",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -19929,7 +19940,7 @@
         {
           "id": "networkit-brandes-betweenness",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -20224,7 +20235,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -20517,7 +20528,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -20691,7 +20702,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -21132,7 +21143,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -21154,7 +21165,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -21355,7 +21366,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; explicit walktrap uses the pinned igraph random-walk hierarchy. ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -21415,7 +21426,8 @@
             "infomap",
             "asynchronous_fluid",
             "girvan_newman",
-            "spectral"
+            "spectral",
+            "walktrap"
           ]
         },
         "label_propagation_iterations": {
@@ -21462,7 +21474,7 @@
         {
           "id": "networkit-label-propagation-lpa",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -21488,7 +21500,7 @@
         {
           "id": "lagraph",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -21510,7 +21522,7 @@
         {
           "id": "infomap",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Infomap",
@@ -21532,7 +21544,7 @@
         {
           "id": "libcugraph-ensemble-clustering-ecg",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -21560,7 +21572,7 @@
         {
           "id": "libcugraph-leiden-community-detection",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -21584,7 +21596,7 @@
         {
           "id": "libcugraph-louvain-modularity-optimization",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -21607,9 +21619,161 @@
           }
         },
         {
-          "id": "networkit-louvain-leiden-networkit",
+          "id": "igraph-greedy-modularity-clauset",
           "device": "cpu",
           "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_fastgreedy, igraph_vector_which_max, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "num_communities": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "hierarchy": "upstream maximum-modularity cut; no global optimum certification",
+            "trajectory_selection": "Select first maximum from the upstream modularity trajectory, including its final cut; the pinned membership shortcut omits that final cut. Empty/edgeless membership remains the original upstream singleton result.",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "igraph-girvan-newman-edge",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_edge_betweenness, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "girvan_newman"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "graph": "connected undirected graph with at least two vertices",
+            "hierarchy": "shared default means first split (two communities); explicit num_communities>=2 requests upstream hierarchy cut",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "igraph-walktrap",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "approximate",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_community_walktrap, igraph_community_to_membership",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "walktrap"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "walk_length": 4,
+            "hierarchy": "null num_communities selects upstream maximum-modularity cut; explicit count selects upstream hierarchy cut",
+            "weights": "Nonnegative strengths; every nonisolated vertex must have positive weighted strength, matching upstream Walktrap. Isolated vertices and edgeless graphs are supported.",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
+          "id": "networkit-louvain-leiden-networkit",
+          "device": "cpu",
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -22144,7 +22308,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -22250,7 +22414,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -22556,7 +22720,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -22705,7 +22869,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -23209,7 +23373,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -23222,6 +23386,26 @@
             "evidence_status": "requires_matching_validation_report",
             "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents.",
             "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_dominator_tree",
+            "graph": "directed unweighted simple projection; drop loops and collapse parallel arcs",
+            "root": "root dominates itself; unreachable vertices have null immediate_dominator",
+            "license_file": "library/third_party/igraph/COPYING"
           }
         },
         {
@@ -23384,7 +23568,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -23515,7 +23699,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -23852,7 +24036,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -23872,7 +24056,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -24214,7 +24398,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -24448,7 +24632,7 @@
         {
           "id": "gbolt",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "gBolt",
@@ -24560,7 +24744,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -25739,7 +25923,7 @@
       "problem_id": "graph_isomorphism_canonical_labeling",
       "family": "similarity",
       "title": "Compare graphs and compute canonical labels",
-      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty or igraph BLISS. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -25824,6 +26008,30 @@
             "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
             "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
             "license_file": "library/third_party/nauty/COPYRIGHT"
+          }
+        },
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_canonical_permutation (IGRAPH_BLISS_FL), igraph_permute_vertices",
+            "labels": "unlabeled or exact vertex type colors",
+            "normalization": "drop loops; collapse parallel edges; ignore weights and edge labels",
+            "modes": "tree, rooted_tree, canonical_labeling, isomorphism; preserve shared default tree",
+            "canonical_namespace": "igraph-1.0.0-bliss-fl-v1; compare canonical forms only within this backend/version/options",
+            "vertices": "at most INT32_MAX",
+            "csv_correction": "CSV says nauty / Traces; pinned igraph implements BLISS, not nauty or Traces",
+            "license_file": "library/third_party/igraph/COPYING"
           }
         },
         {
@@ -26254,7 +26462,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -26733,7 +26941,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -26997,7 +27205,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -27078,7 +27286,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -27346,7 +27554,7 @@
         {
           "id": "mt-kahypar",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Mt-KaHyPar",
@@ -27369,7 +27577,7 @@
         {
           "id": "kahypar",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "KaHyPar",
@@ -27488,7 +27696,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -27991,7 +28199,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -28024,7 +28232,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -28223,7 +28431,7 @@
         {
           "id": "cuplex",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cugraph-gthinker",
@@ -28289,7 +28497,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -28444,7 +28652,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -28464,7 +28672,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -28622,7 +28830,7 @@
         {
           "id": "cuvs",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuVS",
@@ -28647,7 +28855,7 @@
         {
           "id": "faiss",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "FAISS HNSW",
@@ -29225,7 +29433,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -29241,7 +29449,7 @@
         {
           "id": "libcugraph-overlap-coefficient-link",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -29263,7 +29471,7 @@
         {
           "id": "libcugraph-sorensen-dice-link",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -29437,7 +29645,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -29460,7 +29668,7 @@
         {
           "id": "lagraph",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C/C++",
           "library": "LAGraph / SuiteSparse:GraphBLAS",
@@ -29655,7 +29863,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -29671,7 +29879,7 @@
         {
           "id": "boost-johnson-s-all",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -29689,7 +29897,7 @@
         {
           "id": "boost-floyd-warshall",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -29915,7 +30123,7 @@
         {
           "id": "boost-dinic-edmonds-karp",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -29933,7 +30141,7 @@
         {
           "id": "boost-push-relabel",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -29951,7 +30159,7 @@
         {
           "id": "lemon-dinic-edmonds-karp",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "LEMON",
@@ -29968,7 +30176,7 @@
         {
           "id": "lemon-push-relabel",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "LEMON",
@@ -30996,7 +31204,7 @@
         {
           "id": "kamis",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "KaMIS",
@@ -31517,6 +31725,44 @@
           }
         },
         {
+          "id": "igraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_triad_census",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              },
+              "list_instances": {
+                "choices": [
+                  false
+                ]
+              },
+              "occurrence_identity": {
+                "choices": [
+                  "unique_vertex_set_and_mapping_class"
+                ]
+              }
+            },
+            "scope": "directed connected three-vertex motif queries cover 13 of 16 census classes; disconnected motifs, instance listing and all_embeddings are rejected",
+            "counts": "choose(n,3) must not exceed 2^53-1; integer census values are checked before conversion",
+            "normalization": "drop loops; collapse parallel arcs; ignore weights and labels",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
+        {
           "id": "graphminer",
           "device": "gpu",
           "compiled": false,
@@ -31682,7 +31928,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -33306,7 +33552,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -33618,7 +33864,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -33770,7 +34016,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -33868,7 +34114,7 @@
         {
           "id": "fastqc",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cugraph-gthinker",
@@ -34440,7 +34686,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -35289,7 +35535,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -35305,7 +35551,7 @@
         {
           "id": "lemon",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "LEMON",
@@ -35328,7 +35574,7 @@
         {
           "id": "boost-bellman-ford-negative",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -35350,7 +35596,7 @@
         {
           "id": "boost-bidirectional-dijkstra-point",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -35669,7 +35915,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
@@ -35960,35 +36206,29 @@
       "family": "importance",
       "title": "Structural holes",
       "description": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "constraint",
           "choices": [
             "constraint",
             "effective_size"
-          ],
-          "nullable": false
+          ]
         },
         "weight_mode": {
           "kind": "string",
           "required": false,
-          "description": "",
+          "nullable": false,
           "default": "unweighted",
           "choices": [
             "unweighted",
             "edge_weight"
-          ],
-          "nullable": false
+          ]
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "scores": {
           "type": "vertex_scores",
@@ -35996,6 +36236,33 @@
         }
       },
       "backends": [
+        {
+          "id": "igraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "igraph 1.0.0",
+          "quality": "exact",
+          "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+          "source": "https://github.com/igraph/igraph",
+          "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "upstream_entrypoint": "igraph_constraint",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "constraint"
+                ]
+              }
+            },
+            "scope": "constraint only; effective_size has no established original upstream entrypoint and is rejected",
+            "normalization": "preserve direction; drop loops; collapse unit edges or sum nonnegative edge strengths; undefined scores are null",
+            "license_file": "library/third_party/igraph/COPYING"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -36012,10 +36279,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "subgraph-centrality",
@@ -36143,7 +36414,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -36781,7 +37052,7 @@
         {
           "id": "boost",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "Boost Graph Library",
@@ -37061,7 +37332,7 @@
         {
           "id": "libcugraph-vertex-triangle-counting",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",

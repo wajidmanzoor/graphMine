@@ -2249,9 +2249,10 @@
               "infomap",
               "asynchronous_fluid",
               "girvan_newman",
-              "spectral"
+              "spectral",
+              "walktrap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only. Explicit walktrap uses the unchanged igraph four-step random-walk hierarchy, choosing its maximum-modularity cut when num_communities is null or the requested attainable cut otherwise. No global optimum is certified."
           },
           {
             "name": "label_propagation_iterations",

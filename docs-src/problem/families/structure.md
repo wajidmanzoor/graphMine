@@ -41,7 +41,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`planarity`](../explorer.md#problem/planarity) | `boost`, `networkx` (python; optional) | — | Exact |
+| [`planarity`](../explorer.md#problem/planarity) | `boost` (optional build), `networkx` (python; optional) | — | Exact |
 
 **`planarity`** — Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.
 

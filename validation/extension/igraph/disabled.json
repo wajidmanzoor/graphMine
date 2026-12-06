@@ -1,0 +1,127 @@
+{
+  "option": "GRAPHMINE_WITH_IGRAPH=OFF",
+  "profiles": [
+    {
+      "problem": "motif-counting",
+      "id": "igraph",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "exact",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "community-detection",
+      "id": "igraph-greedy-modularity-clauset",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "approximate",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "community-detection",
+      "id": "igraph-girvan-newman-edge",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "approximate",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "community-detection",
+      "id": "igraph-walktrap",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "approximate",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "graph-isomorphism-canonical-labeling",
+      "id": "igraph",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "exact",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "dominator-tree",
+      "id": "igraph",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "exact",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    },
+    {
+      "problem": "structural-holes",
+      "id": "igraph",
+      "device": "cpu",
+      "compiled": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "igraph",
+      "quality": "exact",
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-3.0-or-later",
+      "source": "https://github.com/igraph/igraph",
+      "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597"
+    }
+  ],
+  "binary_sha256": "c32cf338ae8b854b63bae90a33f53f61cff323fcbc52ccb30a35172992046ddf",
+  "request": {
+    "command": "run",
+    "problem": "structural-holes",
+    "graph": {
+      "graph": {
+        "id": "disabled",
+        "directed": false,
+        "allows_self_loops": false,
+        "allows_parallel_edges": false
+      },
+      "vertices": [
+        {
+          "id": 0
+        }
+      ],
+      "edges": []
+    },
+    "backend": "igraph",
+    "device": "cpu",
+    "parameters": {}
+  },
+  "response": {
+    "error": {
+      "code": "backend_unavailable",
+      "message": "Selected native backend was not compiled"
+    }
+  },
+  "returncode": 2,
+  "worker_absent": true,
+  "native_implementation_sha256": "475c736e89896802c89272a087511d920ef393db37fdaaef9ae66cfe2d635252"
+}

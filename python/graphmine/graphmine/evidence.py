@@ -24,6 +24,8 @@ def sha(path):
 
 
 def _worker_name(backend):
+    if backend.startswith("igraph"):
+        return "igraph"
     if backend.startswith("networkit"):
         return "networkit"
     if backend in {"lagraph", "metis", "faiss", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"}:
@@ -44,7 +46,7 @@ def native_worker_inventory(library, catalog, hash_file=None):
                   [directory / "../libexec/graphmine", directory])
     binaries, dependencies = {}, {}
     for name in sorted(enabled):
-        display = {"networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "faiss": "FAISS", "nauty": "nauty", "gbolt": "gBolt", "infomap": "Infomap", "cuvs": "cuVS", "kamis": "KaMIS", "mt-kahypar": "Mt-KaHyPar", "kahypar": "KaHyPar", "cugraph-gthinker": "Private cuGraph fork"}[name]
+        display = {"igraph": "igraph", "networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "faiss": "FAISS", "nauty": "nauty", "gbolt": "gBolt", "infomap": "Infomap", "cuvs": "cuVS", "kamis": "KaMIS", "mt-kahypar": "Mt-KaHyPar", "kahypar": "KaHyPar", "cugraph-gthinker": "Private cuGraph fork"}[name]
         worker = next((p / ("graphmine-worker-" + name) for p in candidates
                        if (p / ("graphmine-worker-" + name)).is_file()), None)
         if worker is None:
@@ -156,7 +158,7 @@ def verify_report(root, report, implementation, binary, hash_file=None):
         bound_workers = {Path(name).name for name in worker_files.get("binaries", {})}
         for name in observed_workers:
             if ("graphmine-worker-" + name) not in bound_workers or not metadata.get("workers_unchanged_during_run"):
-                display = {"networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "faiss": "FAISS", "nauty": "nauty", "gbolt": "gBolt", "infomap": "Infomap", "cuvs": "cuVS", "kamis": "KaMIS", "mt-kahypar": "Mt-KaHyPar", "kahypar": "KaHyPar", "cugraph-gthinker": "Private cuGraph fork"}[name]
+                display = {"igraph": "igraph", "networkit": "NetworKit", "lagraph": "LAGraph", "metis": "METIS", "faiss": "FAISS", "nauty": "nauty", "gbolt": "gBolt", "infomap": "Infomap", "cuvs": "cuVS", "kamis": "KaMIS", "mt-kahypar": "Mt-KaHyPar", "kahypar": "KaHyPar", "cugraph-gthinker": "Private cuGraph fork"}[name]
                 raise ValueError(f"{display} reports must bind the executed worker")
         for files in worker_files.values():
             for name, digest in files.items():

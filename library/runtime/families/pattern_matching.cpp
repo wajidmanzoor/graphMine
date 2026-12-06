@@ -49,8 +49,9 @@ json::object subgraph_isomorphism(const Graph& graph, const json::object& args, 
                 {{"matches", port}}, complete);
 }
 
-json::object motif_counting(const Graph& graph, const json::object& args, const std::string&, int,
+json::object motif_counting(const Graph& graph, const json::object& args, const std::string& backend, int,
                             Work& work) {
+  if(backend=="igraph")return igraph_extension("motif-counting",graph,args,work);
   using namespace family_util;
   fields(args,
          {"motifs", "induced", "occurrence_identity", "list_instances", "result_limit_per_motif"},

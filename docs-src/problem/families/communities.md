@@ -46,9 +46,9 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa`, `lagraph`, `infomap`, `networkit-louvain-leiden-networkit`, `networkx` (python; optional), `networkx-asynchronous-fluid-communities` (python; optional), `networkx-girvan-newman-edge` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional), `sklearn` (python; optional) | `libcugraph-ensemble-clustering-ecg`, `libcugraph-leiden-community-detection`, `libcugraph-louvain-modularity-optimization`, `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build), `nx-cugraph` (python; optional) | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa` (optional build), `lagraph` (optional build), `infomap` (optional build), `igraph-greedy-modularity-clauset`, `igraph-girvan-newman-edge`, `igraph-walktrap`, `networkit-louvain-leiden-networkit` (optional build), `networkx` (python; optional), `networkx-asynchronous-fluid-communities` (python; optional), `networkx-girvan-newman-edge` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional), `sklearn` (python; optional) | `libcugraph-ensemble-clustering-ecg` (optional build), `libcugraph-leiden-community-detection` (optional build), `libcugraph-louvain-modularity-optimization` (optional build), `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build), `nx-cugraph` (python; optional) | Parameter dependent |
 
-**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.
+**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; explicit walktrap uses the pinned igraph random-walk hierarchy. ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.
 
 ### Run it
 
@@ -201,7 +201,7 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `networkx-kernighan-lin-bisection` (python; optional), `networkx-lukes-tree-partitioning` (python; optional), `networkx-spectral-modularity-bipartition` (python; optional), `scipy` (python; optional) | — | Exact |
+| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis` (optional build), `networkx-kernighan-lin-bisection` (python; optional), `networkx-lukes-tree-partitioning` (python; optional), `networkx-spectral-modularity-bipartition` (python; optional), `scipy` (python; optional) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -252,7 +252,7 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `mt-kahypar`, `kahypar`, `scipy` (python; optional) | — | Exact |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `mt-kahypar` (optional build), `kahypar` (optional build), `scipy` (python; optional) | — | Exact |
 
 **`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.
 
@@ -347,7 +347,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-quality-metrics`](../explorer.md#problem/community_quality_metrics) | `networkit`, `networkx` (python; optional) | — | Exact |
+| [`community-quality-metrics`](../explorer.md#problem/community_quality_metrics) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
 
 **`community-quality-metrics`** — Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.
 

@@ -56,7 +56,7 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional), `networkx-bfs-layers` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional), `networkx-bfs-layers` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
@@ -107,7 +107,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative` (optional build), `boost-bidirectional-dijkstra-point` (optional build), `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -163,7 +163,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `boost-johnson-s-all`, `boost-floyd-warshall`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `boost-johnson-s-all` (optional build), `boost-floyd-warshall` (optional build), `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.
 
@@ -355,7 +355,7 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `boost`, `networkx` (python; optional), `networkx-yen-s-k` (python; optional) | — | Exact |
+| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `boost` (optional build), `networkx` (python; optional), `networkx-yen-s-k` (python; optional) | — | Exact |
 
 **`bounded-paths-cycles`** — Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.
 
@@ -585,7 +585,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`dominator-tree`](../explorer.md#problem/dominator_tree) | `boost`, `networkx` (python; optional) | — | Exact |
+| [`dominator-tree`](../explorer.md#problem/dominator_tree) | `boost` (optional build), `igraph`, `networkx` (python; optional) | — | Exact |
 
 **`dominator-tree`** — Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
 
@@ -758,7 +758,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`negative-cycles-min-mean-cycle`](../explorer.md#problem/negative_cycles_min_mean_cycle) | `boost`, `networkx` (python; optional) | — | Exact |
+| [`negative-cycles-min-mean-cycle`](../explorer.md#problem/negative_cycles_min_mean_cycle) | `boost` (optional build), `networkx` (python; optional) | — | Exact |
 
 **`negative-cycles-min-mean-cycle`** — Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.
 
@@ -802,7 +802,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`transitive-reduction-condensation`](../explorer.md#problem/transitive_reduction_condensation) | `boost`, `networkx` (python; optional) | — | Exact |
+| [`transitive-reduction-condensation`](../explorer.md#problem/transitive_reduction_condensation) | `boost` (optional build), `networkx` (python; optional) | — | Exact |
 
 **`transitive-reduction-condensation`** — Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.
 

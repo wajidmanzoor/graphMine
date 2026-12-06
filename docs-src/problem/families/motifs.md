@@ -43,7 +43,7 @@ Each unordered triple is counted once after the contract's normalization.
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` (optional build) | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting`, `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting` (optional build), `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
@@ -195,7 +195,7 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional), `networkx-4-5-cycle` (python; optional), `networkx-triadic-census-16` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `igraph`, `networkx` (python; optional), `networkx-4-5-cycle` (python; optional), `networkx-triadic-census-16` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
 

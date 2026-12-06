@@ -1,0 +1,29 @@
+3817203 execve("/tmp/graphmine-igraph-installed/consumer/build/consumer_c", ["/tmp/graphmine-igraph-installed/"...], 0x7ffd795fc3a8 /* 54 vars */) = 0
+3817204 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-3jtSIH/req"..., "/tmp/graphmine-worker-3jtSIH/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817204 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817204, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817205 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-HU6siU/req"..., "/tmp/graphmine-worker-HU6siU/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817205 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817205, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817206 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-OZRKge/req"..., "/tmp/graphmine-worker-OZRKge/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817206 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817206, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817207 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-oM2Tpq/req"..., "/tmp/graphmine-worker-oM2Tpq/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817207 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817207, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817208 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-VSYc0M/req"..., "/tmp/graphmine-worker-VSYc0M/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817208 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817208, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817209 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-NyrQ36/req"..., "/tmp/graphmine-worker-NyrQ36/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817209 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817209, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817210 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-mCYnR5/req"..., "/tmp/graphmine-worker-mCYnR5/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817210 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817210, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817211 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-43U9dq/req"..., "/tmp/graphmine-worker-43U9dq/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817211 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817211, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817212 execve("/tmp/graphmine-ext7-igraph-install/lib/../libexec/graphmine/graphmine-worker-igraph", ["/tmp/graphmine-ext7-igraph-insta"..., "/tmp/graphmine-worker-z8eCZY/req"..., "/tmp/graphmine-worker-z8eCZY/res"...], 0x64a11b2d5a80 /* 56 vars */) = 0
+3817212 +++ exited with 0 +++
+3817203 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3817212, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3817203 +++ exited with 0 +++

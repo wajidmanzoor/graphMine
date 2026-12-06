@@ -18,7 +18,7 @@ OPTIONS={
  'GRAPHMINE_NATIVE_OPTIMIZATION':'OFF','GRAPHMINE_PRIVATE_FORK_ARCHITECTURES':'89-real;89-virtual',
  'GRAPHMINE_FAISS_BLAS':'/usr/lib/x86_64-linux-gnu/libblas.so.3',
  'GRAPHMINE_FAISS_LAPACK':'/usr/lib/x86_64-linux-gnu/liblapack.so.3',
- **{'GRAPHMINE_WITH_'+name:'ON' for name in ['NETWORKIT','LEMON','BOOST_GRAPH','LAGRAPH','METIS','MT_KAHYPAR','KAHYPAR','KAMIS','INFOMAP','GBOLT','NAUTY','FAISS','CUGRAPH_GTHINKER','CUVS']}}
+ **{'GRAPHMINE_WITH_'+name:'ON' for name in ['NETWORKIT','LEMON','BOOST_GRAPH','LAGRAPH','METIS','MT_KAHYPAR','KAHYPAR','KAMIS','INFOMAP','GBOLT','NAUTY','IGRAPH','FAISS','CUGRAPH_GTHINKER','CUVS']}}
 
 def output(*cmd):return subprocess.check_output([str(x) for x in cmd],text=True).strip()
 def git(root,*args):return output('git','-C',root,*args)

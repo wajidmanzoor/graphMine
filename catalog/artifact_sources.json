@@ -7375,6 +7375,18 @@
       "license": "BSD-3-Clause",
       "backend_id": "sklearn",
       "execution_validation": "docs-internal/extension/sklearn_checks.json"
+    },
+    {
+      "topic_id": "graph_isomorphism_canonical_labeling",
+      "paper_id": "igraph_1_0_0_native",
+      "title": "igraph 1.0.0 native APIs; BLISS canonical labeling",
+      "code_url": "https://github.com/igraph/igraph",
+      "code_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+      "release_archive": "https://github.com/igraph/igraph/releases/download/1.0.0/igraph-1.0.0.tar.gz",
+      "release_sha256": "91e23e080634393dec4dfb02c2ae53ac4e3837172bb9047d32e39380b16c0bb0",
+      "license_file": "library/third_party/igraph/COPYING",
+      "license_note": "GPL-2.0-or-later general sources; GPL-2.0-only BLISS wrapper; LGPL-3.0-or-later bundled BLISS; all original source notices retained in archive. See PROVENANCE.json.",
+      "research_collection_only": false
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

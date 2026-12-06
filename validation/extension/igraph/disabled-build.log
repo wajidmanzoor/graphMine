@@ -1,0 +1,42 @@
+-- Found the following ICU libraries:
+--   uc (required): /usr/lib/x86_64-linux-gnu/libicuuc.so
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/graphmine-ext7-igraph-disabled
+[  6%] Built target graphmine_runtime_core
+[  7%] Built target graphmine_core_view_test
+[  8%] Building CXX object CMakeFiles/graphmine_runtime.dir/runtime.cpp.o
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/registry.cpp.o
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/representation_cache.cpp.o
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/view_profiles.cpp.o
+[ 12%] Building CXX object CMakeFiles/graphmine_runtime.dir/families/common.cpp.o
+[ 13%] Building CXX object CMakeFiles/graphmine_runtime.dir/families/graphlets.cpp.o
+[ 14%] Building CXX object CMakeFiles/graphmine_runtime.dir/thirdparty/igraph_extension.cpp.o
+[ 15%] Linking CXX shared library libgraphmine_runtime.so
+[ 74%] Built target graphmine_runtime
+[ 75%] Linking CXX executable graphmine-native
+[ 77%] Linking CXX executable graphmine_cpu_views_golden
+[ 76%] Linking CXX executable graphmine_normalizer_golden
+[ 78%] Linking CXX shared library libgraphmine_normalizer_audit.so
+[ 79%] Built target graphmine_normalizer_audit
+[ 80%] Built target graphmine_native_cli
+[ 81%] Built target graphmine_cpu_views_golden
+[ 81%] Built target graphmine_normalizer_golden
+[ 82%] Linking CXX executable graphmine_views_test
+[ 83%] Linking CXX executable graphmine_selection_test
+[ 84%] Linking CXX executable graphmine_flow_test
+[ 85%] Linking CXX executable graphmine_matching_test
+[ 87%] Built target graphmine_views_test
+[ 88%] Built target graphmine_selection_test
+[ 89%] Linking CXX executable graphmine_runtime_test
+[ 90%] Built target graphmine_flow_test
+[ 91%] Built target graphmine_matching_test
+[ 92%] Linking CXX executable graphmine_reference_test
+[ 92%] Linking CXX executable graphmine_structure_test
+[ 93%] Linking CXX executable graphmine_mining_test
+[ 94%] Built target graphmine_runtime_test
+[ 95%] Built target graphmine_reference_test
+[ 96%] Linking CXX executable graphmine_centrality_test
+[ 98%] Built target graphmine_structure_test
+[ 99%] Built target graphmine_mining_test
+[100%] Built target graphmine_centrality_test

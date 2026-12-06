@@ -147,6 +147,30 @@ std::string backend_support_reason(const std::string& problem, const std::string
       args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
     return "Negative-weight shortest paths require a Bellman-Ford backend";
   if (backend == "lemon" || backend.rfind("lemon-", 0) == 0 || backend == "boost" || backend.rfind("boost-", 0) == 0) return {};
+  if (backend == "igraph" || backend.rfind("igraph-",0)==0) {
+    if (problem=="structural-holes" && args.contains("mode") && args.at("mode")!="constraint")
+      return "igraph exposes constraint only; effective_size requires another backend";
+    if (problem=="community-detection") {
+      const std::map<std::string,std::string> methods{{"igraph-greedy-modularity-clauset","objective_optimization"},
+        {"igraph-girvan-newman-edge","girvan_newman"},{"igraph-walktrap","walktrap"}};
+      const auto method=args.contains("method")?string(args.at("method"),"method"):"objective_optimization";
+      if (!methods.count(backend) || methods.at(backend)!=method)
+        return "Explicit method must match the igraph community backend";
+      if (graph.directed()) return "igraph community profiles require undirected input";
+      if ((args.contains("quality_function") && args.at("quality_function")!="modularity") ||
+          (args.contains("solution_quality") && args.at("solution_quality")!="heuristic") ||
+          (args.contains("resolution") && number(args.at("resolution"),"resolution")!=1.) ||
+          (args.contains("seed") && uint(args.at("seed"),"seed")!=0))
+        return "igraph community profiles require heuristic modularity, resolution=1 and seed=0";
+      if (args.contains("label_propagation_iterations"))
+        return "igraph community profiles do not use a label iteration limit";
+      if (backend=="igraph-greedy-modularity-clauset" && args.contains("num_communities") && !args.at("num_communities").is_null())
+        return "igraph fastgreedy selects its upstream maximum-modularity hierarchy cut";
+      if (backend=="igraph-girvan-newman-edge" && args.contains("weight_mode") && args.at("weight_mode")!="unweighted")
+        return "igraph Girvan-Newman profile uses unweighted edge betweenness";
+    }
+    return {};
+  }
   if (backend == "networkit-louvain-leiden-networkit") {
     if (args.contains("method") && args.at("method") != "objective_optimization")
       return "NetworKit PLM requires method=objective_optimization";
@@ -164,8 +188,8 @@ std::string backend_support_reason(const std::string& problem, const std::string
   }
   if (problem == "community-detection") {
     const auto method = args.contains("method") ? string(args.at("method"), "method") : "objective_optimization";
-    if (method == "spectral" || method == "asynchronous_fluid" || method == "girvan_newman")
-      return "This community method requires its supporting Python backend";
+    if (method == "spectral" || method == "asynchronous_fluid" || method == "girvan_newman" || method == "walktrap")
+      return "This community method requires a supporting backend";
     const std::map<std::string, std::string> profiles{
         {"libcugraph-ensemble-clustering-ecg", "ecg"},
         {"libcugraph-leiden-community-detection", "leiden"},

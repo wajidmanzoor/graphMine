@@ -242,7 +242,7 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc`, `cuqc` (optional build) | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc` (optional build), `cuqc` (optional build) | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -377,7 +377,7 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkit`, `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph`, `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkit` (optional build), `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.
 
@@ -428,7 +428,7 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph`, `acctd` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `acctd` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 
@@ -476,7 +476,7 @@ S is a vertex subset with at least minimum_size vertices. k counts the vertex it
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` | Exact |
+| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` (optional build) | Exact |
 
 **`k-plex`** — Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.
 

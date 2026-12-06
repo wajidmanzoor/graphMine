@@ -1,0 +1,1 @@
+[{"case":0,"modularity":[-0.333333,-0.222222,0],"selected_step":2,"shortcut_membership":[0,0,1],"trajectory_membership":[0,0,0]},{"case":1,"modularity":[-0.25,-0.125,0,0],"selected_step":2,"shortcut_membership":[1,1,0,0],"trajectory_membership":[1,1,0,0]},{"case":2,"modularity":[null],"selected_step":0,"shortcut_membership":[0,1,2],"trajectory_membership":[0,1,2]}]

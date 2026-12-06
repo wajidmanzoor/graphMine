@@ -46,7 +46,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `boost`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `boost` (optional build), `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -198,7 +198,7 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis`, `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
 
 **`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 

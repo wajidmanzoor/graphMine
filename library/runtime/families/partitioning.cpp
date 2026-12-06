@@ -79,7 +79,8 @@ json::object community_detection(const Graph& graph, const json::object& args, c
                                  int device, Work& work) {
   using namespace family_util;
   fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations", "num_communities"});
-  require(!args.contains("num_communities") || args.at("num_communities").is_null(), "num_communities requires a supporting community method");
+  const bool igraph_profile=backend.rfind("igraph-",0)==0;
+  require(igraph_profile || !args.contains("num_communities") || args.at("num_communities").is_null(), "num_communities requires a supporting community method");
   require(!graph.directed(), "Community detection requires undirected input");
   const auto objective =
       choice(args, "quality_function", "modularity", {"modularity", "constant_potts_model"});
@@ -112,7 +113,9 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
   std::optional<std::uint64_t> label_iterations;
   std::optional<double> map_codelength;
-  if (backend == "infomap") {
+  if(igraph_profile) {
+    selected=igraph_communities(graph,args,backend,work);
+  } else if (backend == "infomap") {
     const auto flow_total = total.convert_to<long double>();
     if (!std::isfinite(flow_total) || flow_total > std::numeric_limits<double>::max()/2)
       throw Failure("unsupported_input", "Infomap degree sum exceeds float64 range");
@@ -265,7 +268,7 @@ json::object community_detection(const Graph& graph, const json::object& args, c
         throw Failure("correctness_mismatch", "Community objective failed recomputation");
     }
   }
-  if (backend == "infomap") optimal = false;
+  if (backend == "infomap" || igraph_profile) optimal = false;
   json::object data{
       {"community_count", std::set<std::size_t>(selected.begin(), selected.end()).size()},
       {"quality_function", objective},
@@ -278,7 +281,7 @@ json::object community_detection(const Graph& graph, const json::object& args, c
                                    {"weight_mode", weight_mode},
                                    {"solution_quality", requested},
                                    {"seed", seed}},
-                                  data, work, backend == "infomap" ? "approximate" : optimal ? "exact" : "heuristic");
+                                  data, work, backend == "infomap" || igraph_profile ? "approximate" : optimal ? "exact" : "heuristic");
   json::array communities;
   for (const auto& row : result.at("result").as_object().at("partition_assignment").as_array())
     communities.push_back(json::object{{"vertex", row.as_object().at("vertex")},
@@ -302,6 +305,16 @@ json::object community_detection(const Graph& graph, const json::object& args, c
       diagnostics["upstream_min_weight"] = 0.05;
       diagnostics["quality_score_role"] = "diagnostic modularity on original normalized weights; ECG optimizes ensemble reweighted edges";
     }
+  }
+  if(igraph_profile) {
+    auto& parameters=result.at("parameters").as_object();
+    parameters["method"]=args.contains("method")?args.at("method"):json::value("objective_optimization");
+    parameters["num_communities"]=args.contains("num_communities")?args.at("num_communities"):json::value(nullptr);
+    auto& diagnostics=result.at("diagnostics").as_object();
+    diagnostics["arithmetic"]="unchanged float64 igraph hierarchy; exact rational modularity recomputation";
+    diagnostics["quality_score_role"]=backend=="igraph-greedy-modularity-clauset"?"hierarchy selection objective; no global optimum":"diagnostic modularity; no global optimum";
+    if(backend=="igraph-walktrap")diagnostics["walk_length"]=4;
+    if(backend=="igraph-girvan-newman-edge")diagnostics["default_hierarchy_cut"]="first split into two groups on connected input";
   }
   if (map_codelength) {
     result.at("parameters").as_object()["method"] = "infomap";

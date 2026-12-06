@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "batch": "igraph",
+  "status": "focused_and_installed_passed; next_aggregate_pending",
+  "csv_ids": [
+    23,
+    147,
+    153,
+    155,
+    241,
+    247,
+    267
+  ],
+  "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+  "upstream_version": "1.0.0",
+  "unchanged_upstream": true,
+  "upstream_patches": [],
+  "provenance": "library/third_party/igraph/PROVENANCE.json",
+  "scope": [
+    {
+      "csv_id": 23,
+      "backend": "igraph",
+      "qualification": "Directed simple topology; root maps to itself, unreachable vertices to null."
+    },
+    {
+      "csv_id": 147,
+      "backend": "igraph-greedy-modularity-clauset",
+      "qualification": "Heuristic CNM, resolution=1/seed=0; first maximum in the original modularity hierarchy, including final cut."
+    },
+    {
+      "csv_id": 153,
+      "backend": "igraph-girvan-newman-edge",
+      "qualification": "Connected undirected unweighted inputs with at least two vertices; default first split, optional explicit community count."
+    },
+    {
+      "csv_id": 155,
+      "backend": "igraph-walktrap",
+      "qualification": "Explicit method=walktrap, fixed four steps; heuristic maximum-modularity or requested upstream hierarchy cut. Nonisolated vertices must have positive weighted strength; isolates/edgeless graphs are allowed."
+    },
+    {
+      "csv_id": 241,
+      "backend": "igraph",
+      "qualification": "Constraint only. Effective size remains outstanding; no original upstream implementation was established."
+    },
+    {
+      "csv_id": 247,
+      "backend": "igraph",
+      "qualification": "Original igraph BLISS, not CSV-named nauty/Traces. Exact labeled/unlabeled canonical forms and isomorphism; backend/version namespace."
+    },
+    {
+      "csv_id": 267,
+      "backend": "igraph",
+      "qualification": "13 connected directed induced triad classes under existing motif-query contract. Disconnected three classes, instance lists and all_embeddings remain unsupported."
+    }
+  ],
+  "profiles": [
+    {
+      "problem": "motif-counting",
+      "backend": "igraph",
+      "quality": "exact",
+      "compiled": true
+    },
+    {
+      "problem": "community-detection",
+      "backend": "igraph-greedy-modularity-clauset",
+      "quality": "approximate",
+      "compiled": true
+    },
+    {
+      "problem": "community-detection",
+      "backend": "igraph-girvan-newman-edge",
+      "quality": "approximate",
+      "compiled": true
+    },
+    {
+      "problem": "community-detection",
+      "backend": "igraph-walktrap",
+      "quality": "approximate",
+      "compiled": true
+    },
+    {
+      "problem": "graph-isomorphism-canonical-labeling",
+      "backend": "igraph",
+      "quality": "exact",
+      "compiled": true
+    },
+    {
+      "problem": "dominator-tree",
+      "backend": "igraph",
+      "quality": "exact",
+      "compiled": true
+    },
+    {
+      "problem": "structural-holes",
+      "backend": "igraph",
+      "quality": "exact",
+      "compiled": true
+    }
+  ],
+  "tests": [
+    {
+      "path": "validation/extension/igraph/focused.xml",
+      "sha256": "f983e7d0634410c36d28e51c5f4b77ad01f2e9137369913d8082a632955253c7",
+      "passed": 85,
+      "metadata": "validation/extension/igraph/focused.xml.native.metadata.json"
+    },
+    {
+      "path": "validation/extension/igraph/catalog.xml",
+      "sha256": "ac2563a817cbf1977c8ffa5f2afa4f3b2e7407677d7806c760499a5dc439365f",
+      "passed": 37,
+      "metadata": "validation/extension/igraph/catalog.xml.metadata.json"
+    },
+    {
+      "path": "validation/extension/igraph/site.xml",
+      "sha256": "a9f8839acc984edb252f25dff097f9a9821632a0f9dd24d791aff7e299dfe56e",
+      "passed": 3
+    }
+  ],
+  "igraph_focused_cases": 47,
+  "nauty_shared_conversion_regression_cases": 38,
+  "observed_native_calls": {
+    "graph-isomorphism-canonical-labeling:igraph": 33,
+    "dominator-tree:igraph": 3,
+    "structural-holes:igraph": 4,
+    "community-detection:igraph-greedy-modularity-clauset": 8,
+    "community-detection:igraph-girvan-newman-edge": 2,
+    "community-detection:igraph-walktrap": 7,
+    "motif-counting:igraph": 2
+  },
+  "installed": {
+    "path": "validation/extension/igraph/installed/summary.json",
+    "passed_calls": 14,
+    "languages": [
+      "C",
+      "C++17"
+    ],
+    "worker_execve_observed": true,
+    "python_runtime_required": false,
+    "cuda_required": false
+  },
+  "disabled_build": {
+    "path": "validation/extension/igraph/disabled.json",
+    "registered_profiles": 7,
+    "compiled_profiles": 0,
+    "explicit_request_error": "backend_unavailable",
+    "worker_absent": true
+  },
+  "dependency_reuse": {
+    "cache": "/tmp/graphmine-native-dependencies/igraph-88cf70f0feb30933f3e6e1be/install",
+    "manifest": "validation/extension/igraph/dependency-build.json",
+    "compiler_flags_source_and_installed_hashes_verified": true,
+    "static_archive_sha256": "3142e20c74657c2726d1f6d27741ae25dc799cafa6c3b9e1c6bf14f155ca25bf"
+  },
+  "build": {
+    "directory": "/tmp/graphmine-ext7-igraph",
+    "native_implementation_sha256": "475c736e89896802c89272a087511d920ef393db37fdaaef9ae66cfe2d635252",
+    "library_sha256": "c9a7ec9477e1cc8593ae7da2b3b40f3f0854870814f7958503dd0db9b0191ee9",
+    "enabled_optional_workers": [
+      "igraph",
+      "nauty"
+    ],
+    "scope": "Focused CPU library configuration. Other optional workers remain disabled; this is not the all-enabled aggregate."
+  },
+  "original_api_probes": {
+    "path": "validation/extension/igraph/fastgreedy_original_probe.json",
+    "source": "validation/extension/igraph/fastgreedy_original_probe.cpp",
+    "triangle": "Original trajectory [-1/3,-2/9,0]; membership shortcut omits final cut. Original which_max + community_to_membership chooses the final Q=0 cut. Independent NetworkX modularity recomputation passes.",
+    "tie": "C4 trajectory [-1/4,-1/8,0,0]; original which_max chooses first maximum at two merges.",
+    "edgeless": "Original modularity [NaN], zero merges, singleton memberships; shared contract defines diagnostic modularity as0.",
+    "source_references": [
+      "src/community/fast_modularity.c:813-822 records pre-merge Q and updates shortcut",
+      "src/community/fast_modularity.c:1034-1036 appends final trajectory Q",
+      "src/community/fast_modularity.c:1054-1059 uses shortcut join count",
+      "src/community/community_misc.c:igraph_community_to_membership",
+      "src/isomorphism/bliss.cc:305-315 inverts the internal BLISS permutation",
+      "src/operators/permute.c:72-74 documents new-to-old labeling"
+    ]
+  },
+  "source_bound_evidence_note": "Focused report snapshots actual sources, native library and both worker hashes and verifies no mutation during tests. Existing aggregate evidence is historical and is deliberately not promoted.",
+  "completion_gates": {
+    "focused_api_oracles": true,
+    "installed_c_and_cpp": true,
+    "option_off": true,
+    "generated_catalogs_current": true,
+    "next_aggregate_cpu_python_agent_gpu": false,
+    "next_aggregate_dispatch_benchmarks": false,
+    "final_head_ci": false
+  },
+  "inventory_index_reconciliation": "Adds exactly7 native profiles. backend_registry validated_backend_count was stale255 for257 actual baseline entries; recomputed to264, not9 newly added profiles.",
+  "test_runner_note": "Python-package and deploy suites ran separately because the package evidence fixture assumes all collected nodes are under python/graphmine; combined collection initially failed setup without executing package tests."
+}

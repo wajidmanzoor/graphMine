@@ -1,5 +1,12 @@
 # Extension status — 2026-12-06 checkpoint
 
+**Post-checkpoint igraph batch:** seven additional native CPU profiles have
+focused and installed-consumer evidence in [igraph_checks.json](igraph_checks.json).
+The 220-row totals and broad acceptance results below describe the prior frozen
+checkpoint; they do not include this batch or certify its new source. CSV 241
+remains constraint-only, 247 is attributed to BLISS, and 267 covers 13 connected
+directed triad classes. The next aggregate validation gate remains pending.
+
 **Testing cadence:** reuse verified dependency builds, run focused checks per
 library, and share broad regressions across the frozen checkpoint. Report
 actual timings and rerun only checks invalidated by a failure or source change.

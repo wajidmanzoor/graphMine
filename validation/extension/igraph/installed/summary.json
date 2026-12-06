@@ -1,0 +1,28 @@
+{
+  "scope": "Seven native igraph profiles through installed C and C++17 targets",
+  "passed_calls": 14,
+  "source_commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+  "binaries": {
+    "/tmp/graphmine-ext7-igraph-install/libexec/graphmine/graphmine-worker-igraph": "2059b6005ba1484c6dd954e7c26d7f943bd73ed9b17368b5983dbb75f6a3d23c",
+    "/tmp/graphmine-ext7-igraph-install/lib/libgraphmine_runtime.so.2.0.0": "c9a7ec9477e1cc8593ae7da2b3b40f3f0854870814f7958503dd0db9b0191ee9"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "a7bc398660c09a124ee7a3c7bf6dea892a66b0d51c7695d73afd6abb2b40a841",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 7,
+      "executable_sha256": "7388cb8bc4fd6572755b3e04b03362421f2768fd07740b35f63d12048c032263",
+      "execve_sha256": "a046ace52b079cebc52583d7ac97366f3a6dd5bb23add16a14c32d96140f4403",
+      "results_sha256": "19d9ed01d4aaf92ffc130c184fb4992233c1ddf50658b0188885a8a8d3ad4435"
+    },
+    {
+      "language": "cpp",
+      "requests": 7,
+      "executable_sha256": "271886a066a33c56b58cc1cffabbbe72ab25fc22b37266eae0661066ea82a230",
+      "execve_sha256": "561cf9e3b2852065004bb93635f93736c835c90e35c91380f8fc5e19fe4fe347",
+      "results_sha256": "41b9e60a37d046b9a1e68725a5c601fcf304cb15c7c4cd56edf46873ca2167ba"
+    }
+  ]
+}

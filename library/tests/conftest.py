@@ -13,6 +13,7 @@ from graphmine.evidence import native_worker_inventory
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPLETION_MODULES = {
+    "test_native_igraph_extension.py",
     "test_native_extended.py",
     "test_native_learning.py",
     "test_native_record_queries.py",

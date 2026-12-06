@@ -51,7 +51,7 @@ This defines strong components. Weak components ignore direction before testing 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph`, `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
+| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
@@ -151,7 +151,7 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `lemon-dinic-edmonds-karp`, `lemon-push-relabel`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp` (optional build), `boost-push-relabel` (optional build), `lemon-dinic-edmonds-karp` (optional build), `lemon-push-relabel` (optional build), `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -203,7 +203,7 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional), `networkx-random-spanning-tree` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional), `networkx-random-spanning-tree` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.
 
@@ -341,7 +341,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `boost`, `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
+| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `boost` (optional build), `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
 
 **`global-min-cut`** — Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.
 

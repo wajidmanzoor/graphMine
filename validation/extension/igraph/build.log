@@ -1,0 +1,50 @@
+-- Found the following ICU libraries:
+--   uc (required): /usr/lib/x86_64-linux-gnu/libicuuc.so
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/graphmine-ext7-igraph
+[  1%] Build or reuse verified pinned igraph
+[  1%] Build or reuse verified pinned nauty
+[  6%] Built target graphmine_runtime_core
+Reusing verified nauty dependency: /tmp/graphmine-native-dependencies/nauty-a7aed6c76c4bcae5819a976c/install
+[  7%] Built target graphmine_core_view_test
+[  7%] Built target graphmine_nauty_dependency
+Reusing verified igraph dependency: /tmp/graphmine-native-dependencies/igraph-88cf70f0feb30933f3e6e1be/install
+[  7%] Built target graphmine_igraph_dependency
+[  9%] Built target graphmine_nauty_worker
+[ 10%] Built target graphmine_igraph_worker
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/representation_cache.cpp.o
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/runtime.cpp.o
+[ 11%] Building CXX object CMakeFiles/graphmine_runtime.dir/registry.cpp.o
+[ 12%] Building CXX object CMakeFiles/graphmine_runtime.dir/view_profiles.cpp.o
+[ 13%] Building CXX object CMakeFiles/graphmine_runtime.dir/families/common.cpp.o
+[ 14%] Building CXX object CMakeFiles/graphmine_runtime.dir/families/graphlets.cpp.o
+[ 15%] Building CXX object CMakeFiles/graphmine_runtime.dir/thirdparty/igraph_extension.cpp.o
+[ 16%] Linking CXX shared library libgraphmine_runtime.so
+[ 74%] Built target graphmine_runtime
+[ 75%] Linking CXX executable graphmine-native
+[ 76%] Linking CXX executable graphmine_normalizer_golden
+[ 76%] Linking CXX executable graphmine_cpu_views_golden
+[ 77%] Linking CXX shared library libgraphmine_normalizer_audit.so
+[ 77%] Built target graphmine_normalizer_audit
+[ 79%] Built target graphmine_normalizer_golden
+[ 79%] Built target graphmine_native_cli
+[ 80%] Linking CXX executable graphmine_views_test
+[ 81%] Built target graphmine_cpu_views_golden
+[ 81%] Linking CXX executable graphmine_selection_test
+[ 81%] Linking CXX executable graphmine_flow_test
+[ 82%] Linking CXX executable graphmine_matching_test
+[ 84%] Built target graphmine_views_test
+[ 86%] Built target graphmine_selection_test
+[ 86%] Linking CXX executable graphmine_runtime_test
+[ 88%] Built target graphmine_flow_test
+[ 90%] Built target graphmine_matching_test
+[ 91%] Linking CXX executable graphmine_reference_test
+[ 91%] Linking CXX executable graphmine_structure_test
+[ 92%] Linking CXX executable graphmine_mining_test
+[ 94%] Built target graphmine_runtime_test
+[ 96%] Built target graphmine_structure_test
+[ 97%] Linking CXX executable graphmine_centrality_test
+[ 98%] Built target graphmine_reference_test
+[ 99%] Built target graphmine_mining_test
+[100%] Built target graphmine_centrality_test
