@@ -1,0 +1,102 @@
+{
+  "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+  "scope": "Screening only. No execution integration or completed candidate is claimed for these rows.",
+  "rows": [
+    {
+      "csv_id": 92,
+      "status": "blocked-upstream-defect",
+      "api": "networkx.kl_connected_subgraph",
+      "graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "parameters": {
+        "k": 2,
+        "l": 2
+      },
+      "observed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "counterexample_edge": [
+        0,
+        1
+      ],
+      "paths_within_bound": [
+        [
+          0,
+          1
+        ]
+      ],
+      "required_edge_disjoint_path_count": 2,
+      "observed_path_count": 1,
+      "source": "networkx/algorithms/hybrid.py:103",
+      "reason": "The upstream path search has no length cutoff; C4 has only its direct path within length2 for each edge, but every edge is retained."
+    },
+    {
+      "csv_id": 390,
+      "status": "blocked-upstream-defect",
+      "api": "networkx.non_randomness",
+      "graph_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "parameters": {
+        "k": 1
+      },
+      "observed_non_randomness": -1.847759065022571,
+      "expected_largest_eigenvalue_sum": 1.847759065022574,
+      "source": "networkx/algorithms/non_randomness.py:150",
+      "reason": "Upstream sums the first k unsorted eigenvalues instead of the largest k; this tree gives a negative result instead of its positive spectral radius."
+    },
+    {
+      "csv_id": 250,
+      "status": "deferred-missing-solver",
+      "requested": "Weisfeiler-Lehman subtree kernel",
+      "available_api": "networkx.weisfeiler_lehman_graph_hash",
+      "reason": "A graph hash is not a subtree-kernel implementation. No matching NetworkX kernel entrypoint exists at the pin; existing no-code record retained."
+    }
+  ]
+}

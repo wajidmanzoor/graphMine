@@ -1,0 +1,154 @@
+{
+  "csv_ids": [
+    283
+  ],
+  "status": "fixtures passed; shared regression checkpoint pending",
+  "branch": "ext/3-high-gbolt",
+  "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+  "cxxopts_commit": "a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5",
+  "upstream_changes": [],
+  "native_build": "/tmp/graphmine-ext3-gbolt-native",
+  "cuda_off_build": "/tmp/graphmine-ext3-gbolt-off",
+  "dependency_cache": "/tmp/graphmine-native-dependencies/gbolt-0821b48bfcf4bf2d0e2ab859/install",
+  "validation": {
+    "development": {
+      "tests": "33",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.157"
+    },
+    "native_completion": {
+      "tests": "177",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.275"
+    },
+    "thirdparty_completion": {
+      "tests": "92",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.935"
+    },
+    "original_completion": {
+      "tests": "34",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.493"
+    },
+    "python_focused": {
+      "tests": "2409",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "34",
+      "time": "36.903"
+    },
+    "native_completion_total": 303,
+    "enabled_ctest": {
+      "passed": 53,
+      "seconds": 3.51
+    },
+    "root_cuda_off_ctest": {
+      "passed": 59,
+      "disabled_gpu_checks": 17,
+      "seconds": 3.54
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native gbolt profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-gbolt-install/libexec/graphmine/graphmine-worker-gbolt": "593275f994187b887238960be046f9a2f4bed1ea7d8f5b6e10133d17bad92933",
+        "/tmp/graphmine-ext3-gbolt-install/lib/libgraphmine_runtime.so.2.0.0": "063ab7c33fee7644cfcac7750d3cb9d3d865432e3734c0bb094cec38e23a312e"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "32e66f3b7b6b249f807b6951e8b05c9fda6689b83c996d494a013e4c807ef1a1",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "1c8676991ff61c6a323325d27eb3a7f1ead5f19ab28a226f29b8b2c14bbc1045",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-gbolt/validation/extension/high-gbolt/installed/c-execve.log",
+          "execve_sha256": "b5d9016b99989ed409a668255587cf7a31642fd8ea57993fdb17611c21db414c",
+          "results_sha256": "e0a544eef7a97238f255d5ac7ec8e3eca7c677b857348cb515e77324e97e335e"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "74b91f210c183b72a4edcc89e1d85736fd1eb336d91ebb4e14fbaaee89ea7599",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-gbolt/validation/extension/high-gbolt/installed/cpp-execve.log",
+          "execve_sha256": "e401726fe0283f6db17c54ff6119fdf40b74f4fd30ea7dbe18af00f216da50cf",
+          "results_sha256": "ce61ffcbca06fe2b56cda198f1cf855ce3cd05d76fb9677b1321c27438414d28"
+        }
+      ]
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "issues": []
+    },
+    "stub": {
+      "error": {
+        "code": "backend_unavailable",
+        "message": "Selected native backend was not compiled"
+      }
+    },
+    "native_oracles": {
+      "suites": 42,
+      "requests": 129076
+    },
+    "family_validator": "16 families; 90 problems; passed"
+  },
+  "shared_checkpoint": {
+    "python": "pending",
+    "agent": "pending"
+  },
+  "limits": [
+    "gBolt requires connected_only=true and induced=false on undirected transactions. Existing default includes disconnected patterns; native and Python references accept the explicit connected filter.",
+    "Upstream enumerates all connected pattern sizes before output filtering; inherited timeout and 64 MiB worker output cap apply.",
+    "INT32_MAX transactions and vertices/edges per graph.",
+    "Typed vertex/edge labels encoded bijectively; unchanged existing native canonicalization creates stable pattern IDs.",
+    "gBolt truncates support count; adapter requests a safely lower threshold and applies the exact rational support condition to actual supporting IDs."
+  ],
+  "initial_corrections": [
+    "Pinned cxxopts omits limits header under GCC13; build supplies -include limits without changing source bytes.",
+    "Upstream CMake minimum2.6 needs policy floor3.5 with CMake4; configuration generates byte-identical tracked config.h, verified before/after.",
+    "Test fixtures initially passed Graph objects instead of canonical graph-collection data; corrected to the public collection envelope before final passing runs."
+  ],
+  "dependency_reuse": "Verified unchanged upstream and nested cxxopts bytes, compilers/options/recipe, and installed package hashes. Serial CLI build cache reused across builds. No broad Python/agent regression repeated.",
+  "evidence_artifacts": {
+    "validation/extension/high-gbolt/audit.json": "716229cb40dd1d7c28dbc7bc6a503367a2c4f8d2068963973d5a9d1217c7769e",
+    "validation/extension/high-gbolt/development.xml": "1e36ae67dce474c87b7148ecfac9c6cf120a210fb6fbb8ca81a08e933b3fe911",
+    "validation/extension/high-gbolt/development.xml.native.metadata.json": "e491cb3f89b4569b74195a8aebba9bc34b1ee997a96e3d0bd93f6c71994076f7",
+    "validation/extension/high-gbolt/enabled-oracles/centrality-cpu.json": "00150456f74489196568a0125aec78296e94e3ccdeb174546411fcd7e1fd952c",
+    "validation/extension/high-gbolt/enabled-oracles/centrality-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/cpu.json": "c1b53d46224887f1eb7ce43eb701efaef1c80ce43495f11e36aca09a363f81e5",
+    "validation/extension/high-gbolt/enabled-oracles/cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/flow-cpu.json": "126b488329e976cc1fe2b1d68806c828c1cf82b9dbd5dd41a8de33ba1bf2d25b",
+    "validation/extension/high-gbolt/enabled-oracles/flow-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/matching-cpu.json": "bfa35698bbcedbcff92804ffb09951d7bb20be3a43b78516fdc601e2b142973c",
+    "validation/extension/high-gbolt/enabled-oracles/matching-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/mining-cpu.json": "ced65f287e9f01465fc61dd4e05715885e66ca15b39d7fff4b13953070885246",
+    "validation/extension/high-gbolt/enabled-oracles/mining-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/reference-cpu.json": "4be7668c30b102690a2e2164fea8f15836e6770153be21d04115778eff289d09",
+    "validation/extension/high-gbolt/enabled-oracles/reference-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/selection-cpu.json": "47f4ccdd5a15d5acb2f927c6d8e5ad37dc9c031010c88ce71501e9e2dc0168bc",
+    "validation/extension/high-gbolt/enabled-oracles/selection-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/enabled-oracles/structure-cpu.json": "250ac1a1622dfc300af6df9ba681db188a32348f40cdba0d75eda507894a12ac",
+    "validation/extension/high-gbolt/enabled-oracles/structure-cpu.json.metadata.json": "bcea6016811667d881301a7676fa44c1eb8c2e01995aa610089515ca8170425c",
+    "validation/extension/high-gbolt/installed/c-results.json": "e0a544eef7a97238f255d5ac7ec8e3eca7c677b857348cb515e77324e97e335e",
+    "validation/extension/high-gbolt/installed/cpp-results.json": "ce61ffcbca06fe2b56cda198f1cf855ce3cd05d76fb9677b1321c27438414d28",
+    "validation/extension/high-gbolt/installed/summary.json": "35875ad3b878053c8f4360c5823e336e061e8b2d01b28d823c7b4a60ffe0497b",
+    "validation/extension/high-gbolt/native-completion.xml": "bc5c6d7454a63a562d6094191959f82c5602f77f0d81d943a5906a1f4377d589",
+    "validation/extension/high-gbolt/native-completion.xml.native.metadata.json": "cb7ac3f899b76a94f8ece8e01c7b36ebf3a3e1b4873c98d88c1d66c5d1499191",
+    "validation/extension/high-gbolt/original-completion.xml": "89059764cd067d1a60a503ae6c14e43e04891706247b1694257fe05de6ff19ba",
+    "validation/extension/high-gbolt/original-completion.xml.native.metadata.json": "7a3d37ac29aa1a2e267e5d6850c5e83e69ba82d05c1a0804e11658c2b2e1ceda",
+    "validation/extension/high-gbolt/python-focused.xml": "8f7ebd455278684c01d2d08046961832819f9db6fb2f3f1040286390ae04ae3e",
+    "validation/extension/high-gbolt/python-focused.xml.metadata.json": "76516f1f8cb75824d0d7bf3a19dd3ce3f640de6708eb5e06ae3d29997b96ee45",
+    "validation/extension/high-gbolt/stub.json": "6a2d7765789c568d8b48637d2c3e6586f3b27b4c3ceb82c1dfc0752051ef82b0",
+    "validation/extension/high-gbolt/thirdparty-completion.xml": "9e7a342c3414a70f0dc8aeec70a68f733f39deddc93af06ec0bfa8ae315063c7",
+    "validation/extension/high-gbolt/thirdparty-completion.xml.native.metadata.json": "ee22a5a7876e96adea393152dbe1d8453094d0ceca7b7a8bf27f100e8ed09fd5"
+  }
+}

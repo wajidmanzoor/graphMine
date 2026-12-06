@@ -23,6 +23,9 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Graph Random-Walk Generation](#random_walk_generation)
 - [Force-Directed Graph Layout](#graph_layout_force_directed)
 - [Negative edge sampling](#negative_edge_sampling)
+- [Random graph generators](#graph_generators)
+- [Line graph and bipartite projection](#line_graph_projection)
+- [SNAP aggregation and dedensification](#graph_summarization)
 
 ## Graph-Based Entity Resolution and Rule-Based Blocking {#entity_resolution_blocking}
 
@@ -91,7 +94,7 @@ This shows sum aggregation; the declared profile controls aggregation, loops, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (python; optional) | — | Parameter dependent |
+| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (python; optional), `networkx-quotient-graph-supplied-partition` (python; optional) | — | Parameter dependent |
 
 **`graph-coarsening`** — Supplied integer partition or native greedy maximal matching; all vertices remain represented. Undirected nonnegative input, reject loops. Sum original parallel edge weights once, retain or drop intra-cluster edges, sum or mean feature vectors. Exact rational aggregates are reported separately from rounded binary64 graph values. Greedy partition has no optimality claim.
 
@@ -115,6 +118,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - cuGraph Weighted graph coarsening — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - nvGRAPH graph contraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/nvgraph).
+- quotient_graph (supplied partition) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Induced Subgraph and Ego-Network Extraction {#induced_subgraph_ego_extraction}
 
@@ -138,7 +142,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (python; optional), `networkx` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (python; optional), `networkx` (python; optional), `networkx-subgraph-ego-graph` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -166,6 +170,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Induced subgraph extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned PyTorch Geometric induced-subgraph pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Pinned DGL induced-subgraph](https://github.com/dmlc/dgl). DGL2.5 pinned original CPU build, 2026 · [Author code](https://github.com/dmlc/dgl).
+- subgraph / ego_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Nearest-Neighbor Graph Construction {#knn_graph_construction}
 
@@ -189,9 +194,9 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `scipy` (python; optional) | — | Numerical |
+| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `faiss` (optional build), `scipy` (python; optional) | `cuvs` (optional build) | Numerical |
 
-**`knn-graph`** — Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.
+**`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
 
 ### Run it
 
@@ -213,6 +218,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Billion-scale similarity search with GPUs](https://arxiv.org/abs/1702.08734). IEEE Transactions on Big Data, published 2019, 2017 · [Author code](https://github.com/facebookresearch/faiss).
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/rusty1s/pytorch_cluster).
 - [Fast k-NN Graph Construction by GPU based NN-Descent](https://doi.org/10.1145/3459637.3482344). ACM CIKM 2021, 2021 · [Author code](https://github.com/rapidsai/cuvs).
+- cuVS native IVF-Flat approximate neighbor search. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cuvs).
+- FAISS CPU HNSW native integration. Research reference, date not recorded · [Author code](https://github.com/facebookresearch/faiss).
 
 ## Spectral Graph Sparsification {#spectral_graph_sparsification}
 
@@ -331,7 +338,7 @@ P follows the declared walk rule; biased walks may also depend on the previous v
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `numpy` (python; optional) | `libcugraph` (optional build) | Stochastic |
+| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `networkx` (python; optional), `numpy` (python; optional) | `libcugraph` (optional build) | Stochastic |
 
 **`random-walks`** — Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.
 
@@ -356,6 +363,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Accelerating Graph Sampling for Graph Machine Learning using GPUs](https://arxiv.org/abs/2009.06693). arXiv; EuroSys 2021, 2020 · [Author code](https://github.com/plasma-umass/NextDoor).
 - [Skywalker: Efficient Alias-Method-Based Graph Sampling and Random Walk on GPUs](https://ieeexplore.ieee.org/document/9563020). PACT 2021, 2021 · [Author code](https://github.com/sjtu-SAIL-lab/Skywalker).
 - cuGraph GPU random walks — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- random_walk — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Force-Directed Graph Layout {#graph_layout_force_directed}
 
@@ -379,7 +387,7 @@ The declared force model updates these positions; a useful drawing is not a stru
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional) | — | Heuristic |
+| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional), `networkx-kamada-kawai` (python; optional) | — | Heuristic |
 
 **`force-directed-layout`** — Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.
 
@@ -402,6 +410,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Exploiting GPUs for Fast Force-Directed Visualization of Large-Scale Networks](https://ieeexplore.ieee.org/document/8025312/). 46th International Conference on Parallel Processing (ICPP 2017), 2017 · [Author code](https://github.com/govertb/GPUGraphLayout).
 - cuGraph ForceAtlas2 layout — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- spring_layout (Fruchterman–Reingold) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Kamada–Kawai — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Negative edge sampling {#negative_edge_sampling}
 
@@ -423,7 +433,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `pyg` (python; optional) | — | Exact |
+| [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `networkx` (python; optional), `pyg` (python; optional) | — | Exact |
 
 **`negative-edge-sampling`** — Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 
@@ -445,3 +455,133 @@ The [problem details](../explorer.md#problem/negative_edge_sampling) list requir
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Pinned PyTorch Geometric negative-edge-sampling pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- Negative edge sampling (non-edges for link-prediction training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Random graph generators {#graph_generators}
+
+Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.
+
+$$
+Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.
+
+**Example question:** “Compute random graph generators.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-generators`](../explorer.md#problem/graph_generators) | `networkx` (python; optional) | — | Exact |
+
+**`graph-generators`** — Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-generators INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_generators) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/119_graph_generators/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [R-MAT, Erdős–Rényi, Barabási–Albert, LFR benchmark — NetworkX](https://doi.org/10.1137/1.9781611972740.43). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Line graph and bipartite projection {#line_graph_projection}
+
+Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.
+
+$$
+Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.
+
+**Example question:** “Compute line graph and bipartite projection.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`line-graph-projection`](../explorer.md#problem/line_graph_projection) | `networkx` (python; optional) | — | Exact |
+
+**`line-graph-projection`** — Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run line-graph-projection INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/line_graph_projection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/120_line_graph_projection/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Line graph, bipartite projection — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## SNAP aggregation and dedensification {#graph_summarization}
+
+NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.
+
+$$
+NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.
+
+**Example question:** “Compute snap aggregation and dedensification.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-summarization`](../explorer.md#problem/graph_summarization) | `networkx` (python; optional) | — | Exact |
+
+**`graph-summarization`** — NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-summarization INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_summarization) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/122_graph_summarization/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- SNAP / k-SNAP aggregation, dedensification — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

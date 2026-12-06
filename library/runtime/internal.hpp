@@ -84,8 +84,22 @@ bool cugraph_gthinker_compiled() noexcept;
 json::object cugraph_gthinker_call(const WeightedGraph&, const std::string&, const json::object&, int, Work&);
 json::object kplex_count(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object private_fastqc(const Graph&, const json::object&, int, Work&);
+bool faiss_compiled() noexcept;
+json::object faiss_call(const json::array&,std::size_t,std::size_t,int,Work&);
+json::object faiss_knn_graph(const json::value&,const json::object&,int,Work&);
+bool nauty_compiled() noexcept;
+json::object nauty_call(std::size_t,const json::array&,const json::array&,bool,Work&);
+json::object nauty_similarity(const Graph&,const json::object&,const std::string&,int,Work&);
+bool gbolt_compiled() noexcept;
+std::string gbolt_call(const std::string&, double, Work&);
+json::object gbolt_frequent_subgraphs(const json::value&, const json::object&, Work&);
+bool cuvs_compiled() noexcept;
+json::object cuvs_call(const json::array&, std::size_t, std::size_t, int, Work&);
+json::object cuvs_knn_graph(const json::value&, const json::object&, int, Work&);
 bool kahypar_compiled() noexcept;
 json::object kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
+bool kamis_compiled() noexcept;
+std::vector<VertexIndex> kamis_call(const std::vector<std::vector<VertexIndex>>&, double, std::uint64_t, Work&);
 bool mt_kahypar_compiled() noexcept;
 json::object mt_kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
 json::object hypergraph_partitioning_backend(const json::value&, const json::object&, const std::string&, Work&);
@@ -139,6 +153,12 @@ std::vector<std::vector<VertexIndex>> cugraph_walks(const WeightedGraph&,
                                                     const std::vector<VertexIndex>&, std::uint64_t,
                                                     const std::string&, double, double,
                                                     std::uint64_t, int, Work&);
+std::vector<double> cugraph_similarity(const WeightedGraph&,
+    const std::vector<std::pair<VertexIndex, VertexIndex>>&, const std::string&, int, Work&);
+std::vector<std::uint64_t> cugraph_degrees(const WeightedGraph&, bool, int, Work&);
+std::vector<std::uint64_t> cugraph_vertex_triangles(const WeightedGraph&, int, Work&);
+std::vector<std::size_t> cugraph_communities(const WeightedGraph&, const std::string&,
+    double, std::uint64_t, int, Work&);
 std::vector<double> cugraph_betweenness(const WeightedGraph&, int, Work&);
 struct SampledBetweenness {
   std::vector<double> values;

@@ -78,7 +78,8 @@ SignedInput signed_input(const Graph& graph, bool weighted, Work& work) {
 json::object community_detection(const Graph& graph, const json::object& args, const std::string& backend,
                                  int device, Work& work) {
   using namespace family_util;
-  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations"});
+  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations", "num_communities"});
+  require(!args.contains("num_communities") || args.at("num_communities").is_null(), "num_communities requires a supporting community method");
   require(!graph.directed(), "Community detection requires undirected input");
   const auto objective =
       choice(args, "quality_function", "modularity", {"modularity", "constant_potts_model"});
@@ -161,6 +162,13 @@ json::object community_detection(const Graph& graph, const json::object& args, c
     }
     if (!response.at("iterations").is_null())
       label_iterations = uint(response.at("iterations"), "label iterations");
+  } else if (backend == "libcugraph-ensemble-clustering-ecg" ||
+             backend == "libcugraph-leiden-community-detection" ||
+             backend == "libcugraph-louvain-modularity-optimization") {
+    const auto method = string(args.at("method"), "method");
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+        weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    selected = cugraph_communities(input, method, resolution.convert_to<double>(), seed, device, work);
   } else if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
   Exact best = 0;
   bool optimal = n == 0 || total == 0;
@@ -273,6 +281,22 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   result["diagnostics"] = json::object{
       {"solver", backend != "cpp" ? backend : optimal ? "native_exact_partition_search" : "native_positive_gain_vertex_moves"},
       {"arithmetic", "exact rational"}};
+  if (backend == "libcugraph-ensemble-clustering-ecg" ||
+      backend == "libcugraph-leiden-community-detection" ||
+      backend == "libcugraph-louvain-modularity-optimization") {
+    const auto method = string(args.at("method"), "method");
+    result.at("parameters").as_object()["method"] = method;
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["arithmetic"] = "float64 upstream optimization; exact rational recomputed modularity";
+    diagnostics["upstream_max_level"] = 100;
+    diagnostics["upstream_threshold"] = method == "leiden" ? json::value(nullptr) : json::value(1e-7);
+    if (method == "leiden") diagnostics["upstream_theta"] = 1.0;
+    if (method == "ecg") {
+      diagnostics["upstream_ensemble_size"] = 16;
+      diagnostics["upstream_min_weight"] = 0.05;
+      diagnostics["quality_score_role"] = "diagnostic modularity on original normalized weights; ECG optimizes ensemble reweighted edges";
+    }
+  }
   if (map_codelength) {
     result.at("parameters").as_object()["method"] = "infomap";
     auto& diagnostics = result.at("diagnostics").as_object();

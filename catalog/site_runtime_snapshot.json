@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "2f02949730492f665882a0f897ad890b01f8ef3d0a2cf03fc0c5dd7ddb1091e2",
+    "catalog/algo.json": "4d6b1b7d1be3ad446b7ebba42a468b71f3cd151942cb9726f6e6ab68d9fb55ce",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -8,14 +8,19 @@
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
+    "library/cmake/CuVS.cmake": "931cf0a827f35c5615c608887c6ad4abf611e8ff03ae7d65e66ed91c15a36606",
+    "library/cmake/FAISS.cmake": "6dac37132a726afbefef1d1026fdf6712afc9adc13daf4061a66d1cd740fe484",
+    "library/cmake/GBolt.cmake": "37857e570344251aa4d3904835759149a4a217bf0f66f81ab8e07025d19b9291",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
     "library/cmake/Infomap.cmake": "ee8b511471f07d195814a6c8aa32e5d13a9bf1267fd87f8fce6aca7d08da14df",
     "library/cmake/KaHyPar.cmake": "f8eb66f4b84bb6bc059abfba9783fc2f5022dc9913b5b07ec429ed501ff8d46d",
+    "library/cmake/KaMIS.cmake": "399e985aab1aa40360ab1a2bf19e58bf298f82f6e4f50b52bdfee894f0312e5c",
     "library/cmake/LAGraph.cmake": "262dc9c8c7c5a2b3f915922165b45b97862942febf5b8c2b9faa1fc907f34dd7",
     "library/cmake/Lemon.cmake": "6c30f669a2c2b28bedf5fdcc120105bb58ef3af4d5366dbc12a3d5463999fda5",
     "library/cmake/METIS.cmake": "178b8830611c75ac98cb03fc6706e88dcb61e7b5c5833e86d13aea27b2f0a277",
     "library/cmake/MtKaHyPar.cmake": "9960e32cd7f862010c71ae26debab442fd5a45d9c3650aee73a820bdd34e2dea",
+    "library/cmake/Nauty.cmake": "17fd24f1b59efec9b943cff655fd9edf2e7278dbc8b2690de20b9e3caee698be",
     "library/cmake/Networkit.cmake": "5924255e05901904283568c0e4ef62e8642cd076b02e46880bcc4e4e576087ac",
     "library/cmake/RepairedAlgorithms.cmake": "c59a1e6a0285682d87034223fc74839aec99b03838ea35c6abf3d7ae27b4144a",
     "library/cmake/ValidatedExpansion.cmake": "c8a4df295b70551361e0b19e62d12c036171afd5ff4a7d1b52da8c37c9372466",
@@ -42,11 +47,11 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "9d33bb319757e38adf23aa2d2f7fa9cef5a2203d2ccfc64aea9d2cabc1a7eaf2",
-    "library/manifests/graphmine_manifest.json": "507fa9f04fd5c630db84166214afe30ede4f3a81741eb995bbda66960eabbfcd",
+    "library/manifests/graphmine_catalog.json": "98a2d3fea13fc216a5fcb4abc9d658dbabc5c181693aabec294a8a25ec50f0cc",
+    "library/manifests/graphmine_manifest.json": "88a5a58dc90a59ec16bd684e2fb8f44a7d770a7ad57d59510a941f29a4aba9f7",
     "library/manifests/native_parameter_schemas.json": "b2a4320f76f516b84ae8f3a106c2fe58cbeb585400b118cead2cc8f9c96b3d3b",
-    "library/manifests/problems.json": "d0b9b279778e209cc423afb8c3743bb230fa3a63f39c7a832c5536235e5d7973",
-    "library/runtime/CMakeLists.txt": "ce3fe0f6add40e718f4dc6d9609a90aea547d35e9537f7294867d98c7641058a",
+    "library/manifests/problems.json": "64552897fe86dc00cc38e2251312533a6e129fe843622d8cacb1753e0c65804b",
+    "library/runtime/CMakeLists.txt": "801629d315e88c19060e098da5aa35b51ce98781ab49d6f7c443903daa633b75",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -57,7 +62,7 @@
     "library/runtime/cugraph.cpp": "00051f2f671ce90ed0310ac2c808f55275f5029f502d3c1a88a39ddc7effd375",
     "library/runtime/cugraph_cpp.cpp": "5239a25947c37c29ba2dd69a8bfacbd8311ac6f95f3e710b29aa8a8eba4e822d",
     "library/runtime/cugraph_cpp_stub.cpp": "93edf3c7e7bbff5cce63625dc9dac6c271dec85b4a9b6e9a7810f3580319810d",
-    "library/runtime/cugraph_reference.cpp": "ff15e7f0c909d4b7a80c7b7edf8c871a0fe02a1226fa8a4c9008d820f77db0ef",
+    "library/runtime/cugraph_reference.cpp": "4423575eed745735d96148a770e87300690d0a7a04167e5c132a05790484cc89",
     "library/runtime/device_stub.cpp": "f6c338645e64d3e255365fd8a0cc845684985e11ed3332bfea62a62ec8c28730",
     "library/runtime/dynamic_input.hpp": "f66e64cf6b3a7bc520454334603923a3ccc75a68331dfd5938f08463d137b927",
     "library/runtime/edge_set_input.hpp": "1295f7b9e4202a34510d1af62235ac5b1608c9005d75c2f8fb7b6227a755836b",
@@ -68,11 +73,11 @@
     "library/runtime/families/alignment.cpp": "065133d315c2c6472d860b0c05c33e41555d6f3ce404aab56ae628ec1149a761",
     "library/runtime/families/anomalies.cpp": "b529cfc65aeb8da2842274ae602d14fd54eed9e1827759a04401bb55ad35b96f",
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
-    "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
-    "library/runtime/families/centrality_measures.cpp": "f5faf1010d88be6f795a70a01f3b3b4c648f270dc8100ef58cf88940f781fbf8",
-    "library/runtime/families/cliques.cpp": "b1a3fee801548f85de36318916ee53dc8c3902a42321ee7516ccb4cf6295b8a9",
+    "library/runtime/families/centrality.cpp": "287f62d41976a5866ab5bcca28660f8b2ae2e8a9aa6047056ca9b5a7cd38ac00",
+    "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
+    "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "a31057092c0c0f316bedf8892af93f3fe06f64fd1428a436ecc3e49dc9b387cc",
+    "library/runtime/families/common.cpp": "857d5fc70e27786f5af13e33805b99c12f5c760360935b279e038aa27f57a886",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -82,7 +87,7 @@
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "0966c23345f7d2e06acab3694aec55e45ae07c57de23e310a614f344e32813aa",
     "library/runtime/families/flow.cpp": "3189b9094cb342364c763185cdb63e10a68807ee09d33a0d3d0bd789376e732f",
-    "library/runtime/families/frequent_patterns.cpp": "c36f65157c26410b8e39319fada39ace7907215196f84c748e47f8f83ff9f461",
+    "library/runtime/families/frequent_patterns.cpp": "c1f417bfab5ee362cb536ef46a22db9372d581dcb8579fef733bd89563456bc0",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
     "library/runtime/families/influence.cpp": "7e963fae699a5d8d320bdc05a64675d61dd891cf1f75e49345d339769778e780",
@@ -90,15 +95,15 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "2efaa3dd664bbb9e12abb4459ae61ee526aa406b4c1ebaafb7c2731aabcb71dd",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "20ebc2e0fe13f6f482e31494e8647895873bad32056ab0f127cb807ddbe8e50c",
+    "library/runtime/families/partitioning.cpp": "cce4d3f5aaf44c9703a677203fa3e22cbc3fb9a296c7cf7c0c1a421a6499f56c",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "8d52ec6af84ed17d7282ba1b6919f8f6d1ec501c96f1a5c79612b38e855ed530",
-    "library/runtime/families/patterns.cpp": "35a87051270bd3df32a03176c66981f53ac0e4b4a37e76f3dbb639b9676c6628",
+    "library/runtime/families/patterns.cpp": "a61e56b2eb87936205b08f44387ceb097e7e2a8fe1cbcf818b59b0e7aa05f402",
     "library/runtime/families/queries.cpp": "b2f250b94834770aa81153c210cee5d4b6d44b45492adc1a42721672154d2e25",
     "library/runtime/families/reachability.cpp": "90ba7c2b0ad818b82e320b90105286067db48278d142062dbfa579e21c84e399",
     "library/runtime/families/sampling.cpp": "f04b0d4b3e09f33919a48e2afd494915f9559b3af8ec3f056d25a11cae9407f4",
-    "library/runtime/families/similarity.cpp": "35a9c5dce78f96e43b3d16118533ddf76d6cb6c652bf96400bd93f92f99a70fb",
-    "library/runtime/families/simrank.cpp": "816c915acc474ce9f995bfa2f9c64fb36c83f1719dee10099f747d35d9367548",
+    "library/runtime/families/similarity.cpp": "beac3666a0bd62229a50f55f82e168c018cd1f53030b6c3a905b8592ffc09c07",
+    "library/runtime/families/simrank.cpp": "263812ec9e20d28c0dd4aa42563f1ecae1bbc534c498bd1d78556ea2628a8c27",
     "library/runtime/families/sparsification.cpp": "6f199f6514de2b1d16c33783584f1de590781e79b76b7de94f27b9b8020a7cf8",
     "library/runtime/families/spectral.cpp": "977f2dab5b52c0d654dd4c4ffefc12904cc004577b4837f030d4e908c8b3e5d7",
     "library/runtime/families/spectral_centrality.cpp": "ca1dcc8ae2d3c29f28df9fd240a2293644fb4a7489f022a6a6ad66e7c55965a4",
@@ -109,19 +114,19 @@
     "library/runtime/families/temporal_motifs.cpp": "54e6f484571ac5fb2eb369c071b975069d086aeb5a86f0fadee76e01b0aa153a",
     "library/runtime/families/topology.cpp": "e9cb2f3c9c3b94da2bddf34315a855b450bf473bd71cec36f0dc3f961612fc51",
     "library/runtime/families/traversal.cpp": "1d6eb5f7f648330f460f3af789bf1bbed88e8cf7e13151fa431819ba7d74f678",
-    "library/runtime/families/weighted_paths.cpp": "bc2c40d336c6db2930d823b79586bd7bbd79337a00ed1e74ebabd35060cc24bd",
+    "library/runtime/families/weighted_paths.cpp": "b54ba6d958c8417ec2deb36c235727287def55fd1a6cff809317454b5ff8ad24",
     "library/runtime/family_util.hpp": "53899537744e6f9994e1f0fd281648c384c6011841ff924c1202c3c85313d3b3",
     "library/runtime/feature_input.hpp": "6ce324114bc957c9de8d0b39a65452860f64e98288bc6da3ab2598fb7bafc663",
     "library/runtime/filtration_input.hpp": "144c926681e0f548d111e66cd3eabb8b0d5fdf8c0ef8cd5751b8bf68334c9372",
     "library/runtime/flow_input.hpp": "c06e0ea5b10dfc764d208224d0eb5f099ed57f335dcfcba37595b7e2dc2d8570",
     "library/runtime/force_layout.hpp": "b177fc6e052c766d4f9c0b169766699f4fa69d19bbf8552fab2ec6b979596607",
-    "library/runtime/frequent_input.hpp": "f2aa0d2a0944883031da63e05757ad34f9047b367f72084d1a26e70c6de0de76",
-    "library/runtime/gpu_stub.cpp": "b44d731dcf7d51b93bd9db638e8f7a4acfd4bada42f1cb6ebc91ea65b5c85adc",
+    "library/runtime/frequent_input.hpp": "ffed947b3ea6675d088c6df661fc4b9c76549c428a59f9917cc7d5bd58427799",
+    "library/runtime/gpu_stub.cpp": "6b12bf73ba4bcd6f35688e5d4d8290e8e477f5bd7d8f446907351c3a19d2aa36",
     "library/runtime/graph_output.cpp": "94495ac21efaa32a766078ac208ea17b16cb03b3f9d3145e0b66a0e25b7475d2",
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "141b1aed080191653b0890cb00e26c0c2632c83efda117c53ec09db169523095",
+    "library/runtime/internal.hpp": "448a59116e0b187405dcba017194a1898046dfe0148d5f9a5355c1f9704c26a4",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -143,10 +148,10 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "c04b71deea9327a840c2a9dc06d767b77e12f391c0cc2104c2034aa0c5d50dbb",
+    "library/runtime/registry.cpp": "2cfeb9b6eb5dba9295fa97eaaf70ec78e620874b750e4f4d3e043ae7a7d27f41",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
-    "library/runtime/runtime.cpp": "2a91b7b1a811976c9ae041c89c9ffbfa1a33c2432a135fe83257b322fda3522f",
+    "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
     "library/runtime/sampling_input.hpp": "e7bf3c6c4ec5445f05b44d9cf022f8d4515fef5a5314e7f672f42685f7860e32",
     "library/runtime/signed_input.hpp": "f5ffa1c95db572f1f9426d19088e9861ea447497d78e9451e2a714db6b680c9f",
     "library/runtime/sparsification_input.hpp": "dfd5c8cdaa2094fac70c617daf9bcfa4faed7fc95366fb4de2f520880e2e10ab",
@@ -170,13 +175,26 @@
     "library/runtime/tests/views_test.cpp": "164b52be95539d507c3ebdbb1efa58ddfab1c0ab8a4a2227cace4217be05bca5",
     "library/runtime/thirdparty/boost_graph.cpp": "34de43dafa00c52e88916e9bb40996483221d5482d960fa4caa3353a017b35f9",
     "library/runtime/thirdparty/boost_graph_stub.cpp": "5651fb207df59c6274d122873383fde7f5e480217c6b6d22deb3acadbd011ce7",
-    "library/runtime/thirdparty/cugraph_gthinker.cpp": "a4ad2acfbd16a11fb87d3389d2eb4c6d6394fd9f6c7c1fdbbc86cc214b455978",
+    "library/runtime/thirdparty/cugraph_gthinker.cpp": "3099ad2378eccb12bc3c411114f1faf37790ac07853b54e03c612b4200163551",
     "library/runtime/thirdparty/cugraph_gthinker_dense.cpp": "428735203692af6843c5228ae1fe1b6537da4fecedf32a459e33c583f81437f8",
     "library/runtime/thirdparty/cugraph_gthinker_fastqc.cu": "94c119caf7731932015db720d49d9028628c7c687c7de95f588f741c2d3191a3",
     "library/runtime/thirdparty/cugraph_gthinker_protocol.hpp": "d5713217a26c408d4f2e137acc5a0a8beed0fb7dfeb146e70f1dbde78a2ee5fc",
     "library/runtime/thirdparty/cugraph_gthinker_solver.hpp": "7360d01b5c1d0cc9dbc8280d25298aff1b009f8746a2c9d904c526fe638b6575",
     "library/runtime/thirdparty/cugraph_gthinker_stub.cpp": "71267bdb9f3b4d67f5d5a6b9f0639f3751af645ea51f82f087da84d05b56504e",
     "library/runtime/thirdparty/cugraph_gthinker_worker.cpp": "e1c0840103551c1bf06de748d6f46a6e710f5ec5b7eba44a46970d1b13238e6b",
+    "library/runtime/thirdparty/cuvs.cpp": "9bff1d3ab2f725f16966e97697e4c08f2ee7abc0f94c5bcafe41807af73d2a0b",
+    "library/runtime/thirdparty/cuvs_preparation.cpp": "d6764a2e4aff93542df798fa744199fda9942c14a0814c3b5a576dd400d0d7a8",
+    "library/runtime/thirdparty/cuvs_protocol.hpp": "b22908865b3300b9588760602f030b61adf1f02ca29b305ee5c65d5c1869af0f",
+    "library/runtime/thirdparty/cuvs_stub.cpp": "f345e6c1de0e4f5eec820b4cc80dc3224d772cd56f451b05995431c3e38eada6",
+    "library/runtime/thirdparty/cuvs_worker.cpp": "dfae412e0b82f6b3b28d6a63457525839e14eb6221fcf8e135bb5e670ea19f9d",
+    "library/runtime/thirdparty/faiss.cpp": "077277b1f665f903af7b764f75a6b601648b4703d1ef74e2a9ee7f8405486fc7",
+    "library/runtime/thirdparty/faiss_preparation.cpp": "e4fc922093fc61af609452b000e7223fe5e87b449ebdd817c4cd9ad9d1b9d7d0",
+    "library/runtime/thirdparty/faiss_protocol.hpp": "ab77865fa9eb6492530d28d5a7bf21c8af8e2505e678f324ae4dc5b5f7f0006a",
+    "library/runtime/thirdparty/faiss_stub.cpp": "ef4e9032ae15a51aaa3081cbd6bc0d29d08d4dc240f16c21a5df8cba897b3322",
+    "library/runtime/thirdparty/faiss_worker.cpp": "31011f5da9417b37affc97333454a583fdaa079235562997bdf48aabc3b70ffb",
+    "library/runtime/thirdparty/gbolt.cpp": "dee8c0d2b6eebadcbd59343c38aaa6d753ae2c46d5085a6201c31a25b3ae1fc1",
+    "library/runtime/thirdparty/gbolt_patterns.cpp": "3d3d8c052b2fd03f9d3f20b387afabf4fc09c8746d290e857a697c7279f4c664",
+    "library/runtime/thirdparty/gbolt_stub.cpp": "25d0f871df96d06b61947e4e79ba2358cca5547490eea5d5d5192c724235ede9",
     "library/runtime/thirdparty/infomap.cpp": "d6378f0c8e4cf6b5988dc5cb1b0f307791c18d7eff1219de53978f24c8d020ed",
     "library/runtime/thirdparty/infomap_protocol.hpp": "c437f4acad3465dc568fafb3d30fab57c339532b3a75ac67a44fa55d6000f0a9",
     "library/runtime/thirdparty/infomap_stub.cpp": "5d300f460ca4170454ee07f1535e8c3ebf62276e56f28baaeaca4fb9e714da46",
@@ -185,6 +203,8 @@
     "library/runtime/thirdparty/kahypar_protocol.hpp": "087c0ef51cd60e030384dbe450f09a2aaf4bda752ab0188bc46da03a36f564d1",
     "library/runtime/thirdparty/kahypar_stub.cpp": "909a6aed74c0e67c307f4cede0802e5027d61b2c26370623b715aec38c51d996",
     "library/runtime/thirdparty/kahypar_worker.cpp": "0a9333d6a7b57a15ba0015cc9b3a47fd621a4a1aeb5991fa88485d648b4f10f9",
+    "library/runtime/thirdparty/kamis.cpp": "0941769ba17eac0d7165159bd3deda735c6dc9168b80f5f190c7ef4e6c8e39bc",
+    "library/runtime/thirdparty/kamis_stub.cpp": "7e32372945cd76ded5a394134dcb3eac38582f37ccccade4b132ac41f77fc7c7",
     "library/runtime/thirdparty/lagraph.cpp": "211e673cc02c6502b641672b5537e6479249e06df0fc69682316524465500f5d",
     "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
     "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
@@ -199,8 +219,13 @@
     "library/runtime/thirdparty/mt_kahypar_protocol.hpp": "4ce83b31a1fc15a3d0d3427db37346b2fc3376922a4d3fa46162311be59fbd20",
     "library/runtime/thirdparty/mt_kahypar_stub.cpp": "885e2a9d3b1c269420301c2f5797f50bdf5c7bef5a9f1d64d0de049c0244010e",
     "library/runtime/thirdparty/mt_kahypar_worker.cpp": "b3a7180a224e159d3de31bed15626c0c6d745b2bc3813a7fe2aa0c2a72f085fd",
+    "library/runtime/thirdparty/nauty.cpp": "9a159a71f77459136fccad69c3abd197daf38db5c1571f4fd84267fcf0beee3a",
+    "library/runtime/thirdparty/nauty_protocol.hpp": "633ec446688b3a5e7198dfa5ab445920742939cf73c97e560932de0198a5b1cd",
+    "library/runtime/thirdparty/nauty_similarity.cpp": "534106fcbcd8948943384edc695c8e70e4cef03ff9be2fedb549868e3fb0c6b2",
+    "library/runtime/thirdparty/nauty_stub.cpp": "66ee8af91a5f50c221de49acc85667b02c90fa8bb0ad2303de05148b998b28c5",
+    "library/runtime/thirdparty/nauty_worker.cpp": "2a425cda6c9e4c275490cfe07072588b430a445dc0df87db02bd5af4b651fa88",
     "library/runtime/thirdparty/networkit.cpp": "6cac69271a07ebe12c3d3b450c2c41255defd7b5056772032ec24e22fba35bfe",
-    "library/runtime/thirdparty/networkit_measures.cpp": "d5fa92769cd0e8ba7d552d14d459f494b6bf41c8784ff07302cf02e0501e54da",
+    "library/runtime/thirdparty/networkit_measures.cpp": "0adf8143ddb716dd257d9af4c58087b0d75b5d783db2f1a6d6137a39535e02bf",
     "library/runtime/thirdparty/networkit_protocol.hpp": "c5b5c10c0be26953266a70821a1cc71b52a4728d9a621da1995445c076eaf215",
     "library/runtime/thirdparty/networkit_stub.cpp": "62426e58583bff5aa9650ca45bfba8390d5e4f6f9e57ccf85a807ac2e40dea11",
     "library/runtime/thirdparty/networkit_worker.cpp": "825bb895adde19c0cd49be146e8da362639aa54be46b548d4621c1c9f440654f",
@@ -331,13 +356,14 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "d3783158cec10f22eaedac8a0656fb275c87f32811e55432119a947ea03f08e6",
-    "python/graphmine/graphmine/_families.py": "f756eecbe3988eb9339d8d60b2d77c2514693e61727d8c3a5806d3de56ce1a64",
+    "python/graphmine/graphmine/_catalog.json": "d0c88ac00201dfd23cb7fb40144959770fa1317f1caaa46a0025e6eaff0c4989",
+    "python/graphmine/graphmine/_families.py": "fc056e0555d6c15ba5e0ff6d129fb0df79133c27b8d66eebfa3b549cee1a4fa8",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
     "python/graphmine/graphmine/algorithms/_common.py": "3a5407bb8a8fcf15e3ee5c184aca16f8fc87a9e94d67023862cd6b568ad061f2",
     "python/graphmine/graphmine/algorithms/_events.py": "53f7711903989cd7ddc00d02b4a7ac2fc74b248b310892596f07a0e225597e42",
     "python/graphmine/graphmine/algorithms/_milp.py": "d76531c7198e3123ddf387d3b3ab10c960580deabaaad948251b31d84a437b25",
+    "python/graphmine/graphmine/algorithms/_networkx.py": "a737843a031cd7d77d6b727945cbfe8f887c9b2f28b528f8ee12585c6d2bc0d0",
     "python/graphmine/graphmine/algorithms/_numeric.py": "25bf353163f8bcfa1c28f29d477cbfcbc770746c6f5a3f27c0e7f3f7d4006a36",
     "python/graphmine/graphmine/algorithms/alignment.py": "acda6c4a659af7dcbcf112eff1b8154be4a27cca6cc6f08305def5f3ef8d7dc7",
     "python/graphmine/graphmine/algorithms/anomalies.py": "3119152ecf9eeee67254519d9bed665b394b70e1131aa42026ea803c6fc7ea10",
@@ -348,12 +374,28 @@
     "python/graphmine/graphmine/algorithms/dgl_learning.py": "6f66710e06ad91223fabd33ac57ca05f6d20b378c8b23c8be28985c03a871297",
     "python/graphmine/graphmine/algorithms/entity_resolution.py": "fc33700e6baa20212187973290e3d5a03967a71a69aa142a9e8556da532fff71",
     "python/graphmine/graphmine/algorithms/enumeration.py": "bee50f48ab16b8e9aab4f8372050bcfc1a9011e74c40758aed8c4a601b958c26",
-    "python/graphmine/graphmine/algorithms/frequent_patterns.py": "86e522c4cebfa6c0815a1cb2802e967928002b1b1d94bc52a92f42ae73be0620",
+    "python/graphmine/graphmine/algorithms/frequent_patterns.py": "e1018ac57ab99b590eaccf75673b595025550487dfe67a4aff82e80b58df6fc1",
     "python/graphmine/graphmine/algorithms/graph_comparison.py": "8aa74c5ab9f4db413b7a6558e9d5dfeb5663eff347b55c6f74623fb25ee22719",
     "python/graphmine/graphmine/algorithms/hypergraphs.py": "954854c1d19c32a49c03a3e7e97b0bb780f70767f5a4b04174457a617efd8bb5",
     "python/graphmine/graphmine/algorithms/influence.py": "9731eaf9e90a9d9212a2fc3c845c360a04fe84a16dc159964a832eb2cafa6637",
     "python/graphmine/graphmine/algorithms/layout.py": "b346df0bfaff0f8d68c5a317aa29982a09ea8425d153853a329c5bc045688d49",
     "python/graphmine/graphmine/algorithms/local_community.py": "5c706e2ec56c1de0f535bf4948d23f0d29aadc386e9cd4f060fb134f76811267",
+    "python/graphmine/graphmine/algorithms/networkx_centrality.py": "760940ba6660c7a6688cc240b326dc98f54a8d8147f4e6a3704a5db89e431aeb",
+    "python/graphmine/graphmine/algorithms/networkx_communities.py": "cd1169699f923f14c66f040c612e6a32743b0517c869628c88c97b316e521345",
+    "python/graphmine/graphmine/algorithms/networkx_comparison.py": "415f8926b5efcb3e6552636ab387d5fa7b91b2b0d2e5ac30bcd8bf47b04c47e7",
+    "python/graphmine/graphmine/algorithms/networkx_connectivity.py": "b02f53854776d46a0f4732c0a670839488a34c4621fc56fe20a235cb82203ddb",
+    "python/graphmine/graphmine/algorithms/networkx_existing.py": "57d8521db61571545545b6b3c000570c5bb7d880c3a56dfd66b3a6f56918cd5b",
+    "python/graphmine/graphmine/algorithms/networkx_learning.py": "50e8511f37dde7ae7ee72d6c4322416f57965480ba57df86814335836cdf1fd1",
+    "python/graphmine/graphmine/algorithms/networkx_measures.py": "f87a834ae36181825ba4ec23696f2899414c625adbc6d922384900519dea055a",
+    "python/graphmine/graphmine/algorithms/networkx_modes.py": "722de46e5486deeeb06093db1b1d0b2d67f21509481a9cd810385e1719c8ba72",
+    "python/graphmine/graphmine/algorithms/networkx_motifs.py": "72e23db60ec2de885ac2b30aa23c2981d96b35c9be7b92ad88d0d3912eb91c4a",
+    "python/graphmine/graphmine/algorithms/networkx_paths.py": "542e6af9b8079bb927fb384d1e7c0205dc0b8aa8e36345cd3c80280194c5da40",
+    "python/graphmine/graphmine/algorithms/networkx_preparation.py": "d69fec9e4bf10807136da0918458a2a4473c43e9ab4953364d426b05e898f0bc",
+    "python/graphmine/graphmine/algorithms/networkx_records.py": "d3a9ecad9419dc2e2189ef26800cc0bf682b1def25998fe2718f415a113acc4a",
+    "python/graphmine/graphmine/algorithms/networkx_selection.py": "8bdb24ec08442bc0900cde6d92b06a9941c97ba4a00ae007e72fb8a83561ecc3",
+    "python/graphmine/graphmine/algorithms/networkx_similarity.py": "7e3e173a5df1b7958f7b58707108ec58ed7cc764f128d4c2e26c7bb5ec1198a9",
+    "python/graphmine/graphmine/algorithms/networkx_spectral.py": "5d02c42b3fe73a7a49cc44d83009c07cfbfd6add52c1989bb0e9591420ed983f",
+    "python/graphmine/graphmine/algorithms/networkx_structure.py": "37cf2241ab69926cc3c1118fae4858ab4313c5b86e95bbfc2a3fcd0776992629",
     "python/graphmine/graphmine/algorithms/null_models.py": "0737d0d94e88c122437990c0a228c7000ab77938728b3bf3b37120350a3d3da5",
     "python/graphmine/graphmine/algorithms/nx_cugraph_extension.py": "5a2eef456bdd18d2f11a21c7bd73d2abc83c9dc63be37b4aed50aa58142a501b",
     "python/graphmine/graphmine/algorithms/optimization.py": "ece4c4df0aa39730e13aaf657a9e11b4bc9b5e4917e6f41979babdb023abb11f",
@@ -374,22 +416,22 @@
     "python/graphmine/graphmine/algorithms/traversal.py": "549ee1dd66402d7d2eaf8ecadaa55127ab2f09a5f8d04e847293134c43655180",
     "python/graphmine/graphmine/backends/__init__.py": "b218e3f7e9db44250d8f6e2f805af2dff1526574fcd1e9f1bbed76cffcffc8e4",
     "python/graphmine/graphmine/backends/cugraph.py": "02fd27f78d761a8141b66d9e3ed1b63736fd82a947f7fad001afbc3bfd3331eb",
-    "python/graphmine/graphmine/catalog.py": "ca5bd9123ae0fb52be62b29833a6249d29160d8c7f4abaefbb68dd3e0d57d2f6",
+    "python/graphmine/graphmine/catalog.py": "6eb93186e5efa4d8ac9e50220f88fd8fa1604b45ed19dc5a51c0dff3a02c62dd",
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "7eed6963497569c809f74e29967c40d2e41a805a4b7773da93777e4bd535f883",
+    "python/graphmine/graphmine/evidence.py": "05b14f2bbf5e063bc1453942c1064028b0e6e4b8de012f324379628879cd3db4",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
     "python/graphmine/graphmine/native/__init__.py": "952bbe9f768b961b49197f2a84f5fc18101f77c7f3d5c04ceea96a5ba50a3eb8",
     "python/graphmine/graphmine/native_inputs.py": "257eae194635fdc33c3864ba9a26664357d40f5474afcbe0e775b8a8d6b08964",
-    "python/graphmine/graphmine/ports.py": "e6c58e4977bdc49e81f2de1ae74fba565dbf102e76dc695c4f39286da951ded6",
-    "python/graphmine/graphmine/reference.py": "b7e646c5190479cf651e56a23d11186e35661f029a89d70fcca270df14a62cf9",
+    "python/graphmine/graphmine/ports.py": "36448ae40ff20b06ce59afe85d703ab1ac6f714b3c2b619156c3615d42a48473",
+    "python/graphmine/graphmine/reference.py": "146981d17c78201ca10ca75798e521b454ac23cb5326d4896079d10d79769962",
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
-    "python/graphmine/graphmine/reference_evidence.py": "5b65e4ccf5dcad46acba635db72659542c87960c8f2a14e1c0753125378684aa",
+    "python/graphmine/graphmine/reference_evidence.py": "a679c9fb3877a5b77834ce4125d1b099edd6922c77168c1341b367729eb1e2fc",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
-    "python/graphmine/graphmine/registry.py": "d2b1fda26912f3363b221472a04dac5167da41e5e230ab2edd9128b39ec0ebca",
+    "python/graphmine/graphmine/registry.py": "87dd545b8bcdf9c1a29ed7806f0df2b0a0202f98fbde68543aa5eb32a83edf2e",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
     "python/graphmine/graphmine/runtime_workers.py": "f8aab7f0c46ebd38e28592cbd953d38d850ee50b1fda1ebf6997116b0ffbf93e",
     "python/graphmine/graphmine/upstream/dgl/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -411,6 +453,8 @@
     "python/graphmine/graphmine/upstream/dgl/gat.py": "20ee4684c5cb575103faf62be61fb8fc9643abc0853ee5bfe08d788465485be9",
     "python/graphmine/graphmine/upstream/dgl/gcn.py": "68df11e3dce79d5c73a457fe1921b0d967d0cf60bf5b5c8014bc5c6ce0cbf78a",
     "python/graphmine/graphmine/upstream/dgl/graphsage.py": "1b348f2c9f95c6f05d1281860c5032fd7925e88368764618e3c8027369d9643f",
+    "python/graphmine/graphmine/upstream/networkx/LICENSE.txt": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
+    "python/graphmine/graphmine/upstream/networkx/PROVENANCE.json": "565b500e06981c329aaae70f13af8e6a9ebd8f749011dc18b7d8082b5945072c",
     "python/graphmine/graphmine/upstream/nx_cugraph/LICENSE": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
     "python/graphmine/graphmine/upstream/nx_cugraph/PROVENANCE.json": "6e1571532e67bd47da2f6df7a00cfba6f2cab6a91da89db32e6985f141d7f464",
     "python/graphmine/graphmine/upstream/pyg/LICENSE": "89cfb6edc309735916a0c1189dccf761add4af6062ddb34b5a26f60d3efadfea",
@@ -1129,6 +1173,303 @@
         "title": "Negative edge sampling",
         "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
         "problems": []
+      },
+      {
+        "id": "current_flow_centrality",
+        "title": "Current-flow centrality",
+        "description": "Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.",
+        "problems": []
+      },
+      {
+        "id": "structural_holes",
+        "title": "Structural holes",
+        "description": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+        "problems": []
+      },
+      {
+        "id": "subgraph_centrality",
+        "title": "Subgraph centrality and Estrada index",
+        "description": "Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "average_path_length_efficiency",
+        "title": "Average path length and efficiency",
+        "description": "Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.",
+        "problems": []
+      },
+      {
+        "id": "degree_assortativity_distribution",
+        "title": "Degree distribution and assortativity",
+        "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+        "problems": []
+      },
+      {
+        "id": "reciprocity",
+        "title": "Directed reciprocity",
+        "description": "Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "rich_club_coefficient",
+        "title": "Rich-club coefficient",
+        "description": "Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.",
+        "problems": []
+      },
+      {
+        "id": "small_world_coefficients",
+        "title": "Small-world coefficients",
+        "description": "Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.",
+        "problems": []
+      },
+      {
+        "id": "bipartite_measures",
+        "title": "Bipartite clustering and redundancy",
+        "description": "Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "planarity",
+        "title": "Planarity and planar embedding",
+        "description": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+        "problems": []
+      },
+      {
+        "id": "treewidth_tree_decomposition",
+        "title": "Tree decomposition and chordality",
+        "description": "Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+        "problems": []
+      },
+      {
+        "id": "cycle_basis_girth",
+        "title": "Cycle basis and girth",
+        "description": "Exact cycle basis, minimum unweighted cycle basis, girth, or chordless cycles of a simple undirected graph. Drop loops, collapse parallel edges and ignore weights. Basis rows are vertex sets; chordless rows preserve cyclic order. Acyclic girth is null. Restore typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "degree_sequence_realizability",
+        "title": "Degree sequence realizability",
+        "description": "Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+        "problems": []
+      },
+      {
+        "id": "graph_class_recognition",
+        "title": "Graph class recognition",
+        "description": "Exact recognition of regular, strongly regular, distance regular, threshold, or asteroidal-triple-free simple undirected graphs. Drop loops, collapse parallel edges and ignore weights. Only the selected predicate is asserted; perfect-graph recognition is not provided by this upstream revision.",
+        "problems": []
+      },
+      {
+        "id": "graph_polynomials",
+        "title": "Chromatic and Tutte polynomials",
+        "description": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+        "problems": []
+      },
+      {
+        "id": "disjoint_paths",
+        "title": "Disjoint paths",
+        "description": "Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+        "problems": []
+      },
+      {
+        "id": "global_min_cut",
+        "title": "Global minimum cuts",
+        "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+        "problems": []
+      },
+      {
+        "id": "gomory_hu_tree",
+        "title": "Gomory-Hu cut tree",
+        "description": "Exact Gomory-Hu tree encoding pairwise minimum cuts in an undirected nonnegative-capacity graph. Drop loops and sum parallel edge weights, using unit capacity when absent. Preserve all typed IDs; empty input is unsupported. Tree edge weights are pairwise cut values.",
+        "problems": []
+      },
+      {
+        "id": "k_edge_vertex_connected_components",
+        "title": "Higher-order connected components",
+        "description": "Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+        "problems": []
+      },
+      {
+        "id": "edge_augmentation",
+        "title": "Edge-connectivity augmentation",
+        "description": "Find an unweighted augmentation to reach k-edge connectivity on simple undirected topology. Drop loops and collapse parallel edges. NetworkX is optimal for k=1 or k=2 and approximate for larger k; returned added pairs use existing typed IDs and are independently checked for k-edge connectivity.",
+        "problems": []
+      },
+      {
+        "id": "graph_spanners",
+        "title": "Graph spanner",
+        "description": "Seeded Baswana-Sen stretch spanner of simple undirected topology with nonnegative edge lengths. Drop loops and keep minimum parallel length. Return an original-vertex subgraph; stretch is a distance guarantee and edge sparsity is randomized, without a minimum-edge optimum claim.",
+        "problems": []
+      },
+      {
+        "id": "min_spanning_arborescence",
+        "title": "Minimum spanning arborescence",
+        "description": "Exact Edmonds minimum or maximum spanning arborescence of a directed weighted graph. Drop loops, keep minimum or maximum parallel edge weight for the selected objective, and allow negative weights. The root is selected by the solver; no fixed-root claim. Reject infeasible inputs; preserve typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "spanning_tree_count",
+        "title": "Spanning tree count",
+        "description": "Matrix-tree theorem count on simple unweighted undirected topology, or rooted out-arborescences of directed topology. Drop loops and collapse parallel edges; directed input requires a root. The determinant is numerical, returned as a finite float without rounding or an arbitrary-precision count claim.",
+        "problems": []
+      },
+      {
+        "id": "min_cost_flow",
+        "title": "Minimum-cost flow",
+        "description": "Exact integer network-simplex minimum-cost flow on directed simple topology. Canonical edge weight is integral cost; attributes.capacity is a nonnegative integer (default one). Vertex demand rows cover all vertices and sum to zero. Drop loops, reject parallel arcs, preserve typed IDs, and report infeasibility explicitly.",
+        "problems": []
+      },
+      {
+        "id": "causal_dag_queries",
+        "title": "Causal DAG queries",
+        "description": "Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.",
+        "problems": []
+      },
+      {
+        "id": "dag_layering",
+        "title": "DAG generations and antichains",
+        "description": "Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "dominator_tree",
+        "title": "Dominator tree",
+        "description": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+        "problems": []
+      },
+      {
+        "id": "eulerian_path",
+        "title": "Eulerian path and eulerization",
+        "description": "Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "hamiltonian_path",
+        "title": "Tournament Hamiltonian path",
+        "description": "Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.",
+        "problems": []
+      },
+      {
+        "id": "lowest_common_ancestor",
+        "title": "Lowest common ancestors",
+        "description": "Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "negative_cycles_min_mean_cycle",
+        "title": "Negative-cycle detection",
+        "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
+        "problems": []
+      },
+      {
+        "id": "transitive_reduction_condensation",
+        "title": "Transitive reduction and condensation",
+        "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+        "problems": []
+      },
+      {
+        "id": "traveling_salesperson",
+        "title": "Approximate traveling salesperson",
+        "description": "NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.",
+        "problems": []
+      },
+      {
+        "id": "tree_broadcast",
+        "title": "Tree broadcast time and center",
+        "description": "Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "group_centrality",
+        "title": "Group centrality",
+        "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+        "problems": []
+      },
+      {
+        "id": "other_centralities",
+        "title": "Additional centrality measures",
+        "description": "NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "citation_disruption_index",
+        "title": "Citation disruption index",
+        "description": "Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.",
+        "problems": []
+      },
+      {
+        "id": "maximal_matching",
+        "title": "Maximal matching",
+        "description": "Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.",
+        "problems": []
+      },
+      {
+        "id": "minimum_dominating_set",
+        "title": "Approximate minimum dominating set",
+        "description": "NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.",
+        "problems": []
+      },
+      {
+        "id": "minimum_edge_cover",
+        "title": "Minimum edge cover",
+        "description": "Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.",
+        "problems": []
+      },
+      {
+        "id": "community_quality_metrics",
+        "title": "Community quality metrics",
+        "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+        "problems": []
+      },
+      {
+        "id": "graph_voronoi_cells",
+        "title": "Graph Voronoi cells",
+        "description": "Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.",
+        "problems": []
+      },
+      {
+        "id": "maximum_cut",
+        "title": "Approximate maximum cut",
+        "description": "Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.",
+        "problems": []
+      },
+      {
+        "id": "graph_generators",
+        "title": "Random graph generators",
+        "description": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+        "problems": []
+      },
+      {
+        "id": "line_graph_projection",
+        "title": "Line graph and bipartite projection",
+        "description": "Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
+        "problems": []
+      },
+      {
+        "id": "graph_summarization",
+        "title": "SNAP aggregation and dedensification",
+        "description": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
+        "problems": []
+      },
+      {
+        "id": "resistance_distance",
+        "title": "Resistance distance and Kemeny constant",
+        "description": "Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.",
+        "problems": []
+      },
+      {
+        "id": "spectral_embedding",
+        "title": "Laplacian spectral embedding",
+        "description": "NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+        "problems": []
+      },
+      {
+        "id": "graph_isomorphism_canonical_labeling",
+        "title": "Compare graphs and compute canonical labels",
+        "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs.",
+        "family": "similarity",
+        "problems": [
+          "graph-isomorphism-canonical-labeling"
+        ]
       }
     ],
     "families": [
@@ -1238,7 +1579,8 @@
           "link-prediction",
           "graph-edit-distance",
           "maximum-common-subgraph",
-          "network-alignment"
+          "network-alignment",
+          "graph-isomorphism-canonical-labeling"
         ]
       },
       {
@@ -4070,7 +4412,7 @@
         "topic_id": "frequent_subgraph_mining",
         "family": "patterns",
         "title": "Mine patterns shared across graph transactions",
-        "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+        "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
         "input_kind": "graph_collection",
         "parameters": {
           "minimum_support_fraction": {
@@ -4144,6 +4486,12 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "connected_only": {
+            "kind": "boolean",
+            "required": false,
+            "nullable": false,
+            "default": false
           }
         },
         "output_ports": {
@@ -4161,6 +4509,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "gbolt",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C++",
+            "library": "gBolt",
+            "quality": "exact",
+            "license": "BSD-2-Clause AND MIT",
+            "source": "https://github.com/Jokeren/gBolt",
+            "source_commit": "83774d171c99fc22756d790c39d0158ec613e786"
           }
         ],
         "quality": "exact",
@@ -4337,7 +4697,7 @@
         "topic_id": "knn_graph_construction",
         "family": "preparation",
         "title": "Connect nearby feature vectors",
-        "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+        "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
         "input_kind": "feature_vectors",
         "parameters": {
           "k": {
@@ -4393,6 +4753,30 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "cuvs",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuVS",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cuvs",
+            "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124"
+          },
+          {
+            "id": "faiss",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C++",
+            "library": "FAISS HNSW",
+            "quality": "approximate",
+            "license": "MIT",
+            "source": "https://github.com/facebookresearch/faiss",
+            "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7"
           }
         ],
         "quality": "numerical",
@@ -5105,7 +5489,8 @@
             "nullable": false,
             "default": "fruchterman_reingold",
             "choices": [
-              "fruchterman_reingold"
+              "fruchterman_reingold",
+              "kamada_kawai"
             ]
           },
           "weight_mode": {
@@ -5313,6 +5698,29 @@
         "description": "Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.",
         "input_kind": "graph",
         "parameters": {
+          "similarity_measure": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "simrank",
+            "choices": [
+              "simrank",
+              "panther"
+            ]
+          },
+          "path_length": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 5,
+            "minimum": 1
+          },
+          "random_seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
+          },
           "query_mode": {
             "kind": "string",
             "required": true,
@@ -5616,7 +6024,7 @@
         "topic_id": "community_detection",
         "family": "communities",
         "title": "Divide a network into communities",
-        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
         "input_kind": "graph",
         "parameters": {
           "quality_function": {
@@ -5670,7 +6078,12 @@
             "choices": [
               "objective_optimization",
               "label_propagation",
-              "infomap"
+              "louvain",
+              "leiden",
+              "ecg",
+              "infomap",
+              "asynchronous_fluid",
+              "girvan_newman"
             ]
           },
           "label_propagation_iterations": {
@@ -5679,6 +6092,12 @@
             "nullable": false,
             "default": 1000,
             "minimum": 1
+          },
+          "num_communities": {
+            "kind": "integer",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -5733,6 +6152,42 @@
             "license": "GPL-3.0-or-later",
             "source": "https://github.com/mapequation/infomap",
             "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a"
+          },
+          {
+            "id": "libcugraph-ensemble-clustering-ecg",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-leiden-community-detection",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-louvain-modularity-optimization",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "gleiden",
@@ -6499,7 +6954,7 @@
         "topic_id": "triangle_counting_listing",
         "family": "motifs",
         "title": "Count or list triangles",
-        "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+        "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -6528,6 +6983,10 @@
           "groups": {
             "type": "vertex_groups",
             "availability": "runtime_checked"
+          },
+          "scores": {
+            "type": "vertex_scores",
+            "availability": "runtime_checked"
           }
         },
         "backends": [
@@ -6535,6 +6994,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "libcugraph-vertex-triangle-counting",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "tot",
@@ -6643,7 +7114,7 @@
         "topic_id": "many_source_shortest_paths",
         "family": "paths",
         "title": "Shortest paths between selected vertex sets",
-        "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.",
+        "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
         "input_kind": "graph",
         "parameters": {
           "origins": {
@@ -6666,6 +7137,16 @@
             "choices": [
               "edge_weight",
               "unweighted"
+            ]
+          },
+          "weight_policy": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "nonnegative",
+            "choices": [
+              "nonnegative",
+              "allow_negative"
             ]
           }
         },
@@ -6700,7 +7181,7 @@
         "topic_id": "spanning_tree_forest",
         "family": "connectivity",
         "title": "Minimum or maximum spanning forest",
-        "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.",
+        "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.",
         "input_kind": "graph",
         "parameters": {
           "objective": {
@@ -6710,7 +7191,9 @@
             "default": "minimum",
             "choices": [
               "minimum",
-              "maximum"
+              "maximum",
+              "random_uniform",
+              "random_product"
             ]
           },
           "require_connected": {
@@ -6718,6 +7201,12 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
           }
         },
         "output_ports": {
@@ -6829,6 +7318,16 @@
         "description": "Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.",
         "input_kind": "graph",
         "parameters": {
+          "ranking_model": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "pagerank",
+            "choices": [
+              "pagerank",
+              "birank"
+            ]
+          },
           "alpha": {
             "kind": "number",
             "required": false,
@@ -6899,6 +7398,16 @@
             "nullable": false,
             "default": true
           },
+          "normalization": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "standard",
+            "choices": [
+              "standard",
+              "bipartite"
+            ]
+          },
           "direction_mode": {
             "kind": "string",
             "required": false,
@@ -6923,6 +7432,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "libcugraph",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "exact",
@@ -6966,6 +7487,18 @@
             "required": false,
             "nullable": false,
             "default": 42
+          },
+          "sources": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
+          },
+          "targets": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -7419,9 +7952,20 @@
         "topic_id": "local_clustering_coefficient",
         "family": "measures",
         "title": "Measure neighbor clustering and transitivity",
-        "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+        "description": "Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
         "input_kind": "graph",
         "parameters": {
+          "mode": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "triangle",
+            "choices": [
+              "triangle",
+              "square",
+              "generalized_degree"
+            ]
+          },
           "direction_mode": {
             "kind": "string",
             "required": false,
@@ -7452,6 +7996,10 @@
           },
           "average_clustering": {
             "type": "scalar",
+            "availability": "runtime_checked"
+          },
+          "generalized_degree": {
+            "type": "table",
             "availability": "runtime_checked"
           }
         },
@@ -7682,7 +8230,7 @@
         "topic_id": "link_prediction",
         "family": "similarity",
         "title": "Score potential links from local neighborhoods",
-        "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+        "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
         "input_kind": "graph",
         "parameters": {
           "scoring_measure": {
@@ -7698,7 +8246,10 @@
               "preferential_attachment",
               "sorensen",
               "overlap",
-              "cosine"
+              "cosine",
+              "community_common_neighbors",
+              "community_resource_allocation",
+              "within_inter_cluster"
             ]
           },
           "candidate_pairs": {
@@ -7737,13 +8288,37 @@
             "id": "libcugraph",
             "device": "gpu",
             "compiled": false
+          },
+          {
+            "id": "libcugraph-overlap-coefficient-link",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-sorensen-dice-link",
+            "device": "gpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "numerical",
         "implementation_language": "c++/cuda",
         "evidence_status": "requires_matching_validation_report",
         "gpu_limitations": [
-          "Only scoring_measure=jaccard"
+          "Each dedicated cuGraph backend requires its declared scoring_measure"
         ]
       },
       {
@@ -8318,7 +8893,7 @@
         "topic_id": "maximum_clique",
         "family": "dense",
         "title": "Find the largest fully connected group",
-        "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
+        "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization. Explicit vertex_weight uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties must be false and edge weights remain ignored.",
         "input_kind": "graph",
         "parameters": {
           "return_all_ties": {
@@ -8326,6 +8901,22 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "objective": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "cardinality",
+            "choices": [
+              "cardinality",
+              "vertex_weight"
+            ]
+          },
+          "vertex_weights": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -8528,7 +9119,7 @@
         "topic_id": "k_core_decomposition",
         "family": "dense",
         "title": "Find the well-connected core",
-        "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.",
+        "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
         "input_kind": "graph",
         "parameters": {
           "requested_k": {
@@ -8537,6 +9128,17 @@
             "nullable": true,
             "default": null,
             "minimum": 0
+          },
+          "mode": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "core",
+            "choices": [
+              "core",
+              "onion",
+              "corona"
+            ]
           }
         },
         "output_ports": {
@@ -8577,7 +9179,7 @@
         "topic_id": "maximum_independent_set",
         "family": "selection",
         "title": "Find the largest non-conflicting group",
-        "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+        "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -8586,8 +9188,22 @@
             "nullable": false,
             "default": "exact",
             "choices": [
-              "exact"
+              "exact",
+              "heuristic"
             ]
+          },
+          "time_limit_seconds": {
+            "kind": "number",
+            "required": false,
+            "nullable": false,
+            "default": 60.0,
+            "minimum": 1e-06
+          },
+          "seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
           }
         },
         "output_ports": {
@@ -8619,9 +9235,21 @@
             "device": "gpu",
             "compiled": false,
             "execution": "not linked in this standalone build"
+          },
+          {
+            "id": "kamis",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C++",
+            "library": "KaMIS",
+            "quality": "approximate",
+            "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+            "source": "https://github.com/KarlsruheMIS/KaMIS",
+            "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
           }
         ],
-        "quality": "exact",
+        "quality": "backend_dependent",
         "implementation_language": "c++/cuda",
         "evidence_status": "requires_matching_validation_report"
       },
@@ -8631,7 +9259,7 @@
         "topic_id": "minimum_vertex_cover",
         "family": "selection",
         "title": "Cover every connection with as few vertices as possible",
-        "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
+        "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded. Explicit approximate mode uses the NetworkX local-ratio 2-approximation and does not certify minimality.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -8641,7 +9269,8 @@
             "default": "exact",
             "choices": [
               "exact",
-              "decision"
+              "decision",
+              "approximate"
             ]
           },
           "k": {
@@ -8681,6 +9310,92 @@
             "device": "gpu",
             "compiled": false,
             "execution": "not linked in this standalone build"
+          }
+        ],
+        "quality": "exact",
+        "implementation_language": "c++/cuda",
+        "evidence_status": "requires_matching_validation_report"
+      },
+      {
+        "id": "graph-isomorphism-canonical-labeling",
+        "problem_id": "graph-isomorphism-canonical-labeling",
+        "topic_id": "graph_isomorphism_canonical_labeling",
+        "family": "similarity",
+        "title": "Compare graphs and compute canonical labels",
+        "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+        "input_kind": "graph",
+        "parameters": {
+          "mode": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "tree",
+            "choices": [
+              "tree",
+              "rooted_tree",
+              "canonical_labeling",
+              "isomorphism"
+            ]
+          },
+          "other_graph": {
+            "kind": "object",
+            "required": false,
+            "nullable": true,
+            "default": null
+          },
+          "root": {
+            "kind": "vertex_id",
+            "required": false,
+            "nullable": true,
+            "default": null
+          },
+          "other_root": {
+            "kind": "vertex_id",
+            "required": false,
+            "nullable": true,
+            "default": null
+          },
+          "label_semantics": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "unlabeled",
+            "choices": [
+              "unlabeled",
+              "vertex_type"
+            ]
+          }
+        },
+        "output_ports": {
+          "isomorphic": {
+            "type": "scalar",
+            "availability": "runtime_checked"
+          },
+          "mapping": {
+            "type": "cross_graph_mapping",
+            "availability": "runtime_checked"
+          },
+          "canonical_graph": {
+            "type": "graph",
+            "availability": "runtime_checked"
+          },
+          "canonical_mapping": {
+            "type": "cross_graph_mapping",
+            "availability": "runtime_checked"
+          }
+        },
+        "backends": [
+          {
+            "id": "nauty",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C",
+            "library": "nauty & Traces",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://pallini.di.uniroma1.it",
+            "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
           }
         ],
         "quality": "exact",
@@ -8780,7 +9495,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "5690ca66d29405559fd0ce0884d3d4ded9ac92adae8b87b7e4a5f1f03613d020",
+    "implementation_sha256": "8b4d0035ac833289fb370a2f36cab51ab51b3c7512e43ea13141fe5b99e99c1a",
     "python_runtime_required": false,
     "file_readers": [
       {

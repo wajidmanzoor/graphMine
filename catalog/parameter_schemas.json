@@ -2167,6 +2167,10 @@
       "include_supporting_graph_ids": {
         "type": "boolean",
         "default": false
+      },
+      "connected_only": {
+        "type": "boolean",
+        "default": false
       }
     },
     "required": [
@@ -2721,7 +2725,8 @@
         "type": "string",
         "default": "fruchterman_reingold",
         "enum": [
-          "fruchterman_reingold"
+          "fruchterman_reingold",
+          "kamada_kawai"
         ]
       },
       "weight_mode": {
@@ -2857,6 +2862,23 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "similarity_measure": {
+        "type": "string",
+        "default": "simrank",
+        "enum": [
+          "simrank",
+          "panther"
+        ]
+      },
+      "path_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 0
+      },
       "query_mode": {
         "type": "string"
       },
@@ -3193,13 +3215,29 @@
         "enum": [
           "objective_optimization",
           "label_propagation",
-          "infomap"
+          "louvain",
+          "leiden",
+          "ecg",
+          "infomap",
+          "asynchronous_fluid",
+          "girvan_newman"
         ]
       },
       "label_propagation_iterations": {
         "type": "integer",
         "minimum": 1,
         "default": 1000
+      },
+      "num_communities": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -3701,6 +3739,14 @@
           "edge_weight",
           "unweighted"
         ]
+      },
+      "weight_policy": {
+        "type": "string",
+        "default": "nonnegative",
+        "enum": [
+          "nonnegative",
+          "allow_negative"
+        ]
       }
     },
     "required": [],
@@ -3715,12 +3761,18 @@
         "default": "minimum",
         "enum": [
           "minimum",
-          "maximum"
+          "maximum",
+          "random_uniform",
+          "random_product"
         ]
       },
       "require_connected": {
         "type": "boolean",
         "default": false
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],
@@ -3753,6 +3805,14 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "ranking_model": {
+        "type": "string",
+        "default": "pagerank",
+        "enum": [
+          "pagerank",
+          "birank"
+        ]
+      },
       "alpha": {
         "type": "number",
         "minimum": 0.0,
@@ -3788,6 +3848,14 @@
       "normalized": {
         "type": "boolean",
         "default": true
+      },
+      "normalization": {
+        "type": "string",
+        "default": "standard",
+        "enum": [
+          "standard",
+          "bipartite"
+        ]
       },
       "direction_mode": {
         "type": "string",
@@ -3834,6 +3902,28 @@
       "random_seed": {
         "type": "integer",
         "default": 42
+      },
+      "sources": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targets": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -4032,6 +4122,15 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "mode": {
+        "type": "string",
+        "default": "triangle",
+        "enum": [
+          "triangle",
+          "square",
+          "generalized_degree"
+        ]
+      },
       "direction_mode": {
         "type": "string",
         "default": "undirected_projection",
@@ -4172,7 +4271,10 @@
           "preferential_attachment",
           "sorensen",
           "overlap",
-          "cosine"
+          "cosine",
+          "community_common_neighbors",
+          "community_resource_allocation",
+          "within_inter_cluster"
         ]
       },
       "candidate_pairs": {
@@ -4547,6 +4649,25 @@
       "return_all_ties": {
         "type": "boolean",
         "default": false
+      },
+      "objective": {
+        "type": "string",
+        "default": "cardinality",
+        "enum": [
+          "cardinality",
+          "vertex_weight"
+        ]
+      },
+      "vertex_weights": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -4628,6 +4749,15 @@
             "type": "null"
           }
         ]
+      },
+      "mode": {
+        "type": "string",
+        "default": "core",
+        "enum": [
+          "core",
+          "onion",
+          "corona"
+        ]
       }
     },
     "required": [],
@@ -4641,8 +4771,18 @@
         "type": "string",
         "default": "exact",
         "enum": [
-          "exact"
+          "exact",
+          "heuristic"
         ]
+      },
+      "time_limit_seconds": {
+        "type": "number",
+        "minimum": 1e-06,
+        "default": 60.0
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],
@@ -4657,7 +4797,8 @@
         "default": "exact",
         "enum": [
           "exact",
-          "decision"
+          "decision",
+          "approximate"
         ]
       },
       "k": {
@@ -4670,6 +4811,81 @@
           {
             "type": "null"
           }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-isomorphism-canonical-labeling": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "tree",
+        "enum": [
+          "tree",
+          "rooted_tree",
+          "canonical_labeling",
+          "isomorphism"
+        ]
+      },
+      "other_graph": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "other_root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label_semantics": {
+        "type": "string",
+        "default": "unlabeled",
+        "enum": [
+          "unlabeled",
+          "vertex_type"
         ]
       }
     },
@@ -4712,6 +4928,346 @@
     "required": [],
     "additionalProperties": false
   },
+  "community-quality-metrics": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "partition",
+        "enum": [
+          "partition",
+          "cut"
+        ]
+      },
+      "partition": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "vertices": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "resolution": {
+        "type": "number",
+        "minimum": 0,
+        "description": "",
+        "default": 1.0
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-voronoi-cells": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "centers": {
+        "type": "array",
+        "description": ""
+      }
+    },
+    "required": [
+      "centers"
+    ],
+    "additionalProperties": false
+  },
+  "maximum-cut": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "description": "",
+        "default": "one_exchange",
+        "enum": [
+          "one_exchange",
+          "randomized"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "disjoint-paths": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "description": ""
+      },
+      "target": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "description": ""
+      },
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "vertex",
+        "enum": [
+          "vertex",
+          "edge"
+        ]
+      }
+    },
+    "required": [
+      "source",
+      "target"
+    ],
+    "additionalProperties": false
+  },
+  "edge-augmentation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 2
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "global-min-cut": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "edge",
+        "enum": [
+          "edge",
+          "all_vertex"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "gomory-hu-tree": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-spanners": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "stretch": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 3
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "k-edge-vertex-connected-components": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "edge",
+        "enum": [
+          "edge",
+          "vertex"
+        ]
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 2
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "min-cost-flow": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "demands": {
+        "type": "array",
+        "description": ""
+      }
+    },
+    "required": [
+      "demands"
+    ],
+    "additionalProperties": false
+  },
+  "min-spanning-arborescence": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "objective": {
+        "type": "string",
+        "description": "",
+        "default": "minimum",
+        "enum": [
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "spanning-tree-count": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "citation-disruption-index": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "vertex": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "description": ""
+      },
+      "time_delta": {
+        "type": "number",
+        "minimum": 0,
+        "description": ""
+      }
+    },
+    "required": [
+      "vertex",
+      "time_delta"
+    ],
+    "additionalProperties": false
+  },
+  "current-flow-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "betweenness",
+        "enum": [
+          "betweenness",
+          "closeness"
+        ]
+      },
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "edge-betweenness-centrality": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -4729,6 +5285,653 @@
           "unweighted",
           "edge_weight"
         ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "group-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "closeness",
+        "enum": [
+          "closeness",
+          "betweenness",
+          "degree",
+          "greedy_betweenness"
+        ]
+      },
+      "vertices": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 1
+      },
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "other-centralities": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "load",
+        "enum": [
+          "load",
+          "information",
+          "percolation",
+          "laplacian",
+          "second_order",
+          "local_reaching",
+          "global_reaching",
+          "dispersion"
+        ]
+      },
+      "states": {
+        "anyOf": [
+          {
+            "type": "array",
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "structural-holes": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "constraint",
+        "enum": [
+          "constraint",
+          "effective_size"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "subgraph-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "subgraph",
+        "enum": [
+          "subgraph",
+          "estrada",
+          "communicability"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "average-path-length-efficiency": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "average_path_length",
+        "enum": [
+          "average_path_length",
+          "global_efficiency",
+          "local_efficiency",
+          "wiener_index"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "bipartite-measures": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "latapy",
+        "enum": [
+          "latapy",
+          "robins_alexander",
+          "redundancy"
+        ]
+      },
+      "overlap": {
+        "type": "string",
+        "description": "",
+        "default": "dot",
+        "enum": [
+          "dot",
+          "min",
+          "max"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "degree-assortativity-distribution": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "histogram",
+        "enum": [
+          "histogram",
+          "assortativity",
+          "mixing_matrix",
+          "s_metric"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "reciprocity": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "global",
+        "enum": [
+          "global",
+          "per_vertex"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "rich-club-coefficient": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": false
+      },
+      "q": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 100
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "small-world-coefficients": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "sigma",
+        "enum": [
+          "sigma",
+          "omega"
+        ]
+      },
+      "iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 10
+      },
+      "reference_graphs": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 5
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "causal-dag-queries": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "d_separation",
+        "enum": [
+          "d_separation",
+          "v_structures",
+          "moral_graph"
+        ]
+      },
+      "x": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "y": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "conditioned": {
+        "type": "array",
+        "description": "",
+        "default": []
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "dag-layering": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "generations",
+        "enum": [
+          "generations",
+          "antichains"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "dominator-tree": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "description": ""
+      }
+    },
+    "required": [
+      "source"
+    ],
+    "additionalProperties": false
+  },
+  "eulerian-path": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "path",
+        "enum": [
+          "path",
+          "circuit",
+          "eulerize"
+        ]
+      },
+      "source": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "hamiltonian-path": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "lowest-common-ancestor": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "pairs": {
+        "type": "array",
+        "description": ""
+      },
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "dag",
+        "enum": [
+          "dag",
+          "tree"
+        ]
+      }
+    },
+    "required": [
+      "pairs"
+    ],
+    "additionalProperties": false
+  },
+  "negative-cycles-min-mean-cycle": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "transitive-reduction-condensation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "reduction",
+        "enum": [
+          "reduction",
+          "condensation"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "traveling-salesperson": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "description": "",
+        "default": "christofides",
+        "enum": [
+          "christofides",
+          "greedy"
+        ]
+      },
+      "cycle": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "tree-broadcast": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-generators": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "description": "",
+        "default": "erdos_renyi",
+        "enum": [
+          "erdos_renyi",
+          "barabasi_albert",
+          "lfr"
+        ]
+      },
+      "n": {
+        "type": "integer",
+        "minimum": 0,
+        "description": ""
+      },
+      "probability": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "",
+        "default": 0.1
+      },
+      "attachment_edges": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 1
+      },
+      "directed": {
+        "type": "boolean",
+        "description": "",
+        "default": false
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      },
+      "tau1": {
+        "type": "number",
+        "minimum": 1,
+        "description": "",
+        "default": 3.0
+      },
+      "tau2": {
+        "type": "number",
+        "minimum": 1,
+        "description": "",
+        "default": 1.5
+      },
+      "mixing": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "",
+        "default": 0.1
+      },
+      "average_degree": {
+        "type": "number",
+        "minimum": 1,
+        "description": "",
+        "default": 5.0
+      },
+      "min_community": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 20
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 500
+      }
+    },
+    "required": [
+      "n"
+    ],
+    "additionalProperties": false
+  },
+  "graph-summarization": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "snap",
+        "enum": [
+          "snap",
+          "dedensify"
+        ]
+      },
+      "node_attributes": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "edge_attributes": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "threshold": {
+        "type": "integer",
+        "minimum": 2,
+        "description": "",
+        "default": 2
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "line-graph-projection": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "line",
+        "enum": [
+          "line",
+          "bipartite"
+        ]
+      },
+      "vertices": {
+        "type": "array",
+        "description": "",
+        "default": []
       }
     },
     "required": [],
@@ -4762,6 +5965,212 @@
     "required": [
       "count"
     ],
+    "additionalProperties": false
+  },
+  "maximal-matching": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "minimum-dominating-set": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "vertex_weights": {
+        "anyOf": [
+          {
+            "type": "array",
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "minimum-edge-cover": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "resistance-distance": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "resistance",
+        "enum": [
+          "resistance",
+          "kemeny"
+        ]
+      },
+      "pairs": {
+        "anyOf": [
+          {
+            "type": "array",
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "spectral-embedding": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "dimensions": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 2
+      },
+      "scale": {
+        "type": "number",
+        "minimum": 0,
+        "description": "",
+        "default": 1.0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "cycle-basis-girth": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "cycle_basis",
+        "enum": [
+          "cycle_basis",
+          "minimum_cycle_basis",
+          "girth",
+          "chordless_cycles"
+        ]
+      },
+      "length_bound": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 3,
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "degree-sequence-realizability": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "degrees": {
+        "type": "array",
+        "description": ""
+      },
+      "method": {
+        "type": "string",
+        "description": "",
+        "default": "eg",
+        "enum": [
+          "eg",
+          "hh"
+        ]
+      }
+    },
+    "required": [
+      "degrees"
+    ],
+    "additionalProperties": false
+  },
+  "graph-class-recognition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "regular",
+        "enum": [
+          "regular",
+          "strongly_regular",
+          "distance_regular",
+          "threshold",
+          "at_free"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-polynomials": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "chromatic",
+        "enum": [
+          "chromatic",
+          "tutte"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "planarity": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "counterexample": {
+        "type": "boolean",
+        "description": "",
+        "default": false
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "treewidth-tree-decomposition": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "min_fill",
+        "enum": [
+          "min_fill",
+          "min_degree",
+          "chordal"
+        ]
+      }
+    },
+    "required": [],
     "additionalProperties": false
   }
 }

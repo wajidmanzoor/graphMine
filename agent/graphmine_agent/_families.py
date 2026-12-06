@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "b7f2c0edd1286736822ee19f993db052453a4fca8548904bf7640d897f31d2dc"
+SOURCE_SHA256 = "2575f5a32febeeab2d9cc3019af1802fb01b416ff11c8444380b42c5947dca07"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -29,7 +29,17 @@ FAMILIES = [{'id': 'records',
                'top-k-critical-paths',
                'bounded-paths-cycles',
                'transitive-closure',
-               'topological-sort']},
+               'topological-sort',
+               'causal-dag-queries',
+               'dag-layering',
+               'dominator-tree',
+               'eulerian-path',
+               'hamiltonian-path',
+               'lowest-common-ancestor',
+               'negative-cycles-min-mean-cycle',
+               'transitive-reduction-condensation',
+               'traveling-salesperson',
+               'tree-broadcast']},
  {'id': 'connectivity',
   'title': 'Connectivity, cuts & trees',
   'description': 'Is it connected, where does it break, or what is the cheapest way to connect it? Find '
@@ -40,7 +50,16 @@ FAMILIES = [{'id': 'records',
                'biconnected-components',
                'max-flow-min-cut',
                'spanning-tree-forest',
-               'group-steiner-tree']},
+               'group-steiner-tree',
+               'disjoint-paths',
+               'global-min-cut',
+               'gomory-hu-tree',
+               'k-edge-vertex-connected-components',
+               'edge-augmentation',
+               'graph-spanners',
+               'min-spanning-arborescence',
+               'spanning-tree-count',
+               'min-cost-flow']},
  {'id': 'dense',
   'title': 'Cliques & dense subgraphs',
   'description': 'Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross '
@@ -73,7 +92,10 @@ FAMILIES = [{'id': 'records',
                'overlapping-communities',
                'balanced-partitioning',
                'hypergraph-partitioning',
-               'signed-balance']},
+               'signed-balance',
+               'community-quality-metrics',
+               'graph-voronoi-cells',
+               'maximum-cut']},
  {'id': 'importance',
   'title': 'Importance & influence',
   'description': 'Which vertices matter most, or which seeds spread furthest? Measure vertex centrality, '
@@ -90,7 +112,13 @@ FAMILIES = [{'id': 'records',
                'hits',
                'closeness-centrality',
                'harmonic-centrality',
-               'edge-betweenness-centrality']},
+               'edge-betweenness-centrality',
+               'current-flow-centrality',
+               'structural-holes',
+               'subgraph-centrality',
+               'group-centrality',
+               'other-centralities',
+               'citation-disruption-index']},
  {'id': 'similarity',
   'title': 'Similarity & comparison',
   'description': 'How alike are two vertices or two graphs, or which link is missing? Compare network '
@@ -101,7 +129,8 @@ FAMILIES = [{'id': 'records',
                'link-prediction',
                'graph-edit-distance',
                'maximum-common-subgraph',
-               'network-alignment']},
+               'network-alignment',
+               'graph-isomorphism-canonical-labeling']},
  {'id': 'motifs',
   'title': 'Counting motifs',
   'description': 'How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? '
@@ -134,7 +163,10 @@ FAMILIES = [{'id': 'records',
                'maximal-independent-set',
                'maximum-independent-set',
                'minimum-vertex-cover',
-               'vertex-coloring']},
+               'vertex-coloring',
+               'maximal-matching',
+               'minimum-dominating-set',
+               'minimum-edge-cover']},
  {'id': 'preparation',
   'title': 'Prepare, sample & draw',
   'description': 'Build, clean, shrink, sample, extract or draw a graph before analysis. Resolve entities, '
@@ -150,14 +182,21 @@ FAMILIES = [{'id': 'records',
                'neighborhood-sampling',
                'random-walks',
                'force-directed-layout',
-               'negative-edge-sampling']},
+               'negative-edge-sampling',
+               'graph-generators',
+               'line-graph-projection',
+               'graph-summarization']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
   'description': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute '
                  'Laplacian eigenpairs, denoise graph signals, or track topological features through a '
                  'filtration.',
   'deciding_question': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds.',
-  'problems': ['laplacian-eigenpairs', 'graph-signal-denoising', 'persistent-homology']},
+  'problems': ['laplacian-eigenpairs',
+               'graph-signal-denoising',
+               'persistent-homology',
+               'resistance-distance',
+               'spectral-embedding']},
  {'id': 'statistics',
   'title': 'Statistics & anomalies',
   'description': 'Is this unusual compared with a baseline or a random graph? Detect graph anomalies under '
@@ -183,14 +222,26 @@ FAMILIES = [{'id': 'records',
   'description': 'What structural class or property does this graph have? Test structural properties and '
                  'produce certificates such as embeddings, decompositions or cycle bases.',
   'deciding_question': 'What structural class or property does this graph have?',
-  'problems': []},
+  'problems': ['planarity',
+               'treewidth-tree-decomposition',
+               'cycle-basis-girth',
+               'degree-sequence-realizability',
+               'graph-class-recognition',
+               'graph-polynomials']},
  {'id': 'measures',
   'title': 'Whole-graph measures',
   'description': 'What does this graph look like overall? Summarize connectivity, distances, mixing, '
                  'clustering and degree patterns with explicit normalization and disconnected-graph '
                  'conventions.',
   'deciding_question': 'What does this graph look like overall?',
-  'problems': ['eccentricity-diameter-radius', 'local-clustering-coefficient']}]
+  'problems': ['eccentricity-diameter-radius',
+               'local-clustering-coefficient',
+               'average-path-length-efficiency',
+               'degree-assortativity-distribution',
+               'reciprocity',
+               'rich-club-coefficient',
+               'small-world-coefficients',
+               'bipartite-measures']}]
 
 PROBLEM_FAMILY = {p: f["id"] for f in FAMILIES for p in f["problems"]}
 
@@ -305,7 +356,88 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                 'description': 'Return a deterministic topological order. Reject directed '
                                                'cycles, including self-loops. Duplicate arcs collapse; '
                                                'weights are ignored.',
-                                'topic': 'topological_sort'}},
+                                'topic': 'topological_sort'},
+           'causal-dag-queries': {'title': 'Causal DAG queries',
+                                  'description': 'Exact d-separation, unshielded collider (v-structure) '
+                                                 'enumeration, or moral graph on a directed acyclic graph. '
+                                                 'Drop loops, collapse parallel arcs and ignore weights. '
+                                                 'D-separation uses disjoint x/y/conditioned vertex sets. '
+                                                 'Return typed original IDs; no causal-effect estimation is '
+                                                 'implied.',
+                                  'topic': 'causal_dag_queries'},
+           'dag-layering': {'title': 'DAG generations and antichains',
+                            'description': 'Exact topological generations or all antichains of a directed '
+                                           'acyclic graph. Drop loops, collapse parallel arcs and ignore '
+                                           'weights. Generations partition vertices by earliest admissible '
+                                           'layer; antichains include the empty set and can be exponentially '
+                                           'numerous. Restore typed IDs.',
+                            'topic': 'dag_layering'},
+           'dominator-tree': {'title': 'Dominator tree',
+                              'description': 'Exact immediate dominators from the NetworkX '
+                                             'Cooper-Harvey-Kennedy algorithm on directed unweighted '
+                                             'topology. Drop loops and collapse parallel arcs. The start '
+                                             'dominates itself; unreachable vertices have null immediate '
+                                             'dominators. Restore every typed vertex ID.',
+                              'topic': 'dominator_tree'},
+           'eulerian-path': {'title': 'Eulerian path and eulerization',
+                             'description': 'Exact Hierholzer Eulerian path/circuit or undirected unweighted '
+                                            'eulerization. Drop loops, collapse parallel input edges and '
+                                            'ignore weights. Path/circuit requires the upstream Eulerian '
+                                            'connectivity and degree conditions. Eulerization duplicates '
+                                            'existing edges using minimum-cardinality augmentation, '
+                                            'returning a multigraph with typed IDs.',
+                             'topic': 'eulerian_path'},
+           'hamiltonian-path': {'title': 'Tournament Hamiltonian path',
+                                'description': 'Exact Hamiltonian path in a directed tournament, where '
+                                               'exactly one arc joins every unordered pair. Drop loops and '
+                                               'collapse parallel arcs; ignore weights. Reject general '
+                                               'graphs rather than claiming a general Hamiltonian solver. '
+                                               'Return each original typed vertex exactly once.',
+                                'topic': 'hamiltonian_path'},
+           'lowest-common-ancestor': {'title': 'Lowest common ancestors',
+                                      'description': 'Exact pairwise lowest common ancestor on a directed '
+                                                     'acyclic graph, or Tarjan all-pairs queries on a rooted '
+                                                     'directed tree. Drop loops, collapse parallel arcs and '
+                                                     'ignore weights. DAGs can have several valid lowest '
+                                                     'ancestors; return one representative or null when none '
+                                                     'exists. Restore typed IDs.',
+                                      'topic': 'lowest_common_ancestor'},
+           'negative-cycles-min-mean-cycle': {'title': 'Negative-cycle detection',
+                                              'description': 'Exact negative-cycle detection anywhere in '
+                                                             'directed or undirected weighted topology, with '
+                                                             'optional source-reachable witness extraction. '
+                                                             'Drop loops and retain minimum parallel length. '
+                                                             'Weights are converted to exact binary64 '
+                                                             'rationals before upstream Bellman-Ford '
+                                                             'operations. Minimum-mean-cycle optimization is '
+                                                             'unavailable in this NetworkX revision.',
+                                              'topic': 'negative_cycles_min_mean_cycle'},
+           'transitive-reduction-condensation': {'title': 'Transitive reduction and condensation',
+                                                 'description': 'Exact transitive reduction of a DAG, or '
+                                                                'strongly connected component condensation '
+                                                                'of a directed graph. Drop loops, collapse '
+                                                                'parallel arcs and ignore weights. Reduction '
+                                                                'restores original typed IDs. Condensation '
+                                                                'creates component:<index> IDs and returns a '
+                                                                'complete original-vertex mapping to them.',
+                                                 'topic': 'transitive_reduction_condensation'},
+           'traveling-salesperson': {'title': 'Approximate traveling salesperson',
+                                     'description': 'NetworkX Christofides or greedy traveling-salesperson '
+                                                    'approximation on connected undirected nonnegative '
+                                                    'weighted topology. Drop loops and retain minimum '
+                                                    'parallel length. Solve the complete shortest-path '
+                                                    'metric closure and expand its tour to original edges, '
+                                                    'so repeated original vertices are allowed. No '
+                                                    'global-optimum claim.',
+                                     'topic': 'traveling_salesperson'},
+           'tree-broadcast': {'title': 'Tree broadcast time and center',
+                              'description': 'Exact telephone-model broadcast time and centers on a nonempty '
+                                             'simple undirected tree. Drop loops, collapse parallel edges '
+                                             'and ignore weights. Each informed vertex informs one neighbor '
+                                             "per time unit. Optional source gives that vertex's time; "
+                                             'otherwise report the minimum time and all centers with typed '
+                                             'IDs.',
+                              'topic': 'tree_broadcast'}},
  'connectivity': {'connected-components': {'title': 'Connected vertex groups',
                                            'description': 'Weak or strong connectivity. Weak mode uses an '
                                                           'undirected projection; strong mode preserves '
@@ -341,7 +473,85 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                         'nonnegative weighted input, loops removed, cheapest '
                                                         'original parallel edge retained. Reports exact '
                                                         'rational cost or certified infeasibility.',
-                                         'topic': 'group_steiner_tree'}},
+                                         'topic': 'group_steiner_tree'},
+                  'disjoint-paths': {'title': 'Disjoint paths',
+                                     'description': 'Exact maximum collection of internally vertex-disjoint '
+                                                    'or edge-disjoint source-to-target paths in simple '
+                                                    'unweighted directed or undirected topology. Drop loops, '
+                                                    'collapse parallel edges, preserve path order and typed '
+                                                    'IDs. Distinct existing endpoints are required.',
+                                     'topic': 'disjoint_paths'},
+                  'global-min-cut': {'title': 'Global minimum cuts',
+                                     'description': 'Exact Stoer-Wagner global minimum weighted edge cut, or '
+                                                    'all minimum-cardinality vertex cuts. Requires connected '
+                                                    'simple undirected input with at least two vertices. '
+                                                    'Drop loops; sum nonnegative parallel capacities for '
+                                                    'edge cuts. Vertex cuts ignore weights; complete graphs '
+                                                    'have connectivity n-1 and no separating sets. Return '
+                                                    'typed vertex groups; these are distinct explicit '
+                                                    'objectives.',
+                                     'topic': 'global_min_cut'},
+                  'gomory-hu-tree': {'title': 'Gomory-Hu cut tree',
+                                     'description': 'Exact Gomory-Hu tree encoding pairwise minimum cuts in '
+                                                    'an undirected nonnegative-capacity graph. Drop loops '
+                                                    'and sum parallel edge weights, using unit capacity when '
+                                                    'absent. Preserve all typed IDs; empty input is '
+                                                    'unsupported. Tree edge weights are pairwise cut values.',
+                                     'topic': 'gomory_hu_tree'},
+                  'k-edge-vertex-connected-components': {'title': 'Higher-order connected components',
+                                                         'description': 'Exact k-edge components or '
+                                                                        'Moody-White hierarchy of k-vertex '
+                                                                        'components of simple undirected '
+                                                                        'unweighted topology. Drop loops and '
+                                                                        'collapse parallel edges. Vertex '
+                                                                        'components can overlap; return '
+                                                                        'k-tagged groups with typed IDs. The '
+                                                                        'hierarchy mode returns all levels; '
+                                                                        'k selects edge connectivity.',
+                                                         'topic': 'k_edge_vertex_connected_components'},
+                  'edge-augmentation': {'title': 'Edge-connectivity augmentation',
+                                        'description': 'Find an unweighted augmentation to reach k-edge '
+                                                       'connectivity on simple undirected topology. Drop '
+                                                       'loops and collapse parallel edges. NetworkX is '
+                                                       'optimal for k=1 or k=2 and approximate for larger k; '
+                                                       'returned added pairs use existing typed IDs and are '
+                                                       'independently checked for k-edge connectivity.',
+                                        'topic': 'edge_augmentation'},
+                  'graph-spanners': {'title': 'Graph spanner',
+                                     'description': 'Seeded Baswana-Sen stretch spanner of simple undirected '
+                                                    'topology with nonnegative edge lengths. Drop loops and '
+                                                    'keep minimum parallel length. Return an original-vertex '
+                                                    'subgraph; stretch is a distance guarantee and edge '
+                                                    'sparsity is randomized, without a minimum-edge optimum '
+                                                    'claim.',
+                                     'topic': 'graph_spanners'},
+                  'min-spanning-arborescence': {'title': 'Minimum spanning arborescence',
+                                                'description': 'Exact Edmonds minimum or maximum spanning '
+                                                               'arborescence of a directed weighted graph. '
+                                                               'Drop loops, keep minimum or maximum parallel '
+                                                               'edge weight for the selected objective, and '
+                                                               'allow negative weights. The root is selected '
+                                                               'by the solver; no fixed-root claim. Reject '
+                                                               'infeasible inputs; preserve typed IDs.',
+                                                'topic': 'min_spanning_arborescence'},
+                  'spanning-tree-count': {'title': 'Spanning tree count',
+                                          'description': 'Matrix-tree theorem count on simple unweighted '
+                                                         'undirected topology, or rooted out-arborescences '
+                                                         'of directed topology. Drop loops and collapse '
+                                                         'parallel edges; directed input requires a root. '
+                                                         'The determinant is numerical, returned as a finite '
+                                                         'float without rounding or an arbitrary-precision '
+                                                         'count claim.',
+                                          'topic': 'spanning_tree_count'},
+                  'min-cost-flow': {'title': 'Minimum-cost flow',
+                                    'description': 'Exact integer network-simplex minimum-cost flow on '
+                                                   'directed simple topology. Canonical edge weight is '
+                                                   'integral cost; attributes.capacity is a nonnegative '
+                                                   'integer (default one). Vertex demand rows cover all '
+                                                   'vertices and sum to zero. Drop loops, reject parallel '
+                                                   'arcs, preserve typed IDs, and report infeasibility '
+                                                   'explicitly.',
+                                    'topic': 'min_cost_flow'}},
  'dense': {'maximal-cliques': {'title': 'Find complete groups that cannot be extended',
                                'description': 'Exact maximal cliques in an undirected simple projection. '
                                               'Drop loops and duplicate edges; ignore weights. Original GPU '
@@ -471,7 +681,37 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                    'contradictory parallel signs and collapse unweighted or '
                                                    'sum weighted parallels. Zero-cost violations still make '
                                                    'the network structurally unbalanced.',
-                                    'topic': 'signed_network_structural_balance'}},
+                                    'topic': 'signed_network_structural_balance'},
+                 'community-quality-metrics': {'title': 'Community quality metrics',
+                                               'description': 'Modularity, unweighted coverage/performance, '
+                                                              'or subset conductance and cut size on simple '
+                                                              'undirected topology. Drop loops; collapse '
+                                                              'unit edges or sum nonnegative weighted '
+                                                              'strengths. Partition mode requires disjoint '
+                                                              'groups covering all vertices; cut mode '
+                                                              'requires a nonempty proper subset. Edgeless '
+                                                              'modularity is zero and coverage is null; '
+                                                              'performance for fewer than two vertices is '
+                                                              'one. These measure supplied groups and do not '
+                                                              'optimize a partition.',
+                                               'topic': 'community_quality_metrics'},
+                 'graph-voronoi-cells': {'title': 'Graph Voronoi cells',
+                                         'description': 'Exact nearest-center Voronoi cells by multi-source '
+                                                        'Dijkstra on directed or undirected nonnegative '
+                                                        'weighted topology. Drop loops, retain minimum '
+                                                        'parallel length, require at least one center, and '
+                                                        'separate unreachable vertices. Ties may choose any '
+                                                        'closest center; restore original typed IDs.',
+                                         'topic': 'graph_voronoi_cells'},
+                 'maximum-cut': {'title': 'Approximate maximum cut',
+                                 'description': 'Seeded NetworkX one-exchange local-search or randomized '
+                                                'partitioning heuristic for weighted undirected maximum cut. '
+                                                'Drop loops and sum parallel weights; signed weights are '
+                                                'admitted without an approximation-ratio claim. Return both '
+                                                'vertex sides and their independently recomputed cut weight. '
+                                                'No optimality certificate or Goemans-Williamson solver is '
+                                                'claimed.',
+                                 'topic': 'maximum_cut'}},
  'importance': {'degree-centrality': {'title': 'Rank vertices by their number of connections',
                                       'description': 'Exact degree scores with outgoing, incoming, both or '
                                                      'undirected-projection semantics. Drop loops, collapse '
@@ -558,7 +798,57 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                                'positive length; return original typed '
                                                                'endpoint IDs. Weighted normalization follows '
                                                                'NetworkX; no sampling.',
-                                                'topic': 'edge_betweenness_centrality'}},
+                                                'topic': 'edge_betweenness_centrality'},
+                'current-flow-centrality': {'title': 'Current-flow centrality',
+                                            'description': 'Exact numerical current-flow betweenness or '
+                                                           'closeness on a connected simple undirected graph '
+                                                           'with positive conductances. Drop loops and sum '
+                                                           'parallel conductances; restore typed vertex IDs. '
+                                                           'Reject disconnected inputs.',
+                                            'topic': 'current_flow_centrality'},
+                'structural-holes': {'title': 'Structural holes',
+                                     'description': 'Burt constraint and effective size on a simple graph. '
+                                                    'Preserve direction, drop loops and sum parallel '
+                                                    'nonnegative strengths. Undefined isolate scores are '
+                                                    'null; typed IDs are preserved.',
+                                     'topic': 'structural_holes'},
+                'subgraph-centrality': {'title': 'Subgraph centrality and Estrada index',
+                                        'description': 'Compute diagonal entries of exp(A), the Estrada '
+                                                       'trace, or pair communicability on a simple '
+                                                       'undirected unweighted graph. Drop loops and collapse '
+                                                       'parallel edges. Numerical matrix exponential, with '
+                                                       'restored typed IDs.',
+                                        'topic': 'subgraph_centrality'},
+                'group-centrality': {'title': 'Group centrality',
+                                     'description': 'Exact group closeness, group betweenness, or group '
+                                                    'degree for a supplied nonempty proper vertex group, or '
+                                                    'a greedy approximate group-betweenness selection of '
+                                                    'size k. Preserve direction, drop loops and retain '
+                                                    'minimum positive parallel path length. Directed '
+                                                    'closeness uses incoming paths. Restore typed IDs; '
+                                                    'greedy selection has no optimality certificate.',
+                                     'topic': 'group_centrality'},
+                'other-centralities': {'title': 'Additional centrality measures',
+                                       'description': 'NetworkX load, information, percolation, Laplacian, '
+                                                      'second-order, local/global reaching centrality, or '
+                                                      'pair dispersion. Drop loops and collapse parallel '
+                                                      'edges; this profile ignores weights. Information and '
+                                                      'second-order require connected undirected input. '
+                                                      'Percolation requires states in [0,1] for every '
+                                                      'vertex. Undefined finite-denominator scores are null; '
+                                                      'preserve typed IDs.',
+                                       'topic': 'other_centralities'},
+                'citation-disruption-index': {'title': 'Citation disruption index',
+                                              'description': 'Funk-Owen-Smith CD index for a selected vertex '
+                                                             'in a directed citation graph, preserving '
+                                                             'upstream rounding to two decimals. Drop loops, '
+                                                             'collapse parallel arcs and ignore weights. '
+                                                             'Every vertex must supply finite numeric '
+                                                             'attributes.time, and time_delta is positive. '
+                                                             'Return the rounded score for the requested '
+                                                             'typed vertex ID; this is a citation-structure '
+                                                             'statistic, not a causal estimate.',
+                                              'topic': 'citation_disruption_index'}},
  'similarity': {'simrank': {'title': 'Compare vertices by the similarity of their neighbors',
                             'description': 'Native float64 SimRank fixed-point iteration with a recomputed '
                                            'contraction error bound. Incoming or undirected-projection '
@@ -602,7 +892,21 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'unweighted or sum nonnegative weighted parallel edges. '
                                                      'Weighted conservation is the minimum of paired '
                                                      'normalized edge weights.',
-                                      'topic': 'network_alignment'}},
+                                      'topic': 'network_alignment'},
+                'graph-isomorphism-canonical-labeling': {'title': 'Compare graphs and compute canonical '
+                                                                  'labels',
+                                                         'description': 'Exact tree or rooted-tree '
+                                                                        'comparison and explicit general '
+                                                                        'isomorphism or canonical_labeling '
+                                                                        'through pinned nauty. Default tree '
+                                                                        'mode requires nonempty undirected '
+                                                                        'trees. Drop loops, collapse '
+                                                                        'parallel edges, ignore weights and '
+                                                                        'edge labels; optionally preserve '
+                                                                        'vertex type labels. Canonical IDs '
+                                                                        'use a backend/version namespace; '
+                                                                        'mappings retain typed IDs.',
+                                                         'topic': 'graph_isomorphism_canonical_labeling'}},
  'motifs': {'triangle-counting': {'title': 'Count or list triangles',
                                   'description': 'Count three-vertex cliques of an undirected graph. Discard '
                                                  'loops and collapse duplicate edges; weights are ignored. '
@@ -700,10 +1004,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'preserve isolates.',
                                            'topic': 'maximal_independent_set'},
                'maximum-independent-set': {'title': 'Find the largest non-conflicting group',
-                                           'description': 'Exact maximum independent set via maximum clique '
-                                                          'of the complement. Undirected simple projection; '
-                                                          'loops, duplicate edges and weights ignored. '
-                                                          'Complement construction and search are bounded.',
+                                           'description': 'Maximum independent set with exact default or '
+                                                          'explicit heuristic mode. Undirected simple '
+                                                          'projection; loops, duplicate edges and weights '
+                                                          'ignored. Exact complement search is bounded; '
+                                                          'heuristic output never certifies optimality.',
                                            'topic': 'maximum_independent_set'},
                'minimum-vertex-cover': {'title': 'Cover every connection with as few vertices as possible',
                                         'description': 'Exact minimum vertex cover, or decision against k, '
@@ -717,7 +1022,30 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                   'minimum-color claim. Undirected simple projection with '
                                                   'isolates preserved. GPU colors the native C++ constructed '
                                                   'distance conflict graph.',
-                                   'topic': 'vertex_coloring'}},
+                                   'topic': 'vertex_coloring'},
+               'maximal-matching': {'title': 'Maximal matching',
+                                    'description': 'Greedy inclusion-maximal matching on simple undirected '
+                                                   'unweighted topology. Drop loops and collapse parallel '
+                                                   'edges. Return disjoint endpoint pairs and verify no edge '
+                                                   'can be added. This is maximal, not maximum-cardinality; '
+                                                   'typed endpoint IDs are preserved.',
+                                    'topic': 'maximal_matching'},
+               'minimum-dominating-set': {'title': 'Approximate minimum dominating set',
+                                          'description': 'NetworkX greedy weighted dominating-set '
+                                                         'approximation on simple undirected topology. Drop '
+                                                         'loops, collapse parallel edges and ignore edge '
+                                                         'weights. Optional positive vertex weights use '
+                                                         'complete vertex/value rows. Return a checked '
+                                                         'dominating set with its cost; no minimum or '
+                                                         'connected-dominating-set certificate is claimed.',
+                                          'topic': 'minimum_dominating_set'},
+               'minimum-edge-cover': {'title': 'Minimum edge cover',
+                                      'description': 'Exact minimum-cardinality edge cover of simple '
+                                                     'undirected topology. Drop loops, collapse parallel '
+                                                     'edges and ignore weights. Reject isolated vertices; '
+                                                     'empty input has an empty cover. Return original typed '
+                                                     'endpoint IDs.',
+                                      'topic': 'minimum_edge_cover'}},
  'preparation': {'entity-resolution': {'title': 'Find candidate record pairs and resolve declared matches',
                                        'description': 'Complete native disjunctive blocking rules with '
                                                       'equality, Unicode tokens, codepoint Levenshtein or '
@@ -746,12 +1074,12 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'native materialization.',
                                       'topic': 'induced_subgraph_ego_extraction'},
                  'knn-graph': {'title': 'Connect nearby feature vectors',
-                               'description': 'Native exhaustive pairwise Euclidean, squared Euclidean or '
-                                              'cosine distances with self-exclusion and input-order tie '
-                                              'breaking. Directed, union or mutual symmetrization. Cosine '
-                                              'rejects zero vectors. Exact neighbor search under numerical '
-                                              'distances even when approximate is requested; preserves typed '
-                                              'vector IDs.',
+                               'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
+                                              'graphs with self-exclusion and typed vector IDs. Exact '
+                                              'exhaustive search is the default; FAISS HNSW and cuVS require '
+                                              'explicit approximate search. Directed, union or mutual '
+                                              'symmetrization. Cosine rejects zero vectors. Distances are '
+                                              'recomputed from original features.',
                                'topic': 'knn_graph_construction'},
                  'spectral-sparsification': {'title': 'Sample fewer edges and measure every Laplacian '
                                                       'distortion direction',
@@ -803,7 +1131,37 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                            'with original typed IDs; directed pairs retain '
                                                            'orientation. Reject count above the available '
                                                            'nonedge count.',
-                                            'topic': 'negative_edge_sampling'}},
+                                            'topic': 'negative_edge_sampling'},
+                 'graph-generators': {'title': 'Random graph generators',
+                                      'description': 'Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark '
+                                                     'generation using upstream NetworkX. Canonical input '
+                                                     'topology is unused; generated vertices have integer '
+                                                     'IDs 0..n-1. LFR returns community memberships and can '
+                                                     'fail when requested constraints are infeasible. R-MAT '
+                                                     'is not available in this upstream revision. No '
+                                                     'statistical estimate or graph-equivalence claim is '
+                                                     'made.',
+                                      'topic': 'graph_generators'},
+                 'line-graph-projection': {'title': 'Line graph and bipartite projection',
+                                           'description': 'Exact line graph of simple directed or undirected '
+                                                          'topology, or weighted shared-neighbor projection '
+                                                          'of a declared side of an undirected bipartite '
+                                                          'graph. Drop loops and collapse parallel input '
+                                                          'edges. Line vertices use synthetic edge:<index> '
+                                                          'IDs with original endpoint mappings; bipartite '
+                                                          'projection restores original typed vertex IDs and '
+                                                          'uses common-neighbor counts as weights.',
+                                           'topic': 'line_graph_projection'},
+                 'graph-summarization': {'title': 'SNAP aggregation and dedensification',
+                                         'description': 'NetworkX SNAP aggregation by declared node/edge '
+                                                        'attributes, or dedensification at a degree '
+                                                        'threshold. Preserve direction, drop loops, collapse '
+                                                        'parallel edges and ignore weights. SNAP emits '
+                                                        'synthetic supernodes plus original-member groups. '
+                                                        'Dedensification preserves original typed vertices '
+                                                        'and adds identified compressor nodes. No k-SNAP or '
+                                                        'learned compression is claimed.',
+                                         'topic': 'graph_summarization'}},
  'spectral': {'laplacian-eigenpairs': {'title': 'Compute Laplacian eigenvalues and eigenvectors',
                                        'description': 'Native LAPACK symmetric eigensolver with '
                                                       'independently recomputed absolute residual and '
@@ -830,7 +1188,25 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'nonnegative weights, keep minimum parallel filtration. '
                                                      'Optional cutoff marks unpaired intervals '
                                                      'right-censored.',
-                                      'topic': 'persistent_homology'}},
+                                      'topic': 'persistent_homology'},
+              'resistance-distance': {'title': 'Resistance distance and Kemeny constant',
+                                      'description': 'Numerical effective resistance pairs or Kemeny '
+                                                     'constant of a connected undirected conductance graph. '
+                                                     'Drop loops and sum positive parallel conductances, '
+                                                     'using unit conductance when absent. Resistance uses '
+                                                     'the Laplacian pseudoinverse; Kemeny uses the weighted '
+                                                     'random-walk transition spectrum. Restore typed '
+                                                     'endpoint IDs.',
+                                      'topic': 'resistance_distance'},
+              'spectral-embedding': {'title': 'Laplacian spectral embedding',
+                                     'description': 'NetworkX unnormalized-Laplacian spectral layout of an '
+                                                    'undirected nonnegative-strength graph. Drop loops and '
+                                                    'sum parallel strengths; retain isolates. Return the '
+                                                    'smallest nonconstant eigenvectors centered and rescaled '
+                                                    'by NetworkX to the requested scale. Repeated '
+                                                    'eigenvalues permit nonunique rotations/signs; '
+                                                    'dimensions must be smaller than vertex count.',
+                                     'topic': 'spectral_embedding'}},
  'statistics': {'graph-anomalies': {'title': 'Rank graph entities against a declared reference',
                                     'description': 'Native structural and numeric features for vertices, '
                                                    'original edge instances or supplied induced subgraphs. '
@@ -935,7 +1311,56 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                            'head/tail ranking metrics with average ties; no '
                                                            'unseen-relation inference.',
                                             'topic': 'knowledge_graph_embedding'}},
- 'structure': {},
+ 'structure': {'planarity': {'title': 'Planarity and planar embedding',
+                             'description': 'Exact Left-Right planarity testing on the simple undirected '
+                                            'projection. Drop loops, collapse reciprocal/parallel edges and '
+                                            'ignore weights. Return a clockwise neighbor embedding when '
+                                            'planar or a Kuratowski counterexample when requested. Preserve '
+                                            'typed vertex IDs.',
+                             'topic': 'planarity'},
+               'treewidth-tree-decomposition': {'title': 'Tree decomposition and chordality',
+                                                'description': 'Minimum-degree or minimum-fill NetworkX '
+                                                               'heuristic tree decomposition of a simple '
+                                                               'undirected graph, or exact chordal '
+                                                               'recognition. Drop loops, collapse parallel '
+                                                               'edges and ignore weights. Width is an upper '
+                                                               'bound, never an optimal-treewidth '
+                                                               'certificate. Bags restore typed IDs; tree '
+                                                               'edges address bag indices.',
+                                                'topic': 'treewidth_tree_decomposition'},
+               'cycle-basis-girth': {'title': 'Cycle basis and girth',
+                                     'description': 'Exact cycle basis, minimum unweighted cycle basis, '
+                                                    'girth, or chordless cycles of a simple undirected '
+                                                    'graph. Drop loops, collapse parallel edges and ignore '
+                                                    'weights. Basis rows are vertex sets; chordless rows '
+                                                    'preserve cyclic order. Acyclic girth is null. Restore '
+                                                    'typed IDs.',
+                                     'topic': 'cycle_basis_girth'},
+               'degree-sequence-realizability': {'title': 'Degree sequence realizability',
+                                                 'description': 'Exact graphical-sequence recognition by '
+                                                                'Erdos-Gallai or Havel-Hakimi. The degrees '
+                                                                'parameter is the requested nonnegative '
+                                                                'integer sequence; canonical graph topology '
+                                                                'is unused. Empty sequence is graphical. No '
+                                                                'graph realization is constructed.',
+                                                 'topic': 'degree_sequence_realizability'},
+               'graph-class-recognition': {'title': 'Graph class recognition',
+                                           'description': 'Exact recognition of regular, strongly regular, '
+                                                          'distance regular, threshold, or '
+                                                          'asteroidal-triple-free simple undirected graphs. '
+                                                          'Drop loops, collapse parallel edges and ignore '
+                                                          'weights. Only the selected predicate is asserted; '
+                                                          'perfect-graph recognition is not provided by this '
+                                                          'upstream revision.',
+                                           'topic': 'graph_class_recognition'},
+               'graph-polynomials': {'title': 'Chromatic and Tutte polynomials',
+                                     'description': 'Exact symbolic chromatic or Tutte polynomial of simple '
+                                                    'undirected topology. Drop loops and collapse parallel '
+                                                    'edges before evaluation; weights are ignored. Return a '
+                                                    'SymPy polynomial expression with integer coefficient '
+                                                    'terms. Exponential computation; empty graph has '
+                                                    'polynomial one.',
+                                     'topic': 'graph_polynomials'}},
  'measures': {'eccentricity-diameter-radius': {'title': 'Measure graph distances and their extremes',
                                                'description': 'Exact finite hop eccentricities, diameter, '
                                                               'radius, centers and periphery. Choose '
@@ -954,7 +1379,59 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                               'average over all vertices, including zeros. '
                                                               'Return global transitivity, using zero for an '
                                                               'empty denominator, with typed IDs.',
-                                               'topic': 'local_clustering_coefficient'}}}
+                                               'topic': 'local_clustering_coefficient'},
+              'average-path-length-efficiency': {'title': 'Average path length and efficiency',
+                                                 'description': 'Exact unweighted average shortest path, '
+                                                                'global or local efficiency, or Wiener '
+                                                                'index. Drop loops and collapse parallel '
+                                                                'edges. Average path length requires '
+                                                                'connected input (strongly connected if '
+                                                                'directed); efficiencies require undirected '
+                                                                'input. Unreachable Wiener pairs return '
+                                                                'null, and empty/singleton average path '
+                                                                'length is zero.',
+                                                 'topic': 'average_path_length_efficiency'},
+              'degree-assortativity-distribution': {'title': 'Degree distribution and assortativity',
+                                                    'description': 'Exact degree histogram, degree '
+                                                                   'assortativity, mixing matrix, or '
+                                                                   's-metric on simple unweighted topology. '
+                                                                   'Preserve direction, drop loops and '
+                                                                   'collapse parallel edges. Directed '
+                                                                   'assortativity uses source out-degree and '
+                                                                   'target in-degree. Undefined correlation '
+                                                                   'is null; histogram includes zero-degree '
+                                                                   'vertices.',
+                                                    'topic': 'degree_assortativity_distribution'},
+              'reciprocity': {'title': 'Directed reciprocity',
+                              'description': 'Exact fraction of directed arcs whose reverse exists, globally '
+                                             'or per vertex. Requires directed input; drop loops, collapse '
+                                             'parallel edges and ignore weights. Empty global denominator '
+                                             'and isolated vertex values are null; restore typed IDs.',
+                              'topic': 'reciprocity'},
+              'rich-club-coefficient': {'title': 'Rich-club coefficient',
+                                        'description': 'Exact unnormalized rich-club coefficient or seeded '
+                                                       'degree-preserving randomized normalization on a '
+                                                       'simple undirected unweighted graph. Drop loops and '
+                                                       'collapse parallel edges. Normalization is a '
+                                                       'stochastic reference ratio; swap failure is '
+                                                       'reported, never replaced.',
+                                        'topic': 'rich_club_coefficient'},
+              'small-world-coefficients': {'title': 'Small-world coefficients',
+                                           'description': 'Seeded NetworkX sigma or omega small-world '
+                                                          'coefficients using random/lattice reference '
+                                                          'rewiring. Requires a connected simple undirected '
+                                                          'graph with at least four vertices. Drop loops, '
+                                                          'collapse parallel edges and ignore weights. '
+                                                          'Statistical approximation; undefined nonfinite '
+                                                          'results are null.',
+                                           'topic': 'small_world_coefficients'},
+              'bipartite-measures': {'title': 'Bipartite clustering and redundancy',
+                                     'description': 'Exact Latapy clustering, Robins-Alexander clustering, '
+                                                    'or node redundancy on simple undirected bipartite '
+                                                    'topology. Drop loops and collapse parallel edges; '
+                                                    'reject nonbipartite input. Redundancy is null for '
+                                                    'degree below two. Restore typed IDs.',
+                                     'topic': 'bipartite_measures'}}}
 
 TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                           'description': 'Look up, filter and summarize stored vertex and edge records, '
@@ -1291,4 +1768,311 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                            'Drop loops, collapse parallel edges and ignore weights. Return '
                                            'exactly count pairs with original typed IDs; directed pairs '
                                            'retain orientation. Reject count above the available nonedge '
-                                           'count.'}}
+                                           'count.'},
+ 'current_flow_centrality': {'title': 'Current-flow centrality',
+                             'description': 'Exact numerical current-flow betweenness or closeness on a '
+                                            'connected simple undirected graph with positive conductances. '
+                                            'Drop loops and sum parallel conductances; restore typed vertex '
+                                            'IDs. Reject disconnected inputs.'},
+ 'structural_holes': {'title': 'Structural holes',
+                      'description': 'Burt constraint and effective size on a simple graph. Preserve '
+                                     'direction, drop loops and sum parallel nonnegative strengths. '
+                                     'Undefined isolate scores are null; typed IDs are preserved.'},
+ 'subgraph_centrality': {'title': 'Subgraph centrality and Estrada index',
+                         'description': 'Compute diagonal entries of exp(A), the Estrada trace, or pair '
+                                        'communicability on a simple undirected unweighted graph. Drop loops '
+                                        'and collapse parallel edges. Numerical matrix exponential, with '
+                                        'restored typed IDs.'},
+ 'average_path_length_efficiency': {'title': 'Average path length and efficiency',
+                                    'description': 'Exact unweighted average shortest path, global or local '
+                                                   'efficiency, or Wiener index. Drop loops and collapse '
+                                                   'parallel edges. Average path length requires connected '
+                                                   'input (strongly connected if directed); efficiencies '
+                                                   'require undirected input. Unreachable Wiener pairs '
+                                                   'return null, and empty/singleton average path length is '
+                                                   'zero.'},
+ 'degree_assortativity_distribution': {'title': 'Degree distribution and assortativity',
+                                       'description': 'Exact degree histogram, degree assortativity, mixing '
+                                                      'matrix, or s-metric on simple unweighted topology. '
+                                                      'Preserve direction, drop loops and collapse parallel '
+                                                      'edges. Directed assortativity uses source out-degree '
+                                                      'and target in-degree. Undefined correlation is null; '
+                                                      'histogram includes zero-degree vertices.'},
+ 'reciprocity': {'title': 'Directed reciprocity',
+                 'description': 'Exact fraction of directed arcs whose reverse exists, globally or per '
+                                'vertex. Requires directed input; drop loops, collapse parallel edges and '
+                                'ignore weights. Empty global denominator and isolated vertex values are '
+                                'null; restore typed IDs.'},
+ 'rich_club_coefficient': {'title': 'Rich-club coefficient',
+                           'description': 'Exact unnormalized rich-club coefficient or seeded '
+                                          'degree-preserving randomized normalization on a simple undirected '
+                                          'unweighted graph. Drop loops and collapse parallel edges. '
+                                          'Normalization is a stochastic reference ratio; swap failure is '
+                                          'reported, never replaced.'},
+ 'small_world_coefficients': {'title': 'Small-world coefficients',
+                              'description': 'Seeded NetworkX sigma or omega small-world coefficients using '
+                                             'random/lattice reference rewiring. Requires a connected simple '
+                                             'undirected graph with at least four vertices. Drop loops, '
+                                             'collapse parallel edges and ignore weights. Statistical '
+                                             'approximation; undefined nonfinite results are null.'},
+ 'bipartite_measures': {'title': 'Bipartite clustering and redundancy',
+                        'description': 'Exact Latapy clustering, Robins-Alexander clustering, or node '
+                                       'redundancy on simple undirected bipartite topology. Drop loops and '
+                                       'collapse parallel edges; reject nonbipartite input. Redundancy is '
+                                       'null for degree below two. Restore typed IDs.'},
+ 'planarity': {'title': 'Planarity and planar embedding',
+               'description': 'Exact Left-Right planarity testing on the simple undirected projection. Drop '
+                              'loops, collapse reciprocal/parallel edges and ignore weights. Return a '
+                              'clockwise neighbor embedding when planar or a Kuratowski counterexample when '
+                              'requested. Preserve typed vertex IDs.'},
+ 'treewidth_tree_decomposition': {'title': 'Tree decomposition and chordality',
+                                  'description': 'Minimum-degree or minimum-fill NetworkX heuristic tree '
+                                                 'decomposition of a simple undirected graph, or exact '
+                                                 'chordal recognition. Drop loops, collapse parallel edges '
+                                                 'and ignore weights. Width is an upper bound, never an '
+                                                 'optimal-treewidth certificate. Bags restore typed IDs; '
+                                                 'tree edges address bag indices.'},
+ 'cycle_basis_girth': {'title': 'Cycle basis and girth',
+                       'description': 'Exact cycle basis, minimum unweighted cycle basis, girth, or '
+                                      'chordless cycles of a simple undirected graph. Drop loops, collapse '
+                                      'parallel edges and ignore weights. Basis rows are vertex sets; '
+                                      'chordless rows preserve cyclic order. Acyclic girth is null. Restore '
+                                      'typed IDs.'},
+ 'degree_sequence_realizability': {'title': 'Degree sequence realizability',
+                                   'description': 'Exact graphical-sequence recognition by Erdos-Gallai or '
+                                                  'Havel-Hakimi. The degrees parameter is the requested '
+                                                  'nonnegative integer sequence; canonical graph topology is '
+                                                  'unused. Empty sequence is graphical. No graph realization '
+                                                  'is constructed.'},
+ 'graph_class_recognition': {'title': 'Graph class recognition',
+                             'description': 'Exact recognition of regular, strongly regular, distance '
+                                            'regular, threshold, or asteroidal-triple-free simple undirected '
+                                            'graphs. Drop loops, collapse parallel edges and ignore weights. '
+                                            'Only the selected predicate is asserted; perfect-graph '
+                                            'recognition is not provided by this upstream revision.'},
+ 'graph_polynomials': {'title': 'Chromatic and Tutte polynomials',
+                       'description': 'Exact symbolic chromatic or Tutte polynomial of simple undirected '
+                                      'topology. Drop loops and collapse parallel edges before evaluation; '
+                                      'weights are ignored. Return a SymPy polynomial expression with '
+                                      'integer coefficient terms. Exponential computation; empty graph has '
+                                      'polynomial one.'},
+ 'disjoint_paths': {'title': 'Disjoint paths',
+                    'description': 'Exact maximum collection of internally vertex-disjoint or edge-disjoint '
+                                   'source-to-target paths in simple unweighted directed or undirected '
+                                   'topology. Drop loops, collapse parallel edges, preserve path order and '
+                                   'typed IDs. Distinct existing endpoints are required.'},
+ 'global_min_cut': {'title': 'Global minimum cuts',
+                    'description': 'Exact Stoer-Wagner global minimum weighted edge cut, or all '
+                                   'minimum-cardinality vertex cuts. Requires connected simple undirected '
+                                   'input with at least two vertices. Drop loops; sum nonnegative parallel '
+                                   'capacities for edge cuts. Vertex cuts ignore weights; complete graphs '
+                                   'have connectivity n-1 and no separating sets. Return typed vertex '
+                                   'groups; these are distinct explicit objectives.'},
+ 'gomory_hu_tree': {'title': 'Gomory-Hu cut tree',
+                    'description': 'Exact Gomory-Hu tree encoding pairwise minimum cuts in an undirected '
+                                   'nonnegative-capacity graph. Drop loops and sum parallel edge weights, '
+                                   'using unit capacity when absent. Preserve all typed IDs; empty input is '
+                                   'unsupported. Tree edge weights are pairwise cut values.'},
+ 'k_edge_vertex_connected_components': {'title': 'Higher-order connected components',
+                                        'description': 'Exact k-edge components or Moody-White hierarchy of '
+                                                       'k-vertex components of simple undirected unweighted '
+                                                       'topology. Drop loops and collapse parallel edges. '
+                                                       'Vertex components can overlap; return k-tagged '
+                                                       'groups with typed IDs. The hierarchy mode returns '
+                                                       'all levels; k selects edge connectivity.'},
+ 'edge_augmentation': {'title': 'Edge-connectivity augmentation',
+                       'description': 'Find an unweighted augmentation to reach k-edge connectivity on '
+                                      'simple undirected topology. Drop loops and collapse parallel edges. '
+                                      'NetworkX is optimal for k=1 or k=2 and approximate for larger k; '
+                                      'returned added pairs use existing typed IDs and are independently '
+                                      'checked for k-edge connectivity.'},
+ 'graph_spanners': {'title': 'Graph spanner',
+                    'description': 'Seeded Baswana-Sen stretch spanner of simple undirected topology with '
+                                   'nonnegative edge lengths. Drop loops and keep minimum parallel length. '
+                                   'Return an original-vertex subgraph; stretch is a distance guarantee and '
+                                   'edge sparsity is randomized, without a minimum-edge optimum claim.'},
+ 'min_spanning_arborescence': {'title': 'Minimum spanning arborescence',
+                               'description': 'Exact Edmonds minimum or maximum spanning arborescence of a '
+                                              'directed weighted graph. Drop loops, keep minimum or maximum '
+                                              'parallel edge weight for the selected objective, and allow '
+                                              'negative weights. The root is selected by the solver; no '
+                                              'fixed-root claim. Reject infeasible inputs; preserve typed '
+                                              'IDs.'},
+ 'spanning_tree_count': {'title': 'Spanning tree count',
+                         'description': 'Matrix-tree theorem count on simple unweighted undirected topology, '
+                                        'or rooted out-arborescences of directed topology. Drop loops and '
+                                        'collapse parallel edges; directed input requires a root. The '
+                                        'determinant is numerical, returned as a finite float without '
+                                        'rounding or an arbitrary-precision count claim.'},
+ 'min_cost_flow': {'title': 'Minimum-cost flow',
+                   'description': 'Exact integer network-simplex minimum-cost flow on directed simple '
+                                  'topology. Canonical edge weight is integral cost; attributes.capacity is '
+                                  'a nonnegative integer (default one). Vertex demand rows cover all '
+                                  'vertices and sum to zero. Drop loops, reject parallel arcs, preserve '
+                                  'typed IDs, and report infeasibility explicitly.'},
+ 'causal_dag_queries': {'title': 'Causal DAG queries',
+                        'description': 'Exact d-separation, unshielded collider (v-structure) enumeration, '
+                                       'or moral graph on a directed acyclic graph. Drop loops, collapse '
+                                       'parallel arcs and ignore weights. D-separation uses disjoint '
+                                       'x/y/conditioned vertex sets. Return typed original IDs; no '
+                                       'causal-effect estimation is implied.'},
+ 'dag_layering': {'title': 'DAG generations and antichains',
+                  'description': 'Exact topological generations or all antichains of a directed acyclic '
+                                 'graph. Drop loops, collapse parallel arcs and ignore weights. Generations '
+                                 'partition vertices by earliest admissible layer; antichains include the '
+                                 'empty set and can be exponentially numerous. Restore typed IDs.'},
+ 'dominator_tree': {'title': 'Dominator tree',
+                    'description': 'Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy '
+                                   'algorithm on directed unweighted topology. Drop loops and collapse '
+                                   'parallel arcs. The start dominates itself; unreachable vertices have '
+                                   'null immediate dominators. Restore every typed vertex ID.'},
+ 'eulerian_path': {'title': 'Eulerian path and eulerization',
+                   'description': 'Exact Hierholzer Eulerian path/circuit or undirected unweighted '
+                                  'eulerization. Drop loops, collapse parallel input edges and ignore '
+                                  'weights. Path/circuit requires the upstream Eulerian connectivity and '
+                                  'degree conditions. Eulerization duplicates existing edges using '
+                                  'minimum-cardinality augmentation, returning a multigraph with typed IDs.'},
+ 'hamiltonian_path': {'title': 'Tournament Hamiltonian path',
+                      'description': 'Exact Hamiltonian path in a directed tournament, where exactly one arc '
+                                     'joins every unordered pair. Drop loops and collapse parallel arcs; '
+                                     'ignore weights. Reject general graphs rather than claiming a general '
+                                     'Hamiltonian solver. Return each original typed vertex exactly once.'},
+ 'lowest_common_ancestor': {'title': 'Lowest common ancestors',
+                            'description': 'Exact pairwise lowest common ancestor on a directed acyclic '
+                                           'graph, or Tarjan all-pairs queries on a rooted directed tree. '
+                                           'Drop loops, collapse parallel arcs and ignore weights. DAGs can '
+                                           'have several valid lowest ancestors; return one representative '
+                                           'or null when none exists. Restore typed IDs.'},
+ 'negative_cycles_min_mean_cycle': {'title': 'Negative-cycle detection',
+                                    'description': 'Exact negative-cycle detection anywhere in directed or '
+                                                   'undirected weighted topology, with optional '
+                                                   'source-reachable witness extraction. Drop loops and '
+                                                   'retain minimum parallel length. Weights are converted to '
+                                                   'exact binary64 rationals before upstream Bellman-Ford '
+                                                   'operations. Minimum-mean-cycle optimization is '
+                                                   'unavailable in this NetworkX revision.'},
+ 'transitive_reduction_condensation': {'title': 'Transitive reduction and condensation',
+                                       'description': 'Exact transitive reduction of a DAG, or strongly '
+                                                      'connected component condensation of a directed graph. '
+                                                      'Drop loops, collapse parallel arcs and ignore '
+                                                      'weights. Reduction restores original typed IDs. '
+                                                      'Condensation creates component:<index> IDs and '
+                                                      'returns a complete original-vertex mapping to them.'},
+ 'traveling_salesperson': {'title': 'Approximate traveling salesperson',
+                           'description': 'NetworkX Christofides or greedy traveling-salesperson '
+                                          'approximation on connected undirected nonnegative weighted '
+                                          'topology. Drop loops and retain minimum parallel length. Solve '
+                                          'the complete shortest-path metric closure and expand its tour to '
+                                          'original edges, so repeated original vertices are allowed. No '
+                                          'global-optimum claim.'},
+ 'tree_broadcast': {'title': 'Tree broadcast time and center',
+                    'description': 'Exact telephone-model broadcast time and centers on a nonempty simple '
+                                   'undirected tree. Drop loops, collapse parallel edges and ignore weights. '
+                                   'Each informed vertex informs one neighbor per time unit. Optional source '
+                                   "gives that vertex's time; otherwise report the minimum time and all "
+                                   'centers with typed IDs.'},
+ 'group_centrality': {'title': 'Group centrality',
+                      'description': 'Exact group closeness, group betweenness, or group degree for a '
+                                     'supplied nonempty proper vertex group, or a greedy approximate '
+                                     'group-betweenness selection of size k. Preserve direction, drop loops '
+                                     'and retain minimum positive parallel path length. Directed closeness '
+                                     'uses incoming paths. Restore typed IDs; greedy selection has no '
+                                     'optimality certificate.'},
+ 'other_centralities': {'title': 'Additional centrality measures',
+                        'description': 'NetworkX load, information, percolation, Laplacian, second-order, '
+                                       'local/global reaching centrality, or pair dispersion. Drop loops and '
+                                       'collapse parallel edges; this profile ignores weights. Information '
+                                       'and second-order require connected undirected input. Percolation '
+                                       'requires states in [0,1] for every vertex. Undefined '
+                                       'finite-denominator scores are null; preserve typed IDs.'},
+ 'citation_disruption_index': {'title': 'Citation disruption index',
+                               'description': 'Funk-Owen-Smith CD index for a selected vertex in a directed '
+                                              'citation graph, preserving upstream rounding to two decimals. '
+                                              'Drop loops, collapse parallel arcs and ignore weights. Every '
+                                              'vertex must supply finite numeric attributes.time, and '
+                                              'time_delta is positive. Return the rounded score for the '
+                                              'requested typed vertex ID; this is a citation-structure '
+                                              'statistic, not a causal estimate.'},
+ 'maximal_matching': {'title': 'Maximal matching',
+                      'description': 'Greedy inclusion-maximal matching on simple undirected unweighted '
+                                     'topology. Drop loops and collapse parallel edges. Return disjoint '
+                                     'endpoint pairs and verify no edge can be added. This is maximal, not '
+                                     'maximum-cardinality; typed endpoint IDs are preserved.'},
+ 'minimum_dominating_set': {'title': 'Approximate minimum dominating set',
+                            'description': 'NetworkX greedy weighted dominating-set approximation on simple '
+                                           'undirected topology. Drop loops, collapse parallel edges and '
+                                           'ignore edge weights. Optional positive vertex weights use '
+                                           'complete vertex/value rows. Return a checked dominating set with '
+                                           'its cost; no minimum or connected-dominating-set certificate is '
+                                           'claimed.'},
+ 'minimum_edge_cover': {'title': 'Minimum edge cover',
+                        'description': 'Exact minimum-cardinality edge cover of simple undirected topology. '
+                                       'Drop loops, collapse parallel edges and ignore weights. Reject '
+                                       'isolated vertices; empty input has an empty cover. Return original '
+                                       'typed endpoint IDs.'},
+ 'community_quality_metrics': {'title': 'Community quality metrics',
+                               'description': 'Modularity, unweighted coverage/performance, or subset '
+                                              'conductance and cut size on simple undirected topology. Drop '
+                                              'loops; collapse unit edges or sum nonnegative weighted '
+                                              'strengths. Partition mode requires disjoint groups covering '
+                                              'all vertices; cut mode requires a nonempty proper subset. '
+                                              'Edgeless modularity is zero and coverage is null; performance '
+                                              'for fewer than two vertices is one. These measure supplied '
+                                              'groups and do not optimize a partition.'},
+ 'graph_voronoi_cells': {'title': 'Graph Voronoi cells',
+                         'description': 'Exact nearest-center Voronoi cells by multi-source Dijkstra on '
+                                        'directed or undirected nonnegative weighted topology. Drop loops, '
+                                        'retain minimum parallel length, require at least one center, and '
+                                        'separate unreachable vertices. Ties may choose any closest center; '
+                                        'restore original typed IDs.'},
+ 'maximum_cut': {'title': 'Approximate maximum cut',
+                 'description': 'Seeded NetworkX one-exchange local-search or randomized partitioning '
+                                'heuristic for weighted undirected maximum cut. Drop loops and sum parallel '
+                                'weights; signed weights are admitted without an approximation-ratio claim. '
+                                'Return both vertex sides and their independently recomputed cut weight. No '
+                                'optimality certificate or Goemans-Williamson solver is claimed.'},
+ 'graph_generators': {'title': 'Random graph generators',
+                      'description': 'Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using '
+                                     'upstream NetworkX. Canonical input topology is unused; generated '
+                                     'vertices have integer IDs 0..n-1. LFR returns community memberships '
+                                     'and can fail when requested constraints are infeasible. R-MAT is not '
+                                     'available in this upstream revision. No statistical estimate or '
+                                     'graph-equivalence claim is made.'},
+ 'line_graph_projection': {'title': 'Line graph and bipartite projection',
+                           'description': 'Exact line graph of simple directed or undirected topology, or '
+                                          'weighted shared-neighbor projection of a declared side of an '
+                                          'undirected bipartite graph. Drop loops and collapse parallel '
+                                          'input edges. Line vertices use synthetic edge:<index> IDs with '
+                                          'original endpoint mappings; bipartite projection restores '
+                                          'original typed vertex IDs and uses common-neighbor counts as '
+                                          'weights.'},
+ 'graph_summarization': {'title': 'SNAP aggregation and dedensification',
+                         'description': 'NetworkX SNAP aggregation by declared node/edge attributes, or '
+                                        'dedensification at a degree threshold. Preserve direction, drop '
+                                        'loops, collapse parallel edges and ignore weights. SNAP emits '
+                                        'synthetic supernodes plus original-member groups. Dedensification '
+                                        'preserves original typed vertices and adds identified compressor '
+                                        'nodes. No k-SNAP or learned compression is claimed.'},
+ 'resistance_distance': {'title': 'Resistance distance and Kemeny constant',
+                         'description': 'Numerical effective resistance pairs or Kemeny constant of a '
+                                        'connected undirected conductance graph. Drop loops and sum positive '
+                                        'parallel conductances, using unit conductance when absent. '
+                                        'Resistance uses the Laplacian pseudoinverse; Kemeny uses the '
+                                        'weighted random-walk transition spectrum. Restore typed endpoint '
+                                        'IDs.'},
+ 'spectral_embedding': {'title': 'Laplacian spectral embedding',
+                        'description': 'NetworkX unnormalized-Laplacian spectral layout of an undirected '
+                                       'nonnegative-strength graph. Drop loops and sum parallel strengths; '
+                                       'retain isolates. Return the smallest nonconstant eigenvectors '
+                                       'centered and rescaled by NetworkX to the requested scale. Repeated '
+                                       'eigenvalues permit nonunique rotations/signs; dimensions must be '
+                                       'smaller than vertex count.'},
+ 'graph_isomorphism_canonical_labeling': {'title': 'Compare graphs and compute canonical labels',
+                                          'description': 'Exact tree or rooted-tree comparison and explicit '
+                                                         'general isomorphism or canonical_labeling through '
+                                                         'pinned nauty. Default tree mode preserves '
+                                                         'AHU-compatible behavior. Drop loops, collapse '
+                                                         'parallel edges, ignore weights and edge labels; '
+                                                         'optionally preserve vertex type labels. Canonical '
+                                                         'IDs use a backend/version namespace; mappings '
+                                                         'preserve original typed IDs.'}}

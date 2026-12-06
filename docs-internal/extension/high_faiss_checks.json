@@ -1,0 +1,166 @@
+{
+  "csv_ids": [
+    358
+  ],
+  "status": "fixtures passed; shared regression checkpoint pending",
+  "branch": "ext/3-high-faiss",
+  "source_pin": "07979b10e64d39a611196483f103b2d7b349b5f7",
+  "upstream_changes": [],
+  "native_build": "/tmp/graphmine-ext3-faiss",
+  "cuda_off_build": "/tmp/graphmine-ext3-faiss-off",
+  "dependency_cache": "/tmp/graphmine-native-dependencies/faiss-0a376c39da754fa8b51b5bb8/install",
+  "validation": {
+    "focused": {
+      "tests": "37",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.017"
+    },
+    "native_completion": {
+      "tests": "307",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.740"
+    },
+    "python_focused": {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "34",
+      "time": "0.540"
+    },
+    "enabled_ctest": {
+      "passed": 53,
+      "seconds": 3.53
+    },
+    "root_cuda_off_ctest": {
+      "passed": 59,
+      "disabled_gpu_checks": 17,
+      "seconds": 3.53
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native faiss profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-faiss-install/libexec/graphmine/graphmine-worker-faiss": "fac93fb516491e68e7757d997e31588bf51b4500d068ed547dfb9ea5bb5f1ff6",
+        "/tmp/graphmine-ext3-faiss-install/lib/libgraphmine_runtime.so.2.0.0": "4926658b5ffe42c6da9bab30519060be9e6ce7649fa4622d987370b942f95fad"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "4f78f5a34ba5e52b49fe75e99ef24524a083901056440ea758bb00dc9a44e7b4",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "2757816a81e2671471b751350a07b3913315ed68ee0b7cc4dc925076ff770b8d",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-faiss/validation/extension/high-faiss/installed/c-execve.log",
+          "execve_sha256": "05968ddacbcebbede7a7161212be72dbb52efde284fd5a35644d96ddb449dce0",
+          "results_sha256": "91ecc1dcaeba77cb49da694657582925bfa00557df074105ab26bb0f6d69fc83"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "fe8e8dfc51c643c0fe96dcc0b28f4764730589a3595d5f3816503a0c50fe8c1a",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-faiss/validation/extension/high-faiss/installed/cpp-execve.log",
+          "execve_sha256": "2df4ccaafbf02349f9095528f6d0b64738caeb3278153728c747d090c78201f0",
+          "results_sha256": "9e48d754532b6f97c3a0b62621807fb1a40468e0751415583f7684656fb440f1"
+        }
+      ]
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "issues": []
+    },
+    "stub": {
+      "error": {
+        "code": "backend_unavailable",
+        "message": "Selected native backend was not compiled"
+      }
+    },
+    "native_oracles": {
+      "suites": 42,
+      "requests": 129076
+    },
+    "family_validator": "16 families; 90 problems; passed",
+    "recall_subset": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "FAISS HNSW",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "ef_search": 32,
+        "hnsw_m": 32,
+        "ef_construction": 80
+      }
+    }
+  },
+  "shared_checkpoint": {
+    "python": "pending",
+    "agent": "pending"
+  },
+  "contract": "Explicit search_mode=approximate and backend=faiss uses unchanged CPU IndexHNSWFlat add/search; exact default remains cpp. All three distance metrics and symmetry modes preserve typed IDs.",
+  "tier_correction": "CSV CUDA tier and GPU-flat paper metadata do not describe IndexHNSWFlat CPU API. Implemented C++ CPU HNSW; GPU IVF/CAGRA remain outstanding.",
+  "limits": [
+    "M=32, efConstruction=80, efSearch=max(32,k+1); retry wider only for too few distinct non-self results.",
+    "Float32 candidate search; original float64 feature distances recomputed with extended accumulation. Cosine normalizes a copy and rejects zero vectors.",
+    "Ties follow input order among retrieved candidates only; approximate search provides no global recall or global tie guarantee.",
+    "Maximum INT32_MAX vectors, 65536 dimensions, absolute feature magnitude 1e15; isolated response maximum256MiB and outer deadline cancellation.",
+    "Only isolated dependency worker needs C++20; installed public C/C++17 consumers verified. BLAS/LAPACK remain native runtime dependencies."
+  ],
+  "initial_corrections": [
+    "Used actual versioned system BLAS/LAPACK libraries because unversioned development symlinks are absent.",
+    "Stub request corrected to public graph envelope; final request proves backend_unavailable."
+  ],
+  "dependency_reuse": "Clean exact pin, all tracked source bytes, compiler/options/recipe and BLAS/LAPACK byte identity, installed artifact hashes verified; cache reuse observed. Broad Python/agent regression deferred.",
+  "evidence_artifacts": {
+    "validation/extension/high-faiss/audit.json": "05ce99edef8894e6f48254ebd11ce60d76a5b6c663642e04f2e79c2acd8c1311",
+    "validation/extension/high-faiss/enabled-oracles/centrality-cpu.json": "d001d07c77649875c54d8c020ec7db3925ba19e21e750010ca4696a5a2151174",
+    "validation/extension/high-faiss/enabled-oracles/centrality-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/cpu.json": "ae5d2d6577e1e0980e73ea756889e8482503a46e287ac88082ea50d0676fe002",
+    "validation/extension/high-faiss/enabled-oracles/cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/flow-cpu.json": "c261b12daa1b9f2a89174154a5f4e8481d7bb83a514419ca9744fc50c9c7e0de",
+    "validation/extension/high-faiss/enabled-oracles/flow-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/matching-cpu.json": "7df230067061a46834bba04fae7af2f7d02e56d9a80c5053281bbad8418ee865",
+    "validation/extension/high-faiss/enabled-oracles/matching-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/mining-cpu.json": "75199b932cc736501fc04e14c947adc03f34735217792197bc48bb509f847d71",
+    "validation/extension/high-faiss/enabled-oracles/mining-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/reference-cpu.json": "085584706b81d688c5de49953835ecc04a0ebf39b13cd659cef7c7750efa73e3",
+    "validation/extension/high-faiss/enabled-oracles/reference-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/selection-cpu.json": "c9f0edad6feb02938244e142eb3d282c013ed77b6649a5acfbcc1aa0cf7448e1",
+    "validation/extension/high-faiss/enabled-oracles/selection-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/enabled-oracles/structure-cpu.json": "1e2235151dea36e5fec8f3a1a74c0274da90a5aec25c5a535243af4e2eac2ca9",
+    "validation/extension/high-faiss/enabled-oracles/structure-cpu.json.metadata.json": "7b2cd533c841ca546cfed6606ec4c489f2b92b59cb31d39c592ea1d2434168b7",
+    "validation/extension/high-faiss/focused.xml": "b6434e6a945755cb8b9c3ea9fe49514a8b3e83e5dad59e0d03bbe4b50f5acb6f",
+    "validation/extension/high-faiss/focused.xml.native.metadata.json": "4acc47705dd5a0e39ed466f733496e194e4dfb6fcd215f1a11dfbaa4ef248be5",
+    "validation/extension/high-faiss/installed/c-results.json": "91ecc1dcaeba77cb49da694657582925bfa00557df074105ab26bb0f6d69fc83",
+    "validation/extension/high-faiss/installed/cpp-results.json": "9e48d754532b6f97c3a0b62621807fb1a40468e0751415583f7684656fb440f1",
+    "validation/extension/high-faiss/installed/summary.json": "dc3e924ce39d468fc51f7d9b0f77d5cf48b25c2cbf7dc518eef156dcebcd0ae6",
+    "validation/extension/high-faiss/native-completion.xml": "1271df910fdb1cea863513291b16320e15361f62da6a95b2464639241a5a3a94",
+    "validation/extension/high-faiss/native-completion.xml.native.metadata.json": "d3f0b7ae8c58500fe8098753318678d58bbed57fabcb5c30982ed015c1053bc1",
+    "validation/extension/high-faiss/python-focused.xml": "3ef313fb719cfdfc3ed8ee7d60fb13e2fafe9e2c8de6479c437dddcd8366cbfe",
+    "validation/extension/high-faiss/python-focused.xml.metadata.json": "0c1095a141141c6f71ff071d1db37f610a3a1eb246e61969af729d10c9f3c5c0",
+    "validation/extension/high-faiss/recall.json": "14312355a7b1e9194feef9cd1181527134c58958e8438f97096340613e1e0419",
+    "validation/extension/high-faiss/stub.json": "6a2d7765789c568d8b48637d2c3e6586f3b27b4c3ceb82c1dfc0752051ef82b0"
+  }
+}

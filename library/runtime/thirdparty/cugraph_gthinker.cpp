@@ -22,7 +22,7 @@ json::object cugraph_gthinker_call(const WeightedGraph& graph, const std::string
     }
   const json::object request{{"protocol", cugraph_gthinker_protocol_version},
       {"source_commit", cugraph_gthinker_source_commit}, {"operation", operation},
-      {"n", graph.rows.size()}, {"directed", graph.directed}, 
+      {"n", graph.rows.size()}, {"directed", graph.directed},
       {"edges", std::move(edges)}, {"parameters", parameters}};
   const auto request_path = temp.path / "request.json", response_path = temp.path / "response.json";
   {

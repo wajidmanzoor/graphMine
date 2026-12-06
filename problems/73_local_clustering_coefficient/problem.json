@@ -41,9 +41,22 @@
         "unweighted"
       ],
       "description": "Ignore edge weights; this profile counts unweighted adjacency."
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "triangle",
+      "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection.",
+      "allowed_values": [
+        "triangle",
+        "square",
+        "generalized_degree"
+      ]
     }
   ],
-  "required_outputs": [
+  "required_outputs": [],
+  "optional_outputs": [
     {
       "name": "vertices",
       "type": "array<object>",
@@ -63,9 +76,13 @@
       "name": "complete",
       "type": "boolean",
       "description": "True only when every vertex was scored."
+    },
+    {
+      "name": "generalized_degree",
+      "type": "table",
+      "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
     }
   ],
-  "optional_outputs": [],
   "solution_semantics": {
     "objective": "For the simple undirected projection, c(v)=2*t(v)/(deg(v)*(deg(v)-1)) for deg(v)>=2 and zero otherwise. Transitivity=sum_v 2*t(v)/sum_v deg(v)*(deg(v)-1).",
     "exactness": "Exact combinatorial coefficients represented as float64; no triangle sampling.",
@@ -76,7 +93,8 @@
   "validation_rules": [
     "Return each original vertex exactly once in vertex outputs.",
     "Compare all statistics against an independent small-graph oracle.",
-    "Reject unsupported modes rather than substituting another algorithm."
+    "Reject unsupported modes rather than substituting another algorithm.",
+    "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
   ],
   "edge_cases": [
     "Empty graph: empty score vector and zero aggregate coefficients.",
@@ -92,5 +110,8 @@
       "elapsed wall time",
       "peak memory"
     ]
+  },
+  "extension_profiles": {
+    "networkx": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
   }
 }

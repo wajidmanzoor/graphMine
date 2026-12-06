@@ -1,0 +1,16 @@
+{
+  "check": "enabled-ctest",
+  "started_utc": "2026-12-06T01:50:04.488156+00:00",
+  "wall_seconds": 10.432,
+  "exit_code": 0,
+  "command": [
+    "ctest",
+    "--test-dir",
+    "/tmp/graphmine-ext3-cugraph-remaining",
+    "--output-on-failure",
+    "-j",
+    "2"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-enabled-ctest.log",
+  "reused": false
+}
