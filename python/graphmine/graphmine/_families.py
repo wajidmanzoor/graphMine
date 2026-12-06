@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "79bbc28ba1a1a6e2900ec03b2755ad07680d9354e00fe3c8a0174129b452c542"
+SOURCE_SHA256 = "2575f5a32febeeab2d9cc3019af1802fb01b416ff11c8444380b42c5947dca07"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -182,9 +182,9 @@ FAMILIES = [{'id': 'records',
                'neighborhood-sampling',
                'random-walks',
                'force-directed-layout',
+               'negative-edge-sampling',
                'graph-generators',
                'line-graph-projection',
-               'negative-edge-sampling',
                'graph-summarization']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
@@ -1120,6 +1120,18 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'direction, drop loops, collapse unweighted or sum '
                                                           'weighted parallels.',
                                            'topic': 'graph_layout_force_directed'},
+                 'negative-edge-sampling': {'title': 'Negative edge sampling',
+                                            'description': 'Sampling without replacement from missing '
+                                                           'nonloop pairs on simple directed or undirected '
+                                                           'topology. The default distribution=uniform is '
+                                                           'uniform; explicit upstream uses the selected '
+                                                           "backend's distribution without a uniformity "
+                                                           'guarantee. Drop loops, collapse parallel edges '
+                                                           'and ignore weights. Return exactly count pairs '
+                                                           'with original typed IDs; directed pairs retain '
+                                                           'orientation. Reject count above the available '
+                                                           'nonedge count.',
+                                            'topic': 'negative_edge_sampling'},
                  'graph-generators': {'title': 'Random graph generators',
                                       'description': 'Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark '
                                                      'generation using upstream NetworkX. Canonical input '
@@ -1140,18 +1152,6 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'projection restores original typed vertex IDs and '
                                                           'uses common-neighbor counts as weights.',
                                            'topic': 'line_graph_projection'},
-                 'negative-edge-sampling': {'title': 'Negative edge sampling',
-                                            'description': 'Sampling without replacement from missing '
-                                                           'nonloop pairs on simple directed or undirected '
-                                                           'topology. The default distribution=uniform is '
-                                                           'uniform; explicit upstream uses the selected '
-                                                           "backend's distribution without a uniformity "
-                                                           'guarantee. Drop loops, collapse parallel edges '
-                                                           'and ignore weights. Return exactly count pairs '
-                                                           'with original typed IDs; directed pairs retain '
-                                                           'orientation. Reject count above the available '
-                                                           'nonedge count.',
-                                            'topic': 'negative_edge_sampling'},
                  'graph-summarization': {'title': 'SNAP aggregation and dedensification',
                                          'description': 'NetworkX SNAP aggregation by declared node/edge '
                                                         'attributes, or dedensification at a degree '
@@ -1760,6 +1760,15 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                 'simple graph. Drop loops, collapse parallel edges with '
                                                 'minimum positive length; return original typed endpoint '
                                                 'IDs. Weighted normalization follows NetworkX; no sampling.'},
+ 'negative_edge_sampling': {'title': 'Negative edge sampling',
+                            'description': 'Sampling without replacement from missing nonloop pairs on '
+                                           'simple directed or undirected topology. The default '
+                                           'distribution=uniform is uniform; explicit upstream uses the '
+                                           "selected backend's distribution without a uniformity guarantee. "
+                                           'Drop loops, collapse parallel edges and ignore weights. Return '
+                                           'exactly count pairs with original typed IDs; directed pairs '
+                                           'retain orientation. Reject count above the available nonedge '
+                                           'count.'},
  'current_flow_centrality': {'title': 'Current-flow centrality',
                              'description': 'Exact numerical current-flow betweenness or closeness on a '
                                             'connected simple undirected graph with positive conductances. '
@@ -2037,15 +2046,6 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                           'original endpoint mappings; bipartite projection restores '
                                           'original typed vertex IDs and uses common-neighbor counts as '
                                           'weights.'},
- 'negative_edge_sampling': {'title': 'Negative edge sampling',
-                            'description': 'Sampling without replacement from missing nonloop pairs on '
-                                           'simple directed or undirected topology. The default '
-                                           'distribution=uniform is uniform; explicit upstream uses the '
-                                           "selected backend's distribution without a uniformity guarantee. "
-                                           'Drop loops, collapse parallel edges and ignore weights. Return '
-                                           'exactly count pairs with original typed IDs; directed pairs '
-                                           'retain orientation. Reject count above the available nonedge '
-                                           'count.'},
  'graph_summarization': {'title': 'SNAP aggregation and dedensification',
                          'description': 'NetworkX SNAP aggregation by declared node/edge attributes, or '
                                         'dedensification at a degree threshold. Preserve direction, drop '

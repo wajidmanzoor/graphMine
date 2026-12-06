@@ -12610,7 +12610,7 @@
             "name": "model_definition",
             "type": "object",
             "required": true,
-            "description": "Architecture, loss, optimizer and training/inference budget."
+            "description": "Explicit architecture: native sgc retains mean-message/readout semantics; PyG gcn, graphsage, gat, sgconv call upstream models with optional hidden_channels. NetworkX harmonic_function/local_global_consistency use epochs as propagation iterations (default 30), ignore validated features, and fix LGC alpha to 0.99. Other fields declare loss, optimizer, normalization and budget. Explicit dgl_gcn/dgl_graphsage/dgl_gat use unchanged pinned two-layer DGL example models with original dropout and GAT heads; DGL GraphSAGE uses its gcn aggregator. These are separate architecture profiles from PyG."
           }
         ],
         "required_outputs": [
@@ -12640,7 +12640,9 @@
         "validation_rules": [
           "Disjoint label splits prevent training on evaluation labels.",
           "Prediction shapes match the declared task.",
-          "Recompute metrics from predictions and held-out targets."
+          "Recompute metrics from predictions and held-out targets.",
+          "Optional learned GNN architectures are approximate estimators, with CPU device and exact source provenance recorded.",
+          "Fit feature scaling on training vertices only. Preserve model weights as JSON for independent reload and metric checks."
         ],
         "edge_cases": [
           "Isolated vertices require a declared aggregation convention.",

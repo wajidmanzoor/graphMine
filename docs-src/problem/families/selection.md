@@ -220,8 +220,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization](https://papers.nips.cc/paper_files/paper/2023/hash/0ba520d93c3df592c83a611961314c98-Abstract-Conference.html). NeurIPS 2023, 2023 · [Author code](https://github.com/Edward-Sun/DIFUSCO).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Differentiable Quadratic Optimization For the Maximum Independent Set Topic](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
-- Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic. Research reference, date not recorded · [Author code](https://github.com/KarlsruheMIS/KaMIS).
+- Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Minimum Vertex Cover {#minimum_vertex_cover}
 

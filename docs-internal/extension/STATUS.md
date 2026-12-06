@@ -18,6 +18,48 @@ CPU-fallback case, and 84 focused Python evidence/parity checks. Installed
 C and C++17 consumers made four verified GPU calls. Broad checkpoint
 acceptance is still pending, so no additional candidate is marked done.
 
+## nx-cugraph focused acceptance
+
+Twelve candidate rows passed focused public-API checks: five new GPU profiles
+and seven existing profiles freshly checked at an exact source pin. All 41 GPU
+cases passed in 2.91 seconds (3.407 seconds process time); the installed wheel
+passed the same 41 cases in 2.77 seconds (3.280 seconds process time), and ten
+catalog checks passed in 0.54 seconds. No broad suite was repeated for this batch.
+[Source hashes, reused native parity build, limits and measured evidence](nx_cugraph_checks.json).
+
+Repo-versus-plan correction: the executed official RAPIDS 26.10 package is pinned
+to `1785947964424a0de187362af1a2c9b51a170c90`, rather than the unexecuted later
+`70a9326a87aa3c8e11febcc5832601188fdb8716` inventory pin. All 71 upstream Python
+files match exactly. GPU float64 conversion is explicit; Katz vector-beta support
+is rejected after an actual counterexample. SCC, additional link prediction and
+general induced-subgraph rows are deferred for documented upstream limitations.
+Full checkpoint acceptance is pending, so these rows are not marked done.
+
+## PyTorch Geometric focused acceptance
+
+CSV 354, 363, 415 and 418 passed 76 focused Python/catalog checks, 66 installed
+wheel checks, 11 native learning regressions and 59 CUDA-off CTest checks.
+All 656 upstream Python source files match the exact planned source archive.
+The GCN/GraphSAGE/GAT and SGConv backends report CPU learned estimates, preserve
+held-out label isolation and export weights that reload into upstream models.
+The negative-edge sampler requires an explicit backend-specific distribution
+mode because its source does not guarantee uniform draws. Existing uniform and
+native SGC defaults are preserved. [Checks, timings and limits](pyg_checks.json).
+The installed 2.8.0.post1 package differed from the plan pin, so the exact 2.9.0
+source pin was installed separately for this batch. Full checkpoint pending.
+
+## DGL focused acceptance
+
+CSV353/416 passed117 focused Python checks (41DGL,66PyG regression,10catalog),
+41 installed-wheel checks,11 native-learning checks and53 CUDA-off CTest cases.
+All354 upstream Python files and three whole example-model files match the pin;
+the native core/GraphBolt reuse verified builds with recorded hashes.
+The explicit original DGL model modes retain dropout, heads and aggregation.
+Induced/ego graph extraction preserves edge instances and typed IDs.
+This batch validates CPU only. GPU matching329 and GNN link prediction393
+remain pending. [Checks, reused builds, timings and limits](dgl_checks.json).
+Full shared regression and model-selection gates remain pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately

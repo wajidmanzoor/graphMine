@@ -119,6 +119,9 @@ for problem, entity in (("node-learning", "vertex"), ("graph-learning", "graph")
         "parallel_edges": choice("collapse"),
         "random_seed": SEED,
     }
+    if entity == "vertex":
+        model["architecture"] = choice("sgc", "gcn", "graphsage", "gat", "sgconv", "dgl_gcn", "dgl_graphsage", "dgl_gat", "harmonic_function", "local_global_consistency")
+        model["hidden_channels"] = integer()
     if entity == "graph":
         model.update(
             feature_source=choice("structural", "attributes"),

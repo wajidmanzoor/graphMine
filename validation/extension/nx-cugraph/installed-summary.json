@@ -1,0 +1,7 @@
+{
+  "module_path": "/tmp/graphmine-nxcg-installed/graphmine/__init__.py",
+  "wheel_sha256": "d4ac4b38c6a718734f64402e2ee9cbca426e4084c07ae4891f066d0911e8573e",
+  "tests_source_sha256": "a7ce0ba385501cac1935b70f11667db3b7cc17520e4bb5044aee370a0afc3df4",
+  "packaged_source_lock": true,
+  "packaged_license": true
+}

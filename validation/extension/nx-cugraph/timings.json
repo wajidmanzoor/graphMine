@@ -1,0 +1,34 @@
+[
+  {
+    "name": "focused",
+    "exit_code": 0,
+    "wall_seconds": 3.407,
+    "command": [
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/python/graphmine/tests/test_nx_cugraph_extension.py",
+      "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/validation/extension/nx-cugraph/focused.xml"
+    ],
+    "cwd": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph",
+    "pythonpath": "/tmp/graphmine-ext4-networkx-deps:/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/python/graphmine",
+    "reused": false
+  },
+  {
+    "name": "installed",
+    "exit_code": 0,
+    "wall_seconds": 3.28,
+    "command": [
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "/tmp/graphmine-nxcg-installed-tests/test_installed.py",
+      "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/validation/extension/nx-cugraph/installed.xml"
+    ],
+    "cwd": "/tmp/graphmine-nxcg-installed-tests",
+    "pythonpath": "/tmp/graphmine-nxcg-installed:/tmp/graphmine-ext4-networkx-deps",
+    "reused": false
+  }
+]
