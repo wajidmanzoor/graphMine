@@ -19,6 +19,12 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Influence Maximization under Diffusion Models](#influence_maximization)
 - [HITS Hubs and Authorities](#hits_hubs_authorities)
 - [Edge betweenness centrality](#edge_betweenness_centrality)
+- [Current-flow centrality](#current_flow_centrality)
+- [Structural holes](#structural_holes)
+- [Subgraph centrality and Estrada index](#subgraph_centrality)
+- [Group centrality](#group_centrality)
+- [Additional centrality measures](#other_centralities)
+- [Citation disruption index](#citation_disruption_index)
 
 ## Centrality and Influential-Node Mining {#centrality_influential_node_mining}
 
@@ -42,13 +48,13 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
-| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost` | — | Exact |
-| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
-| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | — | Exact |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
-| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-subset-betweenness-chosen` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost`, `networkx` (python; optional) | — | Exact |
+| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-bipartite-normalized-degree` (python; optional), `networkx-degree-centrality` (python; optional) | `libcugraph` (optional build) | Exact |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-birank-bipartite-ranking` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
 
@@ -98,6 +104,17 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pinned nx-cugraph betweenness-centrality](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Pinned nx-cugraph pagerank](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Pinned nx-cugraph katz-centrality](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- Subset betweenness (chosen sources / targets) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- betweenness_centrality — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Closeness (BFS/Dijkstra), top-k closeness — NetworkX](https://doi.org/10.1007/BF02289527). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Bipartite-normalized degree / closeness / betweenness — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- degree_centrality — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Eigenvector centrality (power iteration) — NetworkX](https://doi.org/10.1080/0022250X.1972.9989806). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Harmonic closeness — NetworkX](https://doi.org/10.1080/15427951.2013.865686). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Katz centrality — NetworkX](https://doi.org/10.1007/BF02289026). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- BiRank (bipartite ranking) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- pagerank — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_degrees. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Personalized PageRank and Random Walk with Restart {#personalized_pagerank_rwr}
 
@@ -142,11 +159,11 @@ The [problem details](../explorer.md#problem/personalized_pagerank_rwr) list req
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-- [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - [Realtime Top-k Personalized PageRank over Large Graphs on GPUs](https://vldb.org/pvldb/vol13/p15-shi.pdf). PVLDB 13(1), 2020 · [Author code](https://github.com/jmshi123/kPAR).
 - cuGraph Personalized PageRank — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned nx-cugraph personalized-pagerank](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- pagerank(personalization=…) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Influence Maximization under Diffusion Models {#influence_maximization}
 
@@ -170,7 +187,7 @@ A(S) is the activated set under the declared diffusion model. Sampling or heuris
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`influence-maximization`](../explorer.md#problem/influence_maximization) | `cpp`, `networkx` (python; optional) | `superfuser` (optional build) | Parameter dependent |
+| [`influence-maximization`](../explorer.md#problem/influence_maximization) | `cpp`, `networkx` (python; optional), `networkx-voterank` (python; optional) | `superfuser` (optional build) | Parameter dependent |
 
 **`influence-maximization`** — Exact native IC/LT optimization, or explicitly requested SuperFuser independent-cascade heuristic with holdout spread estimation. The heuristic does not certify optimality or an approximation guarantee.
 
@@ -195,6 +212,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [gIM: GPU Accelerated RIS-Based Influence Maximization Algorithm](https://arxiv.org/abs/2009.07325). IEEE Transactions on Parallel and Distributed Systems, 2021 · [Author code](https://github.com/LIS-Laboratory/gim).
 - [Fast and Parallel Influence Maximization using Fused Sampling and Memory Access Regularization](https://github.com/ggokturk/infuser). IEEE Transactions on Parallel and Distributed Systems, 2021 · [Author code](https://github.com/ggokturk/infuser).
 - [DiFuseR: A Distributed Sketch-based Influence Maximization Algorithm for GPUs](https://arxiv.org/abs/2410.14047). The Journal of Supercomputing, 2024.
+- VoteRank — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## HITS Hubs and Authorities {#hits_hubs_authorities}
 
@@ -218,7 +236,7 @@ A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hits`](../explorer.md#problem/hits_hubs_authorities) | — | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`hits`](../explorer.md#problem/hits_hubs_authorities) | `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
 
 **`hits`** — Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.
 
@@ -241,6 +259,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - cuGraph HITS upstream implementation. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned nx-cugraph hits](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- [HITS hubs and authorities — NetworkX](https://doi.org/10.1145/324133.324140). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Edge betweenness centrality {#edge_betweenness_centrality}
 
@@ -262,7 +281,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | — | `nx-cugraph` (python; optional) | Exact |
+| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | `networkx` (python; optional) | `nx-cugraph` (python; optional) | Exact |
 
 **`edge-betweenness-centrality`** — Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.
 
@@ -284,3 +303,262 @@ The [problem details](../explorer.md#problem/edge_betweenness_centrality) list r
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Pinned nx-cugraph edge-betweenness-centrality](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- [Brandes edge betweenness — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Current-flow centrality {#current_flow_centrality}
+
+Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.
+
+$$
+Solve L x=b for unit source-target currents.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.
+
+**Example question:** “Compute current-flow centrality.”
+
+**Input assumptions.** direction: undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`current-flow-centrality`](../explorer.md#problem/current_flow_centrality) | `networkx` (python; optional) | — | Exact |
+
+**`current-flow-centrality`** — Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run current-flow-centrality INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/current_flow_centrality) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/76_current_flow_centrality/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Current-flow betweenness / closeness — NetworkX](https://doi.org/10.1016/j.socnet.2004.11.009). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Structural holes {#structural_holes}
+
+Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.
+
+$$
+c(v)=sum_j (p_vj+sum_q p_vq p_qj)^2
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.
+
+**Example question:** “Compute structural holes.”
+
+**Input assumptions.** direction: directed or undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`structural-holes`](../explorer.md#problem/structural_holes) | `networkx` (python; optional) | — | Exact |
+
+**`structural-holes`** — Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run structural-holes INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/structural_holes) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/77_structural_holes/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Burt's constraint and effective size — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Subgraph centrality and Estrada index {#subgraph_centrality}
+
+Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.
+
+$$
+SC(v)=(exp(A))_vv; Estrada=trace(exp(A))
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.
+
+**Example question:** “Compute subgraph centrality and estrada index.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`subgraph-centrality`](../explorer.md#problem/subgraph_centrality) | `networkx` (python; optional) | — | Exact |
+
+**`subgraph-centrality`** — Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run subgraph-centrality INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/subgraph_centrality) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/78_subgraph_centrality/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Subgraph centrality, Estrada index, communicability — NetworkX](https://doi.org/10.1103/PhysRevE.71.056103). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Group centrality {#group_centrality}
+
+Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
+
+$$
+Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
+
+**Example question:** “Compute group centrality.”
+
+**Input assumptions.** direction: directed or undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`group-centrality`](../explorer.md#problem/group_centrality) | `networkx` (python; optional) | — | Approximate |
+
+**`group-centrality`** — Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run group-centrality INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/group_centrality) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/110_group_centrality/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Group closeness / group betweenness (greedy) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Additional centrality measures {#other_centralities}
+
+NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.
+
+$$
+NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.
+
+**Example question:** “Compute additional centrality measures.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`other-centralities`](../explorer.md#problem/other_centralities) | `networkx` (python; optional) | — | Exact |
+
+**`other-centralities`** — NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run other-centralities INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/other_centralities) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/111_other_centralities/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Load, information, percolation, Laplacian, second-order, reaching, dispersion — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Citation disruption index {#citation_disruption_index}
+
+Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.
+
+$$
+Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.
+
+**Example question:** “Compute citation disruption index.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`citation-disruption-index`](../explorer.md#problem/citation_disruption_index) | `networkx` (python; optional) | — | Approximate |
+
+**`citation-disruption-index`** — Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run citation-disruption-index INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/citation_disruption_index) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/112_citation_disruption_index/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [CD index (Funk–Owen-Smith) — NetworkX](https://doi.org/10.1287/mnsc.2015.2366). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

@@ -42,8 +42,9 @@ EnumerationInput enumeration_input(const Graph& graph, bool preserve_parallel, b
   }
   return result;
 }
-json::object bounded_paths_cycles(const Graph& graph, const json::object& args, const std::string&,
+json::object bounded_paths_cycles(const Graph& graph, const json::object& args, const std::string& backend,
                                   int, Work& work) {
+  if (backend == "boost") return boost_extension("bounded-paths-cycles",graph,args,backend,work);
   using namespace family_util;
   fields(args,
          {"task", "source", "target", "anchor_edge", "max_hops", "result_limit",

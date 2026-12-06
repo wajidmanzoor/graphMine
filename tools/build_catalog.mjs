@@ -29,9 +29,9 @@ const graphSchema = readJson("problems/graph_input.schema.json");
 
 const problemDirectories = fs
   .readdirSync(path.join(repositoryRoot, "problems"), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^\d{2}_/.test(entry.name))
+  .filter((entry) => entry.isDirectory() && /^\d{2,}_/.test(entry.name))
   .map((entry) => entry.name)
-  .sort();
+  .sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10));
 
 const problemSources = problemDirectories.map((directory) => {
   const source = `problems/${directory}/problem.json`;

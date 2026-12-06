@@ -87,7 +87,8 @@ json::object harmonic_centrality(const Graph& graph, const json::object& args, c
 }
 json::object local_clustering_coefficient(const Graph& graph, const json::object& args,
                                          const std::string& backend, int, Work& work) {
-  fields(args, {"direction_mode", "weight_mode"});
+  fields(args, {"direction_mode", "weight_mode", "mode"});
+  require(!args.contains("mode") || string(args.at("mode"), "mode") == "triangle", "This native backend supports triangle clustering only");
   const auto direction = option(args, "direction_mode", "undirected_projection");
   const auto weight = option(args, "weight_mode", "unweighted");
   require(direction == "undirected_projection", "Clustering uses the undirected simple projection");

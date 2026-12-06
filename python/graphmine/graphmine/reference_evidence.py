@@ -48,6 +48,7 @@ def verify_report(root, report):
         current_sources = {str(p.relative_to(library)) for p in library.rglob("*.py")}
         if (library / "graphmine/_catalog.json").is_file():
             current_sources.add("graphmine/_catalog.json")
+        current_sources.update(str(p.relative_to(library)) for p in (library / "graphmine/upstream").rglob("*") if p.is_file())
         if set(sources) != current_sources:
             raise ValueError("Source file inventory changed")
         for name, expected in sources.items():
@@ -56,7 +57,7 @@ def verify_report(root, report):
         contracts = metadata["contracts"]
         current_contracts = {
             str(p.relative_to(root))
-            for p in (root / "problems").glob("[0-9][0-9]_*/problem.json")
+            for p in (root / "problems").glob("[0-9]*_*/problem.json")
         }
         current_contracts.update(
             str(p.relative_to(root))

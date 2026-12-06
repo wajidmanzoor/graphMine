@@ -1,0 +1,77 @@
+{
+  "scope": "23 remaining public cuGraph native CSV rows; source/API screening precedes execution evidence",
+  "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "header_sha256": {
+    "cpp/include/cugraph_c/community_algorithms.h": "a0f08aa60d8a3b56f27418bfb1661d024bfd8cd5f3fbb3871d74a5671a8b154a",
+    "cpp/include/cugraph_c/centrality_algorithms.h": "ab7816274238933418c160f580cfb3f22f8c10bbdce1ad467677ec544d745aee",
+    "cpp/include/cugraph_c/graph_functions.h": "fce35595711d3c8a82bebf74372539264492a58ce18dbafa86c817db42542a1c",
+    "cpp/include/cugraph_c/graph_generators.h": "7b084e781e006efd4d5bc34c5ef886fb36d149820ea8d3b385b6de0a8494ced1",
+    "cpp/include/cugraph_c/sampling_algorithms.h": "210326a6bc5026dfdaabee209bfcfe08b91d76682a920a69f07d1ddbe62c8c8c",
+    "cpp/include/cugraph_c/similarity_algorithms.h": "94c3a901d1d658b90be0312153e928d627c7f0d60ca281f9a257f7e148b1e152",
+    "cpp/include/cugraph_c/layout_algorithms.h": "5b78b19959e7bfa8bf3674227230b81fec1e32d04ab15e0336feb3e1cd842b2e",
+    "cpp/include/cugraph/algorithms.hpp": "39858d4ac3aae96de244a4872ab008cd7c87fa9a125c4db6debc37d20b15cc70",
+    "cpp/include/cugraph/graph_functions.hpp": "0e3c6d0cff42df3f53f19b812e3ed43effa176a041887e852d4a04a5490e5ef5"
+  },
+  "c_api_rows": [
+    12,
+    146,
+    149,
+    157,
+    158,
+    161,
+    202,
+    204,
+    253,
+    254,
+    255,
+    276,
+    335,
+    345,
+    362,
+    368
+  ],
+  "cpp_only_rows": [
+    3,
+    53,
+    280,
+    292,
+    328,
+    341
+  ],
+  "no_entrypoint_found": [
+    {
+      "id": 9,
+      "reason": "No elementary/simple-cycle enumeration declaration or implementation found in pinned public include/src tree. This is a pinned-version finding, not a claim about other revisions."
+    }
+  ],
+  "active_integration_rows": [
+    146,
+    157,
+    158,
+    202,
+    254,
+    255,
+    276
+  ],
+  "limits": {
+    "12": "Nearest-source contract returns first input source on equal distance. Upstream multi-source predecessor forest has no corresponding documented tie guarantee. Existing per-source GPU BFS remains unchanged.",
+    "161": "C API exposes modularity, edge cut and ratio cut; conductance/coverage are not presumed supplied.",
+    "345": "C generator exposes R-MAT; remaining named families require separate source/profile review.",
+    "149": "Both spectral APIs exist, with balanced-cut deprecated. Number-of-clusters and objective semantics need explicit contract extension."
+  },
+  "status": "Seven profiles passed focused acceptance; CSV 9 and 253 deferred; shared broad checkpoint pending",
+  "execution_screening": {
+    "253": {
+      "status": "defer: pinned cosine semantics mismatch",
+      "example": "Triangle, pair(a,b): canonical cosine=0.5; actual pinned GPU result=1.0",
+      "source_file": "cpp/src/link_prediction/detail/similarity_impl.cuh",
+      "source_sha256": "c7e2cf60f79cfa97ba0d4c05f03f92643e7e80bd384d3af8a7d809bc876ea111",
+      "counterexample": "validation/extension/cugraph-remaining/cosine-counterexample.json"
+    },
+    "146": {
+      "status": "bounded profile",
+      "resolution": "0 < resolution <= 1; source precondition checked before upstream call"
+    }
+  },
+  "focused_evidence": "docs-internal/extension/cugraph_remaining_checks.json"
+}

@@ -1,0 +1,1 @@
+{"scope": "CUDA-off native build and current CPU execution evidence; GPU execution not audited", "verified_cpu_profiles": 85, "verification_issues": []}

@@ -20,6 +20,9 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Maximum Independent Set](#maximum_independent_set)
 - [Minimum Vertex Cover](#minimum_vertex_cover)
 - [Vertex Coloring](#vertex_coloring)
+- [Maximal matching](#maximal_matching)
+- [Approximate minimum dominating set](#minimum_dominating_set)
+- [Minimum edge cover](#minimum_edge_cover)
 
 ## Bipartite Matching and Linear Assignment {#bipartite_matching_assignment}
 
@@ -43,7 +46,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `boost`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -68,6 +71,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast block distributed CUDA implementation of the Hungarian algorithm](https://github.com/paclopes/HungarianGPU). Journal of Parallel and Distributed Computing, 2019 · [Author code](https://github.com/paclopes/HungarianGPU).
 - cuGraph Dense Hungarian assignment — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned SciPy bipartite-matching scipy](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
+- Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Hopcroft–Karp (max cardinality) — NetworkX](https://doi.org/10.1137/0202019). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Checked Edmonds cardinality matching — Boost Graph](https://doi.org/10.1137/0202019). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## General-Graph Weighted Matching {#general_graph_weighted_matching}
 
@@ -118,6 +124,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [AMG based on compatible weighted matching for GPUs](https://arxiv.org/abs/1810.04221). Research reference, 2018 · [Author code](https://github.com/bootcmatch/BootCMatchG).
 - [Efficient Weighted Graph Matching on GPUs](https://doi.org/10.1109/SC41406.2024.00024). SC 2024, 2024.
 - cuGraph Approximate weighted matching — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- max_weight_matching — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Maximal Independent Set {#maximal_independent_set}
 
@@ -167,6 +174,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - [A Multi-GPU Algorithm for Computing Maximal Independent Sets in Large Graphs](https://github.com/burtscher/MG-MIS). ACM ICS 2025, 2025 · [Author code](https://github.com/burtscher/MG-MIS).
 - cuGraph Maximal independent set — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- maximal_independent_set — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Maximum Independent Set {#maximum_independent_set}
 
@@ -184,15 +192,15 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 **Guarantee.** Exact mathematical objective; implementations must declare approximation and termination status.
 
-**Required outputs:** `independent_set`, `cardinality`, `optimality_proven`, `termination_reason`.
+**Required outputs:** `vertices`, `size`, `maximum_certified`.
 
 ### Available problems
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
 
-**`maximum-independent-set`** — Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.
+**`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 
 ### Run it
 
@@ -214,6 +222,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization](https://papers.nips.cc/paper_files/paper/2023/hash/0ba520d93c3df592c83a611961314c98-Abstract-Conference.html). NeurIPS 2023, 2023 · [Author code](https://github.com/Edward-Sun/DIFUSCO).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Differentiable Quadratic Optimization For the Maximum Independent Set Topic](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
+- Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic. Research reference, date not recorded · [Author code](https://github.com/KarlsruheMIS/KaMIS).
 
 ## Minimum Vertex Cover {#minimum_vertex_cover}
 
@@ -237,9 +247,9 @@ Every edge must touch a selected vertex.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `networkx` (python; optional), `networkx-2-approximation-matching-local-ratio` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
-**`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.
+**`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded. Explicit approximate mode uses the NetworkX local-ratio 2-approximation and does not certify minimality.
 
 ### Run it
 
@@ -261,6 +271,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Parallel Vertex Cover Algorithms on GPUs](https://arxiv.org/abs/2204.10402). Research preprint, 2022 · [Author code](https://github.com/pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Faster Vertex Cover Algorithms on GPUs with Component-Aware Parallel Branching](https://arxiv.org/abs/2512.18334). IEEE TPDS 37(2), 2026, 2025 · [Author code](https://github.com/HusseinAmro/component-aware-vertex-cover-gpu).
+- 2-approximation (matching / local ratio) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Vertex Coloring {#vertex_coloring}
 
@@ -284,7 +295,7 @@ r is the declared conflict distance. A valid coloring need not use the fewest po
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build) | Heuristic |
+| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp`, `networkx` (python; optional), `networkx-dsatur` (python; optional), `networkx-equitable-coloring` (python; optional) | `libcugraph` (optional build) | Heuristic |
 
 **`vertex-coloring`** — Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.
 
@@ -309,3 +320,135 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Vertex coloring — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [DSatur — NetworkX](https://doi.org/10.1145/359094.359101). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Equitable coloring — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- greedy_color — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Maximal matching {#maximal_matching}
+
+Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.
+
+$$
+Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.
+
+**Example question:** “Compute maximal matching.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`maximal-matching`](../explorer.md#problem/maximal_matching) | `networkx` (python; optional) | — | Exact |
+
+**`maximal-matching`** — Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run maximal-matching INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/maximal_matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/113_maximal_matching/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Greedy / parallel maximal matching — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Approximate minimum dominating set {#minimum_dominating_set}
+
+NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.
+
+$$
+NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.
+
+**Example question:** “Compute approximate minimum dominating set.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`minimum-dominating-set`](../explorer.md#problem/minimum_dominating_set) | `networkx` (python; optional) | — | Approximate |
+
+**`minimum-dominating-set`** — NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run minimum-dominating-set INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/minimum_dominating_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/114_minimum_dominating_set/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Greedy / connected dominating set — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Minimum edge cover {#minimum_edge_cover}
+
+Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.
+
+$$
+Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.
+
+**Example question:** “Compute minimum edge cover.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`minimum-edge-cover`](../explorer.md#problem/minimum_edge_cover) | `networkx` (python; optional) | — | Exact |
+
+**`minimum-edge-cover`** — Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run minimum-edge-cover INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/minimum_edge_cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/115_minimum_edge_cover/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Minimum edge cover — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

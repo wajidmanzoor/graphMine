@@ -80,7 +80,10 @@
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
     "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
     "negative_cycles": "With allow_negative, any source-reachable negative cycle in the normalized graph rejects the request, even if a cutoff hides affected vertices. Unreachable negative cycles do not invalidate source distances.",
-    "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination."
+    "cutoff": "Keep the existing nonnegative, inclusive cutoff. Compute complete distances first; then hide vertices whose final distance exceeds it. A path may cross a larger intermediate distance before a negative edge reaches a retained destination.",
+    "executable_profiles": {
+      "single-source-shortest-paths/boost-bidirectional-dijkstra-point": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering."
+    }
   },
   "validation_rules": [
     "Compare default-mode distances with independent Dijkstra and native cpp on small fixtures.",

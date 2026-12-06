@@ -170,6 +170,656 @@
       "families": [
         "preparation"
       ]
+    },
+    {
+      "term": "current-flow centrality",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "current-flow-centrality",
+          "label": "Current-flow centrality"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "structural holes",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "structural-holes",
+          "label": "Structural holes"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "subgraph centrality and estrada index",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "subgraph-centrality",
+          "label": "Subgraph centrality and Estrada index"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "group centrality",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "group-centrality",
+          "label": "Group centrality"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "additional centrality measures",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "other-centralities",
+          "label": "Additional centrality measures"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "citation disruption index",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "citation-disruption-index",
+          "label": "Citation disruption index"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
+    },
+    {
+      "term": "average path length and efficiency",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "average-path-length-efficiency",
+          "label": "Average path length and efficiency"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "degree distribution and assortativity",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "degree-assortativity-distribution",
+          "label": "Degree distribution and assortativity"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "directed reciprocity",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "reciprocity",
+          "label": "Directed reciprocity"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "rich-club coefficient",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "rich-club-coefficient",
+          "label": "Rich-club coefficient"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "small-world coefficients",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "small-world-coefficients",
+          "label": "Small-world coefficients"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "bipartite clustering and redundancy",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "bipartite-measures",
+          "label": "Bipartite clustering and redundancy"
+        }
+      ],
+      "families": [
+        "measures"
+      ]
+    },
+    {
+      "term": "planarity and planar embedding",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "planarity",
+          "label": "Planarity and planar embedding"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "tree decomposition and chordality",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "treewidth-tree-decomposition",
+          "label": "Tree decomposition and chordality"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "cycle basis and girth",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "cycle-basis-girth",
+          "label": "Cycle basis and girth"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "degree sequence realizability",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "degree-sequence-realizability",
+          "label": "Degree sequence realizability"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "graph class recognition",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-class-recognition",
+          "label": "Graph class recognition"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "chromatic and tutte polynomials",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-polynomials",
+          "label": "Chromatic and Tutte polynomials"
+        }
+      ],
+      "families": [
+        "structure"
+      ]
+    },
+    {
+      "term": "disjoint paths",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "disjoint-paths",
+          "label": "Disjoint paths"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "global minimum cuts",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "global-min-cut",
+          "label": "Global minimum cuts"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "gomory-hu cut tree",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "gomory-hu-tree",
+          "label": "Gomory-Hu cut tree"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "higher-order connected components",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "k-edge-vertex-connected-components",
+          "label": "Higher-order connected components"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "edge-connectivity augmentation",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "edge-augmentation",
+          "label": "Edge-connectivity augmentation"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "graph spanner",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-spanners",
+          "label": "Graph spanner"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "minimum spanning arborescence",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "min-spanning-arborescence",
+          "label": "Minimum spanning arborescence"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "spanning tree count",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "spanning-tree-count",
+          "label": "Spanning tree count"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "minimum-cost flow",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "min-cost-flow",
+          "label": "Minimum-cost flow"
+        }
+      ],
+      "families": [
+        "connectivity"
+      ]
+    },
+    {
+      "term": "causal dag queries",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "causal-dag-queries",
+          "label": "Causal DAG queries"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "dag generations and antichains",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "dag-layering",
+          "label": "DAG generations and antichains"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "dominator tree",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "dominator-tree",
+          "label": "Dominator tree"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "eulerian path and eulerization",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "eulerian-path",
+          "label": "Eulerian path and eulerization"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "tournament hamiltonian path",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "hamiltonian-path",
+          "label": "Tournament Hamiltonian path"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "lowest common ancestors",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "lowest-common-ancestor",
+          "label": "Lowest common ancestors"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "negative-cycle detection",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "negative-cycles-min-mean-cycle",
+          "label": "Negative-cycle detection"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "transitive reduction and condensation",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "transitive-reduction-condensation",
+          "label": "Transitive reduction and condensation"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "approximate traveling salesperson",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "traveling-salesperson",
+          "label": "Approximate traveling salesperson"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "tree broadcast time and center",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "tree-broadcast",
+          "label": "Tree broadcast time and center"
+        }
+      ],
+      "families": [
+        "paths"
+      ]
+    },
+    {
+      "term": "maximal matching",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "maximal-matching",
+          "label": "Maximal matching"
+        }
+      ],
+      "families": [
+        "selection"
+      ]
+    },
+    {
+      "term": "approximate minimum dominating set",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "minimum-dominating-set",
+          "label": "Approximate minimum dominating set"
+        }
+      ],
+      "families": [
+        "selection"
+      ]
+    },
+    {
+      "term": "minimum edge cover",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "minimum-edge-cover",
+          "label": "Minimum edge cover"
+        }
+      ],
+      "families": [
+        "selection"
+      ]
+    },
+    {
+      "term": "community quality metrics",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "community-quality-metrics",
+          "label": "Community quality metrics"
+        }
+      ],
+      "families": [
+        "communities"
+      ]
+    },
+    {
+      "term": "graph voronoi cells",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-voronoi-cells",
+          "label": "Graph Voronoi cells"
+        }
+      ],
+      "families": [
+        "communities"
+      ]
+    },
+    {
+      "term": "approximate maximum cut",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "maximum-cut",
+          "label": "Approximate maximum cut"
+        }
+      ],
+      "families": [
+        "communities"
+      ]
+    },
+    {
+      "term": "random graph generators",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-generators",
+          "label": "Random graph generators"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
+    },
+    {
+      "term": "line graph and bipartite projection",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "line-graph-projection",
+          "label": "Line graph and bipartite projection"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
+    },
+    {
+      "term": "snap aggregation and dedensification",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-summarization",
+          "label": "SNAP aggregation and dedensification"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
+    },
+    {
+      "term": "resistance distance and kemeny constant",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "resistance-distance",
+          "label": "Resistance distance and Kemeny constant"
+        }
+      ],
+      "families": [
+        "spectral"
+      ]
+    },
+    {
+      "term": "laplacian spectral embedding",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "spectral-embedding",
+          "label": "Laplacian spectral embedding"
+        }
+      ],
+      "families": [
+        "spectral"
+      ]
+    },
+    {
+      "term": "tree isomorphism",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-isomorphism-canonical-labeling",
+          "label": "Tree isomorphism"
+        }
+      ],
+      "families": [
+        "similarity"
+      ]
+    },
+    {
+      "term": "graph reordering",
+      "question": "Which ordering heuristic should produce the vertex permutation?",
+      "interpretations": [
+        {
+          "problem": "graph-reordering",
+          "label": "Reverse Cuthill-McKee permutation"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
     }
   ]
 }

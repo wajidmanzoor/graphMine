@@ -100,6 +100,9 @@ const std::vector<Problem>& definitions() {
           {"source_commit", "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"}};
     };
     const json::array spectral_gpu{extension_backend("libcugraph", "exact")};
+    auto link_backends = gpu;
+    link_backends.push_back(extension_backend("libcugraph-overlap-coefficient-link", "exact"));
+    link_backends.push_back(extension_backend("libcugraph-sorensen-dice-link", "exact"));
     const auto networkit_backend = [](const char* id, const char* quality) {
       return json::object{{"id", id}, {"device", "cpu"}, {"compiled", networkit_compiled()},
           {"runtime", "native"}, {"language", "C++"}, {"library", "NetworKit"},
@@ -125,6 +128,19 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object faiss_backend{{"id","faiss"},{"device","cpu"},{"compiled",faiss_compiled()},
+        {"runtime","native"},{"language","C++"},{"library","FAISS HNSW"},{"quality","approximate"},
+        {"license","MIT"},{"source","https://github.com/facebookresearch/faiss"},
+        {"source_commit","07979b10e64d39a611196483f103b2d7b349b5f7"}};
+    const json::object nauty_backend{{"id","nauty"},{"device","cpu"},{"compiled",nauty_compiled()},
+        {"runtime","native"},{"language","C"},{"library","nauty & Traces"},{"quality","exact"},
+        {"license","Apache-2.0"},{"source","https://pallini.di.uniroma1.it"},
+        {"source_commit","9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"}};
+    const json::object gbolt_backend{{"id", "gbolt"}, {"device", "cpu"}, {"compiled", gbolt_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "gBolt"},
+        {"quality", "exact"}, {"license", "BSD-2-Clause AND MIT"},
+        {"source", "https://github.com/Jokeren/gBolt"},
+        {"source_commit", "83774d171c99fc22756d790c39d0158ec613e786"}};
     const json::object infomap_backend{{"id", "infomap"}, {"device", "cpu"}, {"compiled", infomap_compiled()},
         {"runtime", "native"}, {"language", "C++"}, {"library", "Infomap"},
         {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
@@ -142,6 +158,18 @@ const std::vector<Problem>& definitions() {
         {"quality", "approximate"}, {"license", "Apache-2.0"},
         {"source", "https://github.com/KarypisLab/METIS"},
         {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
+    const json::object cuvs_backend{{"id", "cuvs"}, {"device", "gpu"}, {"compiled", cuvs_compiled()},
+        {"runtime", "native"}, {"language", "CUDA/C++"}, {"library", "cuVS"},
+        {"quality", "approximate"}, {"license", "Apache-2.0"},
+        {"source", "https://github.com/rapidsai/cuvs"},
+        {"source_commit", "24ee1bf1cb17cad0ac611e39643af39ee1870124"}};
+    auto independent_backends = original_mining_backends("maximum-clique");
+    independent_backends.push_back(json::object{{"id", "kamis"}, {"device", "cpu"},
+        {"compiled", kamis_compiled()}, {"runtime", "native"}, {"language", "C++"},
+        {"library", "KaMIS"}, {"quality", "approximate"},
+        {"license", "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause"},
+        {"source", "https://github.com/KarlsruheMIS/KaMIS"},
+        {"source_commit", "2e4b3861b8063f05e8520434b97ce59e21ca49e7"}});
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
@@ -504,7 +532,9 @@ const std::vector<Problem>& definitions() {
         {card("frequent-subgraphs", "frequent_subgraph_mining",
               "Mine patterns shared across graph transactions",
               "Exact bounded native enumeration of simple labeled directed or undirected patterns, "
-              "including disconnected and isolated vertices. Support counts transactions once. "
+              "including disconnected and isolated vertices by default; connected_only restricts patterns. "
+              "gBolt requires connected_only=true and induced=false on undirected transactions. "
+              "Support counts transactions once. "
               "Native lexicographic canonicalization has its own stable pattern IDs. Positive "
               "support fraction uses exact decimal comparison. Explicit loop and parallel "
               "policies; no Python runtime.",
@@ -519,8 +549,9 @@ const std::vector<Problem>& definitions() {
                        {"unlabeled", "vertex_type", "edge_type", "vertex_and_edge_type"})},
                {"self_loops", choice("reject", {"reject", "drop"})},
                {"parallel_edges", choice("reject", {"reject", "collapse"})},
-               {"include_supporting_graph_ids", parameter("boolean", false)}},
-              {{"patterns", port("pattern_collection")}, {"count", port("scalar")}}, {}),
+               {"include_supporting_graph_ids", parameter("boolean", false)},
+               {"connected_only", parameter("boolean", false)}},
+              {{"patterns", port("pattern_collection")}, {"count", port("scalar")}}, {gbolt_backend}),
          nullptr, frequent_subgraphs},
         {card("single-graph-frequent-subgraphs", "single_graph_frequent_subgraph_mining",
               "Mine frequent labeled patterns within a graph",
@@ -554,16 +585,15 @@ const std::vector<Problem>& definitions() {
               {{"instances", port("temporal_occurrence_collection")}}, {}),
          temporal_motifs},
         {card("knn-graph", "knn_graph_construction", "Connect nearby feature vectors",
-              "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with "
-              "self-exclusion and input-order tie breaking. Directed, union or mutual "
-              "symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical "
-              "distances even when approximate is requested; preserves typed vector IDs.",
+              "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. "
+              "Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. "
+              "Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
               {{"k", parameter("integer", nullptr, true)},
                {"distance",
                 choice("squared_euclidean", {"squared_euclidean", "euclidean", "cosine"})},
                {"search_mode", choice("exact", {"exact", "approximate"})},
                {"symmetrization", choice("directed", {"directed", "union", "mutual"})}},
-              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {}),
+              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {cuvs_backend, faiss_backend}),
          nullptr, knn_graph},
         {card(
              "hypergraph-partitioning", "hypergraph_partitioning",
@@ -708,7 +738,7 @@ const std::vector<Problem>& definitions() {
               "no drawing optimality claim. Project direction, drop loops, collapse unweighted or "
               "sum weighted parallels.",
               {{"dimensions", parameter("integer", 2)},
-               {"force_model", choice("fruchterman_reingold", {"fruchterman_reingold"})},
+               {"force_model", choice("fruchterman_reingold", {"fruchterman_reingold", "kamada_kawai"})},
                {"weight_mode", weights},
                {"iterations", parameter("integer", 50)},
                {"random_seed", parameter("integer", 0)},
@@ -752,7 +782,9 @@ const std::vector<Problem>& definitions() {
               "bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, "
               "ignore weights. Single-source output excludes itself. Top-k ports explicitly "
               "disclose omitted pairs.",
-              {{"query_mode", parameter("string", nullptr, true)},
+              {{"similarity_measure", choice("simrank", {"simrank", "panther"})},
+               {"path_length", positive(5)}, {"random_seed", parameter("integer", 0)},
+               {"query_mode", parameter("string", nullptr, true)},
                {"source_vertex", parameter("vertex_id", nullptr, false, true)},
                {"target_vertex", parameter("vertex_id", nullptr, false, true)},
                {"decay_factor", real(0.8, 0, 1)},
@@ -816,17 +848,22 @@ const std::vector<Problem>& definitions() {
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
-              "modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses "
-              "the two-level map equation and returns independently checked codelength_bits.",
+              "modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg "
+              "call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation "
+              "and returns independently checked codelength_bits.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "infomap"})},
-               {"label_propagation_iterations", positive(1000)}},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman"})},
+               {"label_propagation_iterations", positive(1000)},
+               {"num_communities", parameter("integer", nullptr, false, true)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
-              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend}),
+              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend,
+               extension_backend("libcugraph-ensemble-clustering-ecg", "approximate"),
+               extension_backend("libcugraph-leiden-community-detection", "approximate"),
+               extension_backend("libcugraph-louvain-modularity-optimization", "approximate")}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",
@@ -961,10 +998,13 @@ const std::vector<Problem>& definitions() {
         {card("triangle-counting", "triangle_counting_listing", "Count or list triangles",
               "Count three-vertex cliques of an undirected graph. Discard loops and collapse "
               "duplicate edges; weights are ignored. GPU enumeration uses native CPU "
-              "materialization with count verification.",
+              "materialization with count verification. The cuGraph vertex-count profile also "
+              "returns per-vertex triangle counts in its complete scores port.",
               {{"mode", mode}, {"result_limit", limit}},
-              {{"count", port("scalar")}, {"groups", port("vertex_groups")}},
-              {json::object{{"id", "tot"},
+              {{"count", port("scalar")}, {"groups", port("vertex_groups")},
+               {"scores", port("vertex_scores")}},
+              {extension_backend("libcugraph-vertex-triangle-counting", "exact"),
+               json::object{{"id", "tot"},
                             {"device", "gpu"},
                             {"compiled", original_triangles_compiled("tot")}},
                json::object{{"id", "wetric"},
@@ -988,17 +1028,21 @@ const std::vector<Problem>& definitions() {
               "Shortest paths between selected vertex sets",
               "Selected origins and destinations, or all vertices for null. Nonnegative lengths, "
               "minimum parallel length and preserved direction; CPU exact costs and GPU float64 "
-              "costs.",
+              "costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; "
+              "negative cycles are rejected.",
               {{"origins", parameter("array", nullptr, false, true)},
                {"destinations", parameter("array", nullptr, false, true)},
-               {"weight_mode", choice("edge_weight", {"edge_weight", "unweighted"})}},
+               {"weight_mode", choice("edge_weight", {"edge_weight", "unweighted"})},
+               {"weight_policy", choice("nonnegative", {"nonnegative", "allow_negative"})}},
               {{"distances", port("table")}}, gpu),
          many_shortest_paths},
         {card("spanning-tree-forest", "spanning_tree_forest", "Minimum or maximum spanning forest",
               "Undirected weighted forests with isolates retained. Negative lengths are allowed. "
-              "Keep minimum or maximum parallel weights according to the objective; discard loops.",
-              {{"objective", choice("minimum", {"minimum", "maximum"})},
-               {"require_connected", parameter("boolean", false)}},
+              "Keep minimum or maximum parallel weights according to the objective; discard loops. "
+              "Explicit random_uniform or random_product samples a connected spanning tree through "
+              "NetworkX; seed controls replay and no optimization is claimed.",
+              {{"objective", choice("minimum", {"minimum", "maximum", "random_uniform", "random_product"})},
+               {"require_connected", parameter("boolean", false)}, {"seed", parameter("integer", 0)}},
               {{"vertices", port("vertex_set")}, {"edges", port("edge_set")}}, gpu),
          spanning_forest},
         {card("connected-components", "connected_components", "Connected vertex groups",
@@ -1016,7 +1060,8 @@ const std::vector<Problem>& definitions() {
         {card("pagerank", "centrality_influential_node_mining", "PageRank influence scores",
               "Directed random-walk scores with uniform restart and dangling distribution. Drop "
               "loops, sum parallel weights and independently verify the fixed-point residual.",
-              {{"alpha", real(0.85, 0, 1)},
+              {{"ranking_model", choice("pagerank", {"pagerank", "birank"})},
+               {"alpha", real(0.85, 0, 1)},
                {"tolerance", real(1e-9, 0)},
                {"max_iterations", positive(1000)},
                {"weight_mode", weights}},
@@ -1028,9 +1073,10 @@ const std::vector<Problem>& definitions() {
               "semantics. Drop loops, collapse duplicate edges and ignore weights. Optional "
               "normalization divides by n-1; isolates score zero.",
               {{"normalized", parameter("boolean", true)},
+               {"normalization", choice("standard", {"standard", "bipartite"})},
                {"direction_mode",
                 choice("outgoing", {"outgoing", "incoming", "both", "undirected_projection"})}},
-              {{"scores", port("vertex_scores")}}, {}),
+              {{"scores", port("vertex_scores")}}, spectral_gpu),
          degree_centrality},
         {card("betweenness-centrality", "centrality_influential_node_mining",
               "Rank vertices that connect shortest paths",
@@ -1039,7 +1085,9 @@ const std::vector<Problem>& definitions() {
               "weighted paths; GPU profiles use unweighted paths with declared floating-point "
               "arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
               {{"normalized", parameter("boolean", true)}, {"weight_mode", weights},
-               {"sample_size", positive(nullptr, true)}, {"random_seed", parameter("integer", 42)}},
+               {"sample_size", positive(nullptr, true)}, {"random_seed", parameter("integer", 42)},
+               {"sources", parameter("array", nullptr, false, true)},
+               {"targets", parameter("array", nullptr, false, true)}},
               {{"scores", port("vertex_scores")}}, betweenness_backends),
          betweenness},
         {card("eigenvector-centrality", "centrality_influential_node_mining",
@@ -1078,11 +1126,12 @@ const std::vector<Problem>& definitions() {
               networkit_exact, false), eccentricity_diameter_radius},
         {card("local-clustering-coefficient", "local_clustering_coefficient",
               "Measure neighbor clustering and transitivity",
-              "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
-              {{"direction_mode", choice("undirected_projection", {"undirected_projection"})},
+              "Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+              {{"mode", choice("triangle", {"triangle", "square", "generalized_degree"})},
+               {"direction_mode", choice("undirected_projection", {"undirected_projection"})},
                {"weight_mode", choice("unweighted", {"unweighted"})}},
               {{"scores", port("vertex_scores")}, {"transitivity", port("scalar")},
-               {"average_clustering", port("scalar")}}, clustering_backends, false), local_clustering_coefficient},
+               {"average_clustering", port("scalar")}, {"generalized_degree", port("table")}}, clustering_backends, false), local_clustering_coefficient},
         {card("hits", "hits_hubs_authorities", "Rank hubs and authorities",
               "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
               {{"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},
@@ -1108,16 +1157,16 @@ const std::vector<Problem>& definitions() {
         {card("link-prediction", "link_prediction",
               "Score potential links from local neighborhoods",
               "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight "
-              "local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped "
+              "local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped "
               "output is explicitly incomplete.",
               {{"scoring_measure",
                 choice("jaccard",
                        {"jaccard", "common_neighbors", "adamic_adar", "resource_allocation",
-                        "preferential_attachment", "sorensen", "overlap", "cosine"})},
+                        "preferential_attachment", "sorensen", "overlap", "cosine", "community_common_neighbors", "community_resource_allocation", "within_inter_cluster"})},
                {"candidate_pairs", parameter("array", nullptr, false, true)},
                {"exclude_existing_edges", parameter("boolean", true)},
                {"top_k", positive(nullptr, true)}},
-              {{"pairs", port("table")}}, gpu),
+              {{"pairs", port("table")}}, link_backends),
          link_prediction},
         {card("maximal-independent-set", "maximal_independent_set",
               "Find a non-conflicting group that cannot be extended",
@@ -1221,8 +1270,12 @@ const std::vector<Problem>& definitions() {
         {card("maximum-clique", "maximum_clique", "Find the largest fully connected group",
               "Exact maximum clique, optionally all tied optima. Undirected simple projection; "
               "loops, duplicate edges and weights ignored. Original GPU witnesses are checked by "
-              "native coloring or exact search; ties use native materialization.",
-              {{"return_all_ties", parameter("boolean", false)}},
+              "native coloring or exact search; ties use native materialization. Explicit vertex_weight "
+              "uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties "
+              "must be false and edge weights remain ignored.",
+              {{"return_all_ties", parameter("boolean", false)},
+               {"objective", choice("cardinality", {"cardinality", "vertex_weight"})},
+               {"vertex_weights", parameter("array", nullptr, false, true)}},
               {{"groups", port("vertex_groups")}, {"vertices", port("vertex_set")}},
               original_mining_backends("maximum-clique")),
          maximum_clique},
@@ -1257,27 +1310,43 @@ const std::vector<Problem>& definitions() {
          truss},
         {card("k-core", "k_core_decomposition", "Find the well-connected core",
               "Exact core numbers and optional selected vertices. Undirected simple projection; "
-              "loops, duplicate edges and weights ignored. Isolates have core number zero.",
-              {{"requested_k", parameter("integer", nullptr, false, true)}},
+              "loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit "
+              "onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. "
+              "The Python NetworkX profile supplies these distinct modes.",
+              {{"requested_k", parameter("integer", nullptr, false, true)},
+               {"mode", choice("core", {"core", "onion", "corona"})}},
               {{"scores", port("vertex_scores")}, {"vertices", port("vertex_set")}}, core_backends),
          core_numbers},
         {card("maximum-independent-set", "maximum_independent_set",
               "Find the largest non-conflicting group",
-              "Exact maximum independent set via maximum clique of the complement. Undirected "
-              "simple projection; loops, duplicate edges and weights ignored. Complement "
-              "construction and search are bounded.",
-              {{"mode", choice("exact", {"exact"})}}, {{"vertices", port("vertex_set")}},
-              original_mining_backends("maximum-clique")),
+              "Maximum independent set with exact default or explicit heuristic mode. Undirected "
+              "simple projection; loops, duplicate edges and weights ignored. Exact complement "
+              "search is bounded; heuristic output never certifies optimality.",
+              {{"mode", choice("exact", {"exact", "heuristic"})},
+               {"time_limit_seconds", real(60.0, 0.000001)}, {"seed", parameter("integer", 0)}},
+              {{"vertices", port("vertex_set")}}, independent_backends),
          maximum_independent_set},
         {card("minimum-vertex-cover", "minimum_vertex_cover",
               "Cover every connection with as few vertices as possible",
               "Exact minimum vertex cover, or decision against k, from a maximum independent set. "
               "Undirected simple projection; loops, duplicate edges and weights ignored. Native "
-              "complement construction and search are bounded.",
-              {{"mode", choice("exact", {"exact", "decision"})},
+              "complement construction and search are bounded. Explicit approximate mode uses the "
+              "NetworkX local-ratio 2-approximation and does not certify minimality.",
+              {{"mode", choice("exact", {"exact", "decision", "approximate"})},
                {"k", parameter("integer", nullptr, false, true)}},
               {{"vertices", port("vertex_set")}}, original_mining_backends("maximum-clique")),
          minimum_vertex_cover}};
+    result.push_back({card("graph-isomorphism-canonical-labeling","graph_isomorphism_canonical_labeling",
+        "Compare graphs and compute canonical labels",
+        "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. "
+        "Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; "
+        "optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+        {{"mode",choice("tree",{"tree","rooted_tree","canonical_labeling","isomorphism"})},
+         {"other_graph",parameter("object",nullptr,false,true)},
+         {"root",parameter("vertex_id",nullptr,false,true)}, {"other_root",parameter("vertex_id",nullptr,false,true)},
+         {"label_semantics",choice("unlabeled",{"unlabeled","vertex_type"})}},
+        {{"isomorphic",port("scalar")},{"mapping",port("cross_graph_mapping")},
+         {"canonical_graph",port("graph")},{"canonical_mapping",port("cross_graph_mapping")}}, {nauty_backend},false),nauty_similarity});
     result.push_back({card("dynamic-triangle-counting", "triangle_counting_listing",
                           "Update triangle counts after an edge batch",
                           "Exact deletion-before-insertion batch on an undirected simple graph. "
@@ -1294,7 +1363,37 @@ const std::vector<Problem>& definitions() {
                           "vertex. Undirected simple projection. MBE-GPU count is checked against "
                           "bounded native enumeration; no size filtering.", {},
                           {{"count", port("scalar")}}, {}), maximal_biclique_count});
+    result.push_back({card("dominator-tree","dominator_tree","Dominator tree","Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": true, "description": "", "nullable": false}})json").as_object(),json::parse(R"json({"dominators": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("dominator-tree",g,a,b,w);}});
+    result.push_back({card("negative-cycles-min-mean-cycle","negative_cycles_min_mean_cycle","Negative-cycle detection","Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": false, "description": "", "default": null, "nullable": true}})json").as_object(),json::parse(R"json({"detected": {"type": "scalar", "availability": "runtime_checked"}, "cycle": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("negative-cycles-min-mean-cycle",g,a,b,w);}});
+    result.push_back({card("transitive-reduction-condensation","transitive_reduction_condensation","Transitive reduction and condensation","Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "reduction", "choices": ["reduction", "condensation"], "nullable": false}})json").as_object(),json::parse(R"json({"graph": {"type": "graph", "availability": "runtime_checked"}, "mapping": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("transitive-reduction-condensation",g,a,b,w);}});
+    result.push_back({card("global-min-cut","global_min_cut","Global minimum cuts","Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "edge", "choices": ["edge", "all_vertex"], "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"value": {"type": "scalar", "availability": "runtime_checked"}, "groups": {"type": "vertex_groups", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("global-min-cut",g,a,b,w);}});
+    result.push_back({card("planarity","planarity","Planarity and planar embedding","Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      json::parse(R"json({"counterexample": {"kind": "boolean", "required": false, "description": "", "default": false, "nullable": false}})json").as_object(),json::parse(R"json({"planar": {"type": "scalar", "availability": "runtime_checked"}, "embedding": {"type": "table", "availability": "runtime_checked"}, "counterexample": {"type": "edge_set", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("planarity",g,a,b,w);}});
+    auto boost_rcm=boost_backend("boost");boost_rcm["quality"]="approximate";
+    result.push_back({card("graph-reordering","graph_reordering","Reorder graph vertices",
+      "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      {{"method",choice("rcm",{"rcm"})}},{{"ordering",port("table")},{"mapping",port("table")},{"bandwidth",port("scalar")}},json::array{boost_rcm},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("graph-reordering",g,a,b,w);}});
     const auto nested_schemas = json::parse(native_parameter_schemas_json).as_object();
+    for (auto& definition : result) {
+      auto& metadata=definition.metadata;
+      const auto id=string(metadata.at("id"),"problem");
+      auto& backends=metadata.at("backends").as_array();
+      if(id=="many-source-shortest-paths") { backends.push_back(boost_backend("boost-johnson-s-all")); backends.push_back(boost_backend("boost-floyd-warshall")); }
+      if(id=="single-source-shortest-paths") backends.push_back(boost_backend("boost-bidirectional-dijkstra-point"));
+      if(id=="force-directed-layout") { auto b=boost_backend("boost");b["quality"]="approximate";backends.push_back(b); }
+      if(id=="subgraph-isomorphism" || id=="bounded-paths-cycles" || id=="bipartite-matching") backends.push_back(boost_backend("boost"));
+      if(id=="max-flow-min-cut") { backends.push_back(boost_backend("boost-dinic-edmonds-karp")); backends.push_back(boost_backend("boost-push-relabel")); }
+    }
     for (auto& definition : result) {
       auto& metadata = definition.metadata;
       const auto id = string(metadata.at("id"), "problem");
@@ -1413,8 +1512,9 @@ const std::vector<Problem>& definitions() {
         metadata.at("parameters").as_object().at("requested_k").as_object()["minimum"] = 0;
       if (id == "minimum-vertex-cover")
         metadata.at("parameters").as_object().at("k").as_object()["minimum"] = 0;
+      if (id == "maximum-independent-set") metadata["quality"] = "backend_dependent";
       if (id == "community-detection") metadata["quality"] = "parameter_dependent";
-      if (id == "seeded-local-community" || id == "force-directed-layout")
+      if (id == "seeded-local-community" || id == "force-directed-layout" || id == "graph-reordering")
         metadata["quality"] = "heuristic";
       if (id == "null-model-significance") metadata["quality"] = "statistical_estimate";
       if (id == "pagerank" || id == "personalized-pagerank" || id == "link-prediction" ||
@@ -1441,7 +1541,7 @@ const std::vector<Problem>& definitions() {
                         "unweighted outgoing directed edges, dangling mass to seeds; epsilon is a "
                         "sampling parameter, no certified convergence tolerance; random_seed<=INT32_MAX"};
       if (id == "link-prediction")
-        metadata["gpu_limitations"] = json::array{"Only scoring_measure=jaccard"};
+        metadata["gpu_limitations"] = json::array{"Each dedicated cuGraph backend requires its declared scoring_measure"};
       if (id == "single-source-shortest-paths" || id == "many-source-shortest-paths")
         metadata["gpu_limitations"] = json::array{
             "Path cost bounds must fit float64; integral costs beyond 2^53 require CPU"};

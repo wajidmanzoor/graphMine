@@ -38,6 +38,7 @@ def audit():
         ]
         current_files = {str(p.relative_to(library)) for p in library.rglob("*.py")}
         current_files.add("graphmine/_catalog.json")
+        current_files.update(str(p.relative_to(library)) for p in (library / "graphmine/upstream").rglob("*") if p.is_file())
         changed.extend(sorted(current_files - set(metadata["source_files"])))
         for contract, expected in metadata.get("contracts", {}).items():
             path = ROOT / contract
@@ -90,7 +91,7 @@ def audit():
             json.dumps(card, sort_keys=True).encode()
         ).hexdigest()
     topics = []
-    for path in sorted((ROOT / "problems").glob("[0-9][0-9]_*/problem.json")):
+    for path in sorted((ROOT / "problems").glob("[0-9]*_*/problem.json")):
         spec = json.loads(path.read_text())
         problems = [
             card for card in cards if card["topic_id"] == spec["topic_id"]

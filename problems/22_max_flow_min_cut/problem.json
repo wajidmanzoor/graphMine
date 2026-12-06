@@ -8,35 +8,129 @@
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph",
-    "requirements": {"direction": "directed", "weights": "required_nonnegative_as_capacity", "timestamps": "ignored", "vertex_attributes": "ignored", "edge_attributes": "optional"},
-    "normalization": ["Treat edge weight as capacity; reject negative capacity.", "Collapse parallel edges between the same ordered pair by summing capacity.", "Treat an undirected edge request as two opposite directed edges with equal capacity.", "Remove self-loops; they never contribute to an s-t flow or cut."]
+    "requirements": {
+      "direction": "directed",
+      "weights": "required_nonnegative_as_capacity",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "optional"
+    },
+    "normalization": [
+      "Treat edge weight as capacity; reject negative capacity.",
+      "Collapse parallel edges between the same ordered pair by summing capacity.",
+      "Treat an undirected edge request as two opposite directed edges with equal capacity.",
+      "Remove self-loops; they never contribute to an s-t flow or cut."
+    ]
   },
   "problem_inputs": [
-    {"name": "source", "type": "vertex_id", "required": true, "description": "Flow source vertex."},
-    {"name": "sink", "type": "vertex_id", "required": true, "constraints": "sink != source", "description": "Flow sink vertex."},
-    {"name": "capacity_mode", "type": "enum", "required": false, "default": "edge_weight", "allowed_values": ["edge_weight", "unit_capacity"], "description": "Use declared edge weights or treat every edge as unit capacity."},
-    {"name": "vertex_capacities", "type": "map<vertex_id,number>_or_null", "required": false, "default": null, "description": "Optional nonnegative per-vertex throughput limits; unspecified vertices are unbounded. Explicit source/sink limits are respected. Native JSON encodes the typed-ID map as an array of {vertex, capacity} records, preserving the distinction between numeric and string IDs."},
-    {"name": "return_cut_side", "type": "boolean", "required": false, "default": true, "description": "Whether to return the source-side vertex partition induced by the minimum cut."},
-    {"name": "solution_quality", "type": "enum", "required": false, "default": "exact", "allowed_values": ["exact", "approximate"], "description": "Whether an approximate max-flow value with a disclosed bound is permitted."}
+    {
+      "name": "source",
+      "type": "vertex_id",
+      "required": true,
+      "description": "Flow source vertex."
+    },
+    {
+      "name": "sink",
+      "type": "vertex_id",
+      "required": true,
+      "constraints": "sink != source",
+      "description": "Flow sink vertex."
+    },
+    {
+      "name": "capacity_mode",
+      "type": "enum",
+      "required": false,
+      "default": "edge_weight",
+      "allowed_values": [
+        "edge_weight",
+        "unit_capacity"
+      ],
+      "description": "Use declared edge weights or treat every edge as unit capacity."
+    },
+    {
+      "name": "vertex_capacities",
+      "type": "map<vertex_id,number>_or_null",
+      "required": false,
+      "default": null,
+      "description": "Optional nonnegative per-vertex throughput limits; unspecified vertices are unbounded. Explicit source/sink limits are respected. Native JSON encodes the typed-ID map as an array of {vertex, capacity} records, preserving the distinction between numeric and string IDs."
+    },
+    {
+      "name": "return_cut_side",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Whether to return the source-side vertex partition induced by the minimum cut."
+    },
+    {
+      "name": "solution_quality",
+      "type": "enum",
+      "required": false,
+      "default": "exact",
+      "allowed_values": [
+        "exact",
+        "approximate"
+      ],
+      "description": "Whether an approximate max-flow value with a disclosed bound is permitted."
+    }
   ],
   "required_outputs": [
-    {"name": "max_flow_value", "type": "number", "description": "Value of the maximum feasible source-to-sink flow."},
-    {"name": "min_cut_value", "type": "number", "description": "Combined capacity of cut edges and cut vertices; equals max_flow_value. Without vertex capacities this is the edge-only cut capacity."},
-    {"name": "min_cut_edges", "type": "array<edge_id>", "description": "Original edges crossing the residual split-network cut. Together with min_cut_vertices they separate source from sink; in edge-only mode these edges alone form the cut."},
-    {"name": "optimal", "type": "boolean", "description": "Whether global optimality was proven."}
+    {
+      "name": "max_flow_value",
+      "type": "number",
+      "description": "Value of the maximum feasible source-to-sink flow."
+    },
+    {
+      "name": "min_cut_value",
+      "type": "number",
+      "description": "Combined capacity of cut edges and cut vertices; equals max_flow_value. Without vertex capacities this is the edge-only cut capacity."
+    },
+    {
+      "name": "min_cut_edges",
+      "type": "array<edge_id>",
+      "description": "Original edges crossing the residual split-network cut. Together with min_cut_vertices they separate source from sink; in edge-only mode these edges alone form the cut."
+    },
+    {
+      "name": "optimal",
+      "type": "boolean",
+      "description": "Whether global optimality was proven."
+    }
   ],
   "optional_outputs": [
-    {"name": "flow_assignment", "type": "map<edge_id,number>", "description": "Feasible capacity-bounded flow on each original edge, with parallel flow restored. Undirected inputs have two oriented assignment records per non-loop edge; source and target disambiguate the shared original edge ID."},
-    {"name": "source_side_vertices", "type": "array<vertex_id>", "description": "Original vertices whose input copy is residual-reachable from source. With vertex capacities, this includes cut vertices; split_source_side records both input/output reachability."},
-    {"name": "approximation_bound", "type": "number", "description": "Certified relative or additive gap for an approximate result."},
-    {"name": "min_cut_vertices", "type": "array<vertex_id>", "description": "Capacity-limited vertices whose input copy is residual-reachable but output copy is not. Required with vertex capacities; empty in edge-only mode. May contain an explicitly limited source or sink."},
-    {"name": "split_source_side", "type": "array<object>", "description": "When return_cut_side=true, vertex ID with input_reachable and output_reachable in the residual vertex-split network."}
+    {
+      "name": "flow_assignment",
+      "type": "map<edge_id,number>",
+      "description": "Feasible capacity-bounded flow on each original edge, with parallel flow restored. Undirected inputs have two oriented assignment records per non-loop edge; source and target disambiguate the shared original edge ID."
+    },
+    {
+      "name": "source_side_vertices",
+      "type": "array<vertex_id>",
+      "description": "Original vertices whose input copy is residual-reachable from source. With vertex capacities, this includes cut vertices; split_source_side records both input/output reachability."
+    },
+    {
+      "name": "approximation_bound",
+      "type": "number",
+      "description": "Certified relative or additive gap for an approximate result."
+    },
+    {
+      "name": "min_cut_vertices",
+      "type": "array<vertex_id>",
+      "description": "Capacity-limited vertices whose input copy is residual-reachable but output copy is not. Required with vertex capacities; empty in edge-only mode. May contain an explicitly limited source or sink."
+    },
+    {
+      "name": "split_source_side",
+      "type": "array<object>",
+      "description": "When return_cut_side=true, vertex ID with input_reachable and output_reachable in the residual vertex-split network."
+    }
   ],
   "solution_semantics": {
     "objective": "Maximize source-to-sink flow under edge capacities and optional vertex throughput limits. Vertex splitting defines the mixed cut; unspecified vertex capacities cannot constrain flow.",
     "exactness": "Exact mode requires optimal=true and max_flow_value == min_cut_value within tolerance.",
     "duplicate_policy": "Multiple minimum cuts may exist; return one unless alternates are explicitly requested.",
-    "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment."
+    "ordering": "Not applicable; outputs are a value, an edge set, and optionally a flow assignment.",
+    "executable_profiles": {
+      "max-flow-min-cut/boost-dinic-edmonds-karp": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+      "max-flow-min-cut/boost-push-relabel": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+    }
   },
   "validation_rules": [
     "flow_assignment satisfies every original directed capacity, with opposite oriented assignments for undirected edges, and conservation at every non-terminal vertex.",

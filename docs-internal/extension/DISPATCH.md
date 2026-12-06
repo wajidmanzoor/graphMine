@@ -96,3 +96,7 @@ It writes `catalog/algo.json`, shared JSON parameter schemas, family modules and
 the Python wheel's derived full-card snapshot. `--check` compares all outputs;
 native source changes require a fresh binary. CMake's prebuild `--native-json`
 mode needs neither a binary nor installed optional Python packages.
+
+## NetworkX extension profiles
+
+New Python-only profiles require an explicit backend until measured automatic size bounds are accepted. This batch does not enable automatic execution for large or exponential NetworkX routines. Every explicit NetworkX execution verifies the pinned source lock and reports the requested backend identity; unsupported modes fail instead of selecting another implementation.

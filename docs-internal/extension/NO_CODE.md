@@ -52,3 +52,9 @@ These rows have a code repository, but no accepted implementation of the request
 - CSV 73: Upstream deliberately disables SCC dispatch due to known issues; existing weak connectivity remains available. Source: https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/algorithms/components/strongly_connected.py
 - CSV 256: Only Jaccard is implemented by this pinned nx-cugraph module and is already exposed; Adamic-Adar/resource-allocation and the additional requested measures have no entrypoint. Source: https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/algorithms/link_prediction.py
 - CSV 355: General induced subgraph is explicitly unimplemented in the upstream graph class; the existing ego profile remains available. Source: https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/classes/graph.py
+
+CSV 9 source screening: no elementary/simple-cycle enumeration declaration or
+implementation was found in the public cuGraph `cpp/include` and `cpp/src`
+trees at verified commit `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`.
+This is a pinned-version limitation, not a claim that no other revision has
+code. The candidate is deferred; no algorithm was reconstructed.
