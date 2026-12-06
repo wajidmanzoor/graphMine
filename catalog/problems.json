@@ -485,7 +485,7 @@
     },
     "weighted-matching": {
       "title": "Find the highest-value non-conflicting pairs",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "topic": "general_graph_weighted_matching"
     },
     "maximal-independent-set": {

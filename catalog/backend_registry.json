@@ -6824,6 +6824,49 @@
           "extension_csv_ids": [
             333
           ]
+        },
+        {
+          "id": "dgl",
+          "display_name": "Original DGL CPU weighted neighbor matching",
+          "topic": "general_graph_weighted_matching",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/C++",
+          "device": "cpu",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "unchanged_upstream_matching",
+            "verified_native_build_receipt"
+          ],
+          "limits": {
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ],
+                "requires_explicit_value": true
+              }
+            },
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "guarantee": "feasible maximal matching; no certified approximation ratio",
+            "source_scope": "original CPU WeightedNeighborMatching; cited 2012 CUDA implementation remains pending"
+          },
+          "validation_reports": [
+            "validation/extension/dgl-matching/focused.xml",
+            "validation/extension/dgl-matching/installed.xml"
+          ],
+          "completion_gate": "fixture_passed; installed_and_aggregate_checks_pending; original_CUDA_scope_pending",
+          "extension_csv_ids": [
+            329
+          ]
         }
       ]
     },

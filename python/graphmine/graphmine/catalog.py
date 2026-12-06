@@ -254,6 +254,9 @@ def python_catalog(contracts=None):
         if provider == "dgl":
             limits.update(dependency_extra="dgl", runtime_install="tools/build_dgl_dependencies.py (the extra installs prerequisites only)", source_pin_status="Pinned Python source, original example models and source-build receipt verified", max_vertices=10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["dgl_gcn", "dgl_graphsage", "dgl_gat"], layers=2, fixed_dropout="original GCN/GraphSAGE0.5; GAT0.6", sage_aggregation="gcn", gat_heads=[8,1])
+            if identifier == "weighted-matching":
+                limits["parameters"]["solution_quality"] = {"choices": ["approximate"], "requires_explicit_value": True}
+                limits.update(guarantee="feasible maximal matching; no maximum-weight or approximation-ratio certificate", source_scope="original CPU WeightedNeighborMatching; cited 2012 CUDA implementation is not covered", weights="explicit nonnegative binary64; maximum parallel edge retained", randomness="original DGL CPU RNG; no seed parameter")
         if provider == "torch-geometric":
             limits.update(dependency_extra="pyg", source_pin_status="656 unchanged upstream Python files and PyTorch revision verified", max_vertices=4000 if identifier == "negative-edge-sampling" else 10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["sgconv"] if bid == "pyg-sgconv" else ["gcn", "graphsage", "gat"], max_features=256, max_layers=16, max_hidden_channels=256, max_epochs=10000)

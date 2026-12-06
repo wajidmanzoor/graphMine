@@ -13489,7 +13489,7 @@
       "topic_id": "general_graph_weighted_matching",
       "family": "selection",
       "title": "Find the highest-value non-conflicting pairs",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "input_kind": "graph",
       "parameters": {
         "solution_quality": {
@@ -13523,6 +13523,39 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "dgl",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ],
+                "requires_explicit_value": true
+              }
+            },
+            "dependency_extra": "dgl",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+            "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "guarantee": "feasible maximal matching; no maximum-weight or approximation-ratio certificate",
+            "source_scope": "original CPU WeightedNeighborMatching; cited 2012 CUDA implementation is not covered",
+            "weights": "explicit nonnegative binary64; maximum parallel edge retained",
+            "randomness": "original DGL CPU RNG; no seed parameter",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -18802,10 +18835,10 @@
       ]
     }
   ],
-  "native_implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+  "native_implementation_sha256": "4635679761fd4689862aafd1c3db97c053b888622b898f6458f406046f06aabc",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
+    "catalog/problems.json": "dfd16822511c9330dcc1c6081bfeaec70db7d5a77b41ec784249e9a0dcc6a2dc",
     "catalog/topics.json": "b509e5c992822f7a2fcfc58d4ad1c86a4dcd734022659374f2c4cd54fcc9398f",
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
@@ -18945,7 +18978,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "bb2fc2f8ce69835a90d0779ebb5dffac3974efbd81efb687659f3d433a997868",
+    "library/runtime/registry.cpp": "b24e26123e9298b8df019430c56808a480b51a3d92ee07730901c5e16aec410b",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",

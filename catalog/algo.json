@@ -7247,7 +7247,7 @@
   "weighted-matching": {
     "cpp": {
       "title": "Find the highest-value non-conflicting pairs — cpp",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -7262,9 +7262,44 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "dgl": {
+      "title": "Find the highest-value non-conflicting pairs — dgl",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "backend_id": "dgl",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "dgl",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dmlc/dgl",
+      "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "solution_quality": {
+            "choices": [
+              "approximate"
+            ],
+            "requires_explicit_value": true
+          }
+        },
+        "dependency_extra": "dgl",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+        "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "guarantee": "feasible maximal matching; no maximum-weight or approximation-ratio certificate",
+        "source_scope": "original CPU WeightedNeighborMatching; cited 2012 CUDA implementation is not covered",
+        "weights": "explicit nonnegative binary64; maximum parallel edge retained",
+        "randomness": "original DGL CPU RNG; no seed parameter",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
     "networkx": {
       "title": "Find the highest-value non-conflicting pairs — networkx",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
