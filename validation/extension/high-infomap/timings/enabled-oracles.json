@@ -1,0 +1,13 @@
+{
+  "check": "enabled-oracles",
+  "started_utc": "2026-12-06T01:42:51.449501+00:00",
+  "wall_seconds": 15.971,
+  "exit_code": 0,
+  "command": [
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-infomap'),\"cpu\",0,Path(\"validation/extension/high-infomap/enabled-oracles\"))"
+  ],
+  "log": "/tmp/graphmine-infomap-enabled-oracles.log",
+  "reused": false
+}

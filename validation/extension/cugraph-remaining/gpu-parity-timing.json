@@ -1,0 +1,18 @@
+{
+  "check": "gpu-parity",
+  "started_utc": "2026-12-06T01:49:24.318899+00:00",
+  "wall_seconds": 1.22,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_tier_parity.py",
+    "-k",
+    "cugraph",
+    "--junitxml=validation/extension/cugraph-remaining/gpu-parity.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-gpu-parity.log",
+  "reused": false
+}

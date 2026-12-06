@@ -1,0 +1,17 @@
+{
+  "check": "python-focused",
+  "started_utc": "2026-12-06T01:36:05.446220+00:00",
+  "wall_seconds": 0.889,
+  "exit_code": 0,
+  "command": [
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_native_evidence.py",
+    "python/graphmine/tests/test_tier_parity.py",
+    "--junitxml=validation/extension/high-kahypar/python-focused.xml"
+  ],
+  "log": "/tmp/graphmine-kahypar-python-focused.log",
+  "reused": false
+}

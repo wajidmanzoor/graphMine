@@ -1,0 +1,268 @@
+{
+  "scope": {
+    "new_profiles": [
+      159,
+      205,
+      209,
+      218,
+      225
+    ],
+    "existing_profiles_freshly_verified": [
+      17,
+      50,
+      120,
+      193,
+      234,
+      238,
+      281
+    ],
+    "deferred": {
+      "73": "Upstream deliberately disables SCC dispatch due to known issues; existing weak connectivity remains available.",
+      "256": "Only Jaccard is implemented by this pinned nx-cugraph module and is already exposed; Adamic-Adar/resource-allocation and the additional requested measures have no entrypoint.",
+      "355": "General induced subgraph is explicitly unimplemented in the upstream graph class; the existing ego profile remains available."
+    }
+  },
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "https://github.com/rapidsai/nx-cugraph",
+    "commit": "1785947964424a0de187362af1a2c9b51a170c90",
+    "planned_commit": "70a9326a87aa3c8e11febcc5832601188fdb8716",
+    "pin_decision": "Official nx-cugraph-cu12 26.10.0 installed source matches71 upstream Python files byte-for-byte. Pinned to executed package; latest planned source was separately checked for deferred APIs.",
+    "distribution": "nx-cugraph-cu12==26.10.0",
+    "native_dependency_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+    "native_dependency": "pylibcugraph-cu12==26.10.0",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE",
+    "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+    "source_files": {
+      "nx_cugraph/__init__.py": "f9dcc63065e484318c6c660f02716250474cf2c5f856f26c17f997751220e567",
+      "nx_cugraph/_typing.py": "af1930e7d294a4787774a1a3df3c73da83433f67cb62e1a3dc5393e79359742e",
+      "nx_cugraph/algorithms/__init__.py": "fe2952084ad118f7b6985c85b2dff124b61bc6ce2d8238a035fd26593f52870e",
+      "nx_cugraph/algorithms/bipartite/__init__.py": "ba3be33f227099f8bd8bf3857172878fbb41f8aae5b808b6324003f9aab3cca8",
+      "nx_cugraph/algorithms/bipartite/centrality.py": "548b27cc5d64a391a4a8079ed36a09c656d5b10dd121dcad59e72349cb7349bf",
+      "nx_cugraph/algorithms/bipartite/generators.py": "2fde0346a68c5bb1bb80691c525bac1c520dac09c55dde224acd95217c30417f",
+      "nx_cugraph/algorithms/bipartite/matrix.py": "24ba95f72611ce195bd040a947c445cfa1e460b278da86b66a5e5ef1d80c889b",
+      "nx_cugraph/algorithms/centrality/__init__.py": "a91dcd2606d53689c026202a591f22ade6e27c2c9ec5ff9ef918176d43359c5d",
+      "nx_cugraph/algorithms/centrality/betweenness.py": "c81fad27a22f8a5a7fecd4acde8660267edeae587f21f2db734cb07456f45d78",
+      "nx_cugraph/algorithms/centrality/degree_alg.py": "3dc2e6e97ba210ba2e7932ef795ba2e43bb8b41b99e74511be51c0b1656b69ea",
+      "nx_cugraph/algorithms/centrality/eigenvector.py": "2354df199b304c823fa88b2439dcbc7b618cc2e115c644a7e944060fa351669e",
+      "nx_cugraph/algorithms/centrality/katz.py": "b01c4e8b7501731cee7730d00f942dc52c86d35e23888f808c0e0fa3f8f212e9",
+      "nx_cugraph/algorithms/cluster.py": "4f26dd68663ad699f280407f912e997655d69405afc5464765105669a45103b6",
+      "nx_cugraph/algorithms/community/__init__.py": "04d1d2383bdfc5f0305ccc633e16d3d941d32b89b353f2605cc90ab0c3870ec3",
+      "nx_cugraph/algorithms/community/leiden.py": "681496d520c02608749d6e4d88ea61c77f6f78228a1fe72906f7e7929f14775c",
+      "nx_cugraph/algorithms/community/louvain.py": "ab7a5e3bef07c6a29ae1af3d500ead6452181fcf6de462399799d4936637539a",
+      "nx_cugraph/algorithms/components/__init__.py": "58287250f663f4a5dbff25c60d94d78e457bbc0d681c5d458b40e9207703be41",
+      "nx_cugraph/algorithms/components/connected.py": "e9ef15677c26cdd1b69f41ed8434f72d469c8a54fb1503d40ec664c0053b67aa",
+      "nx_cugraph/algorithms/components/strongly_connected.py": "a2264ef49e57308f6ba5f5a3876888fc8efb2ce84be5539ff5094416e65e1822",
+      "nx_cugraph/algorithms/components/weakly_connected.py": "d8b4ad7f0f7e9595fd6f8f41fbe092cee15b7410bf9743700c117c809772af1c",
+      "nx_cugraph/algorithms/core.py": "9f9dcbc9ec0aa94ad153b0484c9747446af9fcf7784b028be251ada606733c10",
+      "nx_cugraph/algorithms/dag.py": "34eb31f297680c55d7d5b1d5b8e68a061bef5b190e7243fb72408abdde2147c5",
+      "nx_cugraph/algorithms/isolate.py": "543c2be907305f2391bb57f8978178dc51ab6f3efde0b2256b614eb2daedc47b",
+      "nx_cugraph/algorithms/link_analysis/__init__.py": "4796381cc10bfe81b6eea885bd86e9694297e81e5c3010d68c3539d14125ec94",
+      "nx_cugraph/algorithms/link_analysis/hits_alg.py": "fbea5f9a431ed771e3f9d5746aa851a0a6f5469bbe6e7cbcd2015fdaac7dda67",
+      "nx_cugraph/algorithms/link_analysis/pagerank_alg.py": "35ef7c2c025de18cf6dea2fe7bda08dcfdb457f941dd2cc9552e84895d68864a",
+      "nx_cugraph/algorithms/link_prediction.py": "a69bcd58de0de46640c19d02c09c7b68a6a7a0fd82daf174f246e028ee5a2dc0",
+      "nx_cugraph/algorithms/lowest_common_ancestors.py": "a957888caf117080c7a8a6dec15f0fe47989f10fe3c86ffdc40567da2f12fadc",
+      "nx_cugraph/algorithms/operators/__init__.py": "ab700d3f1e6fb715da6e5814624937dfabcacf14da9956631ae971818cfb4d8f",
+      "nx_cugraph/algorithms/operators/unary.py": "dccc25b71bc4d404cd6488f3ef143f60560d627a5fb0deade5fb5a769cec81cd",
+      "nx_cugraph/algorithms/reciprocity.py": "227533f14eff5e01bf1788fc9b197851eb39ae39aa7e428f0d4d5a2b793a0710",
+      "nx_cugraph/algorithms/shortest_paths/__init__.py": "eb8cb8466c5ad2996f1a29e5528d4d9b76e42a8e6c0ed558f9c7879ea4524976",
+      "nx_cugraph/algorithms/shortest_paths/generic.py": "8029c90b183361d67f5733ed445b152c6da4c8b33a2c12511505d2465a38a795",
+      "nx_cugraph/algorithms/shortest_paths/unweighted.py": "efb65b9d96c74a004b45d79094d6c89a634db9a54067ffcfe57deb8aff81260b",
+      "nx_cugraph/algorithms/shortest_paths/weighted.py": "fac3581c4c1fd5fbfc29182fbdab80dfb0179e45c18e543a380cc06d0343dc21",
+      "nx_cugraph/algorithms/tournament.py": "3e81399cbbe8380ee1b5c1a1521be9fb9d0fdd8e8888742fb898542bac8b0227",
+      "nx_cugraph/algorithms/traversal/__init__.py": "7949c873c2717c407dd83f21153c753c2acf50a66d8e29fa766aebb3cbf85b7b",
+      "nx_cugraph/algorithms/traversal/breadth_first_search.py": "4e1fdb40e0465b35ccf4f97778a56148c900578f7baaff46115f0050a653a9a5",
+      "nx_cugraph/algorithms/tree/__init__.py": "2606755f2d9ee1e1838cac6b4e1b491ac8c9571d8e0d03f33903e06ad9813c2e",
+      "nx_cugraph/algorithms/tree/recognition.py": "c1ae78278c47dc4eb86cf5882dcf1175a922debde74fbb315097cc2fcd1545f5",
+      "nx_cugraph/classes/__init__.py": "55f412bc8381461df8a2741bec8303cea7ac8c391157896cc4fb1fe520f859e0",
+      "nx_cugraph/classes/digraph.py": "5053addb35148efe4077626ff54a2aefc22f9847582c97835f2cc1c21e40f830",
+      "nx_cugraph/classes/function.py": "73e9c29e43d99c9c75c0a3809d233dce788766fe0710278e2ceb1e0b39472e68",
+      "nx_cugraph/classes/graph.py": "7254ebf4e44e259601490fccd8ee47a963397191e652d7923ee606c434e80ee3",
+      "nx_cugraph/classes/multidigraph.py": "1b3b5e7eded78e3975ee0edf109c6427b92110f48260a239e467381213cf620b",
+      "nx_cugraph/classes/multigraph.py": "c3818ab8d2ee1117743a9f7bbfacc5d59ceb73d03d95f2dff4e1ae4edaab115c",
+      "nx_cugraph/convert.py": "39d378f7366f28bccf4adacc27dea094f0d4dc66f46507f4f4e41328e40ccf08",
+      "nx_cugraph/convert_matrix.py": "0c28f97ecbaf20359c734308a46f6a90a0f5fa63cabb3e34ec101689979c1fe4",
+      "nx_cugraph/drawing/__init__.py": "da3b4b29c1da8be4fee1ec99de8e6002c5cee76feb0551a192d714f04bea1869",
+      "nx_cugraph/drawing/layout.py": "02b45e5ee3fefb2d154965b257f6384a53afa1c5167f66dc6f2cd0c93ae5c535",
+      "nx_cugraph/generators/__init__.py": "bd2c0f59d65f8f09af7c17f366cf91b1e77b4e191628e0680f36a9145e6a6df2",
+      "nx_cugraph/generators/_utils.py": "514f19ff5e2bffca3678ff40d9b9bcd541363380b0548ccf569110f68068a9be",
+      "nx_cugraph/generators/classic.py": "220624b4487cbad5ae2872316208857396d9a9da20509ec2be834055a292f54c",
+      "nx_cugraph/generators/community.py": "cb547b3ce0060df42aa5a5c97ba9458a9c35677c6b7ffec58e14bcb361f5ff31",
+      "nx_cugraph/generators/ego.py": "8cfd7bbcb853cf88b58786a94e920b52a0555bc11f7b27aaa0cf209711c8bafa",
+      "nx_cugraph/generators/small.py": "49453c3d2d3f7b85457be6b955c096b516ead9cf1836b19c673650dc9dc92095",
+      "nx_cugraph/generators/social.py": "88a8612baccfe3f2725d39d2add7e61af7df94ffe706b5cd969b39e2d1c7a800",
+      "nx_cugraph/interface.py": "ca7705d16bcff70b6f3ffcc6c87e10a222299926d0f538f16984dcfecee711cb",
+      "nx_cugraph/linalg/__init__.py": "b92a0dc845916be46836549b947b083244e6d82ace6dadd865913960d92e52dc",
+      "nx_cugraph/linalg/graphmatrix.py": "60e4788fe4be7c0da3bff6eda9d72aeb2fce1cd181d37d38e67d1f55f5a2998d",
+      "nx_cugraph/relabel.py": "da6f6445dc122be1cdf4dbbd2291c98d89267cb9fa314ad0c96e3aa8aea31b2a",
+      "nx_cugraph/scripts/__init__.py": "a70b138a24ebfc25fddd66598704924c9248ce1061ca137790edd3f14c9dee9b",
+      "nx_cugraph/scripts/__main__.py": "6fd06f3fcb5809ba2888e7eadbcc72fb948046836cac9a401280f839bac5908b",
+      "nx_cugraph/scripts/print_table.py": "c08af6eb7618b8a155a07974fd5fe2f6932d7d288d7662eb098bf16ddba66e50",
+      "nx_cugraph/scripts/print_tree.py": "b8b9f2027201432a09f71f4ac683adb0e4e07e68fda2bc263a72e7fa849c6d00",
+      "nx_cugraph/utils/__init__.py": "0639a146cdbc3c1d13d8f6025210e5f68dab5b45e3e7de1f9840e9f70b7af458",
+      "nx_cugraph/utils/decorators.py": "a93fdb7396cd79e062106c50f94e81e4b8d6e209778cee38a88621060922325b",
+      "nx_cugraph/utils/misc.py": "5d1abda408df694c622efb0e487dee9bd3f2e948b4d684a1275954ae7de62800",
+      "_nx_cugraph/__init__.py": "ed6d856cbe1c15adf513319c620024f20b98d33bceedd24c15f5140480fcd69a",
+      "_nx_cugraph/_version.py": "c3d0a0263ac16aee058f3b7481de3c6e677120a8981cca8ba60ee2d90c136903",
+      "_nx_cugraph/core.py": "46192e67df04b885122cdb7b3234f5ec5565435633dcfb39c737d5ae7a6ae4a2"
+    },
+    "patches": []
+  },
+  "checks": {
+    "gpu": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "installed_wheel_gpu": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "catalog": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "family_catalog_site_contracts": "passed",
+    "missing_extra_and_cpu_device_policy": "5 profiles each checked under /usr/bin/python3 with no optional nx-cugraph dependencies"
+  },
+  "installed": {
+    "module_path": "/tmp/graphmine-nxcg-installed/graphmine/__init__.py",
+    "wheel_sha256": "d4ac4b38c6a718734f64402e2ee9cbca426e4084c07ae4891f066d0911e8573e",
+    "tests_source_sha256": "a7ce0ba385501cac1935b70f11667db3b7cc17520e4bb5044aee370a0afc3df4",
+    "packaged_source_lock": true,
+    "packaged_license": true
+  },
+  "gpu": {
+    "device_index": 0,
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "uuid": [
+      23,
+      122,
+      65,
+      80,
+      230,
+      255,
+      98,
+      217,
+      129,
+      15,
+      22,
+      111,
+      230,
+      164,
+      87,
+      91
+    ],
+    "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+    "source_files_verified": 71,
+    "cuda_visible_devices": "0"
+  },
+  "timings": [
+    {
+      "name": "focused",
+      "exit_code": 0,
+      "wall_seconds": 3.407,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/python/graphmine/tests/test_nx_cugraph_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/validation/extension/nx-cugraph/focused.xml"
+      ],
+      "cwd": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph",
+      "pythonpath": "/tmp/graphmine-ext4-networkx-deps:/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/python/graphmine",
+      "reused": false
+    },
+    {
+      "name": "installed",
+      "exit_code": 0,
+      "wall_seconds": 3.28,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/tmp/graphmine-nxcg-installed-tests/test_installed.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-nx-cugraph/validation/extension/nx-cugraph/installed.xml"
+      ],
+      "cwd": "/tmp/graphmine-nxcg-installed-tests",
+      "pythonpath": "/tmp/graphmine-nxcg-installed:/tmp/graphmine-ext4-networkx-deps",
+      "reused": false
+    }
+  ],
+  "reused": {
+    "native_parity_library": "/tmp/graphmine-cugraph-parity-snapshot.so",
+    "native_parity_sha256": "b2d747e5475d028e08dfa0d1ec03492316c40d5acc91b8cd702d9e69a575507d",
+    "native_source": "Frozen public libcugraph C API build from d5f12657; upstream pin 8ff922fabf4521cf540a7ac3cfae857f7edc6f10. Compared scores only; no new native admission claim.",
+    "dependencies": "Existing official RAPIDS 26.10 installation, with all 71 upstream Python files compared byte-for-byte to commit 1785947964424a0de187362af1a2c9b51a170c90."
+  },
+  "limits": [
+    "Katz supports uniform baseline only: upstream vector beta is ignored. Conservative alpha times maximum incoming strength < 1.",
+    "Weighted eigenvector/Katz explicitly convert canonical summed strengths to float64 before upstream algorithm calls; no float32 input truncation.",
+    "HITS ignores input weights, collapses parallels, drops loops, and invokes upstream using explicit float64 unit weights.",
+    "Louvain is heuristic modularity, seed 0 only because upstream ignores seed; no optimality or repeatability guarantee.",
+    "Edge betweenness uses exact unweighted Brandes without sampling.",
+    "Source-pinned optional extra; CPU core import remains independent of GPU packages.",
+    "New edge-betweenness metadata uses the NetworkX batch shared problem contract."
+  ],
+  "upstream_counterexample": {
+    "case": "undirected triangle strengths (0,1)=3,(1,2)=2,(2,0)=2; alpha=.02; vector beta={0:1.1,1:1.1,2:1.08}",
+    "pinned_upstream_vector_result": [
+      0.581050924877102,
+      0.581050924877102,
+      0.5698768686294688
+    ],
+    "pinned_upstream_scalar_result": [
+      0.581050924877102,
+      0.581050924877102,
+      0.5698768686294688
+    ],
+    "independent_networkx_vector_result": [
+      0.5840821326683684,
+      0.5840821326683684,
+      0.5636453890480618
+    ],
+    "decision": "Reject neighbor_offset in nx-cugraph; leave existing native and Python contracts unchanged."
+  },
+  "deferral_sources": {
+    "73": {
+      "path": "nx_cugraph/algorithms/components/strongly_connected.py",
+      "sha256": "a2264ef49e57308f6ba5f5a3876888fc8efb2ce84be5539ff5094416e65e1822",
+      "url": "https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/algorithms/components/strongly_connected.py"
+    },
+    "256": {
+      "path": "nx_cugraph/algorithms/link_prediction.py",
+      "sha256": "a69bcd58de0de46640c19d02c09c7b68a6a7a0fd82daf174f246e028ee5a2dc0",
+      "url": "https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/algorithms/link_prediction.py"
+    },
+    "355": {
+      "path": "nx_cugraph/classes/graph.py",
+      "sha256": "7254ebf4e44e259601490fccd8ee47a963397191e652d7923ee606c434e80ee3",
+      "url": "https://github.com/rapidsai/nx-cugraph/blob/1785947964424a0de187362af1a2c9b51a170c90/nx_cugraph/classes/graph.py"
+    }
+  },
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "final_combined_native_build_and_audits": "pending",
+    "performance_and_model_training": "Phase 6 pending"
+  },
+  "evidence_artifacts": {
+    "validation/extension/nx-cugraph/catalog.xml": "c3fa7dcbfec13102abc5035cf2240ad234bc330c5844802ceb5cc408f92bf14a",
+    "validation/extension/nx-cugraph/catalog.xml.metadata.json": "0807d1986b269f337ffcdb1dd225390d3b790136d460a9a5d0dcf7b3dc0f7fd0",
+    "validation/extension/nx-cugraph/focused.xml": "d3d868804d2a465ad5ee31eeee2cc1bc71e84898fe98a217c4b8654077da884c",
+    "validation/extension/nx-cugraph/focused.xml.metadata.json": "0c17fea9db6888e4e5f4d142ed2f2b612963306bd0f9881ce9574443ec7b280a",
+    "validation/extension/nx-cugraph/gpu.json": "1e281a0190eae62cab6099bc041383809c592a54a4f38d0d8e930b07db1de186",
+    "validation/extension/nx-cugraph/installed-gpu.json": "1e281a0190eae62cab6099bc041383809c592a54a4f38d0d8e930b07db1de186",
+    "validation/extension/nx-cugraph/installed-summary.json": "4f1c567ff3aa5de5fb4a1d146498826d99f07f9d29f2680e0ce50e554099ce5a",
+    "validation/extension/nx-cugraph/installed.xml": "cbff3ce3bcabfa3b0fdd4590438773e034acf2519ba1b39dc049eb8e802c435b",
+    "validation/extension/nx-cugraph/timings.json": "814d1df6b2a69381eb76dc2349c8c68c544d007ca03a56637630170e5ccdbeb6"
+  }
+}

@@ -160,7 +160,14 @@ def build_record(build, source_root, directory, junit):
         ].items():
             problem, backend = key.rsplit(":", 1)
             assert count > 0
-            if backend.startswith(("networkit", "lagraph", "metis")) or backend in {"cuplex", "fastqc"}:
+            declared = next((item for card in catalog["problems"] if card["id"] == problem
+                             for item in card["backends"] if item["id"] == backend), None)
+            assert declared is not None, (problem, backend)
+            # A mixed-device suite can exercise CPU fallbacks. Its GPU-bound
+            # report cannot establish the CUDA-hidden CPU profile evidence.
+            if declared["device"] != report["device"]:
+                continue
+            if backend.startswith(("networkit", "lagraph", "metis", "faiss", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar")) or backend in {"cuplex", "fastqc"}:
                 assert json.loads(metadata.read_text()).get("native_workers") == worker_inventory, (
                     "Report does not bind the currently selected native workers"
                 )

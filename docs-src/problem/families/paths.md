@@ -83,6 +83,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Breadth-first traversal — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - bfs_layers / shortest_path_length — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Pinned nx-cugraph breadth-first-search](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## Weighted Single-Source Shortest Paths {#single_source_shortest_paths}
 
@@ -138,6 +139,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [A* / bidirectional Dijkstra (point-to-point) — NetworkX](https://doi.org/10.1109/TSSC.1968.300136). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - single_source_dijkstra — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [A* with zero admissible heuristic — Boost Graph](https://doi.org/10.1109/TSSC.1968.300136). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [Pinned nx-cugraph single-source-shortest-paths](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
 

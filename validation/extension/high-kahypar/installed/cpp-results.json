@@ -1,0 +1,146 @@
+[
+  {
+    "parameters": {
+      "num_parts": 2,
+      "solution_quality": "approximate",
+      "objective": "cut_net",
+      "imbalance_tolerance": 0.34
+    },
+    "result": {
+      "partition": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 1
+        }
+      ],
+      "part_weights": [
+        1,
+        2
+      ],
+      "part_weights_exact": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      ],
+      "feasible": true,
+      "optimal": false,
+      "infeasibility_certified": false,
+      "objective_value": 1,
+      "objective_value_exact": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "objective_value_rounded": false
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 1
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 1
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76",
+        "graph_fingerprint": "7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76"
+      }
+    },
+    "complete": true,
+    "quality": "approximate",
+    "diagnostics": {
+      "solver": "unchanged kahypar_partition",
+      "preset": "kKaHyPar_sea20",
+      "threads": 1,
+      "seed": 0,
+      "independent_check": "incidence objective, typed coverage, nonempty parts and exact upper balance"
+    },
+    "schema_version": "2.0.0",
+    "problem": "hypergraph-partitioning",
+    "topic_id": "hypergraph_partitioning",
+    "family": "communities",
+    "input_kind": "hypergraph",
+    "input_fingerprint": "7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76",
+    "graph_fingerprint": "7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76",
+    "implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "kahypar",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "KaHyPar",
+      "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+      "quality": "approximate"
+    },
+    "representations": [
+      {
+        "kind": "hypergraph",
+        "key": "7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76:0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34:7d2c28ca6f0f98f54a5fb677e9c4675425091c2082849fca63e3e05e5fa9da76:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"hypergraph\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"keep\",\"require_edge_weights\":false,\"self_loops\":\"keep\",\"sorted_neighbors\":false,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"rational_exact\"}",
+        "hit": false,
+        "retained": true,
+        "view_profile": "hypergraph-partitioning:cpp:incidence",
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "hypergraph",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "keep",
+          "require_edge_weights": false,
+          "self_loops": "keep",
+          "sorted_neighbors": false,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "rational_exact"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 4,
+          "vertices": 3,
+          "edges": 1
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.013312669
+  }
+]

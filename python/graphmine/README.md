@@ -203,3 +203,107 @@ and optimization objectives against subsets and set partitions. Reports record
 the collected test selection, package versions, implementation/test sources,
 formal contracts and package definition. The audit marks evidence stale when
 any of those source, contract or dependency snapshots changes.
+
+## Pinned nx-cugraph extension
+
+The optional `graphmine[gpu]` extra pins nx-cugraph/cuGraph 26.10.0. All 71
+upstream Python source files and the linked pylibcugraph source revision are
+verified before execution. Apache-2.0 notices and source hashes are packaged
+in `graphmine/upstream/nx_cugraph`. CUDA execution calls the original upstream
+functions; CPU materialization and independent residual/objective checks are
+adapter work. Canonical strengths are explicitly converted as float64 before upstream calls to avoid its default float32 input conversion. Existing CPU imports do not need these optional packages.
+
+The `nx-cugraph` backend adds eigenvector, Katz, HITS, Louvain, and unweighted
+edge betweenness. Eigenvector requires positive edges and finite iteration caps.
+Katz supports uniform baseline only because this upstream version ignores vector beta; it uses the conservative alpha*maximum incoming strength<1 certificate and
+checks the returned normalized fixed point with the recovered scale. HITS
+requires positive transitions for nonempty input. Louvain supports heuristic
+modularity; upstream ignores its seed, so only default 0 is accepted and no
+repeatability guarantee is made. SCC, general induced subgraphs and additional
+link-prediction measures remain deferred for specific upstream API limitations.
+See `docs-internal/extension/nx_cugraph_checks.json` for measured validation.
+
+## Pinned PyTorch Geometric extension
+
+`graphmine[pyg]` pins unchanged PyG source commit
+`79d33965a40b7fa83616a9f598a0f8619f25d939` (2.9.0), with MIT license,
+656 verified source files, and the tested PyTorch 2.14.1 revision. The PyTorch
+notice is retained beside the source lock. Core imports need neither package.
+
+Node-learning backends `pyg-gcn-graphsage-gat` and `pyg-sgconv` require explicit
+architecture `gcn`, `graphsage`, `gat`, or `sgconv`. They call upstream PyG models
+and torch.optim.SGD, use CPU float64, and report learned estimates. Native `sgc`
+keeps its existing behavior. Features are standardized using training vertices
+only; evaluation labels are used only for split metrics. Saved JSON weights can
+be loaded into the original model. GraphSAGE uses its original root projection;
+GCN/GAT/SGConv receive one self edge, with upstream automatic self-edge insertion
+disabled. Parallel topology is collapsed and edge weights are ignored. The models
+use zero dropout and the upstream default activation between hidden layers.
+
+The `pyg` induced-subgraph profile calls upstream subgraph/k_hop_subgraph and
+preserves original edge instances and attributes. Negative-edge sampling requires
+explicit `distribution=upstream`: upstream rejection sampling is not guaranteed
+uniform, and a short draw fails instead of claiming completeness. A zero-count
+request returns the empty boundary result because upstream creates an invalid
+float index tensor for that case. The shared uniform default is unchanged.
+
+CPU bounds: 10,000 vertices, 100,000 edges; learning has at most 256 features and
+hidden channels, 16 layers and 10,000 epochs. Dense negative sampling is limited
+to 4,000 vertices. No GPU acceleration or globally optimal learning is claimed.
+See `docs-internal/extension/pyg_checks.json` for validation and timing evidence.
+
+## Pinned DGL CPU extension
+
+DGL commit `3d16000b4170fa741ed9e9667f22ba84d3493026` provides CPU
+node/ego extraction and the original two-layer GCN, GAT and GraphSAGE example
+models. `graphmine[dgl]` installs prerequisite packages; install DGL itself with
+`tools/build_dgl_dependencies.py --source <checkout> --core-build <build>
+--graphbolt-build <build> --target <import-directory> --work <package-work>`.
+Run the builder with the pinned Torch2.14.1 interpreter and put the target
+on its Python path. The builder verifies source and submodule pins, builds the
+CPU core and GraphBolt, packages the original Python source, and records native
+binary hashes. `--reuse-builds` checks the source and CMake settings before reuse.
+GraphBolt uses a compiler launcher to append C++20 for Torch2.14 headers; no
+upstream source is patched. Apache2 DGL/model terms and dependency license
+snapshots are retained in `python/graphmine/graphmine/upstream/dgl/`.
+
+The `dgl-gcn-graphsage-gat` node-learning backend requires explicit architecture
+`dgl_gcn`, `dgl_gat` or `dgl_graphsage`, exactly two layers, CPU float64,
+and the original model dropout (0.5/0.6), GAT heads (8/1) and GraphSAGE gcn
+aggregation. Feature scaling and fitting use training rows only; held-out
+labels affect metrics only. Model weights reload into the original classes.
+These are learned estimates with no convergence or global-optimum certificate.
+Graphs are limited to10000 vertices/100000 edges, features/hidden channels256
+and epochs10000. Existing nativeSGC and PyG model defaults are unchanged.
+
+The `dgl` induced-subgraph backend preserves loops, parallel edge instances,
+weights, attributes and typed IDs. Direction changes ego discovery only.
+Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
+unintegrated. Optional import and source/build mismatch report unavailable.
+[Validation and measured timings](../../docs-internal/extension/dgl_checks.json).
+
+## Pinned SciPy extension
+
+The `scipy-extension` extra pins SciPy1.18.1 at source revision
+`e4e854eaa8f18d807cd3496028e257e36caa93cc`. The adapters verify88 original
+Python source files and the tested Linuxx86_64 CPython3.12 LSAP/ARPACK binaries.
+Different binary builds need a new verified lock. The original BSD license and
+LSAP attribution are retained in `graphmine/upstream/scipy`. The inventory HEAD
+was replaced by this installed, source-verified release; no upstream code changed.
+
+Bipartite matching backend `scipy` calls `scipy.optimize.linear_sum_assignment`.
+It accepts integer costs/weights with magnitude<=1e9, at most1000 vertices per
+side and100000 input edges. Its objective sums are bounded by1e12, preserving
+integer arithmetic in binary64. Optional zero-cost dummy columns represent
+unmatched vertices; required coverage matches the smaller side or returns
+infeasible without a witness. Selected original edge IDs and typed vertex IDs
+are restored. Unsupported fractional/large weights fail explicitly.
+
+Laplacian eigenpair backends `scipy-lanczos-lobpcg-sparse-eigensolvers` (eigsh)
+and `scipy-lobpcg` call original sparse solvers with fixed seeded initial vectors.
+Both check absolute residuals and orthogonality independently. They require k<n,
+up to4000 vertices/50000 edges; LOBPCG requires n>=5k to avoid upstream dense
+fallback. Lanczos rejects an identically zero Laplacian because originalARPACK
+fails that input; LOBPCG and the existing dense profile support it. Iteration
+caps are10000/1000, and unmet tolerance fails. Existing dense/native parameters
+and default solver behavior remain unchanged. See `docs-internal/extension/scipy_checks.json`.

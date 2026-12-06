@@ -1,0 +1,17 @@
+{
+  "check": "audit",
+  "started_utc": "2026-12-06T01:43:47.786855+00:00",
+  "wall_seconds": 0.779,
+  "exit_code": 0,
+  "command": [
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+    "tools/audit_native_runtime.py",
+    "--cpu-only",
+    "--cpu-build",
+    "/tmp/graphmine-ext3-infomap",
+    "--output",
+    "validation/extension/high-infomap/audit.json"
+  ],
+  "log": "/tmp/graphmine-infomap-audit.log",
+  "reused": false
+}

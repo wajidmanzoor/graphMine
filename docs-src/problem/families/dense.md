@@ -165,8 +165,8 @@ The [problem details](../explorer.md#problem/k_clique_counting_enumeration) list
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-- [Parallel K-Clique Counting on GPUs](https://arxiv.org/abs/2104.13209). ACM ICS 2022, 2022 · [Author code](https://github.com/ssmoha7/KCGPU).
 - [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
+- [Parallel K-Clique Counting on GPUs](https://arxiv.org/abs/2104.13209). ACM ICS 2022, 2022 · [Author code](https://github.com/ssmoha7/KCGPU).
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
 - enumerate_all_cliques — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
@@ -404,6 +404,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - Onion layers, k-corona — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Pinned nx-cugraph k-core](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 

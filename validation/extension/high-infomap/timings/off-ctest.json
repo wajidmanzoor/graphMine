@@ -1,0 +1,16 @@
+{
+  "check": "off-ctest",
+  "started_utc": "2026-12-06T01:42:57.801569+00:00",
+  "wall_seconds": 4.253,
+  "exit_code": 0,
+  "command": [
+    "ctest",
+    "--test-dir",
+    "/tmp/graphmine-ext3-infomap-off",
+    "--output-on-failure",
+    "-j",
+    "4"
+  ],
+  "log": "/tmp/graphmine-infomap-off-ctest.log",
+  "reused": false
+}

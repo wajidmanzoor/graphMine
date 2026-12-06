@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/dmlc/dlpack",
+  "commit": "365b823cedb281cd0240ca601aba9b78771f91a3",
+  "version": "0.8",
+  "source_form": "unchanged header snapshot",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE",
+  "files": {
+    "LICENSE": "3e8f6bc39276a586d60c8c5aaece2ff989262181cf2b3d2a128db58f97a9300c",
+    "include/dlpack/dlpack.h": "fed5648de639f90bd9bff3ecdda7e9b16552b435036dd4e8f1c9815636fc5b04"
+  },
+  "patches": []
+}

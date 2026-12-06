@@ -1,0 +1,25 @@
+{
+  "device_index": 0,
+  "name": "NVIDIA RTX 6000 Ada Generation",
+  "uuid": [
+    23,
+    122,
+    65,
+    80,
+    230,
+    255,
+    98,
+    217,
+    129,
+    15,
+    22,
+    111,
+    230,
+    164,
+    87,
+    91
+  ],
+  "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+  "source_files_verified": 71,
+  "cuda_visible_devices": "0"
+}

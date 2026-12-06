@@ -1,0 +1,7 @@
+{
+  "module_path": "/tmp/graphmine-dgl-installed/graphmine/__init__.py",
+  "wheel_sha256": "894537f3df32c4966c56f662f949997a6615b76c984f59c22a3f45a1c33d6c4d",
+  "tests_source_sha256": "f459cf1a2abff392e34883dd33b1a14c912ca5d073e61adc20506d0bb21c4218",
+  "dgl_build_receipt_sha256": "93a6a9697aaf3716a80e7ec3ea4232c2ad053eeed0f408d523b7855a5678a765",
+  "source_lock_packaged": true
+}

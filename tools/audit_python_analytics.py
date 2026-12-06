@@ -101,8 +101,8 @@ def audit():
                 "name": spec["name"],
                 "contract": str(path.relative_to(ROOT)),
                 "contract_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "cpu_problems": sorted({card["id"] for card in problems if card["backend_id"] != "cugraph"}),
-                "cugraph_problems": sorted({card["id"] for card in problems if card["backend_id"] == "cugraph"}),
+                "cpu_problems": sorted({card["id"] for card in problems if card["backend_id"] not in {"cugraph", "nx-cugraph"}}),
+                "cugraph_problems": sorted({card["id"] for card in problems if card["backend_id"] in {"cugraph", "nx-cugraph"}}),
                 "status": "has_executable_profile"
                 if problems
                 else "integration_required",
@@ -112,13 +112,13 @@ def audit():
     return {
         "schema_version": "1.0.0",
         "problem_count": len(topics),
-        "cpu_problem_count": len({c["id"] for c in cards if c["backend_id"] != "cugraph"}),
+        "cpu_problem_count": len({c["id"] for c in cards if c["backend_id"] not in {"cugraph", "nx-cugraph"}}),
         "backend_count": len(cards),
         "cpu_problem_problem_count": sum(len(p["cpu_problems"]) for p in topics),
         "workflow_utility_problem_count": len({card["id"] for card in cards
             if card["topic_id"] not in {p["topic_id"] for p in topics}}),
         "problems_with_cpu_profile": sum(bool(p["cpu_problems"]) for p in topics),
-        "cugraph_problem_count": len({card["id"] for card in cards if card["backend_id"] == "cugraph"}),
+        "cugraph_problem_count": len({card["id"] for card in cards if card["backend_id"] in {"cugraph", "nx-cugraph"}}),
         "reports": reports,
         "scope": "Executable profiles and the specific independent oracle fixtures recorded in each report. Native backends and outer-folder diagnostics are separate; no universal correctness or full parameter coverage claim.",
         "topics": topics,
