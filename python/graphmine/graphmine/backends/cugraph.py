@@ -63,8 +63,12 @@ def supports(problem: str, args: dict) -> tuple[bool, str]:
     return True, ""
 
 
-def prepare(problem: str, args: dict, graph=None) -> dict:
-    supported, reason = supports(problem, args)
+def prepare(problem: str, args: dict, graph=None, *, backend_id="cugraph") -> dict:
+    if backend_id == "nx-cugraph":
+        supported = problem in {"eigenvector-centrality", "katz-centrality", "hits", "community-detection", "edge-betweenness-centrality"}
+        reason = "This nx-cugraph extension has no adapter for the requested problem"
+    else:
+        supported, reason = supports(problem, args)
     if not supported:
         raise UnsupportedProblem(reason)
     if graph is not None and problem in {
@@ -99,12 +103,14 @@ def prepare(problem: str, args: dict, graph=None) -> dict:
         import cupy
         import nx_cugraph
 
+        from ..algorithms.nx_cugraph_extension import verify_source
+        verify_source()
         if cupy.cuda.runtime.getDeviceCount() < 1:
             raise BackendUnavailable("No CUDA device is visible")
         index = cupy.cuda.runtime.getDevice()
         properties = cupy.cuda.runtime.getDeviceProperties(index)
         return {
-            "id": "cugraph",
+            "id": backend_id,
             "device": "gpu",
             "library": "cuGraph"
             if problem == "spanning-tree-forest"

@@ -1,0 +1,22 @@
+{
+  "problem_count": 75,
+  "cpu_problem_count": 73,
+  "cpu_problem_problem_count": 66,
+  "workflow_utility_problem_count": 7,
+  "problems_with_cpu_profile": 63,
+  "cugraph_problem_count": 18,
+  "reports": [
+    {
+      "id": "cpu-native-ingestion",
+      "status": "missing"
+    },
+    {
+      "id": "gpu-0-native-ingestion",
+      "status": "missing"
+    },
+    {
+      "id": "gpu-1-native-ingestion",
+      "status": "missing"
+    }
+  ]
+}

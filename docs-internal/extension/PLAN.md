@@ -699,3 +699,7 @@ incidence are unchanged; shared broad acceptance is pending. See
 CSV141 passed focused map-equation, native, consumer and CUDA-off checks.
 S3-approved optional GPL source remains unchanged. Shared broad gate pending.
 [Measured acceptance and dependency reuse](high_infomap_checks.json).
+
+## nx-cugraph focused acceptance
+
+Five new GPU profiles and seven existing candidate profiles passed pinned public-API and installed-wheel checks. Three additional profiles are deferred for specific upstream API/correctness limitations. The one shared broad regression checkpoint remains pending. [Measured evidence and pin correction](nx_cugraph_checks.json).

@@ -6697,21 +6697,6 @@
           "limits": {
             "profile_quality": "approximate",
             "parameters": {
-              "similarity_measure": {
-                "choices": [
-                  "simrank"
-                ]
-              },
-              "path_length": {
-                "choices": [
-                  5
-                ]
-              },
-              "random_seed": {
-                "choices": [
-                  0
-                ]
-              },
               "solution_quality": {
                 "choices": [
                   "approximate"
@@ -7569,11 +7554,6 @@
                 "choices": [
                   "asynchronous_fluid"
                 ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
-                ]
               }
             },
             "dependency_extra": "reference",
@@ -7615,11 +7595,6 @@
                 "choices": [
                   "girvan_newman"
                 ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
-                ]
               }
             },
             "dependency_extra": "reference",
@@ -7655,11 +7630,6 @@
               "method": {
                 "choices": [
                   "objective_optimization"
-                ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
                 ]
               }
             },
@@ -7702,11 +7672,6 @@
                 "choices": [
                   "label_propagation"
                 ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
-                ]
               }
             },
             "dependency_extra": "reference",
@@ -7742,11 +7707,6 @@
               "method": {
                 "choices": [
                   "label_propagation"
-                ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
                 ]
               }
             },
@@ -7784,17 +7744,53 @@
                 "choices": [
                   "objective_optimization"
                 ]
-              },
-              "num_communities": {
-                "choices": [
-                  null
-                ]
               }
             },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -9165,14 +9161,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -9338,7 +9335,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -9351,7 +9348,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -9505,7 +9503,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -9521,7 +9519,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -9695,7 +9694,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -9714,7 +9713,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -9762,13 +9762,7 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {
-              "weight_policy": {
-                "choices": [
-                  "nonnegative"
-                ]
-              }
-            },
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -9788,13 +9782,7 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {
-              "weight_policy": {
-                "choices": [
-                  "nonnegative"
-                ]
-              }
-            },
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -10065,7 +10053,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -10078,7 +10066,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -10260,7 +10249,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -10273,7 +10262,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -10495,13 +10485,7 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {
-              "normalization": {
-                "choices": [
-                  "standard"
-                ]
-              }
-            },
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -10646,7 +10630,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -10679,7 +10663,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -10736,18 +10721,7 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {
-              "sources": {
-                "choices": [
-                  null
-                ]
-              },
-              "targets": {
-                "choices": [
-                  null
-                ]
-              }
-            },
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -10879,6 +10853,30 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -11027,6 +11025,38 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              },
+              "baseline_mode": {
+                "choices": [
+                  "uniform"
+                ]
+              },
+              "alpha": {
+                "note": "alpha times maximum incoming strength must be <1; conservative contraction certificate"
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -11452,13 +11482,7 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {
-              "mode": {
-                "choices": [
-                  "triangle"
-                ]
-              }
-            },
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -11569,6 +11593,26 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -11745,7 +11789,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -11774,7 +11818,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -11958,7 +12003,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -11971,7 +12016,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -12597,7 +12643,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -12610,7 +12656,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -13353,16 +13400,6 @@
                 "choices": [
                   false
                 ]
-              },
-              "objective": {
-                "choices": [
-                  "cardinality"
-                ]
-              },
-              "vertex_weights": {
-                "choices": [
-                  null
-                ]
               }
             },
             "dependency_extra": "reference",
@@ -13393,11 +13430,6 @@
               "objective": {
                 "choices": [
                   "vertex_weight"
-                ]
-              },
-              "vertex_weights": {
-                "choices": [
-                  null
                 ]
               }
             },
@@ -13693,14 +13725,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -13822,7 +13855,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -13835,7 +13868,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -15438,6 +15472,31 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
           }
         }
       ]

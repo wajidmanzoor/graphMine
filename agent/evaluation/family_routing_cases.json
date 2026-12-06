@@ -479,7 +479,7 @@
     {
       "id": "measures-local-clustering-coefficient-1",
       "family": "measures",
-      "question": "Compute each vertex’s local clustering coefficient and the graph’s transitivity.",
+      "question": "Compute each vertex\u2019s local clustering coefficient and the graph\u2019s transitivity.",
       "problems": [
         "local-clustering-coefficient"
       ]

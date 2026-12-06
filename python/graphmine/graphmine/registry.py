@@ -61,6 +61,7 @@ def _load_unlocked():
             anomalies,
             bipartite,
             centrality,
+            nx_cugraph_extension,
             construction,
             density,
             entity_resolution,

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 121,
-  "validated_backend_count": 210,
+  "validated_backend_count": 222,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -351,6 +351,30 @@
           ]
         },
         {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph k-core",
+          "topic": "k_core_decomposition",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx",
           "display_name": "NetworkX / core_number / k_core",
           "topic": "k_core_decomposition",
@@ -482,6 +506,30 @@
           "capabilities": [
             "exact_global_count",
             "single_gpu"
+          ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph triangle-counting",
+          "topic": "triangle_counting_listing",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         },
         {
@@ -872,6 +920,63 @@
           ]
         },
         {
+          "id": "infomap",
+          "display_name": "Infomap two-level map equation",
+          "topic": "community_detection",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Infomap",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "map_equation",
+            "weighted_undirected"
+          ],
+          "limits": {
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim"
+          },
+          "validation_reports": [
+            "validation/extension/high-infomap/enabled-completion.xml",
+            "validation/extension/high-infomap/installed/summary.json"
+          ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph community-detection",
+          "topic": "community_detection",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx-label-propagation-lpa",
           "display_name": "NetworkX / Label propagation (LPA / CDLP)",
           "topic": "community_detection",
@@ -1183,39 +1288,6 @@
           ]
         },
         {
-          "id": "infomap",
-          "display_name": "Infomap two-level map equation",
-          "topic": "community_detection",
-          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
-          "validated": true,
-          "runtime": "native",
-          "language": "C++",
-          "device": "cpu",
-          "library": "Infomap",
-          "license": "GPL-3.0-or-later",
-          "source": "https://github.com/mapequation/infomap",
-          "quality": "approximate",
-          "capabilities": [
-            "native_cpu",
-            "isolated_worker",
-            "typed_external_ids",
-            "deadline_enforced",
-            "map_equation",
-            "weighted_undirected"
-          ],
-          "limits": {
-            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
-            "seed": "explicit1..UINT32_MAX; original upstream restriction",
-            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
-            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
-            "validation": "independent map equation and rational modularity; no optimality claim"
-          },
-          "validation_reports": [
-            "validation/extension/high-infomap/enabled-completion.xml",
-            "validation/extension/high-infomap/installed/summary.json"
-          ]
-        },
-        {
           "id": "networkx-asynchronous-fluid-communities",
           "display_name": "NetworkX / Asynchronous fluid communities",
           "topic": "community_detection",
@@ -1373,6 +1445,30 @@
           "validation_reports": [
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph betweenness-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         },
         {
@@ -1893,6 +1989,30 @@
           ]
         },
         {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph personalized-pagerank",
+          "topic": "personalized_pagerank_rwr",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx",
           "display_name": "NetworkX / pagerank(personalization=\u2026)",
           "topic": "personalized_pagerank_rwr",
@@ -2134,6 +2254,30 @@
           ]
         },
         {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph eigenvector-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx",
           "display_name": "NetworkX / Eigenvector centrality (power iteration)",
           "topic": "centrality_influential_node_mining",
@@ -2239,6 +2383,30 @@
           ]
         },
         {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph katz-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx",
           "display_name": "NetworkX / Katz centrality",
           "topic": "centrality_influential_node_mining",
@@ -2309,6 +2477,30 @@
           "validation_reports": [
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph hits",
+          "topic": "hits_hubs_authorities",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         },
         {
@@ -2820,6 +3012,30 @@
           ]
         },
         {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph single-source-shortest-paths",
+          "topic": "single_source_shortest_paths",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
           "id": "networkx-bellman-ford-negative",
           "display_name": "NetworkX / Bellman\u2013Ford (negative weights)",
           "topic": "single_source_shortest_paths",
@@ -3188,6 +3404,331 @@
       ]
     },
     {
+      "id": "hypergraph-partitioning",
+      "research_problem": "hypergraph_partitioning",
+      "usage": "graphmine run hypergraph-partitioning --backend mt-kahypar --num-parts 2 --solution-quality approximate",
+      "backends": [
+        {
+          "id": "mt-kahypar",
+          "display_name": "Mt-KaHyPar deterministic hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Mt-KaHyPar",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-mt-kahypar/enabled-completion.xml",
+            "validation/extension/high-mt-kahypar/installed/summary.json"
+          ]
+        },
+        {
+          "id": "kahypar",
+          "display_name": "KaHyPar hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaHyPar",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-kahypar/enabled-completion.xml",
+            "validation/extension/high-kahypar/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge-betweenness-centrality",
+      "research_problem": "edge_betweenness_centrality",
+      "usage": "graphmine run edge-betweenness-centrality --backend nx-cugraph; graphmine-python run edge-betweenness-centrality --backend networkx",
+      "backends": [
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph edge-betweenness-centrality",
+          "topic": "edge_betweenness_centrality",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / Brandes edge betweenness",
+          "topic": "edge_betweenness_centrality",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            207
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breadth-first-search",
+      "research_problem": "breadth_first_search",
+      "usage": "graphmine run breadth-first-search; graphmine-python run breadth-first-search --backend networkx-bfs-layers",
+      "backends": [
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph breadth-first-search",
+          "topic": "breadth_first_search",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
+          "id": "networkx-bfs-layers",
+          "display_name": "NetworkX / bfs_layers / shortest_path_length",
+          "topic": "breadth_first_search",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pagerank",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run pagerank; graphmine-python run pagerank --backend networkx",
+      "backends": [
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph pagerank",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        },
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / pagerank",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "pagerank"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            235
+          ]
+        },
+        {
+          "id": "networkx-birank-bipartite-ranking",
+          "display_name": "NetworkX / BiRank (bipartite ranking)",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "birank"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            229
+          ]
+        }
+      ]
+    },
+    {
       "id": "bounded-paths-cycles",
       "research_problem": "hop_constrained_cycle_path_enumeration",
       "usage": "graphmine-python run bounded-paths-cycles --backend networkx-yen-s-k",
@@ -3290,49 +3831,6 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             8
-          ]
-        }
-      ]
-    },
-    {
-      "id": "breadth-first-search",
-      "research_problem": "breadth_first_search",
-      "usage": "graphmine-python run breadth-first-search --backend networkx-bfs-layers",
-      "backends": [
-        {
-          "id": "networkx-bfs-layers",
-          "display_name": "NetworkX / bfs_layers / shortest_path_length",
-          "topic": "breadth_first_search",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "validated": true,
-          "runtime": "python",
-          "language": "Python",
-          "device": "cpu",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "quality": "exact",
-          "capabilities": [
-            "python_cpu",
-            "canonical_graph",
-            "typed_external_ids",
-            "pinned_source_hash_verification"
-          ],
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
-            "contract_adapter": "legacy-reference-v1"
-          },
-          "validation_reports": [
-            "validation/extension/networkx/focused.xml"
-          ],
-          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
-          "extension_csv_ids": [
-            18
           ]
         }
       ]
@@ -4829,48 +5327,6 @@
       ]
     },
     {
-      "id": "edge-betweenness-centrality",
-      "research_problem": "edge_betweenness_centrality",
-      "usage": "graphmine-python run edge-betweenness-centrality --backend networkx",
-      "backends": [
-        {
-          "id": "networkx",
-          "display_name": "NetworkX / Brandes edge betweenness",
-          "topic": "edge_betweenness_centrality",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "validated": true,
-          "runtime": "python",
-          "language": "Python",
-          "device": "cpu",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "quality": "exact",
-          "capabilities": [
-            "python_cpu",
-            "canonical_graph",
-            "typed_external_ids",
-            "pinned_source_hash_verification"
-          ],
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          },
-          "validation_reports": [
-            "validation/extension/networkx/focused.xml"
-          ],
-          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
-          "extension_csv_ids": [
-            207
-          ]
-        }
-      ]
-    },
-    {
       "id": "group-centrality",
       "research_problem": "group_centrality",
       "usage": "graphmine-python run group-centrality --backend networkx",
@@ -4950,97 +5406,6 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             228
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pagerank",
-      "research_problem": "centrality_influential_node_mining",
-      "usage": "graphmine-python run pagerank --backend networkx",
-      "backends": [
-        {
-          "id": "networkx",
-          "display_name": "NetworkX / pagerank",
-          "topic": "centrality_influential_node_mining",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "validated": true,
-          "runtime": "python",
-          "language": "Python",
-          "device": "cpu",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "quality": "exact",
-          "capabilities": [
-            "python_cpu",
-            "canonical_graph",
-            "typed_external_ids",
-            "pinned_source_hash_verification"
-          ],
-          "limits": {
-            "profile_quality": "numerical",
-            "parameters": {
-              "ranking_model": {
-                "choices": [
-                  "pagerank"
-                ]
-              }
-            },
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
-            "contract_adapter": "legacy-reference-v1"
-          },
-          "validation_reports": [
-            "validation/extension/networkx/focused.xml"
-          ],
-          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
-          "extension_csv_ids": [
-            235
-          ]
-        },
-        {
-          "id": "networkx-birank-bipartite-ranking",
-          "display_name": "NetworkX / BiRank (bipartite ranking)",
-          "topic": "centrality_influential_node_mining",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "validated": true,
-          "runtime": "python",
-          "language": "Python",
-          "device": "cpu",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "quality": "approximate",
-          "capabilities": [
-            "python_cpu",
-            "canonical_graph",
-            "typed_external_ids",
-            "pinned_source_hash_verification"
-          ],
-          "limits": {
-            "profile_quality": "approximate",
-            "parameters": {
-              "ranking_model": {
-                "choices": [
-                  "birank"
-                ]
-              }
-            },
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
-            "contract_adapter": "legacy-reference-v1"
-          },
-          "validation_reports": [
-            "validation/extension/networkx/focused.xml"
-          ],
-          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
-          "extension_csv_ids": [
-            229
           ]
         }
       ]
@@ -7081,83 +7446,6 @@
               "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
             ]
           }
-        }
-      ]
-    },
-    {
-      "id": "hypergraph-partitioning",
-      "research_problem": "hypergraph_partitioning",
-      "usage": "graphmine run hypergraph-partitioning --backend mt-kahypar --num-parts 2 --solution-quality approximate",
-      "backends": [
-        {
-          "id": "mt-kahypar",
-          "display_name": "Mt-KaHyPar deterministic hypergraph partitioning",
-          "topic": "hypergraph_partitioning",
-          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
-          "validated": true,
-          "runtime": "native",
-          "language": "C++",
-          "device": "cpu",
-          "library": "Mt-KaHyPar",
-          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
-          "source": "https://github.com/kahypar/mt-kahypar",
-          "quality": "approximate",
-          "capabilities": [
-            "native_cpu",
-            "isolated_worker",
-            "typed_external_ids",
-            "deadline_enforced",
-            "canonical_hypergraph",
-            "cut_net",
-            "connectivity_minus_one"
-          ],
-          "limits": {
-            "solution_quality": "approximate explicitly required",
-            "weights": "positive integral vertex/hyperedge weights",
-            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
-            "preset": "DETERMINISTIC; one thread; seed=0",
-            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
-            "failure": "no optimality or infeasibility certificate"
-          },
-          "validation_reports": [
-            "validation/extension/high-mt-kahypar/enabled-completion.xml",
-            "validation/extension/high-mt-kahypar/installed/summary.json"
-          ]
-        },
-        {
-          "id": "kahypar",
-          "display_name": "KaHyPar hypergraph partitioning",
-          "topic": "hypergraph_partitioning",
-          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
-          "validated": true,
-          "runtime": "native",
-          "language": "C++",
-          "device": "cpu",
-          "library": "KaHyPar",
-          "license": "GPL-3.0-or-later",
-          "source": "https://github.com/kahypar/kahypar",
-          "quality": "approximate",
-          "capabilities": [
-            "native_cpu",
-            "isolated_worker",
-            "typed_external_ids",
-            "deadline_enforced",
-            "canonical_hypergraph",
-            "cut_net",
-            "connectivity_minus_one"
-          ],
-          "limits": {
-            "solution_quality": "approximate explicitly required",
-            "weights": "positive integral vertex/hyperedge weights",
-            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
-            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
-            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
-            "failure": "no optimality or infeasibility certificate"
-          },
-          "validation_reports": [
-            "validation/extension/high-kahypar/enabled-completion.xml",
-            "validation/extension/high-kahypar/installed/summary.json"
-          ]
         }
       ]
     },
