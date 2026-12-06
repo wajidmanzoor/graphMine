@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 122,
-  "validated_backend_count": 255,
+  "problem_count": 123,
+  "validated_backend_count": 258,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -9161,6 +9161,65 @@
         }
       ],
       "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5"
+    },
+    {
+      "id": "graph-wavelets",
+      "research_problem": "graph_wavelets",
+      "usage": "graphmine.run(\"graph-wavelets\", graph, backend=\"pygsp\", parameters={\"signal\": rows})",
+      "backends": [
+        {
+          "id": "pygsp",
+          "display_name": "PyGSP spectral Mexican-hat graph wavelets",
+          "topic": "graph_wavelets",
+          "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "pygsp",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/epfl-lts2/pygsp",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls",
+            "full_spectral_filtering"
+          ],
+          "limits": {
+            "method": "exact spectral only; float64 numerical result, not exact arithmetic",
+            "vertices": [
+              2,
+              256
+            ],
+            "input_edges": 100000,
+            "wavelet_scales": [
+              1,
+              32
+            ],
+            "automatic": {
+              "vertices": 64,
+              "edges": 2048
+            },
+            "laplacian": [
+              "combinatorial",
+              "symmetric_normalized"
+            ],
+            "strengths": "nonnegative, missing unit, summed parallels; reject loops and zero Laplacian",
+            "tolerance": "relative Frobenius basis residual and absolute Frobenius orthogonality",
+            "dependency_extra": "pygsp"
+          },
+          "extension_csv_ids": [
+            376
+          ],
+          "completion_gate": "focused_public_API_passed; aggregate_regression_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/pygsp/focused.xml",
+            "docs-internal/extension/pygsp_checks.json"
+          ]
+        }
+      ]
     }
   ]
 }

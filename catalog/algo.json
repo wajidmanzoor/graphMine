@@ -9951,6 +9951,40 @@
       }
     }
   },
+  "graph-wavelets": {
+    "pygsp": {
+      "title": "Analyze a graph signal at wavelet scales — pygsp",
+      "description": "Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.",
+      "backend_id": "pygsp",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "pygsp",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/epfl-lts2/pygsp",
+      "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "pygsp",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "67 original PyGSP Python files and tested NumPy/SciPy versions verified",
+        "license_file": "graphmine/upstream/pygsp/LICENSE.txt",
+        "min_vertices": 2,
+        "max_vertices": 256,
+        "max_edges": 100000,
+        "max_scales": 32,
+        "automatic": {
+          "vertices": 64,
+          "edges": 2048
+        },
+        "method": "full spectral only; Chebyshev unsupported",
+        "zero_laplacian": "unsupported: Mexican-hat lowpass requires a positive maximum eigenvalue",
+        "arithmetic": "float64 with explicit relative basis residual and absolute orthogonality tolerance"
+      }
+    }
+  },
   "resistance-distance": {
     "networkx": {
       "title": "Resistance distance and Kemeny constant — networkx",

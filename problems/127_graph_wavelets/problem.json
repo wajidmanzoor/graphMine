@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_wavelets",
+  "name": "Spectral Graph Wavelets",
+  "category": "spectral",
+  "problem_statement": "Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "nonnegative_strength_optional_unit_default",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Preserve every original typed vertex ID, including isolated vertices.",
+      "Reject input self-loops, sum original parallel strengths once, and use unit strength for absent weights.",
+      "Combinatorial L=D-A; symmetric-normalized L=D^(-1/2)(D-A)D^(-1/2), with zero rows/columns for isolates."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "signal",
+      "type": "array",
+      "required": true,
+      "description": "Exactly one {vertex,value} row with finite float64 scalar per original vertex."
+    },
+    {
+      "name": "wavelet",
+      "type": "enum",
+      "required": false,
+      "default": "mexican_hat",
+      "allowed_values": [
+        "mexican_hat"
+      ]
+    },
+    {
+      "name": "method",
+      "type": "enum",
+      "required": false,
+      "default": "exact",
+      "allowed_values": [
+        "exact"
+      ]
+    },
+    {
+      "name": "laplacian",
+      "type": "enum",
+      "required": false,
+      "default": "combinatorial",
+      "allowed_values": [
+        "combinatorial",
+        "symmetric_normalized"
+      ]
+    },
+    {
+      "name": "num_scales",
+      "type": "integer",
+      "required": false,
+      "default": 4,
+      "description": "Number of bandpass filters,1..32; one additional lowpass filter is returned."
+    },
+    {
+      "name": "scales",
+      "type": "array_or_null",
+      "required": false,
+      "default": null,
+      "description": "Positive finite scales in output order; length num_scales. Null uses exp(linspace(log(2*lowpass_factor/lmax),log(1/lmax),num_scales))."
+    },
+    {
+      "name": "lowpass_factor",
+      "type": "number",
+      "required": false,
+      "default": 20.0,
+      "description": "Sets lmin=lmax/lowpass_factor; range1..1e6."
+    },
+    {
+      "name": "normalize_wavelets",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Multiply each bandpass response by sqrt(scale); lowpass is unchanged."
+    },
+    {
+      "name": "tolerance",
+      "type": "number",
+      "required": false,
+      "default": 1e-09,
+      "description": "1e-14..1e-3; upper bound for relative Frobenius basis residual and absolute Frobenius orthogonality error."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "coefficients",
+      "type": "table",
+      "description": "One {vertex,values} row per original vertex. values[0] is lowpass; remaining entries correspond to filters in index order."
+    },
+    {
+      "name": "filters",
+      "type": "table",
+      "description": "Rows {index,kind,scale}; lowpass index0 has scale=null and subsequent Mexican-hat entries have positive scales."
+    }
+  ],
+  "optional_outputs": [
+    {
+      "name": "eigenvalues",
+      "type": "array<number>",
+      "description": "Full sorted Laplacian spectrum in the result object."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Compute original Mexican-hat spectral analysis h(L)x and g(t_j L)x with optional sqrt(t_j) bandpass normalization.",
+    "exactness": "Exact mathematical spectral method through the full eigenbasis; numerical float64 result, not exact arithmetic. Chebyshev approximation is unsupported.",
+    "duplicate_policy": "Parallel strengths sum; signal rows require each typed vertex exactly once.",
+    "ordering": "Vertex rows preserve input vertex order. Filter0 is lowpass; scales retain requested order or upstream descending logarithmic order.",
+    "quality": "Backend exact; result numerical. No learned or approximate polynomial filter."
+  },
+  "validation_rules": [
+    "Compare every coefficient to an independent NumPy eigendecomposition and explicit Mexican-hat/lowpass formula.",
+    "Check linearity, vertex permutation equivariance and repeated-eigenvalue basis invariance within tolerance.",
+    "Retain isolates: bandpass coefficients zero and lowpass coefficient equals1.2/e times the isolated input signal.",
+    "Reject nonfinite outputs and failed relative residual/absolute orthogonality checks.",
+    "Exercise public typed ports, installed package, optional-extra absence and immutable-source rejection."
+  ],
+  "edge_cases": [
+    "2..256 vertices; at most100000 edges; at least one positive edge. Empty, singleton and zero-Laplacian graphs are unsupported.",
+    "Disconnected graphs and isolated vertices are supported when another component has positive strength.",
+    "Repeated eigenvalues may rotate eigenvectors but must not change spectral-filter coefficients beyond tolerance.",
+    "All signal values and scales must be finite, scales positive; duplicates or missing signal vertices are errors."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent coefficient error",
+      "relative basis residual",
+      "orthogonality error",
+      "typed ID preservation",
+      "automatic-selection bounds"
+    ],
+    "performance": [
+      "wall time",
+      "peak host memory"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "installed_public_API_smokes": 1,
+  "absent_extra_check": 1,
+  "package_wiring_files_byte_checked": [
+    "algorithms/pygsp_wavelets.py",
+    "upstream/pygsp/PROVENANCE.json",
+    "upstream/pygsp/LICENSE.txt",
+    "_catalog.json",
+    "registry.py"
+  ],
+  "wheel_sha256": "296f2a4fb809c8b3587b30145447550b87ba3b5e7526dc6c361b0a707302fe6d",
+  "import_proof": {
+    "package": "/tmp/graphmine-ext7-pygsp-installed/graphmine/__init__.py",
+    "backend": "pygsp",
+    "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+    "basis_residual": 1.111251066891386e-15,
+    "quality": "numerical"
+  },
+  "scope": "One installed-package public API smoke plus absence check; no full wheel matrix"
+}

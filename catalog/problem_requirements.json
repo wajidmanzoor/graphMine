@@ -1045,6 +1045,13 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "graph-wavelets": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

@@ -820,6 +820,19 @@
       "families": [
         "preparation"
       ]
+    },
+    {
+      "term": "graph wavelets",
+      "question": "Which scalar vertex signal, Laplacian convention and wavelet scales should be used?",
+      "interpretations": [
+        {
+          "problem": "graph-wavelets",
+          "label": "Spectral graph-wavelet coefficients"
+        }
+      ],
+      "families": [
+        "spectral"
+      ]
     }
   ]
 }

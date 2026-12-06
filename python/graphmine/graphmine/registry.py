@@ -99,6 +99,7 @@ def _load_unlocked():
             sklearn_spectral,
 
             scipy_extension,
+            pygsp_wavelets,
             cupy_spectral,
             construction,
             density,

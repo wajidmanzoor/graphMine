@@ -7375,6 +7375,23 @@
       "license": "BSD-3-Clause",
       "backend_id": "sklearn",
       "execution_validation": "docs-internal/extension/sklearn_checks.json"
+    },
+    {
+      "topic_id": "graph_wavelets",
+      "paper_id": "2011_pygsp_spectral_wavelets",
+      "year": 2011,
+      "venue": "Applied and Computational Harmonic Analysis",
+      "publication_url": "https://doi.org/10.1016/j.acha.2010.04.005",
+      "code_url": "https://github.com/epfl-lts2/pygsp",
+      "code_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+      "license_file": "python/graphmine/graphmine/upstream/pygsp/LICENSE.txt",
+      "license_note": "Original BSD-3-Clause source is installed unchanged from its pinned archive; all67 Python source hashes verified at runtime. NumPy/SciPy remain optional prerequisites.",
+      "research_collection_only": false,
+      "title": "Spectral graph wavelets through the original PyGSP MexicanHat filter bank",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/pygsp",
+      "license": "BSD-3-Clause",
+      "backend_id": "pygsp",
+      "execution_validation": "docs-internal/extension/pygsp_checks.json"
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"
