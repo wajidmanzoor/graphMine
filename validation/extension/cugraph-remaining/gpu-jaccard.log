@@ -1,1 +1,1 @@
-{"suite":"similarity","backend":"gpu","gpu_device":0,"passed_requests":128,"failed":0,"implementation_sha256":"d7c12e63386154ca70c501e2a44ac4d4821f866a9604959edb77d30e7c4ad5ae"}
+{"suite":"similarity","backend":"gpu","gpu_device":0,"passed_requests":128,"failed":0,"implementation_sha256":"55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"}
