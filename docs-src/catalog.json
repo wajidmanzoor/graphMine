@@ -3,8 +3,8 @@
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
   "native_implementation_sha256": "ce5e85d5727c5176ebcf1d8b89713bed6ce7928f450fdd1cd107631a262f2109",
   "source_sha256": {
-    "catalog/algo.json": "4964e3158970ea2a9ee7f36b2e25d5b4ed4b0df290fe74745db5edaff7d76e41",
-    "catalog/artifact_sources.json": "3c2cd74a92c18f391d9124cb9cf07dcabffebe7fec483da868c5eaaab4b74b42",
+    "catalog/algo.json": "cc2effb229693a4d7ae1ce8f12f0717dbb657a0240091fd48896c7912f429b23",
+    "catalog/artifact_sources.json": "c27bf06f97d36e194d8be6095a5b8d5f46ce0593de21141aea8c24bcf31b8eec",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -142,7 +142,7 @@
     "formal_problems": 126,
     "utility_problems": 1,
     "operations": 142,
-    "research_algorithms": 422
+    "research_algorithms": 425
   },
   "families": [
     {
@@ -645,22 +645,22 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-18",
-          "title": "bfs_layers / shortest_path_length — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_nx_cugraph_breadth_first_search",
           "title": "Pinned nx-cugraph breadth-first-search",
           "year": 2026,
           "venue": "nx-cugraph26.10.0",
           "publication_url": "https://github.com/rapidsai/nx-cugraph",
           "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-18",
+          "title": "bfs_layers / shortest_path_length — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -866,6 +866,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_single_source_shortest_paths",
+          "title": "Pinned nx-cugraph single-source-shortest-paths",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-40",
           "title": "Bellman–Ford (negative weights) — NetworkX",
           "year": 2026,
@@ -902,16 +912,6 @@
           "venue": "Pinned Boost.Graph source",
           "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
           "code_url": "https://github.com/boostorg/graph",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_single_source_shortest_paths",
-          "title": "Pinned nx-cugraph single-source-shortest-paths",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         }
@@ -4162,6 +4162,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_k_core",
+          "title": "Pinned nx-cugraph k-core",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-115",
           "title": "Onion layers, k-corona — NetworkX",
           "year": 2026,
@@ -4178,16 +4188,6 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_k_core",
-          "title": "Pinned nx-cugraph k-core",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         }
@@ -4604,6 +4604,26 @@
           "note": null
         },
         {
+          "paper_id": "2008_infomap",
+          "title": "Infomap map equation community detection",
+          "year": 2008,
+          "venue": "PNAS",
+          "publication_url": "https://doi.org/10.1073/pnas.0706851105",
+          "code_url": "https://github.com/mapequation/infomap",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_community_detection",
+          "title": "Pinned nx-cugraph community-detection",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-144",
           "title": "Label propagation (LPA / CDLP) — NetworkX",
           "year": 2026,
@@ -4660,26 +4680,6 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2008_infomap",
-          "title": "Infomap map equation community detection",
-          "year": 2008,
-          "venue": "PNAS",
-          "publication_url": "https://doi.org/10.1073/pnas.0706851105",
-          "code_url": "https://github.com/mapequation/infomap",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_community_detection",
-          "title": "Pinned nx-cugraph community-detection",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         },
@@ -5942,6 +5942,46 @@
           "note": null
         },
         {
+          "paper_id": "2026_nx_cugraph_extension",
+          "title": "Pinned nx-cugraph centrality/community extensions and existing GPU profiles",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_betweenness_centrality",
+          "title": "Pinned nx-cugraph betweenness-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_pagerank",
+          "title": "Pinned nx-cugraph pagerank",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_katz_centrality",
+          "title": "Pinned nx-cugraph katz-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-186",
           "title": "Subset betweenness (chosen sources / targets) — NetworkX",
           "year": 2026,
@@ -6038,46 +6078,6 @@
           "venue": "Pinned NetworkX source",
           "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_extension",
-          "title": "Pinned nx-cugraph centrality/community extensions and existing GPU profiles",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_betweenness_centrality",
-          "title": "Pinned nx-cugraph betweenness-centrality",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_pagerank",
-          "title": "Pinned nx-cugraph pagerank",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_nx_cugraph_katz_centrality",
-          "title": "Pinned nx-cugraph katz-centrality",
-          "year": 2026,
-          "venue": "nx-cugraph26.10.0",
-          "publication_url": "https://github.com/rapidsai/nx-cugraph",
-          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         },
@@ -6313,22 +6313,22 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-239",
-          "title": "pagerank(personalization=…) — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_nx_cugraph_personalized_pagerank",
           "title": "Pinned nx-cugraph personalized-pagerank",
           "year": 2026,
           "venue": "nx-cugraph26.10.0",
           "publication_url": "https://github.com/rapidsai/nx-cugraph",
           "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-239",
+          "title": "pagerank(personalization=…) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -7628,22 +7628,22 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-282",
-          "title": "triangles — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_nx_cugraph_triangle_counting",
           "title": "Pinned nx-cugraph triangle-counting",
           "year": 2026,
           "venue": "nx-cugraph26.10.0",
           "publication_url": "https://github.com/rapidsai/nx-cugraph",
           "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-282",
+          "title": "triangles — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         },
@@ -9019,6 +9019,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_scipy_bipartite_matching_scipy",
+          "title": "Pinned SciPy bipartite-matching scipy",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-295",
           "title": "Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX",
           "year": 2026,
@@ -9045,16 +9055,6 @@
           "venue": "Pinned Boost.Graph source",
           "publication_url": "https://doi.org/10.1137/0202019",
           "code_url": "https://github.com/boostorg/graph",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
-          "paper_id": "2026_scipy_bipartite_matching_scipy",
-          "title": "Pinned SciPy bipartite-matching scipy",
-          "year": 2026,
-          "venue": "SciPy1.18.1",
-          "publication_url": "https://github.com/scipy/scipy",
-          "code_url": "https://github.com/scipy/scipy",
           "collection_metadata": null,
           "note": null
         }
@@ -10394,16 +10394,6 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-356",
-          "title": "subgraph / ego_graph — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_pyg_induced_subgraph_pyg",
           "title": "Pinned PyTorch Geometric induced-subgraph pyg",
           "year": 2026,
@@ -10420,6 +10410,16 @@
           "venue": "DGL2.5 pinned original CPU build",
           "publication_url": "https://github.com/dmlc/dgl",
           "code_url": "https://github.com/dmlc/dgl",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-356",
+          "title": "subgraph / ego_graph — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -11508,16 +11508,6 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-380",
-          "title": "laplacian_spectrum / laplacian_matrix + eigh — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lanczos_lobpcg_sparse_eigensolvers",
           "title": "Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers",
           "year": 2026,
@@ -11534,6 +11524,46 @@
           "venue": "SciPy1.18.1",
           "publication_url": "https://github.com/scipy/scipy",
           "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lanczos_lobpcg_sparse",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_lobpcg",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-lobpcg",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_cupy_cupy_numpy_compatible",
+          "title": "Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible",
+          "year": 2026,
+          "venue": "CuPy14.2.0",
+          "publication_url": "https://github.com/cupy/cupy",
+          "code_url": "https://github.com/cupy/cupy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-380",
+          "title": "laplacian_spectrum / laplacian_matrix + eigh — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -12310,16 +12340,6 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-417",
-          "title": "Harmonic function / label spreading (no training) — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_pyg_node_learning_pyg_gcn_graphsage_gat",
           "title": "Pinned PyTorch Geometric node-learning pyg-gcn-graphsage-gat",
           "year": 2026,
@@ -12346,6 +12366,16 @@
           "venue": "DGL2.5 pinned original CPU build",
           "publication_url": "https://github.com/dmlc/dgl",
           "code_url": "https://github.com/dmlc/dgl",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-417",
+          "title": "Harmonic function / label spreading (no training) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -13393,22 +13423,22 @@
           "note": null
         },
         {
-          "paper_id": "networkx-extension-219",
-          "title": "HITS hubs and authorities — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": "https://doi.org/10.1145/324133.324140",
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_nx_cugraph_hits",
           "title": "Pinned nx-cugraph hits",
           "year": 2026,
           "venue": "nx-cugraph26.10.0",
           "publication_url": "https://github.com/rapidsai/nx-cugraph",
           "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-219",
+          "title": "HITS hubs and authorities — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1145/324133.324140",
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -13913,22 +13943,22 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "networkx-extension-207",
-          "title": "Brandes edge betweenness — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": "https://doi.org/10.1073/pnas.122653799",
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_nx_cugraph_edge_betweenness_centrality",
           "title": "Pinned nx-cugraph edge-betweenness-centrality",
           "year": 2026,
           "venue": "nx-cugraph26.10.0",
           "publication_url": "https://github.com/rapidsai/nx-cugraph",
           "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-207",
+          "title": "Brandes edge betweenness — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1073/pnas.122653799",
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -18790,22 +18820,22 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "networkx-extension-364",
-          "title": "Negative edge sampling (non-edges for link-prediction training) — NetworkX",
-          "year": 2026,
-          "venue": "Pinned NetworkX source",
-          "publication_url": null,
-          "code_url": "https://github.com/networkx/networkx",
-          "collection_metadata": null,
-          "note": null
-        },
-        {
           "paper_id": "2026_pyg_negative_edge_sampling_pyg",
           "title": "Pinned PyTorch Geometric negative-edge-sampling pyg",
           "year": 2026,
           "venue": "PyTorch Geometric 2.9.0 source pin",
           "publication_url": "https://github.com/pyg-team/pytorch_geometric",
           "code_url": "https://github.com/pyg-team/pytorch_geometric",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-364",
+          "title": "Negative edge sampling (non-edges for link-prediction training) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
         }
@@ -28581,6 +28611,75 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cupy-cupy-numpy-compatible",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lanczos-lobpcg-sparse",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "cupy-lobpcg",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "cupy",
+          "license": "MIT",
+          "source": "https://github.com/cupy/cupy",
+          "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "cupy",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+            "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {

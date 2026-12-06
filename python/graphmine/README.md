@@ -307,3 +307,28 @@ fallback. Lanczos rejects an identically zero Laplacian because originalARPACK
 fails that input; LOBPCG and the existing dense profile support it. Iteration
 caps are10000/1000, and unmet tolerance fails. Existing dense/native parameters
 and default solver behavior remain unchanged. See `docs-internal/extension/scipy_checks.json`.
+
+## Pinned CuPy GPU eigenpairs
+
+`graphmine[cupy]` pins the original CuPyCUDA12 release14.2.0, source commit
+`dc1552a32f5489bdf6a5a721dfd952a92d47d934`. All335 installed Python files
+match that source archive;62 tested Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The MIT license is retained
+in `python/graphmine/graphmine/upstream/cupy/`. This verified release replaces
+the inventory HEAD; no original source was changed.
+
+Laplacian eigenpairs expose three explicit GPU profiles:
+`cupy-lanczos-lobpcg-sparse` calls original `cupyx.scipy.sparse.linalg.eigsh`,
+`cupy-lobpcg` calls original `cupyx.scipy.sparse.linalg.lobpcg`, and
+`cupy-cupy-numpy-compatible` calls original `cupy.linalg.eigh`. Canonical
+normalization occurs on CPU; eigenvalue solving occurs on GPU; returned
+residuals and orthogonality are checked on CPU before success.
+
+Bounds are4000 vertices/50000 edges, finite float64 nonnegative weights,
+undirected graphs, rejected loops and summed parallels. Dense allows k<=n;
+sparse requires k<n; LOBPCG also requires n>=5k to prevent upstream dense
+fallback. Sparse iteration caps are10000/1000 with seeded initial vectors;
+failed residual or orthogonality tolerance returns an error. Typed vertex order
+is restored. Explicit CPU device requests reject these backends, and missing
+CuPy/GPU reports unavailable. Existing native/CPU defaults are unchanged.
+See `docs-internal/extension/cupy_checks.json` for tests, hashes and timings.

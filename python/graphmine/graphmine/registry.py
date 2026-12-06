@@ -65,6 +65,7 @@ def _load_unlocked():
             pyg_learning,
             dgl_learning,
             scipy_extension,
+            cupy_spectral,
             construction,
             density,
             entity_resolution,
