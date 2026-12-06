@@ -219,6 +219,13 @@ std::string backend_support_reason(const std::string& problem, const std::string
       }
     }
   }
+  if (backend == "metis") {
+    if (!args.contains("solution_quality") || args.at("solution_quality") != "approximate")
+      return "METIS requires solution_quality=approximate";
+    if (args.contains("objective") && args.at("objective") != "edge_cut")
+      return "METIS supports objective=edge_cut only";
+    return {};
+  }
   if (backend == "networkit" || backend == "lagraph" || backend == "cuplex" || backend == "fastqc") return {};
   if (backend == "cpp") return {};
   if (original_extension_backend(problem, backend))

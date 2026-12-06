@@ -56,3 +56,9 @@ invocation.
 6. Check feasible/materialized outputs independently where practical.
 7. Pass the preserved small correctness fixture through the library API.
 8. Survive the complete installed-target build and package-consumer link test.
+
+## Extension METIS (CSV 135)
+
+Optional isolated native `METIS_PartGraphKway` adapter implemented at pinned
+METIS/GKlib revisions. Focused public API, installed-consumer, OFF-build and
+shared regression acceptance are pending. See `docs-internal/extension/STATUS.md`.

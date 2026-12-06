@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 33,
-  "validated_backend_count": 56,
+  "problem_count": 34,
+  "validated_backend_count": 57,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman\u2013Ford",
+          "display_name": "LEMON Bellman–Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman\u2013Ford",
+          "display_name": "Boost.Graph Bellman–Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1216,6 +1216,49 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_private_fork_checks.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balanced-partitioning",
+      "research_problem": "balanced_graph_partitioning",
+      "usage": "graphmine run balanced-partitioning --backend metis --num-parts 2 --solution-quality approximate",
+      "backends": [
+        {
+          "id": "metis",
+          "display_name": "METIS multilevel k-way partitioning",
+          "topic": "balanced_graph_partitioning",
+          "source_commit": "f86e4e1cd6f891a22676845f6f38a278b028919c",
+          "validated": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "device": "cpu",
+          "library": "METIS / GKlib",
+          "license": "Apache-2.0",
+          "source": "https://github.com/KarypisLab/METIS",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "approximate_edge_cut",
+            "independent_balance_check"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "objective": "edge_cut only",
+            "direction": "undirected",
+            "weights": "positive integral vertex/edge weights; loops dropped; parallel edges collapsed or summed",
+            "integer_range": "vertices, edges, sum vertex weights and sum edge weights <= 2^29-1; internal idx_t/real_t are 64 bits",
+            "balance": "nonempty parts and exact decimal-rational lower/upper bounds independently verified; failure is not an infeasibility certificate",
+            "seed": 0,
+            "threads": 1
+          },
+          "validation_reports": [
+            "validation/extension/high-metis/native-completion.xml",
+            "validation/extension/high-metis/installed/summary.json"
           ]
         }
       ]

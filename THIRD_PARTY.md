@@ -187,3 +187,12 @@ The tested RMM pin is `5ab042503a8c01efa3dba058cbdc9405b84aacfb`; RAFT is
 paths are build/runtime prerequisites. This uses the upstream CSR-level solver
 entrypoints, including their pruning and maximality routines; GraphMine changes
 no upstream algorithm source. The native runtime remains C++17/C ABI 2.
+
+## METIS and GKlib (optional native worker)
+
+METIS is pinned at `f86e4e1cd6f891a22676845f6f38a278b028919c`; GKlib at
+`a4aeab508ee27ae102ce9b5fcc268615d07eb400`. Both are unchanged public
+submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
+`GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
+package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
+defaults OFF. No upstream patch or algorithm rewrite is applied.
