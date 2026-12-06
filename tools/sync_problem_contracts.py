@@ -27,6 +27,15 @@ def synchronize(*, write=False, category_only=False):
         path = ROOT / relative
         document = json.loads(path.read_text())
         stale = []
+        if collection == "included_topic_specs":
+            # This is the installed legacy class manifest, whose supported
+            # topics are declared by its actual executable problem entries.
+            # Additional runtimes live in the unified/global catalogs.
+            supported = {problem["topic_id"] for problem in document["problems"]}
+            stale.extend(record["spec"]["topic_id"] for record in document[collection]
+                         if record["spec"]["topic_id"] not in supported)
+            document[collection] = [record for record in document[collection]
+                                    if record["spec"]["topic_id"] in supported]
         for record in document[collection]:
             source = ROOT / record["source"]
             source.resolve().relative_to((ROOT / "problems").resolve())

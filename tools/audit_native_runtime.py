@@ -633,7 +633,7 @@ def audit(
     topics = {row["id"]: row for row in taxonomy["topics"]}
     contracts = [
         json.loads(path.read_text())
-        for path in sorted((ROOT / "problems").glob("[0-9][0-9]_*/problem.json"))
+        for path in sorted((ROOT / "problems").glob("[0-9]*_*/problem.json"))
     ]
     assert {row["topic_id"] for row in contracts} == set(topics) - {
         "graph_record_queries"

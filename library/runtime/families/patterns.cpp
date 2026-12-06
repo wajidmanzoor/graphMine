@@ -34,7 +34,22 @@ json::object triangles(const Graph& graph, const json::object& args, const std::
             "result_limit requires enumerate mode and a positive integer");
   }
   std::optional<std::uint64_t> gpu_count;
-  if (backend != "cpp") {
+  json::array vertex_counts;
+  json::array vertex_scores;
+  if (backend == "libcugraph-vertex-triangle-counting") {
+    const auto counts = cugraph_vertex_triangles(
+        weighted_graph(graph, false, false, "collapse", "outgoing", work), device, work);
+    require(counts.size() == graph.vertex_count(), "cuGraph omitted triangle vertices");
+    std::uint64_t sum = 0;
+    work.output(counts.size());
+    for (VertexIndex v = 0; v < counts.size(); ++v) {
+      sum += counts[v];
+      vertex_counts.push_back(json::object{{"vertex", id_json(graph.external_id(v))}, {"count", counts[v]}});
+      vertex_scores.push_back(json::object{{"vertex", id_json(graph.external_id(v))}, {"score", counts[v]}});
+    }
+    if (sum % 3 != 0) throw Failure("correctness_mismatch", "Vertex triangle counts do not sum to a multiple of three");
+    gpu_count = sum / 3;
+  } else if (backend != "cpp") {
 #ifdef GRAPHMINE_NATIVE_ORIGINAL_TRIANGLES
     TriangleOptions options;
     options.backend = backend == "tot" ? TriangleBackend::tot : TriangleBackend::wetric;
@@ -90,12 +105,15 @@ json::object triangles(const Graph& graph, const json::object& args, const std::
   } else
     count = *gpu_count;
   const bool complete = mode == "enumerate" && groups.size() == count;
+  json::object ports{
+      {"count", {{"type", "scalar"}, {"value", count}, {"complete", true}}},
+      {"groups", {{"type", "vertex_groups"}, {"value", groups}, {"complete", complete}}}};
+  if (backend == "libcugraph-vertex-triangle-counting")
+    ports["scores"] = {{"type", "vertex_scores"}, {"value", vertex_scores}, {"complete", true}};
   return {{"parameters",
            {{"mode", mode}, {"result_limit", limit ? json::value(*limit) : json::value(nullptr)}}},
-          {"result", {{"count", count}, {"groups", groups}}},
-          {"ports",
-           {{"count", {{"type", "scalar"}, {"value", count}, {"complete", true}}},
-            {"groups", {{"type", "vertex_groups"}, {"value", groups}, {"complete", complete}}}}},
+          {"result", {{"count", count}, {"groups", groups}, {"vertex_triangle_counts", vertex_counts}}},
+          {"ports", ports},
           {"complete", mode == "count" || complete},
           {"quality", "exact"}};
 }

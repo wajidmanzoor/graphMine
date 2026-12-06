@@ -25,12 +25,13 @@
       "name": "mode",
       "type": "enum",
       "required": false,
-      "description": "Optimization, parameterized decision, or heuristic feasible cover.",
+      "description": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged.",
       "default": "exact",
       "allowed_values": [
         "exact",
         "decision",
-        "heuristic"
+        "heuristic",
+        "approximate"
       ]
     },
     {
@@ -87,7 +88,8 @@
     "Validate optimum sizes and bounded decisions by exhaustive search on small graphs.",
     "Timeout without a witness is unknown, not proof that no cover exists.",
     "A size-only solver must declare that it did not return a witness.",
-    "The complement of a cover is independent, but maximality alone does not establish minimum cover size."
+    "The complement of a cover is independent, but maximality alone does not establish minimum cover size.",
+    "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
   ],
   "edge_cases": [
     "Edgeless graphs have an empty optimum cover.",
@@ -115,5 +117,8 @@
     "parameterized vertex cover",
     "k vertex cover"
   ],
-  "research_only": true
+  "research_only": true,
+  "extension_profiles": {
+    "networkx": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged."
+  }
 }

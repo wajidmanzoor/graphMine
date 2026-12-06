@@ -136,6 +136,12 @@ The upstream license is retained beside the font as `Inter-LICENSE.txt`.
 
 CSV rows 184, 208, 216 and 224 use the unchanged public cuGraph submodule at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (26.10.0), under [Apache-2.0](library/third_party/cugraph/upstream/LICENSE). [Provenance](library/third_party/cugraph/PROVENANCE.json) records the source archive and license hashes. GraphMine links the upstream native distribution and compiles only its own adapters; no upstream patch is applied.
 
+Rows 146, 157, 158, 202, 254, 255 and 276 reuse that same pinned source and
+native distribution for ECG, Leiden, Louvain, degrees, overlap, Sørensen and
+per-vertex triangle counts. Community methods are explicit heuristic modes;
+the remaining profiles preserve the existing exact graph contracts. Pinned
+cosine semantics differ from GraphMine's definition, so row 253 is deferred.
+
 ## NetworKit extension adapters
 
 CSV rows 142, 196, 210, 214, 226, 433 and 438 use the unchanged public
@@ -197,6 +203,75 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
 
+## NetworkX extension batch
+
+NetworkX is installed from unchanged public commit `b09a78d3536eb08b0874abe621c22eb7771a5c7c` (3.7.1rc0.dev0), under the [BSD-3-Clause license](python/graphmine/graphmine/upstream/networkx/LICENSE.txt). The [provenance lock](python/graphmine/graphmine/upstream/networkx/PROVENANCE.json) records the source archive SHA-256 and every shipped non-test Python source hash. The `reference` extra pins that archive; execution refuses a different source tree before recording the commit. No upstream patch is applied. SymPy supplies unchanged symbolic arithmetic for NetworkX graph polynomials. The Python runtime also uses its existing NumPy/SciPy dependencies.
+
+### FAISS CPU HNSW (CSV 358)
+
+Optional native CPU backend calls unchanged `IndexHNSWFlat::add/search` at
+`07979b10e64d39a611196483f103b2d7b349b5f7` from https://github.com/facebookresearch/faiss.
+The MIT license is retained and installed. `GRAPHMINE_WITH_FAISS` builds the
+generic CPU static library with GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK,
+compiler and source bytes are recorded in the verified dependency cache.
+The adapter requires explicit approximate search, preserving exact default.
+CSV 358's CUDA tier is corrected to native C++ CPU for this HNSW entrypoint;
+GPU IVF/CAGRA are not included. Distances are recomputed from original features
+for retrieved candidates; candidate membership remains approximate.
+### nauty 2.9.3 (CSV 246)
+
+Optional isolated native CPU worker calls unchanged `densenauty` from the
+official https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz archive, SHA-256
+`9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b`.
+The full official archive is retained with its Apache-2.0 COPYRIGHT and license.
+`GRAPHMINE_WITH_NAUTY` builds upstream configure/make without algorithm edits;
+compiler configuration, generated header and installed artifacts are recorded
+in the verified reusable cache.
+
+The shared graph-isomorphism-canonical-labeling contract keeps `mode=tree`
+and adds explicit canonical_labeling and isomorphism modes. General modes
+preserve direction and optional vertex type colors; loops are dropped, parallel
+edges collapse, and weights/edge labels are ignored. Canonical forms use the
+`nauty-2.9.3-dense-v1` namespace. Each dense matrix is limited to 128 MiB, with
+two matrices plus upstream workspace. Outer deadlines cancel the worker group.
+### gBolt (CSV 283)
+
+Optional native CPU backend uses unchanged gSpan executable at
+`83774d171c99fc22756d790c39d0158ec613e786` from https://github.com/Jokeren/gBolt,
+under BSD-2-Clause. Its cxxopts submodule is pinned at
+`a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5`, MIT. Both notices are installed.
+Enable `GRAPHMINE_WITH_GBOLT`; initialize the gBolt and nested cxxopts submodules.
+The serial upstream CLI runs in an isolated worker; `connected_only=true` and
+`induced=false` are required. Typed labels and transaction IDs are restored;
+existing native canonicalization and exact support filtering preserve output semantics.
+The build supplies the omitted `<limits>` include through compiler configuration,
+with no source modifications; provenance/cache checks cover both upstream pins.
+## cuVS IVF-Flat (optional native GPU worker)
+
+CSV 357 uses unchanged cuVS at `24ee1bf1cb17cad0ac611e39643af39ee1870124`
+(26.10.0), matching the installed official `libcuvs-cu12` distribution. This
+replaces the provisional research-source pin for this API integration. The
+original NN-Descent research record retains its own pin. `GRAPHMINE_WITH_CUVS`
+defaults OFF. The build verifies the source gitlink, pristine checkout, package
+GIT_COMMIT and public C headers. cuVS itself is reused, not rebuilt locally.
+
+The isolated native worker calls `cuvsIvfFlatBuild` and `cuvsIvfFlatSearch`.
+DLPack 0.8 header/LICENSE are unchanged at `365b823cedb281cd0240ca601aba9b78771f91a3`.
+Both licenses are Apache-2.0 and installed with the consumer. Runtime evidence
+records the actual worker and linked native dependency hashes. No Python runtime
+or Python cuVS call is used.
+## KaMIS ReduMIS (optional native CPU worker)
+
+CSV 309 pins the unchanged public KaMIS submodule at
+`2e4b3861b8063f05e8520434b97ce59e21ca49e7`. `GRAPHMINE_WITH_KAMIS` defaults
+OFF. The upstream `redumis` executable is installed as `graphmine-worker-kamis`;
+GraphMine converts the normalized graph to METIS text and checks its membership
+mask. No upstream source is patched. The build disables host-specific `-march=native`.
+
+The root license is MIT. Argtable uses BSD-3-Clause, and the bundled matching
+source carries BSD-3-Clause-LBNL including its additional enhancements paragraph.
+The root/Argtable licenses and embedded matching/LinearTime notice-bearing sources
+are installed verbatim. See `library/third_party/kamis/PROVENANCE.json`.
 ## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
 
 `GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated

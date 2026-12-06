@@ -213,6 +213,7 @@ def _transaction_candidates(host, args, work):
             description="Collapse requires identical selected edge types.",
         ),
         "include_supporting_graph_ids": P("boolean", default=False),
+        "connected_only": P("boolean", default=False),
     },
 )
 def frequent_subgraphs(collection, args, work, backend):
@@ -244,6 +245,10 @@ def frequent_subgraphs(collection, args, work, backend):
         transaction_id = graph.to_canonical()["graph"]["id"]
         seen = set()
         for candidate in _transaction_candidates(host, args, work):
+            if args.get("connected_only", False):
+                import networkx as nx
+                if not nx.is_connected(candidate.to_undirected(), backend="networkx"):
+                    continue
             key, pattern, _ = _canonical(candidate, vertex_field, edge_field, work)
             if key in seen:
                 continue

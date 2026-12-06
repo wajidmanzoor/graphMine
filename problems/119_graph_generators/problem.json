@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_generators",
+  "name": "Random graph generators",
+  "category": "preparation",
+  "problem_statement": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "model",
+      "type": "enum",
+      "required": false,
+      "default": "erdos_renyi",
+      "allowed_values": [
+        "erdos_renyi",
+        "barabasi_albert",
+        "lfr"
+      ],
+      "description": "model"
+    },
+    {
+      "name": "n",
+      "type": "integer",
+      "required": true,
+      "description": "n"
+    },
+    {
+      "name": "probability",
+      "type": "number",
+      "required": false,
+      "default": 0.1,
+      "description": "probability"
+    },
+    {
+      "name": "attachment_edges",
+      "type": "integer",
+      "required": false,
+      "default": 1,
+      "description": "attachment edges"
+    },
+    {
+      "name": "directed",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "directed"
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "description": "seed"
+    },
+    {
+      "name": "tau1",
+      "type": "number",
+      "required": false,
+      "default": 3.0,
+      "description": "tau1"
+    },
+    {
+      "name": "tau2",
+      "type": "number",
+      "required": false,
+      "default": 1.5,
+      "description": "tau2"
+    },
+    {
+      "name": "mixing",
+      "type": "number",
+      "required": false,
+      "default": 0.1,
+      "description": "mixing"
+    },
+    {
+      "name": "average_degree",
+      "type": "number",
+      "required": false,
+      "default": 5.0,
+      "description": "average degree"
+    },
+    {
+      "name": "min_community",
+      "type": "integer",
+      "required": false,
+      "default": 20,
+      "description": "min community"
+    },
+    {
+      "name": "max_iterations",
+      "type": "integer",
+      "required": false,
+      "default": 500,
+      "description": "max iterations"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "graph",
+      "type": "graph",
+      "description": "Typed graph port for the selected mode."
+    },
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+    "exactness": "exact",
+    "normalization": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}
