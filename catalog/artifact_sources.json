@@ -3595,6 +3595,23 @@
       "license": "GPL-3.0-or-later",
       "backend_id": "kahypar",
       "execution_validation": "See docs-internal/extension/high_kahypar_checks.json for focused and shared checkpoint status."
+    },
+    {
+      "topic_id": "community_detection",
+      "paper_id": "2008_infomap",
+      "year": 2008,
+      "venue": "PNAS",
+      "publication_url": "https://doi.org/10.1073/pnas.0706851105",
+      "code_url": "https://github.com/mapequation/infomap",
+      "code_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+      "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt",
+      "license_note": "S3 inclusion approved; GPL-3.0-or-later and bundled MIT notices retained.",
+      "research_collection_only": false,
+      "title": "Infomap map equation community detection",
+      "vendored_code_root": "library/third_party/infomap/upstream",
+      "license": "GPL-3.0-or-later",
+      "backend_id": "infomap",
+      "execution_validation": "docs-internal/extension/high_infomap_checks.json"
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

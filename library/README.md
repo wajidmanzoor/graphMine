@@ -349,3 +349,20 @@ Positive integer weights and conservative signed integer bounds apply. Coverage,
 nonempty parts, exact balance and objective are independently verified. Failures
 do not certify infeasibility. Installed packages retain upstream and dependency
 notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.
+
+## Optional Infomap community detection (CSV 141)
+
+S3-approved `GRAPHMINE_WITH_INFOMAP=ON` builds unchanged pinned GPL-3.0-or-later
+Infomap in a native worker; default OFF. Its source pin and bundled MIT notices
+are in `library/third_party/infomap/PROVENANCE.json`. The verified static package
+cache avoids recompiling unchanged source. Build-time Python is not used during
+execution; installed C/C++17 consumers call the same native worker.
+
+Select `method=infomap`, `solution_quality=heuristic`, `quality_function=modularity`,
+`resolution=1` and an explicit positive uint32 `seed`. Upstream two-level
+undirected flow and one trial minimize map-equation codelength. The existing
+quality score remains diagnostic modularity; `codelength_bits` reports the actual
+Infomap objective. Both values are independently checked on the normalized
+original graph. Positive normalized weights, at least one vertex and finite
+float64 degree totals are required. Isolates retain typed IDs. No global optimum
+is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.

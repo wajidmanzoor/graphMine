@@ -3179,7 +3179,8 @@
         "default": "objective_optimization",
         "enum": [
           "objective_optimization",
-          "label_propagation"
+          "label_propagation",
+          "infomap"
         ]
       },
       "label_propagation_iterations": {

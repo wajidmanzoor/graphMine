@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 35,
-  "validated_backend_count": 59,
+  "validated_backend_count": 60,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -479,6 +479,39 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_lagraph_checks.json"
+          ]
+        },
+        {
+          "id": "infomap",
+          "display_name": "Infomap two-level map equation",
+          "topic": "community_detection",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Infomap",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "map_equation",
+            "weighted_undirected"
+          ],
+          "limits": {
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim"
+          },
+          "validation_reports": [
+            "validation/extension/high-infomap/enabled-completion.xml",
+            "validation/extension/high-infomap/installed/summary.json"
           ]
         }
       ]

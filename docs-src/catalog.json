@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "0b336e2a3a4c57550399b3c3cd9f350e01a5334a4aabae8a4894074e56646a34",
+  "native_implementation_sha256": "d1047dc17db4c9701c4699adb903a9ae4ead5ee93b0d05be294403d40f35c362",
   "source_sha256": {
-    "catalog/algo.json": "796f5a709403e1334f8fbf941304f16c97c9284265d67e50d7f1b3755924c219",
-    "catalog/artifact_sources.json": "35ec9dd29823bb25e8a750498641d86b7ecf8cd1f295596aa9a0632aabcb7b96",
+    "catalog/algo.json": "1cd6641b680434560334fa718f5613229ecf61161881e7a225b540b1b06d2caf",
+    "catalog/artifact_sources.json": "5fbbfd8efd351db5ddba214fabc8bf1ea776939dd8f1fb757618edbef0fdd10b",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
     "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
@@ -25,7 +25,7 @@
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "256c50d0a006666e4451a93acb67fccece304c3601fad077326aca9e75c939cc",
+    "problems/16_community_detection/problem.json": "4ecda564aacebed42065323dddaa03f65e042c87829c350e34f88a855ff17b7a",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
     "problems/19_link_prediction/problem.json": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 237
+    "research_algorithms": 238
   },
   "families": [
     {
@@ -3851,9 +3851,10 @@
             "default": "objective_optimization",
             "allowed_values": [
               "objective_optimization",
-              "label_propagation"
+              "label_propagation",
+              "infomap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -3862,6 +3863,14 @@
             "default": 1000,
             "constraints": ">=1",
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
           }
         ],
         "required_outputs": [
@@ -3896,6 +3905,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -3903,12 +3917,14 @@
           "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
-          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",
@@ -4001,6 +4017,16 @@
           "venue": "Pinned LAGraph 1.2.2 source",
           "publication_url": null,
           "code_url": "https://github.com/GraphBLAS/LAGraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2008_infomap",
+          "title": "Infomap map equation community detection",
+          "year": 2008,
+          "venue": "PNAS",
+          "publication_url": "https://doi.org/10.1073/pnas.0706851105",
+          "code_url": "https://github.com/mapequation/infomap",
           "collection_metadata": null,
           "note": null
         }
@@ -13381,7 +13407,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -13434,7 +13460,8 @@
           "default": "objective_optimization",
           "choices": [
             "objective_optimization",
-            "label_propagation"
+            "label_propagation",
+            "infomap"
           ]
         },
         "label_propagation_iterations": {
@@ -13518,6 +13545,28 @@
             "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
             "quality_score": "diagnostic modularity at resolution 1; not an optimization claim",
             "license_file": "library/third_party/lagraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "infomap",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Infomap",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim",
+            "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt"
           }
         },
         {
@@ -16660,7 +16709,7 @@
         {
           "id": "kahypar",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "KaHyPar",

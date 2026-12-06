@@ -91,6 +91,8 @@ json::object mt_kahypar_call(std::size_t, const json::array&, const json::object
 json::object hypergraph_partitioning_backend(const json::value&, const json::object&, const std::string&, Work&);
 bool metis_compiled() noexcept;
 json::object metis_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
+bool infomap_compiled() noexcept;
+json::object infomap_call(const WeightedGraph&, bool, const std::string&, const json::object&, Work&);
 bool lagraph_compiled() noexcept;
 json::object lagraph_call(const WeightedGraph& graph, bool weighted, const std::string& operation,
                          const json::object& parameters, Work& work);
