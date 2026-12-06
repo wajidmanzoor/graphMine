@@ -40,7 +40,10 @@
     "objective": "d dominates v iff every source-v path contains d.",
     "exactness": "exact",
     "normalization": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "dominator-tree/boost": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents."
+    }
   },
   "validation_rules": [
     "Reject unsupported direction and parameter modes.",

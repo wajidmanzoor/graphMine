@@ -92,6 +92,8 @@ json::object lagraph_call(const WeightedGraph& graph, bool weighted, const std::
 bool lemon_compiled() noexcept;
 json::object lemon_shortest_paths(const Graph&, const json::object&, Work&);
 bool boost_graph_compiled() noexcept;
+std::vector<VertexIndex> boost_cardinality_matching(std::size_t,const std::vector<std::pair<VertexIndex,VertexIndex>>&,Work&);
+json::object boost_extension(const std::string&, const Graph&, const json::object&, const std::string&, Work&);
 json::object boost_bellman_ford(const Graph&, const json::object&, Work&);
 json::object boost_closeness(const Graph&, const json::object&, Work&);
 json::object networkit_call(const WeightedGraph&, bool weighted, const std::string& operation,
@@ -157,6 +159,7 @@ struct IntegerFlowArc {
   VertexIndex source, target;
   std::int64_t capacity;
 };
+std::vector<std::int64_t> boost_flow(std::size_t, const std::vector<IntegerFlowArc>&, VertexIndex, VertexIndex, const std::string&, Work&);
 json::array original_optimization_backends(const std::string& problem);
 std::vector<std::int64_t> original_flow(std::size_t, const std::vector<IntegerFlowArc>&,
                                         VertexIndex, VertexIndex, int, Work&);

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 118,
-  "validated_backend_count": 195,
+  "problem_count": 119,
+  "validated_backend_count": 210,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -681,6 +681,40 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             291
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / VF2 induced/noninduced matching",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "vertex_predicates": {
+              "choices": [
+                []
+              ]
+            },
+            "edge_predicates": {
+              "choices": [
+                []
+              ]
+            },
+            "scope": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete.",
+            "query_vertices_maximum": 128
+          },
+          "extension_csv_ids": [
+            289
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -1420,6 +1454,52 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             96
+          ]
+        },
+        {
+          "id": "boost-dinic-edmonds-karp",
+          "display_name": "Boost Graph / Edmonds-Karp maximum flow",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+          },
+          "extension_csv_ids": [
+            94
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
+        },
+        {
+          "id": "boost-push-relabel",
+          "display_name": "Boost Graph / Push-relabel maximum flow",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+          },
+          "extension_csv_ids": [
+            97
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -2780,6 +2860,34 @@
           "extension_csv_ids": [
             43
           ]
+        },
+        {
+          "id": "boost-bidirectional-dijkstra-point",
+          "display_name": "Boost Graph / A* with zero admissible heuristic",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "weight_policy": {
+              "choices": [
+                "nonnegative"
+              ]
+            },
+            "scope": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering."
+          },
+          "extension_csv_ids": [
+            42
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
         }
       ]
     },
@@ -3130,6 +3238,47 @@
           "extension_csv_ids": [
             8
           ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Hawick-James elementary circuits",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "task": {
+              "choices": [
+                "all_cycles"
+              ]
+            },
+            "parallel_edge_policy": {
+              "choices": [
+                "collapse_first"
+              ]
+            },
+            "chronological_order_required": {
+              "choices": [
+                false
+              ]
+            },
+            "scope": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim.",
+            "max_hops": {
+              "maximum": 1024
+            }
+          },
+          "extension_csv_ids": [
+            7
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
         }
       ]
     },
@@ -3298,6 +3447,29 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             24
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Lengauer-Tarjan dominators",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents."
+          },
+          "extension_csv_ids": [
+            22
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -3504,6 +3676,52 @@
           "extension_csv_ids": [
             30
           ]
+        },
+        {
+          "id": "boost-johnson-s-all",
+          "display_name": "Boost Graph / Johnson all-pairs shortest paths",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+          },
+          "extension_csv_ids": [
+            29
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
+        },
+        {
+          "id": "boost-floyd-warshall",
+          "display_name": "Boost Graph / Floyd-Warshall all-pairs shortest paths",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+          },
+          "extension_csv_ids": [
+            32
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
         }
       ]
     },
@@ -3545,6 +3763,34 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             37
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Bellman-Ford negative-cycle detection",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "source": {
+              "choices": [
+                null
+              ]
+            },
+            "scope": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs."
+          },
+          "extension_csv_ids": [
+            36
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -3630,6 +3876,29 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             58
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Transitive reduction and SCC condensation",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping."
+          },
+          "extension_csv_ids": [
+            57
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -3930,6 +4199,34 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             83
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Stoer-Wagner minimum cut",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "mode": {
+              "choices": [
+                "edge"
+              ]
+            },
+            "scope": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights."
+          },
+          "extension_csv_ids": [
+            80
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -5330,6 +5627,39 @@
           "extension_csv_ids": [
             297
           ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Checked Edmonds cardinality matching",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "objective": {
+              "choices": [
+                "maximum_cardinality"
+              ]
+            },
+            "weight_mode": {
+              "choices": [
+                "unweighted"
+              ]
+            },
+            "scope": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained."
+          },
+          "extension_csv_ids": [
+            296
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
+          ]
         }
       ]
     },
@@ -5773,6 +6103,54 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             337
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Kamada-Kawai layout",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "approximate",
+          "limits": {
+            "force_model": {
+              "choices": [
+                "kamada_kawai"
+              ]
+            },
+            "dimensions": {
+              "choices": [
+                2
+              ]
+            },
+            "random_seed": {
+              "choices": [
+                0
+              ]
+            },
+            "force_tolerance": {
+              "choices": [
+                1e-06
+              ]
+            },
+            "solution_quality": {
+              "choices": [
+                "approximate"
+              ]
+            },
+            "scope": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling."
+          },
+          "extension_csv_ids": [
+            336
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -6420,6 +6798,29 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             425
+          ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Boyer-Myrvold planarity",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "limits": {
+            "scope": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped."
+          },
+          "extension_csv_ids": [
+            423
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]
@@ -7375,6 +7776,36 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             417
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-reordering",
+      "research_problem": "graph_reordering",
+      "usage": "graphmine-python run graph-reordering",
+      "backends": [
+        {
+          "id": "boost",
+          "display_name": "Boost Graph / Reverse Cuthill-McKee ordering",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "approximate",
+          "limits": {
+            "scope": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
+          },
+          "extension_csv_ids": [
+            349
+          ],
+          "completion_gate": "focused_fixture_passed; shared_native_installed_CI_checkpoint_pending",
+          "validation_reports": [
+            "validation/extension/boost/focused.xml"
           ]
         }
       ]

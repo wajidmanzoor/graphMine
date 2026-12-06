@@ -172,4 +172,5 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/resistance_distance"></span>
 <span id="problem/spectral_embedding"></span>
 <span id="problem/graph_isomorphism_canonical_labeling"></span>
+<span id="problem/graph_reordering"></span>
 </div>

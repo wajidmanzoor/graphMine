@@ -23,6 +23,7 @@ COMPLETION_MODULES = {
     "test_native_networkit_extension.py",
     "test_native_lemon_extension.py",
     "test_native_boost_extension.py",
+    "test_native_boost_remaining_extension.py",
     "test_native_lagraph_extension.py",
     "test_native_metis_extension.py",
     "test_native_private_fork_extension.py",

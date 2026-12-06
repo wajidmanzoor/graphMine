@@ -1747,6 +1747,30 @@
       "problems": [
         "link-prediction"
       ]
+    },
+    {
+      "id": "extension-boost-reordering-direct",
+      "family": "preparation",
+      "question": "Apply reverse Cuthill-McKee to obtain a graph vertex permutation.",
+      "problems": [
+        "graph-reordering"
+      ]
+    },
+    {
+      "id": "extension-boost-reordering-vague",
+      "family": "preparation",
+      "question": "Reorder my graph vertices and report bandwidth before and after.",
+      "problems": [
+        "graph-reordering"
+      ]
+    },
+    {
+      "id": "extension-boost-reordering-near-miss",
+      "family": "preparation",
+      "question": "Extract the subgraph induced by these vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
     }
   ]
 }

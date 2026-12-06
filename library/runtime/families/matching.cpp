@@ -357,6 +357,21 @@ json::object bipartite_matching(const Graph& graph, const json::object& args,
   } else {
     left=sides(graph,work); edges=normalized(graph,&left,objective,work);
   }
+  if (backend == "boost") {
+    if(objective!="maximum_cardinality" || mode!="unweighted")throw Failure("unsupported_input","Boost bipartite matching supports unweighted maximum_cardinality only");
+    std::vector<std::pair<VertexIndex,VertexIndex>> input;
+    for(const auto& edge:edges)input.emplace_back(edge.u,edge.v);
+    const auto mate=boost_cardinality_matching(graph.vertex_count(),input,work);
+    std::vector<std::size_t> chosen;
+    for(std::size_t i=0;i<edges.size();++i)if(mate[edges[i].u]==edges[i].v)chosen.push_back(i);
+    const auto left_count=std::count(left.begin(),left.end(),true);
+    const auto required=std::min<std::size_t>(left_count,graph.vertex_count()-left_count);
+    if(perfect && chosen.size()!=required)return {{"parameters",parameters},{"result",{{"matching_edges",json::array{}},{"matching_size",0},{"objective_value",nullptr},{"optimal",false},{"feasible",false},{"infeasibility_certified",true},{"maximum_matching_size",chosen.size()}}},{"ports",json::object{}},{"complete",true},{"quality","exact"},{"diagnostics",{{"solver","boost::checked_edmonds_maximum_cardinality_matching"}}}};
+    auto output=selected_output(graph,edges,chosen,parameters,&left,work);
+    output.at("diagnostics").as_object()["solver"]="boost::checked_edmonds_maximum_cardinality_matching";
+    output.at("diagnostics").as_object()["algorithm_attribution"]="Edmonds augmenting paths, not Hopcroft-Karp";
+    return output;
+  }
   const auto result = assign(graph.vertex_count(), left, edges, objective, perfect, work);
   if (!result.feasible)
     return {{"parameters", parameters},

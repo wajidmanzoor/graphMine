@@ -50,7 +50,10 @@
     "objective": "Reduction preserves DAG reachability; condensation quotients by strongly connected components.",
     "exactness": "exact",
     "normalization": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "transitive-reduction-condensation/boost": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping."
+    }
   },
   "validation_rules": [
     "Reject unsupported direction and parameter modes.",

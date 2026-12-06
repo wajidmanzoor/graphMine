@@ -46,7 +46,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional) | `hungarian-cuda` (optional build) | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `boost`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -72,6 +72,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Dense Hungarian assignment — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Hopcroft–Karp (max cardinality) — NetworkX](https://doi.org/10.1137/0202019). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Checked Edmonds cardinality matching — Boost Graph](https://doi.org/10.1137/0202019). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## General-Graph Weighted Matching {#general_graph_weighted_matching}
 

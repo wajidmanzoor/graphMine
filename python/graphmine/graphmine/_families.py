@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "c48eaeee8f76ca63db9b670ddbde51f8a3a48db75b16e3c75eddfb198417eef3"
+SOURCE_SHA256 = "fcc75abbae4f5ea4f087ff6d81b79e42f0db3b257e599ae53a74d9dd68cbfe93"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -185,7 +185,8 @@ FAMILIES = [{'id': 'records',
                'graph-generators',
                'line-graph-projection',
                'negative-edge-sampling',
-               'graph-summarization']},
+               'graph-summarization',
+               'graph-reordering']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
   'description': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute '
@@ -1156,7 +1157,17 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                         'Dedensification preserves original typed vertices '
                                                         'and adds identified compressor nodes. No k-SNAP or '
                                                         'learned compression is claimed.',
-                                         'topic': 'graph_summarization'}},
+                                         'topic': 'graph_summarization'},
+                 'graph-reordering': {'title': 'Reorder graph vertices',
+                                      'description': 'Return a complete vertex permutation and inverse '
+                                                     'position mapping for a declared reordering heuristic. '
+                                                     'Reverse Cuthill-McKee uses the simple undirected '
+                                                     'projection, dropping loops and collapsing reciprocal '
+                                                     'or parallel edges; weights are ignored. Report '
+                                                     'before/after adjacency bandwidth without claiming '
+                                                     'minimum bandwidth or guaranteed improvement. Preserve '
+                                                     'typed original IDs.',
+                                      'topic': 'graph_reordering'}},
  'spectral': {'laplacian-eigenpairs': {'title': 'Compute Laplacian eigenvalues and eigenvectors',
                                        'description': 'Native LAPACK symmetric eigensolver with '
                                                       'independently recomputed absolute residual and '
@@ -2068,4 +2079,11 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                          'collapse parallel edges, and ignore weights and '
                                                          'labels. Return a typed source-to-target mapping '
                                                          'when isomorphic. General graph canonical labeling '
-                                                         'is not claimed.'}}
+                                                         'is not claimed.'},
+ 'graph_reordering': {'title': 'Graph reordering',
+                      'description': 'Return a complete vertex permutation and inverse position mapping for '
+                                     'a declared reordering heuristic. Reverse Cuthill-McKee uses the simple '
+                                     'undirected projection, dropping loops and collapsing reciprocal or '
+                                     'parallel edges; weights are ignored. Report before/after adjacency '
+                                     'bandwidth without claiming minimum bandwidth or guaranteed '
+                                     'improvement. Preserve typed original IDs.'}}

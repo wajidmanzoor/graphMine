@@ -106,7 +106,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative` (optional build), `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -137,6 +137,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - Bellman–Ford (negative weights) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [A* / bidirectional Dijkstra (point-to-point) — NetworkX](https://doi.org/10.1109/TSSC.1968.300136). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - single_source_dijkstra — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [A* with zero admissible heuristic — Boost Graph](https://doi.org/10.1109/TSSC.1968.300136). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
 
@@ -160,7 +161,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `boost-johnson-s-all`, `boost-floyd-warshall`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.
 
@@ -187,6 +188,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph origin-destination shortest distances (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - [Johnson's all-pairs (negative weights) — NetworkX](https://doi.org/10.1145/321992.321993). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Floyd–Warshall — NetworkX](https://doi.org/10.1145/367766.368168). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Johnson all-pairs shortest paths — Boost Graph](https://doi.org/10.1145/321992.321993). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [Floyd-Warshall all-pairs shortest paths — Boost Graph](https://doi.org/10.1145/367766.368168). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Single-Source Widest Paths {#widest_paths}
 
@@ -350,7 +353,7 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `networkx` (python; optional), `networkx-yen-s-k` (python; optional) | — | Exact |
+| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `boost`, `networkx` (python; optional), `networkx-yen-s-k` (python; optional) | — | Exact |
 
 **`bounded-paths-cycles`** — Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.
 
@@ -376,6 +379,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Elementary cycle enumeration — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Yen's k shortest simple paths — NetworkX](https://doi.org/10.1287/mnsc.17.11.712). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Johnson / Hawick–James elementary cycles — NetworkX](https://doi.org/10.1137/0204007). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Hawick-James elementary circuits — Boost Graph](https://doi.org/10.1137/0204007). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Transitive Closure and Reachability Indexing {#transitive_closure_reachability}
 
@@ -579,9 +583,9 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`dominator-tree`](../explorer.md#problem/dominator_tree) | `networkx` (python; optional) | — | Exact |
+| [`dominator-tree`](../explorer.md#problem/dominator_tree) | `boost`, `networkx` (python; optional) | — | Exact |
 
-**`dominator-tree`** — Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
+**`dominator-tree`** — Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
 
 ### Run it
 
@@ -601,6 +605,7 @@ The [problem details](../explorer.md#problem/dominator_tree) list required param
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Lengauer–Tarjan — NetworkX](https://doi.org/10.1145/357062.357071). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Lengauer-Tarjan dominators — Boost Graph](https://doi.org/10.1145/357062.357071). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Eulerian path and eulerization {#eulerian_path}
 
@@ -751,9 +756,9 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`negative-cycles-min-mean-cycle`](../explorer.md#problem/negative_cycles_min_mean_cycle) | `networkx` (python; optional) | — | Exact |
+| [`negative-cycles-min-mean-cycle`](../explorer.md#problem/negative_cycles_min_mean_cycle) | `boost`, `networkx` (python; optional) | — | Exact |
 
-**`negative-cycles-min-mean-cycle`** — Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.
+**`negative-cycles-min-mean-cycle`** — Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.
 
 ### Run it
 
@@ -773,6 +778,7 @@ The [problem details](../explorer.md#problem/negative_cycles_min_mean_cycle) lis
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Negative-cycle detection, Karp / Howard min-mean cycle — NetworkX](https://doi.org/10.1016/0012-365X(78)90011-0). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Bellman-Ford negative-cycle detection — Boost Graph](https://doi.org/10.1016/0012-365X(78)90011-0). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Transitive reduction and condensation {#transitive_reduction_condensation}
 
@@ -794,7 +800,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`transitive-reduction-condensation`](../explorer.md#problem/transitive_reduction_condensation) | `networkx` (python; optional) | — | Exact |
+| [`transitive-reduction-condensation`](../explorer.md#problem/transitive_reduction_condensation) | `boost`, `networkx` (python; optional) | — | Exact |
 
 **`transitive-reduction-condensation`** — Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.
 
@@ -816,6 +822,7 @@ The [problem details](../explorer.md#problem/transitive_reduction_condensation) 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - Transitive reduction, SCC condensation DAG — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Transitive reduction and SCC condensation — Boost Graph. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Approximate traveling salesperson {#traveling_salesperson}
 

@@ -584,6 +584,11 @@
       "title": "SNAP aggregation and dedensification",
       "description": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
       "topic": "graph_summarization"
+    },
+    "graph-reordering": {
+      "title": "Reorder graph vertices",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "topic": "graph_reordering"
     }
   },
   "spectral": {

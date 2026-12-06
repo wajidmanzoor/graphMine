@@ -661,3 +661,7 @@ installed-consumer, worker containment, oracle, catalog and CUDA-off checks.
 It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
+
+## Boost.Graph graph-reordering contract
+
+CSV349 adds `graph-reordering` to preparation as formal126. Reverse Cuthill-McKee returns a permutation and inverse mapping plus measured adjacency bandwidth; it is a heuristic without a minimum-bandwidth or improvement guarantee. No new family is needed. Gorder and Rabbit Order are not included.

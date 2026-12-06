@@ -26,6 +26,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Line graph and bipartite projection](#line_graph_projection)
 - [Negative edge sampling](#negative_edge_sampling)
 - [SNAP aggregation and dedensification](#graph_summarization)
+- [Graph reordering](#graph_reordering)
 
 ## Graph-Based Entity Resolution and Rule-Based Blocking {#entity_resolution_blocking}
 
@@ -383,7 +384,7 @@ The declared force model updates these positions; a useful drawing is not a stru
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional), `networkx-kamada-kawai` (python; optional) | — | Heuristic |
+| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `boost`, `networkx` (python; optional), `networkx-kamada-kawai` (python; optional) | — | Heuristic |
 
 **`force-directed-layout`** — Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.
 
@@ -408,6 +409,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph ForceAtlas2 layout — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - Kamada–Kawai — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - spring_layout (Fruchterman–Reingold) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Kamada-Kawai layout — Boost Graph. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Random graph generators {#graph_generators}
 
@@ -580,3 +582,48 @@ The [problem details](../explorer.md#problem/graph_summarization) list required 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - SNAP / k-SNAP aggregation, dedensification — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Graph reordering {#graph_reordering}
+
+Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.
+
+$$
+bandwidth(pi) = max_{uv in E} |pi(u)-pi(v)|, or zero when E is empty.
+$$
+
+pi is the returned one-to-one mapping from original vertex IDs to positions0..n-1.
+
+**Example question:** “Can reverse Cuthill-McKee reorder this graph and report its adjacency bandwidth?”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Approximate heuristic. No minimum-bandwidth or guaranteed-improvement claim.
+
+**Required outputs:** `ordering`, `mapping`, `bandwidth`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-reordering`](../explorer.md#problem/graph_reordering) | `boost` | — | Heuristic |
+
+**`graph-reordering`** — Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-reordering INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_reordering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/126_graph_reordering/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Reverse Cuthill-McKee ordering — Boost Graph](https://doi.org/10.1145/2882903.2915220). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).

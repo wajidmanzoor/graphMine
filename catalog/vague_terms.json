@@ -807,6 +807,19 @@
       "families": [
         "similarity"
       ]
+    },
+    {
+      "term": "graph reordering",
+      "question": "Which ordering heuristic should produce the vertex permutation?",
+      "interpretations": [
+        {
+          "problem": "graph-reordering",
+          "label": "Reverse Cuthill-McKee permutation"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
     }
   ]
 }

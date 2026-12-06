@@ -1181,6 +1181,36 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "boost": {
+      "title": "Find matches for a supplied graph pattern — boost",
+      "description": "Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "vertex_predicates": {
+          "choices": [
+            []
+          ]
+        },
+        "edge_predicates": {
+          "choices": [
+            []
+          ]
+        },
+        "scope": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete.",
+        "query_vertices_maximum": 128,
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "gmatch": {
       "title": "Find matches for a supplied graph pattern — gmatch",
       "description": "Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.",
@@ -1875,6 +1905,50 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "boost": {
+      "title": "Compute a force-directed network drawing — boost",
+      "description": "Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "approximate",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "heuristic",
+        "evidence_status": "requires_matching_validation_report",
+        "force_model": {
+          "choices": [
+            "kamada_kawai"
+          ]
+        },
+        "dimensions": {
+          "choices": [
+            2
+          ]
+        },
+        "random_seed": {
+          "choices": [
+            0
+          ]
+        },
+        "force_tolerance": {
+          "choices": [
+            1e-06
+          ]
+        },
+        "solution_quality": {
+          "choices": [
+            "approximate"
+          ]
+        },
+        "scope": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "networkx": {
       "title": "Compute a force-directed network drawing — networkx",
       "description": "Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.",
@@ -2367,6 +2441,43 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "boost": {
+      "title": "Enumerate bounded simple paths or cycles — boost",
+      "description": "Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "task": {
+          "choices": [
+            "all_cycles"
+          ]
+        },
+        "parallel_edge_policy": {
+          "choices": [
+            "collapse_first"
+          ]
+        },
+        "chronological_order_required": {
+          "choices": [
+            false
+          ]
+        },
+        "scope": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim.",
+        "max_hops": {
+          "maximum": 1024
+        },
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
     "networkx": {
@@ -3965,6 +4076,30 @@
         "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
+    "boost-bidirectional-dijkstra-point": {
+      "title": "Shortest weighted paths from one vertex — boost-bidirectional-dijkstra-point",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
+      "backend_id": "boost-bidirectional-dijkstra-point",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "weight_policy": {
+          "choices": [
+            "nonnegative"
+          ]
+        },
+        "scope": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "cugraph": {
       "title": "Shortest weighted paths from one vertex — cugraph",
       "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
@@ -4110,6 +4245,44 @@
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "boost-johnson-s-all": {
+      "title": "Shortest paths between selected vertex sets — boost-johnson-s-all",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
+      "backend_id": "boost-johnson-s-all",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "boost-floyd-warshall": {
+      "title": "Shortest paths between selected vertex sets — boost-floyd-warshall",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
+      "backend_id": "boost-floyd-warshall",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
     "cugraph": {
@@ -6078,6 +6251,44 @@
         "license_file": "library/src/backends/expansion/upstream/ecl_flow/LICENSE"
       }
     },
+    "boost-dinic-edmonds-karp": {
+      "title": "Find capacity and bottlenecks between two places — boost-dinic-edmonds-karp",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "boost-dinic-edmonds-karp",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "boost-push-relabel": {
+      "title": "Find capacity and bottlenecks between two places — boost-push-relabel",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "boost-push-relabel",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "networkx": {
       "title": "Find capacity and bottlenecks between two places — networkx",
       "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
@@ -6221,6 +6432,35 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "boost": {
+      "title": "Match items on two sides by count, value or cost — boost",
+      "description": "Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "objective": {
+          "choices": [
+            "maximum_cardinality"
+          ]
+        },
+        "weight_mode": {
+          "choices": [
+            "unweighted"
+          ]
+        },
+        "scope": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
     "networkx": {
@@ -7295,6 +7535,286 @@
       }
     }
   },
+  "dominator-tree": {
+    "boost": {
+      "title": "Dominator tree — boost",
+      "description": "Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Dominator tree — networkx",
+      "description": "Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "negative-cycles-min-mean-cycle": {
+    "boost": {
+      "title": "Negative-cycle detection — boost",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source": {
+          "choices": [
+            null
+          ]
+        },
+        "scope": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Negative-cycle detection — networkx",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "transitive-reduction-condensation": {
+    "boost": {
+      "title": "Transitive reduction and condensation — boost",
+      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Transitive reduction and condensation — networkx",
+      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "global-min-cut": {
+    "boost": {
+      "title": "Global minimum cuts — boost",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "mode": {
+          "choices": [
+            "edge"
+          ]
+        },
+        "scope": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx-all-minimum-vertex": {
+      "title": "Global minimum cuts — networkx-all-minimum-vertex",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-all-minimum-vertex",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "all_vertex"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-stoer-wagner-nagamochi": {
+      "title": "Global minimum cuts — networkx-stoer-wagner-nagamochi",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-stoer-wagner-nagamochi",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "edge"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "planarity": {
+    "boost": {
+      "title": "Planarity and planar embedding — boost",
+      "description": "Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Planarity and planar embedding — networkx",
+      "description": "Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "graph-reordering": {
+    "boost": {
+      "title": "Reorder graph vertices — boost",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "approximate",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "heuristic",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    }
+  },
   "community-quality-metrics": {
     "networkx": {
       "title": "Community quality metrics — networkx",
@@ -7403,62 +7923,6 @@
       "limits": {
         "profile_quality": "approximate",
         "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "global-min-cut": {
-    "networkx-all-minimum-vertex": {
-      "title": "Global minimum cuts — networkx-all-minimum-vertex",
-      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-      "backend_id": "networkx-all-minimum-vertex",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "all_vertex"
-            ]
-          }
-        },
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    },
-    "networkx-stoer-wagner-nagamochi": {
-      "title": "Global minimum cuts — networkx-stoer-wagner-nagamochi",
-      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-      "backend_id": "networkx-stoer-wagner-nagamochi",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "edge"
-            ]
-          }
-        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -7984,29 +8448,6 @@
       }
     }
   },
-  "dominator-tree": {
-    "networkx": {
-      "title": "Dominator tree — networkx",
-      "description": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
   "eulerian-path": {
     "networkx": {
       "title": "Eulerian path and eulerization — networkx",
@@ -8057,52 +8498,6 @@
     "networkx": {
       "title": "Lowest common ancestors — networkx",
       "description": "Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "negative-cycles-min-mean-cycle": {
-    "networkx": {
-      "title": "Negative-cycle detection — networkx",
-      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "transitive-reduction-condensation": {
-    "networkx": {
-      "title": "Transitive reduction and condensation — networkx",
-      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -8489,29 +8884,6 @@
     "networkx": {
       "title": "Chromatic and Tutte polynomials — networkx",
       "description": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "planarity": {
-    "networkx": {
-      "title": "Planarity and planar embedding — networkx",
-      "description": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
