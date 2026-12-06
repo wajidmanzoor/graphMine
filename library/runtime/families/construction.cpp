@@ -243,8 +243,15 @@ json::object knn_graph(const json::value& input, const json::object& args, Work&
 
 json::object hypergraph_partitioning(const json::value& input, const json::object& args,
                                      Work& work) {
+  return hypergraph_partitioning_backend(input, args, "cpp", work);
+}
+json::object hypergraph_partitioning_backend(const json::value& input, const json::object& args,
+                                            const std::string& backend, Work& work) {
   using namespace family_util;
-  fields(args, {"num_parts", "imbalance_tolerance", "objective"}, {"num_parts"});
+  fields(args, {"num_parts", "imbalance_tolerance", "objective", "solution_quality"}, {"num_parts"});
+  const auto quality = choice(args, "solution_quality", "exact", {"exact", "approximate"});
+  if (backend != "cpp" && (backend != "mt-kahypar" || quality != "approximate"))
+    throw Failure("unsupported_input", "Mt-KaHyPar requires solution_quality=approximate");
   const auto data = hypergraph_view_input(input, hypergraph_incidence, work);
   const auto n = data.ids.size(), k = natural(args, "num_parts", 1, 1);
   require(k <= n, "num_parts exceeds the number of vertices");
@@ -260,7 +267,7 @@ json::object hypergraph_partitioning(const json::value& input, const json::objec
   std::optional<Exact> best;
   std::vector<std::size_t> assignment;
   std::vector<Exact> best_weights;
-  partitions(n, k, k, work, [&](const std::vector<std::size_t>& values) {
+  const auto evaluate = [&](const std::vector<std::size_t>& values) {
     std::vector<Exact> weights(k, 0);
     for (std::size_t v = 0; v < n; ++v) {
       work.tick();
@@ -283,7 +290,54 @@ json::object hypergraph_partitioning(const json::value& input, const json::objec
       assignment = values;
       best_weights = weights;
     }
-  });
+  };
+  if (backend == "mt-kahypar") {
+    constexpr std::int64_t limit = (std::int64_t{1} << 29) - 1;
+    if (n > static_cast<std::size_t>(limit) || data.edges.size() > static_cast<std::size_t>(limit) || total > limit)
+      throw Failure("unsupported_input", "Mt-KaHyPar counts and weight totals must fit 2^29-1");
+    const auto integer = [&](const Exact& value) {
+      if (value <= 0 || value > limit) throw Failure("unsupported_input", "Mt-KaHyPar requires positive integral weights");
+      const auto result = value.convert_to<std::int64_t>();
+      if (value != result) throw Failure("unsupported_input", "Mt-KaHyPar requires positive integral weights");
+      return result;
+    };
+    json::array vertex_weights, edges;
+    for (const auto& weight : data.weights) { work.tick(); vertex_weights.push_back(integer(weight)); }
+    std::size_t pins = 0;
+    Exact maximum_cost = 0;
+    for (const auto& edge : data.edges) {
+      work.tick(edge.vertices.size());
+      if (edge.vertices.size() > static_cast<std::size_t>(limit) - pins)
+        throw Failure("unsupported_input", "Mt-KaHyPar incidence count exceeds 2^29-1");
+      pins += edge.vertices.size();
+      const auto weight = integer(edge.weight);
+      maximum_cost += edge.weight * std::max<std::size_t>(1, edge.vertices.size()-1);
+      if (maximum_cost > limit) throw Failure("unsupported_input", "Mt-KaHyPar objective upper bound exceeds 2^29-1");
+      json::array members;
+      for (const auto v : edge.vertices) members.push_back(v);
+      edges.push_back(json::array{weight, members});
+    }
+    const auto bound = std::min(upper, total).convert_to<std::int64_t>();
+    if (bound < 1) throw Failure("backend_failure", "Mt-KaHyPar has no positive integer block target; infeasibility is not certified");
+    const auto response = mt_kahypar_call(n, edges, {{"num_parts", k}, {"upper_weight", bound},
+        {"vertex_weights", vertex_weights}, {"objective", objective}}, work);
+    const auto& labels = response.at("assignment").as_array();
+    if (labels.size() != n) throw Failure("backend_failure", "Mt-KaHyPar omitted vertices");
+    std::map<std::uint64_t, std::size_t> canonical;
+    std::vector<std::size_t> parts;
+    for (const auto& raw : labels) {
+      work.tick(); const auto label = uint(raw, "Mt-KaHyPar part");
+      if (label >= k) throw Failure("backend_failure", "Invalid Mt-KaHyPar part label");
+      auto [it, inserted] = canonical.emplace(label, canonical.size()); parts.push_back(it->second);
+    }
+    if (canonical.size() != k) throw Failure("backend_failure", "Mt-KaHyPar returned empty parts; infeasibility is not certified");
+    evaluate(parts);
+    if (!best) throw Failure("backend_failure", "Mt-KaHyPar violates the exact upper balance bound; infeasibility is not certified");
+    if (*best != exact_number(response.at("objective_value"), "Mt-KaHyPar objective"))
+      throw Failure("backend_failure", "Mt-KaHyPar objective disagrees with independent incidence recomputation");
+  } else {
+    partitions(n, k, k, work, evaluate);
+  }
   json::array rows, weights, exact_weights;
   for (std::size_t v = 0; v < assignment.size(); ++v)
     rows.push_back(json::object{{"vertex", id_json(data.ids[v])}, {"part", assignment[v]}});
@@ -295,18 +349,23 @@ json::object hypergraph_partitioning(const json::value& input, const json::objec
                       {"part_weights", weights},
                       {"part_weights_exact", exact_weights},
                       {"feasible", best.has_value()},
-                      {"optimal", best.has_value()},
+                      {"optimal", backend == "cpp" && best.has_value()},
                       {"infeasibility_certified", !best.has_value()},
                       {"objective_value", nullptr}};
   if (best) exact_field(result, "objective_value", *best);
   work.output(rows.size() + weights.size());
   json::object ports;
   if (best) ports["partition"] = result_port("vertex_partition", rows);
-  return output(
+  auto output_result = output(
       {{"num_parts", k},
+       {"solution_quality", quality},
        {"objective", objective},
        {"imbalance_tolerance",
         args.contains("imbalance_tolerance") ? args.at("imbalance_tolerance") : json::value(0.03)}},
-      result, ports);
+      result, ports, true, backend == "cpp" ? "exact" : "approximate");
+  if (backend == "mt-kahypar") output_result["diagnostics"] = json::object{
+      {"solver", "unchanged mt_kahypar_partition"}, {"preset", "DETERMINISTIC"}, {"threads", 1}, {"seed", 0},
+      {"independent_check", "incidence objective, typed coverage, nonempty parts and exact upper balance"}};
+  return output_result;
 }
 }  // namespace graphmine::runtime

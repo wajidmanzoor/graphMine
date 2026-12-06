@@ -19,3 +19,18 @@
 [submodule "graphmine-gklib"]
 	path = library/third_party/gklib/upstream
 	url = https://github.com/KarypisLab/GKlib.git
+[submodule "graphmine-mt-kahypar"]
+	path = library/third_party/mt-kahypar/upstream
+	url = https://github.com/kahypar/mt-kahypar.git
+[submodule "graphmine-mt-cli11"]
+	path = library/third_party/mt-kahypar/dependencies/cli11
+	url = https://github.com/CLIUtils/CLI11.git
+[submodule "graphmine-mt-tbb"]
+	path = library/third_party/mt-kahypar/dependencies/tbb
+	url = https://github.com/uxlfoundation/oneTBB.git
+[submodule "graphmine-mt-shared"]
+	path = library/third_party/mt-kahypar/dependencies/shared
+	url = https://github.com/kahypar/kahypar-shared-resources.git
+[submodule "graphmine-mt-whfc"]
+	path = library/third_party/mt-kahypar/dependencies/whfc
+	url = https://github.com/larsgottesbueren/WHFC.git

@@ -3561,6 +3561,23 @@
       "license": "Apache-2.0",
       "backend_id": "metis",
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
+    },
+    {
+      "topic_id": "hypergraph_partitioning",
+      "paper_id": "2026_mt_kahypar_partition",
+      "year": 2026,
+      "venue": "Pinned Mt-KaHyPar 1.7.1 source",
+      "publication_url": "https://arxiv.org/abs/2106.08696",
+      "code_url": "https://github.com/kahypar/mt-kahypar",
+      "code_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+      "license_file": "library/third_party/mt-kahypar/upstream/LICENSE",
+      "license_note": "MIT upstream with pinned MIT, BSD-3-Clause and Apache-2.0 dependency notices preserved.",
+      "research_collection_only": false,
+      "title": "Mt-KaHyPar deterministic multilevel hypergraph partitioning",
+      "vendored_code_root": "library/third_party/mt-kahypar/upstream",
+      "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+      "backend_id": "mt-kahypar",
+      "execution_validation": "See docs-internal/extension/high_mt_kahypar_checks.json for focused and shared checkpoint status."
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"
