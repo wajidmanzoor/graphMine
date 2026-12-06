@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "1befe9fe9281be998fafd823dcc7708e24ffef8210711d02c38334f0682594e7",
+    "catalog/algo.json": "e2ffb636b1c0f4c64a34e6014a7249e38277eae4bb2d2c642b4ddb6d911d50f0",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -9,6 +9,7 @@
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
+    "library/cmake/LAGraph.cmake": "262dc9c8c7c5a2b3f915922165b45b97862942febf5b8c2b9faa1fc907f34dd7",
     "library/cmake/Lemon.cmake": "6c30f669a2c2b28bedf5fdcc120105bb58ef3af4d5366dbc12a3d5463999fda5",
     "library/cmake/Networkit.cmake": "5924255e05901904283568c0e4ef62e8642cd076b02e46880bcc4e4e576087ac",
     "library/cmake/RepairedAlgorithms.cmake": "c59a1e6a0285682d87034223fc74839aec99b03838ea35c6abf3d7ae27b4144a",
@@ -36,11 +37,11 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "c902ce9f5eaebcc917467eaa9197a7d0f58c642376b5239042ae847da8db6c43",
-    "library/manifests/graphmine_manifest.json": "dcf922fb0bf44e762dda14731ff78b4896fcaccff03f85cf5dae76e95407b93b",
+    "library/manifests/graphmine_catalog.json": "e37d36a20374951951dcb401c08f67c007a2ab3833e05bb3056d469d6d78d696",
+    "library/manifests/graphmine_manifest.json": "3651b9960943bb2b858461ce3efa3448f5d5238aefb7decf4f5a27c6b9c3c103",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
     "library/manifests/problems.json": "1748aea1ae2e23e3e890a5fcb8d204f8356caf14a63b1f05a72bde62fc73b311",
-    "library/runtime/CMakeLists.txt": "9b1713a6490c40163a0d9f95753eda001b768a378e7457198652545996120f5f",
+    "library/runtime/CMakeLists.txt": "fb76f8b2ae1d69a9df6f5eb859de69fffcaf90dbdea156784dfb705d88f9191e",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -66,7 +67,7 @@
     "library/runtime/families/centrality_measures.cpp": "f5faf1010d88be6f795a70a01f3b3b4c648f270dc8100ef58cf88940f781fbf8",
     "library/runtime/families/cliques.cpp": "b1a3fee801548f85de36318916ee53dc8c3902a42321ee7516ccb4cf6295b8a9",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "b1f97777b2cbd293fcd2f988531b94f7918e4d21988380c26bd04417df4d1018",
+    "library/runtime/families/common.cpp": "44c73201ced5c28516a0994bef8bbc60e3ace402bbcbbc18f83de7ea46680ee9",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -84,7 +85,7 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "2efaa3dd664bbb9e12abb4459ae61ee526aa406b4c1ebaafb7c2731aabcb71dd",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "757b956297b622cd83599c34ea6d18caf1669c04b7ac0e514c7557532701258b",
+    "library/runtime/families/partitioning.cpp": "ff4157cf68fb547d48bb2bcfd0844b990230ff85855ca2cb745e67f8a7184935",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "8d52ec6af84ed17d7282ba1b6919f8f6d1ec501c96f1a5c79612b38e855ed530",
     "library/runtime/families/patterns.cpp": "35a87051270bd3df32a03176c66981f53ac0e4b4a37e76f3dbb639b9676c6628",
@@ -115,7 +116,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "5c18acb1c6ae2532630b54fe18db4adc7a4a0a400554fa5d11e60c0d784c6c2a",
+    "library/runtime/internal.hpp": "56f0008ad5deb11b45c33d80c2b4c9b5ed8e19bb2f06c4285205f697b7d27723",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -137,7 +138,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "a50fa8a3972a10621c5271c1f50bc1bd6c168b70dd59de8ef822354607a6317f",
+    "library/runtime/registry.cpp": "c8e8094b725f654877ca72da419f03dbfdd83c4c6fb5b5bb3cbe3c3bd37bacfe",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "05f9f73a0525fb9c8feacb4e2c8df00faf775ba6ade37e5e59f0c7b896b5f713",
@@ -164,10 +165,14 @@
     "library/runtime/tests/views_test.cpp": "164b52be95539d507c3ebdbb1efa58ddfab1c0ab8a4a2227cace4217be05bca5",
     "library/runtime/thirdparty/boost_graph.cpp": "34de43dafa00c52e88916e9bb40996483221d5482d960fa4caa3353a017b35f9",
     "library/runtime/thirdparty/boost_graph_stub.cpp": "5651fb207df59c6274d122873383fde7f5e480217c6b6d22deb3acadbd011ce7",
+    "library/runtime/thirdparty/lagraph.cpp": "211e673cc02c6502b641672b5537e6479249e06df0fc69682316524465500f5d",
+    "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
+    "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
+    "library/runtime/thirdparty/lagraph_worker.cpp": "5b4b8abac514cc245c06d2752a9153c9844fafb83a93c1054ce5c360b6ebc30b",
     "library/runtime/thirdparty/lemon.cpp": "e005bae0dc745def1c0a9cf5d3c5bbb7483ca149bd92889fe4079700a9ff7a46",
     "library/runtime/thirdparty/lemon_stub.cpp": "8af4d707e18f3e150ea1f74eee90474b5da7a0666ee1d7109cb3d40dd1af70b2",
     "library/runtime/thirdparty/networkit.cpp": "6cac69271a07ebe12c3d3b450c2c41255defd7b5056772032ec24e22fba35bfe",
-    "library/runtime/thirdparty/networkit_measures.cpp": "7769cd7eed465d4a8220e77a4f6112246f57ec7b527af35d9b4807dd5e42de30",
+    "library/runtime/thirdparty/networkit_measures.cpp": "d5fa92769cd0e8ba7d552d14d459f494b6bf41c8784ff07302cf02e0501e54da",
     "library/runtime/thirdparty/networkit_protocol.hpp": "c5b5c10c0be26953266a70821a1cc71b52a4728d9a621da1995445c076eaf215",
     "library/runtime/thirdparty/networkit_stub.cpp": "62426e58583bff5aa9650ca45bfba8390d5e4f6f9e57ccf85a807ac2e40dea11",
     "library/runtime/thirdparty/networkit_worker.cpp": "825bb895adde19c0cd49be146e8da362639aa54be46b548d4621c1c9f440654f",
@@ -298,8 +303,8 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "9014f4452ac78800a47e08f6714e79ff3569829b0b57a4174f70539affb239f1",
-    "python/graphmine/graphmine/_families.py": "361d4c3070fb943c13ab0b837fdfffcd2ae23727c73e68b15896d9124de4510a",
+    "python/graphmine/graphmine/_catalog.json": "7611900e18d3f31cbc3dce931cf919eed839e9b11f152d4f60758b360ef608a1",
+    "python/graphmine/graphmine/_families.py": "f6b1b95346782de175da85ce7200da94fa8a5fa654bbe2d6261a35a275dd438a",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
     "python/graphmine/graphmine/algorithms/_common.py": "3a5407bb8a8fcf15e3ee5c184aca16f8fc87a9e94d67023862cd6b568ad061f2",
@@ -341,7 +346,7 @@
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "15db910a9495ff587c6bb780e0f0c908b5a453e132c965122ea52971b9e1379c",
+    "python/graphmine/graphmine/evidence.py": "6f2b176f86d8b110acbe46fbfe6c9ae450b78746429ee76d8abd825f944b0646",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
@@ -358,7 +363,7 @@
     "python/graphmine/graphmine/worker.py": "e7fddce21e54b696f5053767985575229a5118852b5e4ceacbfa7f42576646f4",
     "python/graphmine/graphmine/workflows.py": "01ec80dd7db9f341fcd8cc6b7282433b8826c4641b6f68f30c805eb8afa872c3",
     "tools/generate_families.py": "fdc4547c8bc1e7c2f524b10c555cf2a8f2eb0457e675b9fe445093eed411a95c",
-    "tools/unified_catalog.py": "425c93e5668506ed82a7d965578c018dc6a724ea86dbb50c7c0a3842d4518d20"
+    "tools/unified_catalog.py": "0347819a96645497612ab96112ed8cdecf661cdcbf36a4e793b1711667fe5fb4"
   },
   "catalog": {
     "schema_version": 1,
@@ -5483,7 +5488,7 @@
         "topic_id": "community_detection",
         "family": "communities",
         "title": "Divide a network into communities",
-        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
         "input_kind": "graph",
         "parameters": {
           "quality_function": {
@@ -5566,7 +5571,7 @@
           {
             "id": "networkit-label-propagation-lpa",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -5575,6 +5580,18 @@
             "source": "https://github.com/networkit/networkit",
             "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
             "execution": "isolated native worker; one OpenMP thread"
+          },
+          {
+            "id": "lagraph",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C/C++",
+            "library": "LAGraph / SuiteSparse:GraphBLAS",
+            "quality": "approximate",
+            "license": "BSD-2-Clause AND Apache-2.0",
+            "source": "https://github.com/GraphBLAS/LAGraph",
+            "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0"
           },
           {
             "id": "gleiden",
@@ -6856,7 +6873,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -6963,7 +6980,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7029,7 +7046,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7103,7 +7120,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7174,7 +7191,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7235,7 +7252,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7244,6 +7261,18 @@
             "source": "https://github.com/networkit/networkit",
             "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
             "execution": "isolated native worker; one OpenMP thread"
+          },
+          {
+            "id": "lagraph",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C/C++",
+            "library": "LAGraph / SuiteSparse:GraphBLAS",
+            "quality": "exact",
+            "license": "BSD-2-Clause AND Apache-2.0",
+            "source": "https://github.com/GraphBLAS/LAGraph",
+            "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0"
           }
         ],
         "quality": "exact",
@@ -8544,7 +8573,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220",
+    "implementation_sha256": "f4b6dfa98bbf2016d258c5682f1a3b0e333b8e6bf238ac87fbabaa27242adf15",
     "python_runtime_required": false,
     "file_readers": [
       {

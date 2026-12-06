@@ -250,3 +250,28 @@ reused by different papers do not collide. Rebuild both with:
 ```bash
 node tools/build_code_docs.mjs
 ```
+
+
+### Optional LAGraph profiles
+
+Initialize the public `library/third_party/lagraph/upstream` and
+`library/third_party/graphblas/upstream` submodules, then configure with
+`-DGRAPHMINE_WITH_LAGRAPH=ON`. The option defaults OFF. Set
+`-DGRAPHMINE_NATIVE_DEPENDENCY_CACHE=/absolute/cache/path` to reuse verified
+static dependencies across builds. The installed native worker needs no Python
+or GPU; job cancellation terminates its process group.
+
+Backend `lagraph` supplies exact local clustering coefficients, all-vertex
+average clustering and transitivity on the simple undirected projection.
+Loops are dropped, parallel/reciprocal edges collapse, and weights are ignored.
+Vertices with degree below two get zero. Floating-point coefficients use
+upstream integer triangle counts; total wedges must fit signed 64 bits.
+
+For community detection explicitly set `method=label_propagation` and use
+unweighted undirected input. CDLP synchronously chooses the most frequent
+neighbor label with smallest-label ties (canonical vertex order); `seed=0` is
+the only accepted seed. The result is heuristic, and modularity is diagnostic.
+`label_propagation_iterations` is a positive signed-int cap; the upstream API
+reports neither the executed iteration count nor convergence, so GraphMine
+records those as unknown. This experimental upstream routine is not claimed
+to optimize modularity. Existing automatic backend ordering is preserved.

@@ -24,31 +24,30 @@ def sha(path):
 
 
 def native_worker_inventory(library, catalog, hash_file=None):
-    """Hash the selected CPU worker and its linked libraries, not just the ABI.
-
-    Resolve NetworKit in the same order as its native adapter. An environment
-    override must be verified even when an unchanged build worker still exists.
-    """
+    """Hash selected native CPU workers and dependencies, including overrides."""
     hash_file = hash_file or sha
-    enabled = any(b.get("compiled") and b["id"].startswith("networkit")
-                  for c in catalog["problems"] for b in c["backends"])
-    if not enabled:
-        return {"binaries": {}, "dependencies": {}}
+    enabled = {name for name in ("networkit", "lagraph")
+               if any(b.get("compiled") and b["id"].startswith(name)
+                      for c in catalog["problems"] for b in c["backends"])}
     directory = Path(library).absolute().parent
     override = os.environ.get("GRAPHMINE_WORKER_DIR")
     candidates = ([Path(override)] if override is not None else
                   [directory / "../libexec/graphmine", directory])
-    worker = next((p / "graphmine-worker-networkit" for p in candidates
-                   if (p / "graphmine-worker-networkit").is_file()), None)
-    if worker is None:
-        raise ValueError("The selected NetworKit worker is missing")
-    worker = worker.resolve()
-    linkage = subprocess.check_output(["ldd", worker], text=True)
-    if "not found" in linkage:
-        raise ValueError("NetworKit worker dependency is unavailable")
-    dependencies = {str(Path(p).resolve()): hash_file(Path(p).resolve())
-                    for p in re.findall(r"=> (/\S+)", linkage)}
-    return {"binaries": {str(worker): hash_file(worker)}, "dependencies": dependencies}
+    binaries, dependencies = {}, {}
+    for name in sorted(enabled):
+        display = "NetworKit" if name == "networkit" else "LAGraph"
+        worker = next((p / ("graphmine-worker-" + name) for p in candidates
+                       if (p / ("graphmine-worker-" + name)).is_file()), None)
+        if worker is None:
+            raise ValueError(f"The selected {display} worker is missing")
+        worker = worker.resolve()
+        linkage = subprocess.check_output(["ldd", worker], text=True)
+        if "not found" in linkage:
+            raise ValueError(f"{display} worker dependency is unavailable")
+        dependencies.update({str(Path(p).resolve()): hash_file(Path(p).resolve())
+                             for p in re.findall(r"=> (/\S+)", linkage)})
+        binaries[str(worker)] = hash_file(worker)
+    return {"binaries": binaries, "dependencies": dependencies}
 
 
 class _FileHashes:
@@ -141,12 +140,15 @@ def verify_report(root, report, implementation, binary, hash_file=None):
         ):
             raise ValueError("Sources or build changed during verification")
         _check_hashes(root, metadata["source_files"], hash_file)
-        observed_workers = any(key.rsplit(":", 1)[-1].startswith("networkit")
-                               for key in metadata.get("observed_problems", {}))
+        observed_workers = {name for name in ("networkit", "lagraph")
+                            if any(key.rsplit(":", 1)[-1].startswith(name)
+                                   for key in metadata.get("observed_problems", {}))}
         worker_files = metadata.get("native_workers", {})
-        if observed_workers and (not worker_files.get("binaries") or
-                                 not metadata.get("workers_unchanged_during_run")):
-            raise ValueError("NetworKit reports must bind the executed worker")
+        bound_workers = {Path(name).name for name in worker_files.get("binaries", {})}
+        for name in observed_workers:
+            if ("graphmine-worker-" + name) not in bound_workers or not metadata.get("workers_unchanged_during_run"):
+                display = "NetworKit" if name == "networkit" else "LAGraph"
+                raise ValueError(f"{display} reports must bind the executed worker")
         for files in worker_files.values():
             for name, digest in files.items():
                 if (hash_file or sha)(name) != digest:

@@ -1,0 +1,23 @@
+{
+  "upstream": "https://github.com/DrTimothyAldenDavis/GraphBLAS",
+  "commit": "7d4d263278f6583806c77e6e70a0a43c4a4dc723",
+  "source_form": "unchanged pinned public git submodule",
+  "license": "Apache-2.0",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "8ebd0741af56d62cb98b5f031fd44e8a41826bf00fb0e80de14702273c9122d9",
+  "patches": [],
+  "validation": "Focused public API fixtures passed; installed-consumer, evidence and shared broad checkpoint status is recorded in docs-internal/extension/high_lagraph_checks.json.",
+  "version": "10.5.3",
+  "third_party_licenses": [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause"
+  ],
+  "build_options": {
+    "compact": true,
+    "jit": false,
+    "openmp": false,
+    "cuda": false,
+    "static": true
+  }
+}

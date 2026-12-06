@@ -1,4 +1,4 @@
-# Extension status — High Boost.Graph batch validated
+# Extension status — LAGraph focused validation in progress
 
 ## User directive: apply the revised testing cadence now
 
@@ -60,6 +60,13 @@ at most seven vertices. The full agent regression used a CPU-only configuration
 with NetworKit enabled; GPU regression ran separately. The
 [batch report](high_boost_checks.json) records one completed full Python run,
 one completed full agent run, measured timings and reused frontend checks.
+
+The active `ext/3-high-lagraph` batch implements CSV 143 and 439. Its pinned
+LAGraph/GraphBLAS dependency package is already built and verified reuse has
+been observed. Focused public-API, parity, worker containment, disabled-build
+and installed-consumer checks are in progress. Broad Python/agent regression
+is intentionally deferred to the shared checkpoint with following libraries;
+these two rows are not counted done yet.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [dependency_plan.csv](dependency_plan.csv), [NO_CODE.md](NO_CODE.md),

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 32,
-  "validated_backend_count": 52,
+  "validated_backend_count": 54,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -422,6 +422,36 @@
           "validation_reports": [
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
+          ]
+        },
+        {
+          "id": "lagraph",
+          "display_name": "LAGraph CDLP",
+          "topic": "community_detection",
+          "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "device": "cpu",
+          "library": "LAGraph / SuiteSparse:GraphBLAS",
+          "license": "BSD-2-Clause AND Apache-2.0",
+          "source": "https://github.com/GraphBLAS/LAGraph",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "method": "label_propagation explicitly required",
+            "weight_mode": "unweighted only",
+            "seed": "deterministic smallest-label ties; seed=0 only",
+            "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
+            "quality_score": "diagnostic modularity at resolution 1; not an optimization claim"
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_lagraph_checks.json"
           ]
         }
       ]
@@ -1022,6 +1052,35 @@
           "validation_reports": [
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
+          ]
+        },
+        {
+          "id": "lagraph",
+          "display_name": "LAGraph local clustering",
+          "topic": "local_clustering_coefficient",
+          "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "device": "cpu",
+          "library": "LAGraph / SuiteSparse:GraphBLAS",
+          "license": "BSD-2-Clause AND Apache-2.0",
+          "source": "https://github.com/GraphBLAS/LAGraph",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced"
+          ],
+          "limits": {
+            "direction": "simple undirected projection",
+            "weight_mode": "unweighted only",
+            "arithmetic": "upstream float64 local coefficients; signed-64-bit-bounded wedge/triangle counts",
+            "normalization": "drop loops and parallel duplicates; degree below two is zero; average includes all vertices"
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_lagraph_checks.json"
           ]
         }
       ]

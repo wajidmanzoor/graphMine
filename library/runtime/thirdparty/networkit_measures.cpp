@@ -19,15 +19,15 @@ void path_weights(const WeightedGraph& graph, Work& work) {
 json::object score_output(const Graph& graph, const json::array& values,
                           const json::object& parameters, const json::object& definition, Work& work) {
   if (values.size() != graph.vertex_count())
-    throw Failure("correctness_mismatch", "NetworKit returned an incomplete vertex score vector");
+    throw Failure("correctness_mismatch", "Upstream returned an incomplete vertex score vector");
   work.output(values.size());
   std::vector<VertexIndex> order(values.size());
   std::iota(order.begin(), order.end(), 0);
   json::array rows, ranked;
   for (VertexIndex v = 0; v < values.size(); ++v) {
     work.tick();
-    const auto score = number(values[v], "NetworKit score");
-    if (score < 0) throw Failure("correctness_mismatch", "NetworKit returned a negative score");
+    const auto score = number(values[v], "upstream score");
+    if (score < 0) throw Failure("correctness_mismatch", "Upstream returned a negative score");
     rows.push_back(json::object{{"vertex", id_json(graph.external_id(v))}, {"score", score}});
   }
   std::sort(order.begin(), order.end(), [&](VertexIndex a, VertexIndex b) {
@@ -86,19 +86,24 @@ json::object harmonic_centrality(const Graph& graph, const json::object& args, c
   return distance_scores(graph, args, true, work);
 }
 json::object local_clustering_coefficient(const Graph& graph, const json::object& args,
-                                         const std::string&, int, Work& work) {
+                                         const std::string& backend, int, Work& work) {
   fields(args, {"direction_mode", "weight_mode"});
   const auto direction = option(args, "direction_mode", "undirected_projection");
   const auto weight = option(args, "weight_mode", "unweighted");
   require(direction == "undirected_projection", "Clustering uses the undirected simple projection");
   require(weight == "unweighted", "This clustering profile ignores weights");
   const auto input = weighted_graph(graph, false, true, "min", direction, work);
-  const auto response = networkit_call(input, false, "clustering", {}, work);
+  const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, false, "clustering", {}, work);
   const json::object parameters{{"direction_mode", direction}, {"weight_mode", weight}};
   auto result = score_output(graph, response.at("scores").as_array(), parameters,
       {{"measure", "local_clustering_coefficient"}, {"direction_mode", direction},
        {"weights", "ignored"}, {"self_loops", "discard"}, {"parallel_edges", "collapse"},
        {"degree_below_two", "zero"}, {"average_scope", "all_vertices"}}, work);
+  if (backend == "lagraph") {
+    result.at("diagnostics").as_object()["execution"] = "isolated native LAGraph worker";
+    result.at("diagnostics").as_object()["solver"] = "LAGraph_lcc and LAGraph_TriangleCount";
+    result.at("diagnostics").as_object()["jit"] = false;
+  }
   for (const auto name : {"transitivity", "average_clustering"}) {
     const auto value = number(response.at(name), name);
     if (value < 0 || value > 1) throw Failure("correctness_mismatch", "Clustering statistic outside [0,1]");

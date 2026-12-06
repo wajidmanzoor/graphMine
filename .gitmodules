@@ -4,3 +4,9 @@
 [submodule "networkit"]
 	path = library/third_party/networkit/upstream
 	url = https://github.com/networkit/networkit.git
+[submodule "library/third_party/lagraph/upstream"]
+	path = library/third_party/lagraph/upstream
+	url = https://github.com/GraphBLAS/LAGraph.git
+[submodule "library/third_party/graphblas/upstream"]
+	path = library/third_party/graphblas/upstream
+	url = https://github.com/DrTimothyAldenDavis/GraphBLAS.git

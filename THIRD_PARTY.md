@@ -147,3 +147,20 @@ license hashes, entry points and the nested TLX (BSL-1.0), TTMath (BSD-3-Clause)
 and DHB (MIT) pins. All four licenses are included in the installation.
 Upstream tests and Python bindings are disabled. No upstream patches are applied.
 The optional native worker is described in [the build guide](library/docs/networkit.md).
+
+## LAGraph and SuiteSparse:GraphBLAS
+
+Optional `GRAPHMINE_WITH_LAGRAPH=ON` calls unchanged LAGraph 1.2.2
+(`7543de1f310371c540c23ff5da82705aa4e94ea0`, BSD-2-Clause), linked to
+SuiteSparse:GraphBLAS 10.5.3 (`7d4d263278f6583806c77e6e70a0a43c4a4dc723`,
+Apache-2.0 with the retained BSD/Apache bundled notices). The public submodules
+are `library/third_party/{lagraph,graphblas}/upstream`; each dependency has a
+`PROVENANCE.json`. LAGraph's bundled json.h utility carries the Unlicense.
+All upstream license and attribution files are installed with the worker.
+
+GraphMine calls `LAGraph_cdlp`, `LAGraph_lcc`, and `LAGraph_TriangleCount`
+through a native C++17 worker with a hard job deadline. It preserves the upstream
+algorithms and builds pristine source copies. GraphBLAS uses a compact static
+CPU build with JIT, OpenMP and CUDA disabled. `tools/build_lagraph_dependencies.py`
+reuses packages only when the pins, recipe, compiler, source and installed-file
+hashes match. No source download occurs during a build.

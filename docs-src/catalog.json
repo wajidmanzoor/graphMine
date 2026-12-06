@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220",
+  "native_implementation_sha256": "f4b6dfa98bbf2016d258c5682f1a3b0e333b8e6bf238ac87fbabaa27242adf15",
   "source_sha256": {
-    "catalog/algo.json": "1befe9fe9281be998fafd823dcc7708e24ffef8210711d02c38334f0682594e7",
-    "catalog/artifact_sources.json": "fe4583cd3ebc63ee517a03d735292eb4f964f0f91b0d4c2032e60841a594b31a",
+    "catalog/algo.json": "e2ffb636b1c0f4c64a34e6014a7249e38277eae4bb2d2c642b4ddb6d911d50f0",
+    "catalog/artifact_sources.json": "93e298135b380c0345fc0531a4a3b03f2b5c1c4d0e910f05f87a10ed375223ef",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "9da25851e7059bed5d4d2da30e485bc8160ce7f23a5746989c4cbc846731ce70",
-    "catalog/problems.json": "057a971e054b72d6a6a0fd60881fb3f5afbcaea7ec7844dd6746072b1f477e47",
+    "catalog/problems.json": "0d5c79315a2b47b75bd8946f600fe33525313739aecb6815f617ca2029eb6265",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "b39883e27a55d0dd21707a6dd8b1af1036e00101129068a36ee626c7292d334d",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -25,7 +25,7 @@
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "d7979693d2309c9d786f73dfcf94ee6822e43253b3badf82ddef79c10928db64",
+    "problems/16_community_detection/problem.json": "256c50d0a006666e4451a93acb67fccece304c3601fad077326aca9e75c939cc",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
     "problems/19_link_prediction/problem.json": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
@@ -89,7 +89,7 @@
     "formal_problems": 73,
     "utility_problems": 1,
     "operations": 89,
-    "research_algorithms": 230
+    "research_algorithms": 232
   },
   "families": [
     {
@@ -3891,7 +3891,7 @@
           "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
-          "label_propagation": "Explicit method=label_propagation uses the pinned upstream PLP algorithm, one thread, update threshold zero, undirected nonnegative weighted or unweighted simple input. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -3979,6 +3979,16 @@
           "venue": "Official upstream implementation and API documentation",
           "publication_url": null,
           "code_url": "https://github.com/networkit/networkit",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_lagraph_cdlp",
+          "title": "LAGraph CDLP — unchanged upstream API",
+          "year": 2026,
+          "venue": "Pinned LAGraph 1.2.2 source",
+          "publication_url": null,
+          "code_url": "https://github.com/GraphBLAS/LAGraph",
           "collection_metadata": null,
           "note": null
         }
@@ -12066,6 +12076,16 @@
           "code_url": "https://github.com/networkit/networkit",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "2026_lagraph_lcc",
+          "title": "LAGraph LCC — unchanged upstream API",
+          "year": 2026,
+          "venue": "Pinned LAGraph 1.2.2 source",
+          "publication_url": null,
+          "code_url": "https://github.com/GraphBLAS/LAGraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     }
@@ -13001,7 +13021,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -13184,7 +13204,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -13278,7 +13298,7 @@
         {
           "id": "networkit-label-propagation-lpa",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -13299,6 +13319,28 @@
             "threading": "one thread; deterministic update order",
             "iteration_cap": "label_propagation_iterations",
             "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "lagraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "LAGraph / SuiteSparse:GraphBLAS",
+          "quality": "approximate",
+          "license": "BSD-2-Clause AND Apache-2.0",
+          "source": "https://github.com/GraphBLAS/LAGraph",
+          "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "method": "label_propagation explicitly required",
+            "weight_mode": "unweighted only",
+            "seed": "deterministic smallest-label ties; seed=0 only",
+            "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
+            "quality_score": "diagnostic modularity at resolution 1; not an optimization claim",
+            "license_file": "library/third_party/lagraph/upstream/LICENSE"
           }
         },
         {
@@ -13954,7 +13996,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -14265,7 +14307,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -16129,7 +16171,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -17186,7 +17228,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -17759,7 +17801,7 @@
         {
           "id": "networkit",
           "device": "cpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "C++",
           "library": "NetworKit",
@@ -17777,6 +17819,27 @@
             "weights": "ignored",
             "average_scope": "all vertices, including degree below two",
             "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "lagraph",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C/C++",
+          "library": "LAGraph / SuiteSparse:GraphBLAS",
+          "quality": "exact",
+          "license": "BSD-2-Clause AND Apache-2.0",
+          "source": "https://github.com/GraphBLAS/LAGraph",
+          "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "direction": "simple undirected projection",
+            "weight_mode": "unweighted only",
+            "arithmetic": "upstream float64 local coefficients; signed-64-bit-bounded wedge/triangle counts",
+            "normalization": "drop loops and parallel duplicates; degree below two is zero; average includes all vertices",
+            "license_file": "library/third_party/lagraph/upstream/LICENSE"
           }
         }
       ],

@@ -68,6 +68,9 @@ def main():
         if any(backend["id"] == "boost-bellman-ford-negative" and backend["compiled"]
                for problem in native_catalog["problems"] for backend in problem["backends"]):
             completion.append("test_native_boost_extension")
+        if any(backend["id"] == "lagraph" and backend["compiled"]
+               for problem in native_catalog["problems"] for backend in problem["backends"]):
+            completion.append("test_native_lagraph_extension")
         run("completion", [sys.executable, "-m", "pytest", "-q", *[f"library/tests/{name}.py" for name in completion],
                            "--junitxml", reports / "completion.xml"])
         # The evidence verifier deliberately accepts only checkout-relative
