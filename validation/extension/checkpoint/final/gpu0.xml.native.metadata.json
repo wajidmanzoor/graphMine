@@ -6541,7 +6541,7 @@
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
     "python/graphmine/graphmine/reference_evidence.py": "35ec247a77fb967a944ea0e0797e83be35b232deef09361a70516de98e07d847",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
-    "python/graphmine/graphmine/registry.py": "ac415c4ed958f6ec3eff0d31f2a39a68893619113f04a76c146f25277ddbaa1f",
+    "python/graphmine/graphmine/registry.py": "9977444bdc961df3d36dc37ecf8af940044924687f0f05f226cd9fcb01d1e751",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
     "python/graphmine/graphmine/runtime_workers.py": "f8aab7f0c46ebd38e28592cbd953d38d850ee50b1fda1ebf6997116b0ffbf93e",
     "python/graphmine/graphmine/upstream/dgl/gat.py": "20ee4684c5cb575103faf62be61fb8fc9643abc0853ee5bfe08d788465485be9",

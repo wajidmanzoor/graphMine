@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "Frozen combined extension checkpoint: all integrated native CPU profiles, public cuGraph C API, private fork and cuVS. Legacy disabled mining/C++cuGraph/cuDF switches are outside this checkpoint. Full Python/agent and benchmark acceptance is recorded separately.",
-  "source_commit": "fdcae94fabc241e01af69447fedfb9f01c600d3d",
+  "source_commit": "ea224fc5b0b2dfeebad747364a763e33a6f3e8fd",
   "native_profiles": {
     "cpu": 126,
     "gpu": 27
@@ -127,7 +127,7 @@
       "skipped": 0,
       "disabled": 0,
       "passed": 817,
-      "wall_seconds": 27.609
+      "wall_seconds": 27.504
     },
     "all-ctest": {
       "tests": 53,
@@ -145,7 +145,7 @@
       "skipped": 0,
       "disabled": 0,
       "passed": 255,
-      "wall_seconds": 22.433
+      "wall_seconds": 19.574
     },
     "gpu1": {
       "tests": 255,
@@ -154,7 +154,7 @@
       "skipped": 0,
       "disabled": 0,
       "passed": 255,
-      "wall_seconds": 25.689
+      "wall_seconds": 43.921
     },
     "off-cpu": {
       "tests": 817,
@@ -163,7 +163,7 @@
       "skipped": 0,
       "disabled": 0,
       "passed": 817,
-      "wall_seconds": 24.027
+      "wall_seconds": 23.898
     },
     "off-ctest": {
       "tests": 76,
@@ -323,5 +323,24 @@
       }
     }
   },
-  "build_reuse": "Nine unchanged native dependency package caches verified/reused; NetworKit and private-fork targets incrementally built from pinned sources. No cold-build timing claim."
+  "build_reuse": "Nine unchanged native dependency package caches verified/reused; NetworKit and private-fork targets incrementally built from pinned sources. No cold-build timing claim.",
+  "package_refresh": {
+    "reason": "Preserve original Python reference defaults when adding backends",
+    "fix_commit": "00773ef51380590ebea680f9389a58200d81e795",
+    "rerun_reports": [
+      "all-cpu.xml",
+      "off-cpu.xml",
+      "gpu0.xml",
+      "gpu1.xml"
+    ],
+    "retained_reports": "Compiled sources and binaries are unchanged. Existing C++ oracle, CTest and installed C/C++ reports remain valid under their own source/binary bindings.",
+    "environment_repair": "checkpoint-environment.json"
+  },
+  "environment_repair_checks": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "source_changes": false
+  }
 }

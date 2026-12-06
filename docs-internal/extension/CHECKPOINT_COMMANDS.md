@@ -8,11 +8,19 @@ report no missing profiles or verification issues. See
 `validation/extension/checkpoint/final/summary.json`, `all-audit.json`,
 `off-audit.json`, and `artifact-sha256.json` for the complete recorded result.
 
+After restoring the original Python reference defaults, all four native fixture
+reports were rerun against the corrected package. The unchanged C++ oracle,
+CTest, and installed C/C++ reports remain valid for the same compiled sources
+and binaries. `summary.json` records this refresh explicitly. The isolated broad
+test interpreter also needed an import-path `.pth` for semantic subprocesses;
+`checkpoint-environment.json` and its two-case JUnit/log record that environment
+repair without changing application source.
+
 Run only after merging the final NetworkX and learning contracts into the checkpoint
 worktree. Development preflight reports do not establish final-source acceptance.
 The prepared worktree is `graphMine-ext6-native-checkpoint`; its all-enabled build
 is `/tmp/graphmine-ext6-native-all`, and the root CUDA-off runtime is
-`/tmp/graphmine-ext6-native-off/runtime`. The initial compiled coverage is 102 CPU
+`/tmp/graphmine-ext6-native-off/runtime`. The final compiled coverage is 126 CPU
 and 27 GPU problem/backend pairs. The final audit derives coverage from the live
 catalog and rejects any compiled profile without matching execution evidence.
 

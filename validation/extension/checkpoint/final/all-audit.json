@@ -1,6 +1,6 @@
 {
   "scope": "Every compiled profile in the combined native extension build; original disabled legacy/C++ cuGraph/cuDF switches are outside this checkpoint.",
-  "source_commit": "fdcae94fabc241e01af69447fedfb9f01c600d3d",
+  "source_commit": "ea224fc5b0b2dfeebad747364a763e33a6f3e8fd",
   "build": "/tmp/graphmine-ext6-native-all",
   "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
   "native_library_sha256": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9",
@@ -211,6 +211,6 @@
       "/tmp/graphmine-native-dependencies/mt-kahypar-3ebb0d39866660d9abf59711/install/lib/libtbbmalloc.so.2": "0afc7bce5f4927c9df387efac37183dc6a980dea2cc5a2caf5d1746358ef90a9"
     }
   },
-  "evidence_sha256": "14f4cd9b4dfb56d34a2c0e18a553e1628594fee51d4500f41e5a89fe169e584a",
+  "evidence_sha256": "edb1450f99167ce45a8dd4b8935cb14e56e5f2d7e435c6d230318003b84ddb32",
   "audit_tool_sha256": "5e17e8ffc607b18b2d1368627a1fc665b479913763e322bb435f995ef8843d4f"
 }
