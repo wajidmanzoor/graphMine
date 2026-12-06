@@ -681,6 +681,13 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "edge-betweenness-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
     }
   }
 }

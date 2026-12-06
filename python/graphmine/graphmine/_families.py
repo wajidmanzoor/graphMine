@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "bae87adc200cf6b813b2ece8f8149caf744f2dfed636466c06ec1925f517d2bf"
+SOURCE_SHA256 = "c11c0322e5c3c44c326829099e550655ed8cfa263c64785b63adce71f3e34a66"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -89,7 +89,8 @@ FAMILIES = [{'id': 'records',
                'katz-centrality',
                'hits',
                'closeness-centrality',
-               'harmonic-centrality']},
+               'harmonic-centrality',
+               'edge-betweenness-centrality']},
  {'id': 'similarity',
   'title': 'Similarity & comparison',
   'description': 'How alike are two vertices or two graphs, or which link is missing? Compare network '
@@ -548,7 +549,15 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                        'length; unreachable vertices contribute zero. '
                                                        'Optional normalization divides by n-1. Preserve '
                                                        'typed IDs and isolates.',
-                                        'topic': 'centrality_influential_node_mining'}},
+                                        'topic': 'centrality_influential_node_mining'},
+                'edge-betweenness-centrality': {'title': 'Edge betweenness centrality',
+                                                'description': 'Exact Brandes edge betweenness on a directed '
+                                                               'or undirected simple graph. Drop loops, '
+                                                               'collapse parallel edges with minimum '
+                                                               'positive length; return original typed '
+                                                               'endpoint IDs. Weighted normalization follows '
+                                                               'NetworkX; no sampling.',
+                                                'topic': 'edge_betweenness_centrality'}},
  'similarity': {'simrank': {'title': 'Compare vertices by the similarity of their neighbors',
                             'description': 'Native float64 SimRank fixed-point iteration with a recomputed '
                                            'contraction error bound. Incoming or undirected-projection '
@@ -1255,4 +1264,9 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                             'dropped, parallel edges collapsed and weights ignored. Count '
                                             'only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search '
                                             'includes exact CPU fallback. A maximal-set antichain bound must '
-                                            'fit the upstream 64-bit counter.'}}
+                                            'fit the upstream 64-bit counter.'},
+ 'edge_betweenness_centrality': {'title': 'Edge betweenness centrality',
+                                 'description': 'Exact Brandes edge betweenness on a directed or undirected '
+                                                'simple graph. Drop loops, collapse parallel edges with '
+                                                'minimum positive length; return original typed endpoint '
+                                                'IDs. Weighted normalization follows NetworkX; no sampling.'}}

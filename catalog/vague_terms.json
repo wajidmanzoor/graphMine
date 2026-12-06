@@ -144,6 +144,19 @@
       "families": [
         "dense"
       ]
+    },
+    {
+      "term": "edge betweenness centrality",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "edge-betweenness-centrality",
+          "label": "Edge betweenness centrality"
+        }
+      ],
+      "families": [
+        "importance"
+      ]
     }
   ]
 }

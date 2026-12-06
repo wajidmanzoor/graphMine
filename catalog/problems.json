@@ -249,6 +249,11 @@
       "title": "Rank vertices by harmonic centrality",
       "description": "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",
       "topic": "centrality_influential_node_mining"
+    },
+    "edge-betweenness-centrality": {
+      "title": "Edge betweenness centrality",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "topic": "edge_betweenness_centrality"
     }
   },
   "similarity": {

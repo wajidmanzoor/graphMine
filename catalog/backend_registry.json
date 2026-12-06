@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 35,
-  "validated_backend_count": 60,
+  "problem_count": 38,
+  "validated_backend_count": 72,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -188,6 +188,30 @@
             "full_core_vector",
             "single_gpu"
           ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph k-core",
+          "topic": "k_core_decomposition",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
         }
       ]
     },
@@ -236,6 +260,30 @@
           "capabilities": [
             "exact_global_count",
             "single_gpu"
+          ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph triangle-counting",
+          "topic": "triangle_counting_listing",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         }
       ]
@@ -513,6 +561,30 @@
             "validation/extension/high-infomap/enabled-completion.xml",
             "validation/extension/high-infomap/installed/summary.json"
           ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph community-detection",
+          "topic": "community_detection",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
         }
       ]
     },
@@ -558,6 +630,30 @@
           "validation_reports": [
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph betweenness-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         }
       ]
@@ -733,6 +829,30 @@
             "approximate top-k PPR; single seed; restart probability 0.2",
             "directed unweighted outgoing multigraph; dangling mass returns to seed; no certified error bound"
           ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph personalized-pagerank",
+          "topic": "personalized_pagerank_rwr",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
         }
       ]
     },
@@ -833,6 +953,30 @@
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
           ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph eigenvector-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
         }
       ]
     },
@@ -898,6 +1042,30 @@
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
           ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph katz-centrality",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
         }
       ]
     },
@@ -930,6 +1098,30 @@
           "validation_reports": [
             "validation/extension/high-libcugraph/gpu0.xml",
             "validation/extension/high-libcugraph/gpu1.xml"
+          ]
+        },
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph hits",
+          "topic": "hits_hubs_authorities",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         }
       ]
@@ -1152,7 +1344,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1186,7 +1378,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1215,6 +1407,30 @@
           "validation_reports": [
             "validation/extension/high-boost/native-completion.xml",
             "validation/extension/high-boost/installed/summary.json"
+          ]
+        },
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph single-source-shortest-paths",
+          "topic": "single_source_shortest_paths",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         }
       ]
@@ -1369,6 +1585,99 @@
           "validation_reports": [
             "validation/extension/high-kahypar/enabled-completion.xml",
             "validation/extension/high-kahypar/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge-betweenness-centrality",
+      "research_problem": "edge_betweenness_centrality",
+      "usage": "graphmine run edge-betweenness-centrality --backend nx-cugraph",
+      "backends": [
+        {
+          "id": "nx-cugraph",
+          "display_name": "Pinned nx-cugraph edge-betweenness-centrality",
+          "topic": "edge_betweenness_centrality",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breadth-first-search",
+      "research_problem": "breadth_first_search",
+      "usage": "graphmine run breadth-first-search",
+      "backends": [
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph breadth-first-search",
+          "topic": "breadth_first_search",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pagerank",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run pagerank",
+      "backends": [
+        {
+          "id": "cugraph",
+          "display_name": "Pinned nx-cugraph pagerank",
+          "topic": "centrality_influential_node_mining",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "device": "gpu",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_gpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/nx-cugraph/focused.xml",
+            "validation/extension/nx-cugraph/installed.xml"
           ]
         }
       ]

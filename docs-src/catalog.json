@@ -3,13 +3,13 @@
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
   "native_implementation_sha256": "d1047dc17db4c9701c4699adb903a9ae4ead5ee93b0d05be294403d40f35c362",
   "source_sha256": {
-    "catalog/algo.json": "1cd6641b680434560334fa718f5613229ecf61161881e7a225b540b1b06d2caf",
-    "catalog/artifact_sources.json": "5fbbfd8efd351db5ddba214fabc8bf1ea776939dd8f1fb757618edbef0fdd10b",
+    "catalog/algo.json": "fae76431cdc923f2805dd254e875e3e316ea2767d4602c132b34004c25769b08",
+    "catalog/artifact_sources.json": "4a88dda2591faac0eee4333d6dc33c9f9480ada6c0f7473e0a02f682c19f19ce",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
-    "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
+    "catalog/problem_reading_guide.json": "9a4144bb28487a66531734a83dce2dce253cf8a6ea17d4825c8be6852c448f93",
+    "catalog/problems.json": "38cbd665895ed4ae7633f49296783cbccdea8f90554cf9311fc65370f7ed0305",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
+    "catalog/topics.json": "0333d3f3b5efed5d022d96742168f29542934455d2501a5d1efda9c5ff564814",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -83,14 +83,15 @@
     "problems/71_hits_hubs_authorities/problem.json": "9fbe578ac340405e04ad5e9b815daa3fcf51adb19831fc50cc08a3950ee21df7",
     "problems/72_eccentricity_diameter_radius/problem.json": "a7a3ff404e26f0710c7e964cd3517ccc6c0625d01a3ee0274d4f65a025da43fe",
     "problems/73_local_clustering_coefficient/problem.json": "8df974f5daea9975fb7c969e8b5e1b2e5c4fc752e554def9816158e2f89eeadf",
-    "problems/74_maximal_k_plex_counting/problem.json": "cf5a08aa55f85287b2c069fc9b1319a8045c6646b78648895949f4d23b300dae"
+    "problems/74_maximal_k_plex_counting/problem.json": "cf5a08aa55f85287b2c069fc9b1319a8045c6646b78648895949f4d23b300dae",
+    "problems/75_edge_betweenness_centrality/problem.json": "643d2af37bcab8256cc8472f2fafb29ad91a694c781827834e685df1a1ebf86d"
   },
   "counts": {
     "families": 16,
-    "formal_problems": 74,
+    "formal_problems": 75,
     "utility_problems": 1,
-    "operations": 90,
-    "research_algorithms": 238
+    "operations": 91,
+    "research_algorithms": 250
   },
   "families": [
     {
@@ -186,7 +187,8 @@
         "katz-centrality",
         "hits",
         "closeness-centrality",
-        "harmonic-centrality"
+        "harmonic-centrality",
+        "edge-betweenness-centrality"
       ]
     },
     {
@@ -497,6 +499,16 @@
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/38_breadth_first_search/papers/2026_cugraph_bfs/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_breadth_first_search",
+          "title": "Pinned nx-cugraph breadth-first-search",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -693,6 +705,16 @@
           "venue": "Pinned Boost.Graph source",
           "publication_url": null,
           "code_url": "https://github.com/boostorg/graph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_single_source_shortest_paths",
+          "title": "Pinned nx-cugraph single-source-shortest-paths",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         }
@@ -3634,6 +3656,16 @@
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/07_k_core_decomposition/papers/2026_cugraph_core_number/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_k_core",
+          "title": "Pinned nx-cugraph k-core",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -4027,6 +4059,16 @@
           "venue": "PNAS",
           "publication_url": "https://doi.org/10.1073/pnas.0706851105",
           "code_url": "https://github.com/mapequation/infomap",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_community_detection",
+          "title": "Pinned nx-cugraph community-detection",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
           "collection_metadata": null,
           "note": null
         }
@@ -5172,6 +5214,46 @@
           "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_extension",
+          "title": "Pinned nx-cugraph centrality/community extensions and existing GPU profiles",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_betweenness_centrality",
+          "title": "Pinned nx-cugraph betweenness-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_pagerank",
+          "title": "Pinned nx-cugraph pagerank",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_katz_centrality",
+          "title": "Pinned nx-cugraph katz-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -5402,6 +5484,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2026_cugraph_personalized_pagerank/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_personalized_pagerank",
+          "title": "Pinned nx-cugraph personalized-pagerank",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -6569,6 +6661,16 @@
           "publication_url": "https://doi.org/10.1109/TPDS.2025.3627974",
           "code_url": "https://github.com/WXZ0v0/EDTC",
           "collection_metadata": "problems/10_triangle_counting_listing/papers/2026_edtc/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_triangle_counting",
+          "title": "Pinned nx-cugraph triangle-counting",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -11906,6 +12008,16 @@
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "2026_nx_cugraph_hits",
+          "title": "Pinned nx-cugraph hits",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -12266,6 +12378,107 @@
           "note": null
         }
       ]
+    },
+    {
+      "id": "edge_betweenness_centrality",
+      "title": "Edge betweenness centrality",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "contract": "problems/75_edge_betweenness_centrality/problem.json",
+      "name": "Edge betweenness centrality",
+      "family": "importance",
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "edge_betweenness_centrality",
+        "name": "Edge betweenness centrality",
+        "category": "importance",
+        "problem_statement": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "directed_or_undirected",
+            "weights": "optional",
+            "timestamps": "ignored",
+            "vertex_attributes": "as_declared",
+            "edge_attributes": "as_declared"
+          },
+          "normalization": [
+            "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "normalized",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "description": "normalized"
+          },
+          {
+            "name": "weight_mode",
+            "type": "enum",
+            "required": false,
+            "default": "unweighted",
+            "allowed_values": [
+              "unweighted",
+              "edge_weight"
+            ],
+            "description": "weight mode"
+          }
+        ],
+        "required_outputs": [],
+        "optional_outputs": [
+          {
+            "name": "scores",
+            "type": "edge_scores",
+            "description": "Typed edge scores port for the selected mode."
+          }
+        ],
+        "solution_semantics": {
+          "objective": "b(e)=sum_{s,t} sigma_st(e)/sigma_st",
+          "exactness": "exact",
+          "normalization": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+        },
+        "validation_rules": [
+          "Reject unsupported direction and parameter modes.",
+          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+          "Report approximation status and pinned upstream source provenance."
+        ],
+        "edge_cases": [
+          "Undefined mathematical quantities follow the null or error policy stated above.",
+          "Empty and disconnected inputs follow the selected upstream function domain.",
+          "Loop and parallel-edge policies are explicit in the problem statement."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "independent small fixture",
+            "typed external IDs",
+            "public API provenance"
+          ],
+          "performance": [
+            "wall time",
+            "peak memory"
+          ]
+        }
+      },
+      "operation_ids": [
+        "edge-betweenness-centrality"
+      ],
+      "research_algorithms": [
+        {
+          "paper_id": "2026_nx_cugraph_edge_betweenness_centrality",
+          "title": "Pinned nx-cugraph edge-betweenness-centrality",
+          "year": 2026,
+          "venue": "nx-cugraph26.10.0",
+          "publication_url": "https://github.com/rapidsai/nx-cugraph",
+          "code_url": "https://github.com/rapidsai/nx-cugraph",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     }
   ],
   "operations": [
@@ -12539,7 +12752,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -12562,7 +12775,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -12990,14 +13204,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -13672,6 +13887,47 @@
             "source_pin_status": "installed distribution version recorded per execution",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -13765,7 +14021,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -13778,7 +14034,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -14248,6 +14505,71 @@
       "evidence_status": "requires_matching_validation_report"
     },
     {
+      "id": "edge-betweenness-centrality",
+      "problem_id": "edge_betweenness_centrality",
+      "family": "importance",
+      "title": "Edge betweenness centrality",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "parameters": {
+        "normalized": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "nx-cugraph-cu12",
+      "backend_id": "nx-cugraph",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "scores": {
+          "type": "edge_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
+          }
+        }
+      ]
+    },
+    {
       "id": "edge-filter",
       "problem_id": "graph_record_queries",
       "family": "records",
@@ -14551,6 +14873,30 @@
             "convergence": "upstream vector-length stopping; independent requested residual may fail even after upstream terminates",
             "normalization": "L2",
             "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
       ],
@@ -16474,6 +16820,26 @@
             "sampling": null,
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -16849,7 +17215,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -16862,7 +17228,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -17260,14 +17627,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -17429,14 +17797,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -17582,6 +17951,38 @@
             "max_iterations": "must explicitly be null; job deadline enforced",
             "normalization": "L2; positive nonuniform-baseline residual checked",
             "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_iterations": {
+                "nullable": false
+              },
+              "baseline_mode": {
+                "choices": [
+                  "uniform"
+                ]
+              },
+              "alpha": {
+                "note": "alpha times maximum incoming strength must be <1; conservative contraction certificate"
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
       ],
@@ -18034,7 +18435,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -18047,7 +18448,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -18260,7 +18662,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -18274,7 +18676,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -20687,14 +21090,15 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
             "parameters": {},
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -20977,7 +21381,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
@@ -21006,7 +21410,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -22236,7 +22641,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -22252,7 +22657,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -23152,7 +23558,7 @@
           "library": "cugraph",
           "license": "Apache-2.0",
           "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": null,
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
@@ -23165,7 +23571,8 @@
             },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed distribution version recorded per execution",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },

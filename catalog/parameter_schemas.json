@@ -4698,5 +4698,27 @@
     "properties": {},
     "required": [],
     "additionalProperties": false
+  },
+  "edge-betweenness-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
   }
 }

@@ -163,6 +163,7 @@ _PYTHON_SOURCES = {
     "gudhi": ("MIT AND GPL-3.0-or-later", "https://github.com/GUDHI/gudhi-devel"),
     "igraph": ("GPL-2.0-or-later", "https://github.com/igraph/python-igraph"),
     "python": ("NOASSERTION", "GraphMine"),
+    "nx-cugraph": ("Apache-2.0", "https://github.com/rapidsai/nx-cugraph"),
     "cugraph": ("Apache-2.0", "https://github.com/rapidsai/nx-cugraph"),
 }
 
@@ -218,22 +219,29 @@ def python_catalog(contracts=None):
     cards = []
     for reference in reference_algorithms(include_backends=True):
         identifier, bid = reference["id"], reference["backend_id"]
-        provider = "cugraph" if bid == "cugraph" else reference["library"]
+        provider = "cugraph" if bid == "cugraph" else "nx-cugraph" if bid == "nx-cugraph" else reference["library"]
+        gpu = bid in {"cugraph", "nx-cugraph"}
         license_id, source = _PYTHON_SOURCES.get(provider, ("NOASSERTION", provider))
         canonical = shared.get(identifier)
         card = deepcopy(canonical or reference)
         limits = {"profile_quality": reference["quality"],
                   "parameters": reference_limits(reference, canonical),
-                  "dependency_extra": "gpu" if bid == "cugraph" else None if provider == "python" else "reference",
+                  "dependency_extra": "gpu" if gpu else None if provider == "python" else "reference",
                   "evidence_status": "requires_matching_validation_report",
                   "source_pin_status": "installed distribution version recorded per execution"}
+        if gpu and identifier != "spanning-tree-forest":
+            limits["source_pin_status"] = "71 installed Python source hashes and native dependency commit verified before execution"
+            limits["license_file"] = "graphmine/upstream/nx_cugraph/LICENSE"
+        if bid == "nx-cugraph":
+            from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
+            limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
         if canonical:
             limits["contract_adapter"] = "legacy-reference-v1"
         card["backends"] = [{
-            "id": bid, "device": "gpu" if bid == "cugraph" else "cpu",
-            "runtime": "python", "language": "Python/CUDA" if bid == "cugraph" else "Python",
+            "id": bid, "device": "gpu" if gpu else "cpu",
+            "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

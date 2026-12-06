@@ -523,6 +523,30 @@
       "problems": [
         "maximal-cliques"
       ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-direct",
+      "family": "importance",
+      "question": "Compute edge betweenness centrality.",
+      "problems": [
+        "edge-betweenness-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-profile",
+      "family": "importance",
+      "question": "For this graph, exact brandes edge betweenness on a directed or undirected simple graph.",
+      "problems": [
+        "edge-betweenness-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
     }
   ]
 }

@@ -72,6 +72,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Breadth-first traversal — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned nx-cugraph breadth-first-search](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## Weighted Single-Source Shortest Paths {#single_source_shortest_paths}
 
@@ -123,6 +124,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Single-source shortest paths — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - LEMON Bellman–Ford — unchanged upstream template. Official LEMON 1.3.1 source release, 2014 · [Author code](https://lemon.cs.elte.hu).
 - Boost.Graph bellman ford — unchanged upstream API. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [Pinned nx-cugraph single-source-shortest-paths](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
 

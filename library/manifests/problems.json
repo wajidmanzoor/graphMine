@@ -376,6 +376,11 @@
       "id": "maximal_k_plex_counting",
       "title": "Maximal k-plex counting",
       "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter."
+    },
+    {
+      "id": "edge_betweenness_centrality",
+      "title": "Edge betweenness centrality",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling."
     }
   ]
 }

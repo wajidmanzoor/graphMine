@@ -399,6 +399,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [Accelerating k-Core Decomposition by a GPU](https://doi.org/10.1109/ICDE55515.2023.00142). IEEE ICDE 2023, 2023 · [Author code](https://github.com/akhlaqueak/KCoreGPU).
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned nx-cugraph k-core](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 

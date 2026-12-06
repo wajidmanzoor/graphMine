@@ -21,6 +21,7 @@ from .result_layout import compact_groups
 from .registry import reference_algorithm as algorithm
 
 _backend_configuration_lock = RLock()
+_GPU_BACKENDS = frozenset({"cugraph", "nx-cugraph"})
 _CPU_BACKENDS = frozenset(
     {"networkx", "numpy", "scipy", "cvxpy", "gudhi", "rapidfuzz", "igraph", "python"}
 )
@@ -56,12 +57,12 @@ def run(
         raise GraphMineError("device must be auto, cpu, or gpu")
     if backend is not None and not isinstance(backend, str):
         raise GraphMineError("Unknown backend")
-    if (device == "cpu" and backend == "cugraph") or (
-        device == "gpu" and backend is not None and backend != "cugraph"
+    if (device == "cpu" and backend in _GPU_BACKENDS) or (
+        device == "gpu" and backend is not None and backend not in _GPU_BACKENDS
     ):
         raise GraphMineError("Backend conflicts with the requested device policy")
     if backend:
-        device = "gpu" if backend == "cugraph" else "cpu"
+        device = "gpu" if backend in _GPU_BACKENDS else "cpu"
     definition = algorithm(problem, backend)
     graph = load_input(graph, definition.input_kind)
     args = definition.arguments({} if parameters is None else parameters)
@@ -83,7 +84,7 @@ def run(
             return None
 
     provider_version = platform.python_version() if definition.library == "python" else version(definition.library)
-    if backend != "cugraph" and provider_version is None:
+    if backend not in _GPU_BACKENDS and provider_version is None:
         raise BackendUnavailable(f"Install the {definition.library} dependency for {problem}/{definition.backend}")
     provenance = {
         "id": definition.backend,
@@ -108,7 +109,7 @@ def run(
         from .backends import cugraph
 
         try:
-            provenance = cugraph.prepare(problem, args, graph)
+            provenance = cugraph.prepare(problem, args, graph, backend_id=backend or "cugraph")
             selected = "cugraph"
         except (UnsupportedProblem, BackendUnavailable) as exc:
             if device == "gpu":

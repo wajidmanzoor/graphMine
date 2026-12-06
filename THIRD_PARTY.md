@@ -249,3 +249,22 @@ Infomap objective. Both values are independently checked on the normalized
 original graph. Positive normalized weights, at least one vertex and finite
 float64 degree totals are required. Isolates retain typed IDs. No global optimum
 is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.
+
+## Pinned nx-cugraph extension
+
+The optional `graphmine[gpu]` extra pins nx-cugraph/cuGraph 26.10.0. All 71
+upstream Python source files and the linked pylibcugraph source revision are
+verified before execution. Apache-2.0 notices and source hashes are packaged
+in `graphmine/upstream/nx_cugraph`. CUDA execution calls the original upstream
+functions; CPU materialization and independent residual/objective checks are
+adapter work. Canonical strengths are explicitly converted as float64 before upstream calls to avoid its default float32 input conversion. Existing CPU imports do not need these optional packages.
+
+The `nx-cugraph` backend adds eigenvector, Katz, HITS, Louvain, and unweighted
+edge betweenness. Eigenvector requires positive edges and finite iteration caps.
+Katz supports uniform baseline only because this upstream version ignores vector beta; it uses the conservative alpha*maximum incoming strength<1 certificate and
+checks the returned normalized fixed point with the recovered scale. HITS
+requires positive transitions for nonempty input. Louvain supports heuristic
+modularity; upstream ignores its seed, so only default 0 is accepted and no
+repeatability guarantee is made. SCC, general induced subgraphs and additional
+link-prediction measures remain deferred for specific upstream API limitations.
+See `docs-internal/extension/nx_cugraph_checks.json` for measured validation.

@@ -373,5 +373,10 @@
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
     "notation": "S is a vertex subset with at least minimum_size vertices. k counts the vertex itself among its allowed non-neighbors.",
     "question": "How many maximal k-plexes of size at least q are in this graph?"
+  },
+  "edge_betweenness_centrality": {
+    "formula": "b(e)=sum_{s,t} sigma_st(e)/sigma_st",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+    "question": "Compute edge betweenness centrality."
   }
 }
