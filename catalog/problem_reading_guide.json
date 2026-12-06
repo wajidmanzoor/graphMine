@@ -11,7 +11,7 @@
   },
   "single_source_shortest_paths": {
     "formula": "d(s,v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)",
-    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman–Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
+    "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman\u2013Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
     "question": "What is the lowest-cost route from this location?"
   },
   "many_source_shortest_paths": {
@@ -367,7 +367,7 @@
   "local_clustering_coefficient": {
     "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
     "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
-    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
+    "question": "How often are a vertex\u2019s neighbors connected, and how clustered is the whole graph?"
   },
   "maximal_k_plex_counting": {
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
@@ -378,5 +378,10 @@
     "formula": "b(e)=sum_{s,t} sigma_st(e)/sigma_st",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
     "question": "Compute edge betweenness centrality."
+  },
+  "negative_edge_sampling": {
+    "formula": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "question": "Compute negative edge sampling."
   }
 }

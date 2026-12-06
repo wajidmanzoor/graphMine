@@ -332,7 +332,7 @@
   "node-learning": {
     "cpp": {
       "title": "Train a graph-based vertex classifier or regressor — cpp",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -345,6 +345,68 @@
       "limits": {
         "profile_quality": "learned_estimate",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "pyg-gcn-graphsage-gat": {
+      "title": "Train a graph-based vertex classifier or regressor — pyg-gcn-graphsage-gat",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "backend_id": "pyg-gcn-graphsage-gat",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "architectures": [
+          "gcn",
+          "graphsage",
+          "gat"
+        ],
+        "max_features": 256,
+        "max_layers": 16,
+        "max_hidden_channels": 256,
+        "max_epochs": 10000,
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pyg-sgconv": {
+      "title": "Train a graph-based vertex classifier or regressor — pyg-sgconv",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "backend_id": "pyg-sgconv",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "architectures": [
+          "sgconv"
+        ],
+        "max_features": 256,
+        "max_layers": 16,
+        "max_hidden_channels": 256,
+        "max_epochs": 10000,
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -3538,7 +3600,7 @@
       "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "turbo-bc",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original all-source GPU Brandes kernels, float32 accumulation",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "turbo-bc",
@@ -4527,6 +4589,29 @@
         "source_pin_status": "installed distribution version recorded per execution",
         "contract_adapter": "legacy-reference-v1"
       }
+    },
+    "pyg": {
+      "title": "Extract a graph around selected vertices — pyg",
+      "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
+      "backend_id": "pyg",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "max-flow-min-cut": {
@@ -4726,7 +4811,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "rdmce",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU count plus bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "rdmce",
@@ -4745,7 +4830,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "mce-gpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU count plus bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "mce-gpu",
@@ -4764,7 +4849,7 @@
       "description": "Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges; ignore weights. Original GPU kernels supply a count, with bounded C++ materialization and explicit list completeness.",
       "backend_id": "g2-aimd",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU count plus bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "g2-aimd",
@@ -4822,7 +4907,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -4841,7 +4926,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -4860,7 +4945,7 @@
       "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
@@ -4919,7 +5004,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "graphset",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU count plus optional bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "graphset",
@@ -4938,7 +5023,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "gamma",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "repaired original GPU count plus optional bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gamma",
@@ -4956,7 +5041,7 @@
       "description": "Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.",
       "backend_id": "kcgpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "repaired original GPU count plus optional bounded native materialization",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "kcgpu",
@@ -5169,7 +5254,7 @@
       "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.",
       "backend_id": "kcore-gpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU peeling kernels",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "kcore-gpu",
@@ -5249,7 +5334,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -5267,7 +5352,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -5285,7 +5370,7 @@
       "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
@@ -5343,7 +5428,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "cuda-ms",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
@@ -5361,7 +5446,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
@@ -5379,7 +5464,7 @@
       "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
-      "execution": "not linked in this standalone build",
+      "execution": "original GPU witness plus native optimality proof",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
@@ -5514,6 +5599,36 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
         "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
+      }
+    }
+  },
+  "negative-edge-sampling": {
+    "pyg": {
+      "title": "Negative edge sampling — pyg",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "backend_id": "pyg",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "distribution": {
+            "choices": [
+              "upstream"
+            ]
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 4000,
+        "max_edges": 100000
       }
     }
   }

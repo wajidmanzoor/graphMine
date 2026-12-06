@@ -302,5 +302,9 @@
   "edge_betweenness_centrality": {
     "title": "Edge betweenness centrality",
     "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling."
+  },
+  "negative_edge_sampling": {
+    "title": "Negative edge sampling",
+    "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count."
   }
 }

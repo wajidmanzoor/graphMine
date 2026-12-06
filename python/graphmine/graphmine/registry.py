@@ -62,6 +62,7 @@ def _load_unlocked():
             bipartite,
             centrality,
             nx_cugraph_extension,
+            pyg_learning,
             construction,
             density,
             entity_resolution,

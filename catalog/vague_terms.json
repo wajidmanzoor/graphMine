@@ -157,6 +157,19 @@
       "families": [
         "importance"
       ]
+    },
+    {
+      "term": "negative edge sampling",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "negative-edge-sampling",
+          "label": "Negative edge sampling"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
     }
   ]
 }

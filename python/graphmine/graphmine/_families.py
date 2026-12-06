@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "c11c0322e5c3c44c326829099e550655ed8cfa263c64785b63adce71f3e34a66"
+SOURCE_SHA256 = "b7f2c0edd1286736822ee19f993db052453a4fca8548904bf7640d897f31d2dc"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -149,7 +149,8 @@ FAMILIES = [{'id': 'records',
                'spectral-sparsification',
                'neighborhood-sampling',
                'random-walks',
-               'force-directed-layout']},
+               'force-directed-layout',
+               'negative-edge-sampling']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
   'description': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute '
@@ -790,7 +791,19 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'residual; no drawing optimality claim. Project '
                                                           'direction, drop loops, collapse unweighted or sum '
                                                           'weighted parallels.',
-                                           'topic': 'graph_layout_force_directed'}},
+                                           'topic': 'graph_layout_force_directed'},
+                 'negative-edge-sampling': {'title': 'Negative edge sampling',
+                                            'description': 'Sampling without replacement from missing '
+                                                           'nonloop pairs on simple directed or undirected '
+                                                           'topology. The default distribution=uniform is '
+                                                           'uniform; explicit upstream uses the selected '
+                                                           "backend's distribution without a uniformity "
+                                                           'guarantee. Drop loops, collapse parallel edges '
+                                                           'and ignore weights. Return exactly count pairs '
+                                                           'with original typed IDs; directed pairs retain '
+                                                           'orientation. Reject count above the available '
+                                                           'nonedge count.',
+                                            'topic': 'negative_edge_sampling'}},
  'spectral': {'laplacian-eigenpairs': {'title': 'Compute Laplacian eigenvalues and eigenvectors',
                                        'description': 'Native LAPACK symmetric eigensolver with '
                                                       'independently recomputed absolute residual and '
@@ -1269,4 +1282,13 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                  'description': 'Exact Brandes edge betweenness on a directed or undirected '
                                                 'simple graph. Drop loops, collapse parallel edges with '
                                                 'minimum positive length; return original typed endpoint '
-                                                'IDs. Weighted normalization follows NetworkX; no sampling.'}}
+                                                'IDs. Weighted normalization follows NetworkX; no sampling.'},
+ 'negative_edge_sampling': {'title': 'Negative edge sampling',
+                            'description': 'Sampling without replacement from missing nonloop pairs on '
+                                           'simple directed or undirected topology. The default '
+                                           'distribution=uniform is uniform; explicit upstream uses the '
+                                           "selected backend's distribution without a uniformity guarantee. "
+                                           'Drop loops, collapse parallel edges and ignore weights. Return '
+                                           'exactly count pairs with original typed IDs; directed pairs '
+                                           'retain orientation. Reject count above the available nonedge '
+                                           'count.'}}

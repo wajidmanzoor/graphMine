@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 38,
-  "validated_backend_count": 72,
+  "problem_count": 41,
+  "validated_backend_count": 76,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1678,6 +1678,123 @@
           "validation_reports": [
             "validation/extension/nx-cugraph/focused.xml",
             "validation/extension/nx-cugraph/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "node-learning",
+      "research_problem": "node_classification_regression",
+      "usage": "graphmine run node-learning",
+      "backends": [
+        {
+          "id": "pyg-gcn-graphsage-gat",
+          "display_name": "Pinned PyTorch Geometric pyg-gcn-graphsage-gat",
+          "topic": "node_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/pyg/focused.xml",
+            "validation/extension/pyg/installed.xml"
+          ]
+        },
+        {
+          "id": "pyg-sgconv",
+          "display_name": "Pinned PyTorch Geometric pyg-sgconv",
+          "topic": "node_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/pyg/focused.xml",
+            "validation/extension/pyg/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induced-subgraph",
+      "research_problem": "induced_subgraph_ego_extraction",
+      "usage": "graphmine run induced-subgraph",
+      "backends": [
+        {
+          "id": "pyg",
+          "display_name": "Pinned PyTorch Geometric pyg",
+          "topic": "induced_subgraph_ego_extraction",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/pyg/focused.xml",
+            "validation/extension/pyg/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-edge-sampling",
+      "research_problem": "negative_edge_sampling",
+      "usage": "graphmine run negative-edge-sampling",
+      "backends": [
+        {
+          "id": "pyg",
+          "display_name": "Pinned PyTorch Geometric pyg",
+          "topic": "negative_edge_sampling",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/pyg/focused.xml",
+            "validation/extension/pyg/installed.xml"
           ]
         }
       ]

@@ -1,0 +1,30 @@
+{
+  "python": "/usr/bin/python3",
+  "core_import_passed": true,
+  "profiles": [
+    {
+      "problem": "node-learning",
+      "backend": "pyg-gcn-graphsage-gat",
+      "status": "backend_unavailable",
+      "message": "Install the torch-geometric dependency for node-learning/pyg-gcn-graphsage-gat"
+    },
+    {
+      "problem": "node-learning",
+      "backend": "pyg-sgconv",
+      "status": "backend_unavailable",
+      "message": "Install the torch-geometric dependency for node-learning/pyg-sgconv"
+    },
+    {
+      "problem": "induced-subgraph",
+      "backend": "pyg",
+      "status": "backend_unavailable",
+      "message": "Install the torch-geometric dependency for induced-subgraph/pyg"
+    },
+    {
+      "problem": "negative-edge-sampling",
+      "backend": "pyg",
+      "status": "backend_unavailable",
+      "message": "Install the torch-geometric dependency for negative-edge-sampling/pyg"
+    }
+  ]
+}

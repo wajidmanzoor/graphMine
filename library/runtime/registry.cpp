@@ -313,7 +313,7 @@ const std::vector<Problem>& definitions() {
          knowledge_embedding},
         {card("node-learning", "node_classification_regression",
               "Train a graph-based vertex classifier or regressor",
-              "Native simplified graph convolution: declared mean-message layers, then a trained "
+              "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained "
               "linear softmax or scalar regression readout. Numeric vertex_features and "
               "training_labels use objects containing typed {vertex,value} rows. Disjoint "
               "train/validation/test IDs; preprocessing and loss use training labels only. "

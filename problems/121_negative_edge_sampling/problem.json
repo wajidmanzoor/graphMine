@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "negative_edge_sampling",
+  "name": "Negative edge sampling",
+  "category": "preparation",
+  "problem_statement": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "count",
+      "type": "integer",
+      "required": true,
+      "description": "count"
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "description": "seed"
+    },
+    {
+      "name": "distribution",
+      "type": "enum",
+      "required": false,
+      "default": "uniform",
+      "allowed_values": [
+        "uniform",
+        "upstream"
+      ],
+      "description": "distribution"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "pairs",
+      "type": "table",
+      "description": "Typed table port for the selected mode."
+    },
+    {
+      "name": "count",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "exactness": "exact",
+    "normalization": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

@@ -222,3 +222,32 @@ modularity; upstream ignores its seed, so only default 0 is accepted and no
 repeatability guarantee is made. SCC, general induced subgraphs and additional
 link-prediction measures remain deferred for specific upstream API limitations.
 See `docs-internal/extension/nx_cugraph_checks.json` for measured validation.
+
+## Pinned PyTorch Geometric extension
+
+`graphmine[pyg]` pins unchanged PyG source commit
+`79d33965a40b7fa83616a9f598a0f8619f25d939` (2.9.0), with MIT license,
+656 verified source files, and the tested PyTorch 2.14.1 revision. The PyTorch
+notice is retained beside the source lock. Core imports need neither package.
+
+Node-learning backends `pyg-gcn-graphsage-gat` and `pyg-sgconv` require explicit
+architecture `gcn`, `graphsage`, `gat`, or `sgconv`. They call upstream PyG models
+and torch.optim.SGD, use CPU float64, and report learned estimates. Native `sgc`
+keeps its existing behavior. Features are standardized using training vertices
+only; evaluation labels are used only for split metrics. Saved JSON weights can
+be loaded into the original model. GraphSAGE uses its original root projection;
+GCN/GAT/SGConv receive one self edge, with upstream automatic self-edge insertion
+disabled. Parallel topology is collapsed and edge weights are ignored. The models
+use zero dropout and the upstream default activation between hidden layers.
+
+The `pyg` induced-subgraph profile calls upstream subgraph/k_hop_subgraph and
+preserves original edge instances and attributes. Negative-edge sampling requires
+explicit `distribution=upstream`: upstream rejection sampling is not guaranteed
+uniform, and a short draw fails instead of claiming completeness. A zero-count
+request returns the empty boundary result because upstream creates an invalid
+float index tensor for that case. The shared uniform default is unchanged.
+
+CPU bounds: 10,000 vertices, 100,000 edges; learning has at most 256 features and
+hidden channels, 16 layers and 10,000 epochs. Dense negative sampling is limited
+to 4,000 vertices. No GPU acceleration or globally optimal learning is claimed.
+See `docs-internal/extension/pyg_checks.json` for validation and timing evidence.

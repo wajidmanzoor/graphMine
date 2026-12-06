@@ -688,6 +688,13 @@
       "weights": "optional",
       "unit_weight_mode": true,
       "needs": []
+    },
+    "negative-edge-sampling": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

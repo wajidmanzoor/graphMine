@@ -163,7 +163,8 @@
         "spectral-sparsification",
         "neighborhood-sampling",
         "random-walks",
-        "force-directed-layout"
+        "force-directed-layout",
+        "negative-edge-sampling"
       ]
     },
     {
@@ -600,6 +601,11 @@
       "id": "edge_betweenness_centrality",
       "title": "Edge betweenness centrality",
       "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling."
+    },
+    {
+      "id": "negative_edge_sampling",
+      "title": "Negative edge sampling",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count."
     }
   ],
   "problems": [
@@ -2069,7 +2075,7 @@
       "topic_id": "node_classification_regression",
       "family": "learning",
       "title": "Train a graph-based vertex classifier or regressor",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "input_kind": "graph",
       "parameters": {
         "task": {
@@ -2284,7 +2290,13 @@
             "properties": {
               "architecture": {
                 "enum": [
-                  "sgc"
+                  "sgc",
+                  "gcn",
+                  "graphsage",
+                  "gat",
+                  "sgconv",
+                  "harmonic_function",
+                  "local_global_consistency"
                 ]
               },
               "direction": {
@@ -2295,6 +2307,10 @@
                 ]
               },
               "epochs": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "hidden_channels": {
                 "minimum": 1,
                 "type": "integer"
               },
@@ -2381,6 +2397,64 @@
           "limits": {
             "profile_quality": "learned_estimate",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "pyg-gcn-graphsage-gat",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "gcn",
+              "graphsage",
+              "gat"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg-sgconv",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "sgconv"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
+            "contract_adapter": "legacy-reference-v1"
           }
         }
       ],
@@ -8724,7 +8798,7 @@
         {
           "id": "turbo-bc",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original all-source GPU Brandes kernels, float32 accumulation",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "turbo-bc",
@@ -10439,6 +10513,27 @@
             "source_pin_status": "installed distribution version recorded per execution",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -10815,7 +10910,7 @@
         {
           "id": "rdmce",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "rdmce",
@@ -10832,7 +10927,7 @@
         {
           "id": "mce-gpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "mce-gpu",
@@ -10849,7 +10944,7 @@
         {
           "id": "g2-aimd",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "g2-aimd",
@@ -10935,7 +11030,7 @@
         {
           "id": "cuda-ms",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -10952,7 +11047,7 @@
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -10969,7 +11064,7 @@
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -11069,7 +11164,7 @@
         {
           "id": "graphset",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "graphset",
@@ -11086,7 +11181,7 @@
         {
           "id": "gamma",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "repaired original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gamma",
@@ -11102,7 +11197,7 @@
         {
           "id": "kcgpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "repaired original GPU count plus optional bounded native materialization",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "kcgpu",
@@ -11382,7 +11477,7 @@
         {
           "id": "kcore-gpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU peeling kernels",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "kcore-gpu",
@@ -11483,7 +11578,7 @@
         {
           "id": "cuda-ms",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -11499,7 +11594,7 @@
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -11515,7 +11610,7 @@
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -11604,7 +11699,7 @@
         {
           "id": "cuda-ms",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
@@ -11620,7 +11715,7 @@
         {
           "id": "gpu-maximum-clique",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
@@ -11636,7 +11731,7 @@
         {
           "id": "maximum-clique-on-gpu",
           "device": "gpu",
-          "execution": "not linked in this standalone build",
+          "execution": "original GPU witness plus native optimality proof",
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
@@ -11869,13 +11964,92 @@
           }
         }
       ]
+    },
+    {
+      "id": "negative-edge-sampling",
+      "problem_id": "negative-edge-sampling",
+      "topic_id": "negative_edge_sampling",
+      "family": "preparation",
+      "title": "Negative edge sampling",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "parameters": {
+        "count": {
+          "kind": "integer",
+          "required": true,
+          "description": "",
+          "minimum": 0,
+          "nullable": false
+        },
+        "seed": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 0,
+          "default": 0,
+          "nullable": false
+        },
+        "distribution": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "uniform",
+          "choices": [
+            "uniform",
+            "upstream"
+          ],
+          "nullable": false
+        }
+      },
+      "library": "torch-geometric",
+      "backend_id": "pyg",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "pairs": {
+          "type": "table",
+          "availability": "runtime_checked"
+        },
+        "count": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "distribution": {
+                "choices": [
+                  "upstream"
+                ]
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 4000,
+            "max_edges": 100000
+          }
+        }
+      ]
     }
   ],
-  "native_implementation_sha256": "d1047dc17db4c9701c4699adb903a9ae4ead5ee93b0d05be294403d40f35c362",
+  "native_implementation_sha256": "5a9c1e66e4e0162330dfd5bbfbf0bfd7a4df9fb4dec337a02d5d15f884a06434",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problems.json": "38cbd665895ed4ae7633f49296783cbccdea8f90554cf9311fc65370f7ed0305",
-    "catalog/topics.json": "0333d3f3b5efed5d022d96742168f29542934455d2501a5d1efda9c5ff564814",
+    "catalog/problems.json": "46a74d9f11a6bc22cfdbb171325e99220f88a2ed84d1264618938509a0540522",
+    "catalog/topics.json": "bf16b29feae0cce28f9ca369fbbbe7473c104b15d093c51ad60a75ad36a5531e",
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
@@ -12009,7 +12183,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "e28c2575533cfea1f09356c4a021042fec086ba826a2002661d236b692a2389c",
+    "library/runtime/registry.cpp": "47143aa04fff21908fd6838912a8ffaadb6604e99930a90e2fd29a1efbc9ce63",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "2a91b7b1a811976c9ae041c89c9ffbfa1a33c2432a135fe83257b322fda3522f",
@@ -12542,7 +12716,7 @@
     "library/third_party/mt-kahypar/PROVENANCE.json": "ec772bdfae166b1a5344126507c211bc96841abf202155cfa55a374668187213",
     "library/third_party/networkit/PROVENANCE.json": "0b7bb8b0b7e664eb0a6ca9b76b4f82c24a832c37c509641fae340ca6cbbb0596",
     "tools/family_catalog.py": "24f1426c8abc6d950d6047fade8d73c6cd87e357462c3a31e46149e86646b605",
-    "tools/generate_families.py": "fdc4547c8bc1e7c2f524b10c555cf2a8f2eb0457e675b9fe445093eed411a95c",
+    "tools/generate_families.py": "dc52d1961973590557a5e1ce3ecd58972a0dc7afa7b8ba71d66c6bf3a2c39cc7",
     "tools/validate_families.py": "2281a820494aed14fb4d25f99ecab3e32c7904b111b10e75a148546a43a5c2ee"
   }
 }

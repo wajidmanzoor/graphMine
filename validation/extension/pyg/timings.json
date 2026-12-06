@@ -1,0 +1,67 @@
+[
+  {
+    "name": "focused",
+    "exit_code": 0,
+    "wall_seconds": 5.503,
+    "command": [
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "python/graphmine/tests/test_pyg_extension.py",
+      "python/graphmine/tests/test_unified_catalog.py",
+      "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/validation/extension/pyg/focused.xml"
+    ],
+    "cwd": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric",
+    "pythonpath": "/tmp/graphmine-pyg-deps:/tmp/graphmine-ext4-networkx-deps:/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/python/graphmine",
+    "reused": false
+  },
+  {
+    "name": "installed",
+    "exit_code": 0,
+    "wall_seconds": 4.86,
+    "command": [
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "test_installed.py",
+      "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/validation/extension/pyg/installed.xml"
+    ],
+    "cwd": "/tmp/graphmine-pyg-installed-tests",
+    "pythonpath": "/tmp/graphmine-pyg-installed:/tmp/graphmine-pyg-deps:/tmp/graphmine-ext4-networkx-deps",
+    "reused": false
+  },
+  {
+    "name": "native-learning",
+    "exit_code": 1,
+    "wall_seconds": 0.813,
+    "command": [
+      "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "library/tests/test_native_learning.py",
+      "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/validation/extension/pyg/native-learning.xml"
+    ],
+    "cwd": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric",
+    "pythonpath": "/tmp/graphmine-pyg-deps:/tmp/graphmine-ext4-networkx-deps:/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/python/graphmine",
+    "reused": false
+  },
+  {
+    "name": "ctest",
+    "exit_code": 0,
+    "wall_seconds": 4.292,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/graphmine-ext4-pyg",
+      "--output-on-failure",
+      "-j",
+      "4"
+    ],
+    "cwd": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric",
+    "pythonpath": "/tmp/graphmine-pyg-deps:/tmp/graphmine-ext4-networkx-deps:/home/wajid/projects/graphDatabaseAgent/graphMine-ext4-pytorch-geometric/python/graphmine",
+    "reused": false
+  }
+]

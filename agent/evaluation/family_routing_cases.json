@@ -479,7 +479,7 @@
     {
       "id": "measures-local-clustering-coefficient-1",
       "family": "measures",
-      "question": "Compute each vertex’s local clustering coefficient and the graph’s transitivity.",
+      "question": "Compute each vertex\u2019s local clustering coefficient and the graph\u2019s transitivity.",
       "problems": [
         "local-clustering-coefficient"
       ]
@@ -546,6 +546,30 @@
       "question": "Rank all vertices by their global PageRank influence.",
       "problems": [
         "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-direct",
+      "family": "preparation",
+      "question": "Compute negative edge sampling.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-profile",
+      "family": "preparation",
+      "question": "For this graph, sampling without replacement from missing nonloop pairs on simple directed or undirected topology.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
       ]
     }
   ]

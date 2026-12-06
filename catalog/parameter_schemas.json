@@ -1168,7 +1168,13 @@
         "properties": {
           "architecture": {
             "enum": [
-              "sgc"
+              "sgc",
+              "gcn",
+              "graphsage",
+              "gat",
+              "sgconv",
+              "harmonic_function",
+              "local_global_consistency"
             ]
           },
           "direction": {
@@ -1179,6 +1185,10 @@
             ]
           },
           "epochs": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hidden_channels": {
             "minimum": 1,
             "type": "integer"
           },
@@ -4719,6 +4729,36 @@
       }
     },
     "required": [],
+    "additionalProperties": false
+  },
+  "negative-edge-sampling": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "count": {
+        "type": "integer",
+        "minimum": 0,
+        "description": ""
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "",
+        "default": 0
+      },
+      "distribution": {
+        "type": "string",
+        "description": "",
+        "default": "uniform",
+        "enum": [
+          "uniform",
+          "upstream"
+        ]
+      }
+    },
+    "required": [
+      "count"
+    ],
     "additionalProperties": false
   }
 }

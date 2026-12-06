@@ -686,3 +686,7 @@ S3-approved optional GPL source remains unchanged. Shared broad gate pending.
 ## nx-cugraph focused acceptance
 
 Five new GPU profiles and seven existing candidate profiles passed pinned public-API and installed-wheel checks. Three additional profiles are deferred for specific upstream API/correctness limitations. The one shared broad regression checkpoint remains pending. [Measured evidence and pin correction](nx_cugraph_checks.json).
+
+## PyTorch Geometric focused acceptance
+
+CSV 354/363/415/418 use the exact planned unchanged source pin. Four explicit backend profiles passed public-API, installed-wheel, native-learning and CUDA-off checks. Full shared regression and model-selection gates remain pending. [Measured report](pyg_checks.json).
