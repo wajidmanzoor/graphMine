@@ -1,0 +1,325 @@
+[
+  {
+    "parameters": {
+      "mode": "isomorphism",
+      "other_graph": {
+        "graph": {
+          "id": "installed-networkit",
+          "directed": false,
+          "allows_self_loops": false,
+          "allows_parallel_edges": false
+        },
+        "vertices": [
+          {
+            "id": 0
+          },
+          {
+            "id": "0"
+          },
+          {
+            "id": 4611686018427387905
+          }
+        ],
+        "edges": [
+          {
+            "id": 0,
+            "source": 0,
+            "target": "0"
+          },
+          {
+            "id": 1,
+            "source": "0",
+            "target": 4611686018427387905
+          },
+          {
+            "id": 2,
+            "source": 4611686018427387905,
+            "target": 0
+          }
+        ]
+      },
+      "root": null,
+      "other_root": null,
+      "label_semantics": "unlabeled"
+    },
+    "result": {
+      "canonical_graph": {
+        "graph": {
+          "id": "canonical:nauty:3f043412acad66ac364ba1864e556f32412f5f3d681a5a1ee032ec1cf04cc93f",
+          "directed": false,
+          "allows_self_loops": false,
+          "allows_parallel_edges": false
+        },
+        "vertices": [
+          {
+            "id": 0
+          },
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ],
+        "edges": [
+          {
+            "id": 0,
+            "source": 0,
+            "target": 1
+          },
+          {
+            "id": 1,
+            "source": 0,
+            "target": 2
+          },
+          {
+            "id": 2,
+            "source": 1,
+            "target": 2
+          }
+        ]
+      },
+      "canonical_mapping": [
+        {
+          "source": 0,
+          "target": 0
+        },
+        {
+          "source": "0",
+          "target": 1
+        },
+        {
+          "source": 4611686018427387905,
+          "target": 2
+        }
+      ],
+      "canonical_id": "canonical:nauty:3f043412acad66ac364ba1864e556f32412f5f3d681a5a1ee032ec1cf04cc93f",
+      "isomorphic": true,
+      "mapping": [
+        {
+          "source": 0,
+          "target": 0
+        },
+        {
+          "source": "0",
+          "target": "0"
+        },
+        {
+          "source": 4611686018427387905,
+          "target": 4611686018427387905
+        }
+      ]
+    },
+    "ports": {
+      "canonical_graph": {
+        "type": "graph",
+        "value": {
+          "graph": {
+            "id": "canonical:nauty:3f043412acad66ac364ba1864e556f32412f5f3d681a5a1ee032ec1cf04cc93f",
+            "directed": false,
+            "allows_self_loops": false,
+            "allows_parallel_edges": false
+          },
+          "vertices": [
+            {
+              "id": 0
+            },
+            {
+              "id": 1
+            },
+            {
+              "id": 2
+            }
+          ],
+          "edges": [
+            {
+              "id": 0,
+              "source": 0,
+              "target": 1
+            },
+            {
+              "id": 1,
+              "source": 0,
+              "target": 2
+            },
+            {
+              "id": 2,
+              "source": 1,
+              "target": 2
+            }
+          ]
+        },
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "432b7944488854e665069cc54a08afea745ddc6370496527698e7a43dcb22f78"
+      },
+      "canonical_mapping": {
+        "type": "cross_graph_mapping",
+        "value": [
+          {
+            "source": 0,
+            "target": 0
+          },
+          {
+            "source": "0",
+            "target": 1
+          },
+          {
+            "source": 4611686018427387905,
+            "target": 2
+          }
+        ],
+        "complete": true,
+        "other_graph_fingerprint": "432b7944488854e665069cc54a08afea745ddc6370496527698e7a43dcb22f78",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "isomorphic": {
+        "type": "scalar",
+        "value": true,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "mapping": {
+        "type": "cross_graph_mapping",
+        "value": [
+          {
+            "source": 0,
+            "target": 0
+          },
+          {
+            "source": "0",
+            "target": "0"
+          },
+          {
+            "source": 4611686018427387905,
+            "target": 4611686018427387905
+          }
+        ],
+        "complete": true,
+        "other_graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "canonical_namespace": "nauty-2.9.3-dense-v1",
+      "normalization": "drop loops; collapse parallel edges; ignore weights and edge labels; optional vertex type colors",
+      "canonical_vertex_namespace": "synthetic 0..n-1; canonical_mapping source IDs retain original types",
+      "mapping_uniqueness": "automorphisms can produce different valid vertex correspondences"
+    },
+    "schema_version": "2.0.0",
+    "problem": "graph-isomorphism-canonical-labeling",
+    "topic_id": "graph_isomorphism_canonical_labeling",
+    "family": "similarity",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "nauty",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C",
+      "library": "nauty & Traces",
+      "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": false,
+        "retained": true
+      },
+      {
+        "kind": "csr",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"none\"}",
+        "hit": false,
+        "retained": true,
+        "view_profile": "graph-isomorphism-canonical-labeling:nauty:simple",
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "none"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      },
+      {
+        "kind": "csr",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"none\"}",
+        "hit": true,
+        "retained": true,
+        "view_profile": "graph-isomorphism-canonical-labeling:nauty:simple",
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "none"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.01624309
+  }
+]

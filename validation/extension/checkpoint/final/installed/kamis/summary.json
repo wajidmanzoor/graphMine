@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native kamis profiles",
+  "passed_calls": 2,
+  "binaries": {
+    "/tmp/graphmine-ext6-native-install/libexec/graphmine/graphmine-worker-kamis": "73725f11ad15dabf4f78be93c3731eee7270f333a7c7be2188a1a97a71b36bf3",
+    "/tmp/graphmine-ext6-native-install/lib/libgraphmine_runtime.so.2.0.0": "08477be4886efa639e1ccf7ebbc025a60ec1687680b24bd034b415d1fddf64e5"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "c268f635e79b7a74126a89cd04c26b731592fbc085a46ba21e9d9e690e8085ce",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 1,
+      "executable_sha256": "930df8391cce8ea553d48e89522ffe30b82626a059ce171400b1b88bb1aad1a0",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/kamis/c-execve.log",
+      "execve_sha256": "73990c99d2419ef463b1daa3bc17a78a035c2c07a98f213ad164ced47710e229",
+      "results_sha256": "38ee51778d8832590b63ad30a51738e76bd17cb2260024d17e85628e119de1e5"
+    },
+    {
+      "language": "cpp",
+      "requests": 1,
+      "executable_sha256": "5df6193e4850c8b015508554b57793adc6b3726a59b7ba3ad5fb098493d59563",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/kamis/cpp-execve.log",
+      "execve_sha256": "10e0312e6184d3892c43b8058ac71a519ae32b3a2aad0d3026d4df93e1d5a4d7",
+      "results_sha256": "2c257b6c6e9e280f1fab40e5bb56252b5f3137597a56df93ba10157b788c6076"
+    }
+  ]
+}

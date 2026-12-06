@@ -1,0 +1,164 @@
+[
+  {
+    "parameters": {
+      "num_parts": 2,
+      "balance_mode": "vertex_count",
+      "vertex_weights": null,
+      "imbalance_tolerance": 0.34,
+      "edge_weight_mode": "unweighted",
+      "objective": "edge_cut",
+      "solution_quality": "approximate"
+    },
+    "result": {
+      "feasible": true,
+      "balanced": true,
+      "part_sizes": [
+        1,
+        2
+      ],
+      "part_sizes_exact": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        {
+          "numerator": "2",
+          "denominator": "1"
+        }
+      ],
+      "optimal": false,
+      "objective_value": 2,
+      "objective_value_exact": {
+        "numerator": "2",
+        "denominator": "1"
+      },
+      "objective_value_rounded": false,
+      "edge_cut": 2,
+      "edge_cut_exact": {
+        "numerator": "2",
+        "denominator": "1"
+      },
+      "edge_cut_rounded": false,
+      "imbalance_ratio": 0.3333333333333333,
+      "imbalance_ratio_exact": {
+        "numerator": "1",
+        "denominator": "3"
+      },
+      "imbalance_ratio_rounded": true,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 1
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0
+          ]
+        },
+        {
+          "group": 1,
+          "vertices": [
+            "0",
+            4611686018427387905
+          ]
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 1
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 1
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0
+            ]
+          },
+          {
+            "group": 1,
+            "vertices": [
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "approximate",
+    "diagnostics": {
+      "solver": "unchanged METIS_PartGraphKway",
+      "seed": 0,
+      "independent_check": "partition coverage, nonempty parts, exact balance bounds and edge cut",
+      "optimality": "not certified"
+    },
+    "schema_version": "2.0.0",
+    "problem": "balanced-partitioning",
+    "topic_id": "balanced_graph_partitioning",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "metis",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "METIS / GKlib",
+      "source_commit": "f86e4e1cd6f891a22676845f6f38a278b028919c",
+      "quality": "approximate"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": false,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.008368447
+  }
+]

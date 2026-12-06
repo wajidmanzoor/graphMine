@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "scope": "Frozen combined extension checkpoint: all integrated native CPU profiles, public cuGraph C API, private fork and cuVS. Legacy disabled mining/C++cuGraph/cuDF switches are outside this checkpoint. Full Python/agent and benchmark acceptance is recorded separately.",
+  "source_commit": "fdcae94fabc241e01af69447fedfb9f01c600d3d",
+  "native_profiles": {
+    "cpu": 126,
+    "gpu": 27
+  },
+  "gpu_device_coverage": {
+    "knn-graph:cuvs": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "community-detection:libcugraph-ensemble-clustering-ecg": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "community-detection:libcugraph-leiden-community-detection": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "community-detection:libcugraph-louvain-modularity-optimization": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "k-plex:cuplex": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "quasi-cliques:fastqc": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "breadth-first-search:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "triangle-counting:libcugraph-vertex-triangle-counting": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "single-source-shortest-paths:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "many-source-shortest-paths:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "spanning-tree-forest:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "connected-components:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "pagerank:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "degree-centrality:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "betweenness-centrality:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "betweenness-centrality:libcugraph-sampled-betweenness": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "eigenvector-centrality:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "katz-centrality:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "hits:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "personalized-pagerank:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "link-prediction:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "link-prediction:libcugraph-overlap-coefficient-link": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "link-prediction:libcugraph-sorensen-dice-link": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "random-walks:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "induced-subgraph:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "k-truss:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ],
+    "k-core:libcugraph": [
+      "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+      "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+    ]
+  },
+  "native_worker_count": 12,
+  "verification_issues": [],
+  "cuda_off_verified_cpu_profiles": 126,
+  "suites": {
+    "all-cpu": {
+      "tests": 817,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 817,
+      "wall_seconds": 27.609
+    },
+    "all-ctest": {
+      "tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 53,
+      "wall_seconds": 20.0
+    },
+    "gpu0": {
+      "tests": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 255,
+      "wall_seconds": 22.433
+    },
+    "gpu1": {
+      "tests": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 255,
+      "wall_seconds": 25.689
+    },
+    "off-cpu": {
+      "tests": 817,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "passed": 817,
+      "wall_seconds": 24.027
+    },
+    "off-ctest": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 17,
+      "passed": 59,
+      "wall_seconds": 15.0
+    }
+  },
+  "independent_oracles": {
+    "all": {
+      "suites": 42,
+      "passed_requests": 129076
+    },
+    "off": {
+      "suites": 42,
+      "passed_requests": 129076
+    }
+  },
+  "installed_calls": {
+    "boost_graph": 10,
+    "cugraph": 22,
+    "cugraph-gthinker": 4,
+    "cuvs": 2,
+    "faiss": 2,
+    "gbolt": 2,
+    "infomap": 2,
+    "kahypar": 2,
+    "kamis": 2,
+    "lagraph": 4,
+    "lemon": 14,
+    "metis": 2,
+    "mt-kahypar": 2,
+    "nauty": 2,
+    "networkit": 28
+  },
+  "installed_total": 100,
+  "fixture_recall": {
+    "all-cpu-faiss-recall.json": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "FAISS HNSW",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "ef_search": 32,
+        "hnsw_m": 32,
+        "ef_construction": 80
+      }
+    },
+    "gpu0-cuvs-recall.json": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "cuVS IVF-Flat",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "n_lists": 10,
+        "n_probes": 8
+      }
+    },
+    "gpu1-cuvs-recall.json": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "cuVS IVF-Flat",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "n_lists": 10,
+        "n_probes": 8
+      }
+    },
+    "off-cpu-faiss-recall.json": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "FAISS HNSW",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "ef_search": 32,
+        "hnsw_m": 32,
+        "ef_construction": 80
+      }
+    }
+  },
+  "build_reuse": "Nine unchanged native dependency package caches verified/reused; NetworKit and private-fork targets incrementally built from pinned sources. No cold-build timing claim."
+}

@@ -1,0 +1,177 @@
+Internal ctest changing into directory: /tmp/graphmine-ext6-native-off
+Test project /tmp/graphmine-ext6-native-off
+      Start  1: graphmine_repaired_algorithms_test
+ 1/76 Test  #1: graphmine_repaired_algorithms_test ........................   Passed    0.00 sec
+      Start  2: graphmine_validated_expansion_test
+ 2/76 Test  #2: graphmine_validated_expansion_test ........................   Passed    0.00 sec
+      Start  3: graphmine_graph_test
+ 3/76 Test  #3: graphmine_graph_test ......................................   Passed    0.00 sec
+      Start  4: graphmine_cli_version_test
+ 4/76 Test  #4: graphmine_cli_version_test ................................   Passed    0.00 sec
+      Start  5: graphmine_cli_list_test
+ 5/76 Test  #5: graphmine_cli_list_test ...................................   Passed    0.00 sec
+      Start  6: graphmine_cli_validate_test
+ 6/76 Test  #6: graphmine_cli_validate_test ...............................   Passed    0.00 sec
+      Start  7: graphmine_cli_triangle_run_test
+ 7/76 Test  #7: graphmine_cli_triangle_run_test ...........................***Not Run (Disabled)   0.00 sec
+      Start  8: graphmine_maximal_cliques_test
+ 8/76 Test  #8: graphmine_maximal_cliques_test ............................***Not Run (Disabled)   0.00 sec
+      Start  9: graphmine_k_core_test
+ 9/76 Test  #9: graphmine_k_core_test .....................................***Not Run (Disabled)   0.00 sec
+      Start 10: graphmine_maximum_clique_test
+10/76 Test #10: graphmine_maximum_clique_test .............................***Not Run (Disabled)   0.00 sec
+      Start 11: graphmine_triangle_counting_test
+11/76 Test #11: graphmine_triangle_counting_test ..........................***Not Run (Disabled)   0.00 sec
+      Start 12: graphmine_dynamic_triangle_counting_test
+12/76 Test #12: graphmine_dynamic_triangle_counting_test ..................***Not Run (Disabled)   0.00 sec
+      Start 13: graphmine_k_cliques_test
+13/76 Test #13: graphmine_k_cliques_test ..................................***Not Run (Disabled)   0.00 sec
+      Start 14: graphmine_betweenness_centrality_test
+14/76 Test #14: graphmine_betweenness_centrality_test .....................***Not Run (Disabled)   0.00 sec
+      Start 15: graphmine_maximal_bicliques_test
+15/76 Test #15: graphmine_maximal_bicliques_test ..........................***Not Run (Disabled)   0.00 sec
+      Start 16: graphmine_quasi_cliques_test
+16/76 Test #16: graphmine_quasi_cliques_test ..............................***Not Run (Disabled)   0.00 sec
+      Start 17: graphmine_subgraph_isomorphism_test
+17/76 Test #17: graphmine_subgraph_isomorphism_test .......................***Not Run (Disabled)   0.00 sec
+      Start 18: graphmine_graph_motifs_test
+18/76 Test #18: graphmine_graph_motifs_test ...............................***Not Run (Disabled)   0.00 sec
+      Start 19: graphmine_temporal_motif_mining_test
+19/76 Test #19: graphmine_temporal_motif_mining_test ......................***Not Run (Disabled)   0.00 sec
+      Start 20: graphmine_community_detection_gleiden_test
+20/76 Test #20: graphmine_community_detection_gleiden_test ................***Not Run (Disabled)   0.00 sec
+      Start 21: graphmine_community_detection_parallel_louvain_test
+21/76 Test #21: graphmine_community_detection_parallel_louvain_test .......***Not Run (Disabled)   0.00 sec
+      Start 22: graphmine_community_detection_parallel_leiden_test
+22/76 Test #22: graphmine_community_detection_parallel_leiden_test ........***Not Run (Disabled)   0.00 sec
+      Start 23: graphmine_community_detection_parallel_leiden_plus_test
+23/76 Test #23: graphmine_community_detection_parallel_leiden_plus_test ...***Not Run (Disabled)   0.00 sec
+      Start 24: graphmine_cpu_view_declarations
+24/76 Test #24: graphmine_cpu_view_declarations ...........................   Passed    0.13 sec
+      Start 25: graphmine_core_views
+25/76 Test #25: graphmine_core_views ......................................   Passed    0.00 sec
+      Start 26: graphmine_normalizer_edge_cases
+26/76 Test #26: graphmine_normalizer_edge_cases ...........................   Passed    0.12 sec
+      Start 27: graphmine_views_spec
+27/76 Test #27: graphmine_views_spec ......................................   Passed    0.01 sec
+      Start 28: graphmine_views_normalization
+28/76 Test #28: graphmine_views_normalization .............................   Passed    0.02 sec
+      Start 29: graphmine_views_weights
+29/76 Test #29: graphmine_views_weights ...................................   Passed    0.01 sec
+      Start 30: graphmine_views_records_exact
+30/76 Test #30: graphmine_views_records_exact .............................   Passed    0.01 sec
+      Start 31: graphmine_views_bipartite
+31/76 Test #31: graphmine_views_bipartite .................................   Passed    0.01 sec
+      Start 32: graphmine_views_structured
+32/76 Test #32: graphmine_views_structured ................................   Passed    0.01 sec
+      Start 33: graphmine_views_determinism
+33/76 Test #33: graphmine_views_determinism ...............................   Passed    0.01 sec
+      Start 34: graphmine_views_cache
+34/76 Test #34: graphmine_views_cache .....................................   Passed    0.01 sec
+      Start 35: graphmine_selection_contracts_cpu
+35/76 Test #35: graphmine_selection_contracts_cpu .........................   Passed    0.01 sec
+      Start 36: graphmine_selection_independent_cpu
+36/76 Test #36: graphmine_selection_independent_cpu .......................   Passed    0.23 sec
+      Start 37: graphmine_selection_coloring_cpu
+37/76 Test #37: graphmine_selection_coloring_cpu ..........................   Passed    0.24 sec
+      Start 38: graphmine_selection_subgraphs_cpu
+38/76 Test #38: graphmine_selection_subgraphs_cpu .........................   Passed    1.80 sec
+      Start 39: graphmine_selection_walks_cpu
+39/76 Test #39: graphmine_selection_walks_cpu .............................   Passed    0.18 sec
+      Start 40: graphmine_selection_sampling_cpu
+40/76 Test #40: graphmine_selection_sampling_cpu ..........................   Passed    0.30 sec
+      Start 41: graphmine_selection_probability_cpu
+41/76 Test #41: graphmine_selection_probability_cpu .......................   Passed    0.11 sec
+      Start 42: graphmine_selection_boundaries_cpu
+42/76 Test #42: graphmine_selection_boundaries_cpu ........................   Passed    0.01 sec
+      Start 43: graphmine_selection_large_cpu
+43/76 Test #43: graphmine_selection_large_cpu .............................   Passed    0.02 sec
+      Start 44: graphmine_flow_contracts_cpu
+44/76 Test #44: graphmine_flow_contracts_cpu ..............................   Passed    0.01 sec
+      Start 45: graphmine_flow_edges_cpu
+45/76 Test #45: graphmine_flow_edges_cpu ..................................   Passed    3.27 sec
+      Start 46: graphmine_flow_vertices_cpu
+46/76 Test #46: graphmine_flow_vertices_cpu ...............................   Passed    1.00 sec
+      Start 47: graphmine_flow_boundaries_cpu
+47/76 Test #47: graphmine_flow_boundaries_cpu .............................   Passed    0.94 sec
+      Start 48: graphmine_matching_contracts_cpu
+48/76 Test #48: graphmine_matching_contracts_cpu ..........................   Passed    0.01 sec
+      Start 49: graphmine_matching_general_cpu
+49/76 Test #49: graphmine_matching_general_cpu ............................   Passed    0.52 sec
+      Start 50: graphmine_matching_bipartite_cpu
+50/76 Test #50: graphmine_matching_bipartite_cpu ..........................   Passed    0.67 sec
+      Start 51: graphmine_matching_boundaries_cpu
+51/76 Test #51: graphmine_matching_boundaries_cpu .........................   Passed    0.06 sec
+      Start 52: graphmine_runtime_contracts
+52/76 Test #52: graphmine_runtime_contracts ...............................   Passed    0.01 sec
+      Start 53: graphmine_runtime_bfs_cpu
+53/76 Test #53: graphmine_runtime_bfs_cpu .................................   Passed    0.22 sec
+      Start 54: graphmine_runtime_triangles_cpu
+54/76 Test #54: graphmine_runtime_triangles_cpu ...........................   Passed    0.11 sec
+      Start 55: graphmine_reference_contracts_cpu
+55/76 Test #55: graphmine_reference_contracts_cpu .........................   Passed    0.01 sec
+      Start 56: graphmine_reference_paths_cpu
+56/76 Test #56: graphmine_reference_paths_cpu .............................   Passed    0.24 sec
+      Start 57: graphmine_reference_forests_cpu
+57/76 Test #57: graphmine_reference_forests_cpu ...........................   Passed    0.11 sec
+      Start 58: graphmine_reference_connectivity_cpu
+58/76 Test #58: graphmine_reference_connectivity_cpu ......................   Passed    0.03 sec
+      Start 59: graphmine_reference_rank_cpu
+59/76 Test #59: graphmine_reference_rank_cpu ..............................   Passed    0.05 sec
+      Start 60: graphmine_reference_similarity_cpu
+60/76 Test #60: graphmine_reference_similarity_cpu ........................   Passed    0.06 sec
+      Start 61: graphmine_structure_contracts_cpu
+61/76 Test #61: graphmine_structure_contracts_cpu .........................   Passed    0.01 sec
+      Start 62: graphmine_structure_truss_cpu
+62/76 Test #62: graphmine_structure_truss_cpu .............................   Passed    0.45 sec
+      Start 63: graphmine_structure_blocks_cpu
+63/76 Test #63: graphmine_structure_blocks_cpu ............................   Passed    0.14 sec
+      Start 64: graphmine_structure_boundaries_cpu
+64/76 Test #64: graphmine_structure_boundaries_cpu ........................   Passed    0.66 sec
+      Start 65: graphmine_centrality_contracts_cpu
+65/76 Test #65: graphmine_centrality_contracts_cpu ........................   Passed    0.01 sec
+      Start 66: graphmine_centrality_degree_cpu
+66/76 Test #66: graphmine_centrality_degree_cpu ...........................   Passed    0.84 sec
+      Start 67: graphmine_centrality_betweenness_cpu
+67/76 Test #67: graphmine_centrality_betweenness_cpu ......................   Passed    0.29 sec
+      Start 68: graphmine_centrality_weighted_cpu
+68/76 Test #68: graphmine_centrality_weighted_cpu .........................   Passed    0.28 sec
+      Start 69: graphmine_centrality_boundaries_cpu
+69/76 Test #69: graphmine_centrality_boundaries_cpu .......................   Passed    0.06 sec
+      Start 70: graphmine_mining_contracts_cpu
+70/76 Test #70: graphmine_mining_contracts_cpu ............................   Passed    0.01 sec
+      Start 71: graphmine_mining_maximal_cpu
+71/76 Test #71: graphmine_mining_maximal_cpu ..............................   Passed    0.24 sec
+      Start 72: graphmine_mining_maximum_cpu
+72/76 Test #72: graphmine_mining_maximum_cpu ..............................   Passed    0.14 sec
+      Start 73: graphmine_mining_fixed_cpu
+73/76 Test #73: graphmine_mining_fixed_cpu ................................   Passed    0.93 sec
+      Start 74: graphmine_mining_core_cpu
+74/76 Test #74: graphmine_mining_core_cpu .................................   Passed    0.25 sec
+      Start 75: graphmine_mining_optimization_cpu
+75/76 Test #75: graphmine_mining_optimization_cpu .........................   Passed    0.19 sec
+      Start 76: graphmine_mining_boundaries_cpu
+76/76 Test #76: graphmine_mining_boundaries_cpu ...........................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 59
+
+Total Test time (real) =  15.10 sec
+
+The following tests did not run:
+	  7 - graphmine_cli_triangle_run_test (Disabled)
+	  8 - graphmine_maximal_cliques_test (Disabled)
+	  9 - graphmine_k_core_test (Disabled)
+	 10 - graphmine_maximum_clique_test (Disabled)
+	 11 - graphmine_triangle_counting_test (Disabled)
+	 12 - graphmine_dynamic_triangle_counting_test (Disabled)
+	 13 - graphmine_k_cliques_test (Disabled)
+	 14 - graphmine_betweenness_centrality_test (Disabled)
+	 15 - graphmine_maximal_bicliques_test (Disabled)
+	 16 - graphmine_quasi_cliques_test (Disabled)
+	 17 - graphmine_subgraph_isomorphism_test (Disabled)
+	 18 - graphmine_graph_motifs_test (Disabled)
+	 19 - graphmine_temporal_motif_mining_test (Disabled)
+	 20 - graphmine_community_detection_gleiden_test (Disabled)
+	 21 - graphmine_community_detection_parallel_louvain_test (Disabled)
+	 22 - graphmine_community_detection_parallel_leiden_test (Disabled)
+	 23 - graphmine_community_detection_parallel_leiden_plus_test (Disabled)

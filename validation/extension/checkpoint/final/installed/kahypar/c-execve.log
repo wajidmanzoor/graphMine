@@ -1,0 +1,5 @@
+3590461 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/kahypar/consumer/build/consumer_c", ["/home/wajid/projects/graphDataba"...], 0x7ffc4767ed08 /* 60 vars */) = 0
+3590463 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-kahypar", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-9WVXYT/req"..., "/tmp/graphmine-worker-9WVXYT/res"...], 0x63c1a18fc7a0 /* 61 vars */) = 0
+3590463 +++ exited with 0 +++
+3590461 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3590463, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3590461 +++ exited with 0 +++

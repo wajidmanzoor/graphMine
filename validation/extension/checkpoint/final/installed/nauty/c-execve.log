@@ -1,0 +1,8 @@
+3591035 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/nauty/consumer/build/consumer_c", ["/home/wajid/projects/graphDataba"...], 0x7ffe7c7f5148 /* 60 vars */) = 0
+3591036 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-nauty", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-l51a0f/req"..., "/tmp/graphmine-worker-l51a0f/res"...], 0x585720edd900 /* 61 vars */) = 0
+3591036 +++ exited with 0 +++
+3591035 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3591036, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3591037 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-nauty", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-fHBlHG/req"..., "/tmp/graphmine-worker-fHBlHG/res"...], 0x585720edd900 /* 61 vars */) = 0
+3591037 +++ exited with 0 +++
+3591035 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3591037, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3591035 +++ exited with 0 +++

@@ -1,0 +1,7 @@
+{"phase": "gpu", "label": "gpu1", "command": ["/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python", "-m", "pytest", "library/tests/test_native_cugraph_extension.py", "library/tests/test_native_cugraph_remaining.py", "library/tests/test_native_cuvs_extension.py", "library/tests/test_native_private_fork_extension.py", "library/tests/test_native_extension_checkpoint.py", "-q", "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/gpu1.xml"]}
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 84%]
+.......................................                                  [100%]
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/gpu1.xml -
+255 passed in 25.69s

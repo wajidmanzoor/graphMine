@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native metis profiles",
+  "passed_calls": 2,
+  "binaries": {
+    "/tmp/graphmine-ext6-native-install/libexec/graphmine/graphmine-worker-metis": "3db9cdf977d398f7644d97cb95352b8d4163787e36b2ccc546ff95eafdacdbf2",
+    "/tmp/graphmine-ext6-native-install/lib/libgraphmine_runtime.so.2.0.0": "08477be4886efa639e1ccf7ebbc025a60ec1687680b24bd034b415d1fddf64e5"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "c268f635e79b7a74126a89cd04c26b731592fbc085a46ba21e9d9e690e8085ce",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 1,
+      "executable_sha256": "930df8391cce8ea553d48e89522ffe30b82626a059ce171400b1b88bb1aad1a0",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/metis/c-execve.log",
+      "execve_sha256": "43751ca0870c8ed83c27dd98bdc72c4e8de6f8a61911d5aa0c30208b78da7b75",
+      "results_sha256": "8a12fa897a2c2884fa8278f1f60d7749016297950d93ee403e65e2f9738ade28"
+    },
+    {
+      "language": "cpp",
+      "requests": 1,
+      "executable_sha256": "5df6193e4850c8b015508554b57793adc6b3726a59b7ba3ad5fb098493d59563",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/metis/cpp-execve.log",
+      "execve_sha256": "d49d3120409e1d90c2af0dcda33100e5a20cb2a85929151e011e148ebd897e19",
+      "results_sha256": "db594fd60a64c254b13a8aa54d09b81fbb570e5e569bee7266dbcee69a6eb659"
+    }
+  ]
+}

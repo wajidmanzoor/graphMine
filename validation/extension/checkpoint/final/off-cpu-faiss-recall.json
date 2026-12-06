@@ -1,0 +1,30 @@
+{
+  "seed": 17,
+  "vectors": 100,
+  "dimension": 3,
+  "query_subset": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "k": 3,
+  "recall_at_k": 1.0,
+  "index": {
+    "algorithm": "FAISS HNSW",
+    "actual_search_mode": "approximate",
+    "requested_search_mode": "approximate",
+    "distance": "squared_euclidean",
+    "tie_break": "input_vector_order_among_retrieved_candidates",
+    "arithmetic": "float32 search; original float64 distances with extended accumulation",
+    "ef_search": 32,
+    "hnsw_m": 32,
+    "ef_construction": 80
+  }
+}

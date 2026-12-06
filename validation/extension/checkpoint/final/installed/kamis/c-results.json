@@ -1,0 +1,69 @@
+[
+  {
+    "parameters": {
+      "mode": "heuristic",
+      "time_limit_seconds": 0.005,
+      "seed": 0
+    },
+    "result": {
+      "vertices": [
+        4611686018427387905
+      ],
+      "size": 1,
+      "maximum_certified": false
+    },
+    "ports": {
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          4611686018427387905
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "approximate",
+    "diagnostics": {
+      "algorithm": "upstream ReduMIS; full kernelization and evolutionary search",
+      "optimality": "not certified",
+      "termination": "upstream returned a feasible heuristic solution",
+      "time_limit_semantics": "upstream search limit; job deadline cancels the entire worker"
+    },
+    "schema_version": "2.0.0",
+    "problem": "maximum-independent-set",
+    "topic_id": "maximum_independent_set",
+    "family": "selection",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "kamis",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "KaMIS",
+      "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+      "quality": "approximate"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": false,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.014290557
+  }
+]

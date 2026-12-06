@@ -1,0 +1,44 @@
+3589872 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/networkit/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7fff09211758 /* 60 vars */) = 0
+3589873 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-YODFOF/req"..., "/tmp/graphmine-worker-YODFOF/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589873 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589873, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589874 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-by6B86/req"..., "/tmp/graphmine-worker-by6B86/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589874 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589874, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589875 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-x2062O/req"..., "/tmp/graphmine-worker-x2062O/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589875 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589875, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589877 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-Ps5ncj/req"..., "/tmp/graphmine-worker-Ps5ncj/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589877 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589877, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589878 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-MqZQtO/req"..., "/tmp/graphmine-worker-MqZQtO/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589878 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589878, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589879 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-c2lW44/req"..., "/tmp/graphmine-worker-c2lW44/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589879 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589879, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589880 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-5XsIl5/req"..., "/tmp/graphmine-worker-5XsIl5/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589880 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589880, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589881 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-lBSAIS/req"..., "/tmp/graphmine-worker-lBSAIS/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589881 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589881, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589882 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-3uAgaN/req"..., "/tmp/graphmine-worker-3uAgaN/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589882 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589882, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589883 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-hmWWkI/req"..., "/tmp/graphmine-worker-hmWWkI/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589883 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589883, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589884 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-Eo0Mnn/req"..., "/tmp/graphmine-worker-Eo0Mnn/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589884 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589884, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589885 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-fvOSu7/req"..., "/tmp/graphmine-worker-fvOSu7/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589885 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589885, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589886 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-1RkkVZ/req"..., "/tmp/graphmine-worker-1RkkVZ/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589886 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589886, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589887 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-networkit", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-ogjBSv/req"..., "/tmp/graphmine-worker-ogjBSv/res"...], 0x5d6be9001ef0 /* 61 vars */) = 0
+3589887 +++ exited with 0 +++
+3589872 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3589887, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3589872 +++ exited with 0 +++
