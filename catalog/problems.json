@@ -565,6 +565,11 @@
       "description": "Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.",
       "topic": "graph_layout_force_directed"
     },
+    "negative-edge-sampling": {
+      "title": "Negative edge sampling",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "topic": "negative_edge_sampling"
+    },
     "graph-generators": {
       "title": "Random graph generators",
       "description": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
@@ -574,11 +579,6 @@
       "title": "Line graph and bipartite projection",
       "description": "Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
       "topic": "line_graph_projection"
-    },
-    "negative-edge-sampling": {
-      "title": "Negative edge sampling",
-      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-      "topic": "negative_edge_sampling"
     },
     "graph-summarization": {
       "title": "SNAP aggregation and dedensification",

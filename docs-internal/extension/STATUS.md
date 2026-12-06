@@ -35,6 +35,19 @@ is rejected after an actual counterexample. SCC, additional link prediction and
 general induced-subgraph rows are deferred for documented upstream limitations.
 Full checkpoint acceptance is pending, so these rows are not marked done.
 
+## PyTorch Geometric focused acceptance
+
+CSV 354, 363, 415 and 418 passed 76 focused Python/catalog checks, 66 installed
+wheel checks, 11 native learning regressions and 59 CUDA-off CTest checks.
+All 656 upstream Python source files match the exact planned source archive.
+The GCN/GraphSAGE/GAT and SGConv backends report CPU learned estimates, preserve
+held-out label isolation and export weights that reload into upstream models.
+The negative-edge sampler requires an explicit backend-specific distribution
+mode because its source does not guarantee uniform draws. Existing uniform and
+native SGC defaults are preserved. [Checks, timings and limits](pyg_checks.json).
+The installed 2.8.0.post1 package differed from the plan pin, so the exact 2.9.0
+source pin was installed separately for this batch. Full checkpoint pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately

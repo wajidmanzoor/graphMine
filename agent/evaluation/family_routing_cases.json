@@ -549,6 +549,30 @@
       ]
     },
     {
+      "id": "extension-networkx-negative-edge-sampling-direct",
+      "family": "preparation",
+      "question": "Compute negative edge sampling.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-profile",
+      "family": "preparation",
+      "question": "For this graph, sampling without replacement from missing nonloop pairs on simple directed or undirected topology.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
       "id": "extension-networkx-current-flow-centrality-direct",
       "family": "importance",
       "question": "Compute current-flow centrality.",
@@ -1622,30 +1646,6 @@
     },
     {
       "id": "extension-networkx-line-graph-projection-near-miss",
-      "family": "preparation",
-      "question": "Extract the induced subgraph on the selected vertices.",
-      "problems": [
-        "induced-subgraph"
-      ]
-    },
-    {
-      "id": "extension-networkx-negative-edge-sampling-direct",
-      "family": "preparation",
-      "question": "Compute negative edge sampling.",
-      "problems": [
-        "negative-edge-sampling"
-      ]
-    },
-    {
-      "id": "extension-networkx-negative-edge-sampling-profile",
-      "family": "preparation",
-      "question": "For this graph, sampling without replacement from missing nonloop pairs on simple directed or undirected topology.",
-      "problems": [
-        "negative-edge-sampling"
-      ]
-    },
-    {
-      "id": "extension-networkx-negative-edge-sampling-near-miss",
       "family": "preparation",
       "question": "Extract the induced subgraph on the selected vertices.",
       "problems": [

@@ -159,6 +159,19 @@
       ]
     },
     {
+      "term": "negative edge sampling",
+      "question": "Which mode and graph direction should be used?",
+      "interpretations": [
+        {
+          "problem": "negative-edge-sampling",
+          "label": "Negative edge sampling"
+        }
+      ],
+      "families": [
+        "preparation"
+      ]
+    },
+    {
       "term": "current-flow centrality",
       "question": "Which mode and graph direction should be used?",
       "interpretations": [
@@ -737,19 +750,6 @@
         {
           "problem": "line-graph-projection",
           "label": "Line graph and bipartite projection"
-        }
-      ],
-      "families": [
-        "preparation"
-      ]
-    },
-    {
-      "term": "negative edge sampling",
-      "question": "Which mode and graph direction should be used?",
-      "interpretations": [
-        {
-          "problem": "negative-edge-sampling",
-          "label": "Negative edge sampling"
         }
       ],
       "families": [

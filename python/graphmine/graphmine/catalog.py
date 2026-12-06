@@ -155,6 +155,7 @@ def parameter_schemas(document):
 
 
 _PYTHON_SOURCES = {
+    "torch-geometric": ("MIT", "https://github.com/pyg-team/pytorch_geometric"),
     "networkx": ("BSD-3-Clause", "https://github.com/networkx/networkx"),
     "numpy": ("BSD-3-Clause", "https://github.com/numpy/numpy"),
     "scipy": ("BSD-3-Clause", "https://github.com/scipy/scipy"),
@@ -235,6 +236,10 @@ def python_catalog(contracts=None):
         if bid == "nx-cugraph":
             from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
+        if provider == "torch-geometric":
+            limits.update(dependency_extra="pyg", source_pin_status="656 unchanged upstream Python files and PyTorch revision verified", max_vertices=4000 if identifier == "negative-edge-sampling" else 10000, max_edges=100000)
+            if identifier == "node-learning": limits.update(architectures=["sgconv"] if bid == "pyg-sgconv" else ["gcn", "graphsage", "gat"], max_features=256, max_layers=16, max_hidden_channels=256, max_epochs=10000)
+            if identifier == "negative-edge-sampling": limits["parameters"]["distribution"] = {"choices":["upstream"]}
         if provider == "networkx":
             from .algorithms._networkx import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get((identifier,bid),{}))
@@ -246,8 +251,7 @@ def python_catalog(contracts=None):
             "id": bid, "device": "gpu" if gpu else "cpu",
             "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None,
-            "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

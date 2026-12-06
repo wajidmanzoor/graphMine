@@ -196,9 +196,9 @@
         "neighborhood-sampling",
         "random-walks",
         "force-directed-layout",
+        "negative-edge-sampling",
         "graph-generators",
         "line-graph-projection",
-        "negative-edge-sampling",
         "graph-summarization"
       ]
     },
@@ -653,6 +653,11 @@
       "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling."
     },
     {
+      "id": "negative_edge_sampling",
+      "title": "Negative edge sampling",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count."
+    },
+    {
       "id": "current_flow_centrality",
       "title": "Current-flow centrality",
       "description": "Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs."
@@ -876,11 +881,6 @@
       "id": "line_graph_projection",
       "title": "Line graph and bipartite projection",
       "description": "Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights."
-    },
-    {
-      "id": "negative_edge_sampling",
-      "title": "Negative edge sampling",
-      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count."
     },
     {
       "id": "graph_summarization",
@@ -2462,7 +2462,7 @@
       "topic_id": "node_classification_regression",
       "family": "learning",
       "title": "Train a graph-based vertex classifier or regressor",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "input_kind": "graph",
       "parameters": {
         "task": {
@@ -2677,7 +2677,13 @@
             "properties": {
               "architecture": {
                 "enum": [
-                  "sgc"
+                  "sgc",
+                  "gcn",
+                  "graphsage",
+                  "gat",
+                  "sgconv",
+                  "harmonic_function",
+                  "local_global_consistency"
                 ]
               },
               "direction": {
@@ -2688,6 +2694,10 @@
                 ]
               },
               "epochs": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "hidden_channels": {
                 "minimum": 1,
                 "type": "integer"
               },
@@ -2793,6 +2803,64 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg-gcn-graphsage-gat",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "gcn",
+              "graphsage",
+              "gat"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pyg-sgconv",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "sgconv"
+            ],
+            "max_features": 256,
+            "max_layers": 16,
+            "max_hidden_channels": 256,
+            "max_epochs": 10000,
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -12700,6 +12768,27 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -17160,6 +17249,32 @@
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
           }
+        },
+        {
+          "id": "pyg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "distribution": {
+                "choices": [
+                  "upstream"
+                ]
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 4000,
+            "max_edges": 100000
+          }
         }
       ]
     },
@@ -17791,11 +17906,11 @@
       ]
     }
   ],
-  "native_implementation_sha256": "799690bfb6cbc005c063223ce4942141fa15e95a46591efca7bc975b3475c456",
+  "native_implementation_sha256": "dfd689afa64435f4641e15ede539e5ace385d570269284af01d3d38dcbbd58fd",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problems.json": "51ddd4fe66d2661f1f23831200f69110fef554be906f0f8d477023aeeed87398",
-    "catalog/topics.json": "40c9d68d0303f3eff0c237c6ee762d663d69e3369f7cab09a7297ba0e5b42994",
+    "catalog/problems.json": "29ea344b4a2952b37e6fedb120ac43c2f23562f88b218d8f869f812992336fbc",
+    "catalog/topics.json": "a6d8b2ec9993742d2ada215233cba1ec3717caf3c7dc13c67c011559d52de0b5",
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
@@ -17934,7 +18049,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "e24d5efdd1b32d559917fe9b676bc78eae9d4f2e84f48f8c522399dd50bdd26a",
+    "library/runtime/registry.cpp": "1e0caef76006bb9689c5ca391390943085cb9b79e3a9a1fbd4618cc865e023b3",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",

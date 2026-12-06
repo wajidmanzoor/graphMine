@@ -22,9 +22,9 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Neighborhood Sampling](#neighborhood_sampling)
 - [Graph Random-Walk Generation](#random_walk_generation)
 - [Force-Directed Graph Layout](#graph_layout_force_directed)
+- [Negative edge sampling](#negative_edge_sampling)
 - [Random graph generators](#graph_generators)
 - [Line graph and bipartite projection](#line_graph_projection)
-- [Negative edge sampling](#negative_edge_sampling)
 - [SNAP aggregation and dedensification](#graph_summarization)
 
 ## Graph-Based Entity Resolution and Rule-Based Blocking {#entity_resolution_blocking}
@@ -142,7 +142,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional), `networkx-subgraph-ego-graph` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional), `networkx-subgraph-ego-graph` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -168,6 +168,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - cuGraph Ego-network extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Induced subgraph extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned PyTorch Geometric induced-subgraph pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - subgraph / ego_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Nearest-Neighbor Graph Construction {#knn_graph_construction}
@@ -411,6 +412,50 @@ These papers study this topic. A paper or linked repository does not by itself e
 - spring_layout (Fruchterman–Reingold) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Kamada–Kawai — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
+## Negative edge sampling {#negative_edge_sampling}
+
+Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
+
+$$
+Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
+
+**Example question:** “Compute negative edge sampling.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `networkx` (python; optional), `pyg` (python; optional) | — | Exact |
+
+**`negative-edge-sampling`** — Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run negative-edge-sampling INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/negative_edge_sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/121_negative_edge_sampling/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Pinned PyTorch Geometric negative-edge-sampling pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- Negative edge sampling (non-edges for link-prediction training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
 ## Random graph generators {#graph_generators}
 
 Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.
@@ -496,49 +541,6 @@ The [problem details](../explorer.md#problem/line_graph_projection) list require
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - Line graph, bipartite projection — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-
-## Negative edge sampling {#negative_edge_sampling}
-
-Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
-
-$$
-Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
-$$
-
-G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
-
-**Example question:** “Compute negative edge sampling.”
-
-**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
-
-**Guarantee.** exact
-
-### Available problems
-
-| Problem | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `networkx` (python; optional) | — | Exact |
-
-**`negative-edge-sampling`** — Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
-
-### Run it
-
-After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
-
-```sh
-graphmine-native run negative-edge-sampling INPUT.json \
-  --parameters PARAMETERS.json --device cpu
-```
-
-The [problem details](../explorer.md#problem/negative_edge_sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
-
-[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/121_negative_edge_sampling/problem.json) · [Native API and implementation](../../library/code-reference.md)
-
-### Research references
-
-These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
-
-- Negative edge sampling (non-edges for link-prediction training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## SNAP aggregation and dedensification {#graph_summarization}
 

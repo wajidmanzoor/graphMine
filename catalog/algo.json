@@ -432,7 +432,7 @@
   "node-learning": {
     "cpp": {
       "title": "Train a graph-based vertex classifier or regressor — cpp",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -449,7 +449,7 @@
     },
     "networkx": {
       "title": "Train a graph-based vertex classifier or regressor — networkx",
-      "description": "Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -466,6 +466,68 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pyg-gcn-graphsage-gat": {
+      "title": "Train a graph-based vertex classifier or regressor — pyg-gcn-graphsage-gat",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "backend_id": "pyg-gcn-graphsage-gat",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "architectures": [
+          "gcn",
+          "graphsage",
+          "gat"
+        ],
+        "max_features": 256,
+        "max_layers": 16,
+        "max_hidden_channels": 256,
+        "max_epochs": 10000,
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pyg-sgconv": {
+      "title": "Train a graph-based vertex classifier or regressor — pyg-sgconv",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "backend_id": "pyg-sgconv",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "architectures": [
+          "sgconv"
+        ],
+        "max_features": 256,
+        "max_layers": 16,
+        "max_hidden_channels": 256,
+        "max_epochs": 10000,
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -6504,6 +6566,29 @@
         "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
+    },
+    "pyg": {
+      "title": "Extract a graph around selected vertices — pyg",
+      "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
+      "backend_id": "pyg",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "max-flow-min-cut": {
@@ -8843,6 +8928,34 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    },
+    "pyg": {
+      "title": "Negative edge sampling — pyg",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+      "backend_id": "pyg",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "distribution": {
+            "choices": [
+              "upstream"
+            ]
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 4000,
+        "max_edges": 100000
       }
     }
   },
