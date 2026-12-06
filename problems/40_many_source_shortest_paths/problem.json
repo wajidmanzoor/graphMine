@@ -46,6 +46,17 @@
         "unweighted",
         "edge_weight"
       ]
+    },
+    {
+      "name": "weight_policy",
+      "type": "enum",
+      "required": false,
+      "default": "nonnegative",
+      "description": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null.",
+      "allowed_values": [
+        "nonnegative",
+        "allow_negative"
+      ]
     }
   ],
   "required_outputs": [
@@ -69,7 +80,8 @@
   },
   "validation_rules": [
     "Compare against repeated CPU Dijkstra or Floyd-Warshall.",
-    "Diagonal entries for identical origin and destination are zero."
+    "Diagonal entries for identical origin and destination are zero.",
+    "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
   ],
   "edge_cases": [
     "Empty origin/destination sets produce an empty matrix.",
@@ -86,5 +98,8 @@
       "peak host memory",
       "peak device memory"
     ]
+  },
+  "extension_profiles": {
+    "networkx": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null."
   }
 }

@@ -95,9 +95,9 @@ Every pair of selected vertices must be adjacent; the objective is group size.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (python; optional), `networkx-max-weight-clique` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
+| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (python; optional), `networkx-max-weight-clique` (python; optional), `networkx-maximum-weight-clique` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
-**`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.
+**`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization. Explicit vertex_weight uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties must be false and edge weights remain ignored.
 
 ### Run it
 
@@ -120,6 +120,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Maximum Clique Enumeration on the GPU](https://escholarship.org/uc/item/7j96s061). IPDPSW/GrAPL 2023, 2023 · [Author code](https://github.com/owensgroup/GPUMaximumClique).
 - [Efficiently Computing Maximum Clique of Sparse Graphs with Many-Core Graphical Processing Units](https://doi.org/10.5220/0012852700003753). ICSOFT 2024, 2024 · [Author code](https://github.com/stefanoquer/Maximum-Clique-on-GPU).
 - max_weight_clique (unweighted) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Maximum weight clique — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Clique Counting and Enumeration {#k_clique_counting_enumeration}
 
@@ -372,15 +373,13 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 **Guarantee.** Core numbers and degeneracy are exact.
 
-**Required outputs:** `core_number_by_vertex`, `degeneracy`.
-
 ### Available problems
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
-**`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.
+**`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.
 
 ### Run it
 
@@ -405,6 +404,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned nx-cugraph k-core](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Onion layers, k-corona — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 

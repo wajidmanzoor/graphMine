@@ -196,7 +196,7 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
 
 **`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 
@@ -221,6 +221,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Differentiable Quadratic Optimization For the Maximum Independent Set Topic](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
 - KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic. Research reference, date not recorded · [Author code](https://github.com/KarlsruheMIS/KaMIS).
+- Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Minimum Vertex Cover {#minimum_vertex_cover}
 
@@ -244,9 +245,9 @@ Every edge must touch a selected vertex.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `networkx` (python; optional), `networkx-2-approximation-matching-local-ratio` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
-**`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.
+**`minimum-vertex-cover`** — Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded. Explicit approximate mode uses the NetworkX local-ratio 2-approximation and does not certify minimality.
 
 ### Run it
 
@@ -268,6 +269,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Parallel Vertex Cover Algorithms on GPUs](https://arxiv.org/abs/2204.10402). Research preprint, 2022 · [Author code](https://github.com/pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Faster Vertex Cover Algorithms on GPUs with Component-Aware Parallel Branching](https://arxiv.org/abs/2512.18334). IEEE TPDS 37(2), 2026, 2025 · [Author code](https://github.com/HusseinAmro/component-aware-vertex-cover-gpu).
+- 2-approximation (matching / local ratio) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Vertex Coloring {#vertex_coloring}
 

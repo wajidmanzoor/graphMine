@@ -25,7 +25,7 @@
       "name": "mode",
       "type": "enum",
       "required": false,
-      "description": "Exact optimization or an explicitly heuristic feasible solution.",
+      "description": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged.",
       "default": "exact",
       "allowed_values": [
         "exact",
@@ -69,7 +69,10 @@
     "objective": "Find an independent vertex set of maximum cardinality in a simple undirected graph.",
     "exactness": "Exact mathematical objective; implementations must declare approximation and termination status.",
     "duplicate_policy": "Each external vertex ID occurs once; output multiplicities follow the declared task.",
-    "ordering": "No ordering among equally valid solutions is required."
+    "ordering": "No ordering among equally valid solutions is required.",
+    "executable_profiles": {
+      "maximum-independent-set/networkx": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged."
+    }
   },
   "validation_rules": [
     "Check every returned ID and every edge for independent-set feasibility.",

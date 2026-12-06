@@ -25,7 +25,7 @@
     {
       "name": "scoring_measure",
       "type": "enum",
-      "required": true,
+      "required": false,
       "allowed_values": [
         "common_neighbors",
         "jaccard",
@@ -34,9 +34,13 @@
         "preferential_attachment",
         "sorensen",
         "overlap",
-        "cosine"
+        "cosine",
+        "community_common_neighbors",
+        "community_resource_allocation",
+        "within_inter_cluster"
       ],
-      "description": "Structural definition used to assign pair scores."
+      "description": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics.",
+      "default": "jaccard"
     },
     {
       "name": "candidate_pairs",
@@ -114,6 +118,9 @@
       "cosine": "|N(u) intersection N(v)| / sqrt(|N(u)| * |N(v)|)",
       "zero_denominator": "Return zero for each of these three measures when the denominator is zero.",
       "weighting": "These definitions use unweighted neighborhoods under graph_input normalization; do not silently substitute weighted similarity."
+    },
+    "executable_profiles": {
+      "link-prediction/networkx": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics."
     }
   },
   "validation_rules": [

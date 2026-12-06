@@ -206,7 +206,8 @@ json::object shortest_paths(const Graph& graph, const json::object& args,
 
 json::object many_shortest_paths(const Graph& graph, const json::object& args,
                                  const std::string& backend, int device, Work& work) {
-  fields(args, {"origins", "destinations", "weight_mode"});
+  fields(args, {"origins", "destinations", "weight_mode", "weight_policy"});
+  require(!args.contains("weight_policy") || string(args.at("weight_policy"), "weight_policy") == "nonnegative", "This native backend requires weight_policy=nonnegative");
   const auto mode =
       args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "edge_weight";
   require(mode == "edge_weight" || mode == "unweighted", "Unknown weight_mode");
@@ -245,7 +246,8 @@ json::object many_shortest_paths(const Graph& graph, const json::object& args,
 
 json::object spanning_forest(const Graph& graph, const json::object& args,
                              const std::string& backend, int device, Work& work) {
-  fields(args, {"objective", "require_connected"});
+  fields(args, {"objective", "require_connected", "seed"});
+  require(!args.contains("seed") || uint(args.at("seed"), "seed") == 0, "seed applies only to random spanning-tree objectives");
   require(!graph.directed(), "Spanning forests require an undirected graph");
   const auto objective =
       args.contains("objective") ? string(args.at("objective"), "objective") : "minimum";

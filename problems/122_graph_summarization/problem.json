@@ -9,7 +9,7 @@
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph",
     "requirements": {
-      "direction": "undirected",
+      "direction": "directed_or_undirected",
       "weights": "ignored",
       "timestamps": "ignored",
       "vertex_attributes": "as_declared",

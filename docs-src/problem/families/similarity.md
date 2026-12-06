@@ -42,7 +42,7 @@ Distinct vertices use the recursive neighbor similarity; self-similarity and emp
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp`, `scipy` (python; optional) | — | Numerical |
+| [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp`, `networkx-panther-random-path` (python; optional), `networkx-simrank-similarity` (python; optional), `scipy` (python; optional) | — | Numerical |
 
 **`simrank`** — Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.
 
@@ -64,6 +64,8 @@ The [problem details](../explorer.md#problem/simrank_vertex_similarity) list req
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [ClipSim: A GPU-friendly Parallel Framework for Single-Source SimRank with Accuracy Guarantee](https://dl.acm.org/doi/10.1145/3588707). ACM Transactions on Database Systems, 2023.
+- Panther (random-path similarity) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- simrank_similarity — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Link Prediction {#link_prediction}
 
@@ -87,7 +89,7 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `libcugraph-overlap-coefficient-link` (optional build), `libcugraph-sorensen-dice-link` (optional build), `cugraph` (python; optional) | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional), `networkx-community-aware-scores` (python; optional) | `libcugraph` (optional build), `libcugraph-overlap-coefficient-link` (optional build), `libcugraph-sorensen-dice-link` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
@@ -115,6 +117,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Pinned cuGraph cugraph_overlap_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - Pinned cuGraph cugraph_sorensen_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Edit Distance and Maximum Common Subgraph {#graph_edit_distance_mcs}
 
@@ -138,8 +141,8 @@ tau is a sequence of edits. Maximum-common-subgraph mode instead maximizes the s
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional) | — | Exact |
-| [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional), `networkx-graph-edit-distance-optimize-graph-edit-distance` (python; optional) | — | Exact |
+| [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (python; optional), `networkx-ismags-largest-common-subgraph` (python; optional) | — | Exact |
 
 **`graph-edit-distance`** — Exact bounded native partial correspondences over simple normalized directed or undirected graphs. Selected categorical vertex/edge labels; decimal rational costs. Vertex label replacement costs insertion plus deletion, edge substitution competes with deletion plus insertion. Returns normalized graphs and an ordered stable-handle script whose total is checked against the optimum. Weights and timestamps are ignored.
 
@@ -164,6 +167,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [A GPU Based Maximum Common Subgraph Algorithm for Drug Discovery Applications](https://people.cse.nitc.ac.in/sites/default/files/jayaraj/files/ipdps_online_paper.pdf). IEEE (Chicago), 2016. Author-hosted proceedings version; replaces an unavailable older PDF link. Checked November 19, 2026.
 - [Efficient Accelerated Graph Edit Distance Computation on GPU](https://arxiv.org/abs/2605.00830). ICCS 2026, 2026 · [Author code](https://gitlab.jsc.fz-juelich.de/dabah2/fast-ged.git).
+- graph_edit_distance / optimize_graph_edit_distance — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- ISMAGS.largest_common_subgraph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Pairwise Network Alignment {#network_alignment}
 

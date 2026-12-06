@@ -6,7 +6,7 @@ from ._networkx import new, output, topology
 
 
 @new("community-quality-metrics","communities","Community quality metrics",
-     "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+     "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
      {"mode":P("string","partition",choices=("partition","cut")),"partition":P("array",[]),"vertices":P("array",[]),"resolution":P("number",1.,minimum=0),"weight_mode":P("string","unweighted",choices=("unweighted","edge_weight"))},
      {"metrics":"table"})
 def community_quality(graph,args,work,backend):
@@ -18,7 +18,10 @@ def community_quality(graph,args,work,backend):
         parts=[{graph.index(v) for v in part} for part in args["partition"]]
         if not nx.community.is_partition(g,parts):raise GraphMineError("Partition must cover every vertex exactly once")
         modularity=nx.community.modularity(g,parts,weight="weight",resolution=args["resolution"]) if g.size(weight="weight") else 0.
-        coverage,performance=nx.community.partition_quality(g,parts) if len(g)>1 else (0.,1.)
+        if g.number_of_edges():coverage,performance=nx.community.partition_quality(g,parts)
+        else:
+            from math import comb
+            coverage=None;performance=1-sum(comb(len(p),2) for p in parts)/comb(len(g),2) if len(g)>1 else 1.
         values={"modularity":modularity,"unweighted_coverage":coverage,"unweighted_performance":performance}
     else:
         subset={graph.index(v) for v in args["vertices"]}
@@ -54,3 +57,35 @@ def maximum_cut(graph,args,work,backend):
     if abs(value-checked)>1e-9*max(1,abs(value)):raise GraphMineError("Cut-weight certificate failed")
     return output({"groups":[{"group":i,"vertices":vertex_set(graph,p)} for i,p in enumerate(parts)],"value":checked},
         {"groups":"vertex_groups","value":"scalar"},quality="approximate")
+
+
+def divisive_community(graph,args,work,backend):
+    import networkx as nx
+    from ..exceptions import UnsupportedProblem
+    from .partitioning import _assignment_output
+    if args['solution_quality']!='heuristic' or args['quality_function']!='modularity' or args['weight_mode']!='unweighted':
+        raise UnsupportedProblem('Fluid/Girvan-Newman profiles are unweighted heuristics with modularity diagnostics')
+    g=topology(graph);count=args['num_communities']
+    if count is not None and (type(count) is not int or not 1<=count<=len(g)):raise GraphMineError('num_communities must be within1..vertex_count')
+    if args['method']=='asynchronous_fluid':
+        if count is None:raise GraphMineError('Asynchronous fluid requires num_communities')
+        parts=list(nx.community.asyn_fluidc(g,count,max_iter=args['label_propagation_iterations'],seed=args['seed']))
+    elif args['method']=='girvan_newman':
+        parts=None
+        for candidate in nx.community.girvan_newman(g):
+            work.tick()
+            if count is None or len(candidate)>=count:parts=candidate;break
+        if parts is None:parts=[{v} for v in g]
+        if count is not None and len(parts)!=count:raise UnsupportedProblem('The upstream hierarchy has no partition at the requested community count')
+    else:raise UnsupportedProblem('Explicit method must match the requested divisive backend')
+    parts=sorted((set(p) for p in parts),key=min)
+    value=nx.community.modularity(g,parts,weight=None,resolution=args['resolution']) if g.number_of_edges() else 0.
+    return _assignment_output(graph,parts,{'community_count':len(parts),'quality_score':value,'quality_function':'modularity','optimal':False},
+        quality='approximate',diagnostics={'solver':'networkx.community.'+args['method'],'modularity_is_diagnostic':True})
+
+
+from ._networkx import shared
+for bid,method in [('networkx-asynchronous-fluid-communities','asynchronous_fluid'),('networkx-girvan-newman-edge','girvan_newman')]:
+    shared('community-detection',bid,divisive_community,quality='approximate',restrictions={'method':P('string',method,choices=(method,)),
+        'solution_quality':P('string','heuristic',choices=('heuristic',)),'quality_function':P('string','modularity',choices=('modularity',)),
+        'weight_mode':P('string','unweighted',choices=('unweighted',))})

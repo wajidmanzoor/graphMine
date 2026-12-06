@@ -15,6 +15,8 @@ from ._common import vertex_rows, vertex_set
 SOURCE_COMMIT = "b09a78d3536eb08b0874abe621c22eb7771a5c7c"
 NEW_PROBLEMS = {}
 PROFILE_LIMITS = {
+    ("negative-edge-sampling", "networkx"): {"distribution": {"choices": ["uniform"]}},
+    ("graph-isomorphism-canonical-labeling", "networkx"): {"mode": {"choices": ["tree", "rooted_tree"]}, "label_semantics": {"choices": ["unlabeled"]}},
     ("global-min-cut", "networkx-all-minimum-vertex"): {"mode": {"choices": ["all_vertex"]}},
     ("global-min-cut", "networkx-stoer-wagner-nagamochi"): {"mode": {"choices": ["edge"]}},
     ("degree-assortativity-distribution", "networkx-s-metric"): {"mode": {"choices": ["s_metric"]}},
