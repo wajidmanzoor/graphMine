@@ -1,0 +1,206 @@
+{
+  "scope": {
+    "candidate_ids": [
+      294,
+      378
+    ],
+    "profiles": {
+      "bipartite-matching": [
+        "scipy"
+      ],
+      "laplacian-eigenpairs": [
+        "scipy-lanczos-lobpcg-sparse-eigensolvers",
+        "scipy-lobpcg"
+      ]
+    }
+  },
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "source_url": "https://github.com/scipy/scipy",
+    "commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+    "version": "1.18.1",
+    "license": "BSD-3-Clause",
+    "source_files": {
+      "sparse/linalg/_eigen/__init__.py": "4b0361a3789666efe526f71d4a8980e5c41d70353c82870a6e64679ba05ff7ed",
+      "sparse/linalg/_eigen/_svds.py": "20e56c7d305100c29327353c6175c867cd1e4a2d138b011cf74f513d6a3bb95a",
+      "sparse/linalg/_eigen/_svds_doc.py": "d3fb02f2429bbb76f9058a46975eac3cbad9bba983c621618fcc646c6db0e7e5",
+      "sparse/linalg/_eigen/arpack/__init__.py": "cc3c5ff4ba24c8f8ad9f7ff477e3d45e804287ab562b47944afb008fa9e45c8d",
+      "sparse/linalg/_eigen/arpack/arpack.py": "ac4f4a62ee4938976af68bbe23786fc0a48965a8165c9b41e5007a667bf6df4d",
+      "sparse/linalg/_eigen/lobpcg/__init__.py": "1392443d1a15cfe4da2eb8ffacf9b92cfde30b07a2e170fe4716dcc58c1fe653",
+      "sparse/linalg/_eigen/lobpcg/lobpcg.py": "fa80bdebedef5cdc34e907fab9839937e5e02d8bead83c919f71d980caac5d5e",
+      "optimize/__init__.py": "ed9cde3ea145d57d77efb7ffb3776955d7a0e7523763031a9ee87c3e5e0cd661",
+      "optimize/_basinhopping.py": "ba52a5e207dcdc34bc8036994cbda2196ea8291a8b7636b0e43694e044f32fb5",
+      "optimize/_bracket.py": "d5c563f56b74a3313bb67c4a3711cb923a2b224619165741cf996b72b3c295fb",
+      "optimize/_chandrupatla.py": "d43936b7803730d04e24378eeae16bd47b3d9ab1efd0b63cd2e6ba9b81d0e486",
+      "optimize/_cobyla_py.py": "7537caa2f2cbb632f4c1bee88845a3c0012fff114fb5e1d1e0879515705c9f85",
+      "optimize/_cobyqa_py.py": "aa641fb3ad83d0b6259fc6c258aa5392e8f0349ab36db707fba32f76b2cc2448",
+      "optimize/_constraints.py": "e21fc8656f6aee10f789a5d206186d32cdc4fd417993ab09318b4407696e364b",
+      "optimize/_dcsrch.py": "b70e45a5ce7f6c703302e3ecceca3aeaad223f479fac944ff0a27c5b60b5ff66",
+      "optimize/_differentiable_functions.py": "24da020df0a95f54d8af8f6c87fdc89e85fab9e72e8c5898b1e79d59b947e172",
+      "optimize/_differentialevolution.py": "ba83d7420e75759084c5d809e1243ac03c1a0215af5df1ee611fa4ccaf6b77ca",
+      "optimize/_direct_py.py": "b618bcc6a487cc1a39948023f0ccb4e488b861ad15894727cb71b9f7e6cdb807",
+      "optimize/_dual_annealing.py": "330a53defc4168521a4a9f3bbd93c58ca6d8ee3e2d97f3b95f3d9380c7012a76",
+      "optimize/_elementwise.py": "8c5d257af8eb3693ef6e0d5aec92a58b9d279422ac33db4e704cd0fba25995f3",
+      "optimize/_hessian_update_strategy.py": "c66b5110a1a52e056f941ca78dbe5e0a73dbb07fb16cf729ad2f99a33886f343",
+      "optimize/_highspy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "optimize/_highspy/_highs_wrapper.py": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303",
+      "optimize/_isotonic.py": "598fbd8ed4f955569f5402d8229ea524f42705f6153433fda09a60fa412b6182",
+      "optimize/_lbfgsb_py.py": "61b69554f33a210284d4ae3de7da282152f9302b428eeb16984498b54e381d57",
+      "optimize/_linesearch.py": "4df4258e0754a4f92ab39d24762a7e93bba599d14c73dd66f933cf3420865f91",
+      "optimize/_linprog.py": "66633d0193e4482a54f38f4890f15d0437aea9eacc6c2ac3b41746b81c72513d",
+      "optimize/_linprog_doc.py": "b913df6556cecd88590be392875e7c016bde2875ce2f28481eef006baa338ac3",
+      "optimize/_linprog_highs.py": "32999bba42521a001d08bd9a1a02ca663b8b7eb93b6f799f37438e062484c89a",
+      "optimize/_linprog_ip.py": "4019548f0ea3977984667a2e131b6e69cd9d9489fd1ad922e72255ce449f7d25",
+      "optimize/_linprog_rs.py": "c11546671092a68e2db70e023e9997a334af33d5915c3d7bf5f1a21a1f20390e",
+      "optimize/_linprog_simplex.py": "f7f9f171597ea1f1cdf69fdd0f20b50ba8c794fb6d49f3bd929f16175493e093",
+      "optimize/_linprog_util.py": "b50fa88b9865cd0fac0be6cf6f345000c09b9f91835632537df62c2d00cbc585",
+      "optimize/_lsq/__init__.py": "624e0549512a7b587ea8fa955fb5d2910341603b593b6bde4e630079b0b18484",
+      "optimize/_lsq/bvls.py": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9",
+      "optimize/_lsq/common.py": "92d953094ad7336777a79dfb46ed6cac49542caa39ea539c30add09841541dd3",
+      "optimize/_lsq/dogbox.py": "03e43aff55d5dd36cdef05064bcbd3d8915e65f4b3f86b92f21f4728a44950c5",
+      "optimize/_lsq/least_squares.py": "5b1508ade745706ddf335eb9533314664d98449fd7cbff1f7ac05d2e8226624d",
+      "optimize/_lsq/lsq_linear.py": "68054831971ef12ebfb9676fed22ef9b916040192cf32d053c565eb382253abd",
+      "optimize/_lsq/trf.py": "0c7c29d5d3fd6915720e9547f051d47e14ca5a821e7872686aa8cf1d1c4e4893",
+      "optimize/_lsq/trf_linear.py": "8c8b3b5af88ebbff0aa5beec4e59fc5bb60b82472776fd1e1883f5e60fe60b88",
+      "optimize/_milp.py": "18bc2096a8f3f53a6faeba8817f64ba300777115ccf246dda64bd85e31923479",
+      "optimize/_minimize.py": "6b20ec664e77e2f8f7d725eba541c3765ca9037e9d759b18627da9bdf8933ca6",
+      "optimize/_minpack_py.py": "2f63d854f3085279a29c9ce4219ef14cdfb792276e37ec0ed1cdac2992767581",
+      "optimize/_nnls.py": "161a01972db79bc840899d24b4e461ff1d4e2498e0592b6603285f6e1a6eccae",
+      "optimize/_nonlin.py": "e6669f3be874e04df4bd14c50d4ad340a82e77d30f13dff22863178b90a3755f",
+      "optimize/_numdiff.py": "280ba3142f5280b19de590302732e830303589072e7b414ee00b8341ba613a84",
+      "optimize/_optimize.py": "f5ad5bc0ec01d9f0adafad622631a59ab8efc90019f41efbbef19c8b2feaf430",
+      "optimize/_qap.py": "dcd6f51249d0461c7ba7378d4a51d240de0d88d4ed506d0fec223b4685574e90",
+      "optimize/_remove_redundancy.py": "d34fd973cff9b98eaada906bf20bb6fc0624ee45fd6018c5f0ba9ac60a932946",
+      "optimize/_root.py": "4a11b473b46fd9404f92d2ddbdfa7b72e492ea5bee367a9d11859ead3de67318",
+      "optimize/_root_scalar.py": "6cdf5ac7ee0f63934739800ad462b2a0ec70b9d400e805e87b5bf13e248a88d3",
+      "optimize/_shgo.py": "248680c216909ccc42760208a52e944ca9b50de77c037a6a6b513b919e77d066",
+      "optimize/_shgo_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "optimize/_shgo_lib/_complex.py": "caa5cbaea0d32112105f69289ee38431991ccdc4792a9f32d16bba55b5d62476",
+      "optimize/_shgo_lib/_vertex.py": "2364c0a8411d4caeba2a6e94224ac39b6fad2a978952e157ec301f4e4dd7bd48",
+      "optimize/_slsqp_py.py": "9e97132bfb5773096675f03b0adb6f5ed67510666f7f2c5da22d0e9669c2e338",
+      "optimize/_spectral.py": "b95e0381f58029c12907b082d42520b562632067c86e993c487d59c14c86157a",
+      "optimize/_tnc.py": "0270c37e45106fde8d2cbffcfc6df50b09d7a5b81b1a438edb49b92558f51e4c",
+      "optimize/_trlib/__init__.py": "70d19613555f7e28ea84fb526aac1a82d049be324af97ac9e8af3445444b778f",
+      "optimize/_trustregion.py": "b8302614f35376030c4d1d4c064c9ff3937bf421c8cfec29bdc50ff68220ca5e",
+      "optimize/_trustregion_constr/__init__.py": "73c276c1819066bf56a4b213e331383148048f860d6c711661862c166c407972",
+      "optimize/_trustregion_constr/canonical_constraint.py": "81ce4ab9c1f0142cfffb0d8861677f0b55f51344c5cbfb1ecbeff428163f7631",
+      "optimize/_trustregion_constr/equality_constrained_sqp.py": "98d6e7acdbca0248fb0331d35294101a001f894439652634bb38e4e3907dd42b",
+      "optimize/_trustregion_constr/minimize_trustregion_constr.py": "f2ff03e7de8f8cec594c70655a1d59441ce05a1f18fa815f9a31fd581e04a46b",
+      "optimize/_trustregion_constr/projections.py": "2ab52c9debb7157f42aa16e4cbc529c2f6d219966d4133cb72021a7b197d7d60",
+      "optimize/_trustregion_constr/qp_subproblem.py": "7e048f34bbc761c1d05e8f2225e4b48b9041eb0f9a52a118c8af560b447cf7ec",
+      "optimize/_trustregion_constr/report.py": "fcbf87acee42d65cef2af6a28e090e603db5d1dbcce0f92b84148442b321565c",
+      "optimize/_trustregion_constr/tr_interior_point.py": "4630c0eb07798b78feaf1031e6f06e09fe1076094e1e7c6b6fbcbc9d34e62b4e",
+      "optimize/_trustregion_dogleg.py": "1d2efcdc86581c4f8412e17cd9ce2b905a7dbb730d2947427b29d9e9aa7ccbcb",
+      "optimize/_trustregion_exact.py": "1bfd42a070caf31367d17b5a3f567bd4baa4f7a332d14eabe41f41916f5769a4",
+      "optimize/_trustregion_krylov.py": "28676e749b285d744e5c073cd9a67c002a230f7ae29afcb1e4f622b5ba385334",
+      "optimize/_trustregion_ncg.py": "cbb6fb4231417e7075c03b5bc27bca0fd0d8a73ef2ecda95ac9f5184d3dc8a9c",
+      "optimize/_tstutils.py": "1fc4bc68011191e2b0c930b2807ddf013e60b46ef22e69464820c446cea9ca51",
+      "optimize/_zeros_py.py": "a281c978f88f495b29e268392c8edeb3bc82503590d88f18da95a04ec0072f1d",
+      "optimize/cobyla.py": "9368a8f12334bda8584f966ee274b8c9f6b4e7f8321f4cbe8d5571756902e1d5",
+      "optimize/cython_optimize/__init__.py": "79e84440d98b1b2ddefd78cd87ab79bd0202f65fce444784e2d61145a15974db",
+      "optimize/elementwise.py": "f1e1105bf3de364af8f5805344eaf9c560cb81e25deebc6d750937b55b841024",
+      "optimize/lbfgsb.py": "5d3ee4725513b689bc24048f632012731fb98ab94177db3dc849d9cd1c05aaef",
+      "optimize/linesearch.py": "c393a13a87f29d46f3ec8cc700611cea1b8b295feb311e5e52aefb55cb2403da",
+      "optimize/minpack.py": "d92f6d926048ebbd2aa9e0cdee4ff5f992d8b05655d725da0cc92b0af3044e24",
+      "optimize/minpack2.py": "20f21db8172ed0b468ef9189f5288c6bf1a37dd282398cec594b3ad7f7751d1f",
+      "optimize/moduleTNC.py": "a93110e085adbff2d3e9f1f7fa262660dc2bb6b8c6d604b82856d9ef788371dd",
+      "optimize/nonlin.py": "ba828860076687036b0bacc56d420108d74cd5ae7d9e7ee16f98f148eb8adebb",
+      "optimize/optimize.py": "4a2bc7d3a658adb23024b4d08f7652854e055dfb7bc36cb56b6b9813d20b20ca",
+      "optimize/slsqp.py": "5de8b65c064135ccfc71074b74af2d4c77b2220a4b10494fd8435d4c7d90122f",
+      "optimize/tnc.py": "6842a191af30af283899595bac6170cd3245fca601e3d8e83244b12a08752a70",
+      "optimize/zeros.py": "49cd3af89f0951acdd7d1dfa51a98784f9dd2683cad0590ecc747eba71d6a01c",
+      "optimize/_lsap.cpython-312-x86_64-linux-gnu.so": "67871ca804df8da4fadf4e9238ea0536d92ff0915ddae885b368c65ce43e5b3f",
+      "sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so": "b5d9e3e7808bc44c3518a6fb872708813b23bac707e63160a3fd85c6eb6c81f0"
+    },
+    "verified_python_files": 88,
+    "binary_scope": "Recorded upstream1.18.1 Linuxx86_64 CPython3.12 wheel LSAP/ARPACK binaries; different builds require a verified source lock",
+    "source_archive_sha256": "7609cc8564b9f6cfb4fef625b1a589eeb71ca150d1b2e3edc13c67f3e4b4d1ee",
+    "inventory_pin": "8eb5fdd42669e363b8c66ca89ef75a8235c13fe5",
+    "pin_change_reason": "Use installed upstream release1.18.1 with matching git revision and byte-verified original Python files, rather than unbuilt inventory HEAD",
+    "source_changes": false
+  },
+  "checks": {
+    "focused_python": {
+      "tests": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 2.167
+    },
+    "installed_wheel": {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 1.711
+    },
+    "family_catalog_site_contracts": "passed",
+    "missing_optional_dependencies": "Core imports without SciPy/NumPy; all three explicit profiles report backend_unavailable"
+  },
+  "installed": {
+    "module_path": "/tmp/graphmine-scipy-installed/graphmine/__init__.py",
+    "wheel_sha256": "51c77c45d343aa159a9457f6d72fcd9f4ac1b46fe47e577d7461b769e37128a1",
+    "tests_source_sha256": "93133fff22365b5e5ce83d47f3532f6dd21815096df52f23e675b6e5c5853505",
+    "source_lock_packaged": true
+  },
+  "timings": [
+    {
+      "name": "focused",
+      "wall_seconds": 2.3559921919368207,
+      "exit_code": 0
+    },
+    {
+      "name": "families",
+      "wall_seconds": 5.240759784937836,
+      "exit_code": 0
+    },
+    {
+      "name": "generated-check",
+      "wall_seconds": 0.21711382293142378,
+      "exit_code": 0
+    },
+    {
+      "name": "site-check",
+      "wall_seconds": 0.26509163493756205,
+      "exit_code": 0
+    },
+    {
+      "name": "formal-sync",
+      "wall_seconds": 0.06781976704951376,
+      "exit_code": 0
+    }
+  ],
+  "installed_timing": {
+    "wall_seconds": 1.8940983280772343,
+    "exit_code": 0
+  },
+  "reused": {
+    "scipy": "Existing original1.18.1 wheel, source release archive matched88 Pythonfiles and gitrevision; LSAP/ARPACK nativebinary hashes recorded",
+    "native": "Reused DGL CUDA-off runtime; no native source/schema changes in this batch. Native parity calls independently checked matching and eigenpairs. DGL53CTest/11learning evidence is linked, not claimed as a new SciPy run.",
+    "native_ctest_evidence": "docs-internal/extension/dgl_checks.json",
+    "native_library_sha256": "57ab454c6abc3e5479eb42d8b965d35ecbd0ef5b34c4e9d435bac725a89517df"
+  },
+  "limits": [
+    "Exact assignment supports integer weights/costs magnitude<=1e9, at most1000 vertices per side/100000 edges, exact integer objective totals<=1e12; arbitrary binary64 fractions are rejected.",
+    "Smaller-side coverage or zero-cost optional unmatched dummy columns; selected original edge IDs and typed vertex IDs restored. Exhaustive small matching enumeration is independent of SciPy/native algorithms.",
+    "Sparse eigsh/Lanczos and LOBPCG require k<n; LOBPCG requires n>=5k to prevent upstream dense fallback. Bounds4000vertices/50000edges, original iteration caps10000/1000.",
+    "Laplacian construction respects loop rejection, parallel-weight sums, nonnegative weights and isolates. Absolute residual and orthogonality checks independently reject unmet tolerance. Eigenvalues also tested against independent dense matrices and nativeLAPACK.",
+    "Original Lanczos rejects an identically zero operator (ARPACK-9); adapter explicitly rejects it, while LOBPCG and existing dense profiles support it. No silent substitution.",
+    "LOBPCG warnings about the stricter internal1e-10 stopping target occurred; outputs still passed the user-requested1e-6 residual/orthogonality tolerance independently.",
+    "Verified native wheel lock is Linuxx86_64CPython3.12; another build requires an updated verified lock. Inventory source pin replaced by verified installed release; original sources unchanged."
+  ],
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "combined_native_build_and_audits": "pending",
+    "performance_and_model_training": "Phase6 pending"
+  },
+  "evidence_artifacts": {
+    "validation/extension/scipy/focused.xml": "5fbd30746862acc1576b2d787245d290061f63dce6f0c13875e20a05b8bea038",
+    "validation/extension/scipy/focused.xml.metadata.json": "408a9b50bfdf7e8c05422b374634ed3f80ed81285cf7398f8886a51d48c15752",
+    "validation/extension/scipy/installed-summary.json": "3a4bf4891e616434365de093b18824d6164ef12db8c8f7925187d58671dc55a7",
+    "validation/extension/scipy/installed-timing.json": "6bd1df94bd5e651483c9d2ecde6476418395ebd6b27069f96f268c98ca47b901",
+    "validation/extension/scipy/installed.xml": "1b14532481402d82ae353768bacd7a7bd5ab83b52ad9831cfa3a2c55b1c248b5",
+    "validation/extension/scipy/timings.json": "68b10ccd6a0674ba5bfde26703973e1d1179842804472a8a6999e871c9d2353d"
+  }
+}

@@ -8313,6 +8313,92 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bipartite-matching",
+      "research_problem": "bipartite_matching_assignment",
+      "usage": "graphmine run bipartite-matching",
+      "backends": [
+        {
+          "id": "scipy",
+          "display_name": "Pinned SciPy scipy",
+          "topic": "bipartite_matching_assignment",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/scipy/focused.xml",
+            "validation/extension/scipy/installed.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laplacian-eigenpairs",
+      "research_problem": "graph_laplacian_eigenpairs",
+      "usage": "graphmine run laplacian-eigenpairs",
+      "backends": [
+        {
+          "id": "scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "display_name": "Pinned SciPy scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "topic": "graph_laplacian_eigenpairs",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/scipy/focused.xml",
+            "validation/extension/scipy/installed.xml"
+          ]
+        },
+        {
+          "id": "scipy-lobpcg",
+          "display_name": "Pinned SciPy scipy-lobpcg",
+          "topic": "graph_laplacian_eigenpairs",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "capabilities": [
+            "optional_python_cpu",
+            "typed_external_ids",
+            "canonical_graph",
+            "unchanged_upstream_calls"
+          ],
+          "validation_reports": [
+            "validation/extension/scipy/focused.xml",
+            "validation/extension/scipy/installed.xml"
+          ]
+        }
+      ]
     }
   ]
 }

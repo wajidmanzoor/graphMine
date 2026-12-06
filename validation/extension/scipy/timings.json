@@ -1,0 +1,27 @@
+[
+  {
+    "name": "focused",
+    "wall_seconds": 2.3559921919368207,
+    "exit_code": 0
+  },
+  {
+    "name": "families",
+    "wall_seconds": 5.240759784937836,
+    "exit_code": 0
+  },
+  {
+    "name": "generated-check",
+    "wall_seconds": 0.21711382293142378,
+    "exit_code": 0
+  },
+  {
+    "name": "site-check",
+    "wall_seconds": 0.26509163493756205,
+    "exit_code": 0
+  },
+  {
+    "name": "formal-sync",
+    "wall_seconds": 0.06781976704951376,
+    "exit_code": 0
+  }
+]

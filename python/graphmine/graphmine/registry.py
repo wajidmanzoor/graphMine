@@ -64,6 +64,7 @@ def _load_unlocked():
             nx_cugraph_extension,
             pyg_learning,
             dgl_learning,
+            scipy_extension,
             construction,
             density,
             entity_resolution,
