@@ -180,6 +180,14 @@ const std::vector<Problem>& definitions() {
     };
     auto clustering_backends = networkit_exact;
     clustering_backends.push_back(lagraph_backend("exact"));
+    const auto lemon_flow_backend = [](const char* id) {
+      return json::object{{"id", id}, {"device", "cpu"}, {"compiled", lemon_compiled()},
+          {"runtime", "native"}, {"language", "C++"}, {"library", "LEMON"},
+          {"quality", "exact"}, {"license", "BSL-1.0"}, {"source", "https://lemon.cs.elte.hu"},
+          {"source_commit", "bdabbf66b2ad131199059736178664f44c69adaf"},
+          {"limits", json::object{{"capacities", "nonnegative integers; total capacity+1<2^50"},
+              {"max_split_vertices", 200000}, {"max_normalized_arcs", 1000000}}}};
+    };
     auto shortest_path_backends = gpu;
     shortest_path_backends.push_back(json::object{{"id", "lemon"}, {"device", "cpu"},
         {"compiled", lemon_compiled()}, {"runtime", "native"}, {"language", "C++"},
@@ -1394,7 +1402,7 @@ const std::vector<Problem>& definitions() {
       if(id=="single-source-shortest-paths") backends.push_back(boost_backend("boost-bidirectional-dijkstra-point"));
       if(id=="force-directed-layout") { auto b=boost_backend("boost");b["quality"]="approximate";backends.push_back(b); }
       if(id=="subgraph-isomorphism" || id=="bounded-paths-cycles" || id=="bipartite-matching") backends.push_back(boost_backend("boost"));
-      if(id=="max-flow-min-cut") { backends.push_back(boost_backend("boost-dinic-edmonds-karp")); backends.push_back(boost_backend("boost-push-relabel")); }
+      if(id=="max-flow-min-cut") { backends.push_back(boost_backend("boost-dinic-edmonds-karp")); backends.push_back(boost_backend("boost-push-relabel")); backends.push_back(lemon_flow_backend("lemon-dinic-edmonds-karp")); backends.push_back(lemon_flow_backend("lemon-push-relabel")); }
     }
     for (auto& definition : result) {
       auto& metadata = definition.metadata;

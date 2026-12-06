@@ -107,7 +107,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 

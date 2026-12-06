@@ -187,6 +187,7 @@ struct IntegerFlowArc {
   std::int64_t capacity;
 };
 std::vector<std::int64_t> boost_flow(std::size_t, const std::vector<IntegerFlowArc>&, VertexIndex, VertexIndex, const std::string&, Work&);
+std::vector<std::int64_t> lemon_flow(std::size_t, const std::vector<IntegerFlowArc>&, VertexIndex, VertexIndex, const std::string&, Work&);
 json::array original_optimization_backends(const std::string& problem);
 std::vector<std::int64_t> original_flow(std::size_t, const std::vector<IntegerFlowArc>&,
                                         VertexIndex, VertexIndex, int, Work&);

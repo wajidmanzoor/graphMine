@@ -4317,13 +4317,13 @@
       "description": "Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -4546,13 +4546,13 @@
       "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -4765,13 +4765,13 @@
       "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -4951,13 +4951,13 @@
       "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -5086,13 +5086,13 @@
       "description": "Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -5232,13 +5232,13 @@
       "description": "Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
@@ -5488,13 +5488,13 @@
       "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "approximate",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -6215,13 +6215,13 @@
       "description": "Seeded PageRank with explicit direction, weight and dangling policies. Full score port stays complete when the displayed ranking is filtered or capped.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "approximate",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "parameter_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -6352,13 +6352,13 @@
       "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
@@ -6687,13 +6687,13 @@
       "description": "Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "stochastic",
         "evidence_status": "requires_matching_validation_report"
@@ -6821,13 +6821,13 @@
       "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -7026,6 +7026,42 @@
         "evidence_status": "requires_matching_validation_report",
         "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
         "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "lemon-dinic-edmonds-karp": {
+      "title": "Find capacity and bottlenecks between two places — lemon-dinic-edmonds-karp",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "lemon-dinic-edmonds-karp",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://lemon.cs.elte.hu",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "license_file": "library/third_party/lemon/upstream/LICENSE"
+      }
+    },
+    "lemon-push-relabel": {
+      "title": "Find capacity and bottlenecks between two places — lemon-push-relabel",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "lemon-push-relabel",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://lemon.cs.elte.hu",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "license_file": "library/third_party/lemon/upstream/LICENSE"
       }
     },
     "networkx": {
@@ -7742,13 +7778,13 @@
       "description": "Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -7841,13 +7877,13 @@
       "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"

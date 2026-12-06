@@ -7307,6 +7307,40 @@
       "license_file": "library/third_party/faiss/upstream/LICENSE",
       "license_note": "MIT; unchanged CPU IndexHNSWFlat implementation",
       "research_collection_only": false
+    },
+    {
+      "topic_id": "max_flow_min_cut",
+      "paper_id": "2026_lemon_dinic_edmonds_karp",
+      "year": 2026,
+      "venue": "LEMON1.3.1 original native templates",
+      "publication_url": "https://lemon.cs.elte.hu",
+      "code_url": "https://lemon.cs.elte.hu",
+      "code_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "license_file": "library/third_party/lemon/upstream/LICENSE",
+      "license_note": "Original BSL1 source snapshot and SOURCE_LOCK unchanged.",
+      "research_collection_only": false,
+      "title": "lemon::EdmondsKarp max flow",
+      "vendored_code_root": "library/third_party/lemon/upstream",
+      "license": "BSL-1.0",
+      "backend_id": "lemon-dinic-edmonds-karp",
+      "execution_validation": "docs-internal/extension/lemon_flow_checks.json"
+    },
+    {
+      "topic_id": "max_flow_min_cut",
+      "paper_id": "2026_lemon_push_relabel",
+      "year": 2026,
+      "venue": "LEMON1.3.1 original native templates",
+      "publication_url": "https://lemon.cs.elte.hu",
+      "code_url": "https://lemon.cs.elte.hu",
+      "code_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "license_file": "library/third_party/lemon/upstream/LICENSE",
+      "license_note": "Original BSL1 source snapshot and SOURCE_LOCK unchanged.",
+      "research_collection_only": false,
+      "title": "lemon::Preflow max flow",
+      "vendored_code_root": "library/third_party/lemon/upstream",
+      "license": "BSL-1.0",
+      "backend_id": "lemon-push-relabel",
+      "execution_validation": "docs-internal/extension/lemon_flow_checks.json"
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

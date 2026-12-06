@@ -86,6 +86,15 @@ int main(void) {
                                         "cutoff": cutoff}})
         expected.append({0: 0, "0": None if cutoff is not None else 10,
                          ids[2]: 1 if signed else 13, "isolate": None})
+    if dependency == "lemon":
+        for flow_backend in ["lemon-dinic-edmonds-karp", "lemon-push-relabel"]:
+            for limited in [False, True]:
+                requests.append({"command": "run", "problem": "max-flow-min-cut",
+                    "graph": json.loads(json.dumps(requests[0]["graph"])),
+                    "backend": flow_backend, "device": "cpu", "budget": {"timeout_seconds": 5},
+                    "parameters": {"source": 0, "sink": ids[2],
+                        "vertex_capacities": [{"vertex": 0, "capacity": 7}, {"vertex": ids[2], "capacity": 5}] if limited else None}})
+                expected.append(5 if limited else 23)
     if dependency == "boost_graph":
         for direction, scores in [("incoming", {0: 0, "0": 1/30, ids[2]: 1/12, "isolate": 0}),
                                   ("outgoing", {0: 4/69, "0": 1/9, ids[2]: 0, "isolate": 0})]:
@@ -120,6 +129,12 @@ int main(void) {
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == "cpu"
             assert not row["backend"]["python_runtime_required"]
             assert row["complete"]
+            if request["problem"] == "max-flow-min-cut":
+                assert row["quality"] == "exact" and row["result"]["optimal"]
+                assert row["result"]["max_flow_value"] == row["result"]["min_cut_value"] == oracle
+                assert row["result"]["max_flow_value_exact"] == {"numerator": str(oracle), "denominator": "1"}
+                assert row["ports"]["value"]["value"] == oracle
+                continue
             if request["problem"] == "closeness-centrality":
                 port = row["ports"]["scores"]
                 assert port["complete"] and port["score_field"] == "score"
@@ -144,7 +159,7 @@ int main(void) {
                      "execve_log": str(trace), "execve_sha256": sha(trace), "results_sha256": sha(result_file)})
     assert before == {p: sha(p) for p in before}
     report = {"scope": f"Installed C and C++17 targets: {dependency} nonnegative, signed and cutoff shortest paths" +
-                       (" plus incoming/outgoing weighted closeness" if dependency == "boost_graph" else ""),
+                       (" plus incoming/outgoing weighted closeness" if dependency == "boost_graph" else " plus both original LEMON flow algorithms with terminal capacities"),
               "passed_calls": sum(r["requests"] for r in runs), "binaries_and_license": before,
               "solver_in_process_no_child_execve": True, "binaries_unchanged": True,
               "consumer_source_sha256": {p.name: sha(p) for p in source.iterdir() if p.is_file()},

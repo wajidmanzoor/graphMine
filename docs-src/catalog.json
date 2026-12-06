@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "ce5e85d5727c5176ebcf1d8b89713bed6ce7928f450fdd1cd107631a262f2109",
+  "native_implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
   "source_sha256": {
-    "catalog/algo.json": "cc2effb229693a4d7ae1ce8f12f0717dbb657a0240091fd48896c7912f429b23",
-    "catalog/artifact_sources.json": "c27bf06f97d36e194d8be6095a5b8d5f46ce0593de21141aea8c24bcf31b8eec",
+    "catalog/algo.json": "fc4b379fff9e9f02cfb87a190606443e825710f5c35d499a158e954454b20887",
+    "catalog/artifact_sources.json": "79dc4efdb96d1c9e710cd80fe26e0c6fcff43cd97897411957e1ad8fd3fb5da9",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "57c2d033a1d33d8224d891eeb7fab1e23fccb5c7dee56067526317b47413a109",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -142,7 +142,7 @@
     "formal_problems": 126,
     "utility_problems": 1,
     "operations": 142,
-    "research_algorithms": 425
+    "research_algorithms": 427
   },
   "families": [
     {
@@ -2580,6 +2580,26 @@
           "venue": "Pinned Boost.Graph source",
           "publication_url": "https://doi.org/10.1145/48014.61051",
           "code_url": "https://github.com/boostorg/graph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_lemon_dinic_edmonds_karp",
+          "title": "lemon::EdmondsKarp max flow",
+          "year": 2026,
+          "venue": "LEMON1.3.1 original native templates",
+          "publication_url": "https://lemon.cs.elte.hu",
+          "code_url": "https://lemon.cs.elte.hu",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_lemon_push_relabel",
+          "title": "lemon::Preflow max flow",
+          "year": 2026,
+          "venue": "LEMON1.3.1 original native templates",
+          "publication_url": "https://lemon.cs.elte.hu",
+          "code_url": "https://lemon.cs.elte.hu",
           "collection_metadata": null,
           "note": null
         }
@@ -19834,13 +19854,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "approximate",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -20621,13 +20641,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -22055,13 +22075,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -27209,13 +27229,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -27712,13 +27732,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -27981,13 +28001,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -28917,13 +28937,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
@@ -29347,13 +29367,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -29637,6 +29657,40 @@
             "evidence_status": "requires_matching_validation_report",
             "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
             "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "lemon-dinic-edmonds-karp",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "LEMON",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/third_party/lemon/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "lemon-push-relabel",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "LEMON",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/third_party/lemon/upstream/LICENSE"
           }
         },
         {
@@ -32964,13 +33018,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
@@ -33276,13 +33330,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "approximate",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "parameter_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -34098,13 +34152,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "stochastic",
             "evidence_status": "requires_matching_validation_report"
@@ -34947,13 +35001,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -34962,7 +35016,7 @@
         {
           "id": "lemon",
           "device": "cpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "C++",
           "library": "LEMON",
@@ -35327,13 +35381,13 @@
           "id": "libcugraph",
           "device": "gpu",
           "compiled": false,
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"

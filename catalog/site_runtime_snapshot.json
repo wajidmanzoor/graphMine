@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "cc2effb229693a4d7ae1ce8f12f0717dbb657a0240091fd48896c7912f429b23",
+    "catalog/algo.json": "fc4b379fff9e9f02cfb87a190606443e825710f5c35d499a158e954454b20887",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -77,7 +77,7 @@
     "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
     "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "820e9ccb069036b05b40b23483be675fa1a54584c128e1c780c2baf82d4109a6",
+    "library/runtime/families/common.cpp": "83e3177f57b18fbab6781f541cb7d3a4ece8079d61c27b7a69cded6b6ef98282",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -86,7 +86,7 @@
     "library/runtime/families/embeddings.cpp": "8a1521409b6e971388b335ad21b1f8aaf7c29df665e32104148237c496f69a87",
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "05aedb94d1e1567fc531c7c0cf65d93281e601eba664c18df423965cab290a48",
-    "library/runtime/families/flow.cpp": "516fc3639f188cf153b1b35773a22a4e9fd63befb5a5caacd7ed065a9d04725f",
+    "library/runtime/families/flow.cpp": "d0420905387309763f3694cc474bdf58a64fa3297d80d014f51d218082f47f42",
     "library/runtime/families/frequent_patterns.cpp": "c1f417bfab5ee362cb536ef46a22db9372d581dcb8579fef733bd89563456bc0",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
@@ -126,7 +126,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "4c62b1283a04d2b79043001648f9b30e51044f390692aa85efcc82e0be972433",
+    "library/runtime/internal.hpp": "ad34d8a7493b02673ad25e5d310eefb7b42843b5fc0fd79be37e322c73ec23a4",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -148,7 +148,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "a288da990c6c2d840cf3b80018c5ca9ef42843b778a65f65faa3e9a9c3f32f77",
+    "library/runtime/registry.cpp": "4d4c47e194be094af88e582b144036ea63a5b4a853a261db13192d15b0b0bc65",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -210,8 +210,8 @@
     "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
     "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
     "library/runtime/thirdparty/lagraph_worker.cpp": "5b4b8abac514cc245c06d2752a9153c9844fafb83a93c1054ce5c360b6ebc30b",
-    "library/runtime/thirdparty/lemon.cpp": "e005bae0dc745def1c0a9cf5d3c5bbb7483ca149bd92889fe4079700a9ff7a46",
-    "library/runtime/thirdparty/lemon_stub.cpp": "8af4d707e18f3e150ea1f74eee90474b5da7a0666ee1d7109cb3d40dd1af70b2",
+    "library/runtime/thirdparty/lemon.cpp": "73658a5fd2f79897d74502ae6dad23d8194686ec9b211af767928f951b65ed5d",
+    "library/runtime/thirdparty/lemon_stub.cpp": "f3ccbd25fab2647480f33e1d60a3f5be336c68b18bdf45aadfb9eda0af7287d7",
     "library/runtime/thirdparty/metis.cpp": "3dddd3483dc3555b3a2ec6d874d0532e1bc62f80b8c4005128f7f40928ea5779",
     "library/runtime/thirdparty/metis_protocol.hpp": "9d4cba53a48b7581ffc77b0bafd0c87c657591e0ebd61e07a0dcd919a86ac026",
     "library/runtime/thirdparty/metis_stub.cpp": "3c7a1cb6e4c920cbebf17ba36397ab7bc1dade2031845e5cab933278beff8683",
@@ -357,7 +357,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "d97403e558adb1f6b0f9fc52464c198531712c854d3182c56c88bbe681e5354c",
+    "python/graphmine/graphmine/_catalog.json": "a6d7039964d6067f07870f2df3d171d2cd7ed4c1654561381a30fe90068cf688",
     "python/graphmine/graphmine/_families.py": "c7c94272c13a215277a57787b10bf7b3f5a063fbdc827858da3449cdcb769622",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -422,7 +422,7 @@
     "python/graphmine/graphmine/catalog.py": "3103f848685da5790e5af2f0bf71ad8048865de00d94eb0f420b608df5417709",
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
-    "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
+    "python/graphmine/graphmine/dispatch.py": "87655d112518f25568ce8a25f859084dc61ee846afc701ea90048bda59869712",
     "python/graphmine/graphmine/evidence.py": "05b14f2bbf5e063bc1453942c1064028b0e6e4b8de012f324379628879cd3db4",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
@@ -7013,7 +7013,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -7146,12 +7147,13 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "lemon",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "LEMON",
@@ -7249,7 +7251,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "boost-johnson-s-all",
@@ -7336,7 +7339,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -7378,7 +7382,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "ecl-scc",
@@ -7484,7 +7489,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "numerical",
@@ -7624,7 +7630,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "turbo-bc",
@@ -8315,7 +8322,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "kpar",
@@ -8395,7 +8403,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "libcugraph-overlap-coefficient-link",
@@ -8582,7 +8591,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "stochastic",
@@ -8729,7 +8739,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -8836,6 +8847,40 @@
             "license": "BSL-1.0",
             "source": "https://github.com/boostorg/graph",
             "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627"
+          },
+          {
+            "id": "lemon-dinic-edmonds-karp",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C++",
+            "library": "LEMON",
+            "quality": "exact",
+            "license": "BSL-1.0",
+            "source": "https://lemon.cs.elte.hu",
+            "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+            "limits": {
+              "capacities": "nonnegative integers; total capacity+1<2^50",
+              "max_split_vertices": 200000,
+              "max_normalized_arcs": 1000000
+            }
+          },
+          {
+            "id": "lemon-push-relabel",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C++",
+            "library": "LEMON",
+            "quality": "exact",
+            "license": "BSL-1.0",
+            "source": "https://lemon.cs.elte.hu",
+            "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+            "limits": {
+              "capacities": "nonnegative integers; total capacity+1<2^50",
+              "max_split_vertices": 200000,
+              "max_normalized_arcs": 1000000
+            }
           }
         ],
         "quality": "exact",
@@ -9244,7 +9289,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "acctd",
@@ -9304,7 +9350,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "kcore-gpu",
@@ -9933,7 +9980,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "ce5e85d5727c5176ebcf1d8b89713bed6ce7928f450fdd1cd107631a262f2109",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
     "python_runtime_required": false,
     "file_readers": [
       {

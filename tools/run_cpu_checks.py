@@ -64,10 +64,10 @@ def main():
         native_catalog = json.loads(subprocess.check_output([build / "graphmine-native", "catalog"], env=env))
         if any(backend["id"] == "lemon" and backend["compiled"]
                for problem in native_catalog["problems"] for backend in problem["backends"]):
-            completion.append("test_native_lemon_extension")
+            completion.extend(path.stem for path in sorted((ROOT / "library/tests").glob("test_native_lemon*extension.py")))
         if any(backend["id"] == "boost-bellman-ford-negative" and backend["compiled"]
                for problem in native_catalog["problems"] for backend in problem["backends"]):
-            completion.append("test_native_boost_extension")
+            completion.extend(path.stem for path in sorted((ROOT / "library/tests").glob("test_native_boost*extension.py")))
         if any(backend["id"] == "lagraph" and backend["compiled"]
                for problem in native_catalog["problems"] for backend in problem["backends"]):
             completion.append("test_native_lagraph_extension")

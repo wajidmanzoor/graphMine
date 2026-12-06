@@ -9476,13 +9476,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -9775,13 +9775,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -10031,13 +10031,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -10252,13 +10252,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -10407,13 +10407,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -10620,13 +10620,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
@@ -10965,13 +10965,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "approximate",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -12143,13 +12143,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "approximate",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "parameter_dependent",
             "evidence_status": "requires_matching_validation_report"
@@ -12332,13 +12332,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
@@ -12764,13 +12764,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "stochastic",
             "evidence_status": "requires_matching_validation_report"
@@ -13014,13 +13014,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -13270,6 +13270,38 @@
             "evidence_status": "requires_matching_validation_report",
             "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
             "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "lemon-dinic-edmonds-karp",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "LEMON",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/third_party/lemon/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "lemon-push-relabel",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "LEMON",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "license_file": "library/third_party/lemon/upstream/LICENSE"
           }
         },
         {
@@ -14205,13 +14237,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -14336,13 +14368,13 @@
         {
           "id": "libcugraph",
           "device": "gpu",
+          "source_commit": null,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
           "quality": "exact",
           "license": "NOASSERTION",
           "source": "libcugraph",
-          "source_commit": null,
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
@@ -18486,7 +18518,7 @@
       ]
     }
   ],
-  "native_implementation_sha256": "ce5e85d5727c5176ebcf1d8b89713bed6ce7928f450fdd1cd107631a262f2109",
+  "native_implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -18558,7 +18590,7 @@
     "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
     "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "820e9ccb069036b05b40b23483be675fa1a54584c128e1c780c2baf82d4109a6",
+    "library/runtime/families/common.cpp": "83e3177f57b18fbab6781f541cb7d3a4ece8079d61c27b7a69cded6b6ef98282",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -18567,7 +18599,7 @@
     "library/runtime/families/embeddings.cpp": "8a1521409b6e971388b335ad21b1f8aaf7c29df665e32104148237c496f69a87",
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "05aedb94d1e1567fc531c7c0cf65d93281e601eba664c18df423965cab290a48",
-    "library/runtime/families/flow.cpp": "516fc3639f188cf153b1b35773a22a4e9fd63befb5a5caacd7ed065a9d04725f",
+    "library/runtime/families/flow.cpp": "d0420905387309763f3694cc474bdf58a64fa3297d80d014f51d218082f47f42",
     "library/runtime/families/frequent_patterns.cpp": "c1f417bfab5ee362cb536ef46a22db9372d581dcb8579fef733bd89563456bc0",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
@@ -18607,7 +18639,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "4c62b1283a04d2b79043001648f9b30e51044f390692aa85efcc82e0be972433",
+    "library/runtime/internal.hpp": "ad34d8a7493b02673ad25e5d310eefb7b42843b5fc0fd79be37e322c73ec23a4",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -18629,7 +18661,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "a288da990c6c2d840cf3b80018c5ca9ef42843b778a65f65faa3e9a9c3f32f77",
+    "library/runtime/registry.cpp": "4d4c47e194be094af88e582b144036ea63a5b4a853a261db13192d15b0b0bc65",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -18691,8 +18723,8 @@
     "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
     "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
     "library/runtime/thirdparty/lagraph_worker.cpp": "5b4b8abac514cc245c06d2752a9153c9844fafb83a93c1054ce5c360b6ebc30b",
-    "library/runtime/thirdparty/lemon.cpp": "e005bae0dc745def1c0a9cf5d3c5bbb7483ca149bd92889fe4079700a9ff7a46",
-    "library/runtime/thirdparty/lemon_stub.cpp": "8af4d707e18f3e150ea1f74eee90474b5da7a0666ee1d7109cb3d40dd1af70b2",
+    "library/runtime/thirdparty/lemon.cpp": "73658a5fd2f79897d74502ae6dad23d8194686ec9b211af767928f951b65ed5d",
+    "library/runtime/thirdparty/lemon_stub.cpp": "f3ccbd25fab2647480f33e1d60a3f5be336c68b18bdf45aadfb9eda0af7287d7",
     "library/runtime/thirdparty/metis.cpp": "3dddd3483dc3555b3a2ec6d874d0532e1bc62f80b8c4005128f7f40928ea5779",
     "library/runtime/thirdparty/metis_protocol.hpp": "9d4cba53a48b7581ffc77b0bafd0c87c657591e0ebd61e07a0dcd919a86ac026",
     "library/runtime/thirdparty/metis_stub.cpp": "3c7a1cb6e4c920cbebf17ba36397ab7bc1dade2031845e5cab933278beff8683",
@@ -19044,7 +19076,7 @@
     "library/third_party/infomap/PROVENANCE.json": "3fc513a892b4fd5b3c9fc204a8a99f1ecdbb984a32a8332a78fe1d86d30b418b",
     "library/third_party/kahypar/PROVENANCE.json": "4cfb2560b5c1052b4f97399a5e5943be9af749065c918336330b8f701d917e85",
     "library/third_party/lagraph/PROVENANCE.json": "7a7c6c3d3800e33c17a0da286d70f5685702d52f7f1ac891347422390788749b",
-    "library/third_party/lemon/PROVENANCE.json": "4df6e2e86cd76805c8fe301b419b9c8f2356e0ba13576d33416f0c6a84b25895",
+    "library/third_party/lemon/PROVENANCE.json": "ed982be82dac835fd7a59d5fda2345cad6b71b33e31c8329aa3b3b7ece2cacdc",
     "library/third_party/lemon/SOURCE_LOCK.json": "d537aefab623a89276dd61ca75a29ab97719f90140c1559ae2b4532bc61f319e",
     "library/third_party/lemon/upstream/.hg_archival.txt": "867bff3419b804b409ba9b9bd17b11c78cd7a1c3e1401a066d2fa34934b67eb9",
     "library/third_party/lemon/upstream/.hgtags": "3eeaa591b9b0d1680b3f06d5fe405f21d442abb072942a17ff89f9f3c449aabe",

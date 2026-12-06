@@ -147,17 +147,18 @@ json::object max_flow(const Graph& graph, const json::object& args, const std::s
   Exact value = 0;
   if (backend == "cpp")
     value = network.solve(2 * std::size_t(source), 2 * std::size_t(sink) + 1, work);
-  else if (backend == "boost-dinic-edmonds-karp" || backend == "boost-push-relabel") {
+  else if (backend == "boost-dinic-edmonds-karp" || backend == "boost-push-relabel" ||
+           backend == "lemon-dinic-edmonds-karp" || backend == "lemon-push-relabel") {
     const auto integer_capacity = [](const Exact& c) {
       if (denominator(c) != 1 || c < 0 || c >= Exact(std::int64_t(1) << 50))
-        throw Failure("unsupported_input", "Boost flow requires nonnegative integral capacities and total capacity below 2^50");
+        throw Failure("unsupported_input", "Boost/LEMON flow requires nonnegative integral capacities and total capacity below 2^50");
       return c.convert_to<std::int64_t>();
     };
     integer_capacity(capacity_sum + 1);
     std::vector<IntegerFlowArc> input;
     for (VertexIndex v=0;v<n;++v) input.push_back({VertexIndex(2*v),VertexIndex(2*v+1),integer_capacity(vertex_capacities[v].value_or(capacity_sum+1))});
     for (const auto& [ends,arc] : arcs) input.push_back({VertexIndex(2*ends.first+1),VertexIndex(2*ends.second),integer_capacity(arc.capacity)});
-    const auto solved=boost_flow(2*n,input,VertexIndex(2*source),VertexIndex(2*sink+1),backend,work);
+    const auto solved=(backend.rfind("lemon-",0)==0 ? lemon_flow : boost_flow)(2*n,input,VertexIndex(2*source),VertexIndex(2*sink+1),backend,work);
     for (VertexIndex v=0;v<n;++v) network.set_flow(2*std::size_t(v),internal[v],Exact(solved.at(v)));
     std::size_t i=n;
     for (const auto& [ends,arc] : arcs) network.set_flow(2*std::size_t(ends.first)+1,arc.position,Exact(solved.at(i++)));
@@ -286,8 +287,8 @@ json::object max_flow(const Graph& graph, const json::object& args, const std::s
       {"complete", true},
       {"quality", "exact"},
       {"diagnostics",
-       {{"solver", backend == "boost-push-relabel" ? "boost::push_relabel_max_flow" : backend == "boost-dinic-edmonds-karp" ? "boost::edmonds_karp_max_flow" : "existing_native_flow"},
-        {"arithmetic", "exact rational capacities; Boost profiles require bounded integers"},
+       {{"solver", backend == "lemon-push-relabel" ? "lemon::Preflow::run" : backend == "lemon-dinic-edmonds-karp" ? "lemon::EdmondsKarp::run" : backend == "boost-push-relabel" ? "boost::push_relabel_max_flow" : backend == "boost-dinic-edmonds-karp" ? "boost::edmonds_karp_max_flow" : "existing_native_flow"},
+        {"arithmetic", "exact rational capacities; Boost/LEMON profiles require bounded integers"},
         {"cut_convention",
          "edge capacities plus explicitly limited split vertices; terminal limits are respected"},
         {"undirected_flow_convention", "two directed assignments per non-loop input edge"}}}};

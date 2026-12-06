@@ -723,3 +723,7 @@ CSV294/378 add original Jonker–Volgenant assignment, Lanczos and LOBPCG with v
 ## CuPy focused acceptance
 
 CSV377/379 add original GPUdense/Lanczos/LOBPCG profiles with independentCPU verification, source/binary locks and explicitGPU dispatch. Shared checkpoint remains pending. [Measured report](cupy_checks.json).
+
+## LEMON flow focused acceptance
+
+CSV95/98 add originalEdmondsKarp/Preflow with boundedinteger capacities and existing exact flow/cut certification.107focused,14installedconsumer,53CTest andOFFchecks passed. Shared checkpoint remainspending. [Measured report](lemon_flow_checks.json).

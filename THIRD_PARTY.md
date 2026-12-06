@@ -453,3 +453,20 @@ failed residual or orthogonality tolerance returns an error. Typed vertex order
 is restored. Explicit CPU device requests reject these backends, and missing
 CuPy/GPU reports unavailable. Existing native/CPU defaults are unchanged.
 See `docs-internal/extension/cupy_checks.json` for tests, hashes and timings.
+
+## LEMON max-flow extension
+
+CSV95/98 reuse the unchanged LEMON1.3.1 snapshot at
+`bdabbf66b2ad131199059736178664f44c69adaf` and its BSL1 license.
+`lemon-dinic-edmonds-karp` invokes original `lemon::EdmondsKarp::run`;
+`lemon-push-relabel` invokes original `lemon::Preflow::run`, including its
+second phase yielding feasible flow. The first ID retains the candidate ID,
+while attribution specifies Edmonds–Karp (no Dinic/Boykov–Kolmogorov claim).
+
+`GRAPHMINE_WITH_LEMON` controls both profiles and defaultsON;OFF compiles explicit
+unavailable stubs. Native node splitting includes optional source/sink capacities.
+Nonnegative integer capacities and total edge capacity+1<2^50 are required, with
+at most200000 split nodes/1000000 normalized arcs. Existing exact flow capacity,
+conservation and min-cut equality checks certify each result; original edge and
+typed vertex IDs are restored. Upstream source files and lock are unchanged.
+[Measured validation and reuse](docs-internal/extension/lemon_flow_checks.json).

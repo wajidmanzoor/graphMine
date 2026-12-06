@@ -81,6 +81,16 @@ The nativeCPU parity build was reused without recompilation because this batch
 changes no native source. [Checks, reused work and timings](cupy_checks.json).
 Full shared regression and model-selection gates remain pending.
 
+## LEMON flow focused acceptance
+
+CSV95/98 passed107 focusednative checks (66newflow,41existingBellman–Ford),
+14 installedC/C++calls and53 CUDA-offCTestcases. OriginalEdmondsKarp/Preflow
+reuse native exact capacity/conservation/cut certification and preserve original
+edge/typedvertexIDs. Exhaustive splitcuts independently check optimality and
+source/sinkcapacity limits. OptionalOFF stubs reportunavailable. Existing source,
+license and normalization/certification layers were reused. [Timings and scope](lemon_flow_checks.json).
+Shared regression, current-source audits and model-selection gates remainpending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately
