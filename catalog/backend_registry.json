@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 34,
-  "validated_backend_count": 57,
+  "problem_count": 36,
+  "validated_backend_count": 64,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -236,6 +236,36 @@
           "capabilities": [
             "exact_global_count",
             "single_gpu"
+          ]
+        },
+        {
+          "id": "libcugraph-vertex-triangle-counting",
+          "display_name": "cuGraph triangle count",
+          "topic": "triangle_counting_listing",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_triangle_count",
+            "max_vertices": 65536,
+            "count": "sum upstream per-vertex counts / 3",
+            "enumeration": "native CPU materialization independently checked against GPU count",
+            "vertex_counts": "result.vertex_triangle_counts contains typed vertex IDs and exact counts"
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
           ]
         }
       ]
@@ -479,6 +509,104 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_lagraph_checks.json"
+          ]
+        },
+        {
+          "id": "libcugraph-ensemble-clustering-ecg",
+          "display_name": "cuGraph ecg",
+          "topic": "community_detection",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "approximate",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_ecg",
+            "method": "ecg explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "ensemble_size": 16,
+            "min_weight": 0.05,
+            "quality_score": "diagnostic modularity of original weights",
+            "resolution": "0 < resolution <= 1"
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
+          ]
+        },
+        {
+          "id": "libcugraph-leiden-community-detection",
+          "display_name": "cuGraph leiden",
+          "topic": "community_detection",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "approximate",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_leiden",
+            "method": "leiden explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "theta": 1.0
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
+          ]
+        },
+        {
+          "id": "libcugraph-louvain-modularity-optimization",
+          "display_name": "cuGraph louvain",
+          "topic": "community_detection",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "approximate",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_louvain",
+            "method": "louvain explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "seed": "only zero; upstream exposes no seed argument"
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
           ]
         }
       ]
@@ -1119,7 +1247,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1281,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1259,6 +1387,111 @@
           "validation_reports": [
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "degree-centrality",
+      "research_problem": "centrality_influential_node_mining",
+      "usage": "graphmine run degree-centrality --backend libcugraph",
+      "backends": [
+        {
+          "id": "libcugraph",
+          "display_name": "cuGraph degrees",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_degrees",
+            "arithmetic": "int32 upstream counts; exact rational normalization",
+            "direction_modes": [
+              "outgoing",
+              "incoming",
+              "both",
+              "undirected_projection"
+            ]
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-prediction",
+      "research_problem": "link_prediction",
+      "usage": "graphmine run link-prediction --backend libcugraph-cosine-neighborhood-link",
+      "backends": [
+        {
+          "id": "libcugraph-overlap-coefficient-link",
+          "display_name": "cuGraph overlap coefficients",
+          "topic": "link_prediction",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_overlap_coefficients",
+            "scoring_measure": "overlap required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64"
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
+          ]
+        },
+        {
+          "id": "libcugraph-sorensen-dice-link",
+          "display_name": "cuGraph sorensen coefficients",
+          "topic": "link_prediction",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuGraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "quality": "exact",
+          "capabilities": [
+            "single_gpu",
+            "typed_external_ids",
+            "native_c_api"
+          ],
+          "limits": {
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_sorensen_coefficients",
+            "scoring_measure": "sorensen required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64"
+          },
+          "validation_reports": [
+            "docs-internal/extension/cugraph_remaining_checks.json"
           ]
         }
       ]

@@ -1,4 +1,13 @@
-# Extension status — High-priority library integration
+# Extension status — library integration
+
+The remaining public cuGraph batch adds seven profiles (CSV 146, 157, 158,
+202, 254, 255, 276) with focused acceptance complete and the shared full
+Python/agent checkpoint pending. No additional candidate is marked done.
+CSV 9 lacks a usable entrypoint at the verified source pin; CSV 253 fails
+canonical cosine semantics. Both are explicitly deferred. See
+[candidate review](cugraph_remaining_review.json) and
+[measured evidence](cugraph_remaining_checks.json).
+
 
 Boost PR #14 passed all final CI jobs and merged into `expandLib` as
 `c2904f7b`. LAGraph passed all three final CI jobs and merged as `1b0fbf9b` through [PR #15](https://github.com/wajidmanzoor/graphMine/pull/15),
@@ -104,7 +113,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 ## Counts
 
-There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
+There are 396 rows marked integrate, 29 source-present records, 17 deferrals and 2 duplicate records rejected.
 **14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
@@ -564,3 +573,22 @@ runtime, algorithm or source-bound validation input. All three jobs in final
 [CI run 47529561409](https://github.com/wajidmanzoor/graphMine/actions/runs/47529561409)
 passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
+
+
+## Remaining cuGraph acceptance
+
+At this branch's base, 14 candidates are done and 12 candidates have focused
+validation pending the shared regression checkpoint. The complete inventory
+has 396 integrate, 29 source-present, 17 defer and 2 reject actions across all
+444 input records. Action counts do not imply runnable coverage.
+
+The seven new profiles use the same unmodified Apache-2.0 public source and
+verified cuGraph 26.10 package already used by the first cuGraph batch.
+Community methods are explicit heuristic modes. Degree, overlap, Sørensen,
+and triangle outputs preserve exact normalized-graph contracts and restored
+mixed-type IDs. Per-vertex triangle counts have a complete typed scores port;
+GPU enumeration retains the existing native CPU materialization/count check.
+
+The scoped validation report records source/binary hashes, actual calls,
+wall times, CUDA-off unavailability, and all development corrections. Full
+Python/agent regression and Phase 6 benchmarks/model training remain pending.

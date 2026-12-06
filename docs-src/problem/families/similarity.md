@@ -86,9 +86,9 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
+| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkx` (python; optional) | `libcugraph`, `libcugraph-overlap-coefficient-link`, `libcugraph-sorensen-dice-link`, `cugraph` (python; optional) | Numerical |
 
-**`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.
+**`link-prediction`** — Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.
 
 ### Run it
 
@@ -111,6 +111,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Jaccard link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Overlap-coefficient link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Sorensen-Dice link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_overlap_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_sorensen_coefficients. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Graph Edit Distance and Maximum Common Subgraph {#graph_edit_distance_mcs}
 

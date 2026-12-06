@@ -398,8 +398,12 @@ std::vector<double> cugraph_pagerank(const WeightedGraph& input,
 }
 
 std::vector<double> cugraph_jaccard(const WeightedGraph& input,
-                                    const std::vector<std::pair<VertexIndex, VertexIndex>>& pairs,
-                                    int device, Work& work) {
+    const std::vector<std::pair<VertexIndex, VertexIndex>>& pairs, int device, Work& work) {
+  return cugraph_similarity(input, pairs, "jaccard", device, work);
+}
+std::vector<double> cugraph_similarity(const WeightedGraph& input,
+    const std::vector<std::pair<VertexIndex, VertexIndex>>& pairs, const std::string& measure,
+    int device, Work& work) {
   if (pairs.empty()) return {};
   if (edgeless(input)) return std::vector<double>(pairs.size(), 0);
   Instance instance(input, device, work);
@@ -419,8 +423,10 @@ std::vector<double> cugraph_jaccard(const WeightedGraph& input,
                                                                     cugraph_vertex_pairs_free);
   error.check(status);
   cugraph_similarity_result_t* raw = nullptr;
-  status = ::cugraph_jaccard_coefficients(instance.handle.get(), instance.graph.get(),
-                                          selected.get(), FALSE, TRUE, &raw, &error.value);
+  const auto function = measure == "overlap" ? ::cugraph_overlap_coefficients
+      : measure == "sorensen" ? ::cugraph_sorensen_coefficients : ::cugraph_jaccard_coefficients;
+  status = function(instance.handle.get(), instance.graph.get(),
+                    selected.get(), FALSE, TRUE, &raw, &error.value);
   Owned<cugraph_similarity_result_t, cugraph_similarity_result_free> result(
       raw, cugraph_similarity_result_free);
   error.check(status);
@@ -439,7 +445,10 @@ std::vector<double> cugraph_jaccard(const WeightedGraph& input,
     require(found != positions.end() && !seen[found->second],
             "libcugraph returned an invalid pair mapping");
     seen[found->second] = true;
-    output[found->second] = scores[i];
+    // All three public profiles define an empty-neighborhood similarity as zero.
+    // This boundary normalization also handles upstream 0/0 for isolated endpoints.
+    output[found->second] = input.rows[first[i]].empty() || input.rows[second[i]].empty()
+        ? 0.0 : scores[i];
   }
   return output;
 }
@@ -626,5 +635,91 @@ std::vector<std::uint32_t> cugraph_truss_numbers(
     previous = std::move(current);
   }
   return values;
+}
+
+std::vector<std::uint64_t> cugraph_degrees(const WeightedGraph& input, bool both,
+                                         int device, Work& work) {
+  const auto n = input.rows.size();
+  if (edgeless(input)) return std::vector<std::uint64_t>(n, 0);
+  Instance instance(input, device, work);
+  Error error;
+  cugraph_degrees_result_t* raw = nullptr;
+  const auto status = ::cugraph_degrees(instance.handle.get(), instance.graph.get(), nullptr,
+                                      TRUE, &raw, &error.value);
+  Owned<cugraph_degrees_result_t, cugraph_degrees_result_free> result(raw, cugraph_degrees_result_free);
+  error.check(status);
+  const auto ids = copy<std::int32_t>(instance.handle.get(), cugraph_degrees_result_get_vertices(result.get()));
+  const auto out = mapped(ids, copy<std::int32_t>(instance.handle.get(),
+      cugraph_degrees_result_get_out_degrees(result.get())), n);
+  const auto in = both && input.directed ? mapped(ids, copy<std::int32_t>(instance.handle.get(),
+      cugraph_degrees_result_get_in_degrees(result.get())), n) : std::vector<std::int32_t>(n, 0);
+  std::vector<std::uint64_t> output(n);
+  for (std::size_t i = 0; i < n; ++i) {
+    work.tick();
+    if (out[i] < 0 || in[i] < 0) throw Failure("correctness_mismatch", "Negative upstream degree");
+    output[i] = static_cast<std::uint64_t>(out[i]) + static_cast<std::uint64_t>(in[i]);
+  }
+  return output;
+}
+
+std::vector<std::uint64_t> cugraph_vertex_triangles(const WeightedGraph& input,
+                                                  int device, Work& work) {
+  const auto n = input.rows.size();
+  // The linked int32 graph returns int32 per-vertex counts. Bound the largest
+  // possible neighborhood clique count before executing unchanged upstream code.
+  if (n > 65536) throw Failure("unsupported_input", "cuGraph triangle counts require n<=65536 to bound int32 counts");
+  if (edgeless(input)) return std::vector<std::uint64_t>(n, 0);
+  Instance instance(input, device, work);
+  Error error;
+  cugraph_triangle_count_result_t* raw = nullptr;
+  const auto status = ::cugraph_triangle_count(instance.handle.get(), instance.graph.get(), nullptr,
+                                              TRUE, &raw, &error.value);
+  Owned<cugraph_triangle_count_result_t, cugraph_triangle_count_result_free> result(raw, cugraph_triangle_count_result_free);
+  error.check(status);
+  const auto counts = mapped(copy<std::int32_t>(instance.handle.get(), cugraph_triangle_count_result_get_vertices(result.get())),
+      copy<std::int32_t>(instance.handle.get(), cugraph_triangle_count_result_get_counts(result.get())), n);
+  std::vector<std::uint64_t> output;
+  output.reserve(n);
+  for (const auto count : counts) {
+    work.tick();
+    if (count < 0) throw Failure("correctness_mismatch", "Negative upstream triangle count");
+    output.push_back(static_cast<std::uint64_t>(count));
+  }
+  return output;
+}
+
+std::vector<std::size_t> cugraph_communities(const WeightedGraph& input, const std::string& method,
+    double resolution, std::uint64_t seed, int device, Work& work) {
+  std::vector<std::size_t> assignment(input.rows.size());
+  std::iota(assignment.begin(), assignment.end(), 0);
+  const bool positive = std::any_of(input.rows.begin(), input.rows.end(), [](const auto& row) {
+    return std::any_of(row.begin(), row.end(), [](const auto& arc) { return arc.weight > 0; });
+  });
+  if (!positive) return assignment;
+  Instance instance(input, device, work);
+  Error error;
+  cugraph_rng_state_t* raw_rng = nullptr;
+  auto status = cugraph_rng_state_create(instance.handle.get(), seed, &raw_rng, &error.value);
+  Owned<cugraph_rng_state_t, cugraph_rng_state_free> rng(raw_rng, cugraph_rng_state_free);
+  error.check(status);
+  cugraph_hierarchical_clustering_result_t* raw = nullptr;
+  if (method == "louvain")
+    status = ::cugraph_louvain(instance.handle.get(), instance.graph.get(), 100, 1e-7, resolution, TRUE, &raw, &error.value);
+  else if (method == "leiden")
+    status = ::cugraph_leiden(instance.handle.get(), rng.get(), instance.graph.get(), 100, resolution, 1.0, TRUE, &raw, &error.value);
+  else if (method == "ecg")
+    status = ::cugraph_ecg(instance.handle.get(), rng.get(), instance.graph.get(), 0.05, 16, 100, 1e-7, resolution, TRUE, &raw, &error.value);
+  else throw Failure("unsupported_input", "Unknown cuGraph community method");
+  Owned<cugraph_hierarchical_clustering_result_t, cugraph_hierarchical_clustering_result_free> result(raw, cugraph_hierarchical_clustering_result_free);
+  error.check(status);
+  const auto labels = mapped(copy<std::int32_t>(instance.handle.get(), cugraph_hierarchical_clustering_result_get_vertices(result.get())),
+      copy<std::int32_t>(instance.handle.get(), cugraph_hierarchical_clustering_result_get_clusters(result.get())), input.rows.size());
+  for (std::size_t i = 0; i < labels.size(); ++i) {
+    work.tick();
+    if (labels[i] < 0 || static_cast<std::size_t>(labels[i]) >= labels.size())
+      throw Failure("correctness_mismatch", "Invalid cuGraph community label");
+    assignment[i] = static_cast<std::size_t>(labels[i]);
+  }
+  return assignment;
 }
 }  // namespace graphmine::runtime

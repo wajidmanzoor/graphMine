@@ -136,6 +136,12 @@ The upstream license is retained beside the font as `Inter-LICENSE.txt`.
 
 CSV rows 184, 208, 216 and 224 use the unchanged public cuGraph submodule at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` (26.10.0), under [Apache-2.0](library/third_party/cugraph/upstream/LICENSE). [Provenance](library/third_party/cugraph/PROVENANCE.json) records the source archive and license hashes. GraphMine links the upstream native distribution and compiles only its own adapters; no upstream patch is applied.
 
+Rows 146, 157, 158, 202, 254, 255 and 276 reuse that same pinned source and
+native distribution for ECG, Leiden, Louvain, degrees, overlap, Sørensen and
+per-vertex triangle counts. Community methods are explicit heuristic modes;
+the remaining profiles preserve the existing exact graph contracts. Pinned
+cosine semantics differ from GraphMine's definition, so row 253 is deferred.
+
 ## NetworKit extension adapters
 
 CSV rows 142, 196, 210, 214, 226, 433 and 438 use the unchanged public

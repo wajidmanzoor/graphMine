@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 398 integrate, 29 source-present, 15 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): S3 inclusion approved; 396 integrate, 29 source-present, 17 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
@@ -661,3 +661,20 @@ installed-consumer, worker containment, oracle, catalog and CUDA-off checks.
 It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
+
+
+## Remaining public cuGraph C APIs
+
+CSV 146, 157, 158, 202, 254, 255 and 276 add unchanged pinned ECG, Leiden,
+Louvain, degree, overlap, Sørensen and per-vertex triangle calls. They reuse the
+existing cuGraph 26.10 native package at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`.
+Focused native fixtures, exact-twin parity, both CTest configurations, CUDA-off
+checks and installed C/C++ consumer calls passed. These seven rows remain
+`fixtures passed; awaiting shared regression checkpoint`, not done.
+
+Source review found 16 remaining C APIs and six C++-only APIs. No elementary
+cycle entrypoint was found at the verified pin (CSV 9). Pinned unweighted
+cosine returns shared-neighbor presence rather than GraphMine's cosine
+normalization (CSV 253); the real triangle counterexample is preserved.
+Both are deferred. Other screened APIs remain planned and unvalidated.
+See `cugraph_remaining_review.json` and `cugraph_remaining_checks.json`.
