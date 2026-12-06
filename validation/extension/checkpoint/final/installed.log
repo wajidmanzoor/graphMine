@@ -1,0 +1,30 @@
+Installed worker: networkit
+{"passed_calls": 28, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/networkit/summary.json"}
+Installed worker: lagraph
+{"passed_calls": 4, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/lagraph/summary.json"}
+Installed worker: metis
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/metis/summary.json"}
+Installed worker: mt-kahypar
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/mt-kahypar/summary.json"}
+Installed worker: kahypar
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/kahypar/summary.json"}
+Installed worker: kamis
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/kamis/summary.json"}
+Installed worker: infomap
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/infomap/summary.json"}
+Installed worker: gbolt
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/gbolt/summary.json"}
+Installed worker: nauty
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/nauty/summary.json"}
+Installed worker: faiss
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/faiss/summary.json"}
+Installed worker: cugraph-gthinker
+{"passed_calls": 4, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cugraph-gthinker/summary.json"}
+Installed worker: cuvs
+{"passed_calls": 2, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cuvs/summary.json"}
+Installed public cuGraph
+{"passed_calls": 22, "runs": [{"language": "c", "passed_calls": 11, "executable_sha256": "930df8391cce8ea553d48e89522ffe30b82626a059ce171400b1b88bb1aad1a0", "execve_sha256": "8544cc7836cc449bb480a47e2c974fb8c0a32b071c9c27f09b17a825d52e4886", "results_sha256": "fd90f40278004212576b9211c16ec4d1b218c33aeaa88922ac75a36651dcaabd"}, {"language": "cpp", "passed_calls": 11, "executable_sha256": "5df6193e4850c8b015508554b57793adc6b3726a59b7ba3ad5fb098493d59563", "execve_sha256": "33b1d48276d42e8da819d7dfa9abf400473eb9d5c0cb4e54c96c02cfead83f23", "results_sha256": "8de2556af4afcfd2c9ebb416cba13c8e2e1425420326d2d5c02e81a573c4ea6f"}], "installed_library": "/tmp/graphmine-ext6-native-install/lib/libgraphmine_runtime.so.2.0.0", "installed_library_sha256": "08477be4886efa639e1ccf7ebbc025a60ec1687680b24bd034b415d1fddf64e5", "validator_sha256": "ca49fa5287897192c6622b5b20bd6d4d25090a16bf70567681c4553f1884879c", "no_python_in_linkage_or_execve": true, "binaries_unchanged": true, "linkage_sha256": "83a1c2956914a011d763c1b2d91b92d1b69916810cd874a7bf002eb1d194547f"}
+Installed in-process CPU solver: lemon
+{"passed_calls": 14, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/lemon/summary.json"}
+Installed in-process CPU solver: boost_graph
+{"passed_calls": 10, "report": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/boost_graph/summary.json"}

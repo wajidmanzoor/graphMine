@@ -1,0 +1,34 @@
+{
+  "scope": "Installed C and C++17 targets: boost_graph nonnegative, signed and cutoff shortest paths plus incoming/outgoing weighted closeness",
+  "passed_calls": 10,
+  "binaries_and_license": {
+    "/tmp/graphmine-ext6-native-off-install/lib/libgraphmine_runtime.so.2.0.0": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b",
+    "/tmp/graphmine-ext6-native-off-install/share/graphmine/licenses/boost_graph/LICENSE": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+  },
+  "solver_in_process_no_child_execve": true,
+  "binaries_unchanged": true,
+  "consumer_source_sha256": {
+    "CMakeLists.txt": "10265b6012befe45104b84221d9c5656f993b933377925a7981b00ed7c070cd0",
+    "main.c": "164b5d0140a3a7489a5b80c2720232a79b4cdd9e2ac0dd4c0cdb78323ef1a22a",
+    "main.cpp": "4e5061bf91d91852dc24b88dd2c1bad2e470035ce6ac017ddcc3c8879fd3ce68"
+  },
+  "validator_sha256": "19003635a50532f151d6705654f157fe60a60693d1ebbd6d7fb6108a89cb07f9",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 5,
+      "executable_sha256": "b012296431916e03f3481a7e5cce7938fac235a65eb341a4afb5ea15d938c545",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/boost_graph/c-execve.log",
+      "execve_sha256": "a52b4bb2557b12ebdb0b016015f2679023117837bad59b380bbd40da510e12ac",
+      "results_sha256": "95f8499c7371f4efdc3f04775efb29bc7ca117e43a317126ee9005757c99d7e9"
+    },
+    {
+      "language": "cpp",
+      "requests": 5,
+      "executable_sha256": "a84f2c8b52cfa529fa07cadb96989acf59dc11793d78f77d771a1f2638d38388",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/boost_graph/cpp-execve.log",
+      "execve_sha256": "c55b67c7e640890dfee19c4299cd10f444a243e340be569968921b6b534a577a",
+      "results_sha256": "c46853d56dee65266a3cd9a9c9d4bd29c827729cde9ff99bbf6346d4e5b0a554"
+    }
+  ]
+}

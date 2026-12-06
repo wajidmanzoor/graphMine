@@ -1,0 +1,6 @@
+[ 25%] Building C object CMakeFiles/consumer_c.dir/main.c.o
+[ 50%] Building CXX object CMakeFiles/consumer_cpp.dir/main.cpp.o
+[ 75%] Linking C executable consumer_c
+[ 75%] Built target consumer_c
+[100%] Linking CXX executable consumer_cpp
+[100%] Built target consumer_cpp

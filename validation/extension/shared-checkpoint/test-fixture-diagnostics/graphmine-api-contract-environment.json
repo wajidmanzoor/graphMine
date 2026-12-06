@@ -1,0 +1,29 @@
+{
+  "scope": "Environment-only repair for final agent generated-contract check",
+  "reason": "Missing openapi-typescript and TypeScript in checkout node_modules",
+  "command": [
+    "npm",
+    "ci",
+    "--offline",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "packages_added": 48,
+  "lockfile": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/frontend/package-lock.json",
+  "lockfile_sha256": "3535f70f5cf82e6d7ebaa4675bf03374c7d778dd41fbba35f7b69d21ac8a965d",
+  "node_version": "v24.18.0",
+  "npm_version": "11.16.0",
+  "versions": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  },
+  "source_files_changed": false,
+  "successful_rerun": {
+    "nodeid": "agent/tests/test_api_contracts.py::test_generated_contracts_and_type_checks_are_current",
+    "junit": "/tmp/graphmine-api-contract-environment.xml",
+    "log": "/tmp/graphmine-api-contract-environment.log",
+    "passed": 1,
+    "seconds": 2.59
+  }
+}

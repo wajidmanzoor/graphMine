@@ -19,6 +19,7 @@ from .database import RecordNotFound
 # Every public problem has an intentional presentation contract. Adding an
 # algorithm requires adding a contract (the catalog coverage test enforces it).
 _PROFILES = [
+    ("table", "Graph-wavelet coefficients", ["table"], "graph-wavelets", ["coefficients", "filters"]),
     (
         "path",
         "Path witness",
@@ -204,7 +205,7 @@ _PROFILES = [
     ("graph", "Canonical graph or correspondence", ["graph", "mapping_table", "table"],
      "graph-isomorphism-canonical-labeling", ["mapping", "canonical_graph", "canonical_mapping", "isomorphic"]),
     ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
-    ("scores", "Recorded centrality scores", ["score_table", "table"],
+    ("scores", "Recorded centrality scores", ["scores", "ranked_bars", "table"],
      "edge-betweenness-centrality citation-disruption-index current-flow-centrality other-centralities structural-holes subgraph-centrality bipartite-measures reciprocity", ["scores", "value", "pairs"]),
     ("scalar", "Recorded graph measure", ["metric", "table"],
      "average-path-length-efficiency small-world-coefficients degree-assortativity-distribution", ["value", "rows"]),
@@ -239,6 +240,7 @@ _PROFILES = [
     ("graph", "Planarity certificate", ["table", "graph"], "planarity", ["planar", "embedding", "counterexample"]),
     ("graph", "Causal query evidence", ["table", "graph"], "causal-dag-queries", ["separated", "triples", "graph"]),
     ("positions", "Spectral coordinates", ["coordinates", "table"], "spectral-embedding", ["positions"]),
+    ("ordered", "Graph vertex reordering", ["ordered_list", "mapping_table", "table"], "graph-reordering", ["ordering", "mapping", "bandwidth"]),
 ]
 PROFILES = {
     problem: {

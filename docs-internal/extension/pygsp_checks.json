@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "candidate_ids": [
+      376
+    ],
+    "profiles": {
+      "graph-wavelets": [
+        "pygsp"
+      ]
+    },
+    "new_problems": [
+      "graph-wavelets"
+    ]
+  },
+  "status": "7 focused public API checks, one installed-package smoke and optional-extra absence check passed; aggregate regression checkpoint pending",
+  "source": {
+    "source_url": "https://github.com/epfl-lts2/pygsp",
+    "commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+    "version": "0.6.1",
+    "license": "BSD-3-Clause",
+    "archive_sha256": "f6cfc067cf3d33b20c71a9d3c17defd85c127acea3987c9ff64094082bf7006a",
+    "tested_dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    }
+  },
+  "source_file_count": 67,
+  "unchanged_original_entrypoints": [
+    "pygsp.graphs.Graph.compute_fourier_basis",
+    "pygsp.filters.MexicanHat.filter(method=exact)"
+  ],
+  "checks": {
+    "public_API": {
+      "passed": 7,
+      "skipped": 0,
+      "report": "validation/extension/pygsp/focused.xml"
+    },
+    "independent_oracle": "NumPy eigh plus explicit Mexican-hat/low-pass response, two Laplacians and explicit/default scales",
+    "properties": [
+      "typed IDs and isolates retained",
+      "parallel strengths summed",
+      "signal linearity and vertex permutation with repeated eigenvalues",
+      "rejected unsupported method/domain and enforced candidate budget",
+      "automatic admission64vertices/2048edges/32scales measured",
+      "pinned-source mismatch rejected"
+    ],
+    "scope": "Small focused acceptance only; no broad package/wheel matrix",
+    "installed_package": {
+      "status": "passed",
+      "installed_public_API_smokes": 1,
+      "absent_extra_check": 1,
+      "package_wiring_files_byte_checked": [
+        "algorithms/pygsp_wavelets.py",
+        "upstream/pygsp/PROVENANCE.json",
+        "upstream/pygsp/LICENSE.txt",
+        "_catalog.json",
+        "registry.py"
+      ],
+      "wheel_sha256": "296f2a4fb809c8b3587b30145447550b87ba3b5e7526dc6c361b0a707302fe6d",
+      "import_proof": {
+        "package": "/tmp/graphmine-ext7-pygsp-installed/graphmine/__init__.py",
+        "backend": "pygsp",
+        "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+        "basis_residual": 1.111251066891386e-15,
+        "quality": "numerical"
+      },
+      "scope": "One installed-package public API smoke plus absence check; no full wheel matrix"
+    }
+  },
+  "runtime": "/tmp/graphmine-ext7-pygsp-runtime/libgraphmine_runtime.so",
+  "environment": "/tmp/graphmine-pygsp-checkpoint-venv/bin/python",
+  "unsupported": [
+    "Chebyshev approximation",
+    "zero Laplacian",
+    "directed inputs",
+    "self loops",
+    "negative strengths"
+  ]
+}

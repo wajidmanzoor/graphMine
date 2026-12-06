@@ -45,7 +45,7 @@ Distances follow the selected direction and count hops. Centers attain R and per
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
+| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit`, `networkx` (python; optional) | — | Exact |
 
 **`eccentricity-diameter-radius`** — Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.
 
@@ -89,7 +89,7 @@ t(v) counts triangles incident to v in the simple undirected projection. A verte
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build), `networkx-local-clustering-coefficient` (python; optional), `networkx-square-clustering-generalized` (python; optional) | — | Exact |
+| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit`, `lagraph`, `networkx-local-clustering-coefficient` (python; optional), `networkx-square-clustering-generalized` (python; optional) | — | Exact |
 
 **`local-clustering-coefficient`** — Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
 
@@ -178,7 +178,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`degree-assortativity-distribution`](../explorer.md#problem/degree_assortativity_distribution) | `networkx-degree-distribution-assortativity` (python; optional), `networkx-s-metric` (python; optional) | — | Exact |
+| [`degree-assortativity-distribution`](../explorer.md#problem/degree_assortativity_distribution) | `networkit`, `networkx-degree-distribution-assortativity` (python; optional), `networkx-s-metric` (python; optional) | — | Exact |
 
 **`degree-assortativity-distribution`** — Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.
 

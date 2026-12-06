@@ -1,0 +1,45 @@
+{
+  "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e",
+  "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+  "test_counts": {
+    "tests": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so.2.0.0",
+  "runtime_sha256": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b",
+  "runtime_unchanged": true,
+  "installed_package_unchanged": true,
+  "loaded_modules_file": "/tmp/graphmine-extension-installed-final-2611658e/cpu-loaded-modules.json",
+  "junit": "/tmp/graphmine-extension-installed-final-2611658e/cpu.xml",
+  "execution": {
+    "command": [
+      "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "--rootdir",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests",
+      "--confcutdir",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests",
+      "-p",
+      "cpu_installed_plugin",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "-q",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_networkx_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_pyg_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_dgl_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_scipy_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_sklearn_extension.py",
+      "--junitxml",
+      "/tmp/graphmine-extension-installed-final-2611658e/cpu.xml"
+    ],
+    "seconds": 14.189938597031869,
+    "exit_code": 0,
+    "log": "/tmp/graphmine-extension-installed-final-2611658e/cpu-pytest.log"
+  }
+}

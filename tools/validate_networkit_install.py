@@ -79,6 +79,12 @@ int main(void) {
              ("eigenvector-centrality", {"max_iterations": None}),
              ("katz-centrality", {"max_iterations": None, "baseline_mode": "neighbor_offset"}),
              ("community-detection", {"method": "label_propagation", "seed": 42})]
+    if dependency == "networkit":
+        cases += [("k-core", {}), ("betweenness-centrality", {}),
+                  ("edge-betweenness-centrality", {}), ("group-centrality", {"vertices": [ids[0]]}),
+                  ("community-detection", {"method": "objective_optimization", "seed": 42}),
+                  ("degree-assortativity-distribution", {"mode": "assortativity"}),
+                  ("community-quality-metrics", {"partition": [ids]})]
     if dependency == "lagraph":
         cases = [("local-clustering-coefficient", {}),
                  ("community-detection", {"method": "label_propagation"})]
@@ -121,7 +127,7 @@ int main(void) {
         pin = "6f0dc9547eddc810169c7b13423babbabc5ab31a"
         cases = [("community-detection", {"method":"infomap","seed":1})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": dependency if dependency in {"faiss", "mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": dependency if dependency in {"faiss", "mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else ("networkit-louvain-leiden-networkit" if parameters.get("method")=="objective_optimization" else "networkit-label-propagation-lpa") if problem == "community-detection" else "networkit-brandes-betweenness" if problem == "betweenness-centrality" else "networkit",
                  "device": "gpu" if dependency in {"cugraph-gthinker", "cuvs"} else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -196,6 +202,19 @@ int main(void) {
                 assert row["result"]["quality_score"] == 0
                 if dependency == "infomap":
                     assert abs(row["result"]["codelength_bits"]-math.log2(3)) < 1e-8 and not row["result"]["optimal"]
+            elif problem == "k-core":
+                assert {r["vertex"]:r["core_number"] for r in row["ports"]["scores"]["value"]} == dict.fromkeys(ids,2)
+            elif problem == "betweenness-centrality":
+                assert {r["vertex"]:r["score"] for r in row["ports"]["scores"]["value"]} == dict.fromkeys(ids,0.)
+            elif problem == "edge-betweenness-centrality":
+                assert len(row["ports"]["scores"]["value"]) == 3
+                assert all(abs(r["score"]-1/3)<1e-12 for r in row["ports"]["scores"]["value"])
+            elif problem == "group-centrality":
+                assert row["ports"]["value"]["value"] == 1 and row["ports"]["vertices"]["value"] == [ids[0]]
+            elif problem == "degree-assortativity-distribution":
+                assert row["ports"]["value"]["value"] is None
+            elif problem == "community-quality-metrics":
+                assert {r["metric"]:r["value"] for r in row["ports"]["metrics"]["value"]} == {"modularity":0.,"unweighted_coverage":1.,"unweighted_performance":1.}
             elif problem == "eccentricity-diameter-radius":
                 assert row["result"]["diameter"] == row["result"]["radius"] == 1
                 assert {r["vertex"]: r["eccentricity"] for r in row["ports"]["eccentricities"]["value"]} == dict.fromkeys(ids, 1)

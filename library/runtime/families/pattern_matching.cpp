@@ -10,8 +10,9 @@ const ViewProfile motif_input{"motif-counting:cpp:input", {"motif-counting"},
 const ViewProfile motif_query{"motif-counting:cpp:motif", {"motif-counting"},
   R"({"kind":"csr","direction":"both","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 }
-json::object subgraph_isomorphism(const Graph& graph, const json::object& args, const std::string&,
+json::object subgraph_isomorphism(const Graph& graph, const json::object& args, const std::string& backend,
                                   int, Work& work) {
+  if (backend == "boost") return boost_extension("subgraph-isomorphism",graph,args,backend,work);
   using namespace family_util;
   fields(args, {"query_graph", "induced", "vertex_predicates", "edge_predicates", "result_limit"},
          {"query_graph"});

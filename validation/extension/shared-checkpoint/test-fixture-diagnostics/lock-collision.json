@@ -1,0 +1,4 @@
+{
+  "switch_exclusive_admission_error": "database_switching",
+  "polling_switching_return_value": false
+}

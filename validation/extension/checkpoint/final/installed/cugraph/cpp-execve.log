@@ -1,0 +1,5 @@
+3591957 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cugraph/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7fffa088cb08 /* 59 vars */) = 0
+3591960 +++ exited with 0 +++
+3591958 +++ exited with 0 +++
+3591961 +++ exited with 0 +++
+3591957 +++ exited with 0 +++

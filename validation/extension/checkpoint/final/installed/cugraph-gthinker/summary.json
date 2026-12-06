@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native cugraph-gthinker profiles",
+  "passed_calls": 4,
+  "binaries": {
+    "/tmp/graphmine-ext6-native-install/libexec/graphmine/graphmine-worker-cugraph-gthinker": "1361928f2f60f9bcf9fdf5c8066c83ecca10c38141a4cf61734811f81b33cfa7",
+    "/tmp/graphmine-ext6-native-install/lib/libgraphmine_runtime.so.2.0.0": "08477be4886efa639e1ccf7ebbc025a60ec1687680b24bd034b415d1fddf64e5"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "c268f635e79b7a74126a89cd04c26b731592fbc085a46ba21e9d9e690e8085ce",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 2,
+      "executable_sha256": "930df8391cce8ea553d48e89522ffe30b82626a059ce171400b1b88bb1aad1a0",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cugraph-gthinker/c-execve.log",
+      "execve_sha256": "c3ecc686ae307e17edd3241eb257c9bd069157dc0a574f6084c61080bcd9e318",
+      "results_sha256": "2ad0287eba1c1c935f5110a66ed6673d78c5f04e61c17dc377b28db9f179b137"
+    },
+    {
+      "language": "cpp",
+      "requests": 2,
+      "executable_sha256": "5df6193e4850c8b015508554b57793adc6b3726a59b7ba3ad5fb098493d59563",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cugraph-gthinker/cpp-execve.log",
+      "execve_sha256": "614ead75fa4a89367abf68b171255d2357d5a5b8adb2e366bf3b910acb71a6ed",
+      "results_sha256": "37af6f3bfe2588d9043125a33755b79f52660b70f519ad809916b465d4fc385f"
+    }
+  ]
+}

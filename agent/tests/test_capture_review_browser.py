@@ -11,6 +11,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 from test_capture_turn_regression import two_questions, QUESTION, FOLLOWUP, PLAN  # noqa: F401
 from graphmine_agent.analytics import WorkflowRequest
@@ -52,7 +53,8 @@ async def test_two_turn_review_copy_validation_corrections_and_keyboard(two_ques
         assert len(cards) == 2
         assert QUESTION in cards[0].text and FOLLOWUP in cards[1].text
         assert "wrong_problem" not in cards[0].text and "Expert revision 2" not in cards[0].text
-        assert "wrong_problem" in cards[1].text and "Quality 1 of 5" == cards[1].find_element(By.CSS_SELECTOR, ".quality-stars").get_attribute("aria-label")
+        assert "wrong_problem" in cards[1].text
+        assert cards[1].find_element(By.CSS_SELECTOR, '[data-feedback-label="Rating"] > span').text == "1/5"
         assert cards[1].text.count("Expert revision 2") == 1
         assert cards[1].find_element(By.CSS_SELECTOR, ".turn-answer").text
         assert "maximal-cliques" in cards[1].find_element(By.CSS_SELECTOR, ".changed-plan").text
@@ -75,19 +77,24 @@ async def test_two_turn_review_copy_validation_corrections_and_keyboard(two_ques
         cards[0].click()
         driver.find_element(By.TAG_NAME, "body").send_keys("j")
         assert driver.find_element(By.CSS_SELECTOR, ".focused-turn").get_attribute("data-turn-index") == "1"
+        reviewed_card = driver.find_elements(By.CSS_SELECTOR, ".turn-review-card")[1]
         driver.find_element(By.TAG_NAME, "body").send_keys("f")
         store = app.store_for(key)
         wait.until(lambda d: all(e["review"] == "needs_fix" for e in store.all_effective() if e["capture"]["turn_id"] == r["followup"]["turn_id"]))
         assert all(e["review"] == "unreviewed" for e in store.all_effective() if e["capture"]["turn_id"] == r["first"]["turn_id"])
+        wait.until(EC.staleness_of(reviewed_card))
         cards = driver.find_elements(By.CSS_SELECTOR, ".turn-review-card")
         note = cards[1].find_element(By.CSS_SELECTOR, "[data-turn-note]")
         note.send_keys("Use maximal groups"); note.send_keys(Keys.TAB)
         wait.until(lambda d: all(e["notes"] == "Use maximal groups" for e in store.all_effective() if e["capture"]["turn_id"] == r["followup"]["turn_id"]))
+        # Persistence completes before the browser receives and renders the response.
+        wait.until(EC.staleness_of(note))
         summary = driver.find_elements(By.CSS_SELECTOR, ".training-targets > summary")[1]
         driver.execute_script("arguments[0].scrollIntoView({block:'center'})", summary); summary.click()
         action = driver.find_element(By.CSS_SELECTOR, "[data-use-revision]")
         driver.execute_script("arguments[0].scrollIntoView({block:'center'})", action); action.click()
         wait.until(lambda d: any(e.get("workflow_plan") == copied and "corrected" in e["labels"] for e in store.all_effective()))
+        wait.until(EC.staleness_of(action))
         assert not driver.find_elements(By.ID, "output-editor")
         action = driver.find_element(By.CSS_SELECTOR, "[data-use-expected-route]")
         driver.execute_script("arguments[0].scrollIntoView({block:'center'})", action); action.click()

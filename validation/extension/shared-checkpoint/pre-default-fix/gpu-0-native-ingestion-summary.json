@@ -1,0 +1,44 @@
+{
+  "suite": "gpu",
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-all",
+  "command": [
+    "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_small_graph_oracles.py",
+    "python/graphmine/tests/test_weighted_directed.py",
+    "python/graphmine/tests/test_nx_cugraph_extension.py",
+    "python/graphmine/tests/test_cupy_extension.py",
+    "python/graphmine/tests/test_tier_parity.py",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/gpu-0-native-ingestion.xml"
+  ],
+  "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/gpu-0-native-ingestion.log",
+  "junit": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/gpu-0-native-ingestion.xml",
+  "PYTHONPATH": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "cuda_visible_devices": "0",
+  "commit": "c0e509e27b681f63301cc3357381865b3af13ae9",
+  "working_tree": [],
+  "bound_files": {
+    "/tmp/graphmine-ext6-native-all/graphmine-native": "99d24434b32fc58f6a23e6f8a6d9976dd73664d02cf0319f00c75f9381e2b0ba",
+    "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9"
+  },
+  "started_utc": "2026-12-06T03:34:17.404678+00:00",
+  "wall_seconds": 45.852,
+  "exit_code": 0,
+  "bound_files_unchanged": true,
+  "junit_sha256": "0b8f733a1a80dd65af2caa498ac8d7530abffc3c462855afa4301cf8de4bf366",
+  "counts": {
+    "tests": 1683,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failed_cases": [],
+  "suite_metadata_sha256": "feed1d2a8b8b6cb385b485927c2bd4ef4315a46fd85b0ce55f4c4e92dfbf9a16",
+  "suite_source_stability": {
+    "sources_unchanged_during_run": true,
+    "contracts_unchanged_during_run": true
+  }
+}

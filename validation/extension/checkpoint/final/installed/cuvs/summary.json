@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native cuvs profiles",
+  "passed_calls": 2,
+  "binaries": {
+    "/tmp/graphmine-ext6-native-install/libexec/graphmine/graphmine-worker-cuvs": "501c99426357a9baf85fc6c9b58ec93d03feb1dc610fbcb595c58fe92a6b9add",
+    "/tmp/graphmine-ext6-native-install/lib/libgraphmine_runtime.so.2.0.0": "08477be4886efa639e1ccf7ebbc025a60ec1687680b24bd034b415d1fddf64e5"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "c268f635e79b7a74126a89cd04c26b731592fbc085a46ba21e9d9e690e8085ce",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 1,
+      "executable_sha256": "930df8391cce8ea553d48e89522ffe30b82626a059ce171400b1b88bb1aad1a0",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cuvs/c-execve.log",
+      "execve_sha256": "030745e22db2243782925ddafda59137122d8070caed003f512be11150202cde",
+      "results_sha256": "1713e40dd3e20a5abdad61df5d2800a249731e17bbf9d7527e2127f8cd2e263b"
+    },
+    {
+      "language": "cpp",
+      "requests": 1,
+      "executable_sha256": "5df6193e4850c8b015508554b57793adc6b3726a59b7ba3ad5fb098493d59563",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/cuvs/cpp-execve.log",
+      "execve_sha256": "4b953b205ea48c49b63137a2d39c6873f46df599cfa37fd4ea39201d5716cdbb",
+      "results_sha256": "621266078cddd39a3bd80353a84a312488cb524f20e91135ce26ed0d0541e544"
+    }
+  ]
+}

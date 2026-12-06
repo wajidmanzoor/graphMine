@@ -1,0 +1,416 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+.........................................................s.............. [ 13%]
+......................F................................................. [ 16%]
+......................................s................s................ [ 19%]
+........................F............................................... [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+....................................................................sss. [ 32%]
+............................................sssssss..................... [ 36%]
+...............................................................sssssssss [ 39%]
+ssss.................................................................... [ 42%]
+........................................................................ [ 45%]
+..................................ssssss................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+............................................sssssssss................... [ 75%]
+........................................................................ [ 78%]
+...................................................F.................... [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+..................................ssssE                                  [100%]
+==================================== ERRORS ====================================
+__ ERROR at teardown of test_published_yelp_query_through_app_read_path[Q24] ___
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 344, in from_call
+  |     result: TResult | None = func()
+  |                              ^^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 246, in <lambda>
+  |     lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+  |     return self._hookexec(
+  |            ^^^^^^^^^^^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+  |     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+  |     raise exception
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+  |     teardown.throw(exception)
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/logging.py", line 858, in pytest_runtest_teardown
+  |     yield
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+  |     teardown.throw(exception)
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/capture.py", line 905, in pytest_runtest_teardown
+  |     return (yield)
+  |             ^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+  |     res = hook_impl.function(*args)
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 193, in pytest_runtest_teardown
+  |     item.session._setupstate.teardown_exact(nextitem)
+  |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 557, in teardown_exact
+  |     raise exceptions[0]
+  | ExceptionGroup: errors while tearing down <Session  exitstatus=<ExitCode.OK: 0> testsfailed=3 testscollected=2198> (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 546, in teardown_exact
+    |     fin()
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 1069, in finish
+    |     raise exceptions[0]
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 1058, in finish
+    |     fin()
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 939, in _teardown_yield_fixture
+    |     next(it)
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests/test_analytics_workflows.py", line 70, in analytics_application_evidence
+    |     assert unchanged, "Application sources changed during verification"
+    | AssertionError: Application sources changed during verification
+    | assert False
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/runner.py", line 546, in teardown_exact
+    |     fin()
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 1069, in finish
+    |     raise exceptions[0]
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 1058, in finish
+    |     fin()
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/_pytest/fixtures.py", line 939, in _teardown_yield_fixture
+    |     next(it)
+    |   File "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests/test_native_uploads.py", line 79, in evidence
+    |     assert unchanged
+    | AssertionError: assert False
+    +------------------------------------
+=================================== FAILURES ===================================
+_____________ test_generated_contracts_and_type_checks_are_current _____________
+
+    def test_generated_contracts_and_type_checks_are_current():
+        frontend = ROOT/"agent/frontend"
+        for command in (["node", "generate-contracts.mjs", "--check"], ["node", "node_modules/typescript/bin/tsc", "-p", "tsconfig.json"]):
+            completed = subprocess.run(command, cwd=frontend, capture_output=True, text=True, timeout=45, env={**os.environ, "GRAPHMINE_CONTRACT_PYTHON": sys.executable})
+>           assert completed.returncode == 0, completed.stdout + completed.stderr
+E           AssertionError: node:internal/modules/package_json_reader:301
+E               throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+E                     ^
+E             
+E             Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'openapi-typescript' imported from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/frontend/generate-contracts.mjs
+E                 at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+E                 at packageResolve (node:internal/modules/esm/resolve:768:81)
+E                 at moduleResolve (node:internal/modules/esm/resolve:859:18)
+E                 at defaultResolve (node:internal/modules/esm/resolve:992:11)
+E                 at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+E                 at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+E                 at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+E                 at #resolve (node:internal/modules/esm/loader:683:17)
+E                 at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+E                 at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {
+E               code: 'ERR_MODULE_NOT_FOUND'
+E             }
+E             
+E             Node.js v24.18.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', 'generate-contracts.mjs', '--check'], returncode=1, stdout='', stderr="node:internal/mo...Job.syncLink (node:internal/modules/esm/module_job:163:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.18.0\n").returncode
+
+agent/tests/test_api_contracts.py:28: AssertionError
+________ test_two_turn_review_copy_validation_corrections_and_keyboard _________
+
+two_questions = {'corrected': {'device': 'cpu', 'steps': [{'bindings': {}, 'id': 'friends', 'input': {'input': 'main'}, 'parameters': ...ed calculation settings: return all ties = no.\nThe saved output is complete. Method: exact.', 'plan': None, ...}, ...}
+tmp_path = PosixPath('/tmp/pytest-of-wajid/pytest-556/test_two_turn_review_copy_vali0')
+
+    async def test_two_turn_review_copy_validation_corrections_and_keyboard(two_questions, tmp_path):
+        r = two_questions
+        repo = Path(__file__).resolve().parents[2]
+        data = tmp_path / "datasets"
+        data.mkdir()
+        app = studio.Studio(data, tmp_path / "review", studio.Catalog(repo), studio.Schemas(repo / "agent"),
+                           graphmine=GraphMineAccounts(r["settings"].data_root))
+        key = app.sync_captures({"id": "local", "username": "Student"})
+        auth = Auth(tmp_path / "auth", graphmine=app.graphmine)
+        auth.create_user("supervisor", "test-password", role="admin")
+        token = auth.login("supervisor", "test-password")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), type("ReviewServer", (studio.Handler,), {"studio": app, "auth": auth}))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        driver = None
+        try:
+            opts = Options()
+            opts.binary_location = "/snap/firefox/current/usr/lib/firefox/firefox"
+            opts.add_argument("-headless")
+            driver = webdriver.Firefox(options=opts, service=Service(
+                executable_path="/snap/firefox/current/usr/lib/firefox/geckodriver", log_output=str(tmp_path / "gecko.log")))
+            driver.set_window_size(1500, 1100)
+            base = f"http://127.0.0.1:{server.server_port}"
+            driver.get(base + "/login.html")
+            driver.add_cookie({"name": studio.COOKIE, "value": token, "path": "/"})
+            driver.get(base)
+            wait = WebDriverWait(driver, 15)
+            wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, ".row.conv"))[0].click()
+            cards = wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, ".turn-review-card"))
+            assert len(cards) == 2
+            assert QUESTION in cards[0].text and FOLLOWUP in cards[1].text
+            assert "wrong_problem" not in cards[0].text and "Expert revision 2" not in cards[0].text
+>           assert "wrong_problem" in cards[1].text and "Quality 1 of 5" == cards[1].find_element(By.CSS_SELECTOR, ".quality-stars").get_attribute("aria-label")
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+agent/tests/test_capture_review_browser.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:528: in find_element
+    return self._execute(Command.FIND_CHILD_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:504: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:506: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7f09748f5d90>
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"Unable to locate element: .quality-stars","st...t/shared/webdriver/Errors.sys.mjs:538:5\\nfindElement@chrome://remote/content/marionette/driver.sys.mjs:1122:13\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -> None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: Unable to locate element: .quality-stars; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+E       Stacktrace:
+E       RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
+E       WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
+E       NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5
+E       findElement@chrome://remote/content/marionette/driver.sys.mjs:1122:13
+
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException
+----------------------------- Captured stdout call -----------------------------
+[studio] indexed 7 rows from /tmp/pytest-of-wajid/pytest-556/test_two_turn_review_copy_vali0/review/graphmine-captures/graphmine-captures__local in 0.0s
+----------------------------- Captured stderr call -----------------------------
+[studio] supervisor GET /api/meta
+[studio] supervisor GET /api/datasets
+_____ test_real_compiler_renders_composed_chart_and_binds_only_answer_data _____
+
+spec = {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'datasets': {'groups': [{'group': 'Group 1', 'group_id'...tive'}], 'x': {'field': 'group_a', 'type': 'nominal'}, 'y': {'field': 'group_b', 'type': 'nominal'}}, 'mark': 'rect'}]}
+
+    def compile_vega(spec: dict) -> dict:
+        executable = shutil.which("node")
+        script = Path(__file__).parents[1] / "visualization/validate.mjs"
+        if executable is None:
+            raise ValueError("The local visualization compiler is unavailable")
+        try:
+            result = subprocess.run(
+                [executable, str(script)],
+                input=json.dumps(spec, allow_nan=False),
+                text=True,
+                capture_output=True,
+                timeout=20,
+                check=False,
+            )
+>           report = json.loads(result.stdout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+agent/graphmine_agent/analysis.py:520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f0981974f50>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib/python3.12/json/decoder.py:355: JSONDecodeError
+
+The above exception was the direct cause of the following exception:
+
+answer = {'analysis_datasets': {'attribute_counts': {'columns': {'attribute': 'nominal', 'category': 'nominal', 'count': 'quant...nd are not factual answer evidence.', 'unverified_planner_notes': []}, 'edge_rows': [], 'entity_noun': 'entities', ...}
+
+    def test_real_compiler_renders_composed_chart_and_binds_only_answer_data(answer):
+        draft = narrative(answer)
+>       views = validate_narrative(
+            draft, answer, answer_visualizations(answer), {"maximal-cliques"}
+        )
+
+agent/tests/test_rich_analysis.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+agent/graphmine_agent/analysis.py:618: in validate_narrative
+    compile_vega(spec)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = {'$schema': 'https://vega.github.io/schema/vega-lite/v6.json', 'datasets': {'groups': [{'group': 'Group 1', 'group_id'...tive'}], 'x': {'field': 'group_a', 'type': 'nominal'}, 'y': {'field': 'group_b', 'type': 'nominal'}}, 'mark': 'rect'}]}
+
+    def compile_vega(spec: dict) -> dict:
+        executable = shutil.which("node")
+        script = Path(__file__).parents[1] / "visualization/validate.mjs"
+        if executable is None:
+            raise ValueError("The local visualization compiler is unavailable")
+        try:
+            result = subprocess.run(
+                [executable, str(script)],
+                input=json.dumps(spec, allow_nan=False),
+                text=True,
+                capture_output=True,
+                timeout=20,
+                check=False,
+            )
+            report = json.loads(result.stdout)
+        except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+>           raise ValueError(
+                "The visualization compiler did not complete successfully"
+            ) from error
+E           ValueError: The visualization compiler did not complete successfully
+
+agent/graphmine_agent/analysis.py:522: ValueError
+=============================== warnings summary ===============================
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_semantic_acceptance.py::test_movie_refinement_saved_input_and_actual_densest_quality
+  tests/test_semantic_acceptance.py:22: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_movie_refinement_saved_input_and_actual_densest_quality(workspace, native_engine, record_property):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-remainder.xml -
+=========================== short test summary info ============================
+SKIPPED [1] agent/tests/test_analytics_workflows.py:1035: Configure physical GPU 1 in GRAPHMINE_ANALYTICS_TEST_GPUS
+SKIPPED [1] agent/tests/test_backend_telemetry.py:442: Set GRAPHMINE_TELEMETRY_TEST_GPU_UUID to physical GPU 1
+SKIPPED [1] agent/tests/test_benchmark_instances_integration.py:14: requires the verified local Yelp and MovieLens instances
+SKIPPED [1] agent/tests/test_database_integration.py:112: requires the disposable database demo
+SKIPPED [1] agent/tests/test_database_integration.py:151: requires the disposable database demo
+SKIPPED [1] agent/tests/test_database_integration.py:184: requires the disposable database demo
+SKIPPED [1] agent/tests/test_database_pool_integration.py:67: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:89: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:105: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:119: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:134: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:148: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_pool_integration.py:165: requires opt-in temporary PostgreSQL server
+SKIPPED [1] agent/tests/test_database_sync_integration.py:89: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:108: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:126: requires explicit disposable Neo4j integration
+SKIPPED [3] agent/tests/test_database_sync_integration.py:140: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:153: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:163: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:173: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:184: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:197: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:211: requires explicit disposable Neo4j integration
+SKIPPED [1] agent/tests/test_database_sync_integration.py:238: requires explicit disposable Neo4j integration
+SKIPPED [5] agent/tests/test_expansion_contracts.py:477: Set GRAPHMINE_EXPANSION_TEST_BINARY to run native GPU integration
+SKIPPED [1] agent/tests/test_expansion_contracts.py:547: Requires the compiled native worker launcher
+SKIPPED [9] agent/tests/test_repaired_contracts.py:247: Requires native GPU workers
+SKIPPED [4] agent/tests/test_yelp_instance_integration.py:36: The local Yelp instance is not configured
+ERROR agent/tests/test_yelp_instance_integration.py::test_published_yelp_query_through_app_read_path[Q24]
+FAILED agent/tests/test_api_contracts.py::test_generated_contracts_and_type_checks_are_current
+FAILED agent/tests/test_capture_review_browser.py::test_two_turn_review_copy_validation_corrections_and_keyboard
+FAILED agent/tests/test_rich_analysis.py::test_real_compiler_renders_composed_chart_and_binds_only_answer_data
+3 failed, 2150 passed, 45 skipped, 483 deselected, 2 warnings, 1 error in 649.55s (0:10:49)

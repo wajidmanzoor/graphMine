@@ -1,0 +1,885 @@
+{
+  "suite": "gpu",
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-all",
+  "command": [
+    "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_small_graph_oracles.py",
+    "python/graphmine/tests/test_weighted_directed.py",
+    "python/graphmine/tests/test_nx_cugraph_extension.py",
+    "python/graphmine/tests/test_cupy_extension.py",
+    "python/graphmine/tests/test_tier_parity.py",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/gpu-0-native-ingestion.xml"
+  ],
+  "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/gpu-0-native-ingestion.log",
+  "junit": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/gpu-0-native-ingestion.xml",
+  "PYTHONPATH": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "cuda_visible_devices": "0",
+  "commit": "2611658e722536f6ea04e75bf88a09573f93d24e",
+  "working_tree": [],
+  "bound_files": {
+    "/tmp/graphmine-ext6-native-all/graphmine-native": "99d24434b32fc58f6a23e6f8a6d9976dd73664d02cf0319f00c75f9381e2b0ba",
+    "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9"
+  },
+  "started_utc": "2026-12-06T03:30:11.361092+00:00",
+  "wall_seconds": 62.288,
+  "exit_code": 1,
+  "bound_files_unchanged": true,
+  "junit_sha256": "b1457c6459aa229aa86d6f3f8a03328ed81c4ae8961f828902008e74b9cde49a",
+  "counts": {
+    "tests": 1683,
+    "failures": 168,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failed_cases": [
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-1-spanning-tree-forest]",
+      "time": "0.617"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-3-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-5-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-7-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-9-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-11-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-13-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-15-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-17-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-19-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-21-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-23-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-25-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-27-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-29-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-31-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-33-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-35-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-37-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-39-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-41-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-43-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-45-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-47-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-49-spanning-tree-forest]",
+      "time": "0.090"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-51-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-53-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-55-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-57-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-59-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-61-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-63-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-65-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-67-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-69-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-71-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-73-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-75-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-77-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-79-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-81-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-83-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-85-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-87-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-89-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-91-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-93-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-95-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-97-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-99-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-101-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-103-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-105-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-107-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-109-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-111-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-113-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-115-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-117-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-119-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-121-spanning-tree-forest]",
+      "time": "0.094"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-123-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-125-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-127-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-129-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-131-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-133-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-135-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-137-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-139-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-141-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-143-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-145-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-147-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-149-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-151-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-153-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-155-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-157-spanning-tree-forest]",
+      "time": "0.011"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-159-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-161-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-163-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-165-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-167-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-169-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-171-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-173-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-175-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-177-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-179-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-181-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-183-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-185-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-187-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-189-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-191-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-193-spanning-tree-forest]",
+      "time": "0.103"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-195-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-197-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-199-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-201-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-203-spanning-tree-forest]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-205-spanning-tree-forest]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_small_graph_oracles",
+      "name": "test_against_independent_small_graph_oracle[atlas-207-spanning-tree-forest]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[0]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[1]",
+      "time": "0.110"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[2]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[3]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[4]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[5]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[6]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[7]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[8]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[9]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[10]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[11]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[12]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[13]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[14]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[15]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[16]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[17]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[18]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[19]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[20]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[21]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[22]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[23]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[24]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[25]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[26]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[27]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[28]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[29]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[30]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[31]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[32]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[33]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[34]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[35]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[36]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[37]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[38]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[39]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[40]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[41]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[42]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[43]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[44]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[45]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[46]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[47]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[48]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[49]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[50]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[51]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[52]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[53]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[54]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[55]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[56]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[57]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[58]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[59]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[60]",
+      "time": "0.008"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[61]",
+      "time": "0.009"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[62]",
+      "time": "0.010"
+    },
+    {
+      "classname": "tests.test_weighted_directed",
+      "name": "test_minimum_and_maximum_weighted_forests[63]",
+      "time": "0.010"
+    }
+  ],
+  "suite_metadata_sha256": "98da7eddf483ce1a1b1606bde8f192eae89cf24b271b6594cd2723732a6086ae",
+  "suite_source_stability": {
+    "sources_unchanged_during_run": true,
+    "contracts_unchanged_during_run": true
+  }
+}

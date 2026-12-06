@@ -1,0 +1,36 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import threading
+import pytest
+from graphmine_agent import neo4j_access
+from graphmine_agent.admin_neo4j import BackendSwitch
+from graphmine_agent.errors import AnalyticsError
+from test_admin_neo4j import control
+from test_admin_console import console
+
+
+def test_status_probe_can_reject_switch_exclusive_admission(control, monkeypatch):
+    p = control
+    held, release = threading.Event(), threading.Event()
+    original = neo4j_access.admission
+    @contextmanager
+    def pause_shared_probe(settings, *, switching=False):
+        with original(settings, switching=switching):
+            held.set()
+            assert release.wait(10)
+            yield
+    # BackendSwitch imported the original admission function. Only the real
+    # switching() observer's shared-lock interval is paused here.
+    monkeypatch.setattr(neo4j_access, 'admission', pause_shared_probe)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        probe = workers.submit(neo4j_access.switching, p.runtime.settings)
+        try:
+            assert held.wait(10)
+            worker = workers.submit(BackendSwitch(p.runtime).switch, 'iu-remote')
+            with pytest.raises(AnalyticsError) as error:
+                worker.result(10)
+            assert error.value.code == 'database_switching'
+            assert not p.calls
+        finally:
+            release.set()
+        assert probe.result(10) is False

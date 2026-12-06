@@ -51,7 +51,10 @@
     "objective": "G is planar iff it has an embedding in the plane with no edge crossings.",
     "exactness": "exact",
     "normalization": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "planarity/boost": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped."
+    }
   },
   "validation_rules": [
     "Reject unsupported direction and parameter modes.",

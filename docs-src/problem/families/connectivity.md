@@ -51,7 +51,7 @@ This defines strong components. Weak components ignore direction before testing 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
+| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `networkx` (python; optional) | `libcugraph`, `ecl-scc` (optional build), `cugraph` (python; optional) | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
@@ -151,7 +151,7 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `lemon-dinic-edmonds-karp`, `lemon-push-relabel`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -176,6 +176,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Novel GPU-Based Method for the Generalized Maximum Flow Topic](https://www.mdpi.com/2079-3197/13/2/40). Computation (MDPI) 13(2):40, 2025.
 - [Accelerating Push-Relabel Algorithm on GPU via Two-Level Parallelism Paradigm and Efficient CSR Designs](https://github.com/NTUDDSNLab/WBPR). IEEE HPEC 2025, 2025 · [Author code](https://github.com/NTUDDSNLab/WBPR).
 - [Dinic / Edmonds–Karp / Boykov–Kolmogorov — NetworkX](https://doi.org/10.1109/TPAMI.2004.60). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Edmonds-Karp maximum flow — Boost Graph](https://doi.org/10.1109/TPAMI.2004.60). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [Push-relabel maximum flow — Boost Graph](https://doi.org/10.1145/48014.61051). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [lemon::EdmondsKarp max flow](https://lemon.cs.elte.hu). LEMON1.3.1 original native templates, 2026 · [Author code](https://lemon.cs.elte.hu).
+- [lemon::Preflow max flow](https://lemon.cs.elte.hu). LEMON1.3.1 original native templates, 2026 · [Author code](https://lemon.cs.elte.hu).
 
 ## Minimum and Maximum Spanning Trees and Forests {#spanning_tree_forest}
 
@@ -199,7 +203,7 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional), `networkx-random-spanning-tree` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (python; optional), `networkx-random-spanning-tree` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.
 
@@ -223,8 +227,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Lowering IrGL to CUDA](https://arxiv.org/abs/1607.05707). Research reference, 2016 · [Author code](https://github.com/IntelligentSoftwareSystems/Galois).
 - [GARDENIA: A Domain-specific Benchmark Suite for Next-generation Accelerators](https://arxiv.org/abs/1708.04567). arXiv; ACM JETC 2018, 2017 · [Author code](https://github.com/chenxuhao/gardenia).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
-- minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Random spanning tree sampling — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Group Steiner Tree {#group_steiner_tree}
 
@@ -337,7 +341,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
+| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `boost`, `networkx-all-minimum-vertex` (python; optional), `networkx-stoer-wagner-nagamochi` (python; optional) | — | Exact |
 
 **`global-min-cut`** — Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.
 
@@ -360,6 +364,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Stoer–Wagner, Nagamochi–Ibaraki — NetworkX](https://doi.org/10.1145/263867.263872). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [All minimum vertex cuts (Kanevsky) — NetworkX](https://doi.org/10.1145/263867.263872). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Stoer-Wagner minimum cut — Boost Graph](https://doi.org/10.1145/263867.263872). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## Gomory-Hu cut tree {#gomory_hu_tree}
 

@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from graphmine.registry import reference_algorithms as list_algorithms
+from graphmine.reference_evidence import verify_report
+from graphmine.catalog import packaged_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -84,6 +86,16 @@ def audit():
                 "packages": metadata["packages"],
             }
         )
+    # The same artifact verifier used by capability admission is authoritative;
+    # successful suite status alone never verifies unobserved profiles.
+    for report in reports:
+        if "report" in report:
+            report.update(verify_report(ROOT, report))
+            if "profile_dependency_issues" in report:
+                report["changed_dependencies"] = report["profile_dependency_issues"]
+    devices = {(p["id"], b["id"]): b["device"]
+               for p in packaged_catalog()["problems"] for b in p["backends"]
+               if b["runtime"] == "python"}
     cards = list_algorithms(include_backends=True)
     for card in cards:
         card["profile_sha256"] = hashlib.sha256(
@@ -101,7 +113,8 @@ def audit():
                 "name": spec["name"],
                 "contract": str(path.relative_to(ROOT)),
                 "contract_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "cpu_problems": sorted({card["id"] for card in problems if card["backend_id"] not in {"cugraph", "nx-cugraph"}}),
+                "cpu_problems": sorted({card["id"] for card in problems if devices.get((card["id"], card["backend_id"])) == "cpu"}),
+                "gpu_problems": sorted({card["id"] for card in problems if devices.get((card["id"], card["backend_id"])) == "gpu"}),
                 "cugraph_problems": sorted({card["id"] for card in problems if card["backend_id"] in {"cugraph", "nx-cugraph"}}),
                 "status": "has_executable_profile"
                 if problems
@@ -112,12 +125,14 @@ def audit():
     return {
         "schema_version": "1.0.0",
         "problem_count": len(topics),
-        "cpu_problem_count": len({c["id"] for c in cards if c["backend_id"] not in {"cugraph", "nx-cugraph"}}),
+        "cpu_problem_count": len({c["id"] for c in cards if devices.get((c["id"], c["backend_id"])) == "cpu"}),
+        "gpu_problem_count": len({c["id"] for c in cards if devices.get((c["id"], c["backend_id"])) == "gpu"}),
         "backend_count": len(cards),
         "cpu_problem_problem_count": sum(len(p["cpu_problems"]) for p in topics),
         "workflow_utility_problem_count": len({card["id"] for card in cards
             if card["topic_id"] not in {p["topic_id"] for p in topics}}),
         "problems_with_cpu_profile": sum(bool(p["cpu_problems"]) for p in topics),
+        "problems_with_gpu_profile": sum(bool(p["gpu_problems"]) for p in topics),
         "cugraph_problem_count": len({card["id"] for card in cards if card["backend_id"] in {"cugraph", "nx-cugraph"}}),
         "reports": reports,
         "scope": "Executable profiles and the specific independent oracle fixtures recorded in each report. Native backends and outer-folder diagnostics are separate; no universal correctness or full parameter coverage claim.",

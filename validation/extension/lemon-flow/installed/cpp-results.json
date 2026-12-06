@@ -1,0 +1,1814 @@
+[
+  {
+    "parameters": {
+      "source": 0,
+      "weight_policy": "nonnegative",
+      "cutoff": null,
+      "return_predecessors": true
+    },
+    "result": {
+      "distances": [
+        {
+          "vertex": 0,
+          "distance": 0,
+          "distance_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": null
+        },
+        {
+          "vertex": "0",
+          "distance": 10,
+          "distance_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "distance": 13,
+          "distance_exact": {
+            "numerator": "13",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": "0"
+        },
+        {
+          "vertex": "isolate",
+          "distance": null,
+          "predecessor": null
+        }
+      ]
+    },
+    "ports": {
+      "distances": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "distance": 0,
+            "distance_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": null
+          },
+          {
+            "vertex": "0",
+            "distance": 10,
+            "distance_exact": {
+              "numerator": "10",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "distance": 13,
+            "distance_exact": {
+              "numerator": "13",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": "0"
+          },
+          {
+            "vertex": "isolate",
+            "distance": null,
+            "predecessor": null
+          }
+        ],
+        "complete": true,
+        "score_field": "distance",
+        "exact_score_field": "distance_exact",
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::BellmanFord::checkedStart",
+      "arithmetic": "exact_rational_over_native_binary64_edge_values",
+      "display_policy": "distance_exact is authoritative; rounded displays are marked; out-of-range numbers use a rational object",
+      "negative_cycles": "reject source-reachable cycles after normalization",
+      "self_loops": "discard",
+      "parallel_edges": "minimum_length",
+      "cutoff": "filter final distances after the complete solve"
+    },
+    "schema_version": "2.0.0",
+    "problem": "single-source-shortest-paths",
+    "topic_id": "single_source_shortest_paths",
+    "family": "paths",
+    "input_kind": "graph",
+    "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": false,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace:1f58d2bf91642457c28bcb27e68c3b156871dc11f8fe66ee57654968e76f844a:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 3,
+          "vertices": 4,
+          "edges": 3
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.001639642
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "weight_policy": "allow_negative",
+      "cutoff": null,
+      "return_predecessors": true
+    },
+    "result": {
+      "distances": [
+        {
+          "vertex": 0,
+          "distance": 0,
+          "distance_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": null
+        },
+        {
+          "vertex": "0",
+          "distance": 10,
+          "distance_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "distance": 1,
+          "distance_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": "0"
+        },
+        {
+          "vertex": "isolate",
+          "distance": null,
+          "predecessor": null
+        }
+      ]
+    },
+    "ports": {
+      "distances": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "distance": 0,
+            "distance_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": null
+          },
+          {
+            "vertex": "0",
+            "distance": 10,
+            "distance_exact": {
+              "numerator": "10",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "distance": 1,
+            "distance_exact": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": "0"
+          },
+          {
+            "vertex": "isolate",
+            "distance": null,
+            "predecessor": null
+          }
+        ],
+        "complete": true,
+        "score_field": "distance",
+        "exact_score_field": "distance_exact",
+        "input_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+        "graph_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::BellmanFord::checkedStart",
+      "arithmetic": "exact_rational_over_native_binary64_edge_values",
+      "display_policy": "distance_exact is authoritative; rounded displays are marked; out-of-range numbers use a rational object",
+      "negative_cycles": "reject source-reachable cycles after normalization",
+      "self_loops": "discard",
+      "parallel_edges": "minimum_length",
+      "cutoff": "filter final distances after the complete solve"
+    },
+    "schema_version": "2.0.0",
+    "problem": "single-source-shortest-paths",
+    "topic_id": "single_source_shortest_paths",
+    "family": "paths",
+    "input_kind": "graph",
+    "input_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+    "graph_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": false,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace:da3017959d97d13a334cba6e5f83a7a77f489e0c30953f76868af06f6ad3aaab:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 3,
+          "vertices": 4,
+          "edges": 3
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 6.8844e-05
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "weight_policy": "allow_negative",
+      "cutoff": 2,
+      "return_predecessors": true
+    },
+    "result": {
+      "distances": [
+        {
+          "vertex": 0,
+          "distance": 0,
+          "distance_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": null
+        },
+        {
+          "vertex": "0",
+          "distance": null,
+          "predecessor": null
+        },
+        {
+          "vertex": 4611686018427387905,
+          "distance": 1,
+          "distance_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "distance_rounded": false,
+          "predecessor": "0"
+        },
+        {
+          "vertex": "isolate",
+          "distance": null,
+          "predecessor": null
+        }
+      ]
+    },
+    "ports": {
+      "distances": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "distance": 0,
+            "distance_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": null
+          },
+          {
+            "vertex": "0",
+            "distance": null,
+            "predecessor": null
+          },
+          {
+            "vertex": 4611686018427387905,
+            "distance": 1,
+            "distance_exact": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "distance_rounded": false,
+            "predecessor": "0"
+          },
+          {
+            "vertex": "isolate",
+            "distance": null,
+            "predecessor": null
+          }
+        ],
+        "complete": true,
+        "score_field": "distance",
+        "exact_score_field": "distance_exact",
+        "input_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+        "graph_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::BellmanFord::checkedStart",
+      "arithmetic": "exact_rational_over_native_binary64_edge_values",
+      "display_policy": "distance_exact is authoritative; rounded displays are marked; out-of-range numbers use a rational object",
+      "negative_cycles": "reject source-reachable cycles after normalization",
+      "self_loops": "discard",
+      "parallel_edges": "minimum_length",
+      "cutoff": "filter final distances after the complete solve"
+    },
+    "schema_version": "2.0.0",
+    "problem": "single-source-shortest-paths",
+    "topic_id": "single_source_shortest_paths",
+    "family": "paths",
+    "input_kind": "graph",
+    "input_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+    "graph_fingerprint": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "bb4fdb16c66fc0b1d10b36f9f25a0f16982fad7358cc0e814d2b0986cfadfb9a:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace:da3017959d97d13a334cba6e5f83a7a77f489e0c30953f76868af06f6ad3aaab:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 3,
+          "vertices": 4,
+          "edges": 3
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 4.2784e-05
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "sink": 4611686018427387905,
+      "capacity_mode": "edge_weight",
+      "return_cut_side": true,
+      "vertex_capacities": null,
+      "solution_quality": "exact"
+    },
+    "result": {
+      "optimal": true,
+      "min_cut_edges": [
+        1,
+        2
+      ],
+      "min_cut_vertices": [],
+      "flow_assignment": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "flows": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "normalized_arcs": [
+        {
+          "source": 0,
+          "target": "0",
+          "source_edge_ids": [
+            0
+          ],
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": 0,
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            2
+          ],
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": "0",
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            1
+          ],
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "vertex_flows": [],
+      "max_flow_value": 23,
+      "max_flow_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "max_flow_value_rounded": false,
+      "flow_value": 23,
+      "flow_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "flow_value_rounded": false,
+      "min_cut_value": 23,
+      "min_cut_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "min_cut_value_rounded": false,
+      "cut_capacity": 23,
+      "cut_capacity_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "cut_capacity_rounded": false,
+      "source_side_vertices": [
+        0,
+        "0"
+      ],
+      "source_side": [
+        0,
+        "0"
+      ],
+      "sink_side": [
+        4611686018427387905,
+        "isolate"
+      ],
+      "split_source_side": [
+        {
+          "vertex": 0,
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": "0",
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": 4611686018427387905,
+          "input_reachable": false,
+          "output_reachable": false
+        },
+        {
+          "vertex": "isolate",
+          "input_reachable": false,
+          "output_reachable": false
+        }
+      ]
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": 23,
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      },
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0"
+        ],
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::EdmondsKarp::run",
+      "arithmetic": "exact rational capacities; Boost/LEMON profiles require bounded integers",
+      "cut_convention": "edge capacities plus explicitly limited split vertices; terminal limits are respected",
+      "undirected_flow_convention": "two directed assignments per non-loop input edge"
+    },
+    "schema_version": "2.0.0",
+    "problem": "max-flow-min-cut",
+    "topic_id": "max_flow_min_cut",
+    "family": "connectivity",
+    "input_kind": "graph",
+    "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon-dinic-edmonds-karp",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": true,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 8.8213e-05
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "sink": 4611686018427387905,
+      "capacity_mode": "edge_weight",
+      "return_cut_side": true,
+      "vertex_capacities": [
+        {
+          "vertex": 0,
+          "capacity": 7
+        },
+        {
+          "vertex": 4611686018427387905,
+          "capacity": 5
+        }
+      ],
+      "solution_quality": "exact"
+    },
+    "result": {
+      "optimal": true,
+      "min_cut_edges": [],
+      "min_cut_vertices": [
+        4611686018427387905
+      ],
+      "flow_assignment": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "flows": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "normalized_arcs": [
+        {
+          "source": 0,
+          "target": "0",
+          "source_edge_ids": [
+            0
+          ],
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": 0,
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            2
+          ],
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": "0",
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            1
+          ],
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "vertex_flows": [
+        {
+          "vertex": 0,
+          "capacity": 7,
+          "capacity_exact": {
+            "numerator": "7",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "vertex": 4611686018427387905,
+          "capacity": 5,
+          "capacity_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "max_flow_value": 5,
+      "max_flow_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "max_flow_value_rounded": false,
+      "flow_value": 5,
+      "flow_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "flow_value_rounded": false,
+      "min_cut_value": 5,
+      "min_cut_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "min_cut_value_rounded": false,
+      "cut_capacity": 5,
+      "cut_capacity_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "cut_capacity_rounded": false,
+      "source_side_vertices": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "source_side": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "sink_side": [
+        "isolate"
+      ],
+      "split_source_side": [
+        {
+          "vertex": 0,
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": "0",
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": 4611686018427387905,
+          "input_reachable": true,
+          "output_reachable": false
+        },
+        {
+          "vertex": "isolate",
+          "input_reachable": false,
+          "output_reachable": false
+        }
+      ]
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": 5,
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      },
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0",
+          4611686018427387905
+        ],
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::EdmondsKarp::run",
+      "arithmetic": "exact rational capacities; Boost/LEMON profiles require bounded integers",
+      "cut_convention": "edge capacities plus explicitly limited split vertices; terminal limits are respected",
+      "undirected_flow_convention": "two directed assignments per non-loop input edge"
+    },
+    "schema_version": "2.0.0",
+    "problem": "max-flow-min-cut",
+    "topic_id": "max_flow_min_cut",
+    "family": "connectivity",
+    "input_kind": "graph",
+    "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon-dinic-edmonds-karp",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": true,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 5.8848e-05
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "sink": 4611686018427387905,
+      "capacity_mode": "edge_weight",
+      "return_cut_side": true,
+      "vertex_capacities": null,
+      "solution_quality": "exact"
+    },
+    "result": {
+      "optimal": true,
+      "min_cut_edges": [
+        1,
+        2
+      ],
+      "min_cut_vertices": [],
+      "flow_assignment": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "flows": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "normalized_arcs": [
+        {
+          "source": 0,
+          "target": "0",
+          "source_edge_ids": [
+            0
+          ],
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": 0,
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            2
+          ],
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 20,
+          "flow_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": "0",
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            1
+          ],
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 3,
+          "flow_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "vertex_flows": [],
+      "max_flow_value": 23,
+      "max_flow_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "max_flow_value_rounded": false,
+      "flow_value": 23,
+      "flow_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "flow_value_rounded": false,
+      "min_cut_value": 23,
+      "min_cut_value_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "min_cut_value_rounded": false,
+      "cut_capacity": 23,
+      "cut_capacity_exact": {
+        "numerator": "23",
+        "denominator": "1"
+      },
+      "cut_capacity_rounded": false,
+      "source_side_vertices": [
+        0,
+        "0"
+      ],
+      "source_side": [
+        0,
+        "0"
+      ],
+      "sink_side": [
+        4611686018427387905,
+        "isolate"
+      ],
+      "split_source_side": [
+        {
+          "vertex": 0,
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": "0",
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": 4611686018427387905,
+          "input_reachable": false,
+          "output_reachable": false
+        },
+        {
+          "vertex": "isolate",
+          "input_reachable": false,
+          "output_reachable": false
+        }
+      ]
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": 23,
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      },
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0"
+        ],
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::Preflow::run",
+      "arithmetic": "exact rational capacities; Boost/LEMON profiles require bounded integers",
+      "cut_convention": "edge capacities plus explicitly limited split vertices; terminal limits are respected",
+      "undirected_flow_convention": "two directed assignments per non-loop input edge"
+    },
+    "schema_version": "2.0.0",
+    "problem": "max-flow-min-cut",
+    "topic_id": "max_flow_min_cut",
+    "family": "connectivity",
+    "input_kind": "graph",
+    "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon-push-relabel",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": true,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 5.4532e-05
+  },
+  {
+    "parameters": {
+      "source": 0,
+      "sink": 4611686018427387905,
+      "capacity_mode": "edge_weight",
+      "return_cut_side": true,
+      "vertex_capacities": [
+        {
+          "vertex": 0,
+          "capacity": 7
+        },
+        {
+          "vertex": 4611686018427387905,
+          "capacity": 5
+        }
+      ],
+      "solution_quality": "exact"
+    },
+    "result": {
+      "optimal": true,
+      "min_cut_edges": [],
+      "min_cut_vertices": [
+        4611686018427387905
+      ],
+      "flow_assignment": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "flows": [
+        {
+          "edge": 0,
+          "source": 0,
+          "target": "0",
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 2,
+          "source": 0,
+          "target": 4611686018427387905,
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "edge": 1,
+          "source": "0",
+          "target": 4611686018427387905,
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "normalized_arcs": [
+        {
+          "source": 0,
+          "target": "0",
+          "source_edge_ids": [
+            0
+          ],
+          "capacity": 10,
+          "capacity_exact": {
+            "numerator": "10",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": 0,
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            2
+          ],
+          "capacity": 20,
+          "capacity_exact": {
+            "numerator": "20",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "source": "0",
+          "target": 4611686018427387905,
+          "source_edge_ids": [
+            1
+          ],
+          "capacity": 3,
+          "capacity_exact": {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 0,
+          "flow_exact": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "vertex_flows": [
+        {
+          "vertex": 0,
+          "capacity": 7,
+          "capacity_exact": {
+            "numerator": "7",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        },
+        {
+          "vertex": 4611686018427387905,
+          "capacity": 5,
+          "capacity_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "capacity_rounded": false,
+          "flow": 5,
+          "flow_exact": {
+            "numerator": "5",
+            "denominator": "1"
+          },
+          "flow_rounded": false
+        }
+      ],
+      "max_flow_value": 5,
+      "max_flow_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "max_flow_value_rounded": false,
+      "flow_value": 5,
+      "flow_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "flow_value_rounded": false,
+      "min_cut_value": 5,
+      "min_cut_value_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "min_cut_value_rounded": false,
+      "cut_capacity": 5,
+      "cut_capacity_exact": {
+        "numerator": "5",
+        "denominator": "1"
+      },
+      "cut_capacity_rounded": false,
+      "source_side_vertices": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "source_side": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "sink_side": [
+        "isolate"
+      ],
+      "split_source_side": [
+        {
+          "vertex": 0,
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": "0",
+          "input_reachable": true,
+          "output_reachable": true
+        },
+        {
+          "vertex": 4611686018427387905,
+          "input_reachable": true,
+          "output_reachable": false
+        },
+        {
+          "vertex": "isolate",
+          "input_reachable": false,
+          "output_reachable": false
+        }
+      ]
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": 5,
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      },
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0",
+          4611686018427387905
+        ],
+        "complete": true,
+        "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+        "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "solver": "lemon::Preflow::run",
+      "arithmetic": "exact rational capacities; Boost/LEMON profiles require bounded integers",
+      "cut_convention": "edge capacities plus explicitly limited split vertices; terminal limits are respected",
+      "undirected_flow_convention": "two directed assignments per non-loop input edge"
+    },
+    "schema_version": "2.0.0",
+    "problem": "max-flow-min-cut",
+    "topic_id": "max_flow_min_cut",
+    "family": "connectivity",
+    "input_kind": "graph",
+    "input_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "graph_fingerprint": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141",
+    "implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "lemon-push-relabel",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "b740c26ed6596ede8c44c7b58c04a91878e7f0793c243787a60fd68a5ee78141:canonical-records-v1:52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+        "hit": true,
+        "retained": true
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 5.8829e-05
+  }
+]

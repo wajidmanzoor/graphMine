@@ -1,0 +1,9 @@
+{
+  "cause": "Adding analytics site-packages to sys.path does not execute that directory's .pth hooks; numba.cuda resolved to obsolete bundled backend instead of installed numba-cuda.",
+  "repair": "Execute the unchanged installed CUDA-bindings and numba-cuda startup hooks after dependency paths and before libcugraph preload.",
+  "upstream_hooks": {
+    "_cuda_bindings_redirector.pth": "85a35d0fa0411036458d81dc56ae69bda1059d83882b7e2fe1bc3a5874213421",
+    "_numba_cuda_redirector.pth": "225eb3949c44a108b3d4074b910864f26ffb588a12e7432638c2d581704670de"
+  },
+  "graphmine_package_modified": false
+}

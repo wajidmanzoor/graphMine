@@ -1,0 +1,49 @@
+{
+  "suite": "agent",
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-off/runtime",
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "agent/pyproject.toml",
+    "agent/tests",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml"
+  ],
+  "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.log",
+  "junit": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml",
+  "PYTHONPATH": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "cuda_visible_devices": "",
+  "commit": "9b07f2f85d528a3ada2ad55253a6e85cccc51c3a",
+  "working_tree": [],
+  "bound_files": {
+    "/tmp/graphmine-ext6-native-off/runtime/graphmine-native": "1611f0ffd8fee125ee423a35064ddeb6495c0a735edd2da556c5b23b083b235f",
+    "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b",
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/catalog/native_execution_evidence.json": "edb1450f99167ce45a8dd4b8935cb14e56e5f2d7e435c6d230318003b84ddb32"
+  },
+  "started_utc": "2026-12-06T03:44:24.191244+00:00",
+  "wall_seconds": 1228.101,
+  "exit_code": 2,
+  "bound_files_unchanged": true,
+  "junit_sha256": "776233754335d0b078f008425c4c528a2e0a872f1b7c880a5adba1fe659d0dd8",
+  "counts": {
+    "tests": 486,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 18
+  },
+  "failed_cases": [
+    {
+      "classname": "tests.test_analytics_scheduler",
+      "name": "test_only_physical_gpu1_is_leased_and_runs_are_serial",
+      "time": "1.006"
+    },
+    {
+      "classname": "tests.test_analytics_scheduler",
+      "name": "test_llm_exclusion_and_memory_reservation",
+      "time": "1.010"
+    }
+  ]
+}

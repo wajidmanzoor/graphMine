@@ -1038,6 +1038,20 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "graph-reordering": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-wavelets": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }

@@ -1,0 +1,3896 @@
+{
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-all",
+  "data_dir": "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+  "isolated_model_dir": "/home/wajid/.local/state/graphmine/extension-20261206/models",
+  "production_selection": "native",
+  "gpu_index": "1",
+  "load_scope": "No artificial load; concurrent checkpoint host load is measured in each row. No idle-host claim.",
+  "commands": [
+    [
+      "runtime-fixtures",
+      [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "tools/validate_offline_python_twins.py",
+        "--output",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    ],
+    [
+      "paired-grid",
+      [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "tools/benchmark_backends.py",
+        "--full",
+        "--benchmark-id",
+        "extension-20261206-bounded",
+        "--config",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/benchmarks/extension_checkpoint.json",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--native-library",
+        "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so",
+        "--python",
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json",
+        "--gpu-index",
+        "1",
+        "--load-regimes",
+        "idle",
+        "--load-warmup-seconds",
+        "0",
+        "--problems",
+        "__eligible__"
+      ]
+    ],
+    [
+      "train",
+      [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "-m",
+        "graphmine_agent.backend_learning.model_cli",
+        "train",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    ],
+    [
+      "report",
+      [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "-m",
+        "graphmine_agent.backend_learning.model_cli",
+        "report",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    ]
+  ],
+  "commit": "9b07f2f85d528a3ada2ad55253a6e85cccc51c3a",
+  "started_utc": "2026-12-06T03:44:49.751213+00:00",
+  "native_sha256": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9",
+  "steps": [
+    {
+      "name": "runtime-fixtures",
+      "exit_code": 0,
+      "wall_seconds": 1.121,
+      "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/runtime-fixtures.log",
+      "command": [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "tools/validate_offline_python_twins.py",
+        "--output",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    },
+    {
+      "name": "paired-grid",
+      "exit_code": 0,
+      "wall_seconds": 1366.633,
+      "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/paired-grid.log",
+      "command": [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "tools/benchmark_backends.py",
+        "--full",
+        "--benchmark-id",
+        "extension-20261206-bounded",
+        "--config",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/benchmarks/extension_checkpoint.json",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--native-library",
+        "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so",
+        "--python",
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json",
+        "--gpu-index",
+        "1",
+        "--load-regimes",
+        "idle",
+        "--load-warmup-seconds",
+        "0",
+        "--problems",
+        "balanced-partitioning",
+        "breadth-first-search",
+        "triangle-counting",
+        "single-source-shortest-paths",
+        "many-source-shortest-paths",
+        "spanning-tree-forest",
+        "connected-components",
+        "pagerank",
+        "degree-centrality",
+        "betweenness-centrality",
+        "local-clustering-coefficient",
+        "link-prediction",
+        "max-flow-min-cut",
+        "k-core"
+      ]
+    },
+    {
+      "name": "train",
+      "exit_code": 0,
+      "wall_seconds": 4.98,
+      "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/train.log",
+      "command": [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "-m",
+        "graphmine_agent.backend_learning.model_cli",
+        "train",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    },
+    {
+      "name": "report",
+      "exit_code": 0,
+      "wall_seconds": 2.347,
+      "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/report.log",
+      "command": [
+        "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+        "-m",
+        "graphmine_agent.backend_learning.model_cli",
+        "report",
+        "--data-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/runs",
+        "--model-dir",
+        "/home/wajid/.local/state/graphmine/extension-20261206/models",
+        "--runtime-evidence",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+      ]
+    }
+  ],
+  "eligible_problems": [
+    "balanced-partitioning",
+    "breadth-first-search",
+    "triangle-counting",
+    "single-source-shortest-paths",
+    "many-source-shortest-paths",
+    "spanning-tree-forest",
+    "connected-components",
+    "pagerank",
+    "degree-centrality",
+    "betweenness-centrality",
+    "local-clustering-coefficient",
+    "link-prediction",
+    "max-flow-min-cut",
+    "k-core"
+  ],
+  "benchmark_summary": {
+    "schema_version": 1,
+    "created_at": "2026-12-06T04:07:41.941659+00:00",
+    "rows": 264,
+    "evaluation_rows": 0,
+    "per_problem": {
+      "balanced-partitioning": {
+        "completed": 6
+      },
+      "betweenness-centrality": {
+        "completed": 18
+      },
+      "breadth-first-search": {
+        "completed": 12
+      },
+      "connected-components": {
+        "completed": 18
+      },
+      "degree-centrality": {
+        "completed": 18
+      },
+      "k-core": {
+        "completed": 18
+      },
+      "link-prediction": {
+        "completed": 36
+      },
+      "local-clustering-coefficient": {
+        "completed": 12
+      },
+      "many-source-shortest-paths": {
+        "completed": 24
+      },
+      "max-flow-min-cut": {
+        "completed": 30
+      },
+      "pagerank": {
+        "completed": 12
+      },
+      "single-source-shortest-paths": {
+        "completed": 30
+      },
+      "spanning-tree-forest": {
+        "completed": 12
+      },
+      "triangle-counting": {
+        "completed": 18
+      }
+    },
+    "comparisons": [
+      {
+        "comparison_id": "03203afd6dc6fca5797fcb6d8fd1499eadd8c1ba7b3646b9aab49cb41510a4d9",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0356131800217554,
+            "minimum_seconds": 2.0356131800217554,
+            "maximum_seconds": 2.0356131800217554,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.349198714015074,
+            "minimum_seconds": 2.349198714015074,
+            "maximum_seconds": 2.349198714015074,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "058b8c7459cb7df83ecdeaf6e1eee6791fed46fc0b8e592547b358e6a456c975",
+        "problem": "link-prediction",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.059465233935043,
+            "minimum_seconds": 2.059465233935043,
+            "maximum_seconds": 2.059465233935043,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.317876306013204,
+            "minimum_seconds": 2.317876306013204,
+            "maximum_seconds": 2.317876306013204,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "098ae41a79c1afcc375049025ad972415866efbe142ccf1e9a1089cc163c5089",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0640575480647385,
+            "minimum_seconds": 2.0640575480647385,
+            "maximum_seconds": 2.0640575480647385,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.298907664953731,
+            "minimum_seconds": 2.298907664953731,
+            "maximum_seconds": 2.298907664953731,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "0a289f411424c22896be96e913f0095eca7a4f9caa1a05bd87d6b3b1dcd27a55",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9943859779741615,
+            "minimum_seconds": 1.9943859779741615,
+            "maximum_seconds": 1.9943859779741615,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.072021217085421,
+            "minimum_seconds": 2.072021217085421,
+            "maximum_seconds": 2.072021217085421,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.024876391980797,
+            "minimum_seconds": 2.024876391980797,
+            "maximum_seconds": 2.024876391980797,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.70923107303679,
+            "minimum_seconds": 2.70923107303679,
+            "maximum_seconds": 2.70923107303679,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-floyd-warshall"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "16f53850d5f4bea62f58b8cd45b46af567b16dbec605e524343a7fbe97c9eb9b",
+        "problem": "betweenness-centrality",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.07926440006122,
+            "minimum_seconds": 2.07926440006122,
+            "maximum_seconds": 2.07926440006122,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3105711940443143,
+            "minimum_seconds": 2.3105711940443143,
+            "maximum_seconds": 2.3105711940443143,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1097197610652074,
+            "minimum_seconds": 2.1097197610652074,
+            "maximum_seconds": 2.1097197610652074,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "188ad59b9981bd81b753189e440045a2a83794c15255d16f5bd595c1e384317c",
+        "problem": "spanning-tree-forest",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9736215180018917,
+            "minimum_seconds": 1.9736215180018917,
+            "maximum_seconds": 1.9736215180018917,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3176419209921733,
+            "minimum_seconds": 2.3176419209921733,
+            "maximum_seconds": 2.3176419209921733,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "1a0520ead46e676fbc29d1439639dc2cc374c161ea761074928754c5985a7c83",
+        "problem": "betweenness-centrality",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0889166549313813,
+            "minimum_seconds": 2.0889166549313813,
+            "maximum_seconds": 2.0889166549313813,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.607732173986733,
+            "minimum_seconds": 2.607732173986733,
+            "maximum_seconds": 2.607732173986733,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.089980809018016,
+            "minimum_seconds": 2.089980809018016,
+            "maximum_seconds": 2.089980809018016,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "1b581c1c6c272c906f435975bfe247ca72dc820806772ae3a31b6463c63acaa9",
+        "problem": "breadth-first-search",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.047153847059235,
+            "minimum_seconds": 2.047153847059235,
+            "maximum_seconds": 2.047153847059235,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3298356239683926,
+            "minimum_seconds": 2.3298356239683926,
+            "maximum_seconds": 2.3298356239683926,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "28f26a4da3d6033048a11d8c2f9c3a73f335c8ec8ab82fcd2b7a40927e806929",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0454621789976954,
+            "minimum_seconds": 2.0454621789976954,
+            "maximum_seconds": 2.0454621789976954,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2498549830634147,
+            "minimum_seconds": 2.2498549830634147,
+            "maximum_seconds": 2.2498549830634147,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "29f951282bae0acf13bc2087204fcd4dbbc069b90c31f3f2b190283473c9ec60",
+        "problem": "triangle-counting",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1473140839952976,
+            "minimum_seconds": 2.1473140839952976,
+            "maximum_seconds": 2.1473140839952976,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.246838532970287,
+            "minimum_seconds": 2.246838532970287,
+            "maximum_seconds": 2.246838532970287,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.431512142997235,
+            "minimum_seconds": 2.431512142997235,
+            "maximum_seconds": 2.431512142997235,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "2e242d4bca2d05845950ae6e2cc37a463f4b3ae83ad9c0ac56369e0a4ea92570",
+        "problem": "pagerank",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9426539740525186,
+            "minimum_seconds": 1.9426539740525186,
+            "maximum_seconds": 1.9426539740525186,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.091302513028495,
+            "minimum_seconds": 2.091302513028495,
+            "maximum_seconds": 2.091302513028495,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "32cf5a369d866179f73f1cefac3a0360f0578055381ea5211b20d668bfa51c30",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9488856489770114,
+            "minimum_seconds": 1.9488856489770114,
+            "maximum_seconds": 1.9488856489770114,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9842186300083995,
+            "minimum_seconds": 1.9842186300083995,
+            "maximum_seconds": 1.9842186300083995,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9777771590743214,
+            "minimum_seconds": 1.9777771590743214,
+            "maximum_seconds": 1.9777771590743214,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9492646229919046,
+            "minimum_seconds": 1.9492646229919046,
+            "maximum_seconds": 1.9492646229919046,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1918008680222556,
+            "minimum_seconds": 2.1918008680222556,
+            "maximum_seconds": 2.1918008680222556,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-bellman-ford-negative"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "32d4ccee8a2ce38f6713d63f4cfc37d1278a7e22333cf143d31fc7b6d827edf5",
+        "problem": "breadth-first-search",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0420687490841374,
+            "minimum_seconds": 2.0420687490841374,
+            "maximum_seconds": 2.0420687490841374,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.533246695995331,
+            "minimum_seconds": 2.533246695995331,
+            "maximum_seconds": 2.533246695995331,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "3595f50e8e79e8c50f40b850183fe7e062838575850e7f6344e6caf58d989d9a",
+        "problem": "triangle-counting",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9744916800409555,
+            "minimum_seconds": 1.9744916800409555,
+            "maximum_seconds": 1.9744916800409555,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.316568115958944,
+            "minimum_seconds": 2.316568115958944,
+            "maximum_seconds": 2.316568115958944,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.290049300994724,
+            "minimum_seconds": 2.290049300994724,
+            "maximum_seconds": 2.290049300994724,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "3d37253ec3cb2f5a2484fb959c93c2356c7787a236ae7a8bdb457a6af5ded4d6",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.018168027047068,
+            "minimum_seconds": 2.018168027047068,
+            "maximum_seconds": 2.018168027047068,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9556890109088272,
+            "minimum_seconds": 1.9556890109088272,
+            "maximum_seconds": 1.9556890109088272,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9505204579327255,
+            "minimum_seconds": 1.9505204579327255,
+            "maximum_seconds": 1.9505204579327255,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.552403597976081,
+            "minimum_seconds": 2.552403597976081,
+            "maximum_seconds": 2.552403597976081,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "3d6feb1f5044b05e917642a4bfe1a185fa9b1ab845b0efdcb153029fef2bae54",
+        "problem": "max-flow-min-cut",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9709400850115344,
+            "minimum_seconds": 1.9709400850115344,
+            "maximum_seconds": 1.9709400850115344,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.953817310044542,
+            "minimum_seconds": 1.953817310044542,
+            "maximum_seconds": 1.953817310044542,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9587037269957364,
+            "minimum_seconds": 1.9587037269957364,
+            "maximum_seconds": 1.9587037269957364,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9962569699855521,
+            "minimum_seconds": 1.9962569699855521,
+            "maximum_seconds": 1.9962569699855521,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9326664990512654,
+            "minimum_seconds": 1.9326664990512654,
+            "maximum_seconds": 1.9326664990512654,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "lemon-push-relabel"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "3ead217a70c40ecd16f70428a38b90060da6eb59f66b68cef3eb741558849536",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9815122729633003,
+            "minimum_seconds": 1.9815122729633003,
+            "maximum_seconds": 1.9815122729633003,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9464893400436267,
+            "minimum_seconds": 1.9464893400436267,
+            "maximum_seconds": 1.9464893400436267,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0019252250203863,
+            "minimum_seconds": 2.0019252250203863,
+            "maximum_seconds": 2.0019252250203863,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.018893175991252,
+            "minimum_seconds": 2.018893175991252,
+            "maximum_seconds": 2.018893175991252,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.180174245033413,
+            "minimum_seconds": 2.180174245033413,
+            "maximum_seconds": 2.180174245033413,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-bidirectional-dijkstra-point"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "443fd24a277bb4aae39dcca3f5b069a583e3923e7f8e9c506a0ce0db484e9af7",
+        "problem": "spanning-tree-forest",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.998722561984323,
+            "minimum_seconds": 1.998722561984323,
+            "maximum_seconds": 1.998722561984323,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.406204769969918,
+            "minimum_seconds": 2.406204769969918,
+            "maximum_seconds": 2.406204769969918,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "44fa01f7c73fff9bb1c8e61cc9c40f7bb0ef85c7cd5ab22445632b1613770ea0",
+        "problem": "pagerank",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.048615520936437,
+            "minimum_seconds": 2.048615520936437,
+            "maximum_seconds": 2.048615520936437,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0478965101065114,
+            "minimum_seconds": 2.0478965101065114,
+            "maximum_seconds": 2.0478965101065114,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "libcugraph"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "4670cc1324843d335fd835bd85218423f011f8a1a62df37be2a2f34873eef138",
+        "problem": "triangle-counting",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0890773528954014,
+            "minimum_seconds": 2.0890773528954014,
+            "maximum_seconds": 2.0890773528954014,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4032052990514785,
+            "minimum_seconds": 2.4032052990514785,
+            "maximum_seconds": 2.4032052990514785,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3966654289979488,
+            "minimum_seconds": 2.3966654289979488,
+            "maximum_seconds": 2.3966654289979488,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "4ba3a5581b4f668550bc4e90e2d283bfa5ebc0f0c90200bcd53917cb8c76029c",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0263881100108847,
+            "minimum_seconds": 2.0263881100108847,
+            "maximum_seconds": 2.0263881100108847,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2742720409296453,
+            "minimum_seconds": 2.2742720409296453,
+            "maximum_seconds": 2.2742720409296453,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "4cb6ad98b508e59f9765c5cc414d5c6eda30a0773fa4861195763b289a494b04",
+        "problem": "degree-centrality",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0392870269715786,
+            "minimum_seconds": 2.0392870269715786,
+            "maximum_seconds": 2.0392870269715786,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.226304592913948,
+            "minimum_seconds": 2.226304592913948,
+            "maximum_seconds": 2.226304592913948,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.51188679295592,
+            "minimum_seconds": 2.51188679295592,
+            "maximum_seconds": 2.51188679295592,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "4df4d4c9cd55aa97c8d9e931218b933e7d099ede100169ef279b767425423e61",
+        "problem": "breadth-first-search",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.033785288920626,
+            "minimum_seconds": 2.033785288920626,
+            "maximum_seconds": 2.033785288920626,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.5800603419775143,
+            "minimum_seconds": 2.5800603419775143,
+            "maximum_seconds": 2.5800603419775143,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "4eb200da705337a22967a6a22db4e720a3d8a04e29a22a9f52cc8e6af915bbd2",
+        "problem": "betweenness-centrality",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.147194105084054,
+            "minimum_seconds": 2.147194105084054,
+            "maximum_seconds": 2.147194105084054,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.5312172339763492,
+            "minimum_seconds": 2.5312172339763492,
+            "maximum_seconds": 2.5312172339763492,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.10304434702266,
+            "minimum_seconds": 2.10304434702266,
+            "maximum_seconds": 2.10304434702266,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit-brandes-betweenness"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "5100402bea0bbd08925cd0b3838f82eaa956ee0b1b44f18cf1cbd61496d24de0",
+        "problem": "triangle-counting",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9398631210206077,
+            "minimum_seconds": 1.9398631210206077,
+            "maximum_seconds": 1.9398631210206077,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.315204772981815,
+            "minimum_seconds": 2.315204772981815,
+            "maximum_seconds": 2.315204772981815,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.317292017978616,
+            "minimum_seconds": 2.317292017978616,
+            "maximum_seconds": 2.317292017978616,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "521e4e07fa346fc764b4532d86da2a60a1ee5c4601feb6816ca1fdb6d76a7ce9",
+        "problem": "k-core",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0491618079831824,
+            "minimum_seconds": 2.0491618079831824,
+            "maximum_seconds": 2.0491618079831824,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2691653390647843,
+            "minimum_seconds": 2.2691653390647843,
+            "maximum_seconds": 2.2691653390647843,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0195854819612578,
+            "minimum_seconds": 2.0195854819612578,
+            "maximum_seconds": 2.0195854819612578,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "525d7bc1ff6648a5c8db7b48dc3b3bbed8b51c7992168d1c6b699409312309ee",
+        "problem": "link-prediction",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.008928064024076,
+            "minimum_seconds": 2.008928064024076,
+            "maximum_seconds": 2.008928064024076,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.278187413001433,
+            "minimum_seconds": 2.278187413001433,
+            "maximum_seconds": 2.278187413001433,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "5463110cc1152a78402bb0e636d0cf4a4475adc821e00726754975c08332ee45",
+        "problem": "balanced-partitioning",
+        "graph_id": "tiny-planted_dense",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1099963480373845,
+            "minimum_seconds": 2.1099963480373845,
+            "maximum_seconds": 2.1099963480373845,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "metis",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0885547270299867,
+            "minimum_seconds": 2.0885547270299867,
+            "maximum_seconds": 2.0885547270299867,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "metis"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "54de4339ca768319bf59bccd334d43f7ea2e83ad49c13050d10ceb86b245e8b3",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0863730349810794,
+            "minimum_seconds": 2.0863730349810794,
+            "maximum_seconds": 2.0863730349810794,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3577326911035925,
+            "minimum_seconds": 2.3577326911035925,
+            "maximum_seconds": 2.3577326911035925,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "5987122a9b7b6d2255972bc3667318f2bf344444a23277d5fe44c74936b88fd3",
+        "problem": "spanning-tree-forest",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0020086420699954,
+            "minimum_seconds": 2.0020086420699954,
+            "maximum_seconds": 2.0020086420699954,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2730283400742337,
+            "minimum_seconds": 2.2730283400742337,
+            "maximum_seconds": 2.2730283400742337,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "5d0c278db0f94fdca0f05b9279aa7a3a899204179833a5e8a6375eeb827ba656",
+        "problem": "link-prediction",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0271548359887674,
+            "minimum_seconds": 2.0271548359887674,
+            "maximum_seconds": 2.0271548359887674,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.240595682989806,
+            "minimum_seconds": 2.240595682989806,
+            "maximum_seconds": 2.240595682989806,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "5db2018e195b3cad8c74f254117e456961e1dbd9c3d3a3ce10ae30c288aebe52",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1314035221002996,
+            "minimum_seconds": 2.1314035221002996,
+            "maximum_seconds": 2.1314035221002996,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3242240980034694,
+            "minimum_seconds": 2.3242240980034694,
+            "maximum_seconds": 2.3242240980034694,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "60d3cd6d256d748d8858f58c76226f6b0dba92a4ee07fd2f0b7d2ef7f6033a49",
+        "problem": "connected-components",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0394834420876577,
+            "minimum_seconds": 2.0394834420876577,
+            "maximum_seconds": 2.0394834420876577,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3414373178966343,
+            "minimum_seconds": 2.3414373178966343,
+            "maximum_seconds": 2.3414373178966343,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3647018760675564,
+            "minimum_seconds": 2.3647018760675564,
+            "maximum_seconds": 2.3647018760675564,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "61eb9a2f01928a2772aafdaefa25573d2160c03b4686fe3290ec88ef9ce3c6f3",
+        "problem": "max-flow-min-cut",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9286916579585522,
+            "minimum_seconds": 1.9286916579585522,
+            "maximum_seconds": 1.9286916579585522,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9870836329646409,
+            "minimum_seconds": 1.9870836329646409,
+            "maximum_seconds": 1.9870836329646409,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9428241890855134,
+            "minimum_seconds": 1.9428241890855134,
+            "maximum_seconds": 1.9428241890855134,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9929534500697628,
+            "minimum_seconds": 1.9929534500697628,
+            "maximum_seconds": 1.9929534500697628,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9726014339830726,
+            "minimum_seconds": 1.9726014339830726,
+            "maximum_seconds": 1.9726014339830726,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-dinic-edmonds-karp"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "61f1afebfef0ced2a990bf5882ee5513181a0c48128c4e7b5e4414b75c5a04fd",
+        "problem": "connected-components",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0774652210529894,
+            "minimum_seconds": 2.0774652210529894,
+            "maximum_seconds": 2.0774652210529894,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.201209681923501,
+            "minimum_seconds": 2.201209681923501,
+            "maximum_seconds": 2.201209681923501,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4364977189106867,
+            "minimum_seconds": 2.4364977189106867,
+            "maximum_seconds": 2.4364977189106867,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "668c50f263a0ae547782d46053672acab570e9c446cd3185ad290d27bf9ead2f",
+        "problem": "connected-components",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.03629421396181,
+            "minimum_seconds": 2.03629421396181,
+            "maximum_seconds": 2.03629421396181,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3284461500588804,
+            "minimum_seconds": 2.3284461500588804,
+            "maximum_seconds": 2.3284461500588804,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.39981697301846,
+            "minimum_seconds": 2.39981697301846,
+            "maximum_seconds": 2.39981697301846,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "674536e983f8e0619e4b79982c8e49b9a05a264257694b426e8a12a3824f6aed",
+        "problem": "balanced-partitioning",
+        "graph_id": "tiny-power_law",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0781734850024804,
+            "minimum_seconds": 2.0781734850024804,
+            "maximum_seconds": 2.0781734850024804,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "metis",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.114378956030123,
+            "minimum_seconds": 2.114378956030123,
+            "maximum_seconds": 2.114378956030123,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "6c7aa5da64bf2c896cd760411f9dc1b65e2ce57f8e684980e997359719960c7d",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0550921499961987,
+            "minimum_seconds": 2.0550921499961987,
+            "maximum_seconds": 2.0550921499961987,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2541118320077658,
+            "minimum_seconds": 2.2541118320077658,
+            "maximum_seconds": 2.2541118320077658,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "6f73c73335843aa433ec7a114e604634b1a6af0a8cddd773e4723119d865eb7d",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.050257219001651,
+            "minimum_seconds": 2.050257219001651,
+            "maximum_seconds": 2.050257219001651,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.288668295950629,
+            "minimum_seconds": 2.288668295950629,
+            "maximum_seconds": 2.288668295950629,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "70e122efff509ebad52c807d9d6c5a0f4bab4ab7fa88bbd8899bc09d2a5e386e",
+        "problem": "max-flow-min-cut",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9286745630670339,
+            "minimum_seconds": 1.9286745630670339,
+            "maximum_seconds": 1.9286745630670339,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0263391010230407,
+            "minimum_seconds": 2.0263391010230407,
+            "maximum_seconds": 2.0263391010230407,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.958091031992808,
+            "minimum_seconds": 1.958091031992808,
+            "maximum_seconds": 1.958091031992808,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0087241330184042,
+            "minimum_seconds": 2.0087241330184042,
+            "maximum_seconds": 2.0087241330184042,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9789799489080906,
+            "minimum_seconds": 1.9789799489080906,
+            "maximum_seconds": 1.9789799489080906,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-dinic-edmonds-karp"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "7b1adbdf2055c0cd97a353fbead0457b51b63caece32dfc3e360fdbdab01e968",
+        "problem": "betweenness-centrality",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0964938789838925,
+            "minimum_seconds": 2.0964938789838925,
+            "maximum_seconds": 2.0964938789838925,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.6600303780287504,
+            "minimum_seconds": 2.6600303780287504,
+            "maximum_seconds": 2.6600303780287504,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.078071202035062,
+            "minimum_seconds": 2.078071202035062,
+            "maximum_seconds": 2.078071202035062,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit-brandes-betweenness"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "7f8c02c55f18f034e689ad90d34b6efa5ab3b7a1c72109ab50173d5b0b415259",
+        "problem": "k-core",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.057903427979909,
+            "minimum_seconds": 2.057903427979909,
+            "maximum_seconds": 2.057903427979909,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2772875250084326,
+            "minimum_seconds": 2.2772875250084326,
+            "maximum_seconds": 2.2772875250084326,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0548155420692638,
+            "minimum_seconds": 2.0548155420692638,
+            "maximum_seconds": 2.0548155420692638,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "8378d8ea40754b34030cc222c06816b80e6ba8c813c988daeeb8ffe25160110b",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9716967240674421,
+            "minimum_seconds": 1.9716967240674421,
+            "maximum_seconds": 1.9716967240674421,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.960830252035521,
+            "minimum_seconds": 1.960830252035521,
+            "maximum_seconds": 1.960830252035521,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9467245140112936,
+            "minimum_seconds": 1.9467245140112936,
+            "maximum_seconds": 1.9467245140112936,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3506648630136624,
+            "minimum_seconds": 2.3506648630136624,
+            "maximum_seconds": 2.3506648630136624,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "85a8901f95d48521ac82be7cfb3fa7d30bef72f6ed9d992e6b588481c37aa72e",
+        "problem": "link-prediction",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1634723249590024,
+            "minimum_seconds": 2.1634723249590024,
+            "maximum_seconds": 2.1634723249590024,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.312005995074287,
+            "minimum_seconds": 2.312005995074287,
+            "maximum_seconds": 2.312005995074287,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "87fc453d35f860643c2ba8bbad3029093f6bf3caf638b441fc9c40d90fd479d2",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0083570739952847,
+            "minimum_seconds": 2.0083570739952847,
+            "maximum_seconds": 2.0083570739952847,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0542420690180734,
+            "minimum_seconds": 2.0542420690180734,
+            "maximum_seconds": 2.0542420690180734,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "lagraph"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "8c9ae0d5360b00205f7a39bf27b61d6c00324069d4005175e3dea2f82350264d",
+        "problem": "pagerank",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9396403490100056,
+            "minimum_seconds": 1.9396403490100056,
+            "maximum_seconds": 1.9396403490100056,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.173474963987246,
+            "minimum_seconds": 2.173474963987246,
+            "maximum_seconds": 2.173474963987246,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "8d69c4044456246844dbb1e8c600b9b5338cb296c67358a2dc94b3c98a850471",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0196592649444938,
+            "minimum_seconds": 2.0196592649444938,
+            "maximum_seconds": 2.0196592649444938,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.007098146015778,
+            "minimum_seconds": 2.007098146015778,
+            "maximum_seconds": 2.007098146015778,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "8f3e53c63a8682df05c6ae628a2412241c6e373c3351e4d77066996f4b9adc5e",
+        "problem": "max-flow-min-cut",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9281948000425473,
+            "minimum_seconds": 1.9281948000425473,
+            "maximum_seconds": 1.9281948000425473,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.921312803053297,
+            "minimum_seconds": 1.921312803053297,
+            "maximum_seconds": 1.921312803053297,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9906472589354962,
+            "minimum_seconds": 1.9906472589354962,
+            "maximum_seconds": 1.9906472589354962,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9408488268963993,
+            "minimum_seconds": 1.9408488268963993,
+            "maximum_seconds": 1.9408488268963993,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9682215380016714,
+            "minimum_seconds": 1.9682215380016714,
+            "maximum_seconds": 1.9682215380016714,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-push-relabel"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "90136b6c0e033e7b49a0280f8cc7316bb5db0d8afc0e83be6b4dd0086f538e4e",
+        "problem": "triangle-counting",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9561282319482416,
+            "minimum_seconds": 1.9561282319482416,
+            "maximum_seconds": 1.9561282319482416,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.230012970045209,
+            "minimum_seconds": 2.230012970045209,
+            "maximum_seconds": 2.230012970045209,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4085225459421054,
+            "minimum_seconds": 2.4085225459421054,
+            "maximum_seconds": 2.4085225459421054,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "938659a4b2c900228542d106a871269994dd65024677fe45fbd60bfa97fe71dd",
+        "problem": "connected-components",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.058259323006496,
+            "minimum_seconds": 2.058259323006496,
+            "maximum_seconds": 2.058259323006496,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2584261430893093,
+            "minimum_seconds": 2.2584261430893093,
+            "maximum_seconds": 2.2584261430893093,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.389548610080965,
+            "minimum_seconds": 2.389548610080965,
+            "maximum_seconds": 2.389548610080965,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "95d5253f9d78b105e16b65253b4da4eb1f860715f2ed9381d21a67499939c33c",
+        "problem": "link-prediction",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0497455679578707,
+            "minimum_seconds": 2.0497455679578707,
+            "maximum_seconds": 2.0497455679578707,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3162683820119128,
+            "minimum_seconds": 2.3162683820119128,
+            "maximum_seconds": 2.3162683820119128,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "95e72e9cf2815049ba0d54a0b7c394bb7821950a1fdba8e896f183d8dd8bb5f8",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9758872980019078,
+            "minimum_seconds": 1.9758872980019078,
+            "maximum_seconds": 1.9758872980019078,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0149508429458365,
+            "minimum_seconds": 2.0149508429458365,
+            "maximum_seconds": 2.0149508429458365,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9696747199632227,
+            "minimum_seconds": 1.9696747199632227,
+            "maximum_seconds": 1.9696747199632227,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.959812956978567,
+            "minimum_seconds": 1.959812956978567,
+            "maximum_seconds": 1.959812956978567,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2391775590367615,
+            "minimum_seconds": 2.2391775590367615,
+            "maximum_seconds": 2.2391775590367615,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "lemon"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "9809bde4b423116db9ec40482a27fb8ed31ccc040d2176344ed114e0b3676a67",
+        "problem": "betweenness-centrality",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.045104095013812,
+            "minimum_seconds": 2.045104095013812,
+            "maximum_seconds": 2.045104095013812,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.519314869074151,
+            "minimum_seconds": 2.519314869074151,
+            "maximum_seconds": 2.519314869074151,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.041087888996117,
+            "minimum_seconds": 2.041087888996117,
+            "maximum_seconds": 2.041087888996117,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit-brandes-betweenness"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "99937999ded68f527593ecf58e2311a8a0511ad9be51d3414ad9744f4f4e9d84",
+        "problem": "pagerank",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9181902329437435,
+            "minimum_seconds": 1.9181902329437435,
+            "maximum_seconds": 1.9181902329437435,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1084976110141724,
+            "minimum_seconds": 2.1084976110141724,
+            "maximum_seconds": 2.1084976110141724,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "9ef1ae59bd7923f70cf983da6ee59d588e67097df8f6948cbdb284bfad9eed9b",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.014045941992663,
+            "minimum_seconds": 2.014045941992663,
+            "maximum_seconds": 2.014045941992663,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2769537939457223,
+            "minimum_seconds": 2.2769537939457223,
+            "maximum_seconds": 2.2769537939457223,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "a44d05f301444bfb86a9625ce1a2a5833a1ff9ba24104094641f63dc317bfa49",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.056221914011985,
+            "minimum_seconds": 2.056221914011985,
+            "maximum_seconds": 2.056221914011985,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.032887610956095,
+            "minimum_seconds": 2.032887610956095,
+            "maximum_seconds": 2.032887610956095,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "a789c1f329e132fe4b2f5cfc1622243974e0da9b8c5be0724b059be7d72afb46",
+        "problem": "spanning-tree-forest",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.001020804978907,
+            "minimum_seconds": 2.001020804978907,
+            "maximum_seconds": 2.001020804978907,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2909043830586597,
+            "minimum_seconds": 2.2909043830586597,
+            "maximum_seconds": 2.2909043830586597,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "aaff440766cab34d0c0af693414a98c856bd7e536777ec8c77b8be60261b742f",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0340745910070837,
+            "minimum_seconds": 2.0340745910070837,
+            "maximum_seconds": 2.0340745910070837,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0400036609498784,
+            "minimum_seconds": 2.0400036609498784,
+            "maximum_seconds": 2.0400036609498784,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0006282300455496,
+            "minimum_seconds": 2.0006282300455496,
+            "maximum_seconds": 2.0006282300455496,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.6742516809608787,
+            "minimum_seconds": 2.6742516809608787,
+            "maximum_seconds": 2.6742516809608787,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "ac3995780493599809c985864c0f8f41dd3900e24725b6fb1e244edac3239621",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.961154471966438,
+            "minimum_seconds": 1.961154471966438,
+            "maximum_seconds": 1.961154471966438,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9075890959938988,
+            "minimum_seconds": 1.9075890959938988,
+            "maximum_seconds": 1.9075890959938988,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9417563430033624,
+            "minimum_seconds": 1.9417563430033624,
+            "maximum_seconds": 1.9417563430033624,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.485149821965024,
+            "minimum_seconds": 2.485149821965024,
+            "maximum_seconds": 2.485149821965024,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-johnson-s-all"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "adb94aa58c56a14238ac79f3e8aa51f975c0e841aa76c7674dd440d0f4af5916",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.103477425989695,
+            "minimum_seconds": 2.103477425989695,
+            "maximum_seconds": 2.103477425989695,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3287787749432027,
+            "minimum_seconds": 2.3287787749432027,
+            "maximum_seconds": 2.3287787749432027,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "add7d59da451b7d953974e1969af2f38127365f862a7c1a54ba7d3a2d2962064",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.970870758057572,
+            "minimum_seconds": 1.970870758057572,
+            "maximum_seconds": 1.970870758057572,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.016500666970387,
+            "minimum_seconds": 2.016500666970387,
+            "maximum_seconds": 2.016500666970387,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9811748759821057,
+            "minimum_seconds": 1.9811748759821057,
+            "maximum_seconds": 1.9811748759821057,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0479602250270545,
+            "minimum_seconds": 2.0479602250270545,
+            "maximum_seconds": 2.0479602250270545,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.244220905005932,
+            "minimum_seconds": 2.244220905005932,
+            "maximum_seconds": 2.244220905005932,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-bellman-ford-negative"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "adfd4d3289b2550dd9086ff96a85939ac4d092780926e47f33abb3d48c293b95",
+        "problem": "breadth-first-search",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1429387009702623,
+            "minimum_seconds": 2.1429387009702623,
+            "maximum_seconds": 2.1429387009702623,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.5238920310512185,
+            "minimum_seconds": 2.5238920310512185,
+            "maximum_seconds": 2.5238920310512185,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "b0a8f171f621dcb5002d74b405bde73b8123d63dc27e7d200c3b4aefe2173ff2",
+        "problem": "connected-components",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.108055084012449,
+            "minimum_seconds": 2.108055084012449,
+            "maximum_seconds": 2.108055084012449,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.241223565884866,
+            "minimum_seconds": 2.241223565884866,
+            "maximum_seconds": 2.241223565884866,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4045877270400524,
+            "minimum_seconds": 2.4045877270400524,
+            "maximum_seconds": 2.4045877270400524,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "b8a8f6c00bcc44ea374b9b325f15b8ae189cb7b1b316cadeb31132afae967578",
+        "problem": "degree-centrality",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.027551483013667,
+            "minimum_seconds": 2.027551483013667,
+            "maximum_seconds": 2.027551483013667,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2249682169640437,
+            "minimum_seconds": 2.2249682169640437,
+            "maximum_seconds": 2.2249682169640437,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4978449310874566,
+            "minimum_seconds": 2.4978449310874566,
+            "maximum_seconds": 2.4978449310874566,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "c65b3c1cf3039df70a3dd71a646177359a8a35670038301019f18d734324be39",
+        "problem": "betweenness-centrality",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.117264018044807,
+            "minimum_seconds": 2.117264018044807,
+            "maximum_seconds": 2.117264018044807,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4601732559967786,
+            "minimum_seconds": 2.4601732559967786,
+            "maximum_seconds": 2.4601732559967786,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit-brandes-betweenness",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1332888399483636,
+            "minimum_seconds": 2.1332888399483636,
+            "maximum_seconds": 2.1332888399483636,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "c99556fbb9388691603aaf210e06af4db45a71cc410d47ad65df5d34c8d43fc8",
+        "problem": "balanced-partitioning",
+        "graph_id": "tiny-erdos_renyi",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.075920108007267,
+            "minimum_seconds": 2.075920108007267,
+            "maximum_seconds": 2.075920108007267,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "metis",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1483720199903473,
+            "minimum_seconds": 2.1483720199903473,
+            "maximum_seconds": 2.1483720199903473,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "cfb6ae96d49e7b42fbc5dd68ed8add89ef49ba7f7f3da557fc8a8331ed149df3",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0001218259567395,
+            "minimum_seconds": 2.0001218259567395,
+            "maximum_seconds": 2.0001218259567395,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.028377903974615,
+            "minimum_seconds": 2.028377903974615,
+            "maximum_seconds": 2.028377903974615,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.047356561059132,
+            "minimum_seconds": 2.047356561059132,
+            "maximum_seconds": 2.047356561059132,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0108197670197114,
+            "minimum_seconds": 2.0108197670197114,
+            "maximum_seconds": 2.0108197670197114,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.232568945037201,
+            "minimum_seconds": 2.232568945037201,
+            "maximum_seconds": 2.232568945037201,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-bellman-ford-negative"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "d64d4762c831224955d700ab73b099c21d216977234e368506d904cdd0868164",
+        "problem": "breadth-first-search",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0536855650134385,
+            "minimum_seconds": 2.0536855650134385,
+            "maximum_seconds": 2.0536855650134385,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.564638108946383,
+            "minimum_seconds": 2.564638108946383,
+            "maximum_seconds": 2.564638108946383,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "d6bc75b15e65807e58a6ebdc8834d571ef62344fd2a1ff2f2c77c93b7f75907c",
+        "problem": "k-core",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0711012680549175,
+            "minimum_seconds": 2.0711012680549175,
+            "maximum_seconds": 2.0711012680549175,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2761685280129313,
+            "minimum_seconds": 2.2761685280129313,
+            "maximum_seconds": 2.2761685280129313,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.087245711009018,
+            "minimum_seconds": 2.087245711009018,
+            "maximum_seconds": 2.087245711009018,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "d724b0a1c3e0e6e064f5dcbd811162d3ce3f88adafbf7b2d0494092d9d9f21e8",
+        "problem": "many-source-shortest-paths",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "boost-floyd-warshall",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9442145599750802,
+            "minimum_seconds": 1.9442145599750802,
+            "maximum_seconds": 1.9442145599750802,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-johnson-s-all",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9321063639363274,
+            "minimum_seconds": 1.9321063639363274,
+            "maximum_seconds": 1.9321063639363274,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9619155689142644,
+            "minimum_seconds": 1.9619155689142644,
+            "maximum_seconds": 1.9619155689142644,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3576080449856818,
+            "minimum_seconds": 2.3576080449856818,
+            "maximum_seconds": 2.3576080449856818,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-johnson-s-all"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "dc22d6c9e43e0c7eec51c756d063fa4ef19a744c6ef060df3559533913078eb2",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0426457340363413,
+            "minimum_seconds": 2.0426457340363413,
+            "maximum_seconds": 2.0426457340363413,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.047027460997924,
+            "minimum_seconds": 2.047027460997924,
+            "maximum_seconds": 2.047027460997924,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "lagraph"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "dccebc9f1a66425ca0cd6f282c804ca850249b9903905486543951aa4812dcee",
+        "problem": "degree-centrality",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.052348541095853,
+            "minimum_seconds": 2.052348541095853,
+            "maximum_seconds": 2.052348541095853,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2834428149508312,
+            "minimum_seconds": 2.2834428149508312,
+            "maximum_seconds": 2.2834428149508312,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.372686435934156,
+            "minimum_seconds": 2.372686435934156,
+            "maximum_seconds": 2.372686435934156,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e0450b23969d95e0249bb6a2f90e00753905577f9542d05dd44b3f38f766d52e",
+        "problem": "degree-centrality",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0684985721018165,
+            "minimum_seconds": 2.0684985721018165,
+            "maximum_seconds": 2.0684985721018165,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2619424159638584,
+            "minimum_seconds": 2.2619424159638584,
+            "maximum_seconds": 2.2619424159638584,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.341024065972306,
+            "minimum_seconds": 2.341024065972306,
+            "maximum_seconds": 2.341024065972306,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e06b811b355dbfaa01b1cddd5e913b6ef0de94517c17519cb8cf1c303b86e521",
+        "problem": "link-prediction",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.001505321939476,
+            "minimum_seconds": 2.001505321939476,
+            "maximum_seconds": 2.001505321939476,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-overlap-coefficient-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.342057286063209,
+            "minimum_seconds": 2.342057286063209,
+            "maximum_seconds": 2.342057286063209,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "e1bb2c71f081cae644f717c4f876be6044b187a928a6994ff8d498d8cb5be13b",
+        "problem": "pagerank",
+        "graph_id": "planted_dense-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0314373340224847,
+            "minimum_seconds": 2.0314373340224847,
+            "maximum_seconds": 2.0314373340224847,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.163430748041719,
+            "minimum_seconds": 2.163430748041719,
+            "maximum_seconds": 2.163430748041719,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e1d8752cdea37751d43645343a67a1326e063468c4aaa51eddd34e55a55d793f",
+        "problem": "connected-components",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.063050025026314,
+            "minimum_seconds": 2.063050025026314,
+            "maximum_seconds": 2.063050025026314,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.1713188330177218,
+            "minimum_seconds": 2.1713188330177218,
+            "maximum_seconds": 2.1713188330177218,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4191243739333004,
+            "minimum_seconds": 2.4191243739333004,
+            "maximum_seconds": 2.4191243739333004,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e232f8c4894bc0752217a2a206bcc3d87a61e1d3d60ff4ba41a46a062bf2e3c4",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0378164020366967,
+            "minimum_seconds": 2.0378164020366967,
+            "maximum_seconds": 2.0378164020366967,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9669587629614398,
+            "minimum_seconds": 1.9669587629614398,
+            "maximum_seconds": 1.9669587629614398,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e68493bc5afcc1b53b024cc55c6aedc6654e530996a54be2463dac4020695545",
+        "problem": "triangle-counting",
+        "graph_id": "planted_dense-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0239164939848706,
+            "minimum_seconds": 2.0239164939848706,
+            "maximum_seconds": 2.0239164939848706,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-vertex-triangle-counting",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.334862400079146,
+            "minimum_seconds": 2.334862400079146,
+            "maximum_seconds": 2.334862400079146,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4201202910626307,
+            "minimum_seconds": 2.4201202910626307,
+            "maximum_seconds": 2.4201202910626307,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e8cf329417c347b20d94b9572eda1ed5e9958acf0db9f138ee73e8685ea7ca72",
+        "problem": "spanning-tree-forest",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.949555046041496,
+            "minimum_seconds": 1.949555046041496,
+            "maximum_seconds": 1.949555046041496,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.285931919934228,
+            "minimum_seconds": 2.285931919934228,
+            "maximum_seconds": 2.285931919934228,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "e9f447fb68dedda770f916da36e8a62a740ed12ff1aba757a8c67d48b0c8f76c",
+        "problem": "breadth-first-search",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.129389540059492,
+            "minimum_seconds": 2.129389540059492,
+            "maximum_seconds": 2.129389540059492,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.5886922370409593,
+            "minimum_seconds": 2.5886922370409593,
+            "maximum_seconds": 2.5886922370409593,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "ea441d08f22ed6d27371d7259f22f796b6d726f871e6fc98cfcb257b93ed0ce9",
+        "problem": "pagerank",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9507702901028097,
+            "minimum_seconds": 1.9507702901028097,
+            "maximum_seconds": 1.9507702901028097,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.169438626966439,
+            "minimum_seconds": 2.169438626966439,
+            "maximum_seconds": 2.169438626966439,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "eb0682630b43e1cf82f3969556d2934a36f24c536aff03a5b510d76be4c8bd44",
+        "problem": "k-core",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.112831659032963,
+            "minimum_seconds": 2.112831659032963,
+            "maximum_seconds": 2.112831659032963,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2745952360564843,
+            "minimum_seconds": 2.2745952360564843,
+            "maximum_seconds": 2.2745952360564843,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.069350778008811,
+            "minimum_seconds": 2.069350778008811,
+            "maximum_seconds": 2.069350778008811,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "eb2ab2897f39d37f5d9f1af77140152f581f904b38fb9cb125deef146664c1d2",
+        "problem": "degree-centrality",
+        "graph_id": "erdos_renyi-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0286452310392633,
+            "minimum_seconds": 2.0286452310392633,
+            "maximum_seconds": 2.0286452310392633,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2907190759433433,
+            "minimum_seconds": 2.2907190759433433,
+            "maximum_seconds": 2.2907190759433433,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.4055214250693098,
+            "minimum_seconds": 2.4055214250693098,
+            "maximum_seconds": 2.4055214250693098,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "edaad498247f53406612ccbacd7d72ef10e2c34aa6d07d55363897b286b09df3",
+        "problem": "single-source-shortest-paths",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "boost-bellman-ford-negative",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.990420438000001,
+            "minimum_seconds": 1.990420438000001,
+            "maximum_seconds": 1.990420438000001,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-bidirectional-dijkstra-point",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.023381517967209,
+            "minimum_seconds": 2.023381517967209,
+            "maximum_seconds": 2.023381517967209,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9873516679508612,
+            "minimum_seconds": 1.9873516679508612,
+            "maximum_seconds": 1.9873516679508612,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.069661129033193,
+            "minimum_seconds": 2.069661129033193,
+            "maximum_seconds": 2.069661129033193,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2025987099623308,
+            "minimum_seconds": 2.2025987099623308,
+            "maximum_seconds": 2.2025987099623308,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "f0c6b8f8e5011a753b14912e148f3919abb97c3833405bb423da73d38eef66fb",
+        "problem": "spanning-tree-forest",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9277067119255662,
+            "minimum_seconds": 1.9277067119255662,
+            "maximum_seconds": 1.9277067119255662,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3459235759219155,
+            "minimum_seconds": 2.3459235759219155,
+            "maximum_seconds": 2.3459235759219155,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "f1953ee62c20c324c10ed4aae03209ca4bdf54759a34e233d9325827050c6168",
+        "problem": "max-flow-min-cut",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9206657559843734,
+            "minimum_seconds": 1.9206657559843734,
+            "maximum_seconds": 1.9206657559843734,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.956862824037671,
+            "minimum_seconds": 1.956862824037671,
+            "maximum_seconds": 1.956862824037671,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9346480440581217,
+            "minimum_seconds": 1.9346480440581217,
+            "maximum_seconds": 1.9346480440581217,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9734333180822432,
+            "minimum_seconds": 1.9734333180822432,
+            "maximum_seconds": 1.9734333180822432,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9673886389937252,
+            "minimum_seconds": 1.9673886389937252,
+            "maximum_seconds": 1.9673886389937252,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "boost-dinic-edmonds-karp"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "f373eba4a997afb5aded657933256fceca85a332f6c00b9aae572562bbac2097",
+        "problem": "k-core",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0436551939928904,
+            "minimum_seconds": 2.0436551939928904,
+            "maximum_seconds": 2.0436551939928904,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.194769724039361,
+            "minimum_seconds": 2.194769724039361,
+            "maximum_seconds": 2.194769724039361,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.08925623097457,
+            "minimum_seconds": 2.08925623097457,
+            "maximum_seconds": 2.08925623097457,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "f56157c6e0d5f6894d8e69fd25a0df46d94b7516a738ad702a75b935b022ad7e",
+        "problem": "max-flow-min-cut",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "boost-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9619817070197314,
+            "minimum_seconds": 1.9619817070197314,
+            "maximum_seconds": 1.9619817070197314,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "boost-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9668519170954823,
+            "minimum_seconds": 1.9668519170954823,
+            "maximum_seconds": 1.9668519170954823,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9693904500454664,
+            "minimum_seconds": 1.9693904500454664,
+            "maximum_seconds": 1.9693904500454664,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-dinic-edmonds-karp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9715214850148186,
+            "minimum_seconds": 1.9715214850148186,
+            "maximum_seconds": 1.9715214850148186,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "lemon-push-relabel",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.9322151540545747,
+            "minimum_seconds": 1.9322151540545747,
+            "maximum_seconds": 1.9322151540545747,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "lemon-push-relabel"
+        ],
+        "admitted_backend_count": 5,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "f663464e859a5f1304b07bfefeb3cd17032eb224ca68f8ad98f87496b5c73751",
+        "problem": "link-prediction",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 1.959601739072241,
+            "minimum_seconds": 1.959601739072241,
+            "maximum_seconds": 1.959601739072241,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph-sorensen-dice-link",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.399957307963632,
+            "minimum_seconds": 2.399957307963632,
+            "maximum_seconds": 2.399957307963632,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "f8b47138fb8bc7d8da22ffe36b816607f76242fd03f6ab554a02bd6fb9ef0a9b",
+        "problem": "local-clustering-coefficient",
+        "graph_id": "power_law-128-4",
+        "backends": [
+          {
+            "backend": "lagraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.062449504970573,
+            "minimum_seconds": 2.062449504970573,
+            "maximum_seconds": 2.062449504970573,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0617666949983686,
+            "minimum_seconds": 2.0617666949983686,
+            "maximum_seconds": 2.0617666949983686,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 2,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "fd393f14ca941da98dd276aafe3843d0843337827b01f6511279648bb7f1fbb2",
+        "problem": "link-prediction",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.031475199968554,
+            "minimum_seconds": 2.031475199968554,
+            "maximum_seconds": 2.031475199968554,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2125376960029826,
+            "minimum_seconds": 2.2125376960029826,
+            "maximum_seconds": 2.2125376960029826,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 4,
+        "complete_backend_coverage": false
+      },
+      {
+        "comparison_id": "fd56573db8f1e9552cfd87eea17997d7bd4c4631069bbe1f390240d04d36a0dc",
+        "problem": "degree-centrality",
+        "graph_id": "power_law-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.079488342977129,
+            "minimum_seconds": 2.079488342977129,
+            "maximum_seconds": 2.079488342977129,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.2899652699707076,
+            "minimum_seconds": 2.2899652699707076,
+            "maximum_seconds": 2.2899652699707076,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkx",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.3621603450737894,
+            "minimum_seconds": 2.3621603450737894,
+            "maximum_seconds": 2.3621603450737894,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "cpp"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      },
+      {
+        "comparison_id": "ffb64e2ffd6f1ae8692a78e0b03c6c33c270e50290e55319cd1e38d61c883964",
+        "problem": "k-core",
+        "graph_id": "erdos_renyi-32-4",
+        "backends": [
+          {
+            "backend": "cpp",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.0570340970298275,
+            "minimum_seconds": 2.0570340970298275,
+            "maximum_seconds": 2.0570340970298275,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "libcugraph",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.156859833979979,
+            "minimum_seconds": 2.156859833979979,
+            "maximum_seconds": 2.156859833979979,
+            "spread_seconds": 0.0
+          },
+          {
+            "backend": "networkit",
+            "attempts": 1,
+            "completed": 1,
+            "median_seconds": 2.017407738021575,
+            "minimum_seconds": 2.017407738021575,
+            "maximum_seconds": 2.017407738021575,
+            "spread_seconds": 0.0
+          }
+        ],
+        "fastest_observed_backends": [
+          "networkit"
+        ],
+        "admitted_backend_count": 3,
+        "complete_backend_coverage": true
+      }
+    ],
+    "wins": [
+      {
+        "problem": "balanced-partitioning",
+        "backend": "cpp",
+        "wins": 2
+      },
+      {
+        "problem": "balanced-partitioning",
+        "backend": "metis",
+        "wins": 1
+      },
+      {
+        "problem": "betweenness-centrality",
+        "backend": "cpp",
+        "wins": 3
+      },
+      {
+        "problem": "betweenness-centrality",
+        "backend": "networkit-brandes-betweenness",
+        "wins": 3
+      },
+      {
+        "problem": "breadth-first-search",
+        "backend": "cpp",
+        "wins": 6
+      },
+      {
+        "problem": "connected-components",
+        "backend": "cpp",
+        "wins": 6
+      },
+      {
+        "problem": "degree-centrality",
+        "backend": "cpp",
+        "wins": 6
+      },
+      {
+        "problem": "k-core",
+        "backend": "cpp",
+        "wins": 2
+      },
+      {
+        "problem": "k-core",
+        "backend": "networkit",
+        "wins": 4
+      },
+      {
+        "problem": "link-prediction",
+        "backend": "cpp",
+        "wins": 18
+      },
+      {
+        "problem": "local-clustering-coefficient",
+        "backend": "lagraph",
+        "wins": 2
+      },
+      {
+        "problem": "local-clustering-coefficient",
+        "backend": "networkit",
+        "wins": 4
+      },
+      {
+        "problem": "many-source-shortest-paths",
+        "backend": "boost-floyd-warshall",
+        "wins": 1
+      },
+      {
+        "problem": "many-source-shortest-paths",
+        "backend": "boost-johnson-s-all",
+        "wins": 2
+      },
+      {
+        "problem": "many-source-shortest-paths",
+        "backend": "cpp",
+        "wins": 3
+      },
+      {
+        "problem": "max-flow-min-cut",
+        "backend": "boost-dinic-edmonds-karp",
+        "wins": 3
+      },
+      {
+        "problem": "max-flow-min-cut",
+        "backend": "boost-push-relabel",
+        "wins": 1
+      },
+      {
+        "problem": "max-flow-min-cut",
+        "backend": "lemon-push-relabel",
+        "wins": 2
+      },
+      {
+        "problem": "pagerank",
+        "backend": "cpp",
+        "wins": 5
+      },
+      {
+        "problem": "pagerank",
+        "backend": "libcugraph",
+        "wins": 1
+      },
+      {
+        "problem": "single-source-shortest-paths",
+        "backend": "boost-bellman-ford-negative",
+        "wins": 3
+      },
+      {
+        "problem": "single-source-shortest-paths",
+        "backend": "boost-bidirectional-dijkstra-point",
+        "wins": 1
+      },
+      {
+        "problem": "single-source-shortest-paths",
+        "backend": "cpp",
+        "wins": 1
+      },
+      {
+        "problem": "single-source-shortest-paths",
+        "backend": "lemon",
+        "wins": 1
+      },
+      {
+        "problem": "spanning-tree-forest",
+        "backend": "cpp",
+        "wins": 6
+      },
+      {
+        "problem": "triangle-counting",
+        "backend": "cpp",
+        "wins": 6
+      }
+    ],
+    "scope": "Fastest observed backend for an identical graph, parameters, budget and implementation; incomplete coverage is explicit",
+    "benchmark_id": "extension-20261206-bounded",
+    "mode": "full",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "configured_graph_count": 9,
+    "prepared_graph_count": 9,
+    "initial_examples_per_problem": null,
+    "global_bootstrap_counts": {
+      "balanced-partitioning": 6,
+      "betweenness-centrality": 18,
+      "breadth-first-search": 12,
+      "connected-components": 18,
+      "degree-centrality": 18,
+      "k-core": 18,
+      "link-prediction": 36,
+      "local-clustering-coefficient": 12,
+      "many-source-shortest-paths": 24,
+      "max-flow-min-cut": 30,
+      "pagerank": 12,
+      "single-source-shortest-paths": 30,
+      "spanning-tree-forest": 12,
+      "triangle-counting": 18
+    },
+    "eligible_problems": 14
+  },
+  "native_unchanged": true
+}

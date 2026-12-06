@@ -1,0 +1,6 @@
+{
+  "module_path": "/tmp/graphmine-cupy-installed/graphmine/__init__.py",
+  "wheel_sha256": "9730eed2d4568b8d2a39a0cb8d7956edd35ea0386ce1b088bf723b3a60258f80",
+  "tests_source_sha256": "79a9f3ae44567d9a206ee14be70c6bce1883838a72d77207bbd6790b6b3b3c18",
+  "source_lock_packaged": true
+}

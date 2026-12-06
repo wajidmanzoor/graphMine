@@ -30,8 +30,12 @@
     "lemon::BellmanFord::addSource",
     "lemon::BellmanFord::checkedStart",
     "lemon::BellmanFord::dist",
-    "lemon::BellmanFord::predNode"
+    "lemon::BellmanFord::predNode",
+    "lemon::EdmondsKarp::run",
+    "lemon::EdmondsKarp::flow",
+    "lemon::Preflow::run",
+    "lemon::Preflow::flow"
   ],
-  "build": "GraphMine CMake compiles the seven unchanged upstream core .cc sources listed in upstream/lemon/CMakeLists.txt as a C++17 static dependency, generates the upstream config.h.in with all LP/MIP features disabled and embeds it in the native runtime. Upstream legacy global CMake policies and solver discovery are not invoked. Bellman-Ford uses exact rational operation traits with infinity and work accounting; no algorithm changes.",
+  "build": "GraphMine CMake compiles the seven unchanged upstream core .cc sources listed in upstream/lemon/CMakeLists.txt as a C++17 static dependency, generates the upstream config.h.in with all LP/MIP features disabled and embeds it in the native runtime. Upstream legacy global CMake policies and solver discovery are not invoked. Bellman-Ford uses exact rational operation traits with infinity and work accounting; no algorithm changes. Original integral EdmondsKarp and Preflow templates are used for max-flow; GraphMine applies existing exact capacity/conservation/min-cut certification after node splitting.",
   "validation": "Source provenance does not confer execution admission. Matching build, public API, independent oracle, parity and installed-consumer reports are required."
 }

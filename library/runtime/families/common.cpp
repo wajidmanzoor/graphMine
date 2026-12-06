@@ -146,7 +146,13 @@ std::string backend_support_reason(const std::string& problem, const std::string
   if (problem == "single-source-shortest-paths" && args.contains("weight_policy") &&
       args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
     return "Negative-weight shortest paths require a Bellman-Ford backend";
-  if (backend == "lemon" || backend == "boost" || backend == "boost-bellman-ford-negative") return {};
+  if (backend == "lemon" || backend.rfind("lemon-", 0) == 0 || backend == "boost" || backend.rfind("boost-", 0) == 0) return {};
+  if (backend == "networkit-louvain-leiden-networkit") {
+    if (args.contains("method") && args.at("method") != "objective_optimization")
+      return "NetworKit PLM requires method=objective_optimization";
+    return {};
+  }
+  if (backend == "networkit" && (problem=="k-core" || problem=="edge-betweenness-centrality" || problem=="group-centrality" || problem=="degree-assortativity-distribution" || problem=="community-quality-metrics")) return {};
   if (problem == "link-prediction") {
     const auto measure = args.contains("scoring_measure") ? string(args.at("scoring_measure"), "scoring_measure") : "jaccard";
     const std::map<std::string, std::string> profiles{
@@ -158,6 +164,8 @@ std::string backend_support_reason(const std::string& problem, const std::string
   }
   if (problem == "community-detection") {
     const auto method = args.contains("method") ? string(args.at("method"), "method") : "objective_optimization";
+    if (method == "spectral" || method == "asynchronous_fluid" || method == "girvan_newman")
+      return "This community method requires its supporting Python backend";
     const std::map<std::string, std::string> profiles{
         {"libcugraph-ensemble-clustering-ecg", "ecg"},
         {"libcugraph-leiden-community-detection", "leiden"},
@@ -243,6 +251,7 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
     }
   }
+  if (backend == "networkit-brandes-betweenness") return {};
   if (backend == "fastqc") {
     if (graph.directed()) return "FastQC requires undirected input";
     if (args.contains("maximal_only") && !args.at("maximal_only").as_bool())

@@ -88,7 +88,9 @@ const std::vector<Problem>& definitions() {
       return p;
     };
     const json::array gpu{
-        json::object{{"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_compiled()}}};
+        json::object{{"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_compiled()},
+          {"source_commit", cugraph_extension_compiled()
+              ? json::value("8ff922fabf4521cf540a7ac3cfae857f7edc6f10") : json::value(nullptr)}}};
     const json::array cpp_gpu{json::object{
         {"id", "libcugraph"}, {"device", "gpu"}, {"compiled", cugraph_cpp_compiled()}}};
     const auto seed = parameter("integer", nullptr, false, true);
@@ -178,6 +180,14 @@ const std::vector<Problem>& definitions() {
     };
     auto clustering_backends = networkit_exact;
     clustering_backends.push_back(lagraph_backend("exact"));
+    const auto lemon_flow_backend = [](const char* id) {
+      return json::object{{"id", id}, {"device", "cpu"}, {"compiled", lemon_compiled()},
+          {"runtime", "native"}, {"language", "C++"}, {"library", "LEMON"},
+          {"quality", "exact"}, {"license", "BSL-1.0"}, {"source", "https://lemon.cs.elte.hu"},
+          {"source_commit", "bdabbf66b2ad131199059736178664f44c69adaf"},
+          {"limits", json::object{{"capacities", "nonnegative integers; total capacity+1<2^50"},
+              {"max_split_vertices", 200000}, {"max_normalized_arcs", 1000000}}}};
+    };
     auto shortest_path_backends = gpu;
     shortest_path_backends.push_back(json::object{{"id", "lemon"}, {"device", "cpu"},
         {"compiled", lemon_compiled()}, {"runtime", "native"}, {"language", "C++"},
@@ -850,13 +860,13 @@ const std::vector<Problem>& definitions() {
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
               "modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg "
               "call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation "
-              "and returns independently checked codelength_bits.",
+              "and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman"})},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman", "spectral"})},
                {"label_propagation_iterations", positive(1000)},
                {"num_communities", parameter("integer", nullptr, false, true)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
@@ -1363,7 +1373,53 @@ const std::vector<Problem>& definitions() {
                           "vertex. Undirected simple projection. MBE-GPU count is checked against "
                           "bounded native enumeration; no size filtering.", {},
                           {{"count", port("scalar")}}, {}), maximal_biclique_count});
+    result.push_back({card("dominator-tree","dominator_tree","Dominator tree","Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": true, "description": "", "nullable": false}})json").as_object(),json::parse(R"json({"dominators": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("dominator-tree",g,a,b,w);}});
+    result.push_back({card("negative-cycles-min-mean-cycle","negative_cycles_min_mean_cycle","Negative-cycle detection","Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      json::parse(R"json({"source": {"kind": "vertex_id", "required": false, "description": "", "default": null, "nullable": true}})json").as_object(),json::parse(R"json({"detected": {"type": "scalar", "availability": "runtime_checked"}, "cycle": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("negative-cycles-min-mean-cycle",g,a,b,w);}});
+    result.push_back({card("transitive-reduction-condensation","transitive_reduction_condensation","Transitive reduction and condensation","Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "reduction", "choices": ["reduction", "condensation"], "nullable": false}})json").as_object(),json::parse(R"json({"graph": {"type": "graph", "availability": "runtime_checked"}, "mapping": {"type": "table", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("transitive-reduction-condensation",g,a,b,w);}});
+    result.push_back({card("global-min-cut","global_min_cut","Global minimum cuts","Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "edge", "choices": ["edge", "all_vertex"], "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"value": {"type": "scalar", "availability": "runtime_checked"}, "groups": {"type": "vertex_groups", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("global-min-cut",g,a,b,w);}});
+    result.push_back({card("planarity","planarity","Planarity and planar embedding","Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      json::parse(R"json({"counterexample": {"kind": "boolean", "required": false, "description": "", "default": false, "nullable": false}})json").as_object(),json::parse(R"json({"planar": {"type": "scalar", "availability": "runtime_checked"}, "embedding": {"type": "table", "availability": "runtime_checked"}, "counterexample": {"type": "edge_set", "availability": "runtime_checked"}})json").as_object(),json::array{boost_backend("boost")},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("planarity",g,a,b,w);}});
+    auto boost_rcm=boost_backend("boost");boost_rcm["quality"]="approximate";
+    result.push_back({card("graph-reordering","graph_reordering","Reorder graph vertices",
+      "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      {{"method",choice("rcm",{"rcm"})}},{{"ordering",port("table")},{"mapping",port("table")},{"bandwidth",port("scalar")}},json::array{boost_rcm},false),
+      +[](const Graph&g,const json::object&a,const std::string&b,int,Work&w){return boost_extension("graph-reordering",g,a,b,w);}});
+    result.push_back({card("edge-betweenness-centrality","edge_betweenness_centrality","Edge betweenness centrality","Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      json::parse(R"json({"normalized": {"kind": "boolean", "required": false, "description": "", "default": true, "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"scores": {"type": "edge_scores", "availability": "runtime_checked"}})json").as_object(),networkit_exact,false),
+      +[](const Graph&g,const json::object&a,const std::string&,int,Work&w){return networkit_extension("edge-betweenness-centrality",g,a,w);}});
+    result.push_back({card("degree-assortativity-distribution","degree_assortativity_distribution","Degree distribution and assortativity","Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "histogram", "choices": ["histogram", "assortativity", "mixing_matrix", "s_metric"], "nullable": false}})json").as_object(),json::parse(R"json({"value": {"type": "scalar", "availability": "runtime_checked"}, "rows": {"type": "table", "availability": "runtime_checked"}})json").as_object(),networkit_exact,false),
+      +[](const Graph&g,const json::object&a,const std::string&,int,Work&w){return networkit_extension("degree-assortativity-distribution",g,a,w);}});
+    result.push_back({card("group-centrality","group_centrality","Group centrality","Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "closeness", "choices": ["closeness", "betweenness", "degree", "greedy_betweenness"], "nullable": false}, "vertices": {"kind": "array", "required": false, "description": "", "default": [], "nullable": false}, "k": {"kind": "integer", "required": false, "description": "", "minimum": 1, "default": 1, "nullable": false}, "normalized": {"kind": "boolean", "required": false, "description": "", "default": true, "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"value": {"type": "scalar", "availability": "runtime_checked"}, "vertices": {"type": "vertex_set", "availability": "runtime_checked"}})json").as_object(),networkit_exact,false),
+      +[](const Graph&g,const json::object&a,const std::string&,int,Work&w){return networkit_extension("group-centrality",g,a,w);}});
+    result.push_back({card("community-quality-metrics","community_quality_metrics","Community quality metrics","Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+      json::parse(R"json({"mode": {"kind": "string", "required": false, "description": "", "default": "partition", "choices": ["partition", "cut"], "nullable": false}, "partition": {"kind": "array", "required": false, "description": "", "default": [], "nullable": false}, "vertices": {"kind": "array", "required": false, "description": "", "default": [], "nullable": false}, "resolution": {"kind": "number", "required": false, "description": "", "minimum": 0, "default": 1.0, "nullable": false}, "weight_mode": {"kind": "string", "required": false, "description": "", "default": "unweighted", "choices": ["unweighted", "edge_weight"], "nullable": false}})json").as_object(),json::parse(R"json({"metrics": {"type": "table", "availability": "runtime_checked"}})json").as_object(),networkit_exact,false),
+      +[](const Graph&g,const json::object&a,const std::string&,int,Work&w){return networkit_extension("community-quality-metrics",g,a,w);}});
     const auto nested_schemas = json::parse(native_parameter_schemas_json).as_object();
+    for (auto& definition : result) {
+      auto& metadata=definition.metadata;
+      const auto id=string(metadata.at("id"),"problem");
+      auto& backends=metadata.at("backends").as_array();
+      if(id=="group-centrality") metadata["quality"]="approximate"; // Shared card also contains greedy Python modes.
+      if(id=="k-core") backends.push_back(networkit_backend("networkit","exact"));
+      if(id=="betweenness-centrality") backends.push_back(networkit_backend("networkit-brandes-betweenness","exact"));
+      if(id=="community-detection") backends.push_back(networkit_backend("networkit-louvain-leiden-networkit","approximate"));
+      if(id=="many-source-shortest-paths") { backends.push_back(boost_backend("boost-johnson-s-all")); backends.push_back(boost_backend("boost-floyd-warshall")); }
+      if(id=="single-source-shortest-paths") backends.push_back(boost_backend("boost-bidirectional-dijkstra-point"));
+      if(id=="force-directed-layout") { auto b=boost_backend("boost");b["quality"]="approximate";backends.push_back(b); }
+      if(id=="subgraph-isomorphism" || id=="bounded-paths-cycles" || id=="bipartite-matching") backends.push_back(boost_backend("boost"));
+      if(id=="max-flow-min-cut") { backends.push_back(boost_backend("boost-dinic-edmonds-karp")); backends.push_back(boost_backend("boost-push-relabel")); backends.push_back(lemon_flow_backend("lemon-dinic-edmonds-karp")); backends.push_back(lemon_flow_backend("lemon-push-relabel")); }
+    }
     for (auto& definition : result) {
       auto& metadata = definition.metadata;
       const auto id = string(metadata.at("id"), "problem");
@@ -1484,7 +1540,7 @@ const std::vector<Problem>& definitions() {
         metadata.at("parameters").as_object().at("k").as_object()["minimum"] = 0;
       if (id == "maximum-independent-set") metadata["quality"] = "backend_dependent";
       if (id == "community-detection") metadata["quality"] = "parameter_dependent";
-      if (id == "seeded-local-community" || id == "force-directed-layout")
+      if (id == "seeded-local-community" || id == "force-directed-layout" || id == "graph-reordering")
         metadata["quality"] = "heuristic";
       if (id == "null-model-significance") metadata["quality"] = "statistical_estimate";
       if (id == "pagerank" || id == "personalized-pagerank" || id == "link-prediction" ||

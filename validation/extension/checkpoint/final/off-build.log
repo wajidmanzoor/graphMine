@@ -1,0 +1,255 @@
+-- Found the following ICU libraries:
+--   uc (required): /usr/lib/x86_64-linux-gnu/libicuuc.so
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- TLX CMAKE_CXX_FLAGS: -Wshadow -Wold-style-cast -std=c++20 -W -Wall -Wextra -fPIC  -Wcast-qual -Winit-self -Wnoexcept -Woverloaded-virtual -Wredundant-decls
+-- DHB uses 64 bit vertex IDs.
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- sphinx-build not found. Disable documentation targets
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX 
+-- Configuring done (1.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/graphmine-ext6-native-off
+[0/2] Re-checking globbed directories...
+[1/131] Build or reuse verified pinned nauty
+Reusing verified nauty dependency: /tmp/graphmine-native-dependencies/nauty-a7aed6c76c4bcae5819a976c/install
+[2/129] Build or reuse verified pinned METIS dependencies
+Reusing verified METIS dependencies: /tmp/graphmine-native-dependencies/metis-50b019241cf3b28be9914ec8/install
+[3/128] Build or reuse verified pinned Infomap core
+Reusing verified Infomap package: /tmp/graphmine-native-dependencies/infomap-f34355022589be73d6ab1f6f/install
+[4/127] Build or reuse verified pinned GBolt executable
+Reusing verified gBolt dependency: /tmp/graphmine-native-dependencies/gbolt-0821b48bfcf4bf2d0e2ab859/install
+[5/127] Build or reuse verified pinned FAISS CPU package
+Reusing verified FAISS dependency: /tmp/graphmine-native-dependencies/faiss-0a376c39da754fa8b51b5bb8/install
+[6/125] Build or reuse verified pinned KaHyPar package
+Reusing verified KaHyPar package: /tmp/graphmine-native-dependencies/kahypar-557f50323b0f8cfe3e818648/install
+[7/125] Build or reuse verified pinned KaMIS executable
+Reusing verified KaMIS dependency: /tmp/graphmine-native-dependencies/kamis-40e0743a6235fc37d6a0c79c/install
+[8/125] Build or reuse verified pinned Mt-KaHyPar package
+Reusing verified Mt-KaHyPar package: /tmp/graphmine-native-dependencies/mt-kahypar-3ebb0d39866660d9abf59711/install
+[9/124] Build or reuse verified pinned LAGraph dependencies
+Reusing verified LAGraph dependencies: /tmp/graphmine-native-dependencies/lagraph-a4a1db2ddcfbfadc5bdfe792/install
+[10/123] Building CXX object runtime/CMakeFiles/graphmine_kahypar_worker.dir/thirdparty/kahypar_worker.cpp.o
+[11/123] Linking CXX executable runtime/graphmine-worker-kahypar
+[12/123] Building CXX object runtime/CMakeFiles/graphmine_networkit_worker.dir/thirdparty/networkit_worker.cpp.o
+[13/123] Linking CXX executable runtime/graphmine-worker-networkit
+[14/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/json_input.cpp.o
+[15/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/representation_cache.cpp.o
+[16/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/view_profiles.cpp.o
+[17/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/original_optimization.cpp.o
+[18/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/json_graph.cpp.o
+[19/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/original_mining.cpp.o
+[20/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/traversal.cpp.o
+[21/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/runtime.cpp.o
+[22/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/patterns.cpp.o
+[23/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/validation.cpp.o
+[24/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/views_input.cpp.o
+[25/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/connectivity.cpp.o
+[26/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/centrality.cpp.o
+[27/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/similarity.cpp.o
+[28/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/structure.cpp.o
+[29/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/cliques.cpp.o
+[30/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/weighted_paths.cpp.o
+[31/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/common.cpp.o
+[32/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/original_extensions.cpp.o
+[33/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/registry.cpp.o
+[34/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/subgraphs.cpp.o
+[35/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/centrality_measures.cpp.o
+[36/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/coloring.cpp.o
+[37/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/flow.cpp.o
+[38/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/reachability.cpp.o
+[39/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/bipartite.cpp.o
+[40/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/matching.cpp.o
+[41/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/sampling.cpp.o
+[42/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/spectral_centrality.cpp.o
+[43/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/density.cpp.o
+[44/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/path_profiles.cpp.o
+[45/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/enumeration.cpp.o
+[46/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/spectral.cpp.o
+[47/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/simrank.cpp.o
+[48/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/partitioning.cpp.o
+[49/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/numeric.cpp.o
+[50/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/local_community.cpp.o
+[51/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/topology.cpp.o
+[52/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/layout.cpp.o
+[53/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/influence.cpp.o
+[54/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/steiner.cpp.o
+[55/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/alignment.cpp.o
+[56/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/null_models.cpp.o
+[57/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/pattern_match.cpp.o
+[58/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/graphlets.cpp.o
+[59/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/pattern_matching.cpp.o
+[60/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/temporal_motifs.cpp.o
+[61/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/frequent_patterns.cpp.o
+[62/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/sparsification.cpp.o
+[63/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/learning.cpp.o
+[64/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/entity_resolution.cpp.o
+[65/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/comparison.cpp.o
+[66/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/anomalies.cpp.o
+[67/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/construction.cpp.o
+[68/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/supervised_learning.cpp.o
+[69/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/networkit_measures.cpp.o
+[70/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/networkit_extension.cpp.o
+[71/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/record_query.cpp.o
+[72/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/geolocation.cpp.o
+[73/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/queries.cpp.o
+[74/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/condensation.cpp.o
+[75/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/cuvs_preparation.cpp.o
+[76/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/families/embeddings.cpp.o
+[77/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/cugraph_gthinker_dense.cpp.o
+[78/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/cugraph_gthinker_stub.cpp.o
+[79/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/graph_output.cpp.o
+[80/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/io/graph_projection.cpp.o
+[81/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/faiss.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/faiss.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[82/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/gbolt.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/gbolt.cpp:6:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[83/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/nauty.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/nauty.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[84/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/infomap.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/infomap.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[85/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/cuvs_stub.cpp.o
+[86/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/faiss_preparation.cpp.o
+[87/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/nauty_similarity.cpp.o
+[88/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/kahypar.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/kahypar.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[89/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/kamis.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/kamis.cpp:6:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[90/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/mt_kahypar.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/mt_kahypar.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[91/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/metis.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/metis.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[92/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/lagraph.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/lagraph.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[93/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/gbolt_patterns.cpp.o
+[94/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/device_stub.cpp.o
+[95/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/cugraph_cpp_stub.cpp.o
+[96/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/gpu_stub.cpp.o
+[97/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/io_stub.cpp.o
+[98/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/networkit.cpp.o
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/networkit.cpp:7:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp: In function ‘std::string graphmine::detail::isolated::invoke_worker(const std::string&, std::vector<std::__cxx11::basic_string<char> >, const graphmine::IsolatedBackendOptions&, const TempDirectory&, const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, std::optional<std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > > >)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:138:35: warning: ignoring return value of ‘uintmax_t std::filesystem::file_size(const __cxx11::path&, std::error_code&)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  138 |   std::error_code ec;fs::file_size(logfile,ec);
+      |                      ~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /usr/include/c++/13/filesystem:51,
+                 from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../src/worker_process.hpp:9:
+/usr/include/c++/13/bits/fs_ops.h:153:13: note: declared here
+  153 |   uintmax_t file_size(const path& __p, error_code& __ec) noexcept;
+      |             ^~~~~~~~~
+[99/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/io/table_projection.cpp.o
+[100/123] Building CXX object runtime/CMakeFiles/graphmine_native_cli.dir/cli.cpp.o
+[101/123] Building CXX object runtime/CMakeFiles/graphmine_runtime_test.dir/tests/runtime_test.cpp.o
+[102/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/boost_graph.cpp.o
+[103/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/lemon.cpp.o
+[104/123] Building CXX object runtime/CMakeFiles/graphmine_normalizer_audit.dir/tests/normalizer_audit.cpp.o
+[105/123] Building CXX object runtime/CMakeFiles/graphmine_normalizer_golden.dir/tests/normalizer_golden.cpp.o
+[106/123] Building CXX object runtime/CMakeFiles/graphmine_runtime.dir/thirdparty/boost_extension.cpp.o
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/boost_extension.cpp: In function ‘boost::json::object graphmine::runtime::{anonymous}::mincut(const graphmine::Graph&, const boost::json::object&, graphmine::runtime::Work&)’:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/boost_extension.cpp:163:47: warning: ‘typename boost::property_traits<IndexMap>::value_type boost::stoer_wagner_min_cut(const UndirectedGraph&, WeightMap, const bgl_named_params<P, T, R>&) [with UndirectedGraph = adjacency_list<vecS, vecS, undirectedS, no_property, property<edge_weight_t, long int, property<edge_index_t, long unsigned int> > >; WeightMap = adj_list_edge_property_map<undirected_tag, long int, long int&, long unsigned int, property<edge_weight_t, long int, property<edge_index_t, long unsigned int> >, edge_weight_t>; P = iterator_property_map<__gnu_cxx::__normal_iterator<int*, std::vector<int> >, vec_adj_list_vertex_id_map<no_property, long unsigned int>, int, int&>; T = parity_map_t; R = no_property; typename property_traits<IndexMap>::value_type = long int]’ is deprecated: the named parameter interface is deprecated, use the positional boost::graph::stoer_wagner_min_cut. Removal planned for Boost 1.95. [-Wdeprecated-declarations]
+  163 |   const auto value=boost::stoer_wagner_min_cut(g,get(boost::edge_weight,g),boost::parity_map(boost::make_iterator_property_map(side.begin(),get(boost::vertex_index,g))));json::array left,right;
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/thirdparty/boost_extension.cpp:17:
+/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime/../third_party/boost_graph/upstream/include/boost/graph/stoer_wagner_min_cut.hpp:358:1: note: declared here
+  358 | stoer_wagner_min_cut(const UndirectedGraph& g, WeightMap weights, const bgl_named_params< P, T, R >& params)
+      | ^~~~~~~~~~~~~~~~~~~~
+[107/123] Linking CXX shared library runtime/libgraphmine_runtime.so.2.0.0
+[108/123] Creating library symlink runtime/libgraphmine_runtime.so.1 runtime/libgraphmine_runtime.so
+[109/123] Linking CXX shared library runtime/libgraphmine_normalizer_audit.so
+[110/123] Linking CXX executable runtime/graphmine-native
+[111/123] Linking CXX executable runtime/graphmine_selection_test
+[112/123] Linking CXX executable runtime/graphmine_matching_test
+[113/123] Linking CXX executable runtime/graphmine_views_test
+[114/123] Linking CXX executable runtime/graphmine_flow_test
+[115/123] Linking CXX executable runtime/graphmine_normalizer_golden
+[116/123] Linking CXX executable runtime/graphmine_runtime_test
+[117/123] Linking CXX executable runtime/graphmine_structure_test
+[118/123] Linking CXX executable runtime/graphmine_mining_test
+[119/123] Linking CXX executable runtime/graphmine_reference_test
+[120/123] Linking CXX executable runtime/graphmine_centrality_test
+[121/123] Building CXX object runtime/CMakeFiles/graphmine_cpu_views_golden.dir/tests/cpu_views_golden.cpp.o
+[122/123] Linking CXX executable runtime/graphmine_cpu_views_golden
+{"configuration": "/tmp/graphmine-ext6-native-off/checkpoint-config.json", "initialized_repositories": 0}

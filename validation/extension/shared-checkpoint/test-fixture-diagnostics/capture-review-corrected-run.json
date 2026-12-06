@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/pyproject.toml",
+    "-p",
+    "conftest",
+    "/tmp/graphmine-capture-review-diagnosis/test_capture_review_proposed.py",
+    "--junitxml=/tmp/graphmine-capture-review-diagnosis/corrected.xml",
+    "--basetemp=/tmp/graphmine-capture-review-diagnosis/corrected-fixtures",
+    "-p",
+    "no:cacheprovider",
+    "--confcutdir=/tmp/graphmine-capture-review-diagnosis"
+  ],
+  "seconds": 5.8358504510251805,
+  "exit_code": 0,
+  "scope": "External copied test; current rating assertion plus DOM replacement synchronization after persisted actions; original product resources"
+}

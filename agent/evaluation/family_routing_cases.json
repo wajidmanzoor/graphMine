@@ -1747,6 +1747,54 @@
       "problems": [
         "link-prediction"
       ]
+    },
+    {
+      "id": "extension-boost-reordering-direct",
+      "family": "preparation",
+      "question": "Apply reverse Cuthill-McKee to obtain a graph vertex permutation.",
+      "problems": [
+        "graph-reordering"
+      ]
+    },
+    {
+      "id": "extension-boost-reordering-vague",
+      "family": "preparation",
+      "question": "Reorder my graph vertices and report bandwidth before and after.",
+      "problems": [
+        "graph-reordering"
+      ]
+    },
+    {
+      "id": "extension-boost-reordering-near-miss",
+      "family": "preparation",
+      "question": "Extract the subgraph induced by these vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "extension-pygsp-wavelets-direct",
+      "family": "spectral",
+      "question": "Compute Mexican-hat spectral graph-wavelet coefficients for this scalar vertex signal.",
+      "problems": [
+        "graph-wavelets"
+      ]
+    },
+    {
+      "id": "extension-pygsp-wavelets-vague",
+      "family": "spectral",
+      "question": "Analyze this graph signal at several wavelet scales, retaining each vertex and low-frequency response.",
+      "problems": [
+        "graph-wavelets"
+      ]
+    },
+    {
+      "id": "extension-pygsp-wavelets-near-miss",
+      "family": "spectral",
+      "question": "Compute the smallest Laplacian eigenvalues and eigenvectors without filtering a signal.",
+      "problems": [
+        "laplacian-eigenpairs"
+      ]
     }
   ]
 }

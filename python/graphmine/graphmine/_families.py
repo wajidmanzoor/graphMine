@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "2575f5a32febeeab2d9cc3019af1802fb01b416ff11c8444380b42c5947dca07"
+SOURCE_SHA256 = "443898533db74f7012610c4b2829ff87f7e438eec4408dc8803a25ffbf35db96"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -185,7 +185,8 @@ FAMILIES = [{'id': 'records',
                'negative-edge-sampling',
                'graph-generators',
                'line-graph-projection',
-               'graph-summarization']},
+               'graph-summarization',
+               'graph-reordering']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
   'description': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute '
@@ -196,7 +197,8 @@ FAMILIES = [{'id': 'records',
                'graph-signal-denoising',
                'persistent-homology',
                'resistance-distance',
-               'spectral-embedding']},
+               'spectral-embedding',
+               'graph-wavelets']},
  {'id': 'statistics',
   'title': 'Statistics & anomalies',
   'description': 'Is this unusual compared with a baseline or a random graph? Detect graph anomalies under '
@@ -1161,7 +1163,17 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                         'Dedensification preserves original typed vertices '
                                                         'and adds identified compressor nodes. No k-SNAP or '
                                                         'learned compression is claimed.',
-                                         'topic': 'graph_summarization'}},
+                                         'topic': 'graph_summarization'},
+                 'graph-reordering': {'title': 'Reorder graph vertices',
+                                      'description': 'Return a complete vertex permutation and inverse '
+                                                     'position mapping for a declared reordering heuristic. '
+                                                     'Reverse Cuthill-McKee uses the simple undirected '
+                                                     'projection, dropping loops and collapsing reciprocal '
+                                                     'or parallel edges; weights are ignored. Report '
+                                                     'before/after adjacency bandwidth without claiming '
+                                                     'minimum bandwidth or guaranteed improvement. Preserve '
+                                                     'typed original IDs.',
+                                      'topic': 'graph_reordering'}},
  'spectral': {'laplacian-eigenpairs': {'title': 'Compute Laplacian eigenvalues and eigenvectors',
                                        'description': 'Native LAPACK symmetric eigensolver with '
                                                       'independently recomputed absolute residual and '
@@ -1206,7 +1218,20 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                     'by NetworkX to the requested scale. Repeated '
                                                     'eigenvalues permit nonunique rotations/signs; '
                                                     'dimensions must be smaller than vertex count.',
-                                     'topic': 'spectral_embedding'}},
+                                     'topic': 'spectral_embedding'},
+              'graph-wavelets': {'title': 'Analyze a graph signal at wavelet scales',
+                                 'description': 'Spectral Mexican-hat graph-wavelet analysis of a finite '
+                                                'scalar signal on an undirected nonnegative-strength graph. '
+                                                'Reject loops, sum parallel strengths, use unit strength '
+                                                'when absent and retain isolates. Use a full float64 '
+                                                'Laplacian eigenbasis with explicit residual and '
+                                                'orthogonality checks; combinatorial or symmetric-normalized '
+                                                'Laplacian with zero isolated rows. Return each original '
+                                                'typed vertex with low-pass and ordered wavelet '
+                                                'coefficients, plus filter scales. At least one positive '
+                                                'edge is required. Exact spectral method; no Chebyshev '
+                                                'approximation or exact-arithmetic claim.',
+                                 'topic': 'graph_wavelets'}},
  'statistics': {'graph-anomalies': {'title': 'Rank graph entities against a declared reference',
                                     'description': 'Native structural and numeric features for vertices, '
                                                    'original edge instances or supplied induced subgraphs. '
@@ -1760,15 +1785,6 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                 'simple graph. Drop loops, collapse parallel edges with '
                                                 'minimum positive length; return original typed endpoint '
                                                 'IDs. Weighted normalization follows NetworkX; no sampling.'},
- 'negative_edge_sampling': {'title': 'Negative edge sampling',
-                            'description': 'Sampling without replacement from missing nonloop pairs on '
-                                           'simple directed or undirected topology. The default '
-                                           'distribution=uniform is uniform; explicit upstream uses the '
-                                           "selected backend's distribution without a uniformity guarantee. "
-                                           'Drop loops, collapse parallel edges and ignore weights. Return '
-                                           'exactly count pairs with original typed IDs; directed pairs '
-                                           'retain orientation. Reject count above the available nonedge '
-                                           'count.'},
  'current_flow_centrality': {'title': 'Current-flow centrality',
                              'description': 'Exact numerical current-flow betweenness or closeness on a '
                                             'connected simple undirected graph with positive conductances. '
@@ -2046,6 +2062,15 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                           'original endpoint mappings; bipartite projection restores '
                                           'original typed vertex IDs and uses common-neighbor counts as '
                                           'weights.'},
+ 'negative_edge_sampling': {'title': 'Negative edge sampling',
+                            'description': 'Sampling without replacement from missing nonloop pairs on '
+                                           'simple directed or undirected topology. The default '
+                                           'distribution=uniform is uniform; explicit upstream uses the '
+                                           "selected backend's distribution without a uniformity guarantee. "
+                                           'Drop loops, collapse parallel edges and ignore weights. Return '
+                                           'exactly count pairs with original typed IDs; directed pairs '
+                                           'retain orientation. Reject count above the available nonedge '
+                                           'count.'},
  'graph_summarization': {'title': 'SNAP aggregation and dedensification',
                          'description': 'NetworkX SNAP aggregation by declared node/edge attributes, or '
                                         'dedensification at a degree threshold. Preserve direction, drop '
@@ -2075,4 +2100,21 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                          'parallel edges, ignore weights and edge labels; '
                                                          'optionally preserve vertex type labels. Canonical '
                                                          'IDs use a backend/version namespace; mappings '
-                                                         'preserve original typed IDs.'}}
+                                                         'preserve original typed IDs.'},
+ 'graph_reordering': {'title': 'Graph reordering',
+                      'description': 'Return a complete vertex permutation and inverse position mapping for '
+                                     'a declared reordering heuristic. Reverse Cuthill-McKee uses the simple '
+                                     'undirected projection, dropping loops and collapsing reciprocal or '
+                                     'parallel edges; weights are ignored. Report before/after adjacency '
+                                     'bandwidth without claiming minimum bandwidth or guaranteed '
+                                     'improvement. Preserve typed original IDs.'},
+ 'graph_wavelets': {'title': 'Spectral graph wavelets',
+                    'description': 'Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on '
+                                   'an undirected nonnegative-strength graph. Reject loops, sum parallel '
+                                   'strengths, use unit strength when absent and retain isolates. Use a full '
+                                   'float64 Laplacian eigenbasis with explicit residual and orthogonality '
+                                   'checks; combinatorial or symmetric-normalized Laplacian with zero '
+                                   'isolated rows. Return each original typed vertex with low-pass and '
+                                   'ordered wavelet coefficients, plus filter scales. At least one positive '
+                                   'edge is required. Exact spectral method; no Chebyshev approximation or '
+                                   'exact-arithmetic claim.'}}

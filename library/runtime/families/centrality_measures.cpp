@@ -239,6 +239,9 @@ json::object betweenness(const Graph& graph, const json::object& args, const std
         adjacency[u].push_back(arc.target);
       }
     scores = original_betweenness(adjacency, device, work);
+  } else if (backend == "networkit-brandes-betweenness") {
+    const auto response=networkit_call(input,mode=="edge_weight","brandes",{},work);
+    for(const auto& x:response.at("scores").as_array()) scores.push_back(number(x,"betweenness"));
   } else
     scores = cugraph_betweenness(input, device, work);
   require(scores.size() == n, "GPU betweenness returned an incomplete score vector");

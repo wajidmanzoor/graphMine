@@ -1,0 +1,25 @@
+{
+  "scope": "Environment-only repair for final agent chart compiler check",
+  "reason": "Missing vega-lite in checkout visualization/node_modules",
+  "command": [
+    "npm",
+    "ci",
+    "--offline",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "packages_added": 85,
+  "lockfile": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/visualization/package-lock.json",
+  "lockfile_sha256": "fbd703d6783309d4a99af4cbf29fa89d4c284fae4397117fdc29769685a9d89c",
+  "versions": {
+    "vega": "6.4.0",
+    "vega-lite": "6.4.3",
+    "vega-embed": "7.3.0",
+    "vega-interpreter": "2.3.2"
+  },
+  "source_files_changed": false,
+  "rerun_nodeid": "agent/tests/test_rich_analysis.py::test_real_compiler_renders_composed_chart_and_binds_only_answer_data",
+  "junit": "/tmp/graphmine-rich-analysis-environment.xml",
+  "log": "/tmp/graphmine-rich-analysis-environment.log"
+}

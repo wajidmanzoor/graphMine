@@ -1,0 +1,168 @@
+{
+  "scope": {
+    "candidate_ids": [
+      95,
+      98
+    ],
+    "profiles": {
+      "max-flow-min-cut": [
+        "lemon-dinic-edmonds-karp",
+        "lemon-push-relabel"
+      ]
+    }
+  },
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "https://lemon.cs.elte.hu",
+    "version": "1.3.1",
+    "commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+    "revision_control": "Mercurial",
+    "source_form": "unchanged subset of the official release archive",
+    "archive_url": "https://lemon.cs.elte.hu/pub/sources/lemon-1.3.1.tar.gz",
+    "archive_sha256": "71b7c725f4c0b4a8ccb92eb87b208701586cf7a96156ebd821ca3ed855bad3c8",
+    "revision_evidence": "upstream/.hg_archival.txt",
+    "snapshot_selection": [
+      "lemon/**",
+      "cmake/**",
+      "CMakeLists.txt",
+      "LICENSE",
+      "AUTHORS",
+      "README",
+      "NEWS",
+      ".hg_archival.txt",
+      ".hgtags"
+    ],
+    "selection_note": "Only upstream source/build support and notices are copied. Demos, tests and generated HTML documentation are omitted. Every selected file is byte-identical to the archive.",
+    "source_lock": "SOURCE_LOCK.json",
+    "source_lock_sha256": "d537aefab623a89276dd61ca75a29ab97719f90140c1559ae2b4532bc61f319e",
+    "license": "BSL-1.0",
+    "license_path": "upstream/LICENSE",
+    "license_sha256": "0057760df95992e06a0bc78f5632a389a03744f6725e497cedd85bc21e39b28a",
+    "patches": [],
+    "entrypoints": [
+      "lemon::BellmanFord::init",
+      "lemon::BellmanFord::addSource",
+      "lemon::BellmanFord::checkedStart",
+      "lemon::BellmanFord::dist",
+      "lemon::BellmanFord::predNode",
+      "lemon::EdmondsKarp::run",
+      "lemon::EdmondsKarp::flow",
+      "lemon::Preflow::run",
+      "lemon::Preflow::flow"
+    ],
+    "build": "GraphMine CMake compiles the seven unchanged upstream core .cc sources listed in upstream/lemon/CMakeLists.txt as a C++17 static dependency, generates the upstream config.h.in with all LP/MIP features disabled and embeds it in the native runtime. Upstream legacy global CMake policies and solver discovery are not invoked. Bellman-Ford uses exact rational operation traits with infinity and work accounting; no algorithm changes. Original integral EdmondsKarp and Preflow templates are used for max-flow; GraphMine applies existing exact capacity/conservation/min-cut certification after node splitting.",
+    "validation": "Source provenance does not confer execution admission. Matching build, public API, independent oracle, parity and installed-consumer reports are required."
+  },
+  "checks": {
+    "focused_native": {
+      "tests": 107,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_seconds": 1.511
+    },
+    "installed_native_consumers": {
+      "scope": "Installed C and C++17 targets: lemon nonnegative, signed and cutoff shortest paths plus both original LEMON flow algorithms with terminal capacities",
+      "passed_calls": 14,
+      "binaries_and_license": {
+        "/tmp/graphmine-lemon-flow-install/lib/libgraphmine_runtime.so.2.0.0": "32c4a751189e87ddb8774e8acb7d432eb4469e3ca963c4442b38156b27e019da",
+        "/tmp/graphmine-lemon-flow-install/share/graphmine/licenses/lemon/LICENSE": "0057760df95992e06a0bc78f5632a389a03744f6725e497cedd85bc21e39b28a"
+      },
+      "solver_in_process_no_child_execve": true,
+      "binaries_unchanged": true,
+      "consumer_source_sha256": {
+        "CMakeLists.txt": "10265b6012befe45104b84221d9c5656f993b933377925a7981b00ed7c070cd0",
+        "main.c": "164b5d0140a3a7489a5b80c2720232a79b4cdd9e2ac0dd4c0cdb78323ef1a22a",
+        "main.cpp": "4e5061bf91d91852dc24b88dd2c1bad2e470035ce6ac017ddcc3c8879fd3ce68"
+      },
+      "validator_sha256": "19003635a50532f151d6705654f157fe60a60693d1ebbd6d7fb6108a89cb07f9",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 7,
+          "executable_sha256": "df9daad69c7977fd9214b2117956485aa4e562f1310b1d8e5133e1ad599951bf",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-lemon-flow/validation/extension/lemon-flow/installed/c-execve.log",
+          "execve_sha256": "2978a05f33d52f2c260441069c0ce733714d0f4701c0b69ee7979c5ef9639ecf",
+          "results_sha256": "0ea0ddf52ce563a0ea382e638ff54feef1a1eadb604d33f4575263de5c56508e"
+        },
+        {
+          "language": "cpp",
+          "requests": 7,
+          "executable_sha256": "5919508506608714a3dd2ef2bce88ab0bf4ca1569897792c0c148dd88d25db8d",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-lemon-flow/validation/extension/lemon-flow/installed/cpp-execve.log",
+          "execve_sha256": "a61d47c944e8ca07f58c00e0d4b8e9b9e25a273c12604bb7cc364ead7a8e8372",
+          "results_sha256": "1a535896680327d1c49770ec7a2483abb6e3213b4a69e4240a7335990df2f31e"
+        }
+      ]
+    },
+    "cuda_off_ctest": {
+      "passed": 53,
+      "failed": 0,
+      "elapsed_seconds": 14.16
+    },
+    "optional_off": "Both profiles compiled=false and return backend_unavailable; cpp still returns the exact optimum",
+    "family_catalog_site_contracts": "passed"
+  },
+  "timings": [
+    {
+      "name": "focused",
+      "wall_seconds": 1.6869456800632179,
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-off-ctest",
+      "wall_seconds": 14.177962334011681,
+      "exit_code": 0
+    },
+    {
+      "name": "families",
+      "wall_seconds": 5.611534501076676,
+      "exit_code": 0
+    },
+    {
+      "name": "generated-check",
+      "wall_seconds": 0.5151783640030771,
+      "exit_code": 0
+    },
+    {
+      "name": "site-check",
+      "wall_seconds": 0.5787402939749882,
+      "exit_code": 0
+    },
+    {
+      "name": "formal-sync",
+      "wall_seconds": 0.09058633295353502,
+      "exit_code": 0
+    }
+  ],
+  "reused": {
+    "upstream": "Unchanged existingLEMON1.3.1 snapshot,lock,license and CMake dependency integration; no fetch/source edits",
+    "certificate": "Existing exact native flow normalizer, node-splitting, restored-edge allocation, capacity/conservation and min-cut equality certification reused fromBoost batch",
+    "compiled_checks": "FreshON and dependencyOFF native builds; full53CTest ranON once, OFF checkedcatalog/unavailable/defaultcpp only",
+    "installed_timing": "14C/C++calls traced and hash-bound; full helper process duration was not captured separately"
+  },
+  "limits": [
+    "Original lemon::EdmondsKarp::run and lemon::Preflow::run; Preflow completes both phases to return feasible flow. Stable candidateID95 retained, actual methodEdmondsKarp documented; no Dinic/BoykovKolmogorov claim.",
+    "Nonnegative integer capacities and total edgecapacity+1<2^50; max200000splitnodes/1000000normalizedarcs. Fractional/oversizedcapacities explicitly rejected.",
+    "Original graph loops receive zero flow; parallels normalized thenallocated back to originaledgeIDs. Undirected edgeinstances receive two directed assignments.",
+    "Optional vertex capacities include source/sink; splitvertexcut capacity independently equals reportedflow. Exhaustive splitcut enumeration provides an independent smallgraph optimalityoracle.",
+    "CPUonly unchanged inprocessoriginalsource; installed C/C++14calls execute no child/Pythonprocess. Defaultcppordering unchanged."
+  ],
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "combined_native_build_and_audits": "pending",
+    "performance_and_model_training": "Phase6 pending"
+  },
+  "evidence_artifacts": {
+    "validation/extension/lemon-flow/focused.xml": "2e89de37522291ff2636591b3e7b630df4034257cb8f88a8b51a963a38722737",
+    "validation/extension/lemon-flow/focused.xml.native.metadata.json": "5c8c4916e0bed32d8db3c0d7c1d5c58e71b6c6be5ecfa2e1befc9cc3fa3b5f77",
+    "validation/extension/lemon-flow/installed/c-execve.log": "2978a05f33d52f2c260441069c0ce733714d0f4701c0b69ee7979c5ef9639ecf",
+    "validation/extension/lemon-flow/installed/c-results.json": "0ea0ddf52ce563a0ea382e638ff54feef1a1eadb604d33f4575263de5c56508e",
+    "validation/extension/lemon-flow/installed/cpp-execve.log": "a61d47c944e8ca07f58c00e0d4b8e9b9e25a273c12604bb7cc364ead7a8e8372",
+    "validation/extension/lemon-flow/installed/cpp-results.json": "1a535896680327d1c49770ec7a2483abb6e3213b4a69e4240a7335990df2f31e",
+    "validation/extension/lemon-flow/installed/summary.json": "3d280ded86bd4a168c9cc9ba229cbac455d0fb784771c5a478e6f4220a7e66c9",
+    "validation/extension/lemon-flow/optional-off.json": "e69826486217e2e5cdeee6cf6cee9467ea54433e639a36f48f9f14060eea94ee",
+    "validation/extension/lemon-flow/timings.json": "2ff25271e9c7c9daf0b8345c5ed04b5ce09360f0faf847768624b78f5489c7c8"
+  }
+}

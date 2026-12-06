@@ -11,6 +11,38 @@ _algorithms: dict[tuple[str, str], Algorithm] = {}
 _loaded = False
 _load_lock = RLock()
 
+# Preserve the reference implementations that existed before the extension
+# catalog. Adding another provider must not replace an exact default with a
+# heuristic, change record-query semantics, or select a GPU-only implementation.
+# All other original problems use the existing NetworkX preference below.
+_REFERENCE_DEFAULT_BACKENDS = {
+    "balanced-partitioning": "scipy",
+    "common-neighbors": "python",
+    "densest-k-subgraph": "scipy",
+    "edge-filter": "python",
+    "entity-resolution": "rapidfuzz",
+    "frequent-subgraphs": "igraph",
+    "graph-aggregate": "python",
+    "graph-anomalies": "scipy",
+    "graph-signal-denoising": "cvxpy",
+    "group-steiner-tree": "scipy",
+    "hypergraph-partitioning": "scipy",
+    "knn-graph": "scipy",
+    "laplacian-eigenpairs": "scipy",
+    "neighborhood-sampling": "numpy",
+    "neighbors": "python",
+    "network-alignment": "scipy",
+    "node-lookup": "python",
+    "persistent-homology": "gudhi",
+    "quasi-cliques": "scipy",
+    "query-paths": "python",
+    "query-subgraph": "python",
+    "random-walks": "numpy",
+    "simrank": "scipy",
+    "single-graph-frequent-subgraphs": "igraph",
+    "spectral-sparsification": "scipy",
+}
+
 
 def register(
     *,
@@ -64,7 +96,11 @@ def _load_unlocked():
             nx_cugraph_extension,
             pyg_learning,
             dgl_learning,
+            sklearn_spectral,
+
             scipy_extension,
+            pygsp_wavelets,
+            cupy_spectral,
             construction,
             density,
             entity_resolution,
@@ -135,8 +171,9 @@ def reference_algorithm(problem: str, backend: str | None = None) -> Algorithm:
     matches = [a for (p, _), a in _algorithms.items() if p == problem]
     if not matches:
         raise UnsupportedProblem(f"No executable integration for {problem!r}")
-    if (problem, "networkx") in _algorithms:
-        return _algorithms[problem, "networkx"]
+    preferred = _REFERENCE_DEFAULT_BACKENDS.get(problem, "networkx")
+    if (problem, preferred) in _algorithms:
+        return _algorithms[problem, preferred]
     return sorted(matches, key=lambda a: a.backend)[0]
 
 
