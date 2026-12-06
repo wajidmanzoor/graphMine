@@ -634,6 +634,21 @@ runtime, algorithm or source-bound validation input. All three jobs in final
 passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
 
+## High-priority FAISS focused acceptance
+
+CSV 358 has an optional native CPU HNSW profile at the exact planned source pin.
+`GRAPHMINE_WITH_FAISS=ON` builds unchanged `IndexHNSWFlat` behind an isolated
+worker; explicit approximate mode leaves the exact default intact. The CSV tier
+is corrected to C++ CPU from the source API. GPU IVF/CAGRA remain outstanding.
+
+All 37 focused cases and 307 native completion checks passed, along with 42
+native oracle suites, 53 enabled CTest checks, 59 CUDA-off checks, two installed
+C/C++17 worker traces and 75 focused Python checks (34 optional skips). The
+declared ten-query subset of a 100-vector fixture achieved recall@3=1.0; this
+is fixture evidence, not a general recall guarantee. The native audit verified
+86 CPU profiles with no issues. Source, build cache, native BLAS/LAPACK and
+installed hashes are recorded in `high_faiss_checks.json`. This row remains
+**fixtures passed** until the shared broad Python/agent checkpoint.
 
 ## High nauty focused acceptance
 

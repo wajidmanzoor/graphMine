@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "ab2218ce3efa2917fe9771143d5470b9cec2a3f8480b752ec354a01e2ed5402b"
+SOURCE_SHA256 = "f13098df35ce5af30dd4a8cdeda5e97dbfb02c883c626cf656fb6b2a5c113eee"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -754,10 +754,10 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                  'knn-graph': {'title': 'Connect nearby feature vectors',
                                'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
                                               'graphs with self-exclusion and typed vector IDs. Exact '
-                                              'exhaustive search is the default; cuVS requires explicit '
-                                              'approximate search. Directed, union or mutual symmetrization. '
-                                              'Cosine rejects zero vectors. Distances are recomputed from '
-                                              'original features.',
+                                              'exhaustive search is the default; FAISS HNSW and cuVS require '
+                                              'explicit approximate search. Directed, union or mutual '
+                                              'symmetrization. Cosine rejects zero vectors. Distances are '
+                                              'recomputed from original features.',
                                'topic': 'knn_graph_construction'},
                  'spectral-sparsification': {'title': 'Sample fewer edges and measure every Laplacian '
                                                       'distortion direction',

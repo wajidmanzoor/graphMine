@@ -203,6 +203,17 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
 
+### FAISS CPU HNSW (CSV 358)
+
+Optional native CPU backend calls unchanged `IndexHNSWFlat::add/search` at
+`07979b10e64d39a611196483f103b2d7b349b5f7` from https://github.com/facebookresearch/faiss.
+The MIT license is retained and installed. `GRAPHMINE_WITH_FAISS` builds the
+generic CPU static library with GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK,
+compiler and source bytes are recorded in the verified dependency cache.
+The adapter requires explicit approximate search, preserving exact default.
+CSV 358's CUDA tier is corrected to native C++ CPU for this HNSW entrypoint;
+GPU IVF/CAGRA are not included. Distances are recomputed from original features
+for retrieved candidates; candidate membership remains approximate.
 ### nauty 2.9.3 (CSV 246)
 
 Optional isolated native CPU worker calls unchanged `densenauty` from the
