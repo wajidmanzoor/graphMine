@@ -367,7 +367,7 @@ def capabilities(repository_root):
                 current = next((b for b in card["backends"] if b["id"] == backend["id"]), None)
                 if current is not None:
                     current.update({k: v for k, v in backend.items()
-                                    if k not in {"id", "compiled", "execution"}})
+                                    if k not in current})
             else:
                 card["backends"].append({**backend, "compiled": False, "verified": False,
                                          "evidence": [], "verified_devices": []})

@@ -292,6 +292,7 @@ def catalog():
         for backend in card["backends"]:
             if backend["runtime"] == "native":
                 installed = live.get((card["id"], backend["id"]), {})
+                backend.update(installed)
                 backend["compiled"] = installed.get("compiled", False)
                 # A standalone runtime exposes the same IDs through stubs. Its
                 # execution description, like compilation, belongs to that

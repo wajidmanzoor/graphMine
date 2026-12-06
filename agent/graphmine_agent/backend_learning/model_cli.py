@@ -15,6 +15,7 @@ def actions(parser):
     for name in ("train", "report", "rollback"):
         command = commands.add_parser(name)
         command.add_argument("--data-dir", type=Path)
+        command.add_argument("--runtime-evidence", type=Path)
         command.add_argument("--model-dir", type=Path)
         command.add_argument("--seed", type=int, default=1729)
         command.add_argument("--epochs", type=int, default=400)
@@ -39,7 +40,7 @@ def comparison_report(rows, cards, model_dir, implementation, options=None):
         return dict(live_ready=False, recommendation='keep_native', model_error=type(error).__name__, skipped_rows=skipped)
 
 
-def native_context(settings, data):
+def native_context(settings, data, runtime_evidence=None):
     import sys
     before = {key: os.environ.get(key) for key in ("CUDA_VISIBLE_DEVICES", "GRAPHMINE_NATIVE_LIBRARY")}
     paths = list(sys.path)
@@ -57,9 +58,12 @@ def native_context(settings, data):
         # Fitting and reporting need only CPU catalog metadata, never CUDA execution.
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
         install(evidence, Path(data) / "reports/model-evidence-hashes.json")
-        caps = evidence.capabilities(native_root)
+        from .offline_runtime import capabilities
+        caps = capabilities(native_root, runtime_evidence)
         implementation = implementation_hash()
         admitted = hashlib.sha256((native_root / "catalog/native_execution_evidence.json").read_bytes()).hexdigest()
+        if runtime_evidence is not None:
+            admitted = hashlib.sha256(admitted.encode() + Path(runtime_evidence).read_bytes()).hexdigest()
         return caps["problems"], implementation, admitted
     finally:
         sys.path[:] = paths
@@ -78,7 +82,7 @@ def run_command(arguments, settings=None):
     data = arguments.data_dir or settings.backend_data_dir
     model_dir = arguments.model_dir or settings.backend_model_dir
     prepare_directories(data, model_dir, root)
-    cards, implementation, admitted = native_context(settings, data)
+    cards, implementation, admitted = native_context(settings, data, getattr(arguments, "runtime_evidence", None))
     options = dict(seed=arguments.seed, epochs=arguments.epochs,
         exploration_budget=settings.backend_exploration_budget,
         temperature=settings.backend_temperature, floor=settings.backend_exploration_floor,

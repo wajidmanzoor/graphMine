@@ -44,8 +44,8 @@ def raw_features(row, schema):
     def log(value):
         return math.log1p(value) if finite(value) and value >= 0 else None
     cores, free = hw.get("total_cores"), hw.get("free_cores")
-    # Physical GPU 0 is reserved for the LLM; use the analytics GPU even on a CPU run.
-    gpu = next((g for g in hw.get("gpus", []) if g.get("index") == 1), {})
+    # Applications retain GPU 1; offline contexts identify their requested device.
+    gpu = next((g for g in hw.get("gpus", []) if g.get("index") == hw.get("benchmark_gpu_index", 1)), {})
     aggregates = {key: shape.get(key) for key in
                   ("average_degree", "degree_cv", "directed", "weighted", "bipartite_ratio")}
     aggregates.update(log_n=log(shape.get("n")), log_m=log(shape.get("m")),

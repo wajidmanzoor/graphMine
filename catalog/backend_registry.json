@@ -1915,6 +1915,56 @@
           "validation_reports": [
             "validation/extension/boost/focused.xml"
           ]
+        },
+        {
+          "id": "lemon-dinic-edmonds-karp",
+          "display_name": "lemon::EdmondsKarp",
+          "topic": "max_flow_min_cut",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "LEMON",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "quality": "exact",
+          "capabilities": [
+            "canonical_graph",
+            "typed_external_ids",
+            "integral_edge_vertex_capacities",
+            "unchanged_upstream_solver",
+            "exact_flow_cut_certificate"
+          ],
+          "validation_reports": [
+            "validation/extension/lemon-flow/focused.xml",
+            "validation/extension/lemon-flow/installed/summary.json"
+          ]
+        },
+        {
+          "id": "lemon-push-relabel",
+          "display_name": "lemon::Preflow",
+          "topic": "max_flow_min_cut",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "LEMON",
+          "license": "BSL-1.0",
+          "source": "https://lemon.cs.elte.hu",
+          "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+          "quality": "exact",
+          "capabilities": [
+            "canonical_graph",
+            "typed_external_ids",
+            "integral_edge_vertex_capacities",
+            "unchanged_upstream_solver",
+            "exact_flow_cut_certificate"
+          ],
+          "validation_reports": [
+            "validation/extension/lemon-flow/focused.xml",
+            "validation/extension/lemon-flow/installed/summary.json"
+          ]
         }
       ]
     },

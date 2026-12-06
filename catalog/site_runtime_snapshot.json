@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "8d296dbd002c0f3df61d5efe6ce76405d31e5cd628039bbf7d3dcc354b5dee6d",
+    "catalog/algo.json": "b4bcd1cfc34ecd347027351c7757f7d55ff31e3ea3528e1173a871e50f2f7e92",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -77,7 +77,7 @@
     "library/runtime/families/centrality_measures.cpp": "a4dbd429cae417acbce2b7eec47ae38bdcdffebc85ed455a92946b2020d837a8",
     "library/runtime/families/cliques.cpp": "3b9224a299b81f73d3d75ef6f708022d5eecec7d2d3ff375bcb5f7cfd85edf97",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "7ff93750c629c9c248fc7963a886fa55afd0d598fbc276a851e606fa4803e830",
+    "library/runtime/families/common.cpp": "2136594c20779e80e518db4c36e99e15e08738fc37490fc791129d1d37857759",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -86,7 +86,7 @@
     "library/runtime/families/embeddings.cpp": "8a1521409b6e971388b335ad21b1f8aaf7c29df665e32104148237c496f69a87",
     "library/runtime/families/entity_resolution.cpp": "6b61b0d8026494390a4dfdca9bc8454d1e14a7d2f48820a0bfddd93ee8e81041",
     "library/runtime/families/enumeration.cpp": "05aedb94d1e1567fc531c7c0cf65d93281e601eba664c18df423965cab290a48",
-    "library/runtime/families/flow.cpp": "516fc3639f188cf153b1b35773a22a4e9fd63befb5a5caacd7ed065a9d04725f",
+    "library/runtime/families/flow.cpp": "d0420905387309763f3694cc474bdf58a64fa3297d80d014f51d218082f47f42",
     "library/runtime/families/frequent_patterns.cpp": "c1f417bfab5ee362cb536ef46a22db9372d581dcb8579fef733bd89563456bc0",
     "library/runtime/families/geolocation.cpp": "6074f40aa4a404f5d4542d9af06bcf5164c7244795f6060cb6c80ee0d0b67c32",
     "library/runtime/families/graphlets.cpp": "16af636638ddd00c6f07f6ba5e83fd43918bf170da9489be795019c215aee51d",
@@ -126,7 +126,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "4d618ebca056d51d1b8b0d8c692fe6316026fb7a0939f042100369b9b2a97525",
+    "library/runtime/internal.hpp": "55aa7e3f80bfccc2b773ca6511d4b920b8e53b760e161c7be4ee794a555cc1d7",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -148,7 +148,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "5228f13cd1511210fabe26cdf515b5976a5ea2eff383b2161d764530da735acd",
+    "library/runtime/registry.cpp": "bb2fc2f8ce69835a90d0779ebb5dffac3974efbd81efb687659f3d433a997868",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -210,8 +210,8 @@
     "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
     "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
     "library/runtime/thirdparty/lagraph_worker.cpp": "5b4b8abac514cc245c06d2752a9153c9844fafb83a93c1054ce5c360b6ebc30b",
-    "library/runtime/thirdparty/lemon.cpp": "e005bae0dc745def1c0a9cf5d3c5bbb7483ca149bd92889fe4079700a9ff7a46",
-    "library/runtime/thirdparty/lemon_stub.cpp": "8af4d707e18f3e150ea1f74eee90474b5da7a0666ee1d7109cb3d40dd1af70b2",
+    "library/runtime/thirdparty/lemon.cpp": "73658a5fd2f79897d74502ae6dad23d8194686ec9b211af767928f951b65ed5d",
+    "library/runtime/thirdparty/lemon_stub.cpp": "f3ccbd25fab2647480f33e1d60a3f5be336c68b18bdf45aadfb9eda0af7287d7",
     "library/runtime/thirdparty/metis.cpp": "3dddd3483dc3555b3a2ec6d874d0532e1bc62f80b8c4005128f7f40928ea5779",
     "library/runtime/thirdparty/metis_protocol.hpp": "9d4cba53a48b7581ffc77b0bafd0c87c657591e0ebd61e07a0dcd919a86ac026",
     "library/runtime/thirdparty/metis_stub.cpp": "3c7a1cb6e4c920cbebf17ba36397ab7bc1dade2031845e5cab933278beff8683",
@@ -358,7 +358,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "97ff8231388a80a720032c0dae11ef9b28d7640c911f2a02aeec0b91a152becb",
+    "python/graphmine/graphmine/_catalog.json": "a61b554587e771dace483036d2f194620d0b394230d8bc799de0e6c6a64366a9",
     "python/graphmine/graphmine/_families.py": "c7c94272c13a215277a57787b10bf7b3f5a063fbdc827858da3449cdcb769622",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -421,11 +421,11 @@
     "python/graphmine/graphmine/backends/__init__.py": "b218e3f7e9db44250d8f6e2f805af2dff1526574fcd1e9f1bbed76cffcffc8e4",
     "python/graphmine/graphmine/backends/cugraph.py": "02fd27f78d761a8141b66d9e3ed1b63736fd82a947f7fad001afbc3bfd3331eb",
     "python/graphmine/graphmine/backends/cupy.py": "d008031182e466cb9f07071a7acbca70700e90e3fbe5c42f4a36cfd6a16c374d",
-    "python/graphmine/graphmine/catalog.py": "07ba034956ea6e068e169ce2b0d0248c3c34703a8144d0f00340671f99735101",
+    "python/graphmine/graphmine/catalog.py": "0dfdba478a7153e12f7bf65aa64123a169ec3ef976a35ffff0d5bf9a9fc1252d",
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
-    "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "05b14f2bbf5e063bc1453942c1064028b0e6e4b8de012f324379628879cd3db4",
+    "python/graphmine/graphmine/dispatch.py": "87655d112518f25568ce8a25f859084dc61ee846afc701ea90048bda59869712",
+    "python/graphmine/graphmine/evidence.py": "28aed4cb0e29c5998d487179cc144a2daecdbdba82d8d97687af472e467ec054",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
@@ -434,7 +434,7 @@
     "python/graphmine/graphmine/ports.py": "36448ae40ff20b06ce59afe85d703ab1ac6f714b3c2b619156c3615d42a48473",
     "python/graphmine/graphmine/reference.py": "3e4a55f923e0b003e781bc7a2d7c5a5861af5ec1b5e36d34ba53240c81c8886c",
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
-    "python/graphmine/graphmine/reference_evidence.py": "a679c9fb3877a5b77834ce4125d1b099edd6922c77168c1341b367729eb1e2fc",
+    "python/graphmine/graphmine/reference_evidence.py": "35ec247a77fb967a944ea0e0797e83be35b232deef09361a70516de98e07d847",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
     "python/graphmine/graphmine/registry.py": "ac415c4ed958f6ec3eff0d31f2a39a68893619113f04a76c146f25277ddbaa1f",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
@@ -6212,7 +6212,7 @@
           {
             "id": "networkit-label-propagation-lpa",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -6285,7 +6285,7 @@
           {
             "id": "networkit-louvain-leiden-networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7047,7 +7047,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -7180,12 +7181,13 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "lemon",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "LEMON",
@@ -7283,7 +7285,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "boost-johnson-s-all",
@@ -7370,7 +7373,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -7412,7 +7416,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "ecl-scc",
@@ -7518,7 +7523,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "numerical",
@@ -7658,13 +7664,14 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "turbo-bc",
             "device": "gpu",
             "compiled": false,
-            "execution": "original all-source GPU Brandes kernels, float32 accumulation"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "libcugraph-sampled-betweenness",
@@ -7681,7 +7688,7 @@
           {
             "id": "networkit-brandes-betweenness",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7768,7 +7775,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7875,7 +7882,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -7941,7 +7948,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8015,7 +8022,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8086,7 +8093,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8162,7 +8169,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -8362,7 +8369,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "kpar",
@@ -8442,7 +8450,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "libcugraph-overlap-coefficient-link",
@@ -8629,7 +8638,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "stochastic",
@@ -8776,7 +8786,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           }
         ],
         "quality": "exact",
@@ -8883,6 +8894,40 @@
             "license": "BSL-1.0",
             "source": "https://github.com/boostorg/graph",
             "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627"
+          },
+          {
+            "id": "lemon-dinic-edmonds-karp",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C++",
+            "library": "LEMON",
+            "quality": "exact",
+            "license": "BSL-1.0",
+            "source": "https://lemon.cs.elte.hu",
+            "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+            "limits": {
+              "capacities": "nonnegative integers; total capacity+1<2^50",
+              "max_split_vertices": 200000,
+              "max_normalized_arcs": 1000000
+            }
+          },
+          {
+            "id": "lemon-push-relabel",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C++",
+            "library": "LEMON",
+            "quality": "exact",
+            "license": "BSL-1.0",
+            "source": "https://lemon.cs.elte.hu",
+            "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+            "limits": {
+              "capacities": "nonnegative integers; total capacity+1<2^50",
+              "max_split_vertices": 200000,
+              "max_normalized_arcs": 1000000
+            }
           }
         ],
         "quality": "exact",
@@ -9055,19 +9100,19 @@
             "id": "rdmce",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "mce-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "g2-aimd",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus bounded native materialization"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -9130,19 +9175,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -9202,19 +9247,19 @@
             "id": "graphset",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gamma",
             "device": "gpu",
             "compiled": false,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "kcgpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "repaired original GPU count plus optional bounded native materialization"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -9291,7 +9336,8 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "acctd",
@@ -9351,18 +9397,19 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": false,
+            "source_commit": null
           },
           {
             "id": "kcore-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU peeling kernels"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -9426,19 +9473,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "kamis",
@@ -9501,19 +9548,19 @@
             "id": "cuda-ms",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "gpu-maximum-clique",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           },
           {
             "id": "maximum-clique-on-gpu",
             "device": "gpu",
             "compiled": false,
-            "execution": "original GPU witness plus native optimality proof"
+            "execution": "not linked in this standalone build"
           }
         ],
         "quality": "exact",
@@ -10029,7 +10076,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10081,7 +10128,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10166,7 +10213,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10245,7 +10292,7 @@
           {
             "id": "networkit",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C++",
             "library": "NetworKit",
@@ -10262,7 +10309,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "a28c903e515d1bb630709fd6ada697ad390c795b45d660f56e3f391530449cfa",
+    "implementation_sha256": "0e09f769b1208efdc50f2e2ab8e6038e7cbc82eec2103f9b107c00f43b80b861",
     "python_runtime_required": false,
     "file_readers": [
       {

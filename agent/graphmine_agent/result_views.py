@@ -204,7 +204,7 @@ _PROFILES = [
     ("graph", "Canonical graph or correspondence", ["graph", "mapping_table", "table"],
      "graph-isomorphism-canonical-labeling", ["mapping", "canonical_graph", "canonical_mapping", "isomorphic"]),
     ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
-    ("scores", "Recorded centrality scores", ["score_table", "table"],
+    ("scores", "Recorded centrality scores", ["scores", "ranked_bars", "table"],
      "edge-betweenness-centrality citation-disruption-index current-flow-centrality other-centralities structural-holes subgraph-centrality bipartite-measures reciprocity", ["scores", "value", "pairs"]),
     ("scalar", "Recorded graph measure", ["metric", "table"],
      "average-path-length-efficiency small-world-coefficients degree-assortativity-distribution", ["value", "rows"]),

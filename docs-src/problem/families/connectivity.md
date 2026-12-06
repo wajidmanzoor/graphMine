@@ -151,7 +151,7 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
+| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `lemon-dinic-edmonds-karp`, `lemon-push-relabel`, `networkx` (python; optional), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (python; optional) | `ecl-maxflow` (optional build) | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -178,6 +178,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Dinic / Edmonds–Karp / Boykov–Kolmogorov — NetworkX](https://doi.org/10.1109/TPAMI.2004.60). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Edmonds-Karp maximum flow — Boost Graph](https://doi.org/10.1109/TPAMI.2004.60). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 - [Push-relabel maximum flow — Boost Graph](https://doi.org/10.1145/48014.61051). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- [lemon::EdmondsKarp max flow](https://lemon.cs.elte.hu). LEMON1.3.1 original native templates, 2026 · [Author code](https://lemon.cs.elte.hu).
+- [lemon::Preflow max flow](https://lemon.cs.elte.hu). LEMON1.3.1 original native templates, 2026 · [Author code](https://lemon.cs.elte.hu).
 
 ## Minimum and Maximum Spanning Trees and Forests {#spanning_tree_forest}
 
@@ -225,8 +227,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Lowering IrGL to CUDA](https://arxiv.org/abs/1607.05707). Research reference, 2016 · [Author code](https://github.com/IntelligentSoftwareSystems/Galois).
 - [GARDENIA: A Domain-specific Benchmark Suite for Next-generation Accelerators](https://arxiv.org/abs/1708.04567). arXiv; ACM JETC 2018, 2017 · [Author code](https://github.com/chenxuhao/gardenia).
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
-- minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Random spanning tree sampling — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Group Steiner Tree {#group_steiner_tree}
 

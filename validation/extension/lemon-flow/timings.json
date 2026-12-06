@@ -1,0 +1,32 @@
+[
+  {
+    "name": "focused",
+    "wall_seconds": 1.6869456800632179,
+    "exit_code": 0
+  },
+  {
+    "name": "cuda-off-ctest",
+    "wall_seconds": 14.177962334011681,
+    "exit_code": 0
+  },
+  {
+    "name": "families",
+    "wall_seconds": 5.611534501076676,
+    "exit_code": 0
+  },
+  {
+    "name": "generated-check",
+    "wall_seconds": 0.5151783640030771,
+    "exit_code": 0
+  },
+  {
+    "name": "site-check",
+    "wall_seconds": 0.5787402939749882,
+    "exit_code": 0
+  },
+  {
+    "name": "formal-sync",
+    "wall_seconds": 0.09058633295353502,
+    "exit_code": 0
+  }
+]

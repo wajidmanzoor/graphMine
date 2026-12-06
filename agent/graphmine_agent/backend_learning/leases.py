@@ -1,4 +1,4 @@
-"""A shared physical-GPU-1 lease for application and offline workers."""
+"""Per-device process leases; application workers retain the GPU-1 default."""
 
 from __future__ import annotations
 
@@ -12,11 +12,13 @@ class GPULock:
         self.fd = fd
 
     @classmethod
-    def acquire(cls, data_dir=None):
+    def acquire(cls, data_dir=None, *, gpu_index=1):
+        if type(gpu_index) is not int or gpu_index < 0:
+            raise ValueError("GPU lease requires a nonnegative physical index")
         # A process lease is runtime state, not a training artifact. Use one
         # per-account location regardless of the configured data destination.
         directory = Path("/run/user") / str(os.getuid())
-        fd = os.open(directory / "graphmine-gpu-1.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        fd = os.open(directory / f"graphmine-gpu-{gpu_index}.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

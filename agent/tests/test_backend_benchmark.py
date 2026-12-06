@@ -92,7 +92,7 @@ def test_default_graph_grid_and_small_initial_selection():
     assert config["max_candidates"] is None
     cards = [dict(id=op) for op in config["problems"]]
     selected = profiles.select_graphs(config, cards)
-    assert len(selected) == 36 and all(len(choices) == 1 for choices in selected.values())
+    assert len(selected) == 39 and all(len(choices) == 1 for choices in selected.values())
     assert {s[0]["dataset"] for s in selected.values() if s[0]["source"] == "neo4j"} == {
         "yelp", "movielens-32m", "movielens-genome", "ldbc-snb"}
     assert len(profiles.parameter_grid(config["problems"]["k-cliques"])) == 3

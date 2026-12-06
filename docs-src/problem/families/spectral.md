@@ -66,12 +66,12 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
-- laplacian_spectrum / laplacian_matrix + eigh — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 - [Pinned SciPy laplacian-eigenpairs scipy-lobpcg](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 - [Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
 - [Pinned CuPy Laplacian eigenpairs cupy-lobpcg](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
 - [Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- laplacian_spectrum / laplacian_matrix + eigh — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Signal Denoising and Trend Filtering {#graph_signal_denoising}
 

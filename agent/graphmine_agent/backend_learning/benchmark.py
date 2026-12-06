@@ -83,7 +83,7 @@ def _decorate(row, job):
                benchmark_pair_id=job["benchmark_pair_id"], benchmark_attempt_key=job["benchmark_attempt_key"],
                repetition=job["repetition"], source="benchmark", is_evaluation=job["is_evaluation"],
                implementation_sha256=job["implementation_sha256"])
-    for field in ("load_regime", "pair_context", "paired_eligible_backends", "backend_order"):
+    for field in ("load_regime", "pair_context", "paired_eligible_backends", "backend_order", "benchmark_gpu_index", "runtime_source_sha256"):
         if field in job:
             row[field] = job[field]
     return row
@@ -94,13 +94,13 @@ def initial_row(job, graph, card, gpu_uuid):
 
     hardware = hardware_snapshot(leased_gpu_uuid=gpu_uuid)
     backend = job["backend"]
-    candidates = [dict(id=c["id"], device=c["device"], compiled=c["compiled"], admitted=c.get("verified", False),
+    candidates = [dict(id=c["id"], device=c["device"], compiled=c["compiled"], available=c.get("available", False), admitted=c.get("verified", False),
                        feasible=False, infeasible_reason="preflight_not_completed") for c in card["backends"]]
     row = dict(schema_version=SCHEMA_VERSION, run_id=job["run_id"], workflow_id=job["benchmark_id"],
                step_id=job["benchmark_attempt_key"], created_at=utc_now(), problem=job["problem"],
                topic_id=card["topic_id"], family=card["family"],
                parameters=safe_parameters(job["parameters"], algorithm(job["problem"]).parameters),
-               requested_device="cpu" if backend == "cpp" else "gpu", requested_backend=backend,
+               requested_device=next(b["device"] for b in card["backends"] if b["id"] == backend), requested_backend=backend,
                candidates=candidates, chosen_backend=backend, reason="forced", policy_version="feasibility-v1",
                model_version=None, eligible_backends=[], probabilities={}, selection_probability=1., hardware=hardware,
                graph_features=graph_features(graph, input_kind="graph"), outcome=None, error_code=None,
@@ -144,9 +144,10 @@ def child(request_path):
         install(evidence, Path(job["data_dir"]) / "benchmarks" / job["benchmark_id"] / "evidence-hashes.json")
         if implementation_hash() != job["implementation_sha256"]:
             raise ValueError("Native implementation changed during benchmark")
-        caps = evidence.capabilities(Path(job["repository_root"]))
+        from .offline_runtime import capabilities
+        caps = capabilities(Path(job["repository_root"]), job.get("runtime_evidence"))
         card = next(c for c in caps["problems"] if c["id"] == job["problem"])
-        allowed = [b["id"] for b in card["backends"] if b.get("verified") and b["compiled"]
+        allowed = [b["id"] for b in card["backends"] if b.get("verified") and (b["compiled"] or b.get("available"))
                    and (b["device"] == "cpu" or job["gpu_uuid"] in b.get("verified_devices", []))]
         if job["backend"] not in allowed:
             raise ValueError("Requested backend has no current evidence on this device")
@@ -160,9 +161,10 @@ def child(request_path):
         budget = Budget(**{**job["budget"], "timeout_seconds": minimum_limit(remaining, job["budget"]["timeout_seconds"])})
         run_observed(run, job["problem"], graph, context=dict(source="benchmark", workflow_id=job["benchmark_id"], execution_isolated=True,
                      is_evaluation=job["is_evaluation"], leased_gpu_uuid=job["gpu_uuid"],
+                     benchmark_gpu_index=job.get("gpu_index", 1), runtime_evidence=job.get("runtime_evidence"),
                      backend_memory_safety=job["memory_safety"], job_timeout_seconds=remaining),
                      step_id=job["benchmark_attempt_key"], emit=emit, parameters=job["parameters"],
-                     device="cpu" if job["backend"] == "cpp" else "gpu", backend=job["backend"],
+                     device=next(b["device"] for b in card["backends"] if b["id"] == job["backend"]), backend=job["backend"],
                      gpu_device=0, allowed_backends=allowed, budget=budget)
         return 0
     except BaseException as error:
@@ -234,7 +236,7 @@ async def run_attempt(job, row, directory, *, python, library, lock=None, comman
         except OSError:
             warnings.append("benchmark_journal_write_failed")
         try:
-            sampler = PeakSampler(process.pid, 1 if job["gpu_uuid"] else None)
+            sampler = PeakSampler(process.pid, job.get("gpu_index", 1) if job["gpu_uuid"] else None)
         except Exception:
             warnings.append("peak_sampler_failed")
         readers = [asyncio.create_task(stdout()), asyncio.create_task(stderr())]
@@ -462,7 +464,8 @@ async def collect(arguments):
     directory = Path(data_dir) / "benchmarks" / identifier
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     install(evidence, directory / "evidence-hashes.json")
-    caps, implementation = evidence.capabilities(ROOT), implementation_hash()
+    from .offline_runtime import capabilities
+    caps, implementation = capabilities(ROOT, getattr(arguments, "runtime_evidence", None)), implementation_hash()
     cards = [c for c in caps["problems"] if sum(b.get("verified", False) for b in c["backends"]) > 1]
     if arguments.problems:
         missing = set(arguments.problems) - {c["id"] for c in cards}
@@ -471,17 +474,22 @@ async def collect(arguments):
         cards = [c for c in cards if c["id"] in arguments.problems]
     if not cards:
         raise ValueError("No admitted multi-backend problems")
-    gpu = next((g for g in hardware_snapshot()["gpus"] if g["index"] == 1), None)
-    if gpu is None:
-        raise ValueError("Physical GPU 1 is unavailable")
+    gpu_index = getattr(arguments, "gpu_index", 1)
+    gpu = next((g for g in hardware_snapshot()["gpus"] if g["index"] == gpu_index), None)
+    if gpu is None and gpu_index is not None:
+        raise ValueError(f"Requested physical GPU {gpu_index} is unavailable")
+    gpu = gpu or {"index": None, "uuid": None}
     for card in cards:
         for backend in card["backends"]:
-            if backend.get("verified") and backend["device"] == "gpu" and gpu["uuid"] not in backend.get("verified_devices", []):
-                raise ValueError("An admitted backend lacks evidence on physical GPU 1")
+            if backend.get("verified") and backend["device"] == "gpu" and gpu["uuid"] is None:
+                backend["verified"] = False
+            elif backend.get("verified") and backend["device"] == "gpu" and gpu["uuid"] not in backend.get("verified_devices", []):
+                raise ValueError(f"An admitted backend lacks evidence on requested physical GPU {gpu_index}")
     frozen_code = code_hash()
     manifest = dict(schema_version=1, mode=mode, is_evaluation=is_evaluation, config=config,
                     implementation_sha256=implementation, native_library_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),
-                    benchmark_code_sha256=frozen_code, gpu_index=1, gpu_uuid=gpu["uuid"],
+                    benchmark_code_sha256=frozen_code, gpu_index=gpu_index, gpu_uuid=gpu["uuid"],
+                    runtime_evidence_sha256=hashlib.sha256(arguments.runtime_evidence.read_bytes()).hexdigest() if getattr(arguments, "runtime_evidence", None) else None,
                     load_regimes=arguments.load_regimes, busy_cpu_workers=arguments.busy_cpu_workers,
                     load_warmup_seconds=arguments.load_warmup_seconds,
                     problems=[dict(problem=c["id"], backends=[b["id"] for b in c["backends"] if b.get("verified")]) for c in cards])
@@ -522,6 +530,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--child", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--benchmark-id")
+    parser.add_argument("--runtime-evidence", type=Path, help="Explicit source-bound offline Python correctness report")
     parser.add_argument("--config", type=Path, default=ROOT / "benchmarks/backend_selection.json")
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--model-dir", type=Path)
@@ -535,6 +544,8 @@ def main(argv=None):
     parser.add_argument("--load-regimes", help="idle,busy_cpu; full collection defaults to both")
     parser.add_argument("--busy-cpu-workers", type=int, default=2)
     parser.add_argument("--load-warmup-seconds", type=float, default=65.)
+    parser.add_argument("--gpu-index", type=lambda value: None if value == "none" else int(value), default=1,
+                        help="Physical GPU index for this offline collection, or none for CPU only (default: 1)")
     parser.add_argument("--full", action="store_true", help="explicitly run the complete grid instead of the small bootstrap")
     parser.add_argument("--is-evaluation", action="store_true", help="exclude this collection from all model training")
     args = parser.parse_args(argv)

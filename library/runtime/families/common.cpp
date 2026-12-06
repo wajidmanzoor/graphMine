@@ -146,7 +146,7 @@ std::string backend_support_reason(const std::string& problem, const std::string
   if (problem == "single-source-shortest-paths" && args.contains("weight_policy") &&
       args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
     return "Negative-weight shortest paths require a Bellman-Ford backend";
-  if (backend == "lemon" || backend == "boost" || backend.rfind("boost-", 0) == 0) return {};
+  if (backend == "lemon" || backend.rfind("lemon-", 0) == 0 || backend == "boost" || backend.rfind("boost-", 0) == 0) return {};
   if (backend == "networkit-louvain-leiden-networkit") {
     if (args.contains("method") && args.at("method") != "objective_optimization")
       return "NetworKit PLM requires method=objective_optimization";

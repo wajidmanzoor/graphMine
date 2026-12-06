@@ -159,8 +159,11 @@ def run(
 
 
 def _provenance(result, metadata):
-    result["backend"].update({key: metadata[key] for key in
-        ("runtime", "language", "library", "source_commit")})
+    for key in ("runtime", "language", "library", "source_commit"):
+        # The loaded native library identifies its actual build. A packaged
+        # catalog may have been generated with another optional configuration.
+        if metadata["runtime"] != "native" or key not in result["backend"]:
+            result["backend"][key] = metadata[key]
     from .catalog import quality
     result["backend"]["quality"] = quality(result["problem"], result.get("quality", metadata["quality"]), metadata["id"])
     return result
