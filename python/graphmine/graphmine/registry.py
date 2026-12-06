@@ -95,6 +95,7 @@ def _load_unlocked():
             centrality,
             nx_cugraph_extension,
             pyg_learning,
+            pyg_graph,
             dgl_learning,
             sklearn_spectral,
 

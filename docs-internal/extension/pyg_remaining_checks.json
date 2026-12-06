@@ -1,0 +1,73 @@
+{
+  "scope": {
+    "candidate_ids": [
+      342,
+      400,
+      401,
+      402
+    ],
+    "pending_candidate_ids": [
+      403
+    ],
+    "new_profile_count": 4,
+    "profiles": {
+      "graph-coarsening": [
+        "pytorch-geometric"
+      ],
+      "graph-learning": [
+        "pytorch-geometric-hierarchical-representation-learning",
+        "pytorch-geometric-how-powerful-are",
+        "pytorch-geometric-self-attention-pooling"
+      ]
+    }
+  },
+  "status": "121 focused fixtures passed (55 new, 66 existing PyG); installed consumer and aggregate checkpoint pending",
+  "source": {
+    "commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+    "license": "MIT",
+    "provenance": "python/graphmine/graphmine/upstream/pyg/PROVENANCE.json",
+    "unchanged_model_files": {
+      "benchmark/diff_pool.py": "4f8b4061bab265eff05d8014fe6db8bdd9910cbb5f2a839717245853aa0407d6",
+      "benchmark/gin.py": "3fbb1e116164ab653468888031ef6ba76785c6263268d121d187919d36511532",
+      "benchmark/sag_pool.py": "e0e317fbff389a9131f41f730c1929fc46ebe1aeb20373a135eadd3e4df9adaf"
+    },
+    "upstream_changes": false,
+    "reused_dependency_environment": "/tmp/graphmine-extension-checkpoint-venv/bin/python"
+  },
+  "contracts": {
+    "existing_ids_preserved": true,
+    "native_mean_graph_convolution_default_unchanged": true,
+    "classifiers": "classification only; original complete benchmark classes and dropout/readouts; fixed-epoch SGD; train-only node-feature standardization and graph fitting; original-state inference",
+    "diffpool": "minimum4 layers; fixed dense max_nodes<=128; original benchmark discards auxiliary losses and includes padding in its mean readout",
+    "gin": "trainable epsilon original GIN class; original BatchNorm and graph mean readout",
+    "sagpool": "minimum3 layers; original SAGPool score/top-k path; reject exact activated score ties across cutoff",
+    "average_pool": "supplied integer partition; original avg_pool graph construction; nonnegative undirected input; mean features; internal loops dropped; exact rational diagnostics alongside original float64 output"
+  },
+  "pending": {
+    "403": "No unchanged complete GraphConv/global_mean_pool predictor API found; primitives and a disabled-SAGPool configuration do not qualify."
+  },
+  "focused": {
+    "junit": "validation/extension/pyg-remaining/focused.xml",
+    "tests": 121,
+    "passed": 121,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "checks": [
+      "public API and typed ports",
+      "original whole-model inference reload",
+      "independent one-step SGD replay",
+      "active pooling supervised gradients",
+      "independent split metrics and final objective",
+      "held-out labels/features do not alter trained state",
+      "vertex permutation and caller RNG isolation",
+      "structural feature normalization",
+      "supplied quotient edge/feature sums and exact rationals",
+      "invalid-mode rejection and work budgets",
+      "optional PyG absence and source-tamper rejection"
+    ],
+    "new_profile_tests": 55,
+    "existing_pyg_regression_tests": 66
+  },
+  "aggregate_regressions": "not run; pending next shared freeze"
+}

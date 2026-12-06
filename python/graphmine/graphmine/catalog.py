@@ -258,6 +258,11 @@ def python_catalog(contracts=None):
             limits.update(dependency_extra="pyg", source_pin_status="656 unchanged upstream Python files and PyTorch revision verified", max_vertices=4000 if identifier == "negative-edge-sampling" else 10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["sgconv"] if bid == "pyg-sgconv" else ["gcn", "graphsage", "gat"], max_features=256, max_layers=16, max_hidden_channels=256, max_epochs=10000)
             if identifier == "negative-edge-sampling": limits["parameters"]["distribution"] = {"choices":["upstream"]}
+            from .algorithms.pyg_graph import profile_limits
+            graph_limits = profile_limits(identifier, bid)
+            limits["parameters"].update(graph_limits.pop("parameters", {}))
+            limits.update(graph_limits)
+            limits["license_file"] = "graphmine/upstream/pyg/LICENSE"
         if provider == "networkx":
             from .algorithms._networkx import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get((identifier,bid),{}))

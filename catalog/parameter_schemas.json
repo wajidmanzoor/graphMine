@@ -1413,7 +1413,10 @@
         "properties": {
           "architecture": {
             "enum": [
-              "mean_graph_convolution"
+              "mean_graph_convolution",
+              "pyg_diffpool",
+              "pyg_gin",
+              "pyg_sagpool"
             ]
           },
           "direction": {
@@ -1489,6 +1492,21 @@
           "tolerance": {
             "exclusiveMinimum": 0,
             "type": "number"
+          },
+          "hidden_channels": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
+          },
+          "pooling_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "max_nodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128
           }
         },
         "required": [

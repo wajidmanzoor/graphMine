@@ -8824,6 +8824,57 @@
           "extension_csv_ids": [
             344
           ]
+        },
+        {
+          "id": "pytorch-geometric",
+          "display_name": "Pinned original PyG 2019_pyg_average_pool",
+          "topic": "graph_coarsening",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "numerical",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "unchanged_upstream_calls",
+            "supplied_partition"
+          ],
+          "limits": {
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_features": 256,
+            "parameters": {
+              "cluster_assignment": {
+                "nullable": false
+              },
+              "feature_reduction": {
+                "choices": [
+                  "mean"
+                ]
+              },
+              "self_loop_policy": {
+                "choices": [
+                  "drop"
+                ]
+              }
+            },
+            "partition_generation": "unsupported; caller supplies every integer cluster ID",
+            "arithmetic": "upstream float64 aggregation; exact rational diagnostics provided"
+          },
+          "validation_reports": [
+            "validation/extension/pyg-remaining/focused.xml",
+            "validation/extension/pyg-remaining/installed.xml"
+          ],
+          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "extension_csv_ids": [
+            342
+          ]
         }
       ]
     },
@@ -9161,6 +9212,217 @@
         }
       ],
       "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5"
+    },
+    {
+      "id": "graph-learning",
+      "research_problem": "graph_classification_regression",
+      "usage": "graphmine-python run graph-learning",
+      "backends": [
+        {
+          "id": "pytorch-geometric-hierarchical-representation-learning",
+          "display_name": "Pinned original PyG 2018_pyg_diffpool",
+          "topic": "graph_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_graph_collection",
+            "typed_external_ids",
+            "unchanged_upstream_calls",
+            "complete_model_state"
+          ],
+          "limits": {
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_diffpool"
+                  ]
+                },
+                "layers": {
+                  "minimum": 4,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 128,
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model"
+          },
+          "validation_reports": [
+            "validation/extension/pyg-remaining/focused.xml",
+            "validation/extension/pyg-remaining/installed.xml"
+          ],
+          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "extension_csv_ids": [
+            400
+          ]
+        },
+        {
+          "id": "pytorch-geometric-how-powerful-are",
+          "display_name": "Pinned original PyG 2018_pyg_gin",
+          "topic": "graph_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_graph_collection",
+            "typed_external_ids",
+            "unchanged_upstream_calls",
+            "complete_model_state"
+          ],
+          "limits": {
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_gin"
+                  ]
+                },
+                "layers": {
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 512,
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model"
+          },
+          "validation_reports": [
+            "validation/extension/pyg-remaining/focused.xml",
+            "validation/extension/pyg-remaining/installed.xml"
+          ],
+          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "extension_csv_ids": [
+            401
+          ]
+        },
+        {
+          "id": "pytorch-geometric-self-attention-pooling",
+          "display_name": "Pinned original PyG 2019_pyg_sagpool",
+          "topic": "graph_classification_regression",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "capabilities": [
+            "optional_python_cpu",
+            "canonical_graph_collection",
+            "typed_external_ids",
+            "unchanged_upstream_calls",
+            "complete_model_state"
+          ],
+          "limits": {
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_sagpool"
+                  ]
+                },
+                "layers": {
+                  "minimum": 3,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 512,
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model"
+          },
+          "validation_reports": [
+            "validation/extension/pyg-remaining/focused.xml",
+            "validation/extension/pyg-remaining/installed.xml"
+          ],
+          "completion_gate": "focused_and_installed_fixtures_required; aggregate_regression_and_final_head_CI_pending",
+          "extension_csv_ids": [
+            402
+          ]
+        }
+      ]
     }
   ]
 }

@@ -370,11 +370,12 @@ const std::vector<Problem>& definitions() {
          node_learning},
         {card("graph-learning", "graph_classification_regression",
               "Train a permutation-invariant graph predictor",
-              "Native independent per-graph mean message passing, sum/mean pooling, and trained "
-              "linear softmax or scalar regression readout. Structural [one,in-degree,out-degree] "
-              "or declared attribute features; empty graphs pool to zeros. graph_labels uses typed "
-              "{graph,value} rows. Train-only fitted preprocessing and supervised loss, disjoint "
-              "graph splits and saved model state. Weights ignored; no cross-graph edges.",
+              "Independent graph predictors with explicit architecture: native mean_graph_convolution "
+              "preserves mean message passing, sum/mean pooling and linear classification/regression. "
+              "Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named "
+              "architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute "
+              "features; disjoint graph splits, train-only fitted preprocessing and supervised loss, "
+              "saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
               {{"task", parameter("string", nullptr, true)},
                {"graph_labels", parameter("object", nullptr, true)},
                {"split", parameter("object", nullptr, true)},

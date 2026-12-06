@@ -32,7 +32,7 @@ def shared(problem, function, quality='approximate', backend_id='pyg', library='
     card=next(c for c in packaged_catalog()['problems'] if c['id']==problem)
     OUTPUT_PORTS.setdefault(problem,{name:spec['type'] for name,spec in card['output_ports'].items()})
     parameters={k:Parameter(**{a:b for a,b in v.items() if a in Parameter.__dataclass_fields__}) for k,v in card['parameters'].items()}
-    return register(id=problem,backend=backend_id,library=library,topic_id=card['topic_id'],family=card['family'],title=card['title'],description=card['description'],parameters=parameters,quality=quality)(function)
+    return register(id=problem,backend=backend_id,library=library,topic_id=card['topic_id'],family=card['family'],title=card['title'],description=card['description'],parameters=parameters,quality=quality,input_kind=card.get('input_kind','graph'))(function)
 
 
 def fields(value,allowed,required=()):

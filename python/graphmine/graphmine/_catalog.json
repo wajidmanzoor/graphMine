@@ -2876,6 +2876,7 @@
             "max_layers": 16,
             "max_hidden_channels": 256,
             "max_epochs": 10000,
+            "license_file": "graphmine/upstream/pyg/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         },
@@ -2904,6 +2905,7 @@
             "max_layers": 16,
             "max_hidden_channels": 256,
             "max_epochs": 10000,
+            "license_file": "graphmine/upstream/pyg/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -2918,7 +2920,7 @@
       "topic_id": "graph_classification_regression",
       "family": "learning",
       "title": "Train a permutation-invariant graph predictor",
-      "description": "Native independent per-graph mean message passing, sum/mean pooling, and trained linear softmax or scalar regression readout. Structural [one,in-degree,out-degree] or declared attribute features; empty graphs pool to zeros. graph_labels uses typed {graph,value} rows. Train-only fitted preprocessing and supervised loss, disjoint graph splits and saved model state. Weights ignored; no cross-graph edges.",
+      "description": "Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
       "input_kind": "graph_collection",
       "parameters": {
         "task": {
@@ -3091,7 +3093,10 @@
             "properties": {
               "architecture": {
                 "enum": [
-                  "mean_graph_convolution"
+                  "mean_graph_convolution",
+                  "pyg_diffpool",
+                  "pyg_gin",
+                  "pyg_sagpool"
                 ]
               },
               "direction": {
@@ -3167,6 +3172,21 @@
               "tolerance": {
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "hidden_channels": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "pooling_ratio": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "max_nodes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
               }
             },
             "required": [
@@ -3204,6 +3224,174 @@
           "limits": {
             "profile_quality": "learned_estimate",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "pytorch-geometric-hierarchical-representation-learning",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_diffpool"
+                  ]
+                },
+                "layers": {
+                  "minimum": 4,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 128,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+            "license_file": "graphmine/upstream/pyg/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pytorch-geometric-how-powerful-are",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_gin"
+                  ]
+                },
+                "layers": {
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 512,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+            "license_file": "graphmine/upstream/pyg/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pytorch-geometric-self-attention-pooling",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "task": {
+                "choices": [
+                  "classification"
+                ]
+              },
+              "model_definition": {
+                "architecture": {
+                  "choices": [
+                    "pyg_sagpool"
+                  ]
+                },
+                "layers": {
+                  "minimum": 3,
+                  "maximum": 8
+                },
+                "readout": {
+                  "choices": [
+                    "mean"
+                  ]
+                }
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_graphs": 64,
+            "min_vertices_per_graph": 1,
+            "max_vertices_per_graph": 512,
+            "max_features": 256,
+            "max_hidden_channels": 128,
+            "max_epochs": 1000,
+            "min_training_classes": 2,
+            "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+            "readout": "unchanged original benchmark model; classification only",
+            "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+            "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+            "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+            "license_file": "graphmine/upstream/pyg/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
       ],
@@ -4283,6 +4471,45 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "pytorch-geometric",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "torch-geometric",
+          "license": "MIT",
+          "source": "https://github.com/pyg-team/pytorch_geometric",
+          "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {
+              "cluster_assignment": {
+                "nullable": false
+              },
+              "feature_reduction": {
+                "choices": [
+                  "mean"
+                ]
+              },
+              "self_loop_policy": {
+                "choices": [
+                  "drop"
+                ]
+              }
+            },
+            "dependency_extra": "pyg",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "max_features": 256,
+            "partition_generation": "unsupported; caller supplies every integer cluster ID",
+            "arithmetic": "upstream float64 aggregation; exact rational diagnostics provided",
+            "license_file": "graphmine/upstream/pyg/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -13245,6 +13472,7 @@
             "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
             "max_vertices": 10000,
             "max_edges": 100000,
+            "license_file": "graphmine/upstream/pyg/LICENSE",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -18202,7 +18430,8 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
             "max_vertices": 4000,
-            "max_edges": 100000
+            "max_edges": 100000,
+            "license_file": "graphmine/upstream/pyg/LICENSE"
           }
         }
       ]
@@ -18802,10 +19031,10 @@
       ]
     }
   ],
-  "native_implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+  "native_implementation_sha256": "28b38e2e80cfbc2ab40a365f06d1d7a0e6bfadd493842ba203a8cb05fed38a53",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
+    "catalog/problems.json": "bdb1f705b601f93b2fd8f46576786f303d038f9dba53f134f3e801de6b087a73",
     "catalog/topics.json": "b509e5c992822f7a2fcfc58d4ad1c86a4dcd734022659374f2c4cd54fcc9398f",
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
@@ -18945,7 +19174,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "bb2fc2f8ce69835a90d0779ebb5dffac3974efbd81efb687659f3d433a997868",
+    "library/runtime/registry.cpp": "bf3d890dac74ace49fa9d987cd2bd3bdddb36abba87aafc6cb6c1a64dd4e1eed",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",

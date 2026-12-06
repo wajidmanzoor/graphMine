@@ -665,5 +665,10 @@
   "torch_version": "2.14.1+cpu",
   "torch_commit": "5c4886908584029761b579af026dcfb627c84070",
   "patches": [],
-  "execution": "CPU profile; no optional CUDA kernels required"
+  "execution": "CPU profile; no optional CUDA kernels required",
+  "model_files": {
+    "benchmark/diff_pool.py": "4f8b4061bab265eff05d8014fe6db8bdd9910cbb5f2a839717245853aa0407d6",
+    "benchmark/gin.py": "3fbb1e116164ab653468888031ef6ba76785c6263268d121d187919d36511532",
+    "benchmark/sag_pool.py": "e0e317fbff389a9131f41f730c1929fc46ebe1aeb20373a135eadd3e4df9adaf"
+  }
 }

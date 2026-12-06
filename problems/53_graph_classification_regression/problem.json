@@ -48,7 +48,7 @@
       "name": "model_definition",
       "type": "object",
       "required": true,
-      "description": "Message passing, pooling/readout, loss and training budget."
+      "description": "Explicit architecture and training protocol. Native mean_graph_convolution remains unchanged. Optional pyg_diffpool, pyg_gin and pyg_sagpool call the original pinned PyG benchmark classes without architecture edits; classification only, nonempty graphs, mean readouts, original dropout/normalization. DiffPool layers>=4 with fixed max_nodes<=128; SAGPool layers>=3 and no exact score ties across a pooling cutoff. PyG hidden_channels<=128, layers<=8, epochs<=1000; SGD trains only the training graphs, with fixed epochs and no convergence claim. PyG models reject regression, sum readout and empty graphs. model_state preserves source, complete parameters, buffers, classes and train-fitted feature preprocessing for inference."
     }
   ],
   "required_outputs": [
@@ -78,7 +78,10 @@
   "validation_rules": [
     "Graph-level train and test sets are disjoint.",
     "Node reordering leaves evaluation predictions unchanged within tolerance.",
-    "Recompute reported metrics."
+    "Recompute reported metrics.",
+    "Reload the original upstream class from model_state and reproduce every probability and reported attained loss.",
+    "Held-out labels affect metrics only; changing them leaves the model and predictions identical.",
+    "PyG hierarchical classifiers must execute active pooling; report the original model semantics and reject unsupported modes."
   ],
   "edge_cases": [
     "Empty-graph behavior must be declared.",
