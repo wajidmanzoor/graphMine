@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 6 LAGraph/private-fork/METIS/KaMIS candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -124,6 +124,17 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority KaMIS batch
+
+CSV 309 adds the pinned unchanged ReduMIS executable in an optional native CPU
+worker. Exact remains the default; `mode=heuristic` is required for KaMIS and
+returns `maximum_certified=false`. The adapter independently checks membership
+and isolated vertices. Focused fixtures passed; the shared Python/agent checkpoint
+is pending. Source-level notices include MIT, BSD-3-Clause and BSD-3-Clause-LBNL.
+The formal topic had contradicted the runtime default and output names; it now
+matches the runtime contract and describes the explicit heuristic mode.
+[Batch evidence](high_kamis_checks.json).
 
 ## High-priority METIS batch
 

@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "49541366e6581ef19a512accc200cbe89bb5a071881668e2473580c5200b3aec",
+    "catalog/algo.json": "af14dcccf5eab2a9f1092679df7bde0c7a6e93ecba3cd3403808f7036ff1e899",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -10,6 +10,7 @@
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
+    "library/cmake/KaMIS.cmake": "399e985aab1aa40360ab1a2bf19e58bf298f82f6e4f50b52bdfee894f0312e5c",
     "library/cmake/LAGraph.cmake": "262dc9c8c7c5a2b3f915922165b45b97862942febf5b8c2b9faa1fc907f34dd7",
     "library/cmake/Lemon.cmake": "6c30f669a2c2b28bedf5fdcc120105bb58ef3af4d5366dbc12a3d5463999fda5",
     "library/cmake/METIS.cmake": "178b8830611c75ac98cb03fc6706e88dcb61e7b5c5833e86d13aea27b2f0a277",
@@ -39,11 +40,11 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "a788422d887d1157749e08ca1aa61895da928fb09600220aeda74436ca95e471",
+    "library/manifests/graphmine_catalog.json": "f3c46dde7f700be31a349375f78e5c19cc58b2335b14bff407d22d0f3fdb48fc",
     "library/manifests/graphmine_manifest.json": "3651b9960943bb2b858461ce3efa3448f5d5238aefb7decf4f5a27c6b9c3c103",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
     "library/manifests/problems.json": "40934fe801e45ba3709d002fb0250a60754248aa42e6b18052bd1cd5c4cf3149",
-    "library/runtime/CMakeLists.txt": "2f4021c3c65ea2faba78e13efe7e88b8ef1d831c5caf80ba43fdc6b3ea00e54b",
+    "library/runtime/CMakeLists.txt": "e3046f161a1f1565edea994d6741f142ec5666a6f7389c140e18e315efd7cd1b",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -67,7 +68,7 @@
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
     "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
     "library/runtime/families/centrality_measures.cpp": "f5faf1010d88be6f795a70a01f3b3b4c648f270dc8100ef58cf88940f781fbf8",
-    "library/runtime/families/cliques.cpp": "b1a3fee801548f85de36318916ee53dc8c3902a42321ee7516ccb4cf6295b8a9",
+    "library/runtime/families/cliques.cpp": "ad8e951092964913f8af753c8c0f4bcdece5deeb284beb3f7aed365bafb68278",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
     "library/runtime/families/common.cpp": "d857fef6b37d5c1e8df30f462d6a963d8cf9818b4ae0b6adfa9dd1d7cc6a8195",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
@@ -118,7 +119,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "61658b095bba8727bf211ddf2715eb515ec58a7a37b742b2fcef1be2d419bb15",
+    "library/runtime/internal.hpp": "8617aae5af2067f340c57949cb3addb5335a6d21ccacbca55fa36b2ef0288ed8",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -140,7 +141,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "0a10fabe2b0cd476834379e5fd1fe339310386bfa85b76f1fa1fbd1088440e47",
+    "library/runtime/registry.cpp": "6b3de9def95d3912f3a1fb908ddb0f1f95c874decdf3c6a3495a000f82d4b198",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "05f9f73a0525fb9c8feacb4e2c8df00faf775ba6ade37e5e59f0c7b896b5f713",
@@ -174,6 +175,8 @@
     "library/runtime/thirdparty/cugraph_gthinker_solver.hpp": "7360d01b5c1d0cc9dbc8280d25298aff1b009f8746a2c9d904c526fe638b6575",
     "library/runtime/thirdparty/cugraph_gthinker_stub.cpp": "71267bdb9f3b4d67f5d5a6b9f0639f3751af645ea51f82f087da84d05b56504e",
     "library/runtime/thirdparty/cugraph_gthinker_worker.cpp": "e1c0840103551c1bf06de748d6f46a6e710f5ec5b7eba44a46970d1b13238e6b",
+    "library/runtime/thirdparty/kamis.cpp": "0941769ba17eac0d7165159bd3deda735c6dc9168b80f5f190c7ef4e6c8e39bc",
+    "library/runtime/thirdparty/kamis_stub.cpp": "7e32372945cd76ded5a394134dcb3eac38582f37ccccade4b132ac41f77fc7c7",
     "library/runtime/thirdparty/lagraph.cpp": "211e673cc02c6502b641672b5537e6479249e06df0fc69682316524465500f5d",
     "library/runtime/thirdparty/lagraph_protocol.hpp": "bfe0331f9562bcafa96e239586fd0f78a1aaae47cd00c1a90b8da42dfc9356d6",
     "library/runtime/thirdparty/lagraph_stub.cpp": "047dcd8b95e1a2c5589cb14179f9e61efdb5ae798c279f7348b195a5c979783c",
@@ -316,8 +319,8 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "70eb9c602574543df971f611cf57dd20469b6fb1ba81399c3f05eb20fc5523f1",
-    "python/graphmine/graphmine/_families.py": "4da3c728df415bb7528431a1ac8a8fdea83359201077323a454bc3426fb8c2eb",
+    "python/graphmine/graphmine/_catalog.json": "05c934f9e63dc45c2686a723867dc7c0940e7aa3c323558290075b7c5709c7fd",
+    "python/graphmine/graphmine/_families.py": "f49dc9d3f0a0f03a589407a2bfda2906e1068cb409ead420796eb9f50824ad8f",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
     "python/graphmine/graphmine/algorithms/_common.py": "3a5407bb8a8fcf15e3ee5c184aca16f8fc87a9e94d67023862cd6b568ad061f2",
@@ -359,7 +362,7 @@
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "9062a034a1206532464bc9ebe50f66b70022c6b81ff03026cb3eb13841fff191",
+    "python/graphmine/graphmine/evidence.py": "6c1e41a27fe1068ccf710e62645e0e69eb614ce74f0327619fc4096eae3d59ff",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
@@ -5735,7 +5738,7 @@
           {
             "id": "metis",
             "device": "cpu",
-            "compiled": true,
+            "compiled": false,
             "runtime": "native",
             "language": "C/C++",
             "library": "METIS / GKlib",
@@ -8459,7 +8462,7 @@
         "topic_id": "maximum_independent_set",
         "family": "selection",
         "title": "Find the largest non-conflicting group",
-        "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+        "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -8468,8 +8471,22 @@
             "nullable": false,
             "default": "exact",
             "choices": [
-              "exact"
+              "exact",
+              "heuristic"
             ]
+          },
+          "time_limit_seconds": {
+            "kind": "number",
+            "required": false,
+            "nullable": false,
+            "default": 60.0,
+            "minimum": 1e-06
+          },
+          "seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
           }
         },
         "output_ports": {
@@ -8501,9 +8518,21 @@
             "device": "gpu",
             "compiled": false,
             "execution": "not linked in this standalone build"
+          },
+          {
+            "id": "kamis",
+            "device": "cpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "C++",
+            "library": "KaMIS",
+            "quality": "approximate",
+            "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+            "source": "https://github.com/KarlsruheMIS/KaMIS",
+            "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
           }
         ],
-        "quality": "exact",
+        "quality": "backend_dependent",
         "implementation_language": "c++/cuda",
         "evidence_status": "requires_matching_validation_report"
       },
@@ -8662,7 +8691,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "df4e39bc6bedcaca3d62bce6de13e8b074fa2c7f95b8a5c639fd4f5e2270402e",
+    "implementation_sha256": "ee9ab2aebda45eba17855c8d81bad0ecd73ba89a1415da3d33ce1e9b14b009eb",
     "python_runtime_required": false,
     "file_readers": [
       {

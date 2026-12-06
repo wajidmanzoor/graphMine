@@ -1273,7 +1273,7 @@
           "display_name": "KaMIS ReduMIS reductions and evolutionary search",
           "topic": "maximum_independent_set",
           "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
-          "validated": false,
+          "validated": true,
           "runtime": "native",
           "language": "C++",
           "device": "cpu",
