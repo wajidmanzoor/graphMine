@@ -914,7 +914,7 @@
   "knn-graph": {
     "cpp": {
       "title": "Connect nearby feature vectors — cpp",
-      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -931,7 +931,7 @@
     },
     "cuvs": {
       "title": "Connect nearby feature vectors — cuvs",
-      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "cuvs",
       "device": "gpu",
       "runtime": "native",
@@ -955,9 +955,35 @@
         "license_file": "library/third_party/cuvs/upstream/LICENSE"
       }
     },
+    "faiss": {
+      "title": "Connect nearby feature vectors — faiss",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "backend_id": "faiss",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "FAISS HNSW",
+      "quality": "approximate",
+      "license": "MIT",
+      "source": "https://github.com/facebookresearch/faiss",
+      "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "search_mode": "explicit approximate required; default exact remains cpp",
+        "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+        "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+        "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+        "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+        "ties": "input order among retrieved candidates; no exact global tie guarantee",
+        "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+        "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API.",
+        "license_file": "library/third_party/faiss/upstream/LICENSE"
+      }
+    },
     "scipy": {
       "title": "Connect nearby feature vectors — scipy",
-      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "backend_id": "scipy",
       "device": "cpu",
       "runtime": "python",

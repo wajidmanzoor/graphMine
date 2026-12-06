@@ -92,6 +92,11 @@ int main(void) {
         pin = "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e"
     if dependency == "metis":
         pin = "f86e4e1cd6f891a22676845f6f38a278b028919c"
+    if dependency == "faiss":
+        cases = [("knn-graph", {"k": 1, "search_mode": "approximate"})]
+        pin = "07979b10e64d39a611196483f103b2d7b349b5f7"
+        graph = {"dataset_id": "installed-faiss", "dimension": 1,
+                 "vectors": [{"id": identifier, "values": [i]} for i, identifier in enumerate(ids)]}
     if dependency == "nauty":
         cases = [("graph-isomorphism-canonical-labeling", {"mode": "isomorphism", "other_graph": graph})]
         pin = "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
@@ -107,7 +112,7 @@ int main(void) {
     if dependency == "kamis":
         cases = [("maximum-independent-set", {"mode": "heuristic", "time_limit_seconds": .005})]
         pin = "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
-    if dependency in {"mt-kahypar", "kahypar"}:
+    if dependency in {"faiss", "mt-kahypar", "kahypar"}:
         pin = "d207276070d176097273f7d4ee94043067eb97f0" if dependency == "kahypar" else "efbd81d1d93f2177096d181946fcb2fc0ca3a997"
         graph = {"graph": {"id": "installed-hyper"}, "vertices": [{"id":v} for v in ids],
                  "hyperedges":[{"id":0,"vertices":ids}]}
@@ -116,7 +121,7 @@ int main(void) {
         pin = "6f0dc9547eddc810169c7b13423babbabc5ab31a"
         cases = [("community-detection", {"method":"infomap","seed":1})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": dependency if dependency in {"faiss", "mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "gpu" if dependency in {"cugraph-gthinker", "cuvs"} else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
@@ -209,6 +214,8 @@ int main(void) {
         notices = ["cugraph-gthinker/LICENSE"]
     if dependency == "metis":
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
+    if dependency == "faiss":
+        notices = ["faiss/LICENSE"]
     if dependency == "nauty":
         notices = ["nauty/COPYRIGHT", "nauty/LICENSE-2.0.txt"]
     if dependency == "gbolt":
@@ -241,6 +248,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "faiss", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

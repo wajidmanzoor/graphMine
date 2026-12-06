@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/facebookresearch/faiss",
+  "commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+  "source_form": "unchanged pinned public git submodule",
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+  "entrypoints": [
+    "faiss::IndexHNSWFlat::add",
+    "faiss::IndexHNSWFlat::search"
+  ],
+  "patches": [],
+  "scope": "CPU HNSW only; GPU IVF/CAGRA not implemented by this adapter",
+  "build": "Unchanged upstream generic CPU static library; GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK and compiler pinned by actual bytes/version in cache manifest."
+}

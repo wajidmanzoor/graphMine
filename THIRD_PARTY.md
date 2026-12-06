@@ -207,6 +207,17 @@ defaults OFF. No upstream patch or algorithm rewrite is applied.
 
 NetworkX is installed from unchanged public commit `b09a78d3536eb08b0874abe621c22eb7771a5c7c` (3.7.1rc0.dev0), under the [BSD-3-Clause license](python/graphmine/graphmine/upstream/networkx/LICENSE.txt). The [provenance lock](python/graphmine/graphmine/upstream/networkx/PROVENANCE.json) records the source archive SHA-256 and every shipped non-test Python source hash. The `reference` extra pins that archive; execution refuses a different source tree before recording the commit. No upstream patch is applied. SymPy supplies unchanged symbolic arithmetic for NetworkX graph polynomials. The Python runtime also uses its existing NumPy/SciPy dependencies.
 
+### FAISS CPU HNSW (CSV 358)
+
+Optional native CPU backend calls unchanged `IndexHNSWFlat::add/search` at
+`07979b10e64d39a611196483f103b2d7b349b5f7` from https://github.com/facebookresearch/faiss.
+The MIT license is retained and installed. `GRAPHMINE_WITH_FAISS` builds the
+generic CPU static library with GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK,
+compiler and source bytes are recorded in the verified dependency cache.
+The adapter requires explicit approximate search, preserving exact default.
+CSV 358's CUDA tier is corrected to native C++ CPU for this HNSW entrypoint;
+GPU IVF/CAGRA are not included. Distances are recomputed from original features
+for retrieved candidates; candidate membership remains approximate.
 ### nauty 2.9.3 (CSV 246)
 
 Optional isolated native CPU worker calls unchanged `densenauty` from the

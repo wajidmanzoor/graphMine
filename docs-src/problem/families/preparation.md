@@ -191,9 +191,9 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `scipy` (python; optional) | `cuvs` (optional build) | Numerical |
+| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `faiss` (optional build), `scipy` (python; optional) | `cuvs` (optional build) | Numerical |
 
-**`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
+**`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
 
 ### Run it
 
@@ -216,6 +216,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/rusty1s/pytorch_cluster).
 - [Fast k-NN Graph Construction by GPU based NN-Descent](https://doi.org/10.1145/3459637.3482344). ACM CIKM 2021, 2021 · [Author code](https://github.com/rapidsai/cuvs).
 - cuVS native IVF-Flat approximate neighbor search. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cuvs).
+- FAISS CPU HNSW native integration. Research reference, date not recorded · [Author code](https://github.com/facebookresearch/faiss).
 
 ## Spectral Graph Sparsification {#spectral_graph_sparsification}
 

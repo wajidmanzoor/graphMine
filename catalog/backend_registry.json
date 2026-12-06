@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 110,
-  "validated_backend_count": 178,
+  "validated_backend_count": 179,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -6279,8 +6279,40 @@
     {
       "id": "knn-graph",
       "research_problem": "knn_graph_construction",
-      "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5",
       "backends": [
+        {
+          "id": "faiss",
+          "display_name": "FAISS CPU HNSW",
+          "topic": "knn_graph_construction",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "quality": "approximate",
+          "capabilities": [
+            "approximate_knn",
+            "typed_neighbor_lists"
+          ],
+          "limits": {
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API."
+          },
+          "validation_reports": [
+            "validation/extension/high-faiss/native-completion.xml",
+            "validation/extension/high-faiss/installed/summary.json",
+            "validation/extension/high-faiss/recall.json"
+          ]
+        },
         {
           "id": "cuvs",
           "display_name": "cuVS GPU IVF-Flat approximate nearest neighbors",
@@ -6316,7 +6348,8 @@
             "docs-internal/extension/high_cuvs_checks.json"
           ]
         }
-      ]
+      ],
+      "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5"
     },
     {
       "id": "maximum-independent-set",
