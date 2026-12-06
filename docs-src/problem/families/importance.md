@@ -48,12 +48,12 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-subset-betweenness-chosen` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
-| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost`, `networkx` (python; optional) | — | Exact |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkit-brandes-betweenness`, `networkx` (python; optional), `networkx-subset-betweenness-chosen` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `boost`, `networkx` (python; optional) | — | Exact |
 | [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-bipartite-normalized-degree` (python; optional), `networkx-degree-centrality` (python; optional) | `libcugraph` (optional build) | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
-| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | — | Exact |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
 | [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-birank-bipartite-ranking` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
@@ -281,7 +281,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | `networkx` (python; optional) | `nx-cugraph` (python; optional) | Exact |
+| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | `networkit`, `networkx` (python; optional) | `nx-cugraph` (python; optional) | Exact |
 
 **`edge-betweenness-centrality`** — Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.
 
@@ -454,7 +454,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`group-centrality`](../explorer.md#problem/group_centrality) | `networkx` (python; optional) | — | Approximate |
+| [`group-centrality`](../explorer.md#problem/group_centrality) | `networkit`, `networkx` (python; optional) | — | Approximate |
 
 **`group-centrality`** — Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
 
