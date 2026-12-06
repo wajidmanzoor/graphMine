@@ -38,12 +38,12 @@
   "projected_with_pending_lemon": null,
   "counts_by_normalized_status": {
     "blocked_upstream_correctness": 2,
-    "deferred": 19,
+    "deferred": 20,
     "duplicate_record": 2,
     "excluded_by_user": 1,
     "fixture_passed_shared_gate_pending": 206,
     "historical_done_requires_final_checkpoint": 14,
-    "planned": 200
+    "planned": 199
   },
   "counts_by_raw_status": {
     "blocked: upstream correctness counterexample": 2,
@@ -58,6 +58,7 @@
     "deferred: no direct upstream clustering-coefficient or transitivity entrypoint": 1,
     "deferred: no usable entrypoint at verified pin": 1,
     "deferred: no-verified-entrypoint": 1,
+    "deferred: pinned Gunrock HITS fails independent residual and singular-value checks": 1,
     "deferred: pinned KADABRA sampler fails directed termination and undirected error-bound screening": 1,
     "deferred: pinned upstream cosine contract mismatch": 1,
     "deferred: screened-artifact-mismatch": 2,
@@ -70,15 +71,15 @@
     "fixtures passed; awaiting shared regression checkpoint": 41,
     "fixtures passed; shared Python/agent regression checkpoint pending": 2,
     "fixtures passed; shared regression checkpoint pending": 1,
-    "planned: S1 approved; implementation and evidence pending": 156,
+    "planned: S1 approved; implementation and evidence pending": 155,
     "planned: S3 inclusion approved; pinned source and execution checks pending": 37,
     "planned: pinned dependency prebuild passed; adapter and execution evidence pending": 7,
     "rejected: duplicate candidate record; implementation retained by another row": 2
   },
   "counts_by_action": {
     "already-present": 29,
-    "defer": 20,
-    "integrate": 393,
+    "defer": 21,
+    "integrate": 392,
     "reject": 2
   },
   "counts_by_effective_tag": {
@@ -1058,7 +1059,7 @@
       "csv_id": 7,
       "implementation": "Boost Graph Library",
       "problem": "bounded-paths-cycles",
-      "algorithm": "Johnson / Hawick–James elementary cycles",
+      "algorithm": "Johnson / Hawick\u2013James elementary cycles",
       "category": "method_alternative_subset",
       "reason": "Hawick-James bounded cycles only; no Johnson implementation."
     },
@@ -1066,7 +1067,7 @@
       "csv_id": 8,
       "implementation": "NetworkX",
       "problem": "bounded-paths-cycles",
-      "algorithm": "Johnson / Hawick–James elementary cycles",
+      "algorithm": "Johnson / Hawick\u2013James elementary cycles",
       "category": "method_alternative_subset",
       "reason": "NetworkX simple_cycles (Johnson/Gupte variants) only; no Hawick-James."
     },
@@ -1074,7 +1075,7 @@
       "csv_id": 24,
       "implementation": "NetworkX",
       "problem": "dominator-tree",
-      "algorithm": "Lengauer–Tarjan",
+      "algorithm": "Lengauer\u2013Tarjan",
       "category": "corrected_algorithm_attribution",
       "reason": "Cooper-Harvey-Kennedy immediate dominators, not the CSV Lengauer-Tarjan attribution."
     },
@@ -1138,7 +1139,7 @@
       "csv_id": 80,
       "implementation": "Boost Graph Library",
       "problem": "global-min-cut",
-      "algorithm": "Stoer–Wagner, Nagamochi–Ibaraki",
+      "algorithm": "Stoer\u2013Wagner, Nagamochi\u2013Ibaraki",
       "category": "partial_named_scope",
       "reason": "Stoer-Wagner only; no Nagamochi-Ibaraki."
     },
@@ -1146,7 +1147,7 @@
       "csv_id": 82,
       "implementation": "NetworkX",
       "problem": "global-min-cut",
-      "algorithm": "Stoer–Wagner, Nagamochi–Ibaraki",
+      "algorithm": "Stoer\u2013Wagner, Nagamochi\u2013Ibaraki",
       "category": "partial_named_scope",
       "reason": "Stoer-Wagner only; no Nagamochi-Ibaraki."
     },
@@ -1162,7 +1163,7 @@
       "csv_id": 94,
       "implementation": "Boost Graph Library",
       "problem": "max-flow-min-cut",
-      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "algorithm": "Dinic / Edmonds\u2013Karp / Boykov\u2013Kolmogorov",
       "category": "partial_named_scope",
       "reason": "Edmonds-Karp only; no Dinic or Boykov-Kolmogorov."
     },
@@ -1170,7 +1171,7 @@
       "csv_id": 95,
       "implementation": "LEMON",
       "problem": "max-flow-min-cut",
-      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "algorithm": "Dinic / Edmonds\u2013Karp / Boykov\u2013Kolmogorov",
       "category": "partial_named_scope",
       "reason": "LEMON Edmonds-Karp only; no Dinic or Boykov-Kolmogorov. Row98 independently calls original Preflow through both phases."
     },
@@ -1178,7 +1179,7 @@
       "csv_id": 96,
       "implementation": "NetworkX",
       "problem": "max-flow-min-cut",
-      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "algorithm": "Dinic / Edmonds\u2013Karp / Boykov\u2013Kolmogorov",
       "category": "partial_named_scope",
       "reason": "Edmonds-Karp only; no Dinic or Boykov-Kolmogorov."
     },
@@ -1202,7 +1203,7 @@
       "csv_id": 110,
       "implementation": "NetworkX",
       "problem": "spanning-tree-forest",
-      "algorithm": "minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools)",
+      "algorithm": "minimum / maximum_spanning_tree (Kruskal, Prim, Bor\u016fvka; also YiGraph tools)",
       "category": "partial_named_scope",
       "reason": "Default upstream Kruskal minimum/maximum forest; no Prim/Boruvka selector."
     },
@@ -1258,7 +1259,7 @@
       "csv_id": 174,
       "implementation": "NetworkX",
       "problem": "maximum-cut",
-      "algorithm": "Goemans–Williamson, local search heuristics",
+      "algorithm": "Goemans\u2013Williamson, local search heuristics",
       "category": "partial_named_scope",
       "reason": "One-exchange and randomized local heuristics only; no Goemans-Williamson."
     },
@@ -1354,7 +1355,7 @@
       "csv_id": 296,
       "implementation": "Boost Graph Library",
       "problem": "bipartite-matching",
-      "algorithm": "Hopcroft–Karp (max cardinality)",
+      "algorithm": "Hopcroft\u2013Karp (max cardinality)",
       "category": "corrected_algorithm_attribution",
       "reason": "Checked Edmonds cardinality matching, not Hopcroft-Karp."
     },
@@ -1362,7 +1363,7 @@
       "csv_id": 348,
       "implementation": "NetworkX",
       "problem": "graph-generators",
-      "algorithm": "R-MAT, Erdős–Rényi, Barabási–Albert, LFR benchmark",
+      "algorithm": "R-MAT, Erd\u0151s\u2013R\u00e9nyi, Barab\u00e1si\u2013Albert, LFR benchmark",
       "category": "partial_named_scope",
       "reason": "Erdos-Renyi, Barabasi-Albert and LFR only; no R-MAT."
     },
@@ -1426,7 +1427,7 @@
       "csv_id": 425,
       "implementation": "NetworkX",
       "problem": "planarity",
-      "algorithm": "Boyer–Myrvold planarity test and embedding",
+      "algorithm": "Boyer\u2013Myrvold planarity test and embedding",
       "category": "corrected_algorithm_attribution",
       "reason": "Left-Right planarity, not Boyer-Myrvold."
     },
@@ -1442,7 +1443,7 @@
       "csv_id": 429,
       "implementation": "NetworkX",
       "problem": "bipartite-measures",
-      "algorithm": "Bipartite clustering (Latapy, Robins–Alexander), node redundancy, spectral bipartivity, maximal extendability",
+      "algorithm": "Bipartite clustering (Latapy, Robins\u2013Alexander), node redundancy, spectral bipartivity, maximal extendability",
       "category": "partial_named_scope",
       "reason": "Latapy/Robins-Alexander clustering and redundancy only; no spectral bipartivity or maximal extendability."
     },
@@ -1551,7 +1552,7 @@
   "reconciliation": {
     "status": "Python/native/GPU/installed checks passed; full agent and exact-head CI pending",
     "library_source_freeze": "2611658e722536f6ea04e75bf88a09573f93d24e",
-    "inventory_plan_sha256": "bef95d99405ed5d3e299ac124b03c6cb009f1da8e313c1f0a34c7c24d1a336eb",
+    "inventory_plan_sha256": "36dd51b8aa543127c6b155a254eae23e44248023fff3a839196269656ed2c0ae",
     "corrected_metadata": [
       "Swapped NetworkX rows1/2 screening descriptions corrected.",
       "Rabbit351 exclusion now explicit; S3 is not pending.",
@@ -1562,6 +1563,12 @@
       "python": "remaining_python_readiness.json",
       "native": "remaining_native_readiness.json",
       "new_completions_claimed": 0
+    },
+    "next_batch_screening": {
+      "csv_id": 217,
+      "report": "gunrock_hits_screen.json",
+      "new_integrations": 0,
+      "result": "deferred: pinned Gunrock HITS fails independent residual and singular-value checks"
     }
   }
 }

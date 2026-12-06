@@ -1,0 +1,42 @@
+{
+  "csv_id": 217,
+  "source_pin": "748f79e66cc26762cd3f99422b028e742a737bde",
+  "file": "problems/_sources/gunrock-748f79e66cc2/include/gunrock/algorithms/hits.hxx",
+  "sha256": "6358ae476bf4b25b7ea44690a4b0f12dcecb9bfba8da73159b7f025e86e205b7",
+  "screen": "source inspection; no compiled execution or correctness claim",
+  "findings": [
+    {
+      "lines": [
+        103,
+        106
+      ],
+      "finding": "reset fills auth_curr/auth_next/hub_curr/hub_next with zero."
+    },
+    {
+      "lines": [
+        140,
+        141
+      ],
+      "finding": "Update accumulates only current auth/hub scores, preserving all-zero state."
+    },
+    {
+      "lines": [
+        154,
+        159,
+        162,
+        167
+      ],
+      "finding": "thrust::for_each invokes functions returning transformed values without mutating the referenced elements; normalization does not write back."
+    },
+    {
+      "lines": [
+        181,
+        186
+      ],
+      "finding": "Convergence accepts equality of initial zero current/next vectors."
+    }
+  ],
+  "decision": "Do not register current pinned HITS as a functioning algorithm. An upstream-corrected pin or separately validated older entrypoint is required; adapter-side algorithm repair is outside the unchanged-upstream contract.",
+  "older_source_candidate": "386d04450b9ae11097e9789a648042d4d310f199 legacy HITS exists but has not been built/validated in this batch.",
+  "candidate_pins": "386d04450b9ae11097e9789a648042d4d310f199; 748f79e66cc26762cd3f99422b028e742a737bde"
+}

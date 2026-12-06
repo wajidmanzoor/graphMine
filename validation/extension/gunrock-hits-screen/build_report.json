@@ -1,0 +1,146 @@
+{
+  "source_pin": "386d04450b9ae11097e9789a648042d4d310f199",
+  "compiles": [
+    {
+      "input": "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/test_utils.cu",
+      "source_sha256": "ff98930ee193f4e2a14a4bacfdcb53c6e5ae78e375eb4fc5df8d5a189dd01cb0",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-arch=sm_89",
+        "--extended-lambda",
+        "--expt-relaxed-constexpr",
+        "-Xcompiler=-fopenmp",
+        "-w",
+        "-DGUNROCKVERSION=1.2.0",
+        "-I/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a",
+        "-I/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5/src",
+        "-I/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9/include",
+        "-c",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/test_utils.cu",
+        "-o",
+        "/tmp/graphmine-gunrock-preflight/test_utils.o"
+      ],
+      "exit_code": 0,
+      "reused_object": false,
+      "wall_seconds": 1.4674688329687342,
+      "object": "/tmp/graphmine-gunrock-preflight/test_utils.o"
+    },
+    {
+      "input": "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/error_utils.cu",
+      "source_sha256": "3c08492d7ec88718ef7e162ce15b81e6688e17a12f33a5addbbff2cff672aedd",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-arch=sm_89",
+        "--extended-lambda",
+        "--expt-relaxed-constexpr",
+        "-Xcompiler=-fopenmp",
+        "-w",
+        "-DGUNROCKVERSION=1.2.0",
+        "-I/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a",
+        "-I/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5/src",
+        "-I/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9/include",
+        "-c",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/error_utils.cu",
+        "-o",
+        "/tmp/graphmine-gunrock-preflight/error_utils.o"
+      ],
+      "exit_code": 0,
+      "reused_object": false,
+      "wall_seconds": 1.0167376399040222,
+      "object": "/tmp/graphmine-gunrock-preflight/error_utils.o"
+    },
+    {
+      "input": "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/misc_utils.cu",
+      "source_sha256": "8de31d18cca2a0795a0d6b3f3cc7bc2ca02a6f48c18c81ef0b54c9b314dd8b1e",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-arch=sm_89",
+        "--extended-lambda",
+        "--expt-relaxed-constexpr",
+        "-Xcompiler=-fopenmp",
+        "-w",
+        "-DGUNROCKVERSION=1.2.0",
+        "-I/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a",
+        "-I/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5/src",
+        "-I/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9/include",
+        "-c",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/misc_utils.cu",
+        "-o",
+        "/tmp/graphmine-gunrock-preflight/misc_utils.o"
+      ],
+      "exit_code": 0,
+      "reused_object": false,
+      "wall_seconds": 0.8662106270203367,
+      "object": "/tmp/graphmine-gunrock-preflight/misc_utils.o"
+    },
+    {
+      "input": "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/str_to_T.cu",
+      "source_sha256": "caa87e20f200b092534350728b73cbbae6a87258650c33fab6f0914035d7966b",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-arch=sm_89",
+        "--extended-lambda",
+        "--expt-relaxed-constexpr",
+        "-Xcompiler=-fopenmp",
+        "-w",
+        "-DGUNROCKVERSION=1.2.0",
+        "-I/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a",
+        "-I/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5/src",
+        "-I/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9/include",
+        "-c",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a/gunrock/util/str_to_T.cu",
+        "-o",
+        "/tmp/graphmine-gunrock-preflight/str_to_T.o"
+      ],
+      "exit_code": 0,
+      "reused_object": false,
+      "wall_seconds": 1.6673510329565033,
+      "object": "/tmp/graphmine-gunrock-preflight/str_to_T.o"
+    },
+    {
+      "input": "/tmp/graphmine-gunrock-preflight/hits_probe.cu",
+      "source_sha256": "dec9eebacd110b2aacb884caafb61fbfb84bf9e4e7659e2635b1b6528cc351b4",
+      "command": [
+        "nvcc",
+        "-std=c++17",
+        "-arch=sm_89",
+        "--extended-lambda",
+        "--expt-relaxed-constexpr",
+        "-Xcompiler=-fopenmp",
+        "-w",
+        "-DGUNROCKVERSION=1.2.0",
+        "-I/home/wajid/projects/graphDatabaseAgent/graphMine-repo/problems/_sources/gunrock_legacy-386d04450b9a",
+        "-I/tmp/graphmine-gunrock-preflight/moderngpu-2b3985541c8e88a133769598c406c33ddde9d0a5/src",
+        "-I/tmp/graphmine-gunrock-preflight/rapidjson-4b3d7c2f42142f10b888e580c515f60ca98e2ee9/include",
+        "-c",
+        "/tmp/graphmine-gunrock-preflight/hits_probe.cu",
+        "-o",
+        "/tmp/graphmine-gunrock-preflight/hits_probe.o"
+      ],
+      "exit_code": 0,
+      "reused_object": false,
+      "wall_seconds": 14.095937886973843,
+      "object": "/tmp/graphmine-gunrock-preflight/hits_probe.o"
+    }
+  ],
+  "link": {
+    "command": [
+      "nvcc",
+      "-arch=sm_89",
+      "-Xcompiler=-fopenmp",
+      "/tmp/graphmine-gunrock-preflight/test_utils.o",
+      "/tmp/graphmine-gunrock-preflight/error_utils.o",
+      "/tmp/graphmine-gunrock-preflight/misc_utils.o",
+      "/tmp/graphmine-gunrock-preflight/str_to_T.o",
+      "/tmp/graphmine-gunrock-preflight/hits_probe.o",
+      "-o",
+      "/tmp/graphmine-gunrock-preflight/hits_probe"
+    ],
+    "exit_code": 0
+  },
+  "wall_seconds": 16.144708003033884
+}
