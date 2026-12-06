@@ -78,7 +78,8 @@ SignedInput signed_input(const Graph& graph, bool weighted, Work& work) {
 json::object community_detection(const Graph& graph, const json::object& args, const std::string& backend,
                                  int device, Work& work) {
   using namespace family_util;
-  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations"});
+  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations", "num_communities"});
+  require(!args.contains("num_communities") || args.at("num_communities").is_null(), "num_communities requires a supporting community method");
   require(!graph.directed(), "Community detection requires undirected input");
   const auto objective =
       choice(args, "quality_function", "modularity", {"modularity", "constant_potts_model"});

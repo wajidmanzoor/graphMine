@@ -94,7 +94,7 @@ This shows sum aggregation; the declared profile controls aggregation, loops, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (python; optional) | — | Parameter dependent |
+| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (python; optional), `networkx-quotient-graph-supplied-partition` (python; optional) | — | Parameter dependent |
 
 **`graph-coarsening`** — Supplied integer partition or native greedy maximal matching; all vertices remain represented. Undirected nonnegative input, reject loops. Sum original parallel edge weights once, retain or drop intra-cluster edges, sum or mean feature vectors. Exact rational aggregates are reported separately from rounded binary64 graph values. Greedy partition has no optimality claim.
 
@@ -118,6 +118,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - cuGraph Weighted graph coarsening — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - nvGRAPH graph contraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/nvgraph).
+- quotient_graph (supplied partition) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Induced Subgraph and Ego-Network Extraction {#induced_subgraph_ego_extraction}
 
@@ -382,7 +383,7 @@ The declared force model updates these positions; a useful drawing is not a stru
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional) | — | Heuristic |
+| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `networkx` (python; optional), `networkx-kamada-kawai` (python; optional) | — | Heuristic |
 
 **`force-directed-layout`** — Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.
 
@@ -405,6 +406,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Exploiting GPUs for Fast Force-Directed Visualization of Large-Scale Networks](https://ieeexplore.ieee.org/document/8025312/). 46th International Conference on Parallel Processing (ICPP 2017), 2017 · [Author code](https://github.com/govertb/GPUGraphLayout).
 - cuGraph ForceAtlas2 layout — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- Kamada–Kawai — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - spring_layout (Fruchterman–Reingold) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Random graph generators {#graph_generators}
@@ -462,7 +464,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Example question:** “Compute line graph and bipartite projection.”
 
-**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
 
 **Guarantee.** exact
 
@@ -495,17 +497,17 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 ## Negative edge sampling {#negative_edge_sampling}
 
-Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.
+Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 
 $$
-Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.
+Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 $$
 
-G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 
 **Example question:** “Compute negative edge sampling.”
 
-**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
 
 **Guarantee.** exact
 
@@ -515,7 +517,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 | --- | --- | --- | --- |
 | [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `networkx` (python; optional) | — | Exact |
 
-**`negative-edge-sampling`** — Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.
+**`negative-edge-sampling`** — Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 
 ### Run it
 
@@ -548,7 +550,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Example question:** “Compute snap aggregation and dedensification.”
 
-**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
 
 **Guarantee.** exact
 

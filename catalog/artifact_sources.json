@@ -3563,6 +3563,90 @@
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
     },
     {
+      "topic_id": "graph_record_queries",
+      "paper_id": "networkx-extension-1",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "common_neighbors — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_record_queries",
+      "paper_id": "networkx-extension-2",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "ego_graph / bfs_layers — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_record_queries",
+      "paper_id": "networkx-extension-4",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "all_simple_paths / all_shortest_paths — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_record_queries",
+      "paper_id": "networkx-extension-5",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "subgraph / edge_subgraph / ego_graph — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
       "topic_id": "hop_constrained_cycle_path_enumeration",
       "paper_id": "networkx-extension-6",
       "year": 2026,
@@ -3753,6 +3837,27 @@
     },
     {
       "topic_id": "many_source_shortest_paths",
+      "paper_id": "networkx-extension-30",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": "https://doi.org/10.1145/321992.321993",
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Johnson's all-pairs (negative weights) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-johnson-s-all",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "many_source_shortest_paths",
       "paper_id": "networkx-extension-33",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -3816,6 +3921,27 @@
     },
     {
       "topic_id": "single_source_shortest_paths",
+      "paper_id": "networkx-extension-43",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "A* / bidirectional Dijkstra (point-to-point) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-bidirectional-dijkstra-point",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "single_source_shortest_paths",
       "paper_id": "networkx-extension-51",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -3833,6 +3959,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "top_k_critical_paths_dag",
+      "paper_id": "networkx-extension-52",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "dag_longest_path (k=1 only) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-dag-longest-path-k-1-only",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4236,6 +4383,27 @@
     },
     {
       "topic_id": "spanning_tree_forest",
+      "paper_id": "networkx-extension-106",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Random spanning tree sampling — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-random-spanning-tree",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "spanning_tree_forest",
       "paper_id": "networkx-extension-110",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -4295,6 +4463,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "k_core_decomposition",
+      "paper_id": "networkx-extension-115",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Onion layers, k-corona — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-onion-layers-k",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4362,6 +4551,27 @@
     },
     {
       "topic_id": "maximum_clique",
+      "paper_id": "networkx-extension-130",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Maximum weight clique — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-maximum-weight-clique",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "maximum_clique",
       "paper_id": "networkx-extension-131",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -4400,6 +4610,48 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-kernighan-lin-bisection",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "balanced_graph_partitioning",
+      "paper_id": "networkx-extension-139",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Lukes tree partitioning — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-lukes-tree-partitioning",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "balanced_graph_partitioning",
+      "paper_id": "networkx-extension-140",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Spectral modularity bipartition / greedy node swap — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-spectral-modularity-bipartition",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4446,6 +4698,27 @@
     },
     {
       "topic_id": "community_detection",
+      "paper_id": "networkx-extension-151",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Asynchronous fluid communities — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-asynchronous-fluid-communities",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "community_detection",
       "paper_id": "networkx-extension-152",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -4463,6 +4736,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-label-propagation-traag",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "community_detection",
+      "paper_id": "networkx-extension-154",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": "https://doi.org/10.1073/pnas.122653799",
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Girvan–Newman (edge betweenness) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-girvan-newman-edge",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4572,6 +4866,27 @@
     },
     {
       "topic_id": "centrality_influential_node_mining",
+      "paper_id": "networkx-extension-186",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Subset betweenness (chosen sources / targets) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-subset-betweenness-chosen",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "centrality_influential_node_mining",
       "paper_id": "networkx-extension-194",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -4652,6 +4967,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "centrality_influential_node_mining",
+      "paper_id": "networkx-extension-201",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Bipartite-normalized degree / closeness / betweenness — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-bipartite-normalized-degree",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4781,6 +5117,27 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
+      "topic_id": "influence_maximization",
+      "paper_id": "networkx-extension-221",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "VoteRank — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-voterank",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
       "topic_id": "centrality_influential_node_mining",
       "paper_id": "networkx-extension-227",
       "year": 2026,
@@ -4820,6 +5177,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "centrality_influential_node_mining",
+      "paper_id": "networkx-extension-229",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "BiRank (bipartite ranking) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-birank-bipartite-ranking",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -4907,6 +5285,27 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
+      "topic_id": "graph_edit_distance_mcs",
+      "paper_id": "networkx-extension-245",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "graph_edit_distance / optimize_graph_edit_distance — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-graph-edit-distance-optimize-graph-edit-distance",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
       "topic_id": "graph_isomorphism_canonical_labeling",
       "paper_id": "networkx-extension-248",
       "year": 2026,
@@ -4929,6 +5328,27 @@
     },
     {
       "topic_id": "link_prediction",
+      "paper_id": "networkx-extension-252",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-community-aware-scores",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "link_prediction",
       "paper_id": "networkx-extension-257",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -4946,6 +5366,90 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_edit_distance_mcs",
+      "paper_id": "networkx-extension-258",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "ISMAGS.largest_common_subgraph — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-ismags-largest-common-subgraph",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "simrank_vertex_similarity",
+      "paper_id": "networkx-extension-261",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Panther (random-path similarity) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-panther-random-path",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "simrank_vertex_similarity",
+      "paper_id": "networkx-extension-262",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "simrank_similarity — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-simrank-similarity",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "butterfly_counting_bipartite",
+      "paper_id": "networkx-extension-263",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "bipartite.butterflies — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-bipartite-butterflies",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -5054,6 +5558,27 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
+      "topic_id": "subgraph_isomorphism",
+      "paper_id": "networkx-extension-291",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "ISMAGS (symmetry-aware matching) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-ismags-symmetry-aware",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
       "topic_id": "bipartite_matching_assignment",
       "paper_id": "networkx-extension-295",
       "year": 2026,
@@ -5138,6 +5663,27 @@
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
+      "topic_id": "maximum_independent_set",
+      "paper_id": "networkx-extension-313",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-ramsey-approximation",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
       "topic_id": "minimum_dominating_set",
       "paper_id": "networkx-extension-314",
       "year": 2026,
@@ -5177,6 +5723,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "minimum_vertex_cover",
+      "paper_id": "networkx-extension-316",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "2-approximation (matching / local ratio) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-2-approximation-matching-local-ratio",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -5265,6 +5832,27 @@
     },
     {
       "topic_id": "graph_layout_force_directed",
+      "paper_id": "networkx-extension-337",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Kamada–Kawai — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-kamada-kawai",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_layout_force_directed",
       "paper_id": "networkx-extension-340",
       "year": 2026,
       "venue": "Pinned NetworkX source",
@@ -5282,6 +5870,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "graph_coarsening",
+      "paper_id": "networkx-extension-344",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "quotient_graph (supplied partition) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-quotient-graph-supplied-partition",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -5492,6 +6101,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-configuration-model-double",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "node_classification_regression",
+      "paper_id": "networkx-extension-417",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": null,
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Harmonic function / label spreading (no training) — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {
@@ -5744,6 +6374,27 @@
       },
       "license": "BSD-3-Clause",
       "backend_id": "networkx-local-clustering-coefficient",
+      "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
+    },
+    {
+      "topic_id": "local_clustering_coefficient",
+      "paper_id": "networkx-extension-441",
+      "year": 2026,
+      "venue": "Pinned NetworkX source",
+      "publication_url": "https://doi.org/10.1038/30918",
+      "code_url": "https://github.com/networkx/networkx",
+      "code_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "license_file": "python/graphmine/graphmine/upstream/networkx/LICENSE.txt",
+      "license_note": "BSD-3-Clause. Unchanged pinned source distribution; runtime verifies every shipped non-test Python source hash. No algorithm patches.",
+      "research_collection_only": false,
+      "title": "Square clustering, generalized degree — NetworkX",
+      "vendored_code_root": null,
+      "source_distribution": {
+        "url": "https://codeload.github.com/networkx/networkx/tar.gz/b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+        "sha256": "25623e4f2c0f3a9a1c0cf00be292073f67a65938848340e711ff385277d71ea9"
+      },
+      "license": "BSD-3-Clause",
+      "backend_id": "networkx-square-clustering-generalized",
       "execution_validation": "Focused public API fixture passed; shared installed and broad checkpoint pending."
     },
     {

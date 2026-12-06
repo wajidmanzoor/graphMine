@@ -97,7 +97,7 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `gamma-butterfly` (optional build) | Exact |
+| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional), `networkx-bipartite-butterflies` (python; optional) | `graphminer` (optional build), `gamma-butterfly` (optional build) | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
@@ -122,6 +122,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
 - [Efficient Load-Balanced Butterfly Counting on GPU](https://doi.org/10.14778/3551793.3551806). PVLDB 15(11), 2022.
 - [Accelerating Biclique Counting on GPU](https://arxiv.org/abs/2403.07858). IEEE ICDE 2024, 2024.
+- bipartite.butterflies — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graphlet Counting {#graphlet_counting}
 

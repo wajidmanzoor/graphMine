@@ -106,7 +106,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon` (optional build), `boost-bellman-ford-negative` (optional build), `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -135,6 +135,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - LEMON Bellman–Ford — unchanged upstream template. Official LEMON 1.3.1 source release, 2014 · [Author code](https://lemon.cs.elte.hu).
 - Boost.Graph bellman ford — unchanged upstream API. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 - Bellman–Ford (negative weights) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [A* / bidirectional Dijkstra (point-to-point) — NetworkX](https://doi.org/10.1109/TSSC.1968.300136). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - single_source_dijkstra — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
@@ -159,9 +160,9 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
-**`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.
+**`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.
 
 ### Run it
 
@@ -184,6 +185,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - cuGraph origin-destination shortest distances (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- [Johnson's all-pairs (negative weights) — NetworkX](https://doi.org/10.1145/321992.321993). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Floyd–Warshall — NetworkX](https://doi.org/10.1145/367766.368168). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Single-Source Widest Paths {#widest_paths}
@@ -300,7 +302,7 @@ Paths run from declared sources to sinks in a directed acyclic graph; w is delay
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`top-k-critical-paths`](../explorer.md#problem/top_k_critical_paths_dag) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`top-k-critical-paths`](../explorer.md#problem/top_k_critical_paths_dag) | `cpp`, `networkx` (python; optional), `networkx-dag-longest-path-k-1-only` (python; optional) | — | Exact |
 
 **`top-k-critical-paths`** — Exact rational k-best DAG paths, retaining parallel edge identities and negative weights. Omitted sources and sinks select zero-in/out-degree vertices. A zero-edge path is included when a source is also a sink. Finishing top-k does not imply the path collection is exhaustive.
 
@@ -324,6 +326,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU-accelerated Path-based Timing Analysis](https://doi.org/10.1109/DAC18074.2021.9586316). DAC 2021, 2021.
 - [HeteroCPPR: Accelerating Common Path Pessimism Removal with Heterogeneous CPU-GPU Parallelism](https://tsung-wei-huang.github.io/publications/). ICCAD 2021, 2021.
 - [G-PathGen: An Efficient GPU-Parallel k-Critical Path Generation Algorithm](https://yi-huaaa.github.io/publications/g-pathgen/). ICS 2026, 2026.
+- dag_longest_path (k=1 only) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Hop-Constrained Simple Path and Cycle Enumeration {#hop_constrained_cycle_path_enumeration}
 

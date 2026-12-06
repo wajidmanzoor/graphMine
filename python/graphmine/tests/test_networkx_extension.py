@@ -466,3 +466,205 @@ def test_triadic_census_and_cycle_counter_match_exhaustive_twin():
         exact=invoke('motif-counting',k4,**params)
         assert fast['result']['count_by_motif']==exact['result']['count_by_motif']
         assert next(iter(fast['result']['count_by_motif'].values()))==(0 if induced else 3)
+
+
+def test_record_queries_preserve_filter_limits_and_parallel_ids():
+    data={'graph':{'id':'records','directed':True,'allows_parallel_edges':True,'allows_self_loops':False},'vertices':[{'id':v} for v in [A,B,C,I]],
+          'edges':[{'id':'a','source':A,'target':B,'type':'x'},{'id':'b','source':A,'target':B,'type':'x'},{'id':'c','source':B,'target':C,'type':'y'}]}
+    g=Graph(data)
+    r=invoke('neighbors',g,entity=A,hops=2,result_limit=1)
+    assert r['result']['matched_count']==2 and r['result']['returned_count']==1 and not r['ports']['vertices']['complete']
+    r=invoke('neighbors',g,entity=C,hops=2,direction='in')
+    assert {x['vertex']:x['distance'] for x in r['result']['rows']}=={A:2,B:1}
+    for mode in ['shortest','all_simple']:
+        r=invoke('query-paths',g,source=A,target=C,max_hops=2,mode=mode)
+        assert {tuple(x['edges']) for x in r['result']['rows']}=={('a','c'),('b','c')}
+    for mode,parameters,expected in [('vertices',{'vertices':[A,B]},2),('edges',{'edge_ids':['c']},1),('neighborhood',{'entity':A,'hops':1},2)]:
+        r=invoke('query-subgraph',g,mode=mode,**parameters)
+        assert r['result']['edge_count']==expected and r['ports']['graph']['value']['graph']['directed']
+    u=graph([(A,B),(B,C)],[A,B,C,I])
+    assert invoke('common-neighbors',u,source=A,target=C)['result']['rows']==[{'vertex':B}]
+    assert invoke('neighbors',u,entity=I,hops=0,include_seed=True)['result']['rows']==[{'vertex':I,'distance':0}]
+
+
+def test_upstream_edit_paths_and_ismags_certificates():
+    a=graph([(A,B),(B,C)],[A,B,C]);b=graph([('x','y'),('y','z'),('z','x')],['x','y','z'])
+    r=invoke('graph-edit-distance',a,backend='networkx-graph-edit-distance-optimize-graph-edit-distance',other_graph=b.to_canonical())
+    assert r['ports']['distance']['value']['numerator']==1
+    assert sum(x['cost_numerator']/x['cost_denominator'] for x in r['ports']['edits']['value'])==1
+    r=invoke('maximum-common-subgraph',a,backend='networkx-ismags-largest-common-subgraph',other_graph=b.to_canonical())
+    assert r['ports']['size']['value']==2 and len(r['ports']['graph']['value']['edges'])==1
+    q=graph([('x','y')],['x','y'])
+    r=invoke('subgraph-isomorphism',a,backend='networkx-ismags-symmetry-aware',query_graph=q.to_canonical(),induced=True)
+    assert r['result']['returned_count']==4
+    with pytest.raises(UnsupportedProblem):
+        invoke('graph-edit-distance',a,backend='networkx-graph-edit-distance-optimize-graph-edit-distance',other_graph=b.to_canonical(),edit_costs={'edge_insertion':.1})
+
+
+def test_point_pair_shortest_critical_and_butterfly_profiles():
+    g=graph([(A,B,2),(B,C,3),(A,C,8)],[A,B,C,I],True)
+    r=invoke('single-source-shortest-paths',g,backend='networkx-bidirectional-dijkstra-point',source=A)
+    assert {x['vertex']:x['distance'] for x in r['result']['distances']}=={A:0,B:2,C:5,I:None}
+    r=invoke('top-k-critical-paths',g,backend='networkx-dag-longest-path-k-1-only',k=1)
+    assert r['result']['paths'][0]['total_weight']==8 and r['result']['paths'][0]['vertices']==[A,C]
+    assert not r['result']['all_paths_returned']
+    g=Graph({'graph':{'id':'b','directed':False,'allows_parallel_edges':False,'allows_self_loops':False},'vertices':[{'id':v,'attributes':{'side':'left' if v in [A,B] else 'right'}} for v in [A,B,C,D,I]],
+             'edges':[{'id':i,'source':u,'target':v} for i,(u,v) in enumerate([(A,C),(A,D),(B,C),(B,D)])]})
+    r=invoke('butterfly-counting',g,backend='networkx-bipartite-butterflies',mode='per_vertex')
+    assert r['result']['butterfly_count']==1 and {x['vertex']:x['count'] for x in r['result']['vertices']}=={A:1,B:1,C:1,D:1,I:0}
+
+
+def test_iterative_simrank_independent_fixed_point():
+    g=graph([(A,B),(A,C)],[A,B,C,I],True)
+    r=invoke('simrank',g,backend='networkx-simrank-similarity',query_mode='single_pair',source_vertex=B,target_vertex=C,solution_quality='approximate')
+    assert r['result']['similarity_scores'][0]['similarity']==pytest.approx(.8)
+    assert r['result']['error_bound']<=1e-6 and r['backend']['quality']=='approximate'
+
+
+def test_johnson_negative_policy_and_native_defaults():
+    g=graph([(A,B,2),(B,C,-3),(A,C,5)],[A,B,C,I],True)
+    r=invoke('many-source-shortest-paths',g,backend='networkx-johnson-s-all',origins=[A],weight_policy='allow_negative')
+    assert {x['target']:x['distance'] for x in r['result']['distances']}=={A:0,B:2,C:-1,I:None}
+    with pytest.raises(GraphMineError):invoke('many-source-shortest-paths',g,backend='networkx-johnson-s-all')
+    cycle=graph([(A,B,-1),(B,A,0)],[A,B],True)
+    with pytest.raises(GraphMineError):invoke('many-source-shortest-paths',cycle,backend='networkx-johnson-s-all',weight_policy='allow_negative')
+    positive=graph([(A,B,2)],[A,B])
+    assert run('many-source-shortest-paths',positive,backend='cpp',device='cpu')['result']['distances'][1]['distance']==2
+    with pytest.raises(GraphMineError):run('many-source-shortest-paths',positive,backend='cpp',device='cpu',parameters={'weight_policy':'allow_negative'})
+
+
+def test_random_spanning_tree_distribution_scope_and_replay():
+    g=graph([(A,B,1),(B,C,2),(A,C,3)],[A,B,C])
+    for objective in ['random_uniform','random_product']:
+        r=invoke('spanning-tree-forest',g,backend='networkx-random-spanning-tree',objective=objective,seed=5)
+        assert len(r['ports']['edges']['value'])==2 and len(r['ports']['vertices']['value'])==3
+        assert r['result']==invoke('spanning-tree-forest',g,backend='networkx-random-spanning-tree',objective=objective,seed=5)['result']
+    with pytest.raises(GraphMineError):invoke('spanning-tree-forest',graph([], [A,B]),backend='networkx-random-spanning-tree',objective='random_uniform')
+    assert len(run('spanning-tree-forest',g,backend='cpp',device='cpu')['ports']['edges']['value'])==2
+
+
+def test_onion_corona_weighted_clique_and_approximate_cover():
+    p=graph([(A,B),(B,C)],[A,B,C,I])
+    r=invoke('k-core',p,backend='networkx-onion-layers-k',mode='onion')
+    assert values(r,field='layer')=={A:2,B:3,C:2,I:1}
+    assert set(invoke('k-core',p,backend='networkx-onion-layers-k',mode='corona',requested_k=1)['ports']['vertices']['value'])=={A,C}
+    g=graph([(A,B),(B,C),(A,C),(C,D)],[A,B,C,D])
+    weights=[{'vertex':v,'value':w} for v,w in [(A,1),(B,1),(C,1),(D,10)]]
+    r=invoke('maximum-clique',g,backend='networkx-maximum-weight-clique',objective='vertex_weight',vertex_weights=weights)
+    assert set(r['ports']['vertices']['value'])=={C,D} and r['result']['maximum_weight']==11
+    assert run('maximum-clique',g,backend='cpp',device='cpu')['result']['maximum_size']==3
+    with pytest.raises(GraphMineError):run('maximum-clique',g,backend='cpp',device='cpu',parameters={'objective':'vertex_weight','vertex_weights':weights})
+    r=invoke('minimum-vertex-cover',p,backend='networkx-2-approximation-matching-local-ratio',mode='approximate')
+    selected=set(r['ports']['vertices']['value'])
+    assert all(u in selected or v in selected for u,v in [(A,B),(B,C)]) and len(selected)<=2
+    assert not r['result']['minimum_certified'] and r['backend']['quality']=='approximate'
+    with pytest.raises(GraphMineError):run('minimum-vertex-cover',p,backend='cpp',device='cpu',parameters={'mode':'approximate'})
+
+
+def test_square_generalized_clustering_and_kamada_model():
+    cycle=graph([(A,B),(B,C),(C,D),(D,A)],[A,B,C,D,I])
+    r=invoke('local-clustering-coefficient',cycle,backend='networkx-square-clustering-generalized',mode='square')
+    assert values(r)=={A:1,B:1,C:1,D:1,I:0}
+    r=invoke('local-clustering-coefficient',cycle,backend='networkx-square-clustering-generalized',mode='generalized_degree')
+    assert all(x['triangle_participation']==0 and x['incident_edges']==2 for x in r['ports']['generalized_degree']['value'])
+    p=graph([(A,B),(B,C)],[A,B,C])
+    r=invoke('force-directed-layout',p,backend='networkx-kamada-kawai',force_model='kamada_kawai')
+    coords={x['vertex']:np.array(x['coordinates']) for x in r['result']['vertex_positions']}
+    assert np.linalg.norm(coords[A]-coords[B])==pytest.approx(np.linalg.norm(coords[B]-coords[C]),abs=1e-4)
+    assert np.linalg.norm(coords[A]-coords[C])==pytest.approx(2*np.linalg.norm(coords[A]-coords[B]),rel=1e-3)
+    assert not r['result']['converged'] and r['result']['iterations_run'] is None
+    with pytest.raises(GraphMineError):run('force-directed-layout',p,backend='cpp',device='cpu',parameters={'force_model':'kamada_kawai'})
+
+
+def test_quotient_graph_aggregation_and_feature_certificate():
+    data=graph([(A,B,2),(B,C,3),(A,C,5)],[A,B,C]).to_canonical()
+    for v in data['vertices']:v['attributes']={'features':[1,2]}
+    g=Graph(data);assignment=[{'vertex':v,'value':0 if v in [A,B] else 7} for v in [A,B,C]]
+    r=invoke('graph-coarsening',g,backend='networkx-quotient-graph-supplied-partition',cluster_assignment=assignment)
+    q=r['ports']['graph']['value']
+    assert {(e['source'],e['target']):e['weight'] for e in q['edges']}=={(0,0):2,(0,7):8}
+    assert q['vertices'][0]['attributes']=={'cluster_size':2,'features':[2,4]}
+    with pytest.raises(UnsupportedProblem):invoke('graph-coarsening',g,backend='networkx-quotient-graph-supplied-partition')
+
+
+@pytest.mark.parametrize('architecture',['harmonic_function','local_global_consistency'])
+def test_node_propagation_keeps_held_out_labels_and_features_out_of_predictions(architecture):
+    from copy import deepcopy
+    g=graph([(A,B),(B,C),(C,D)],[A,B,C,D])
+    params={'task':'classification','vertex_features':{'rows':[{'vertex':v,'value':[1.]} for v in [A,B,C,D]]},
+            'training_labels':{'rows':[{'vertex':A,'value':1},{'vertex':D,'value':'1'}]},
+            'split':{'train':[A,D],'validation':[B],'test':[C],'validation_labels':[{'vertex':B,'value':1}],'test_labels':[{'vertex':C,'value':'1'}]},
+            'model_definition':{'architecture':architecture,'epochs':30}}
+    r=invoke('node-learning',g,**params)
+    predictions={x['vertex']:x['prediction'] for x in r['result']['predictions']}
+    assert predictions=={A:1,B:1,C:'1',D:'1'} and r['result']['metrics']['test']['accuracy']==1
+    changed=deepcopy(params);changed['split']['test_labels'][0]['value']='different';changed['split']['validation_labels'][0]['value']='different'
+    changed['vertex_features']['rows'][1]['value']=[999]
+    assert invoke('node-learning',g,**changed)['result']['predictions']==r['result']['predictions']
+    assert not r['result']['model_state']['trained_coefficients'] and not r['result']['model_state']['uses_vertex_features']
+    with pytest.raises(GraphMineError):invoke('node-learning',g,**{**params,'training_labels':{'rows':[]}})
+
+
+def test_subset_and_bipartite_centrality_conventions():
+    for directed,score in [(True,1),(False,.5)]:
+        p=graph([(A,B),(B,C)],[A,B,C,I],directed)
+        r=invoke('betweenness-centrality',p,backend='networkx-subset-betweenness-chosen',sources=[A],targets=[C],normalized=False)
+        assert values(r)=={A:0,B:score,C:0,I:0}
+    data=graph([(A,C),(A,D),(B,C),(B,D)],[A,B,C,D]).to_canonical()
+    for v in data['vertices']:v['attributes']={'side':'left' if v['id'] in [A,B] else 'right'}
+    g=Graph(data)
+    assert set(values(invoke('degree-centrality',g,backend='networkx-bipartite-normalized-degree',normalization='bipartite')).values())=={1}
+    r=invoke('pagerank',g,backend='networkx-birank-bipartite-ranking',ranking_model='birank')
+    assert list(values(r).values())==pytest.approx([.5]*4)
+    assert r['diagnostics']['residual_max']<=1e-9
+    with pytest.raises(GraphMineError):run('pagerank',g,backend='cpp',device='cpu',parameters={'ranking_model':'birank'})
+
+
+def test_fluid_and_girvan_newman_partitions_and_edgeless_metrics():
+    p=graph([(A,B),(B,C),(C,D)],[A,B,C,D])
+    r=invoke('community-detection',p,backend='networkx-asynchronous-fluid-communities',method='asynchronous_fluid',num_communities=2)
+    assert len(groups(r))==2 and set().union(*groups(r))=={A,B,C,D} and not r['result']['optimal']
+    edges=[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(2,3)]
+    r=invoke('community-detection',graph(edges),backend='networkx-girvan-newman-edge',method='girvan_newman',num_communities=2)
+    assert groups(r)=={frozenset([0,1,2]),frozenset([3,4,5])} and r['result']['quality_score']==pytest.approx(5/14)
+    r=invoke('community-quality-metrics',graph([], [A,B]),partition=[[A],[B]])
+    metrics={x['metric']:x['value'] for x in r['result']['metrics']}
+    assert metrics=={'modularity':0,'unweighted_coverage':None,'unweighted_performance':1}
+    with pytest.raises(UnsupportedProblem):invoke('negative-edge-sampling',p,count=1,distribution='upstream')
+
+
+def test_tree_partition_and_regular_spectral_bisection_objectives():
+    p=graph([(A,B,10),(B,C,1),(C,D,10)],[A,B,C,D])
+    r=invoke('balanced-partitioning',p,backend='networkx-lukes-tree-partitioning',num_parts=2,imbalance_tolerance=0,edge_weight_mode='edge_weight')
+    assert groups(r)=={frozenset([A,B]),frozenset([C,D])} and r['result']['objective_value']==1 and r['result']['optimal']
+    cycle=graph([(0,1),(1,2),(2,3),(3,4),(4,5),(5,0)])
+    r=invoke('balanced-partitioning',cycle,backend='networkx-spectral-modularity-bipartition',num_parts=2,imbalance_tolerance=0,solution_quality='approximate')
+    assert sorted(map(len,groups(r)))==[3,3] and r['result']['edge_cut']==2 and not r['result']['optimal']
+    with pytest.raises(UnsupportedProblem):invoke('balanced-partitioning',p,backend='networkx-spectral-modularity-bipartition',num_parts=2,solution_quality='approximate')
+
+
+def test_voterank_and_ramsey_feasibility_without_optimality_claim():
+    g=graph([(A,B,1),(A,C,1),(A,D,1)],[A,B,C,D],True)
+    r=invoke('influence-maximization',g,backend='networkx-voterank',diffusion_model='independent_cascade',seed_set_size=1,solution_quality='heuristic')
+    assert r['result']['seed_set']==[A] and r['result']['expected_spread']==4 and not r['result']['optimal']
+    with pytest.raises(UnsupportedProblem):invoke('influence-maximization',graph([(A,B,.5)],[A,B],True),backend='networkx-voterank',diffusion_model='independent_cascade',seed_set_size=1,solution_quality='heuristic')
+    cycle=graph([(A,B),(B,C),(C,D),(D,A)],[A,B,C,D,I])
+    r=invoke('maximum-independent-set',cycle,backend='networkx-ramsey-approximation',mode='heuristic')
+    chosen=set(r['ports']['vertices']['value'])
+    assert I in chosen and all(not {u,v}<=chosen for u,v in [(A,B),(B,C),(C,D),(D,A)])
+    assert not r['result']['maximum_certified'] and r['backend']['quality']=='approximate'
+
+
+def test_community_link_scores_and_panther_metric():
+    data=graph([(A,B),(B,C)],[A,B,C]).to_canonical()
+    for v in data['vertices']:v['attributes']={'community':'one'}
+    g=Graph(data)
+    for measure,value in [('community_common_neighbors',2),('community_resource_allocation',.5),('within_inter_cluster',1000)]:
+        r=invoke('link-prediction',g,backend='networkx-community-aware-scores',scoring_measure=measure,candidate_pairs=[[A,C]])
+        assert r['result']['pairs'][0]['score']==pytest.approx(value)
+    p=graph([(A,B)],[A,B,I])
+    params={'similarity_measure':'panther','query_mode':'single_source_all','source_vertex':A,'solution_quality':'approximate','random_seed':9}
+    r=invoke('simrank',p,backend='networkx-panther-random-path',**params)
+    assert {x['target']:x['similarity'] for x in r['result']['similarity_scores']}=={B:1,I:0}
+    assert invoke('simrank',p,backend='networkx-panther-random-path',**params)['result']==r['result']
+    with pytest.raises(GraphMineError):run('simrank',p,backend='cpp',device='cpu',parameters=params)

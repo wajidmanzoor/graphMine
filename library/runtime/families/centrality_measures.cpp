@@ -159,7 +159,8 @@ json::object output(const Graph& graph, const std::vector<Number>& scores, json:
 
 json::object betweenness(const Graph& graph, const json::object& args, const std::string& backend,
                          int device, Work& work) {
-  fields(args, {"normalized", "weight_mode", "sample_size", "random_seed"});
+  fields(args, {"normalized", "weight_mode", "sample_size", "random_seed", "sources", "targets"});
+  require((!args.contains("sources") || args.at("sources").is_null()) && (!args.contains("targets") || args.at("targets").is_null()), "Subset betweenness requires a supporting backend");
   const bool normalized = boolean(args, "normalized", true);
   const auto mode =
       args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "unweighted";
@@ -258,7 +259,8 @@ json::object betweenness(const Graph& graph, const json::object& args, const std
 
 json::object degree_centrality(const Graph& graph, const json::object& args, const std::string&,
                                int, Work& work) {
-  fields(args, {"normalized", "direction_mode"});
+  fields(args, {"normalized", "direction_mode", "normalization"});
+  require(!args.contains("normalization") || string(args.at("normalization"), "normalization") == "standard", "Bipartite normalization requires a supporting backend");
   const bool normalized = boolean(args, "normalized", true);
   const auto direction = args.contains("direction_mode")
                              ? string(args.at("direction_mode"), "direction_mode")

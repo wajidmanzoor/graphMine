@@ -236,7 +236,9 @@ json::object maximal_cliques(const Graph& graph, const json::object& args,
 
 json::object maximum_clique(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
-  fields(args, {"return_all_ties"});
+  fields(args, {"return_all_ties", "objective", "vertex_weights"});
+  require(!args.contains("objective") || string(args.at("objective"), "objective") == "cardinality", "This native backend supports only cardinality clique objective");
+  require(!args.contains("vertex_weights") || args.at("vertex_weights").is_null(), "vertex_weights require the NetworkX weighted-clique backend");
   require(!graph.directed(), "Maximum clique requires an undirected graph");
   const auto ties = boolean(args, "return_all_ties", false);
   const auto adj = clique_input(graph, maximum_profile, backend, work);
@@ -329,7 +331,8 @@ json::object k_cliques(const Graph& graph, const json::object& args, const std::
 
 json::object core_numbers(const Graph& graph, const json::object& args, const std::string& backend,
                           int device, Work& work) {
-  fields(args, {"requested_k"});
+  fields(args, {"requested_k", "mode"});
+  require(!args.contains("mode") || string(args.at("mode"), "mode") == "core", "This native backend supports only core mode");
   require(!graph.directed(), "k-core requires an undirected graph");
   std::optional<std::uint64_t> k;
   if (args.contains("requested_k") && !args.at("requested_k").is_null())
@@ -388,7 +391,9 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
 
 json::object maximum_independent_set(const Graph& graph, const json::object& args,
                                      const std::string& backend, int device, Work& work) {
-  fields(args, {"mode"});
+  fields(args, {"mode", "time_limit_seconds", "seed"});
+  require(!args.contains("time_limit_seconds") || number(args.at("time_limit_seconds"), "time_limit_seconds") == 60.0, "This exact backend uses the public work budget, not heuristic time_limit_seconds");
+  require(!args.contains("seed") || uint(args.at("seed"), "seed") == 0, "seed applies only to heuristic independent-set backends");
   require(!graph.directed(), "Maximum independent set requires an undirected graph");
   require(!args.contains("mode") || args.at("mode") == "exact", "Only exact mode is supported");
   const auto adj = clique_input(graph, independent_profile, backend, work);

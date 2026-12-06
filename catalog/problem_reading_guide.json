@@ -17,7 +17,8 @@
   "many_source_shortest_paths": {
     "formula": "D_{ij}=d(s_i,t_j)",
     "notation": "D contains shortest-path costs for the requested origins and destinations.",
-    "question": "What are the shortest distances between these locations?"
+    "question": "What are the shortest distances between these locations?",
+    "networkx_modes": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null."
   },
   "widest_paths": {
     "formula": "b(s,v)=\\max_{p:s\\leadsto v}\\min_{e\\in p}c(e)",
@@ -67,7 +68,8 @@
   "spanning_tree_forest": {
     "formula": "F^*\\in\\arg\\min_F\\sum_{e\\in F}w(e)",
     "notation": "F spans each connected component without cycles. Maximum mode replaces the minimum with a maximum.",
-    "question": "Connect every location at minimum total cost."
+    "question": "Connect every location at minimum total cost.",
+    "networkx_modes": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
   },
   "group_steiner_tree": {
     "formula": "\\min_T\\sum_{e\\in T}w(e)\\quad\\text{s.t. }V(T)\\cap G_i\\ne\\varnothing\\ \\forall i",
@@ -82,7 +84,8 @@
   "maximum_clique": {
     "formula": "\\omega(G)=\\max_{S:G[S]\\text{ complete}}|S|",
     "notation": "Every pair of selected vertices must be adjacent; the objective is group size.",
-    "question": "What is the largest fully connected group?"
+    "question": "What is the largest fully connected group?",
+    "networkx_modes": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective."
   },
   "k_clique_counting_enumeration": {
     "formula": "C_k(G)=\\sum_{S\\subseteq V,\\ |S|=k}\\mathbf1[G[S]\\text{ complete}]",
@@ -112,7 +115,8 @@
   "k_core_decomposition": {
     "formula": "c(v)=\\max\\{k:v\\in S,\\ \\min_{u\\in S}\\deg_{G[S]}(u)\\ge k\\}",
     "notation": "The k-core is the maximal induced subgraph meeting the internal-degree threshold.",
-    "question": "Find the core where everyone has at least three neighbors inside it."
+    "question": "Find the core where everyone has at least three neighbors inside it.",
+    "networkx_modes": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port."
   },
   "k_truss_decomposition": {
     "formula": "\\operatorname{support}_{H}(e)\\ge k-2\\quad\\forall e\\in E(H)",
@@ -122,7 +126,10 @@
   "community_detection": {
     "formula": "\\mathcal P^*\\in\\arg\\max_{\\mathcal P}Q(\\mathcal P;G)",
     "notation": "P is a partition and Q is the declared community objective. Heuristic profiles do not certify a global optimum.",
-    "question": "Split this network into communities."
+    "question": "Split this network into communities.",
+    "networkx_profiles": {
+      "community-detection": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+    }
   },
   "seeded_local_community_detection": {
     "formula": "\\min_{S\\supseteq S_0}\\phi(S),\\qquad\\phi(S)=\\frac{w(S,V\\setminus S)}{\\min(\\operatorname{vol}(S),\\operatorname{vol}(V\\setminus S))}",
@@ -137,7 +144,10 @@
   "balanced_graph_partitioning": {
     "formula": "\\min_{\\mathcal P}\\sum_{(u,v)\\in E}w_{uv}\\mathbf1[\\mathcal P(u)\\ne\\mathcal P(v)]",
     "notation": "The partition has a declared number of nonempty parts and balance bounds. Other declared objectives use their own normalization.",
-    "question": "Split the graph into four balanced groups with few crossing edges."
+    "question": "Split the graph into four balanced groups with few crossing edges.",
+    "networkx_profiles": {
+      "balanced-partitioning": "NetworkX Lukes supports nonempty trees, nonnegative weights and vertex-count balance. It returns a certified optimum only when the unchanged size-bounded optimum also meets the requested part count and both balance bounds; otherwise it reports unsupported. Spectral modularity bipartition supports regular unweighted even-order graphs with two parts, and only accepts equal-size upstream halves; on this domain maximizing modularity is equivalent to minimizing cut. It remains approximate and does not claim greedy swap refinement."
+    }
   },
   "hypergraph_partitioning": {
     "formula": "\\min_{\\mathcal P}\\sum_{e\\in E_H}w_e\\mathbf1[\\lambda_e>1]",
@@ -152,7 +162,12 @@
   "centrality_influential_node_mining": {
     "formula": "\\operatorname{rank}(V) = \\operatorname{sort}_{v\\in V} c(v)",
     "notation": "c is the chosen centrality, such as degree, PageRank, or betweenness; these measure different forms of importance. Eigenvector centrality uses a principal adjacency eigenvector; Katz adds an attenuated contribution from all walks and a uniform baseline. These differ from PageRank, which normalizes outgoing transition probabilities. Sampling betweenness is an explicitly requested estimate and has no confidence guarantee in the cuGraph profile.",
-    "question": "Which vertices have the most direct connections?"
+    "question": "Which vertices have the most direct connections?",
+    "networkx_profiles": {
+      "pagerank": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+      "degree-centrality": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+      "betweenness-centrality": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged."
+    }
   },
   "personalized_pagerank_rwr": {
     "formula": "p=\\alpha s+(1-\\alpha)P^\\top p",
@@ -162,17 +177,26 @@
   "influence_maximization": {
     "formula": "\\max_{S\\subseteq V,\\ |S|=k}\\mathbb E[|A(S)|]",
     "notation": "A(S) is the activated set under the declared diffusion model. Sampling or heuristic selection does not prove the optimum.",
-    "question": "Which seed group is expected to reach the most vertices?"
+    "question": "Which seed group is expected to reach the most vertices?",
+    "networkx_profiles": {
+      "influence-maximization": "NetworkX VoteRank is a heuristic seed selector for explicit independent-cascade probabilities restricted to zero or one. Drop zero-probability arcs, require exactly the requested seed count from upstream, and certify deterministic spread by reachability. No fractional-probability influence approximation ratio is claimed."
+    }
   },
   "simrank_vertex_similarity": {
     "formula": "s(u,v)=\\frac{C}{|N(u)||N(v)|}\\sum_{a\\in N(u)}\\sum_{b\\in N(v)}s(a,b)",
     "notation": "Distinct vertices use the recursive neighbor similarity; self-similarity and empty-neighbor cases follow the contract.",
-    "question": "Which vertices have similar relationship patterns?"
+    "question": "Which vertices have similar relationship patterns?",
+    "networkx_profiles": {
+      "simrank": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
+    }
   },
   "link_prediction": {
     "formula": "\\operatorname{rank}\\{(u,v)\\notin E\\}\\text{ by }s(u,v)",
     "notation": "s is the declared structural score, such as common-neighbor count or Jaccard similarity.",
-    "question": "Which currently missing connections score highest?"
+    "question": "Which currently missing connections score highest?",
+    "networkx_profiles": {
+      "link-prediction": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics."
+    }
   },
   "graph_edit_distance_mcs": {
     "formula": "\\operatorname{GED}(G,H)=\\min_{\\tau:G\\to H}\\sum_{e\\in\\tau}c(e)",
@@ -242,12 +266,16 @@
   "maximum_independent_set": {
     "formula": "\\alpha(G)=\\max_{S:E(G[S])=\\varnothing}|S|",
     "notation": "The selected vertices have no edges between them and maximum cardinality is the objective.",
-    "question": "What is the largest group with no internal connections?"
+    "question": "What is the largest group with no internal connections?",
+    "networkx_profiles": {
+      "maximum-independent-set": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged."
+    }
   },
   "minimum_vertex_cover": {
     "formula": "\\min_{S\\subseteq V}|S|\\quad\\text{s.t. }\\{u,v\\}\\cap S\\ne\\varnothing\\ \\forall\\{u,v\\}\\in E",
     "notation": "Every edge must touch a selected vertex.",
-    "question": "What is the smallest set touching every relationship?"
+    "question": "What is the smallest set touching every relationship?",
+    "networkx_modes": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged."
   },
   "vertex_coloring": {
     "formula": "c(u)\\ne c(v)\\quad\\text{whenever }0<d(u,v)\\le r",
@@ -292,7 +320,8 @@
   "graph_layout_force_directed": {
     "formula": "X=(x_v)_{v\\in V},\\quad x_v\\in\\mathbb R^d",
     "notation": "The declared force model updates these positions; a useful drawing is not a structural optimum certificate.",
-    "question": "Draw this graph with connected vertices pulled together."
+    "question": "Draw this graph with connected vertices pulled together.",
+    "networkx_modes": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential."
   },
   "graph_laplacian_eigenpairs": {
     "formula": "Lx_i=\\lambda_i x_i",
@@ -367,7 +396,8 @@
   "local_clustering_coefficient": {
     "formula": "c(v)=2t(v)/(d_v(d_v-1)); T=sum_v 2t(v)/sum_v d_v(d_v-1)",
     "notation": "t(v) counts triangles incident to v in the simple undirected projection. A vertex of degree below two has c(v)=0. The mean includes all vertices.",
-    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?"
+    "question": "How often are a vertex’s neighbors connected, and how clustered is the whole graph?",
+    "networkx_modes": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
   },
   "maximal_k_plex_counting": {
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
@@ -580,8 +610,8 @@
     "question": "Compute minimum edge cover."
   },
   "community_quality_metrics": {
-    "formula": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
-    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+    "formula": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
     "question": "Compute community quality metrics."
   },
   "graph_voronoi_cells": {
@@ -605,8 +635,8 @@
     "question": "Compute line graph and bipartite projection."
   },
   "negative_edge_sampling": {
-    "formula": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
-    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+    "formula": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
     "question": "Compute negative edge sampling."
   },
   "graph_summarization": {

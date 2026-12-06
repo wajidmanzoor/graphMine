@@ -2700,7 +2700,8 @@
         "type": "string",
         "default": "fruchterman_reingold",
         "enum": [
-          "fruchterman_reingold"
+          "fruchterman_reingold",
+          "kamada_kawai"
         ]
       },
       "weight_mode": {
@@ -2836,6 +2837,23 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "similarity_measure": {
+        "type": "string",
+        "default": "simrank",
+        "enum": [
+          "simrank",
+          "panther"
+        ]
+      },
+      "path_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 0
+      },
       "query_mode": {
         "type": "string"
       },
@@ -3171,13 +3189,26 @@
         "default": "objective_optimization",
         "enum": [
           "objective_optimization",
-          "label_propagation"
+          "label_propagation",
+          "asynchronous_fluid",
+          "girvan_newman"
         ]
       },
       "label_propagation_iterations": {
         "type": "integer",
         "minimum": 1,
         "default": 1000
+      },
+      "num_communities": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -3679,6 +3710,14 @@
           "edge_weight",
           "unweighted"
         ]
+      },
+      "weight_policy": {
+        "type": "string",
+        "default": "nonnegative",
+        "enum": [
+          "nonnegative",
+          "allow_negative"
+        ]
       }
     },
     "required": [],
@@ -3693,12 +3732,18 @@
         "default": "minimum",
         "enum": [
           "minimum",
-          "maximum"
+          "maximum",
+          "random_uniform",
+          "random_product"
         ]
       },
       "require_connected": {
         "type": "boolean",
         "default": false
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],
@@ -3731,6 +3776,14 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "ranking_model": {
+        "type": "string",
+        "default": "pagerank",
+        "enum": [
+          "pagerank",
+          "birank"
+        ]
+      },
       "alpha": {
         "type": "number",
         "minimum": 0.0,
@@ -3766,6 +3819,14 @@
       "normalized": {
         "type": "boolean",
         "default": true
+      },
+      "normalization": {
+        "type": "string",
+        "default": "standard",
+        "enum": [
+          "standard",
+          "bipartite"
+        ]
       },
       "direction_mode": {
         "type": "string",
@@ -3812,6 +3873,28 @@
       "random_seed": {
         "type": "integer",
         "default": 42
+      },
+      "sources": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targets": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -4010,6 +4093,15 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
+      "mode": {
+        "type": "string",
+        "default": "triangle",
+        "enum": [
+          "triangle",
+          "square",
+          "generalized_degree"
+        ]
+      },
       "direction_mode": {
         "type": "string",
         "default": "undirected_projection",
@@ -4150,7 +4242,10 @@
           "preferential_attachment",
           "sorensen",
           "overlap",
-          "cosine"
+          "cosine",
+          "community_common_neighbors",
+          "community_resource_allocation",
+          "within_inter_cluster"
         ]
       },
       "candidate_pairs": {
@@ -4525,6 +4620,25 @@
       "return_all_ties": {
         "type": "boolean",
         "default": false
+      },
+      "objective": {
+        "type": "string",
+        "default": "cardinality",
+        "enum": [
+          "cardinality",
+          "vertex_weight"
+        ]
+      },
+      "vertex_weights": {
+        "anyOf": [
+          {
+            "type": "array",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [],
@@ -4606,6 +4720,15 @@
             "type": "null"
           }
         ]
+      },
+      "mode": {
+        "type": "string",
+        "default": "core",
+        "enum": [
+          "core",
+          "onion",
+          "corona"
+        ]
       }
     },
     "required": [],
@@ -4619,8 +4742,18 @@
         "type": "string",
         "default": "exact",
         "enum": [
-          "exact"
+          "exact",
+          "heuristic"
         ]
+      },
+      "time_limit_seconds": {
+        "type": "number",
+        "minimum": 1e-06,
+        "default": 60.0
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],
@@ -4635,7 +4768,8 @@
         "default": "exact",
         "enum": [
           "exact",
-          "decision"
+          "decision",
+          "approximate"
         ]
       },
       "k": {
@@ -5713,6 +5847,15 @@
         "minimum": 0,
         "description": "",
         "default": 0
+      },
+      "distribution": {
+        "type": "string",
+        "description": "",
+        "default": "uniform",
+        "enum": [
+          "uniform",
+          "upstream"
+        ]
       }
     },
     "required": [
