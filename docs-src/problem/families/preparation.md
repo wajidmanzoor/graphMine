@@ -186,7 +186,7 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `scipy` (python; optional) | `cuvs` | Numerical |
+| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `scipy` (python; optional) | `cuvs` (optional build) | Numerical |
 
 **`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
 

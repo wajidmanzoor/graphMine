@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "0fffca7bde00f5bf355de2ff59652847f7a0892ae2afe93dc30d37b82bcd8caf"
+SOURCE_SHA256 = "d0bcee9ecb84455e693697feadf09398f4a981dcf041cb1fe737598e15174f8e"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -690,10 +690,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'preserve isolates.',
                                            'topic': 'maximal_independent_set'},
                'maximum-independent-set': {'title': 'Find the largest non-conflicting group',
-                                           'description': 'Exact maximum independent set via maximum clique '
-                                                          'of the complement. Undirected simple projection; '
-                                                          'loops, duplicate edges and weights ignored. '
-                                                          'Complement construction and search are bounded.',
+                                           'description': 'Maximum independent set with exact default or '
+                                                          'explicit heuristic mode. Undirected simple '
+                                                          'projection; loops, duplicate edges and weights '
+                                                          'ignored. Exact complement search is bounded; '
+                                                          'heuristic output never certifies optimality.',
                                            'topic': 'maximum_independent_set'},
                'minimum-vertex-cover': {'title': 'Cover every connection with as few vertices as possible',
                                         'description': 'Exact minimum vertex cover, or decision against k, '

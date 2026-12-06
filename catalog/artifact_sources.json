@@ -1046,7 +1046,7 @@
       "collection_code_commit": "2a76e3f612e40e46a821d603ca11d10fcbc63ddd"
     },
     {
-      "topic_id": "graph_motif_counting",
+      "topic_id": "k_clique_counting_enumeration",
       "paper_id": "2023_graphset",
       "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
       "year": 2023,
@@ -1056,7 +1056,7 @@
       "code_commit": "3bc6e6b9e2e0f61ba799a9c25cab96a9da6b4dc8",
       "license_file": "code/LICENSE",
       "license_note": null,
-      "collection_metadata": "problems/11_graph_motif_counting/papers/2023_graphset/metadata.json",
+      "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2023_graphset/metadata.json",
       "collection_code_commit": "3bc6e6b9e2e0f61ba799a9c25cab96a9da6b4dc8"
     },
     {
@@ -1525,20 +1525,6 @@
       "license_note": "No explicit license file detected in the repository root or one directory below it; review before redistribution.",
       "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
       "collection_code_commit": "314ac6d41fbe6582c2a258c2094c67ec1aa47116"
-    },
-    {
-      "topic_id": "k_clique_counting_enumeration",
-      "paper_id": "2023_graphset",
-      "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
-      "year": 2023,
-      "venue": "SC 2023",
-      "publication_url": "https://doi.org/10.1145/3581784.3613213",
-      "code_url": "https://github.com/sth1997/GraphSet",
-      "code_commit": "3bc6e6b9e2e0f61ba799a9c25cab96a9da6b4dc8",
-      "license_file": "code/LICENSE",
-      "license_note": null,
-      "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2023_graphset/metadata.json",
-      "collection_code_commit": "3bc6e6b9e2e0f61ba799a9c25cab96a9da6b4dc8"
     },
     {
       "topic_id": "k_clique_counting_enumeration",
@@ -2467,7 +2453,7 @@
       "collection_code_commit": "30243c0c752de26d7fdf6e41f08bf7b840ca4744"
     },
     {
-      "topic_id": "personalized_pagerank_rwr",
+      "topic_id": "seeded_local_community_detection",
       "paper_id": "2017_gunrock_ppr",
       "year": 2017,
       "venue": "ACM Transactions on Parallel Computing",
@@ -2475,10 +2461,10 @@
       "code_url": "https://github.com/gunrock/gunrock",
       "code_commit": "748f79e66cc26762cd3f99422b028e742a737bde",
       "license_file": "code/LICENSE",
-      "license_note": "Inspect upstream license and dependency notices before redistribution.",
+      "license_note": "See upstream license and third-party notices.",
       "research_collection_only": true,
       "title": "Gunrock: GPU Graph Analytics",
-      "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2017_gunrock_ppr/metadata.json",
+      "collection_metadata": "problems/49_seeded_local_community_detection/papers/2017_gunrock_ppr/metadata.json",
       "collection_code_commit": "748f79e66cc26762cd3f99422b028e742a737bde"
     },
     {
@@ -2601,21 +2587,6 @@
       "title": "cuGraph GPU random walks \u2014 upstream implementation documentation",
       "collection_metadata": "problems/46_random_walk_generation/papers/2026_cugraph_random_walks/metadata.json",
       "collection_code_commit": "5931900cf6be7063cf855ef230fa14d4216b61de"
-    },
-    {
-      "topic_id": "seeded_local_community_detection",
-      "paper_id": "2017_gunrock_ppr",
-      "year": 2017,
-      "venue": "ACM Transactions on Parallel Computing",
-      "publication_url": "https://arxiv.org/abs/1701.01170",
-      "code_url": "https://github.com/gunrock/gunrock",
-      "code_commit": "748f79e66cc26762cd3f99422b028e742a737bde",
-      "license_file": "code/LICENSE",
-      "license_note": "See upstream license and third-party notices.",
-      "research_collection_only": true,
-      "title": "Gunrock: GPU Graph Analytics",
-      "collection_metadata": "problems/49_seeded_local_community_detection/papers/2017_gunrock_ppr/metadata.json",
-      "collection_code_commit": "748f79e66cc26762cd3f99422b028e742a737bde"
     },
     {
       "topic_id": "seeded_local_community_detection",
@@ -3572,6 +3543,51 @@
       "license_note": "Apache-2.0 cuVS; Apache-2.0 DLPack header dependency",
       "vendored_code_root": "library/third_party/cuvs/upstream",
       "research_collection_only": false
+    },
+    {
+      "topic_id": "maximum_independent_set",
+      "paper_id": "kamis_redumis",
+      "title": "KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic",
+      "code_url": "https://github.com/KarlsruheMIS/KaMIS",
+      "code_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+      "license_file": "library/third_party/kamis/upstream/LICENSE",
+      "license_note": "MIT root, BSD-3-Clause argtable and BSD-3-Clause-LBNL matching source; embedded notices installed verbatim",
+      "vendored_code_root": "library/third_party/kamis/upstream",
+      "research_collection_only": false
+    },
+    {
+      "topic_id": "hypergraph_partitioning",
+      "paper_id": "2026_mt_kahypar_partition",
+      "year": 2026,
+      "venue": "Pinned Mt-KaHyPar 1.7.1 source",
+      "publication_url": "https://arxiv.org/abs/2106.08696",
+      "code_url": "https://github.com/kahypar/mt-kahypar",
+      "code_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+      "license_file": "library/third_party/mt-kahypar/upstream/LICENSE",
+      "license_note": "MIT upstream with pinned MIT, BSD-3-Clause and Apache-2.0 dependency notices preserved.",
+      "research_collection_only": false,
+      "title": "Mt-KaHyPar deterministic multilevel hypergraph partitioning",
+      "vendored_code_root": "library/third_party/mt-kahypar/upstream",
+      "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+      "backend_id": "mt-kahypar",
+      "execution_validation": "See docs-internal/extension/high_mt_kahypar_checks.json for focused and shared checkpoint status."
+    },
+    {
+      "topic_id": "hypergraph_partitioning",
+      "paper_id": "2026_kahypar_partition",
+      "year": 2026,
+      "venue": "Pinned KaHyPar source",
+      "publication_url": "https://doi.org/10.1145/3529090",
+      "code_url": "https://github.com/kahypar/kahypar",
+      "code_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+      "license_file": "library/third_party/kahypar/upstream/LICENSE.txt",
+      "license_note": "User approved S3 inclusion. GPL-3.0-or-later optional worker; unchanged MIT, BSD-3-Clause and BSL-1.0 dependencies with notices retained.",
+      "research_collection_only": false,
+      "title": "KaHyPar multilevel hypergraph partitioning",
+      "vendored_code_root": "library/third_party/kahypar/upstream",
+      "license": "GPL-3.0-or-later",
+      "backend_id": "kahypar",
+      "execution_validation": "See docs-internal/extension/high_kahypar_checks.json for focused and shared checkpoint status."
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 34,
-  "validated_backend_count": 57,
+  "problem_count": 35,
+  "validated_backend_count": 61,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1301,6 +1301,124 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_cuvs_checks.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maximum-independent-set",
+      "research_problem": "maximum_independent_set",
+      "usage": "graphmine run maximum-independent-set --backend kamis --mode heuristic",
+      "backends": [
+        {
+          "id": "kamis",
+          "display_name": "KaMIS ReduMIS reductions and evolutionary search",
+          "topic": "maximum_independent_set",
+          "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaMIS",
+          "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+          "source": "https://github.com/KarlsruheMIS/KaMIS",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "heuristic_independent_set",
+            "independent_feasibility_check"
+          ],
+          "limits": {
+            "mode": "heuristic explicitly required; default exact requests rejected",
+            "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+            "direction": "undirected",
+            "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+            "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+            "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+            "threads": 1
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_kamis_checks.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hypergraph-partitioning",
+      "research_problem": "hypergraph_partitioning",
+      "usage": "graphmine run hypergraph-partitioning --backend mt-kahypar --num-parts 2 --solution-quality approximate",
+      "backends": [
+        {
+          "id": "mt-kahypar",
+          "display_name": "Mt-KaHyPar deterministic hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Mt-KaHyPar",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-mt-kahypar/enabled-completion.xml",
+            "validation/extension/high-mt-kahypar/installed/summary.json"
+          ]
+        },
+        {
+          "id": "kahypar",
+          "display_name": "KaHyPar hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaHyPar",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-kahypar/enabled-completion.xml",
+            "validation/extension/high-kahypar/installed/summary.json"
           ]
         }
       ]

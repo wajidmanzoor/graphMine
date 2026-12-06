@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native kahypar profiles",
+  "passed_calls": 2,
+  "binaries": {
+    "/tmp/graphmine-ext3-kahypar-install/libexec/graphmine/graphmine-worker-kahypar": "d55e858dccc7b43edfc73316459e81fb272579020df1cd499f3a1aecdaec1b46",
+    "/tmp/graphmine-ext3-kahypar-install/lib/libgraphmine_runtime.so.2.0.0": "b52d5440fe75f1d3e9214f6df3376b239114671dbb7c073b0dbe08d1aea48dfd"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "48b02ab74f337d54480e903c7aefafc8515df5948aa41f7b66df861261c86170",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 1,
+      "executable_sha256": "913a92203a5531a1f604ac4d40561f99952bbaa7c1904d51a15191ad3d7b4ba4",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/installed/c-execve.log",
+      "execve_sha256": "420dc2c41fda07dba484ca4a4c955daa1147d8acde40f75b3487f8385b2e3809",
+      "results_sha256": "3167dc8f95ac75a1c5b8f58c4776e6b6d05f0236164053f56444f33f08db4fdd"
+    },
+    {
+      "language": "cpp",
+      "requests": 1,
+      "executable_sha256": "6c4a044eaf9dc2d4185b4aae6319ae0f86fc0f0ee9b1df00b36654705ae2bee4",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/installed/cpp-execve.log",
+      "execve_sha256": "0beba93ff45d2dedde30d895a71aebc0a9a126c31bbcf7da28ad66d37de54b81",
+      "results_sha256": "70ce346fb8a9489d66159d20e78baf6fe78a626965767d1955b23db6fc7ed811"
+    }
+  ]
+}

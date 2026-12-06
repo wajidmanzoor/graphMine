@@ -2314,6 +2314,14 @@
           "cut_net",
           "connectivity_minus_one"
         ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
+        ]
       }
     },
     "required": [
@@ -4619,8 +4627,18 @@
         "type": "string",
         "default": "exact",
         "enum": [
-          "exact"
+          "exact",
+          "heuristic"
         ]
+      },
+      "time_limit_seconds": {
+        "type": "number",
+        "minimum": 1e-06,
+        "default": 60.0
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],
