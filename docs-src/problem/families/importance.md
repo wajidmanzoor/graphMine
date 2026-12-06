@@ -43,7 +43,7 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 | --- | --- | --- | --- |
 | [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
 | [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost` | — | Exact |
-| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build) | Exact |
 | [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
 | [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | — | Exact |
 | [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
@@ -93,6 +93,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - NetworKit harmonic-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - NetworKit katz-centrality — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - Boost.Graph closeness — unchanged upstream API. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- Pinned cuGraph cugraph_degrees. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Personalized PageRank and Random Walk with Restart {#personalized_pagerank_rwr}
 
@@ -137,7 +138,6 @@ The [problem details](../explorer.md#problem/personalized_pagerank_rwr) list req
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-- [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - [Realtime Top-k Personalized PageRank over Large Graphs on GPUs](https://vldb.org/pvldb/vol13/p15-shi.pdf). PVLDB 13(1), 2020 · [Author code](https://github.com/jmshi123/kPAR).
 - cuGraph Personalized PageRank — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).

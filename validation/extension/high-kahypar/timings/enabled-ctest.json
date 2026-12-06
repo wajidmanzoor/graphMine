@@ -1,0 +1,16 @@
+{
+  "check": "enabled-ctest",
+  "started_utc": "2026-12-06T01:35:17.139868+00:00",
+  "wall_seconds": 3.824,
+  "exit_code": 0,
+  "command": [
+    "ctest",
+    "--test-dir",
+    "/tmp/graphmine-ext3-kahypar",
+    "--output-on-failure",
+    "-j",
+    "4"
+  ],
+  "log": "/tmp/graphmine-kahypar-enabled-ctest.log",
+  "reused": false
+}

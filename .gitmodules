@@ -22,3 +22,36 @@
 [submodule "graphmine-faiss"]
 	path = library/third_party/faiss/upstream
 	url = https://github.com/facebookresearch/faiss.git
+[submodule "graphmine-gbolt"]
+	path = library/third_party/gbolt/upstream
+	url = https://github.com/Jokeren/gBolt.git
+[submodule "graphmine-cuvs"]
+	path = library/third_party/cuvs/upstream
+	url = https://github.com/rapidsai/cuvs.git
+[submodule "graphmine-kamis"]
+	path = library/third_party/kamis/upstream
+	url = https://github.com/KarlsruheMIS/KaMIS.git
+[submodule "graphmine-mt-kahypar"]
+	path = library/third_party/mt-kahypar/upstream
+	url = https://github.com/kahypar/mt-kahypar.git
+[submodule "graphmine-mt-cli11"]
+	path = library/third_party/mt-kahypar/dependencies/cli11
+	url = https://github.com/CLIUtils/CLI11.git
+[submodule "graphmine-mt-tbb"]
+	path = library/third_party/mt-kahypar/dependencies/tbb
+	url = https://github.com/uxlfoundation/oneTBB.git
+[submodule "graphmine-mt-shared"]
+	path = library/third_party/mt-kahypar/dependencies/shared
+	url = https://github.com/kahypar/kahypar-shared-resources.git
+[submodule "graphmine-mt-whfc"]
+	path = library/third_party/mt-kahypar/dependencies/whfc
+	url = https://github.com/larsgottesbueren/WHFC.git
+[submodule "graphmine-kahypar"]
+	path = library/third_party/kahypar/upstream
+	url = https://github.com/kahypar/kahypar.git
+[submodule "graphmine-kahypar-program-options"]
+	path = library/third_party/kahypar/program_options
+	url = https://github.com/boostorg/program_options.git
+[submodule "library/third_party/infomap/upstream"]
+	path = library/third_party/infomap/upstream
+	url = https://github.com/mapequation/infomap.git

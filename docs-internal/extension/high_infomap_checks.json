@@ -1,0 +1,339 @@
+{
+  "scope": "CSV 141: unchanged optional Infomap map-equation community detection",
+  "implementation_commit": "1b97bbfe5db82287b815eeb06540c06e54887a6e",
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "https://github.com/mapequation/infomap",
+    "commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+    "license": "GPL-3.0-or-later",
+    "license_path": "upstream/LICENSE_GPLv3.txt",
+    "notices": [
+      {
+        "path": "LICENSE_GPLv3.txt",
+        "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+      },
+      {
+        "path": "vendor/fmt/LICENSE",
+        "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"
+      },
+      {
+        "path": "vendor/nlohmann_json/LICENSE.MIT",
+        "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+      }
+    ],
+    "source_form": "unchanged pinned public submodule; bundled fmt/nlohmann notices retained",
+    "patches": [],
+    "s3": "User approved inclusion2026-12-06; optional OFF",
+    "validation": "docs-internal/extension/high_infomap_checks.json"
+  },
+  "checks": {
+    "enabled_completion": {
+      "tests": 300,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cuda_off_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused_python": {
+      "tests": 133,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 34
+    },
+    "oracles": {
+      "suites_per_build": 42,
+      "requests_per_build": 129076,
+      "builds": [
+        "enabled",
+        "CUDA-off"
+      ]
+    },
+    "ctest": {
+      "enabled_passed": 53,
+      "cuda_off_passed": 59,
+      "disabled_gpu_tests": 17
+    },
+    "installed_consumer": {
+      "scope": "Installed C and C++17 targets, native infomap profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-infomap-install/libexec/graphmine/graphmine-worker-infomap": "5a8807f673a6b567082d288dd976d144c84d42776e872a2bbfecc89a5e98bc13",
+        "/tmp/graphmine-ext3-infomap-install/lib/libgraphmine_runtime.so.2.0.0": "5bb0c467ea4b8bf95cac53576949c4b6e0d01809673c0d47434b94ae0bf097c0"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "cb3ad41ffb9c96943db5670fab81287a88825ca38028b4bbbd50b2733205799e",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "585b691f1e263a939f9f7b6dab6b9de445d0bac22b0341bc08fd246681ff7ddc",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/installed/c-execve.log",
+          "execve_sha256": "d833881630f1b3576dca8a0dd5ba64d3471a33d595479e863832e4c570aa751b",
+          "results_sha256": "a89c51916f1fae9638b5e2634f6823679ada6af464c69b9e37b262e0aa77cfe6"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "f5fb55d100aacad025dbd72d6bc606ab71021d4d9f3652a26671ea2593377a5d",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/installed/cpp-execve.log",
+          "execve_sha256": "dc4cb0205039851d8a7955a10f06daa10c3aeea945b6b74332d6292db09fe149",
+          "results_sha256": "e6cf955352703369d9628c20f5d499893b49355bd75e21846181702bf1397960"
+        }
+      ]
+    },
+    "disabled_stub": {
+      "backend": "infomap",
+      "compiled": false,
+      "error_code": "backend_unavailable",
+      "passed": true
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "verification_issues": []
+    },
+    "family_catalog_site_contracts": "passed"
+  },
+  "native_workers": {
+    "binaries": {
+      "/tmp/graphmine-ext3-infomap/graphmine-worker-infomap": "5a8807f673a6b567082d288dd976d144c84d42776e872a2bbfecc89a5e98bc13"
+    },
+    "dependencies": {
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+    }
+  },
+  "timings": [
+    {
+      "check": "audit",
+      "started_utc": "2026-12-06T01:43:47.786855+00:00",
+      "wall_seconds": 0.779,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-infomap",
+        "--output",
+        "validation/extension/high-infomap/audit.json"
+      ],
+      "log": "/tmp/graphmine-infomap-audit.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-completion",
+      "started_utc": "2026-12-06T01:42:51.451100+00:00",
+      "wall_seconds": 7.389,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "library/tests/test_native_infomap_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/enabled-completion.xml"
+      ],
+      "log": "/tmp/graphmine-infomap-enabled-completion.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-ctest",
+      "started_utc": "2026-12-06T01:42:51.451212+00:00",
+      "wall_seconds": 4.285,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-infomap",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-infomap-enabled-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-oracles",
+      "started_utc": "2026-12-06T01:42:51.449501+00:00",
+      "wall_seconds": 15.971,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-infomap'),\"cpu\",0,Path(\"validation/extension/high-infomap/enabled-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-infomap-enabled-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "installed-consumers",
+      "started_utc": "2026-12-06T01:42:54.293154+00:00",
+      "wall_seconds": 0.659,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "tools/validate_networkit_install.py",
+        "--dependency",
+        "infomap",
+        "--prefix",
+        "/tmp/graphmine-ext3-infomap-install",
+        "--output",
+        "validation/extension/high-infomap/installed"
+      ],
+      "log": "/tmp/graphmine-infomap-installed.log",
+      "reused": false
+    },
+    {
+      "check": "off-completion",
+      "started_utc": "2026-12-06T01:42:51.451101+00:00",
+      "wall_seconds": 6.323,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-infomap-off-completion.log",
+      "reused": false
+    },
+    {
+      "check": "off-ctest",
+      "started_utc": "2026-12-06T01:42:57.801569+00:00",
+      "wall_seconds": 4.253,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-infomap-off",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-infomap-off-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "off-oracles",
+      "started_utc": "2026-12-06T01:42:55.760495+00:00",
+      "wall_seconds": 16.178,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-infomap-off/runtime'),\"cpu\",0,Path(\"validation/extension/high-infomap/off-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-infomap-off-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T01:43:46.933199+00:00",
+      "wall_seconds": 0.83,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/high-infomap/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-infomap-python-focused.log",
+      "reused": false
+    }
+  ],
+  "dependency_reuse": "Verified unchanged Infomap static package reused by runtime builds. Compiler/source/recipe/installed hashes verified; build time was not separately measured.",
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "performance_and_model_training": "Phase 6 only"
+  },
+  "limits": [
+    "Explicit method=infomap; heuristic mode; quality_score remains diagnostic modularity at resolution1.",
+    "Original upstream two-level undirected map equation, one trial, sequential, explicit seed1..UINT32_MAX.",
+    "Positive normalized edge weights;1..UINT32_MAX vertices; finite float64 degree totals.",
+    "Coverage, exact rational modularity and long-double two-level map-equation codelength checked independently.",
+    "S3-approved GPL-3.0-or-later; optional OFF; no global-optimality claim."
+  ],
+  "evidence_artifacts": {
+    "validation/extension/high-infomap/audit.json": "4fcc02253b5dc97a36eafa0821659500c4ecfaea188dce9fd37c809f31b0b4da",
+    "validation/extension/high-infomap/enabled-completion.xml": "b5e5d806a0f50d9cf9d9d55004e6bb9079358087a4202a9bc6bb09f57392abe1",
+    "validation/extension/high-infomap/enabled-completion.xml.native.metadata.json": "68b8415e9de39fc032e03dfdfae30e55a2e488e92fdab1c4a70acb84eec1ab9d",
+    "validation/extension/high-infomap/enabled-oracles/centrality-cpu.json": "ac67ef168191ef1921f1c7660d65c29c41020dc6821c5d5c053a84b88275699a",
+    "validation/extension/high-infomap/enabled-oracles/centrality-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/cpu.json": "fd060026fe0ecb19d8276232c2c8ae1ab2360b9aed3709d1ed444b49463640cf",
+    "validation/extension/high-infomap/enabled-oracles/cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/flow-cpu.json": "43785a70c11938a6f831c8e3ec463f84d8e29c23dc3503b848920f31dc8dbad1",
+    "validation/extension/high-infomap/enabled-oracles/flow-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/matching-cpu.json": "180d4f3fbe2ea03f035b9c82352dbaa8633051392f7837a3c54a7e15f3ebe9a9",
+    "validation/extension/high-infomap/enabled-oracles/matching-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/mining-cpu.json": "e8996b029ed95ae9102f90db433cea3f9b6addb2cb4957a6a6daa4da03ea260b",
+    "validation/extension/high-infomap/enabled-oracles/mining-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/reference-cpu.json": "3b660f974085970c5db6c7bead9e641aa94c775150b635e1184d61972427c96c",
+    "validation/extension/high-infomap/enabled-oracles/reference-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/selection-cpu.json": "76196babdf7b81150075ce14a0c6a65005e87c7fa04f4bbf52b46b89e52dda08",
+    "validation/extension/high-infomap/enabled-oracles/selection-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/enabled-oracles/structure-cpu.json": "9f8d5c8a574b6d6930c88dbcb4871e3707bc88890a35728fc434aa9ab7551c92",
+    "validation/extension/high-infomap/enabled-oracles/structure-cpu.json.metadata.json": "8a02b4ea7e06223648cd33da9330210d3640b33635fb0c38662a0c5b2de46e59",
+    "validation/extension/high-infomap/installed/c-results.json": "a89c51916f1fae9638b5e2634f6823679ada6af464c69b9e37b262e0aa77cfe6",
+    "validation/extension/high-infomap/installed/cpp-results.json": "e6cf955352703369d9628c20f5d499893b49355bd75e21846181702bf1397960",
+    "validation/extension/high-infomap/installed/summary.json": "cfd4334f3b8837dd2540583dfc97e4bb469577793b010bfac2c88c37e718c872",
+    "validation/extension/high-infomap/off-completion.xml": "76a4f22dfb760f5b22fcb6066081477e3a3a0d883b2da03fb514f5f6c72beea5",
+    "validation/extension/high-infomap/off-completion.xml.native.metadata.json": "c2b59b99b3a1a682b38e77c508352a0d862179d7e9b3a461e45b6d6713da83cb",
+    "validation/extension/high-infomap/off-oracles/centrality-cpu.json": "eb00a39d875b3fe3e1911b2afb49e7e4c2d772f9d71ad85814ae0f6352cc429c",
+    "validation/extension/high-infomap/off-oracles/centrality-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/cpu.json": "87f7b575ee42f08cd0eb3526e63f3704446a7256a8507866cd098fe00390a384",
+    "validation/extension/high-infomap/off-oracles/cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/flow-cpu.json": "dd27ec24a9f482e8290006129abca2ed790fe1ac0031a6710b4b6dfc911ed17d",
+    "validation/extension/high-infomap/off-oracles/flow-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/matching-cpu.json": "eb5bbb3ec99df55baab2fe0f80d3212afbb2b5b1b94ac4ae6ac82549ce6ce907",
+    "validation/extension/high-infomap/off-oracles/matching-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/mining-cpu.json": "e9dff53ad072e3de145ed51d45579d8f2f2b3065b0ac489dc88ef33d0f8fcbfa",
+    "validation/extension/high-infomap/off-oracles/mining-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/reference-cpu.json": "813b840d98a4f9314fea421e456a4f01a830ecf537e4383a15c90c59e75db991",
+    "validation/extension/high-infomap/off-oracles/reference-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/selection-cpu.json": "5dd96cda949c8ce163978b5ee7aed783cad764f43e9595b36d964cf7716610e7",
+    "validation/extension/high-infomap/off-oracles/selection-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/off-oracles/structure-cpu.json": "c5535042c55c499bff8adbceb651cf386ef5fbd5bfcf7545370465c5e11a2204",
+    "validation/extension/high-infomap/off-oracles/structure-cpu.json.metadata.json": "c7d1499e7f41d1547132fe80b4764a5658c895aecd70561750c7ff7aff5e2db4",
+    "validation/extension/high-infomap/python-focused.xml": "3630f9357a4ccd5af01baab4849ee2749f37fed3af2ec0af202de3a3417363a1",
+    "validation/extension/high-infomap/python-focused.xml.metadata.json": "85de36b50fd4f6b6a0e295686c5dc1914a8c1c3673c08d30f742f63a73cea506",
+    "validation/extension/high-infomap/stubs.json": "8c012923bad7d94bb450756c6086afb5242a533878c764e59f844158858a66f8",
+    "validation/extension/high-infomap/timings/audit.json": "e4b45860e3f6fbaf07ed62e61272a44918504032a088886272e3c0ca18ff0a51",
+    "validation/extension/high-infomap/timings/enabled-completion.json": "3a239771031ad39fe85270a982f20926969e90a7afcf9b0c63520b0b904f946a",
+    "validation/extension/high-infomap/timings/enabled-ctest.json": "edaf2bb563fcfc86ca8c5beedfca381494b975d1361967e126795ba61629503a",
+    "validation/extension/high-infomap/timings/enabled-oracles.json": "1a9ecbe622c85a0608133fc741dba838ccc3c028991243f7667c88410fd87eb1",
+    "validation/extension/high-infomap/timings/installed-consumers.json": "9a24c037782153224d5f9858b77ba9c007242f024af1fefdb5e5a5e0745645e2",
+    "validation/extension/high-infomap/timings/off-completion.json": "aa748f1c557aa1d0e603a100b2285923f01aeb99f4663695fa374f9f372e65de",
+    "validation/extension/high-infomap/timings/off-ctest.json": "7800c50c9893eebdaaf76b4a72392e4dcefaa4e511b9419f9a09718bb0245193",
+    "validation/extension/high-infomap/timings/off-oracles.json": "82a3580801f222997394498b328e2a114283995c17e2ee98ed008d16f8ab1e6e",
+    "validation/extension/high-infomap/timings/python-focused.json": "8e97b95c113e7b730b2d81b823edc51c32d42a95ddffb1e172f585b3029e6ff3"
+  }
+}

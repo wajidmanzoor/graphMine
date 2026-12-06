@@ -1,0 +1,18 @@
+{
+  "check": "installed-consumers",
+  "started_utc": "2026-12-06T01:42:54.293154+00:00",
+  "wall_seconds": 0.659,
+  "exit_code": 0,
+  "command": [
+    "python3",
+    "tools/validate_networkit_install.py",
+    "--dependency",
+    "infomap",
+    "--prefix",
+    "/tmp/graphmine-ext3-infomap-install",
+    "--output",
+    "validation/extension/high-infomap/installed"
+  ],
+  "log": "/tmp/graphmine-infomap-installed.log",
+  "reused": false
+}

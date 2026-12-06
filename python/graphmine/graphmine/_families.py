@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "8b47c7dec5edb27deeece35b2bb7d569906368135f743973f6bbcb217f96b741"
+SOURCE_SHA256 = "f13098df35ce5af30dd4a8cdeda5e97dbfb02c883c626cf656fb6b2a5c113eee"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -100,7 +100,8 @@ FAMILIES = [{'id': 'records',
                'link-prediction',
                'graph-edit-distance',
                'maximum-common-subgraph',
-               'network-alignment']},
+               'network-alignment',
+               'graph-isomorphism-canonical-labeling']},
  {'id': 'motifs',
   'title': 'Counting motifs',
   'description': 'How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? '
@@ -592,7 +593,21 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'unweighted or sum nonnegative weighted parallel edges. '
                                                      'Weighted conservation is the minimum of paired '
                                                      'normalized edge weights.',
-                                      'topic': 'network_alignment'}},
+                                      'topic': 'network_alignment'},
+                'graph-isomorphism-canonical-labeling': {'title': 'Compare graphs and compute canonical '
+                                                                  'labels',
+                                                         'description': 'Exact tree or rooted-tree '
+                                                                        'comparison and explicit general '
+                                                                        'isomorphism or canonical_labeling '
+                                                                        'through pinned nauty. Default tree '
+                                                                        'mode requires nonempty undirected '
+                                                                        'trees. Drop loops, collapse '
+                                                                        'parallel edges, ignore weights and '
+                                                                        'edge labels; optionally preserve '
+                                                                        'vertex type labels. Canonical IDs '
+                                                                        'use a backend/version namespace; '
+                                                                        'mappings retain typed IDs.',
+                                                         'topic': 'graph_isomorphism_canonical_labeling'}},
  'motifs': {'triangle-counting': {'title': 'Count or list triangles',
                                   'description': 'Count three-vertex cliques of an undirected graph. Discard '
                                                  'loops and collapse duplicate edges; weights are ignored. '
@@ -690,10 +705,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'preserve isolates.',
                                            'topic': 'maximal_independent_set'},
                'maximum-independent-set': {'title': 'Find the largest non-conflicting group',
-                                           'description': 'Exact maximum independent set via maximum clique '
-                                                          'of the complement. Undirected simple projection; '
-                                                          'loops, duplicate edges and weights ignored. '
-                                                          'Complement construction and search are bounded.',
+                                           'description': 'Maximum independent set with exact default or '
+                                                          'explicit heuristic mode. Undirected simple '
+                                                          'projection; loops, duplicate edges and weights '
+                                                          'ignored. Exact complement search is bounded; '
+                                                          'heuristic output never certifies optimality.',
                                            'topic': 'maximum_independent_set'},
                'minimum-vertex-cover': {'title': 'Cover every connection with as few vertices as possible',
                                         'description': 'Exact minimum vertex cover, or decision against k, '
@@ -738,7 +754,7 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                  'knn-graph': {'title': 'Connect nearby feature vectors',
                                'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
                                               'graphs with self-exclusion and typed vector IDs. Exact '
-                                              'exhaustive search is the default; FAISS HNSW requires '
+                                              'exhaustive search is the default; FAISS HNSW and cuVS require '
                                               'explicit approximate search. Directed, union or mutual '
                                               'symmetrization. Cosine rejects zero vectors. Distances are '
                                               'recomputed from original features.',
@@ -1255,4 +1271,13 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                             'dropped, parallel edges collapsed and weights ignored. Count '
                                             'only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search '
                                             'includes exact CPU fallback. A maximal-set antichain bound must '
-                                            'fit the upstream 64-bit counter.'}}
+                                            'fit the upstream 64-bit counter.'},
+ 'graph_isomorphism_canonical_labeling': {'title': 'Compare graphs and compute canonical labels',
+                                          'description': 'Exact tree or rooted-tree comparison and explicit '
+                                                         'general isomorphism or canonical_labeling through '
+                                                         'pinned nauty. Default tree mode preserves '
+                                                         'AHU-compatible behavior. Drop loops, collapse '
+                                                         'parallel edges, ignore weights and edge labels; '
+                                                         'optionally preserve vertex type labels. Canonical '
+                                                         'IDs use a backend/version namespace; mappings '
+                                                         'preserve original typed IDs.'}}

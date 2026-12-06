@@ -256,7 +256,7 @@ def invalid_family_references(root: Path, valid: set[str]) -> list[str]:
         "-g", "!.git/**", "-g", "!**/.pytest_cache/**", "-g", "!**/__pycache__/**",
         "-g", "!**/node_modules/**", "-g", "!**/.venv*/**", "-g", "!**/build/**",
         "-g", "!problems/_sources/**", "-g", "!problems/*/papers/**",
-        "-g", "!third_party/**", "-g", "!library/third_party/*/upstream/**",
+        "-g", "!third_party/**", "-g", "!library/third_party/**",
     ]
     result = subprocess.run(command, cwd=root, capture_output=True, check=False)
     if result.returncode not in (0, 1):

@@ -1,0 +1,41 @@
+{
+  "upstream": "https://github.com/kahypar/mt-kahypar",
+  "commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+  "version": "1.7.1",
+  "source_form": "unchanged pinned public submodules",
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "d44457cc896f11139526ebbba4b78b49c34b25e079c9566009ecd96399b9f6cb",
+  "dependencies": [
+    {
+      "name": "cli11",
+      "commit": "cbd58a3696887b34c70949aef21a71735a0c2ad5",
+      "license": "BSD-3-Clause",
+      "license_path": "dependencies/cli11/LICENSE",
+      "license_sha256": "cfc76368aef8f51868fa1cda6bcfa26e583406a4cf8e48e725e7624df24d8855"
+    },
+    {
+      "name": "tbb",
+      "commit": "3046c8b0c29df995980003ea24f4d78c80ec0c8d",
+      "license": "Apache-2.0",
+      "license_path": "dependencies/tbb/LICENSE.txt",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "name": "shared",
+      "commit": "e01b552d49d9235fadb2dc4ca683e714694946c5",
+      "license": "MIT",
+      "license_path": "dependencies/shared/LICENSE",
+      "license_sha256": "997abb8b3e90950224c15df88d21a39e7995d62281617e2fa648d564b7458f13"
+    },
+    {
+      "name": "whfc",
+      "commit": "d53f175660c54deebc65cdc10ec63a298841fd4c",
+      "license": "MIT",
+      "license_path": "dependencies/whfc/LICENSE",
+      "license_sha256": "dde9a06cf3b62982a324aadb821744764eff117ef8a1d0821a6cf7c80aff2e8a"
+    }
+  ],
+  "patches": [],
+  "validation": "See docs-internal/extension/high_mt_kahypar_checks.json for measured acceptance status."
+}

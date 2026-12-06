@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 398 integrate, 29 source-present, 15 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): S3 inclusion approved; 396 integrate, 29 source-present, 17 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
@@ -661,3 +661,41 @@ installed-consumer, worker containment, oracle, catalog and CUDA-off checks.
 It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
+
+
+## Remaining public cuGraph C APIs
+
+CSV 146, 157, 158, 202, 254, 255 and 276 add unchanged pinned ECG, Leiden,
+Louvain, degree, overlap, Sørensen and per-vertex triangle calls. They reuse the
+existing cuGraph 26.10 native package at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`.
+Focused native fixtures, exact-twin parity, both CTest configurations, CUDA-off
+checks and installed C/C++ consumer calls passed. These seven rows remain
+`fixtures passed; awaiting shared regression checkpoint`, not done.
+
+Source review found 16 remaining C APIs and six C++-only APIs. No elementary
+cycle entrypoint was found at the verified pin (CSV 9). Pinned unweighted
+cosine returns shared-neighbor presence rather than GraphMine's cosine
+normalization (CSV 253); the real triangle counterexample is preserved.
+Both are deferred. Other screened APIs remain planned and unvalidated.
+See `cugraph_remaining_review.json` and `cugraph_remaining_checks.json`.
+
+## Mt-KaHyPar focused acceptance and parallel throughput
+
+CSV 166 passed focused native/consumer/oracle/CUDA-off checks; shared broad
+acceptance remains pending. `solution_quality=approximate` explicitly selects
+heuristic upstream partitioning while the existing exact default is preserved.
+The user approved parallel agents for larger library batches, with a single
+shared full-regression checkpoint. See [evidence](high_mt_kahypar_checks.json).
+
+## KaHyPar focused acceptance
+
+CSV 167 passed focused native, installed-consumer, oracle and CUDA-off checks.
+S3-approved GPL-3.0-or-later remains optional OFF. Original presets and
+incidence are unchanged; shared broad acceptance is pending. See
+[measured checks and reused dependency package](high_kahypar_checks.json).
+
+## Infomap focused acceptance
+
+CSV141 passed focused map-equation, native, consumer and CUDA-off checks.
+S3-approved optional GPL source remains unchanged. Shared broad gate pending.
+[Measured acceptance and dependency reuse](high_infomap_checks.json).

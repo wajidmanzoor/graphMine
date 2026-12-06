@@ -1,0 +1,17 @@
+{
+  "check": "python-focused",
+  "started_utc": "2026-12-06T01:51:32.847932+00:00",
+  "wall_seconds": 0.851,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_native_evidence.py",
+    "python/graphmine/tests/test_tier_parity.py",
+    "--junitxml=validation/extension/cugraph-remaining/python-focused.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-python-focused.log",
+  "reused": false
+}

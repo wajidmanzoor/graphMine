@@ -1,0 +1,17 @@
+{
+  "check": "off-audit",
+  "started_utc": "2026-12-06T01:51:32.849930+00:00",
+  "wall_seconds": 1.098,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "tools/audit_native_runtime.py",
+    "--cpu-only",
+    "--cpu-build",
+    "/tmp/graphmine-ext3-cugraph-remaining-off/runtime",
+    "--output",
+    "validation/extension/cugraph-remaining/off-audit.json"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-off-audit.log",
+  "reused": false
+}

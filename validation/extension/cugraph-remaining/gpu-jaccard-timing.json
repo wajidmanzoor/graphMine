@@ -1,0 +1,14 @@
+{
+  "check": "gpu-jaccard",
+  "started_utc": "2026-12-06T01:53:37.353682+00:00",
+  "wall_seconds": 0.893,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-ext3-cugraph-remaining/graphmine_reference_test",
+    "similarity",
+    "gpu",
+    "0"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-gpu-jaccard.log",
+  "reused": false
+}

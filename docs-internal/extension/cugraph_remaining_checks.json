@@ -1,0 +1,758 @@
+{
+  "scope": "CSV 146,157,158,202,254,255,276: seven native cuGraph profiles; CSV 9/253 source/contract deferrals",
+  "implementation_commit": "80dddd93539bcd4932bf5d5fd3ec3004e7e8ff66",
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "https://github.com/rapidsai/cugraph",
+    "commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+    "version": "26.10.0",
+    "source_form": "unchanged git submodule",
+    "archive_url": "https://codeload.github.com/rapidsai/cugraph/tar.gz/8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+    "archive_sha256": "572375fc37e1cf8b9a59b1d4de4d040323e1068f91fc999ccd49875db2cc2418",
+    "license": "Apache-2.0",
+    "license_path": "upstream/LICENSE",
+    "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+    "patches": [],
+    "build": "GraphMine links the upstream native distribution, whose GIT_COMMIT must match this pin for these extension profiles. cuGraph itself is not claimed to have been rebuilt locally. Actual binary/dependency hashes belong to each validation report.",
+    "entrypoints": [
+      "cugraph_eigenvector_centrality",
+      "cugraph_katz_centrality",
+      "cugraph_hits",
+      "cugraph_select_random_vertices",
+      "cugraph_betweenness_centrality",
+      "cugraph_ecg",
+      "cugraph_leiden",
+      "cugraph_louvain",
+      "cugraph_degrees",
+      "cugraph_overlap_coefficients",
+      "cugraph_sorensen_coefficients",
+      "cugraph_triangle_count"
+    ]
+  },
+  "unchanged_upstream_verified": true,
+  "checks": {
+    "gpu_public_api": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "new_profile_cases": 64,
+    "existing_cugraph_regressions": 68,
+    "exact_twin_parity": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "enabled_cpu_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cuda_off_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused_python": {
+      "tests": 121,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 46
+    },
+    "oracles": {
+      "suites_per_build": 42,
+      "requests_per_build": 129076,
+      "builds": [
+        "enabled",
+        "CUDA-off"
+      ]
+    },
+    "ctest": {
+      "enabled_passed": 53,
+      "cuda_off_passed": 59,
+      "disabled_gpu_tests": 17
+    },
+    "installed_consumers": {
+      "passed_calls": 14,
+      "runs": [
+        {
+          "language": "c",
+          "passed_calls": 7,
+          "executable_sha256": "7fb385446e207c9b593d6f31cf0719db02aebc05be35d8d1718d577cdb328231",
+          "execve_sha256": "ccfd151a69c99e81c41f8dce634129b6fd5e5065a9d8d3a148ae7757b142bfb2",
+          "results_sha256": "454a216a29f1a10e672f2b6e43183bafd60e7181e68362cfadda3c0cc19a7034"
+        },
+        {
+          "language": "cpp",
+          "passed_calls": 7,
+          "executable_sha256": "f72752871d42d5348ec8371cae66023d0e96f61e584caf1574c318a767e853a8",
+          "execve_sha256": "ffa037bc6b44ab94b35c5459458b522cd78d0ec889025e00e55995a0d883be21",
+          "results_sha256": "43aff2aa5d423f2d14f1204ad0dc2c6fd2d2cbc990dd4e9b99008e84a691eb15"
+        }
+      ],
+      "installed_library": "/tmp/graphmine-ext3-cugraph-remaining-install/lib/libgraphmine_runtime.so.2.0.0",
+      "installed_library_sha256": "c12d6f2d410f94433ad803b95d22048dd1eeb75280d13c84dedfca9d15316929",
+      "validator_sha256": "59814a01f6f8e7a7346d892b5dc6543e93c88e9bccca31a33348eec5fe71d55c",
+      "no_python_in_linkage_or_execve": true,
+      "binaries_unchanged": true,
+      "linkage_sha256": "0bf40a66bd91e5850c5d186f37985003a6de5fbf63d561b06028e805a42f5fc8"
+    },
+    "disabled_stubs": [
+      {
+        "problem": "degree-centrality",
+        "backend": "libcugraph",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "triangle-counting",
+        "backend": "libcugraph-vertex-triangle-counting",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "link-prediction",
+        "backend": "libcugraph-overlap-coefficient-link",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "link-prediction",
+        "backend": "libcugraph-sorensen-dice-link",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "community-detection",
+        "backend": "libcugraph-ensemble-clustering-ecg",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "community-detection",
+        "backend": "libcugraph-leiden-community-detection",
+        "code": "backend_unavailable"
+      },
+      {
+        "problem": "community-detection",
+        "backend": "libcugraph-louvain-modularity-optimization",
+        "code": "backend_unavailable"
+      }
+    ],
+    "gpu_admission": {
+      "profiles": [
+        {
+          "problem": "community-detection",
+          "backend": "libcugraph-ensemble-clustering-ecg",
+          "verified": true
+        },
+        {
+          "problem": "community-detection",
+          "backend": "libcugraph-leiden-community-detection",
+          "verified": true
+        },
+        {
+          "problem": "community-detection",
+          "backend": "libcugraph-louvain-modularity-optimization",
+          "verified": true
+        },
+        {
+          "problem": "triangle-counting",
+          "backend": "libcugraph-vertex-triangle-counting",
+          "verified": true
+        },
+        {
+          "problem": "degree-centrality",
+          "backend": "libcugraph",
+          "verified": true
+        },
+        {
+          "problem": "link-prediction",
+          "backend": "libcugraph-overlap-coefficient-link",
+          "verified": true
+        },
+        {
+          "problem": "link-prediction",
+          "backend": "libcugraph-sorensen-dice-link",
+          "verified": true
+        }
+      ],
+      "verification_issues": []
+    },
+    "cpu_audit": {
+      "verified_cpu_profiles": 85,
+      "verification_issues": []
+    },
+    "affected_jaccard_oracle": {
+      "suite": "similarity",
+      "backend": "gpu",
+      "gpu_device": 0,
+      "passed_requests": 128,
+      "failed": 0,
+      "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+    },
+    "family_catalog_site_contracts": "passed"
+  },
+  "native_builds": [
+    {
+      "id": "graphmine-ext3-cugraph-remaining",
+      "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+      "binary_sha256": "b2d747e5475d028e08dfa0d1ec03492316c40d5acc91b8cd702d9e69a575507d",
+      "native_library": "/tmp/graphmine-ext3-cugraph-remaining/libgraphmine_runtime.so",
+      "dependencies": {
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+        "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+        "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12": "256e6409e4f06f618e1fb53d4844a6b81cdded1013afa8ade40c22f99eb133b7",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libcugraph/lib64/libcugraph_c.so": "fd616ca986a7eb40e0ff67923a173b64e7703fe7b291cbee5a49d0658699d7ed",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/librmm/lib64/librmm.so": "583120f5f81d720b56c7778fe9b67425911044b3470e15a2c27009ff96c0e378",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/rapids_logger/lib64/librapids_logger.so": "f18caaf7d1889e71a6f0216f7de092168b02249ed9d19f7c8a2df171a130d429",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libraft/lib64/libraft.so": "54c9b6fb59521de7bb89a008d0b276d10b6f06dfb242663a9333454caabce80d",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libcuvs/lib64/libcuvs.so": "f5086b6dd8fa69bad803de7aad1b946fffde0dfc4f03d11b97a41c458e579355",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libkvikio/lib64/libkvikio.so": "55e895504b72e3b9c8c9245459c1fea92da802749cd0d0d1dfbccdb462852d77",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/libnvcomp/lib64/libnvcomp.so.5": "3f1e969bb2a767fea4b5bd91169831e7b8b15742ff74d997b7ce357dbe986316",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/nvjitlink/lib/libnvJitLink.so.12": "02d3acb5fe598dd20f0fca3cc03734ad164037a22747a01900561a42d0b8448f",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+        "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0": "342618ccfebe840446e4ef2b7893f4161b2084845e570f42d68a70bfde58a58d",
+        "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+        "/usr/lib/x86_64-linux-gnu/librt.so.1": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libcugraph/lib64/libcugraph.so": "fa287858d8838079897efe86adf1e849ba8d7f6d397d8bc355090783d57c7acf",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libcugraph/lib64/libcugraph_mg.so": "338eac79972831d22d9e34a787b749901ae495eea17380dad3cc5ae697c1f9c7",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libcugraph/lib64/libcugraph_common.so": "e8387db31b9ff1c596efaa3f04a5f4570fcd0a72a0f52ddd45a7d8ff6b6900bf",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cublas/lib/libcublas.so.12": "5757ab5839fb4f203ca47ecb336110d10f4a5606b1e097f195fbca89774569e2",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cusolver/lib/libcusolver.so.11": "30a1fe2fe22dad7141afaa2878fb6e9d7360b016e164d2153e1f31a46f2a9833",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cusparse/lib/libcusparse.so.12": "6d85ab1acdabfe3b5a54aa76bc948c719bcd03e07eede3eb8122b083c1a6ecf7",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/curand/lib/libcurand.so.10": "ab8c07338fa663c018b16df5b3f3878c84aaae98bda930e9e8bad340427b0faa",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cublas/lib/libcublasLt.so.12": "2c9006a75c74b3bea2dc7ae2ec38ab038b0e45ea02cb4b717a915e8a5796acb1",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libraft_cu12.libs/libgomp-855c301a.so.1.0.0": "c690c02c7a6be4037ce2eabeab0fc78c7c0b2194f3d98f13ade54c25875be149",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2": "a23d2e3e47ad7f8987ac73eb04a373d6d40cfbb3a7a5bf41a9e0e8434817559b",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib/libnvrtc.so.12": "7c67c6b51ea0e0279634cebd676ff7efda1674806444520c84430ad5c35fe625",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages/libkvikio_cu12.libs/libzstd-0d65387f.so.1.5.7": "a87a8635928f0e17a6c74289469c95206f35cdb457eb4596664f325dcf2e9e4d"
+      }
+    },
+    {
+      "id": "runtime",
+      "implementation_sha256": "e1be8920482568cdba7e9e8879c07b401bc885fe9d66b685daf5466a22e7604e",
+      "binary_sha256": "d6651700a1f623933f02206782a62c4389228e901aab668ae915b5fc4539d61c",
+      "native_library": "/tmp/graphmine-ext3-cugraph-remaining-off/runtime/libgraphmine_runtime.so",
+      "dependencies": {
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+        "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+        "/usr/lib/x86_64-linux-gnu/libicuuc.so.74.2": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+        "/usr/lib/x86_64-linux-gnu/libgfortran.so.5.0.0": "342618ccfebe840446e4ef2b7893f4161b2084845e570f42d68a70bfde58a58d",
+        "/usr/lib/x86_64-linux-gnu/libicudata.so.74.2": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e"
+      }
+    }
+  ],
+  "timings": [
+    {
+      "check": "build-off",
+      "started_utc": "2026-12-06T01:33:09.868399+00:00",
+      "wall_seconds": 67.877,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-cugraph-remaining-off",
+        "--parallel",
+        "6"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-build-off.log",
+      "reused": false
+    },
+    {
+      "check": "build",
+      "started_utc": "2026-12-06T01:46:50.283350+00:00",
+      "wall_seconds": 7.747,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-cugraph-remaining",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-build.log",
+      "reused": false
+    },
+    {
+      "check": "cpu-completion",
+      "started_utc": "2026-12-06T01:48:02.551512+00:00",
+      "wall_seconds": 6.482,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=validation/extension/cugraph-remaining/cpu-completion.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-cpu-completion.log",
+      "reused": false
+    },
+    {
+      "check": "cpu-oracles",
+      "started_utc": "2026-12-06T01:48:02.550147+00:00",
+      "wall_seconds": 20.208,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-cugraph-remaining\"),\"cpu\",0,Path(\"validation/extension/cugraph-remaining/cpu-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-cpu-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-ctest",
+      "started_utc": "2026-12-06T01:50:04.488156+00:00",
+      "wall_seconds": 10.432,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-cugraph-remaining",
+        "--output-on-failure",
+        "-j",
+        "2"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-enabled-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "gpu-focused",
+      "started_utc": "2026-12-06T01:49:22.984380+00:00",
+      "wall_seconds": 2.507,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_cugraph_remaining.py",
+        "library/tests/test_native_cugraph_extension.py",
+        "--junitxml=validation/extension/cugraph-remaining/gpu-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-gpu-focused.log",
+      "reused": false
+    },
+    {
+      "check": "gpu-jaccard",
+      "started_utc": "2026-12-06T01:53:37.353682+00:00",
+      "wall_seconds": 0.893,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-ext3-cugraph-remaining/graphmine_reference_test",
+        "similarity",
+        "gpu",
+        "0"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-gpu-jaccard.log",
+      "reused": false
+    },
+    {
+      "check": "gpu-parity",
+      "started_utc": "2026-12-06T01:49:24.318899+00:00",
+      "wall_seconds": 1.22,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_tier_parity.py",
+        "-k",
+        "cugraph",
+        "--junitxml=validation/extension/cugraph-remaining/gpu-parity.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-gpu-parity.log",
+      "reused": false
+    },
+    {
+      "check": "installed-consumers",
+      "started_utc": "2026-12-06T01:48:06.352019+00:00",
+      "wall_seconds": 1.596,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "tools/validate_cugraph_remaining_install.py",
+        "--prefix",
+        "/tmp/graphmine-ext3-cugraph-remaining-install",
+        "--output",
+        "validation/extension/cugraph-remaining/installed"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-installed-consumers.log",
+      "reused": false
+    },
+    {
+      "check": "off-audit",
+      "started_utc": "2026-12-06T01:51:32.849930+00:00",
+      "wall_seconds": 1.098,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-cugraph-remaining-off/runtime",
+        "--output",
+        "validation/extension/cugraph-remaining/off-audit.json"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-off-audit.log",
+      "reused": false
+    },
+    {
+      "check": "off-completion",
+      "started_utc": "2026-12-06T01:48:02.549623+00:00",
+      "wall_seconds": 6.237,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=validation/extension/cugraph-remaining/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-off-completion.log",
+      "reused": false
+    },
+    {
+      "check": "off-ctest",
+      "started_utc": "2026-12-06T01:50:02.766996+00:00",
+      "wall_seconds": 7.647,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-cugraph-remaining-off",
+        "--output-on-failure",
+        "-j",
+        "2"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-off-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "off-oracles",
+      "started_utc": "2026-12-06T01:48:02.550469+00:00",
+      "wall_seconds": 16.523,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-cugraph-remaining-off/runtime\"),\"cpu\",0,Path(\"validation/extension/cugraph-remaining/off-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-off-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T01:51:32.847932+00:00",
+      "wall_seconds": 0.851,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/cugraph-remaining/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-python-focused.log",
+      "reused": false
+    },
+    {
+      "check": "rebuild-off",
+      "started_utc": "2026-12-06T01:46:50.283641+00:00",
+      "wall_seconds": 7.811,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-cugraph-remaining-off",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-rebuild-off.log",
+      "reused": false
+    }
+  ],
+  "dependency_reuse": "Reused verified RAPIDS native cuGraph/RMM/RAFT distribution; no upstream dependency rebuild or source patch. Each adapter build and affected acceptance rerun is measured separately.",
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "performance_and_model_training": "Phase 6 pending"
+  },
+  "limits": [
+    "Single GPU and int32 graph indexing; triangle counts capped at 65536 vertices to keep upstream counters exact.",
+    "Degree, overlap, Sorensen and triangle contracts are exact; community methods are explicitly approximate.",
+    "Louvain requires default seed zero; ECG resolution must be in (0,1]. Fixed upstream controls are declared in result provenance.",
+    "GPU triangle enumeration uses the existing native CPU materialization plus independent GPU count verification.",
+    "Other screened cuGraph C/C++ APIs remain planned. No elementary-cycle implementation at this pin and canonical cosine mismatch are recorded separately."
+  ],
+  "development_corrections": [
+    "Added explicit library path for Python-only parity sessions and created oracle output directories before direct runner use.",
+    "GPU checks require host GPU access; the restricted default environment correctly reported unavailable.",
+    "A triangle counterexample exposed pinned upstream cosine semantics, so the adapter was removed and CSV 253 deferred.",
+    "Pinned ECG rejects resolution greater than one; this limit is now explicit and rejected before upstream execution.",
+    "Native and Python evidence suites use separate pytest sessions because their source-inventory fixtures have different roots.",
+    "Added the complete typed per-vertex triangle scores port, then rebuilt and repeated all affected native/consumer/evidence checks."
+  ],
+  "evidence_files": {
+    "validation/extension/cugraph-remaining/build-off-timing.json": "2bef3278ab92998d509ce8580aaadb94e3efd5238e5206f1037332063ab07e4c",
+    "validation/extension/cugraph-remaining/build-timing.json": "ad417805a514109cbaa45ebf89d3a7d6bf8f84b76961075951989b67f27e3256",
+    "validation/extension/cugraph-remaining/build.log": "d54a771cd886ac4f879dbf3e5c62eab86c8190d9098790e42113ecebce8f7bc2",
+    "validation/extension/cugraph-remaining/cosine-counterexample.json": "0b41b2e1008df55c01f4d653ea022ea285f91540090627f4f3d55bad78080624",
+    "validation/extension/cugraph-remaining/cpu-completion-timing.json": "d037ed987fcb6779dc70ddbc61b4410e2f0b5e435ffe100560787d1ba3c9f6dc",
+    "validation/extension/cugraph-remaining/cpu-completion.log": "7f163369f99702255c4e60dac8e2a653138e7cead3a621f8e31d426007521813",
+    "validation/extension/cugraph-remaining/cpu-completion.xml": "386c0221bf14f96a2f546690533cdd88c069d6015d9ee138a70c700a255dcc20",
+    "validation/extension/cugraph-remaining/cpu-completion.xml.native.metadata.json": "6b6fa339301e92693374f130880fd1f66a7cea1b0f94749ba47863e7e86701f5",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu-betweenness.log": "d12583f85b0bf72eaf234851a1daa0849cf0bfc48322e19260d18d9f4c40cc41",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu-boundaries.log": "4455f61ae088975eeb1ff8433674c002965aebce1d79e38376acdd554f91e2da",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu-contracts.log": "4a41700a40991e54781ef5253f68247b3759194c5059e6b85b2afb5bde483e33",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu-degree.log": "597c0ecda0601dc905e36074e3ac9aa1236f6e92dd70b8be391e21a0478441b9",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu-weighted.log": "6eb840cffac8af40099280597cfd5b149320636c75c46716394b5c4c095b0831",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu.json": "48974bf92cf2c00e2ab24129707a2320276956f3ef16e1a6df2a6c0a211875ba",
+    "validation/extension/cugraph-remaining/cpu-oracles/centrality-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/cpu-bfs.log": "ab1f8b82e34dd5ce6c64f271fa7885960b716782d9d5faa82d7e86e11579a6c7",
+    "validation/extension/cugraph-remaining/cpu-oracles/cpu-contracts.log": "a4990cef0008658bd46ab83db2c61332cc8a66bda6d4b310c3f947a785183918",
+    "validation/extension/cugraph-remaining/cpu-oracles/cpu-triangles.log": "2427a2675c25a875a671f2b155fc67cd75a373d2319c8938c9189676e70bf556",
+    "validation/extension/cugraph-remaining/cpu-oracles/cpu.json": "c583ba93992cb7c5ca73271293feef54554edbb1d7690eabc6a106d473a13519",
+    "validation/extension/cugraph-remaining/cpu-oracles/cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu-boundaries.log": "5eb71e42a4ad7c37b26474287382ca8b4d83427f8492bf71d7b21210b6c7a578",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu-contracts.log": "b34a07e9e69000f165a4d26f3ae7d796b7e546444d684017240af905405ece75",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu-edges.log": "c85295c24f63f091123e76a00f92787207efe2fff681ef8547dfb5fe18e630d6",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu-vertices.log": "9d814b8709226cb10b9f7837ea9a270adec238855201dca90dff23f742baac66",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu.json": "72b100e84b1806fdb5bd479dcbb0ed618a4414109d637243cba378d17a1ed7a6",
+    "validation/extension/cugraph-remaining/cpu-oracles/flow-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu-bipartite.log": "f5fe226450666192c8d8f6aec6fd27c1b0b284644751c28596d34dfdc9549c39",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu-boundaries.log": "aa68b5a18ee57892c154801ff2a20c07d4ea12de3d0f679dee17a0ddb60dc68f",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu-contracts.log": "a15cb0a1ba9c014eda194135f597301ee25746c401c49bbd89b6e29c2bea04f6",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu-general.log": "3fa4ae1ad4a0f8899ec6c7bb31968745a60778c98c1aa2a1419b60356a01acde",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu.json": "7161568e772e447efb5c9e02c100a6cdc032ca9f4237e05fb7dda63e2473759c",
+    "validation/extension/cugraph-remaining/cpu-oracles/matching-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-boundaries.log": "f8443a44e76e0b95253106293d6606ab53a60a2de56e32902cd6b891560a0feb",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-contracts.log": "bafed92c558c5683a2aa8fe54c005548153e4eccd07744b51f611e53ec3cffa5",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-core.log": "7b458e8b6a57bfcdd284383e78a4ea63aea7ae2518f361712ff1a92308e18dfc",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-fixed.log": "685fd4d770a0f87e9fb96e10ec20d39b17528a2f6beb10fc27560e41df46faac",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-maximal.log": "6ba21981468e664dabc4b2891da4c952c5d01d606487568bf05f9b1d5beb92a7",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-maximum.log": "79067c2f256c047290ecbb44e70e605b97c2003e22d1f1b914c8094346565eaa",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu-optimization.log": "25a15b3c412d62a11fc195aea04497cc49d4593feea352e34d9176b4c403a2fa",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu.json": "06a92cb0d18b2af60ac063c050dd3b713d5126171f70d60b4b63656ef77fc53e",
+    "validation/extension/cugraph-remaining/cpu-oracles/mining-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-connectivity.log": "7065e9bae0a24f033c11701ca143100d1235f03ad800c0864b8eec8076490be5",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-contracts.log": "f773074e8ac4fca7e61bd0a8dba4e32d8e772dab383707251c24b2a159d0c5d9",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-forests.log": "1617e453670d14de096aa413b23eb7999b4bfa0fa35aaf63ce6ab8d499e347c0",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-paths.log": "076c2c6e4ae4e09e91222630505212fe6a0f140c3fc9d9c712888cf42dacd89c",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-rank.log": "ad38c572c98b71a7e3587b6a2151c4a00aea96f683ba109bac5fda373824c3a4",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu-similarity.log": "da152cb9b38fb71ef27635be32c73b610c429813f65ae66ef465d31c62690378",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu.json": "3cfc8580eace70307e36a7bd764ae98c2d76aebe97142a728130e4df55e214f6",
+    "validation/extension/cugraph-remaining/cpu-oracles/reference-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-boundaries.log": "58906dcd64514150124fb388d76d4a6e70877003dda03f1846da5d3428651d19",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-coloring.log": "a10236aad7431959ef838671e1d972314fdcc8b3494b6d8338812c65e5a0593c",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-contracts.log": "1740f8ac9d4421d17291a86413062da46bcea80a625ef7183536f4e58b051b45",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-independent.log": "90f51f0b933fd8a6134b3f92f80843888fc79d6d6524105a3a97fc87c150f76e",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-large.log": "39cb743bf38f9c9f1c6708412c3e2c69b6000581e1c0b5f6d11b9f2910470e28",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-probability.log": "05e5f2c3fe52926653379a173c3fb72a2ef47c589d68cd2b4221be89173e425f",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-sampling.log": "81eabd9eef32cdbd27df714439e5b03a84285efd77dde9397f573ccc8fd3113e",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-subgraphs.log": "daa97ef7b63fb25071130630a176f19c47fb3a170394ab57fcb4f8ff4f82c90f",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu-walks.log": "7ead3c4b6b9e33d8e3db3058eac39b68a56109871678d7b290ecea3b7546da27",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu.json": "e9089b9030d18ea4e71dc3004f49511e108d1015370b3663e535420e93d65e48",
+    "validation/extension/cugraph-remaining/cpu-oracles/selection-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu-blocks.log": "40311b4c2fd585827c3622f024127050d96fe41c28ebfaacb9cb33f4c2de4ef2",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu-boundaries.log": "52148aa3cf63b7093a13b07c8c84adc1bd8e23bb8659d29d2ba0739e5a679868",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu-contracts.log": "4a41700a40991e54781ef5253f68247b3759194c5059e6b85b2afb5bde483e33",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu-truss.log": "75c23c888a80aba907b49df8c8548beeb23a1ff9b88600ce22e7a7e9c1fc7a84",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu.json": "71d9251117d9e86638dc07c6a87b4650f6f908687c53ff84878efe776a8ae980",
+    "validation/extension/cugraph-remaining/cpu-oracles/structure-cpu.json.metadata.json": "f0c69255dce4e9699303ed8d68ef17eb3400f7ad6cb5f43cbf42a2ed46c57c72",
+    "validation/extension/cugraph-remaining/cpu-oracles-timing.json": "149147eed1e73ca83a0abbad00459e38ac37d7433b464164c5fc9dbcb13c0a8e",
+    "validation/extension/cugraph-remaining/cpu-oracles.log": "ff0ba4a99ffa6b1abe44afbef861d1f1ae19c5c6aa011e3a5bf295e3efac1bd0",
+    "validation/extension/cugraph-remaining/disabled-stubs.json": "8b770b6058e073fe33949e1d13bfef35c649218c1df1c1d63bb96aec170f8a17",
+    "validation/extension/cugraph-remaining/enabled-ctest-timing.json": "721838b70b521e6e585a510895f45ca335dc07548cfb7129806800ce407767d8",
+    "validation/extension/cugraph-remaining/enabled-ctest.log": "2b25aea695a16420145fefde68ed7a71a73519b00039b5b35a6866d10dc03e24",
+    "validation/extension/cugraph-remaining/gpu-admission.json": "3c80a5a0694289e5b9796ca59b1e2a828d13a7a7018982756bbb994a7cfbbeb2",
+    "validation/extension/cugraph-remaining/gpu-focused-timing.json": "9fa3834b0779220871e225094b9102abfedba771290d4ef818760ae38b4e3a45",
+    "validation/extension/cugraph-remaining/gpu-focused.log": "b4f000edb33988caf2a6a17b2170c23ec9c1976aaaa4e8cbcfd1bf15f7cb49d2",
+    "validation/extension/cugraph-remaining/gpu-focused.xml": "d2859ac1328c05e683b7d92d30508779c8d593107b9cad7a5e6f33d7302efdea",
+    "validation/extension/cugraph-remaining/gpu-focused.xml.native.metadata.json": "51c8486390b016f5fc23da3057ed0d6f8818d9b2fb1b8d564e111beb54715dd5",
+    "validation/extension/cugraph-remaining/gpu-jaccard-timing.json": "b286d89ca3684120e682ffc4b461a125d8ac6178cac56f75702c9df7e62e5c10",
+    "validation/extension/cugraph-remaining/gpu-jaccard.log": "d8c2723dec046ff9e3add8bf2831cf5953f166fef8883acdae71438bf442e53f",
+    "validation/extension/cugraph-remaining/gpu-parity-timing.json": "c050ab07847c7e51c133c9fab2b6c0c5f26edc44a1c4a6db44f0c746ce0b82ff",
+    "validation/extension/cugraph-remaining/gpu-parity.log": "3850153bacca39b55992ab9dfd5c5a7ec676dc5c1b338589db00fcde0fc3a93c",
+    "validation/extension/cugraph-remaining/gpu-parity.xml": "078815e971aadbf5c110ca5e7ae6d17f878f1d963713599334e75aa96233bb15",
+    "validation/extension/cugraph-remaining/gpu-parity.xml.metadata.json": "f952e5624205ed945ae6f2a758a57c59af521c0b1ae2ed1cf7c79f2baed0c9bb",
+    "validation/extension/cugraph-remaining/installed/build.log": "f87750138d979a3afb9ed322f30e3dc2cf965e925f6caf3fdd12469eb65fee64",
+    "validation/extension/cugraph-remaining/installed/c-execve.log": "ccfd151a69c99e81c41f8dce634129b6fd5e5065a9d8d3a148ae7757b142bfb2",
+    "validation/extension/cugraph-remaining/installed/c-results.json": "454a216a29f1a10e672f2b6e43183bafd60e7181e68362cfadda3c0cc19a7034",
+    "validation/extension/cugraph-remaining/installed/configure.log": "48c40447919f0886e2cfa40b2f65d1214334891c2176f09e984c1fdfb01e7bf6",
+    "validation/extension/cugraph-remaining/installed/consumer/CMakeLists.txt": "1700c71f58bfa37d449c9db9048c31aff21e47c7e916cddfc5db2d52eaf6638d",
+    "validation/extension/cugraph-remaining/installed/consumer/main.c": "164b5d0140a3a7489a5b80c2720232a79b4cdd9e2ac0dd4c0cdb78323ef1a22a",
+    "validation/extension/cugraph-remaining/installed/consumer/main.cpp": "4e5061bf91d91852dc24b88dd2c1bad2e470035ce6ac017ddcc3c8879fd3ce68",
+    "validation/extension/cugraph-remaining/installed/cpp-execve.log": "ffa037bc6b44ab94b35c5459458b522cd78d0ec889025e00e55995a0d883be21",
+    "validation/extension/cugraph-remaining/installed/cpp-results.json": "43aff2aa5d423f2d14f1204ad0dc2c6fd2d2cbc990dd4e9b99008e84a691eb15",
+    "validation/extension/cugraph-remaining/installed/runtime-linkage.txt": "0bf40a66bd91e5850c5d186f37985003a6de5fbf63d561b06028e805a42f5fc8",
+    "validation/extension/cugraph-remaining/installed/summary.json": "1e74cae9dbab51badac0d8170cba1c55579fdc25bb4750a1e0e2216bdc69b484",
+    "validation/extension/cugraph-remaining/installed-consumers-timing.json": "268edd34152479bf4459ccc0a7b45ec288f0f212439fb01b1a32886be7f1f480",
+    "validation/extension/cugraph-remaining/installed-consumers.log": "e164ce482837795db4040bf50c04524e220e41ad156965dd97c14e39349a11bf",
+    "validation/extension/cugraph-remaining/native_evidence.json": "c4b6e332fddef9951eb215d393f896333f8ea4b741839374f9d5333f0a0db7f2",
+    "validation/extension/cugraph-remaining/off-audit-timing.json": "f5e6d8c618acadb2fcad2525e9676db56e1cddb9b796c66bb105c4f494e114fa",
+    "validation/extension/cugraph-remaining/off-audit.json": "b8a9c96ad3e36c96835c2bc078083e2bba3195a9104456eca33c01dc80bb6dcc",
+    "validation/extension/cugraph-remaining/off-audit.log": "96d0eb9badf2a759e3ca99beeeca9d756c45170b4d1dffc21d999a8819c7481a",
+    "validation/extension/cugraph-remaining/off-completion-timing.json": "cff34d4f5300dea0e0bc00cb50188fb73dd6c860d0fd6736ac8337dc687d6dd4",
+    "validation/extension/cugraph-remaining/off-completion.log": "c7fa7dd26e78b947ed42b082a1b82a840cdafe5588b5e00cf5403c511a7c91ad",
+    "validation/extension/cugraph-remaining/off-completion.xml": "3b1856ab27a94bc6cf3efe008af6f2e9c810e51e264180266e8a7920dc248e7e",
+    "validation/extension/cugraph-remaining/off-completion.xml.native.metadata.json": "941c4374739a789c8ec92b9c581647c98615608d6711280b8848423640e5e537",
+    "validation/extension/cugraph-remaining/off-ctest-timing.json": "f43bda6b0827125a5c2b8eed40a30c63aff750ada016fe88262437df7eda4a3f",
+    "validation/extension/cugraph-remaining/off-ctest.log": "139e8bf125f0bfc5b647f7e7b1e61ed3e05722b5427399484131b6f27a74bb21",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu-betweenness.log": "aaaba9964862dd38e0fbc09267f26f77f0978f0faf043d654af2e82768549fbd",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu-boundaries.log": "af11f10f9158b15baf53fd0b773008f2e7d4dc1d4626e2e01d8f8dd2b412850a",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu-contracts.log": "df6f819805a22110d6bcc2fbac12705d4288aef512c859d9d956b09a09a2eab0",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu-degree.log": "8bd7625efd1551ca59ce970a33d5c6cfd37d1d06e9ebe66046cc22e5eaf5e912",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu-weighted.log": "d7349341afee4c0015572a1ab909d51e9aa7a2c5082448ae5069abcf64378377",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu.json": "6b61438ce8e0fc53dedca0a3d2d5ac0f626ce3a525e74d2ca7e9aeab654dad7c",
+    "validation/extension/cugraph-remaining/off-oracles/centrality-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/cpu-bfs.log": "ab1f8b82e34dd5ce6c64f271fa7885960b716782d9d5faa82d7e86e11579a6c7",
+    "validation/extension/cugraph-remaining/off-oracles/cpu-contracts.log": "a4990cef0008658bd46ab83db2c61332cc8a66bda6d4b310c3f947a785183918",
+    "validation/extension/cugraph-remaining/off-oracles/cpu-triangles.log": "2427a2675c25a875a671f2b155fc67cd75a373d2319c8938c9189676e70bf556",
+    "validation/extension/cugraph-remaining/off-oracles/cpu.json": "17c43ddb6a0588046752f61646848e097d1fc0d7b440d220e3c322a17882ae38",
+    "validation/extension/cugraph-remaining/off-oracles/cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu-boundaries.log": "b309da1aa473631fbdf1f98f6daba88f0dc3851f28a3ad385662898db4c0bfa3",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu-contracts.log": "0e0416d65cebc9d521eabb58b9de57b8295026ddd7ded6949a6f8922449c0fe0",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu-edges.log": "fae6273bd50d3c81222bd35a601f60d763c3e16f9b29fb4640ef5aada8afcd00",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu-vertices.log": "6d091847314ac98f5397cea39ccc32080a98bec942f741d7f899d25ed79b9ce3",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu.json": "93619fda21803a4b4b9c9778ddccee7f4f8210b2c5f5b64c3cf0451659106c09",
+    "validation/extension/cugraph-remaining/off-oracles/flow-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu-bipartite.log": "0ba7a8f320507dc8f423eb89d08fa3e42d73e465f8b797d5d2a8a110f0d359f7",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu-boundaries.log": "004d987aeb09ef245fcf967aba3b7a45796a20948356629efe2422134b29f0c0",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu-contracts.log": "363d98ca2cc8392122c7ab8c5e00b54e7987c77277e3539b3a704befc2c1f0cd",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu-general.log": "21caf242983dbf0defd9ce04db1fb808fe4255f3d20a1a8284d7b7155ba8056d",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu.json": "7d71825a8daaba1460364b19cd137862159a7035bd4cb00bfb36de652acef7ff",
+    "validation/extension/cugraph-remaining/off-oracles/matching-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-boundaries.log": "965bc949ced7c7cad066521f426625c0014041ec0fc0109e43dd5231ec409ffd",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-contracts.log": "b27f4aca442acda4bb2a7cda0da4f384ea4556905c76742e28433341c632401a",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-core.log": "90eddb93716e2b6a1ad2084b449893420eb4efbd874feae3890d5e431f254c52",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-fixed.log": "6a1b2f0c1b94bf3d63ee8da832754aaa2549d18b042ddef7f6cd26939bfc2d02",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-maximal.log": "e5d6984de9a905b446a896aecd72dbdd74d75c0c6ca97531cba71b1a51a36cf4",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-maximum.log": "0c00f1f81a259521907628eedf65be87a09e6dce90873519d65811667cdefc51",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu-optimization.log": "85e965e02f37889ef6679293dd7870ac4e3ef06abc39c0aa659d1f52df2e75c0",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu.json": "8cc3c144b488dd366150244169e76c9f3969987c5dcb9828b5b2a25afe83b6fc",
+    "validation/extension/cugraph-remaining/off-oracles/mining-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-connectivity.log": "ba9cb6e1ff85bdca245a9e1e297f5c1ca6c8c7b7c02c7cfdb1716970a38c2ae5",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-contracts.log": "01c1523d0cba65da6eb9fe4383b445a39265e24e0299e57230364a6e5fe1df6c",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-forests.log": "a4db2d4559327a25c0c65a3a84ad3742cc1810358d9916566298b7e3364ba85a",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-paths.log": "dba086914351e824516948630359aa1e7bed0065619698e65b28ec147c393b9c",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-rank.log": "3595bf9686f3cf70c9fd2aff6fee6469a36a2d112e8fb02ec8e872712216d7a1",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu-similarity.log": "40f3708741247827bfef6f8475899ad5d68cfa635437ee5ab6a86b82eb887a7f",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu.json": "00451e83bf16c42ea3f243cdd75f86cdcfeb47a8311c6c2d5139ffaf27cfc7af",
+    "validation/extension/cugraph-remaining/off-oracles/reference-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-boundaries.log": "4630476443bd3f44e263ec7b9f7f5d55e4a095792a6c07967444cab1968f1892",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-coloring.log": "764657db3d6197a7945eacfe47ff90a88ea33b1804cd91f9bfce0512dff8d1dc",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-contracts.log": "7abde66895708a54cc9bbccfaa5bc92881241e6dcc98ab03ea18cce917061e2f",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-independent.log": "f70f5f7855e610775dcc52ac15cd2ceec273c3709adb2f98c25dece6cea39325",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-large.log": "f31cce7e16dde48d11bce05f0cda2b7b917a8402ccab86c61d1f14493f0a7ddc",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-probability.log": "153cb4fed1bef80566a4d295e368bfcf68f255b91eb7d1cbfcf39a307886ac77",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-sampling.log": "318053b684eb6ffe52100efb46b4226415007b99bbd208c211f0ade651243fce",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-subgraphs.log": "b9558e64106afc538e035863816f8c12e67b43040809c19d65e24ad3e72c2fcd",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu-walks.log": "2eedffe0473828f8029cfc57b5ea0f15f1378cf7af4b5c9812ded81ccfad28f8",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu.json": "af2acf8c81b7962543f5c02d16251d3b454bffa003e9d43f52392355ab311463",
+    "validation/extension/cugraph-remaining/off-oracles/selection-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu-blocks.log": "33a7228f396522d72c9ae16cc1e3944d4cdadabfffa2b43fc1628f56430eaae5",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu-boundaries.log": "e17544624e74ee6e8ec992cdd659b9211bfab83fadcb30f41c9755796c921672",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu-contracts.log": "df6f819805a22110d6bcc2fbac12705d4288aef512c859d9d956b09a09a2eab0",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu-truss.log": "f22f6a6ddb8917f71b7afcaf71e90f511496ab2fee9647f87032326c20660316",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu.json": "8abaa45f6a149def4dca2c705caa45cc7f68bb22167381c3e1d18842e054ce1b",
+    "validation/extension/cugraph-remaining/off-oracles/structure-cpu.json.metadata.json": "84c331aa1dfb7af4110efaaf2cf67d29e4f33881c4709474fc91b9a20ff60534",
+    "validation/extension/cugraph-remaining/off-oracles-timing.json": "863c444e25308798124a5bd468249ccf5beccf615a48fe8798b1851036c9c058",
+    "validation/extension/cugraph-remaining/off-oracles.log": "ff0ba4a99ffa6b1abe44afbef861d1f1ae19c5c6aa011e3a5bf295e3efac1bd0",
+    "validation/extension/cugraph-remaining/off_evidence.json": "cc8dc006717aade33c4c16cf4733bc66ebe7d894906833b51b992fc2d6afea0c",
+    "validation/extension/cugraph-remaining/python-focused-timing.json": "c176a61f53e6a5432d6f9a552cf63c5783cc3e7d51f657f87acb2b5b46e63172",
+    "validation/extension/cugraph-remaining/python-focused.log": "df92b2a4f411da47a91ef3417a01cb47f58b6738c3dbf7afbcdc1a2038e2d1a9",
+    "validation/extension/cugraph-remaining/python-focused.xml": "19ba4a199ee8727e2972b2eca4a3dea766a4f2453d818670d9744bb04b1a2bbf",
+    "validation/extension/cugraph-remaining/python-focused.xml.metadata.json": "1acddb147165d2d8d439d070aca28d9748ab714d8e851e88e4fce418c9644a99",
+    "validation/extension/cugraph-remaining/rebuild-off-timing.json": "698370a78b7881a801e1da616c303fdcb0f17e8696e549386b3d4cd901aadabb",
+    "validation/extension/cugraph-remaining/rebuild-off.log": "e7303dbac92878a6b84a0b228bc2862a0fc28a2bc2195b04d9e2cf8975c9691f"
+  },
+  "studio_changes": false,
+  "post_merge_checks": {
+    "scope": "Combined native stack through gBolt; original acceptance above remains bound to its original implementation snapshot",
+    "gpu": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_catalog_evidence_parity": {
+      "tests": 155,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 31
+    },
+    "compiled_source_inventory_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
+    "library_sha256": "2ab68e6b6cd7d7a5690f3d8be949337870ab1f11c4b23cb766d21dae10fdaa31",
+    "shared_combined_execution_evidence": "pending shared checkpoint",
+    "historical_enabled_binary_copy": "/tmp/graphmine-cugraph-parity-snapshot.so",
+    "stack-gpu-focused_timing": {
+      "check": "stack-gpu-focused",
+      "started_utc": "2026-12-06T02:04:14.819897+00:00",
+      "wall_seconds": 2.485,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_cugraph_remaining.py",
+        "library/tests/test_native_cugraph_extension.py",
+        "--junitxml=validation/extension/cugraph-remaining/stack-gpu-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-stack-gpu-focused.log",
+      "reused": false
+    },
+    "stack-python-focused_timing": {
+      "check": "stack-python-focused",
+      "started_utc": "2026-12-06T02:04:15.177033+00:00",
+      "wall_seconds": 1.954,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_unified_catalog.py",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/cugraph-remaining/stack-python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-stack-python-focused.log",
+      "reused": false
+    }
+  }
+}
