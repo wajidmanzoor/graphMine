@@ -37,3 +37,10 @@ from papers to fill these gaps.
 ## CSV 437: cuGraph local clustering coefficient / transitivity
 
 Deferred after inspecting the C/C++ public headers and Python source at `8ff922fabf4521cf540a7ac3cfae857f7edc6f10` and research snapshot `5931900cf6be7063cf855ef230fa14d4216b61de`. Neither supplies a direct clustering-coefficient or transitivity implementation. Triangle counts and degrees are building blocks; combining them into a new implementation would exceed the unchanged-upstream adapter rule. Other providers remain eligible for later batches.
+
+## CSV 112: GBBS densest-subgraph output limitation
+
+The pinned repository contains three implementations, but all return density
+only; none exposes the selected vertices required by GraphMine. This is an
+unusable-output finding for this contract, not an absence-of-code claim. See
+[the pinned source review](high_gbbs_review.json). No algorithm was rewritten.

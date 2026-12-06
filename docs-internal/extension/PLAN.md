@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 399 integrate, 29 source-present, 14 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): S3 inclusion approved; 398 integrate, 29 source-present, 15 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
@@ -646,3 +646,10 @@ rerun was needed. Native, installed, disabled, CUDA-off and GPU compatibility
 checks passed. CSV 38 and 197 are done; 14 candidates are completed overall,
 with 337 integrations still planned. Performance benchmarks and model training
 remain in Phase 6.
+
+## High-priority GBBS review (CSV 112)
+
+The pinned Charikar, BKV12 and Greedy++ entry points return scalar density only.
+The required vertex-set witness is absent, so CSV 112 is deferred under the
+unchanged-upstream rule. Other GBBS rows remain planned. See
+[the source review](high_gbbs_review.json). No runtime checks were needed or claimed.
