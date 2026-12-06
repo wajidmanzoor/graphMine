@@ -3534,6 +3534,17 @@
       "execution_validation": "Focused public-API fixtures passed; installed and shared broad checkpoint acceptance pending."
     },
     {
+      "topic_id": "knn_graph_construction",
+      "paper_id": "cuvs_ivf_flat",
+      "title": "cuVS native IVF-Flat approximate neighbor search",
+      "code_url": "https://github.com/rapidsai/cuvs",
+      "code_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+      "license_file": "library/third_party/cuvs/upstream/LICENSE",
+      "license_note": "Apache-2.0 cuVS; Apache-2.0 DLPack header dependency",
+      "vendored_code_root": "library/third_party/cuvs/upstream",
+      "research_collection_only": false
+    },
+    {
       "topic_id": "maximum_independent_set",
       "paper_id": "kamis_redumis",
       "title": "KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic",

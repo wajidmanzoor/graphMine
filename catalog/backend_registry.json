@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 35,
-  "validated_backend_count": 60,
+  "validated_backend_count": 61,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1259,6 +1259,48 @@
           "validation_reports": [
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knn-graph",
+      "research_problem": "knn_graph_construction",
+      "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5",
+      "backends": [
+        {
+          "id": "cuvs",
+          "display_name": "cuVS GPU IVF-Flat approximate nearest neighbors",
+          "topic": "knn_graph_construction",
+          "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+          "validated": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "device": "gpu",
+          "library": "cuVS",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cuvs",
+          "quality": "approximate",
+          "capabilities": [
+            "native_gpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "ivf_flat_search",
+            "independent_distance_check"
+          ],
+          "limits": {
+            "search_mode": "approximate explicitly required; exact default is not substituted",
+            "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "normalization": "cosine search normalizes a copy; returned distances use original features",
+            "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+            "ties": "input order among retrieved candidates",
+            "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+            "precision": "approximate membership; no nearest-neighbor certificate"
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_cuvs_checks.json"
           ]
         }
       ]
