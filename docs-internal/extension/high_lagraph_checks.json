@@ -1,0 +1,520 @@
+{
+  "scope": "High CSV 143/439; focused native acceptance passed, shared broad Python/agent checkpoint pending",
+  "branch": "ext/3-high-lagraph",
+  "implementation_commit": "6153232364ee75b2642a961e7207f0915917d30f",
+  "candidates": [
+    143,
+    439
+  ],
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source_pins": {
+    "lagraph": {
+      "upstream": "https://github.com/GraphBLAS/LAGraph",
+      "commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "source_form": "unchanged pinned public git submodule",
+      "license": "BSD-2-Clause",
+      "license_path": "upstream/LICENSE",
+      "license_sha256": "d92d9b022d4b8ee7baa11e750f396ab333f257b08d389d5615997e13eec70c79",
+      "patches": [],
+      "validation": "Focused public API fixtures passed; installed-consumer, evidence and shared broad checkpoint status is recorded in docs-internal/extension/high_lagraph_checks.json.",
+      "version": "1.2.2",
+      "entrypoints": [
+        "LAGraph_cdlp",
+        "LAGraph_lcc",
+        "LAGraph_TriangleCount"
+      ],
+      "dependencies": [
+        {
+          "name": "SuiteSparse:GraphBLAS",
+          "commit": "7d4d263278f6583806c77e6e70a0a43c4a4dc723",
+          "license": "Apache-2.0 plus retained BSD/Apache notices"
+        },
+        {
+          "name": "json.h",
+          "license": "Unlicense",
+          "license_path": "upstream/deps/json_h/LICENSE",
+          "scope": "upstream bundled serialization utility; preserved with source"
+        }
+      ]
+    },
+    "graphblas": {
+      "upstream": "https://github.com/DrTimothyAldenDavis/GraphBLAS",
+      "commit": "7d4d263278f6583806c77e6e70a0a43c4a4dc723",
+      "source_form": "unchanged pinned public git submodule",
+      "license": "Apache-2.0",
+      "license_path": "upstream/LICENSE",
+      "license_sha256": "8ebd0741af56d62cb98b5f031fd44e8a41826bf00fb0e80de14702273c9122d9",
+      "patches": [],
+      "validation": "Focused public API fixtures passed; installed-consumer, evidence and shared broad checkpoint status is recorded in docs-internal/extension/high_lagraph_checks.json.",
+      "version": "10.5.3",
+      "third_party_licenses": [
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause"
+      ],
+      "build_options": {
+        "compact": true,
+        "jit": false,
+        "openmp": false,
+        "cuda": false,
+        "static": true
+      }
+    }
+  },
+  "maximum_development_fixture_vertices": 7,
+  "completion": {
+    "tests": 321,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused_python": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 15
+  },
+  "oracles": {
+    "suites": 42,
+    "requests": 129076,
+    "reports": "validation/extension/high-lagraph/oracles"
+  },
+  "ctest": {
+    "enabled_passed": 53,
+    "root_cuda_off_passed": 59,
+    "root_gpu_tests_disabled": 17
+  },
+  "installed": {
+    "scope": "Installed C and C++17 targets, native lagraph profiles",
+    "passed_calls": 4,
+    "binaries": {
+      "/tmp/graphmine-ext3-lagraph-install/libexec/graphmine/graphmine-worker-lagraph": "5660a94c9fd25480ed882d5851623e326c21b018fb6d8f990aba3c02bd175b1a",
+      "/tmp/graphmine-ext3-lagraph-install/lib/libgraphmine_runtime.so.2.0.0": "1b4a2b96bda2f8b9ccbd1272834ef934ad18dd39cabb0275ad8e030ba85240d9"
+    },
+    "installed_workers_observed_in_execve": true,
+    "binaries_unchanged": true,
+    "validator_sha256": "3b593216d8d3b28ba141ec2a6fa064d3ddd0a170a4a480f479b469d23a3f4753",
+    "runs": [
+      {
+        "language": "c",
+        "requests": 2,
+        "executable_sha256": "597ad600324757cbe46ac590c29db6fe5cd06d06b131899c6ed26e57f5ac5938",
+        "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lagraph/validation/extension/high-lagraph/installed/c-execve.log",
+        "execve_sha256": "ea22cf1bfc58955be1d47f1a247b8472c85c95649b5457f85ccbf120dc1a32c0",
+        "results_sha256": "59d02c41b734b6168e79b222f3804c8e6f36b7f5f02ddcbcfd12e030ddb68ad1"
+      },
+      {
+        "language": "cpp",
+        "requests": 2,
+        "executable_sha256": "66ef77c491063b111e1f723d7a160f78d80696c98af1f62d2d0f8d4e951a3e45",
+        "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lagraph/validation/extension/high-lagraph/installed/cpp-execve.log",
+        "execve_sha256": "e36180df8b5df256f29226e03f8b3b65802b5fe7137943c36ae609d0acf6dac6",
+        "results_sha256": "af4f7cbecac325cd7a7d2ef173e4d9fa2a456df7eb6cdb0a5025b7c6d553353f"
+      }
+    ]
+  },
+  "disabled_backend_checks": {
+    "calls": [
+      {
+        "problem": "local-clustering-coefficient",
+        "status": "backend_unavailable"
+      },
+      {
+        "problem": "community-detection",
+        "status": "backend_unavailable"
+      }
+    ],
+    "wall_seconds": 0.016,
+    "library_sha256": "2067cf431cfb87ce04d79a4518a9bf5af1035b4e4bd2c5aacf5072007e957012"
+  },
+  "audit": {
+    "verified_cpu_profiles": 87,
+    "verification_issues": []
+  },
+  "dependency_reuse": {
+    "package": "/tmp/graphmine-native-dependencies/lagraph-a4a1db2ddcfbfadc5bdfe792/install",
+    "cache_manifest_sha256": "b886ba897d52a23c88fdbd6959b46511448692e2950f1eb1a6fbf693a6c96f0d",
+    "pins_recipe_compiler_sources_and_installed_hashes_verified": true,
+    "observed_build_log": "/tmp/graphmine-lagraph-build-final.log",
+    "warm_runtime_build_seconds": 9.633
+  },
+  "shared_checkpoint": {
+    "full_python": "pending; intentionally not repeated per dependency",
+    "full_agent": "pending; intentionally not repeated per dependency",
+    "prior_Boost_checks": "high_boost_checks.json; historical baseline, not claimed to cover these changes",
+    "known_Studio_failure": ".quality-stars browser check; Studio unchanged"
+  },
+  "development_corrections": [
+    "Generated catalog before exercising newly registered public backends.",
+    "Corrected fixture expectation: edgeless partitions are trivially exact.",
+    "Created missing oracle report directory before the successful run.",
+    "Updated registry validated count from 52 to 54 after fixtures passed."
+  ],
+  "timings": [
+    {
+      "check": "audit",
+      "started_utc": "2026-12-06T00:21:21.425402+00:00",
+      "wall_seconds": 1.06,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-lagraph",
+        "--output",
+        "validation/extension/high-lagraph/audit.json"
+      ],
+      "log": "/tmp/graphmine-lagraph-audit.log",
+      "reused": false
+    },
+    {
+      "check": "build-enabled",
+      "started_utc": "2026-12-06T00:17:04.617106+00:00",
+      "wall_seconds": 9.633,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-lagraph",
+        "--parallel",
+        "6"
+      ],
+      "log": "/tmp/graphmine-lagraph-build-final.log",
+      "reused": false
+    },
+    {
+      "check": "build-off",
+      "started_utc": "2026-12-06T00:17:05.399235+00:00",
+      "wall_seconds": 67.133,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/graphmine-ext3-lagraph-off",
+        "--parallel",
+        "6"
+      ],
+      "log": "/tmp/graphmine-lagraph-build-off.log",
+      "reused": false
+    },
+    {
+      "check": "catalog-check",
+      "started_utc": "2026-12-06T00:21:22.508553+00:00",
+      "wall_seconds": 0.207,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/generate_families.py",
+        "--check"
+      ],
+      "log": "/tmp/graphmine-lagraph-catalog-check.log",
+      "reused": false
+    },
+    {
+      "check": "completion",
+      "started_utc": "2026-12-06T00:19:09.360573+00:00",
+      "wall_seconds": 6.81,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "library/tests/test_native_lagraph_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lagraph/validation/extension/high-lagraph/completion.xml"
+      ],
+      "log": "/tmp/graphmine-lagraph-completion.log",
+      "reused": false
+    },
+    {
+      "check": "configure-off",
+      "started_utc": "2026-12-06T00:17:04.635854+00:00",
+      "wall_seconds": 0.74,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "-S",
+        "library",
+        "-B",
+        "/tmp/graphmine-ext3-lagraph-off",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGRAPHMINE_ENABLE_CUDA_BACKENDS=OFF",
+        "-DGRAPHMINE_WITH_LAGRAPH=OFF",
+        "-DGRAPHMINE_WITH_NETWORKIT=OFF"
+      ],
+      "log": "/tmp/graphmine-lagraph-configure-off.log",
+      "reused": false
+    },
+    {
+      "check": "contract-check",
+      "started_utc": "2026-12-06T00:21:27.873236+00:00",
+      "wall_seconds": 0.054,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/sync_problem_contracts.py"
+      ],
+      "log": "/tmp/graphmine-lagraph-contract-check.log",
+      "reused": false
+    },
+    {
+      "check": "ctest-enabled",
+      "started_utc": "2026-12-06T00:20:47.686623+00:00",
+      "wall_seconds": 4.06,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-lagraph",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-lagraph-ctest-enabled.log",
+      "reused": false
+    },
+    {
+      "check": "ctest-off",
+      "started_utc": "2026-12-06T00:20:52.517372+00:00",
+      "wall_seconds": 4.158,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-lagraph-off",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-lagraph-ctest-off.log",
+      "reused": false
+    },
+    {
+      "check": "development-corrected",
+      "started_utc": "2026-12-06T00:16:11.848301+00:00",
+      "wall_seconds": 1.595,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_lagraph_extension.py",
+        "--junitxml=validation/extension/high-lagraph/development3.xml"
+      ],
+      "log": "/tmp/graphmine-lagraph-development3.log",
+      "reused": false
+    },
+    {
+      "check": "development",
+      "started_utc": "2026-12-06T00:15:44.408153+00:00",
+      "wall_seconds": 2.858,
+      "exit_code": 1,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_lagraph_extension.py",
+        "--junitxml=validation/extension/high-lagraph/development2.xml"
+      ],
+      "log": "/tmp/graphmine-lagraph-development2.log",
+      "reused": false
+    },
+    {
+      "check": "evidence",
+      "started_utc": "2026-12-06T00:21:19.197791+00:00",
+      "wall_seconds": 2.204,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/build_native_execution_evidence.py",
+        "--build",
+        "/tmp/graphmine-ext3-lagraph",
+        "--reports",
+        "validation/extension/high-lagraph/oracles",
+        "--junit",
+        "validation/extension/high-lagraph/completion.xml"
+      ],
+      "log": "/tmp/graphmine-lagraph-evidence.log",
+      "reused": false
+    },
+    {
+      "check": "family-check",
+      "started_utc": "2026-12-06T00:21:22.738494+00:00",
+      "wall_seconds": 5.111,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/validate_families.py"
+      ],
+      "log": "/tmp/graphmine-lagraph-family-check.log",
+      "reused": false
+    },
+    {
+      "check": "install",
+      "started_utc": "2026-12-06T00:20:51.770085+00:00",
+      "wall_seconds": 0.023,
+      "exit_code": 0,
+      "command": [
+        "cmake",
+        "--install",
+        "/tmp/graphmine-ext3-lagraph",
+        "--prefix",
+        "/tmp/graphmine-ext3-lagraph-install"
+      ],
+      "log": "/tmp/graphmine-lagraph-install.log",
+      "reused": false
+    },
+    {
+      "check": "installed-consumer",
+      "started_utc": "2026-12-06T00:20:51.818516+00:00",
+      "wall_seconds": 0.675,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/validate_networkit_install.py",
+        "--dependency",
+        "lagraph",
+        "--prefix",
+        "/tmp/graphmine-ext3-lagraph-install",
+        "--output",
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lagraph/validation/extension/high-lagraph/installed"
+      ],
+      "log": "/tmp/graphmine-lagraph-installed-consumer.log",
+      "reused": false
+    },
+    {
+      "check": "oracles-completed",
+      "started_utc": "2026-12-06T00:20:30.076085+00:00",
+      "wall_seconds": 16.667,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-lagraph\"), \"cpu\", 0, Path(\"validation/extension/high-lagraph/oracles\"))"
+      ],
+      "log": "/tmp/graphmine-lagraph-oracles-completed.log",
+      "reused": false
+    },
+    {
+      "check": "oracles",
+      "started_utc": "2026-12-06T00:19:16.193207+00:00",
+      "wall_seconds": 0.249,
+      "exit_code": 1,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-lagraph\"), \"cpu\", 0, Path(\"validation/extension/high-lagraph/oracles\"))"
+      ],
+      "log": "/tmp/graphmine-lagraph-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T00:20:46.766922+00:00",
+      "wall_seconds": 0.895,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-lagraph/validation/extension/high-lagraph/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-lagraph-python-focused.log",
+      "reused": false
+    },
+    {
+      "check": "site-check",
+      "started_utc": "2026-12-06T00:21:27.949392+00:00",
+      "wall_seconds": 0.197,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/build_site_catalog.py",
+        "--check"
+      ],
+      "log": "/tmp/graphmine-lagraph-site-check.log",
+      "reused": false
+    }
+  ],
+  "evidence_artifacts": {
+    "validation/extension/high-lagraph/audit.json": "d4cd6c73661ad43daa8586275d5e0e88b2a79050c5259d7c744007285c17fefc",
+    "validation/extension/high-lagraph/completion.xml": "9f520da69c9b834227c7ebc720856deba2bf73ba275133e57f76bd81baff1903",
+    "validation/extension/high-lagraph/completion.xml.native.metadata.json": "e8e826925ea0e1033b4426dfcf0fc97f3913f1af409bf5a61ba71146cc4ad360",
+    "validation/extension/high-lagraph/development.xml": "a04177cc5773959f1fd2c042522e89ca80ac59dede90005a63af4212264c0917",
+    "validation/extension/high-lagraph/development.xml.native.metadata.json": "7fa81b64ab6d0b76ec53d099b484630755e42f6cce2f8b73a1f2f74076afcee3",
+    "validation/extension/high-lagraph/development2.xml": "e19cf31cff0648c7c80f5cf4c1f62aa7333878ca9512678761504d0fc5a8bc9b",
+    "validation/extension/high-lagraph/development2.xml.native.metadata.json": "5f88ef6903d0850cb1333116a49deb0838f78ed0e1597f1a993a576a74796128",
+    "validation/extension/high-lagraph/development3.xml": "af5f37ea2e67c32da5a8727b38e48d7ae421924324092f18c89f465ada332467",
+    "validation/extension/high-lagraph/development3.xml.native.metadata.json": "afcb3be9e5a438fa5d81218bd5aa256e4989b6aea2b828763a9871d4667e7c82",
+    "validation/extension/high-lagraph/installed/c-results.json": "59d02c41b734b6168e79b222f3804c8e6f36b7f5f02ddcbcfd12e030ddb68ad1",
+    "validation/extension/high-lagraph/installed/cpp-results.json": "af4f7cbecac325cd7a7d2ef173e4d9fa2a456df7eb6cdb0a5025b7c6d553353f",
+    "validation/extension/high-lagraph/installed/summary.json": "6f1ba0158c0763f22735d21cbcc441e79c1904f2bb3a55aba230eabcdfa19c56",
+    "validation/extension/high-lagraph/oracles/centrality-cpu.json": "8c6076ff4f0f1d9cb8b95cdebd85f47f041d96bf0a34836aceaed2e3eaebe1e4",
+    "validation/extension/high-lagraph/oracles/centrality-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/cpu.json": "9428e63b99628b1b624cb06009f3dea4646b4beaea28e28fe04b0a134ca81c1c",
+    "validation/extension/high-lagraph/oracles/cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/flow-cpu.json": "ca1fabb0a1431351730fe56f51e7da26227d4ba6dd73aa21eedd6c1bb3655c40",
+    "validation/extension/high-lagraph/oracles/flow-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/matching-cpu.json": "d92d33659aaa9362ef3abf71d453eb690608274fe220f3ca769787f53c4c107c",
+    "validation/extension/high-lagraph/oracles/matching-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/mining-cpu.json": "ac95c9d97439352f9c0453cab3fb9098fea4968cb4b2bbaa1809fd352306ee2e",
+    "validation/extension/high-lagraph/oracles/mining-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/reference-cpu.json": "312f5cbbf221e4f19460d60b755df046705f163a2e747de970aae47d253d02f1",
+    "validation/extension/high-lagraph/oracles/reference-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/selection-cpu.json": "c50f682517c1db7f7448575f139ed540ba004ea36fba63ba47ab66054afb1957",
+    "validation/extension/high-lagraph/oracles/selection-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/oracles/structure-cpu.json": "15a2b1d170d6f15aa997583666b95d184cf080c30acda95c51f784bab94db98a",
+    "validation/extension/high-lagraph/oracles/structure-cpu.json.metadata.json": "4b8cfa64b5b326f415dc4e0297584a791ca584447c412fec5836872c2e86e86f",
+    "validation/extension/high-lagraph/python-focused.xml": "ed0d1b6d2ee1400c5ca2aadb90faae525b2cd0260f98f6f0ab1c73e734a0a095",
+    "validation/extension/high-lagraph/python-focused.xml.metadata.json": "f87daef85e7017229214ff6fe599f05a45f994a288b3b1c83c95064e39bf6647",
+    "validation/extension/high-lagraph/stubs.json": "6de730b4efb1e8fc55ef9e7f1c0f6ffa163852716beb7d05a2943ffdf9485b03",
+    "validation/extension/high-lagraph/timings/audit.json": "9a9ae5fb78053da3b900b527bc9f220cb5b93b3260c27c9a6515586b9f28c130",
+    "validation/extension/high-lagraph/timings/build-enabled.json": "46b8a741337f9aab48ea8d34b8dc0dd1c58a5abc59c561507514ff49f7677a38",
+    "validation/extension/high-lagraph/timings/build-off.json": "e78dc38ef35b7f50c9793f90701114f46435adffa6cbbc797639a35bae318bce",
+    "validation/extension/high-lagraph/timings/catalog-check.json": "a23b1c3792015e5894a5db6ce215783a8f5100984d492a4057b84bce61563f2e",
+    "validation/extension/high-lagraph/timings/completion.json": "c04c4fe836990d73e3b9ee8a27e73e2c345adf2a4d6f2b7e9cb429f0a1d1211d",
+    "validation/extension/high-lagraph/timings/configure-off.json": "e948160fc9ae73865a93d5c2cc6a6bcf17475647c3d0755472196ba1d5c49899",
+    "validation/extension/high-lagraph/timings/contract-check.json": "e21aa2cfb628dec6d837fe753eb31d871b0dca8b588ae56f7a5b4ac9f4973ec3",
+    "validation/extension/high-lagraph/timings/ctest-enabled.json": "a06e798579e220b969c40acb4e08e411dd6d420ba7d417db06d765f2d3d1558a",
+    "validation/extension/high-lagraph/timings/ctest-off.json": "446655ccd362a6aa6fa25c689b2675013154f6634e1c98d08ec05d53048ab3e6",
+    "validation/extension/high-lagraph/timings/development-corrected.json": "35b052b98cbedacf3a40e58b4eeb9f7345474b1583988b0877f79511b60695e6",
+    "validation/extension/high-lagraph/timings/development.json": "1e8c4263cf8920d3843e5848206cca39d1282caf1721be4ab9de84568339b7a2",
+    "validation/extension/high-lagraph/timings/evidence.json": "a35963253bf648dc262f51427dd7c353074c11dde3a0bcc1cddd76a2ec4e3fd4",
+    "validation/extension/high-lagraph/timings/family-check.json": "7ed22874b0c62d94b2d9e6a36f63f314c41d82091cc1accf4374d1399ece1633",
+    "validation/extension/high-lagraph/timings/install.json": "92d13960bc64ece89f81df3f192d97030dad6dca7b1f224b90360675e0c05b66",
+    "validation/extension/high-lagraph/timings/installed-consumer.json": "6dd9b6253aba28ca19972115bb3944df78c3f7e687e2d07bda2b7d7ac5496fa5",
+    "validation/extension/high-lagraph/timings/oracles-completed.json": "374efd37a540afa01cbb7218d5a4dbb2edc64bbfd556028f3840f5321b118877",
+    "validation/extension/high-lagraph/timings/oracles.json": "fbdb5c23a21b5a4a6010a6be079da22e11a7ea0db23dac6ed227967469448d60",
+    "validation/extension/high-lagraph/timings/python-focused.json": "4657b34eec7dd4e276a019ae139902b7344e56384f8a13570be57d870fecae43",
+    "validation/extension/high-lagraph/timings/site-check.json": "117839f51a10c9de320f093dac26e38b36dca84939897cafb7fe14d41cc41e2b"
+  },
+  "runtime_implementation_sha256": "f4b6dfa98bbf2016d258c5682f1a3b0e333b8e6bf238ac87fbabaa27242adf15",
+  "worker_hashes": {
+    "binaries": {
+      "/tmp/graphmine-ext3-lagraph/graphmine-worker-lagraph": "5660a94c9fd25480ed882d5851623e326c21b018fb6d8f990aba3c02bd175b1a"
+    },
+    "dependencies": {
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+    }
+  },
+  "gpu_compatibility": "Not exercised for LAGraph; standalone CPU worker has CUDA disabled. Existing GPU checks remain historical until shared checkpoint."
+}

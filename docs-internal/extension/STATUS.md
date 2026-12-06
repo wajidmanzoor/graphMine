@@ -1,4 +1,19 @@
-# Extension status — LAGraph focused validation in progress
+# Extension status — LAGraph focused checks passed; S3 approved
+
+## Latest user instructions — 2026-12-06 UTC
+
+The user requested completion within the next four hours at approximately
+00:19 UTC (target 04:19 UTC). Continue implementation with verified dependency
+reuse and a shared broad regression checkpoint. Report actual completion and
+remaining limits; the deadline does not turn an unrun check into a pass.
+
+After the S3 gate and the 47-candidate review list were explained, the user
+answered **include**. This clears S3 for those candidates, including the two
+embedded-source checks in the private fork; S2 already authorized a private
+submodule. Permission to proceed is distinct from proof of an upstream license.
+Inspect and preserve the pinned terms, use optional builds for gated licenses,
+and record unresolved source/build limitations. The original explicit Rabbit
+Order exclusion remains recorded in the plan.
 
 ## User directive: apply the revised testing cadence now
 
@@ -50,8 +65,7 @@ CI jobs and merged through PR #11 as `1b1fb993`. NetworKit also passed all three
 final CI jobs and merged through [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
 as `603ec362`. LEMON passed all three final CI jobs and merged through
 [PR #13](https://github.com/wajidmanzoor/graphMine/pull/13) as `d8191cee`, completing
-CSV 39. Its results and remaining scope are recorded below. The fork remains deferred pending the
-separate S3 decision.
+CSV 39. Its results and remaining scope are recorded below. The private fork is now authorized by the S2 and S3 decisions.
 The overall extension goal is not complete.
 
 The next batch, `ext/3-high-boost`, validates CSV 38 and 197 with unchanged
@@ -81,42 +95,45 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 ## Counts
 
-There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
-2 duplicate candidate records rejected in favor of their retained implementations.
-**Fourteen native candidate backends are done**, including seven NetworKit profiles
-(CSV 142, 196, 210, 214, 226, 433, 438), LEMON CSV 39 and Boost CSV 38/197, leaving 337 integrations
-planned.
-Source-present records still require their individual completion gates.
-CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screening.
+There are 399 rows marked integrate, 29 source-present records, 14 deferrals and 2 duplicate records rejected.
+**14 candidates are done; 2 LAGraph candidates passed focused validation and await the shared regression checkpoint.**
+S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
-| java library | 0 | 0 | 2 | 0 | 2 |
-| matlab library | 0 | 0 | 1 | 0 | 1 |
-| native (C++/CUDA library) | 185 | 0 | 53 | 2 | 240 |
-| python library | 166 | 29 | 6 | 0 | 201 |
+| java library | 2 | 0 | 0 | 0 | 2 |
+| matlab library | 1 | 0 | 0 | 0 | 1 |
+| native (C++/CUDA library) | 225 | 0 | 13 | 2 | 240 |
+| python library | 171 | 29 | 1 | 0 | 201 |
 
 | Tag | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
-| Duplicate backend | 127 | 29 | 33 | 2 | 191 |
-| New algorithm | 95 | 0 | 20 | 0 | 115 |
-| New problem | 129 | 0 | 9 | 0 | 138 |
+| Duplicate backend | 152 | 29 | 8 | 2 | 191 |
+| New algorithm | 112 | 0 | 3 | 0 | 115 |
+| New problem | 135 | 0 | 3 | 0 | 138 |
 
-| Status | Native | Python | Java | MATLAB | Total |
-|---|---:|---:|---:|---:|---:|
-| Done | 14 | 0 | 0 | 0 | 14 |
-| Planned integrate | 171 | 166 | 0 | 0 | 337 |
-| Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
-| Deferred | 53 | 6 | 2 | 1 | 62 |
-| Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
+The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
 
-The completed rows are ten New problem records and four New algorithm records.
+## High-priority LAGraph batch
 
-The tag table uses reviewed tags. The original input has 207 duplicate-backend,
-99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
-algorithm/profile; all original tags remain in the CSV's `Original tag` column.
-The inventory covers 148 distinct problems: 73 new and 75 existing. Of the new
-problems, only distance-oracle and k-plex currently have every candidate gated.
+CSV 143/439 call unchanged LAGraph CDLP, local clustering and triangle counting.
+The optional worker uses pinned LAGraph 1.2.2 and GraphBLAS 10.5.3, with no JIT,
+OpenMP or CUDA. Both public submodules and all installed notices are retained.
+The unified catalog has 89 problems, 157 native pairs and 86 Python pairs.
+
+Focused acceptance passed: 51 development cases (1.6 s), 321 native completion
+cases (6.8 s), 42 oracle suites/129,076 requests (16.7 s), and 75 focused Python
+evidence/parity cases (0.9 s; 15 unrelated GPU/NetworKit skips). Installed C and
+C++17 consumers made four successful calls (0.7 s), with the native worker
+observed in exec tracing and no Python dependency. CTest passed 53 enabled and
+59 CUDA-off checks, with 17 GPU checks disabled. Both OFF-stub requests reported
+backend_unavailable. The evidence audit admitted 87 CPU profiles with no issues.
+
+The final runtime build reused the verified dependency cache and took 9.6 s;
+the new root CUDA-off build took 67.1 s. Full Python/agent suites are deferred
+to the shared checkpoint as requested, so these rows remain pending that
+checkpoint. [The report](high_lagraph_checks.json) records reused packages,
+actual timings, hashes, initial setup/assertion corrections and remaining scope.
 
 ## High-priority Boost.Graph batch
 
@@ -454,7 +471,7 @@ The current S2 approval and S3 findings are recorded above. The Java/MATLAB mani
 ## Open work and gates
 
 S1 is approved. S2 is approved for a private submodule and must not be reopened.
-S3 remains pending for the original 45 rows and the two newly identified
+S3 is approved for the original 45 rows and the two newly identified
 embedded-source checks in the private fork. The absence of the no-code CSV is
 no longer a blocker.
 

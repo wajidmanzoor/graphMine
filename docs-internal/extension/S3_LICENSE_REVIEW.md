@@ -1,4 +1,13 @@
-# S3 license-review list
+# S3 license-review list — inclusion approved
+
+**User decision, 2026-12-06 UTC:** after an explanation of this gate and the
+47 candidates, the user replied **include**. S3 is therefore approved for the
+review list. The historical inventory below records the pre-approval findings;
+it does not remain an approval blocker. Source/license inspection, exact pins,
+retained notices and honest execution checks still apply. Unknown terms are
+not reclassified as permissive. Rabbit Order remains explicitly excluded by
+the original task.
+
 
 All 45 input license-gate rows remain deferred: 15 classified as copyleft and 30 as check-license in the original CSV. This file prepares the later S3 review; it is not a request to approve these dependencies at S1. No gated source has been added, even behind an optional flag. Rabbit Order is evaluation-only and must not be vendored.
 
