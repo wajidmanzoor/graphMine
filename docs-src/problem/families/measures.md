@@ -84,7 +84,7 @@ t(v) counts triangles incident to v in the simple undirected projection. A verte
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` | — | Exact |
+| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build) | — | Exact |
 
 **`local-clustering-coefficient`** — Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
 

@@ -1,4 +1,13 @@
-# Extension status — LAGraph focused checks passed; S3 approved
+# Extension status — private fork integration in progress
+
+Boost PR #14 passed all final CI jobs and merged into `expandLib` as
+`c2904f7b`. LAGraph passed all three final CI jobs and merged as `1b0fbf9b` through [PR #15](https://github.com/wajidmanzoor/graphMine/pull/15),
+with focused acceptance complete and the shared broad checkpoint pending.
+The active branch is `ext/3-high-cugraph-fork`; the private submodule is now
+present at the reviewed pin, under the approved S2/S3 arrangement. The GraphMine adapters passed 60 focused GPU checks, including an exact
+CPU-fallback case, and 84 focused Python evidence/parity checks. Installed
+C and C++17 consumers made four verified GPU calls. Broad checkpoint
+acceptance is still pending, so no additional candidate is marked done.
 
 ## Latest user instructions — 2026-12-06 UTC
 
@@ -96,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 399 rows marked integrate, 29 source-present records, 14 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 2 LAGraph candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 4 LAGraph/private-fork candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -113,6 +122,30 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 | New problem | 135 | 0 | 3 | 0 | 138 |
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority private-fork batch
+
+CSV 122 (`k-plex` / `cuplex`) and 133 (`quasi-cliques` / `fastqc`) passed
+focused acceptance through the public API. The approved private gitlink pins
+unchanged solver sources. An isolated native C++20/CUDA worker uses existing
+pinned RMM/RAFT distributions and does not link a second libcugraph ABI.
+The catalog now declares 90 problems, 159 native pairs and 86 Python profiles.
+
+The 60 GPU cases passed in 5.1 s; 270 enabled-CPU and 270 CUDA-off completion
+cases passed in 6.3/5.5 s. Both builds passed 42 independent oracle suites with
+129,076 requests (16.2/15.6 s). Focused Python evidence/parity: 84 passed,
+17 unrelated optional-backend skips (2.3 s). Four installed C/C++17 GPU calls
+passed with native execution traced (2.0 s). CTest: 53 enabled and 59 CUDA-off
+passed, 17 GPU tests disabled in the OFF build. Both disabled requests failed
+with backend_unavailable. The evidence gate admits the two GPU profiles; the
+CUDA-off audit reports no issues. The OFF build took 68.1 s.
+
+General fixtures use at most seven vertices; the smallest supported k=6 case
+uses eleven vertices to verify the actual CPU fallback. All upstream source
+bytes remain unchanged. Runtime/source/binary/worker hashes and the initial
+setup corrections are in [the batch report](high_private_fork_checks.json).
+These rows await the shared broad Python/agent checkpoint. The private fork's
+Medium rows 128/134 remain planned; no runtime claim is made for them.
 
 ## High-priority LAGraph batch
 

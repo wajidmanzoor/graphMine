@@ -1,5 +1,14 @@
 # Private fork: approved source form and remaining license review
 
+**2026-12-06 update:** S3 inclusion was approved by the user after the review
+list and gate were explained. The reviewed private gitlink is now present on
+`ext/3-high-cugraph-fork`. Source provenance findings below remain unresolved,
+but permission to perform the integration is no longer pending. Initial native
+GPU probes passed for unchanged CuPlex CSR counting and FastQC search plus
+maximality filtering, compiled against pinned RMM/RAFT 26.10 without linking
+libcugraph. Public GraphMine completion is tracked in STATUS.md.
+
+
 ## S2 decision
 
 On 2026-12-05 the user answered **“private submodule”**. S2 is approved for

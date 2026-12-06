@@ -6,6 +6,7 @@
 #include <set>
 
 #include "exact_number.hpp"
+#include "family_util.hpp"
 #include "internal.hpp"
 #include "graphmine/views.hpp"
 #include "catalog_data.hpp"
@@ -198,7 +199,27 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
     }
   }
-  if (backend == "networkit" || backend == "lagraph") return {};
+  if (backend == "fastqc") {
+    if (graph.directed()) return "FastQC requires undirected input";
+    if (args.contains("maximal_only") && !args.at("maximal_only").as_bool())
+      return "FastQC enumerates globally maximal sets only";
+    if (args.contains("maximum_size") && !args.at("maximum_size").is_null() &&
+        uint(args.at("maximum_size"), "maximum_size") < graph.vertex_count())
+      return "FastQC cannot reproduce maximality within a bounded maximum size";
+    if (args.contains("gamma")) {
+      const auto gamma=family_util::decimal_number(args.at("gamma"), "gamma");
+      const auto floating=number(args.at("gamma"), "gamma");
+      if(gamma<Exact(1)/2 || gamma>1) return "FastQC requires gamma in [0.5,1]";
+      const auto minimum=args.contains("minimum_size") ? uint(args.at("minimum_size"),"minimum_size") : 2;
+      for(std::uint64_t size=std::max<std::uint64_t>(minimum,2);size<=graph.vertex_count();++size) {
+        work.tick();const auto threshold=std::ceil(floating*static_cast<double>(size-1));
+        const Exact exact=gamma*(size-1);
+        if(Exact(threshold)<exact || (threshold>0 && Exact(threshold-1)>=exact))
+          return "FastQC float64 degree thresholds differ from the decimal-rational contract";
+      }
+    }
+  }
+  if (backend == "networkit" || backend == "lagraph" || backend == "cuplex" || backend == "fastqc") return {};
   if (backend == "cpp") return {};
   if (original_extension_backend(problem, backend))
     return original_extension_support(problem, backend, graph, args, work);

@@ -275,3 +275,28 @@ the only accepted seed. The result is heuristic, and modularity is diagnostic.
 reports neither the executed iteration count nor convergence, so GraphMine
 records those as unknown. This experimental upstream routine is not claimed
 to optimize modularity. Existing automatic backend ordering is preserved.
+
+
+### Optional private-fork dense-subgraph profiles
+
+With authorized submodule access, initialize
+`library/third_party/cugraph-gthinker/upstream`. Configure
+`GRAPHMINE_WITH_CUGRAPH_GTHINKER=ON` and point `GRAPHMINE_RAPIDS_ROOT` at the
+pinned native RMM/RAFT 26.10 distributions; CUDA 12.8 and a compatible GPU are
+required in the validated build. The option defaults OFF. The isolated worker
+needs native shared libraries but no Python interpreter. It inherits the job
+deadline and GPU visibility; cancellation terminates its process group.
+
+`k-plex` / `cuplex` returns only a maximal-set count. Supply `k` in 2..8 and
+`minimum_size >= 2*k-1`. Weights are ignored, loops removed and parallel edges
+collapsed. Upstream CPU fallback is disclosed in diagnostics, including k=6..8.
+The adapter rejects inputs whose maximal-set antichain bound exceeds uint64;
+this conservative guard prevents silent upstream counter overflow.
+
+`quasi-cliques` / `fastqc` returns globally maximal sets for gamma in [0.5,1].
+Use `maximal_only=true` and no maximum-size bound below the vertex count.
+Inputs are accepted only when upstream floating-point degree thresholds equal
+the contract's decimal-rational thresholds. IDs and group statistics are
+restored and independently checked. Result storage before maximality is limited
+to 64 MiB; exhausting it fails rather than returning partial sets. The private
+source and embedded-license review are recorded in THIRD_PARTY.md.

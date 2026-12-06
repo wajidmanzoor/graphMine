@@ -17,11 +17,11 @@
     "regeneration_command": "node tools/build_catalog.mjs"
   },
   "scope": {
-    "unified_problem_count": 89,
-    "unified_backend_count": 243,
-    "catalog_topic_count": 73,
+    "unified_problem_count": 90,
+    "unified_backend_count": 245,
+    "catalog_topic_count": 74,
     "library_supported_topic_count": 22,
-    "library_unsupported_topic_count": 51,
+    "library_unsupported_topic_count": 52,
     "runnable_problem_count": 24,
     "validated_backend_count": 38,
     "passing_validation_workload_count": 24,
@@ -1300,6 +1300,13 @@
       "library_status": "no_validated_backend",
       "problem_ids": [],
       "problem_ref": "#/problems/72"
+    },
+    "maximal_k_plex_counting": {
+      "name": "Maximal k-plex counting",
+      "category": "dense",
+      "library_status": "no_validated_backend",
+      "problem_ids": [],
+      "problem_ref": "#/problems/73"
     }
   },
   "problem_index": {
@@ -14844,6 +14851,97 @@
           ]
         }
       }
+    },
+    {
+      "source": "problems/74_maximal_k_plex_counting/problem.json",
+      "intent_signals": [
+        "maximal k-plex counting",
+        "maximal k plex counting"
+      ],
+      "library_support": {
+        "available": false,
+        "status": "no_validated_backend",
+        "problem_ids": [],
+        "validated_backend_count": 0,
+        "reason": "No implementation for this topic passed the validation gate, so GraphMine does not expose an problem for it."
+      },
+      "validation_workloads": [],
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "maximal_k_plex_counting",
+        "name": "Maximal k-plex counting",
+        "category": "dense",
+        "problem_statement": "Count the inclusion-maximal vertex subsets S with |S| >= minimum_size and deg_S(v) >= |S|-k for every v in S. Maximality is relative to all vertices of the graph, not a bounded maximum size.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "undirected",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "ignored",
+            "edge_attributes": "ignored"
+          },
+          "normalization": [
+            "Drop self-loops.",
+            "Collapse parallel undirected edges.",
+            "Retain isolated vertices and use canonical dense IDs for upstream input."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "k",
+            "type": "integer",
+            "required": true,
+            "constraints": "2 <= k <= 8",
+            "description": "A set vertex may miss at most k-1 neighbors among the other vertices."
+          },
+          {
+            "name": "minimum_size",
+            "type": "integer",
+            "required": true,
+            "constraints": "minimum_size >= 2*k-1",
+            "description": "Minimum size of a counted maximal set."
+          }
+        ],
+        "required_outputs": [
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Number of qualifying inclusion-maximal k-plexes."
+          }
+        ],
+        "optional_outputs": [],
+        "solution_semantics": {
+          "exactness": "Exact count within the declared integer and algorithm domain. No materialized sets are claimed.",
+          "maximality": "No proper superset of a counted set satisfies the k-plex degree condition.",
+          "counter_range": "Unchecked upstream uint64 counters are protected by the antichain upper bound C(n,max(minimum_size,floor(n/2))) <= UINT64_MAX. Reject an unprovably safe count range. A minimum larger than n gives zero.",
+          "execution": "Single GPU with unchanged upstream CPU fallback for larger roots and k=6..8; report actual GPU use and CPU/GPU counts."
+        },
+        "validation_rules": [
+          "Count equals independent exhaustive subset enumeration on small fixtures.",
+          "Changing external ID types or ordering preserves the count.",
+          "Unsupported parameters or count ranges are rejected before search.",
+          "No complete result is returned after job deadline failure."
+        ],
+        "edge_cases": [
+          "Empty and too-small graphs return zero.",
+          "Isolates are retained; weights and edge multiplicity do not affect counts.",
+          "A complete graph of sufficient size has one maximal k-plex."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "count parity",
+            "normalization invariance",
+            "honest overflow and mode limits"
+          ],
+          "performance": [
+            "end-to-end time",
+            "peak memory"
+          ]
+        }
+      }
     }
   ],
   "problems": [
@@ -22999,6 +23097,44 @@
       "backend_id": "lagraph",
       "execution_validation": "Adapter work in progress; public-API and checkpoint completion pending.",
       "notes": "Unchanged upstream entrypoints; focused public API fixtures passed; shared broad regression checkpoint pending."
+    },
+    {
+      "paper_id": "2026_private_cuplex",
+      "title": "cugraph::detail::kplex::count",
+      "code_url": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+      "code_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+      "license": "NOASSERTION",
+      "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE",
+      "language": "CUDA/C++",
+      "vendored_code_root": "library/third_party/cugraph-gthinker/upstream",
+      "research_collection_only": false,
+      "backend_id": "cuplex",
+      "notes": "Approved private gitlink; Apache root and unresolved embedded-source terms recorded. Execution validation in progress.",
+      "topic_id": "maximal_k_plex_counting",
+      "year": 2026,
+      "execution_validation": "Focused public API fixtures passed; shared broad checkpoint pending.",
+      "venue": "Pinned private cuGraph fork source",
+      "publication_url": null,
+      "license_note": "Apache-2.0 fork root; embedded-source terms unresolved, S3 inclusion approved."
+    },
+    {
+      "paper_id": "2026_private_fastqc",
+      "title": "cugraph::detail::mqc::fqc_search and finish_result",
+      "code_url": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+      "code_commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+      "license": "NOASSERTION",
+      "license_file": "library/third_party/cugraph-gthinker/upstream/LICENSE",
+      "language": "CUDA/C++",
+      "vendored_code_root": "library/third_party/cugraph-gthinker/upstream",
+      "research_collection_only": false,
+      "backend_id": "fastqc",
+      "notes": "Approved private gitlink; Apache root and unresolved embedded-source terms recorded. Execution validation in progress.",
+      "topic_id": "quasi_clique_mining",
+      "year": 2026,
+      "execution_validation": "Focused public API fixtures passed; shared broad checkpoint pending.",
+      "venue": "Pinned private cuGraph fork source",
+      "publication_url": null,
+      "license_note": "Apache-2.0 fork root; embedded-source terms unresolved, S3 inclusion approved."
     }
   ]
 }

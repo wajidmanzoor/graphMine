@@ -23,6 +23,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Densest k-Subgraph](#densest_k_subgraph)
 - [k-Core Decomposition](#k_core_decomposition)
 - [k-Truss Decomposition](#k_truss_decomposition)
+- [Maximal k-plex counting](#maximal_k_plex_counting)
 
 ## Maximal Clique Enumeration {#maximal_clique_enumeration}
 
@@ -237,7 +238,7 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `cuqc` (optional build) | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc`, `cuqc` (optional build) | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -259,6 +260,7 @@ The [problem details](../explorer.md#problem/quasi_clique_mining) list required 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU-Accelerated Maximal Quasi-Clique Mining](https://doi.org/10.1109/BigData66926.2025.11401709). IEEE BigData 2025, 2025 · [Author code](https://github.com/Mike12041204/cuQC).
+- cugraph::detail::mqc::fqc_search and finish_result. Pinned private cuGraph fork source, 2026 · [Author code](git@github.com:yanlab19870714/cugraph-gthinker.git).
 
 ## Densest Subgraph {#densest_subgraph}
 
@@ -444,3 +446,48 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [Accelerating Truss Decomposition on Heterogeneous Processors](https://www.vldb.org/pvldb/vol13/p1751-che.pdf). PVLDB, 2020 · [Author code](https://github.com/RapidsAtHKUST/AccTrussDecomposition).
 - cuGraph Fixed-k truss extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+
+## Maximal k-plex counting {#maximal_k_plex_counting}
+
+Count the inclusion-maximal vertex subsets S with |S| >= minimum_size and deg_S(v) >= |S|-k for every v in S. Maximality is relative to all vertices of the graph, not a bounded maximum size.
+
+$$
+deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.
+$$
+
+S is a vertex subset with at least minimum_size vertices. k counts the vertex itself among its allowed non-neighbors.
+
+**Example question:** “How many maximal k-plexes of size at least q are in this graph?”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Exact count within the declared integer and algorithm domain. No materialized sets are claimed.
+
+**Required outputs:** `count`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` | Exact |
+
+**`k-plex`** — Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run k-plex INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/maximal_k_plex_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/74_maximal_k_plex_counting/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- cugraph::detail::kplex::count. Pinned private cuGraph fork source, 2026 · [Author code](git@github.com:yanlab19870714/cugraph-gthinker.git).

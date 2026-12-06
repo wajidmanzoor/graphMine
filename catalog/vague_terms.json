@@ -123,6 +123,27 @@
         "communities",
         "measures"
       ]
+    },
+    {
+      "term": "almost clique",
+      "question": "Should missing connections be limited per vertex or by a degree fraction?",
+      "interpretations": [
+        {
+          "problem": "k-plex",
+          "label": "Count maximal groups with at most k-1 missing neighbors per vertex"
+        },
+        {
+          "problem": "quasi-cliques",
+          "label": "Find groups meeting a minimum internal-degree fraction"
+        },
+        {
+          "problem": "maximal-cliques",
+          "label": "Find maximal groups with every possible connection"
+        }
+      ],
+      "families": [
+        "dense"
+      ]
     }
   ]
 }

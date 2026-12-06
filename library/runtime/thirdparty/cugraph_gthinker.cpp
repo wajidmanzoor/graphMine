@@ -1,0 +1,71 @@
+#include <dlfcn.h>
+#include <fstream>
+#include <limits>
+
+#include "internal.hpp"
+#include "cugraph_gthinker_protocol.hpp"
+#include "worker_process.hpp"
+
+namespace graphmine::runtime {
+bool cugraph_gthinker_compiled() noexcept { return true; }
+
+json::object cugraph_gthinker_call(const WeightedGraph& graph, const std::string& operation,
+                            const json::object& parameters, int device, Work& work) {
+  using namespace detail::isolated;
+  work.tick(0);
+  TempDirectory temp;
+  json::array edges;
+  for (VertexIndex u = 0; u < graph.rows.size(); ++u)
+    for (const auto& arc : graph.rows[u]) {
+      work.tick();
+      if (graph.directed || u < arc.target) edges.push_back(json::array{u, arc.target, arc.weight});
+    }
+  const json::object request{{"protocol", cugraph_gthinker_protocol_version},
+      {"source_commit", cugraph_gthinker_source_commit}, {"operation", operation},
+      {"n", graph.rows.size()}, {"directed", graph.directed}, 
+      {"edges", std::move(edges)}, {"parameters", parameters}};
+  const auto request_path = temp.path / "request.json", response_path = temp.path / "response.json";
+  {
+    std::ofstream output(request_path, std::ios::binary);
+    output << json::serialize(request);
+    if (!output) throw Failure("backend_failure", "Cannot write Private cuGraph fork worker request");
+  }
+  IsolatedBackendOptions options;
+  options.execution.device_ids = {device};
+  if (!std::getenv("GRAPHMINE_WORKER_DIR")) {
+    Dl_info location{};
+    if (dladdr(reinterpret_cast<const void*>(&cugraph_gthinker_compiled), &location) && location.dli_fname) {
+      const auto library_dir = fs::path(location.dli_fname).parent_path();
+      for (const auto& candidate : {library_dir / "../libexec/graphmine", library_dir})
+        if (fs::is_regular_file(candidate / "graphmine-worker-cugraph-gthinker")) {
+          options.worker_directory = candidate.string();
+          break;
+        }
+    }
+  }
+  try {
+    invoke_worker("cugraph-gthinker", {request_path.string(), response_path.string()}, options, temp,
+                  {{"OMP_NUM_THREADS", "1"}, {"OMP_DYNAMIC", "FALSE"}}, work.deadline());
+  } catch (const BackendError& error) {
+    throw Failure(error.code == StatusCode::resource_exhausted ? "resource_limit"
+                  : error.code == StatusCode::backend_unavailable ? "backend_unavailable"
+                                                                  : "backend_failure", error.what());
+  }
+  work.tick(0);
+  std::error_code error;
+  const auto length = fs::file_size(response_path, error);
+  if (error || length > 256ull * 1024 * 1024)
+    throw Failure("backend_failure", "Missing or oversized Private cuGraph fork worker response");
+  std::ifstream input(response_path, std::ios::binary);
+  const std::string text((std::istreambuf_iterator<char>(input)), {});
+  const auto response = strict_json(text).as_object();
+  if (uint(response.at("protocol"), "worker protocol") != cugraph_gthinker_protocol_version ||
+      response.at("source_commit").as_string() != cugraph_gthinker_source_commit)
+    throw Failure("backend_failure", "Private cuGraph fork worker protocol or source pin mismatch");
+  if (!response.at("ok").as_bool()) {
+    const auto code = response.contains("error_code") ? string(response.at("error_code"), "worker error code") : "backend_failure";
+    throw Failure(code == "unsupported_input" || code == "resource_limit" ? code : "backend_failure", string(response.at("error"), "worker error"));
+  }
+  return response.at("result").as_object();
+}
+}  // namespace graphmine::runtime

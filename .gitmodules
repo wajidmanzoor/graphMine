@@ -10,3 +10,6 @@
 [submodule "library/third_party/graphblas/upstream"]
 	path = library/third_party/graphblas/upstream
 	url = https://github.com/DrTimothyAldenDavis/GraphBLAS.git
+[submodule "cugraph-gthinker"]
+	path = library/third_party/cugraph-gthinker/upstream
+	url = git@github.com:yanlab19870714/cugraph-gthinker.git

@@ -160,6 +160,11 @@
       "title": "Find connections supported by triangles",
       "description": "Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.",
       "topic": "k_truss_decomposition"
+    },
+    "k-plex": {
+      "title": "Count maximal k-plex vertex sets",
+      "description": "Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.",
+      "topic": "maximal_k_plex_counting"
     }
   },
   "communities": {

@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "6686520b952b89181b718261094719444679eef1b211012941d50d8a83521161"
+SOURCE_SHA256 = "bae87adc200cf6b813b2ece8f8149caf744f2dfed636466c06ec1925f517d2bf"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -58,7 +58,8 @@ FAMILIES = [{'id': 'records',
                'densest-subgraph',
                'densest-k-subgraph',
                'k-core',
-               'k-truss']},
+               'k-truss',
+               'k-plex']},
  {'id': 'communities',
   'title': 'Communities & partitions',
   'description': 'How should vertices be grouped or partitioned? Find communities, balanced partitions or '
@@ -400,7 +401,14 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                       'optional k-truss selection. Undirected simple projection, weights '
                                       'ignored. First original edge IDs represent collapsed edges; source '
                                       'IDs are retained.',
-                       'topic': 'k_truss_decomposition'}},
+                       'topic': 'k_truss_decomposition'},
+           'k-plex': {'title': 'Count maximal k-plex vertex sets',
+                      'description': 'Count inclusion-maximal sets S with internal degree at least |S|-k at '
+                                     'every vertex. Undirected simple projection, loops dropped, parallel '
+                                     'edges collapsed and weights ignored. Count only; 2<=k<=8 and '
+                                     'minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. '
+                                     'A maximal-set antichain bound must fit the upstream 64-bit counter.',
+                      'topic': 'maximal_k_plex_counting'}},
  'communities': {'community-detection': {'title': 'Divide a network into communities',
                                          'description': 'Undirected modularity or constant Potts objective. '
                                                         'Exact mode enumerates partitions with rational '
@@ -1240,4 +1248,11 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
  'local_clustering_coefficient': {'title': 'Local Clustering Coefficient and Transitivity',
                                   'description': 'Measure the fraction of adjacent neighbor pairs around '
                                                  'each vertex, their mean over all vertices, and global '
-                                                 'transitivity.'}}
+                                                 'transitivity.'},
+ 'maximal_k_plex_counting': {'title': 'Maximal k-plex counting',
+                             'description': 'Count inclusion-maximal sets S with internal degree at least '
+                                            '|S|-k at every vertex. Undirected simple projection, loops '
+                                            'dropped, parallel edges collapsed and weights ignored. Count '
+                                            'only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search '
+                                            'includes exact CPU fallback. A maximal-set antichain bound must '
+                                            'fit the upstream 64-bit counter.'}}
