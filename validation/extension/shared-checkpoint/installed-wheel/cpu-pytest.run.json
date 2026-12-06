@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "/dev/null",
+    "--rootdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "--confcutdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "-p",
+    "cpu_installed_plugin",
+    "-p",
+    "no:cacheprovider",
+    "--import-mode=importlib",
+    "-q",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_networkx_extension.py",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_pyg_extension.py",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_dgl_extension.py",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_scipy_extension.py",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_sklearn_extension.py",
+    "--junitxml",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/cpu.xml"
+  ],
+  "seconds": 13.872044189018197,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-extension-installed-final-4156d2a9/cpu-pytest.log"
+}

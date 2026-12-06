@@ -1,0 +1,102 @@
+........................................................................ [  2%]
+..............................................ss........................ [  5%]
+....s..................s...............s...............F....Fss........s [  8%]
+........................................................................ [ 10%]
+................................sssssss...........
+=================================== FAILURES ===================================
+___________ test_admin_mock_uses_the_real_engine_and_current_limits ____________
+
+console = (<starlette.testclient.TestClient object at 0x736c8d301f40>, <graphmine_agent.accounts.Accounts object at 0x736c8d5b02...kRpyp4aI5ANqSq4t5YqenfJqD8'}, PosixPath('/tmp/pytest-of-wajid/pytest-533/test_admin_mock_uses_the_real_0/studio/auth'))
+native_engine = <module 'ladybug' from '/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/ladybug/__init__.py'>
+
+    def test_admin_mock_uses_the_real_engine_and_current_limits(console, native_engine):
+        client, _, admin, _ = console
+        assert save(console, BATCH_SIZE=2, DEFAULT_CALL_LIMIT=2, MAX_CALLS=3, TIMEOUT_SECONDS=10).status_code == 200
+        response = client.post(ROOT + "/test-mock", headers=admin)
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"error":{"code":"semantic_worker_failed","message":"The semantic worker stopped without a complete result.","details":{"usage":{}}}}
+E       assert 502 == 200
+E        +  where 502 = <Response [502 Bad Gateway]>.status_code
+
+agent/tests/test_admin_semantic.py:254: AssertionError
+_________ test_queued_work_rechecks_access_and_run_uses_current_limits _________
+
+console = (<starlette.testclient.TestClient object at 0x736c8da96b10>, <graphmine_agent.accounts.Accounts object at 0x736c8c6d18...Ns9q3XGfZBV1_2eIjrm0pPpn_o'}, PosixPath('/tmp/pytest-of-wajid/pytest-533/test_queued_work_rechecks_acce0/studio/auth'))
+source = DatabaseSource(id='demo', name='Local accounts', users=['*'], revision=1, backend_id='local', sql_type='sqlite', sql_d...], target_columns=['receiver'], weight='amount', timestamp=None)], timeout_seconds=30, max_rows=100000, max_bytes=None)
+native_engine = <module 'ladybug' from '/home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/ladybug/__init__.py'>
+
+    def test_queued_work_rechecks_access_and_run_uses_current_limits(console, source, native_engine):
+        from graphmine_agent.query_previews import QueryPreviews
+        from test_database_jobs import wait_job
+        client, accounts, admin, _ = console
+        runtime = client.app.state.runtime
+        config = runtime.settings.data_root / "semantic-test-sources.json"
+        config.write_text(json.dumps([source.model_dump()])); config.chmod(0o600)
+        admin_settings.apply_live(runtime, replace(runtime.settings, database_sources_file=config))
+        member = login(client, "member")
+        principal = accounts.authenticate(member["Authorization"].removeprefix("Bearer "))
+        graph = {"graph": {"id": "owned-base", "directed": True, "allows_self_loops": False, "allows_parallel_edges": False}, "vertices": [{"id": 1, "attributes": {"text": "alpha"}}], "edges": []}
+        with identity_scope(principal):
+            base = QueryPreviews(runtime).store(graph, name="base", kind="graph",
+                source={"type": "database_query", "database_source": {"id": source.id}, "lineage": {}}, complete=True)
+            before = QueryPreviews(runtime).get(base["id"], content=True)
+        body = {"base_version_id": base["id"], "model": "mock", "call_limit": 99,
+                "statement": "MATCH(n) RETURN n,llm('mock','Echo {{n.text}} {answer STRING}') AS answer"}
+        assert client.post("/api/semantic-queries", headers=member, json=body).status_code == 403
+        assert save(console, ACCESS="selected", ACCOUNTS=[principal.user_id], BATCH_SIZE=2, DEFAULT_CALL_LIMIT=2, MAX_CALLS=3).status_code == 200
+        client.portal.call(runtime.database_jobs.stop)
+        queued = client.post("/api/semantic-queries", headers=member, json=body)
+        assert queued.status_code == 202, queued.text
+        assert save(console, ACCESS="admins").status_code == 200
+        client.portal.call(runtime.database_jobs.start)
+        client.headers.update(member)
+        failed = wait_job(client, queued.json()["job"]["id"], "failed")
+        assert failed["error"]["code"] == "semantic_access"
+        assert save(console, ACCESS="selected").status_code == 200
+        job = client.post("/api/semantic-queries", headers=member, json=body).json()["job"]
+>       wait_job(client, job["id"])
+
+agent/tests/test_admin_semantic.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x736c8da96b10>
+identifier = 'database_job_23a2301b40544b49b65bff979088d50c'
+expected = 'completed'
+
+    def wait_job(client, identifier, expected="completed"):
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            response = client.get(f"/api/database-jobs/{identifier}")
+            assert response.status_code == 200, response.text
+            value = response.json()
+            if value["status"] == expected:
+                return value
+            time.sleep(0.02)
+>       pytest.fail(f"Expected {expected}: {value}")
+E       Failed: Expected completed: {'id': 'database_job_23a2301b40544b49b65bff979088d50c', 'kind': 'semantic', 'source_id': 'demo', 'backend_id': 'local', 'source_name': 'Local accounts', 'query': {'base_version_id': 'dataset_version_e07e866608ff42919802cd0bb20201e0', 'statement': "MATCH(n) RETURN n,llm('mock','Echo {{n.text}} {answer STRING}') AS answer", 'parameters': {}, 'model': 'mock', 'call_limit': 99, 'reuse_answers': False, 'projection': 'elements', 'directed': None, 'weight_property': None, 'name': None}, 'status': 'failed', 'progress': {'stage': 'waiting_for_semantic_slot', 'completed': None, 'total': None}, 'cancellable': False, 'created_at': '2026-12-06T03:36:05.598216+00:00', 'updated_at': '2026-12-06T03:36:05.657560+00:00', 'error': {'code': 'semantic_worker_failed', 'message': 'The semantic worker stopped without a complete result.', 'status': 502, 'details': {'usage': {}}}, 'base_sha256': '4471137059616b29a476f9b8bc372c61eb5a26cb288cf5130107330794ca87e6', 'started_at': '2026-12-06T03:36:05.606164+00:00', 'finished_at': '2026-12-06T03:36:05.657553+00:00'}
+
+agent/tests/test_database_jobs.py:40: Failed
+=============================== warnings summary ===============================
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml -
+=========================== short test summary info ============================
+SKIPPED [1] agent/tests/test_admin_browser.py:76: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_browser.py:131: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_manage_browser.py:10: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_monitor_browser.py:6: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_neo4j_browser.py:8: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_semantic_browser.py:10: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_semantic_browser.py:94: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_work_browser.py:14: Install Playwright Chromium to run browser acceptance
+SKIPPED [6] agent/tests/test_analytics_hardware.py:67: Configure physical GPU UUIDs for the automatic execution test
+SKIPPED [1] agent/tests/test_analytics_hardware.py:144: Configure physical GPU 1 for the hardware admission test
+FAILED agent/tests/test_admin_semantic.py::test_admin_mock_uses_the_real_engine_and_current_limits
+FAILED agent/tests/test_admin_semantic.py::test_queued_work_rechecks_access_and_run_uses_current_limits
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/usr/lib/python3.12/selectors.py:468: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+2 failed, 321 passed, 15 skipped, 1 warning in 395.78s (0:06:35)

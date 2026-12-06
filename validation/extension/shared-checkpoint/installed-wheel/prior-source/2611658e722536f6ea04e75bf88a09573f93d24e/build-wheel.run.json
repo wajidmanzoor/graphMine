@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-m",
+    "pip",
+    "wheel",
+    "--no-deps",
+    "--no-build-isolation",
+    "--wheel-dir",
+    "/tmp/graphmine-extension-installed-final-2611658e/wheels",
+    "/tmp/graphmine-extension-installed-final-2611658e/source/python/graphmine"
+  ],
+  "seconds": 0.4337624760810286,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-extension-installed-final-2611658e/build-wheel.log"
+}

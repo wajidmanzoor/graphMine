@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_capture_review_browser.py::test_two_turn_review_copy_validation_corrections_and_keyboard",
+    "--junitxml=/tmp/graphmine-capture-review-diagnosis/focused.xml",
+    "--basetemp=/tmp/graphmine-capture-review-diagnosis/fixtures",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 1,
+  "seconds": 4.713783617946319,
+  "checkout_commit": "a88c2c5152e48d5504a23fa29a6b503b5f7354e8",
+  "registry_sha256": "9977444bdc961df3d36dc37ecf8af940044924687f0f05f226cd9fcb01d1e751",
+  "source_edits": false,
+  "dataset_studio_edits": false
+}

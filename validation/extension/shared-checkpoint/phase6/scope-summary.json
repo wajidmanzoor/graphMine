@@ -1,0 +1,34 @@
+{
+  "status": "passed_bounded_pilot",
+  "rows": 264,
+  "outcomes": {
+    "completed": 264
+  },
+  "problems": [
+    "balanced-partitioning",
+    "betweenness-centrality",
+    "breadth-first-search",
+    "connected-components",
+    "degree-centrality",
+    "k-core",
+    "link-prediction",
+    "local-clustering-coefficient",
+    "many-source-shortest-paths",
+    "max-flow-min-cut",
+    "pagerank",
+    "single-source-shortest-paths",
+    "spanning-tree-forest",
+    "triangle-counting"
+  ],
+  "python_twins": [
+    "connected-components",
+    "degree-centrality",
+    "triangle-counting"
+  ],
+  "model_version": "20261206t040746.912324z-dfdac4027190",
+  "production_backend_selection": "native",
+  "production_model_activated": false,
+  "full_requested_grid_complete": false,
+  "remaining_scope": "Additional problems, Python provider twins beyond the three explicit validated CPU profiles, broader input/parameter grids, repeated measurements, and paired real-traffic shadow evidence remain.",
+  "measurement_scope": "One repetition; generated graphs with32/128vertices and8-vertex partition graphs; measured concurrent validation host load, no idle-host claim."
+}

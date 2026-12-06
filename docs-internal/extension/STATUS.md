@@ -20,8 +20,9 @@ listed in a CSV cell. The [remaining-work ledger](remaining_work.csv) contains
 The [inventory audit](inventory_checkpoint.json) records every qualification,
 all 444 unique IDs, original/corrected tags and exact catalog mappings.
 
-Full Python, GPU, native and installed acceptance checks passed; the full agent
-suite and final-head CI remain pending. The plan retains 206
+Full Python, GPU, native and installed acceptance checks passed. Agent acceptance
+covers the exact full collection through retained unaffected cases, the remainder
+and focused repairs; final-head CI remains pending. The plan retains 206
 fixture-passed rows and 14 historical `done` rows; historical status does not
 certify this combined source. The `Final checkpoint` column records that
 outstanding gate separately. No row has been promoted on the strength of an
@@ -93,8 +94,8 @@ results, verified reuse, superseded attempts and still-running gates.
 | Broader GPU0 / GPU1 | 1,683 passed each, zero skips/errors/failures | 48.311 / 48.088 s |
 | Installed Python wheel | 365 fixtures plus 9 default-selection regressions passed; 118 package files byte-verified | 13.872 CPU / 6.891 GPU s; separate default regression timing in report |
 | Full Python suite | 30,209 passed; 98 GPU-only cases skipped and covered by separate GPU runs; source/contracts stable | 797.002 s |
-| Full agent suite | Running after child-import repair; 156 affected catalog/view checks passed separately, 6 explicit native-expansion skips | Pending; focused checks 8.05 s |
-| Phase 6 | Bounded paired grid running; full coverage remains open | Pending |
+| Full agent collection | Exact-node split acceptance: 2,619 passed, 62 explicit skips, no missing nodes; final application/upload source bindings stable | Remainder 649.55 s; final application 114.84 s; uploads 2.52 s |
+| Phase 6 | Bounded pilot: all 264 rows completed across 14 problems; three explicit Python twins; isolated model trained; full requested grid remains open | Grid 1,366.633 s; train 4.980 s; report 2.347 s |
 | Final-head CI | Required three-job checks pending | Pending |
 
 The first GPU run failed 168 forest cases per device because the temporary
@@ -121,8 +122,31 @@ Two generated legacy agent catalogs also lacked the new graph-reordering topic.
 Regeneration in `9966ceef` updates `graphmine_catalog.json` and
 `library/manifests/graphmine_catalog.json`; 156 focused tests across the four
 affected agent modules passed, with six explicit native-expansion skips. These
-checks complement the ongoing broad agent run; the package/native source and
+checks complement the exact-node agent acceptance; the package/native source and
 binaries remained unchanged.
+
+The agent run was split after mocked GPU scheduler tests acquired the real GPU1
+lease held by the benchmark. The test fixtures now isolate real file locks;
+483 completed unaffected outcomes were retained and 2,198 remaining nodes ran.
+The remainder exposed missing locked Node dependencies and a historical browser
+test selector/rerender race. Exact affected checks passed after environment or
+test-only repairs. Every collected node is accounted for: 2,619 passed and 62
+explicitly skipped. The raw interrupted and failed invocations are preserved;
+no single all-pass full invocation is claimed. Because the browser test changed
+during the remainder, its global session source proof was correctly rejected.
+Final stable application (34 passed, one configured-GPU skip), upload
+(12 passed), and a separate real GPU1 workflow (one passed in 14.90 s)
+restore the source bindings; the GPU pass replaces its earlier skip. The reconciliation and
+file hashes are in `validation/extension/shared-checkpoint/agent-complete-coverage.json`.
+
+The Phase 6 pilot measured 264 successful rows across 14 problems, including
+three independently checked exact CPU Python twins. It used one repetition on
+small generated graphs under measured concurrent validation load. Its isolated
+model was evaluated on 16 cases from two held-out whole graphs: mean normalized
+cost was 1.00496179 for `shared_nn`, 1.11133618 for native ordering and 1.0 for
+the observed oracle. The model is not live-ready; no production activation or
+paired real-traffic shadow claim is made. Broader eligible pairs, input grids
+and repeated measurements remain outstanding.
 
 ## Remaining high-priority work
 
@@ -162,8 +186,10 @@ and [NO_CODE.md](NO_CODE.md).
 Work targets `expandLib`, based on production baseline
 `bbe01c14b598450092441ab3b7ea35c04b27a002`. Library batches have separate branches
 and draft PRs; merges require the three CI checks at each exact final PR head.
-Production and `dataset-studio/` remain outside this change. A Studio failure
-in the broader agent suite must be reported rather than repaired in this task.
+Production and `dataset-studio/` remain outside this change. The historical
+capture-review failure was repaired only in the existing agent test selector
+and synchronization; the full behavior assertions passed without Studio or
+product changes.
 
 The user requested a four-hour completion target starting approximately
 00:19 UTC, ending **04:19 UTC on 2026-12-06**. Actual remaining work and failed

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-c",
+    "import graphmine,pathlib,json,sys; p=pathlib.Path(graphmine.__file__).resolve(); expected=pathlib.Path(sys.argv[1]).resolve(); assert p.is_relative_to(expected),str(p); print(json.dumps({'graphmine_file':str(p),'interpreter':sys.executable,'sys_path':sys.path}))",
+    "/tmp/graphmine-extension-installed-final-2611658e/installed"
+  ],
+  "seconds": 0.05126844090409577,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-extension-installed-final-2611658e/cpu-import-proof.log"
+}

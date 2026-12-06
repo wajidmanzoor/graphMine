@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-06T03:56:00.884335+00:00",
-  "status": "shared completion pending",
+  "generated_at_utc": "2026-12-06T04:29:01.565655+00:00",
+  "status": "shared correctness accepted; exact-head CI and complete Phase 6 grid pending",
   "full_extension_complete": false,
   "package_source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
   "native_evidence_commit": "9b07f2f8",
@@ -157,51 +157,121 @@
       "bound_files_unchanged": true
     },
     "agent_full": {
-      "path": "validation/extension/shared-checkpoint/agent-full-summary.json",
-      "sha256": "e2b7b310b934fa21d84763e7242fe410ba98b005b7e39e2c8fe822d1b079cafc",
-      "reported_commit": "c0e509e27b681f63301cc3357381865b3af13ae9",
-      "status": "pending; report is a superseded interrupted attempt",
-      "superseded_counts": {
-        "tests": 338,
-        "failures": 2,
-        "errors": 0,
-        "skipped": 15
+      "path": "validation/extension/shared-checkpoint/agent-complete-coverage.json",
+      "sha256": "ecff2c0809ed37c46431d99fb91dd544fb2a121075b05787fc96802c8d21135e",
+      "reported_commit": "3400bb1a317f4bdbd458e5adca84f69ddd8bb008",
+      "status": "passed",
+      "scope": "Split acceptance with exact collection union and focused repairs; no single all-pass full invocation is claimed.",
+      "counts": {
+        "passed": 2619,
+        "skipped": 62,
+        "failed": 0
       },
-      "superseded_wall_seconds": 397.306
+      "collected": 2681,
+      "reused_unaffected": 483,
+      "remainder_collected": 2198,
+      "missing_nodes": [],
+      "unexpected_nodes": [],
+      "final_application_source_bindings": {
+        "application": true,
+        "uploads": true,
+        "gpu-workflow": true
+      },
+      "superseded_raw_runs_retained": true,
+      "final_source_refresh": {
+        "application": {
+          "passed": 34,
+          "skipped": 1,
+          "wall_seconds": 114.84
+        },
+        "uploads": {
+          "passed": 12,
+          "skipped": 0,
+          "wall_seconds": 2.52
+        },
+        "gpu_workflow": {
+          "passed": 1,
+          "skipped": 0,
+          "wall_seconds": 14.9,
+          "device_uuid": "GPU-f9f2c156-0de4-a1f3-0c8a-a77ca24d10f7"
+        }
+      },
+      "remainder_wall_seconds": 649.55,
+      "single_all_pass_invocation": false
     },
     "phase6": {
-      "path": "validation/extension/shared-checkpoint/phase6/run.json",
-      "sha256": "29552249eb451a6835e78596e9834d3fe9351e586312ef3e3e236f1c221df6f1",
+      "path": "validation/extension/shared-checkpoint/phase6/scope-summary.json",
+      "sha256": "958f2992c4d12fa8912e10d67ae5759049a0177dcf78d23633910bc3fe9475aa",
       "reported_commit": "9b07f2f85d528a3ada2ad55253a6e85cccc51c3a",
-      "status": "running or incomplete",
+      "status": "passed_bounded_pilot",
       "steps": [
         {
           "name": "runtime-fixtures",
           "exit_code": 0,
-          "wall_seconds": 1.121,
-          "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/runtime-fixtures.log",
-          "command": [
-            "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
-            "tools/validate_offline_python_twins.py",
-            "--output",
-            "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
-          ]
+          "wall_seconds": 1.121
+        },
+        {
+          "name": "paired-grid",
+          "exit_code": 0,
+          "wall_seconds": 1366.633
+        },
+        {
+          "name": "train",
+          "exit_code": 0,
+          "wall_seconds": 4.98
+        },
+        {
+          "name": "report",
+          "exit_code": 0,
+          "wall_seconds": 2.347
         }
       ],
-      "eligible_problems": null,
-      "benchmark_summary": null,
-      "full_phase6_coverage_complete": false
+      "eligible_problems": 14,
+      "completed_rows": 264,
+      "python_twins": [
+        "connected-components",
+        "degree-centrality",
+        "triangle-counting"
+      ],
+      "model_version": "20261206t040746.912324z-dfdac4027190",
+      "holdout": {
+        "whole_graphs": 2,
+        "cases": 16,
+        "shared_nn_mean_normalized_cost": 1.00496179,
+        "native_mean_normalized_cost": 1.11133618,
+        "oracle_mean_normalized_cost": 1.0
+      },
+      "full_phase6_coverage_complete": false,
+      "production_model_activated": false,
+      "live_ready": false,
+      "measurement_scope": "One repetition; generated graphs with32/128vertices and8-vertex partition graphs; measured concurrent validation host load, no idle-host claim.",
+      "remaining_scope": "Additional problems, Python provider twins beyond the three explicit validated CPU profiles, broader input/parameter grids, repeated measurements, and paired real-traffic shadow evidence remain."
+    },
+    "python_admission": {
+      "cpu_observed_admitted_profiles": 200,
+      "gpu_observed_admitted_profiles_per_device": 21,
+      "scope": "Per-profile executed observations with matching source/contracts and relevant package dependency versions. Cross-interpreter optional dependency mismatches withhold only affected profiles; no inference from skips.",
+      "cpu_log": "validation/extension/shared-checkpoint/python-cpu-audit.log",
+      "gpu_log": "validation/extension/shared-checkpoint/python-gpu-audit.log"
+    },
+    "ci": {
+      "status": "pending exact final heads",
+      "path": "validation/extension/shared-checkpoint/ci-status.json",
+      "required_jobs": 3,
+      "merge_gate": "all three actual jobs successful for the exact final PR head"
     }
   },
   "environment_repairs": [
     "Temporary GPU environment now executes the unchanged installed CUDA-bindings and numba-cuda .pth hooks; initial missing numba.cuda.core caused168 failures on each GPU.",
-    "Temporary CPU/agent interpreter now has a local .pth for the tested agent/package source so child processes that clear PYTHONPATH can import the application; two semantic tests pass after repair."
+    "Temporary CPU/agent interpreter now has a local .pth for the tested agent/package source so child processes that clear PYTHONPATH can import the application; two semantic tests pass after repair.",
+    "The checkpoint frontend and visualization node_modules were populated offline from their exact existing lockfiles, providing openapi-typescript/TypeScript and Vega/Vega-Lite. Both previously failing checks then passed without generated or product source changes."
   ],
   "source_correction": "The registry now preserves all73 pre-extension reference defaults. Nine had drifted to newly added providers; explicit backend requests are unchanged.21 unified-catalog and2 existing exact-oracle checks passed before the shared rerun.",
   "reused_work": [
     "Nine pinned native dependency caches verified/reused.",
     "Native binaries,42 independent oracle suites per build,53/59 enabled CTest checks and100 installed C/C++ calls reused after the Python-only default-selection fix; package-bound native fixtures/audits refreshed.",
-    "Shared broad suites replace per-library repetition; repeat runs were required only by the confirmed default-selection regression and test environment failures."
+    "Shared broad suites replace per-library repetition; repeat runs were required only by the confirmed default-selection regression and test environment failures.",
+    "The full agent collection was reconciled by exact node IDs: 483 unaffected completed outcomes were reused; 2,198 remainder nodes plus focused repairs cover all 2,681 collected nodes. Interrupted/raw failed reports remain visible. Stable application and upload evidence was refreshed after the last test-only edits."
   ],
   "production_selection": "native ordering; review-only model output stays isolated",
   "dataset_studio_modified": false,
@@ -215,6 +285,12 @@
     "focused_passed": 156,
     "focused_skipped": 6,
     "seconds": 8.05,
-    "broad_run_relationship": "Focused affected-module checks complement the already-running full agent suite."
+    "broad_run_relationship": "156 affected-module passes complement the exact-node split acceptance. Final application/upload snapshots were rerun after test-only changes; legacy catalog files are outside frozen package/native evidence inventories."
+  },
+  "agent_test_corrections": {
+    "gpu_leases": "Mocked scheduler and benchmark fixtures now use per-test real-flock directories, avoiding collision with the concurrently running Phase 6 lease; 13 scheduler and two child-FD lifecycle cases passed.",
+    "neo4j_switch": "The existing test observes the draining event after admission is acquired rather than contending through shared-lock polling; product locking is unchanged.",
+    "capture_review": "Historical agent browser test now asserts the actual saved Rating 1/5 field and waits for DOM replacement after saves. The complete unchanged behavior assertions pass; dataset-studio product files were not edited.",
+    "evidence": "validation/extension/shared-checkpoint/test-fixture-diagnostics/"
   }
 }

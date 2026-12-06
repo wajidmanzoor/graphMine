@@ -1,0 +1,10 @@
+WARNING: The directory '/home/wajid/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./source/python/graphmine
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: graphmine
+  Building wheel for graphmine (pyproject.toml): started
+  Building wheel for graphmine (pyproject.toml): finished with status 'done'
+  Created wheel for graphmine: filename=graphmine-2.0.0.dev0-py3-none-any.whl size=562182 sha256=a9194b56ebe4faad4a0d9915dcc8e3b432d884ff11ea1403e4db33a7f778fbf5
+  Stored in directory: /tmp/pip-ephem-wheel-cache-bkeuxq1r/wheels/1a/18/20/5627a85a11a6c2e69efc945923798116eb013a985c423857af
+Successfully built graphmine

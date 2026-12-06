@@ -1,0 +1,606 @@
+{
+  "policies": {
+    "shared_nn": {
+      "metrics": {
+        "mean": 1.0049617911182804,
+        "median": 1.0,
+        "p90": 1.020993260614736,
+        "p99": 1.0223134690801652,
+        "tail_seconds_p90": 2.1429387009702623,
+        "tail_seconds_p99": 2.147194105084054,
+        "failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cases": 16,
+      "by_problem": {
+        "single-source-shortest-paths": {
+          "mean": 1.0179928716788598,
+          "median": 1.0179928716788598,
+          "p90": 1.0179928716788598,
+          "p99": 1.0179928716788598,
+          "tail_seconds_p90": 1.9815122729633003,
+          "tail_seconds_p99": 1.9815122729633003,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "betweenness-centrality": {
+          "mean": 1.020993260614736,
+          "median": 1.020993260614736,
+          "p90": 1.020993260614736,
+          "p99": 1.020993260614736,
+          "tail_seconds_p90": 2.147194105084054,
+          "tail_seconds_p99": 2.147194105084054,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "link-prediction": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.031475199968554,
+          "tail_seconds_p99": 2.031475199968554,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "connected-components": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.03629421396181,
+          "tail_seconds_p99": 2.03629421396181,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "balanced-partitioning": {
+          "mean": 1.0001778370211845,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0174217750774543,
+          "tail_seconds_p90": 2.0781734850024804,
+          "tail_seconds_p99": 2.114378956030123,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "local-clustering-coefficient": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.007098146015778,
+          "tail_seconds_p99": 2.007098146015778,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "triangle-counting": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9561282319482416,
+          "tail_seconds_p99": 1.9561282319482416,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "pagerank": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9181902329437435,
+          "tail_seconds_p99": 1.9181902329437435,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "many-source-shortest-paths": {
+          "mean": 1.0179112194975415,
+          "median": 1.0179112194975415,
+          "p90": 1.0179112194975415,
+          "p99": 1.0179112194975415,
+          "tail_seconds_p90": 1.9417563430033624,
+          "tail_seconds_p99": 1.9417563430033624,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "breadth-first-search": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.1429387009702623,
+          "tail_seconds_p99": 2.1429387009702623,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "spanning-tree-forest": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9277067119255662,
+          "tail_seconds_p99": 1.9277067119255662,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "max-flow-min-cut": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9206657559843734,
+          "tail_seconds_p99": 1.9206657559843734,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "k-core": {
+          "mean": 1.0223134690801652,
+          "median": 1.0223134690801652,
+          "p90": 1.0223134690801652,
+          "p99": 1.0223134690801652,
+          "tail_seconds_p90": 2.08925623097457,
+          "tail_seconds_p99": 2.08925623097457,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "degree-centrality": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.079488342977129,
+          "tail_seconds_p99": 2.079488342977129,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "by_k": {
+        "5": {
+          "mean": 1.0089964358394299,
+          "median": 1.0,
+          "p90": 1.0179928716788598,
+          "p99": 1.0179928716788598,
+          "tail_seconds_p90": 1.9815122729633003,
+          "tail_seconds_p99": 1.9815122729633003,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "3": {
+          "mean": 1.0086613459389802,
+          "median": 1.0,
+          "p90": 1.0223134690801652,
+          "p99": 1.0223134690801652,
+          "tail_seconds_p90": 2.147194105084054,
+          "tail_seconds_p99": 2.147194105084054,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "2": {
+          "mean": 1.000022229627648,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.1429387009702623,
+          "tail_seconds_p99": 2.1429387009702623,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "4": {
+          "mean": 1.0179112194975415,
+          "median": 1.0179112194975415,
+          "p90": 1.0179112194975415,
+          "p99": 1.0179112194975415,
+          "tail_seconds_p90": 1.9417563430033624,
+          "tail_seconds_p99": 1.9417563430033624,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "native_to_oracle_gap_closed": 0.9554341546719657
+    },
+    "native": {
+      "metrics": {
+        "mean": 1.1113361831635493,
+        "median": 1.10529084567777,
+        "p90": 1.2169504631638683,
+        "p99": 1.3027699870921112,
+        "tail_seconds_p90": 2.5238920310512185,
+        "tail_seconds_p99": 2.5312172339763492,
+        "failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cases": 16,
+      "by_problem": {
+        "single-source-shortest-paths": {
+          "mean": 1.1200545516393883,
+          "median": 1.1200545516393883,
+          "p90": 1.1200545516393883,
+          "p99": 1.1200545516393883,
+          "tail_seconds_p90": 2.180174245033413,
+          "tail_seconds_p99": 2.180174245033413,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "betweenness-centrality": {
+          "mean": 1.2035966990234257,
+          "median": 1.2035966990234257,
+          "p90": 1.2035966990234257,
+          "p99": 1.2035966990234257,
+          "tail_seconds_p90": 2.5312172339763492,
+          "tail_seconds_p99": 2.5312172339763492,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "link-prediction": {
+          "mean": 1.1094835926727742,
+          "median": 1.10529084567777,
+          "p90": 1.1340313542327667,
+          "p99": 1.1340313542327667,
+          "tail_seconds_p90": 2.278187413001433,
+          "tail_seconds_p99": 2.278187413001433,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "connected-components": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.03629421396181,
+          "tail_seconds_p99": 2.03629421396181,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "balanced-partitioning": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.0781734850024804,
+          "tail_seconds_p99": 2.0781734850024804,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "triangle-counting": {
+          "mean": 1.1400136931842075,
+          "median": 1.1400136931842075,
+          "p90": 1.1400136931842075,
+          "p99": 1.1400136931842075,
+          "tail_seconds_p90": 2.230012970045209,
+          "tail_seconds_p99": 2.230012970045209,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "pagerank": {
+          "mean": 1.0992119419659303,
+          "median": 1.0992119419659303,
+          "p90": 1.0992119419659303,
+          "p99": 1.0992119419659303,
+          "tail_seconds_p90": 2.1084976110141724,
+          "tail_seconds_p99": 2.1084976110141724,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "many-source-shortest-paths": {
+          "mean": 1.3027699870921112,
+          "median": 1.3027699870921112,
+          "p90": 1.3027699870921112,
+          "p99": 1.3027699870921112,
+          "tail_seconds_p90": 2.485149821965024,
+          "tail_seconds_p99": 2.485149821965024,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "breadth-first-search": {
+          "mean": 1.1777714546423896,
+          "median": 1.1777714546423896,
+          "p90": 1.1777714546423896,
+          "p99": 1.1777714546423896,
+          "tail_seconds_p90": 2.5238920310512185,
+          "tail_seconds_p99": 2.5238920310512185,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "spanning-tree-forest": {
+          "mean": 1.2169504631638683,
+          "median": 1.2169504631638683,
+          "p90": 1.2169504631638683,
+          "p99": 1.2169504631638683,
+          "tail_seconds_p90": 2.3459235759219155,
+          "tail_seconds_p99": 2.3459235759219155,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "max-flow-min-cut": {
+          "mean": 1.0072799174089415,
+          "median": 1.0072799174089415,
+          "p90": 1.0072799174089415,
+          "p99": 1.0072799174089415,
+          "tail_seconds_p90": 1.9346480440581217,
+          "tail_seconds_p99": 1.9346480440581217,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "k-core": {
+          "mean": 1.073943261314656,
+          "median": 1.073943261314656,
+          "p90": 1.073943261314656,
+          "p99": 1.073943261314656,
+          "tail_seconds_p90": 2.194769724039361,
+          "tail_seconds_p99": 2.194769724039361,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "degree-centrality": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.079488342977129,
+          "tail_seconds_p99": 2.079488342977129,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "by_k": {
+        "5": {
+          "mean": 1.063667234524165,
+          "median": 1.0072799174089415,
+          "p90": 1.1200545516393883,
+          "p99": 1.1200545516393883,
+          "tail_seconds_p90": 2.180174245033413,
+          "tail_seconds_p99": 2.180174245033413,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "3": {
+          "mean": 1.0835107307044578,
+          "median": 1.073943261314656,
+          "p90": 1.2035966990234257,
+          "p99": 1.2035966990234257,
+          "tail_seconds_p90": 2.5312172339763492,
+          "tail_seconds_p99": 2.5312172339763492,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "2": {
+          "mean": 1.1174835196843589,
+          "median": 1.10529084567777,
+          "p90": 1.2169504631638683,
+          "p99": 1.2169504631638683,
+          "tail_seconds_p90": 2.5238920310512185,
+          "tail_seconds_p99": 2.5238920310512185,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "4": {
+          "mean": 1.3027699870921112,
+          "median": 1.3027699870921112,
+          "p90": 1.3027699870921112,
+          "p99": 1.3027699870921112,
+          "tail_seconds_p90": 2.485149821965024,
+          "tail_seconds_p99": 2.485149821965024,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "native_to_oracle_gap_closed": 0.0
+    },
+    "oracle": {
+      "metrics": {
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "p99": 1.0,
+        "tail_seconds_p90": 2.10304434702266,
+        "tail_seconds_p99": 2.1429387009702623,
+        "failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cases": 16,
+      "by_problem": {
+        "single-source-shortest-paths": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9464893400436267,
+          "tail_seconds_p99": 1.9464893400436267,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "betweenness-centrality": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.10304434702266,
+          "tail_seconds_p99": 2.10304434702266,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "link-prediction": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.031475199968554,
+          "tail_seconds_p99": 2.031475199968554,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "connected-components": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.03629421396181,
+          "tail_seconds_p99": 2.03629421396181,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "balanced-partitioning": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.0781734850024804,
+          "tail_seconds_p99": 2.0781734850024804,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "local-clustering-coefficient": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.007098146015778,
+          "tail_seconds_p99": 2.007098146015778,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "triangle-counting": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9561282319482416,
+          "tail_seconds_p99": 1.9561282319482416,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "pagerank": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9181902329437435,
+          "tail_seconds_p99": 1.9181902329437435,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "many-source-shortest-paths": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9075890959938988,
+          "tail_seconds_p99": 1.9075890959938988,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "breadth-first-search": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.1429387009702623,
+          "tail_seconds_p99": 2.1429387009702623,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "spanning-tree-forest": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9277067119255662,
+          "tail_seconds_p99": 1.9277067119255662,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "max-flow-min-cut": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9206657559843734,
+          "tail_seconds_p99": 1.9206657559843734,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "k-core": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.0436551939928904,
+          "tail_seconds_p99": 2.0436551939928904,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "degree-centrality": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.079488342977129,
+          "tail_seconds_p99": 2.079488342977129,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "by_k": {
+        "5": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9464893400436267,
+          "tail_seconds_p99": 1.9464893400436267,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "3": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.10304434702266,
+          "tail_seconds_p99": 2.10304434702266,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "2": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 2.1429387009702623,
+          "tail_seconds_p99": 2.1429387009702623,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "4": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "p99": 1.0,
+          "tail_seconds_p90": 1.9075890959938988,
+          "tail_seconds_p99": 1.9075890959938988,
+          "failure_rate": 0.0,
+          "timeout_rate": 0.0
+        }
+      },
+      "native_to_oracle_gap_closed": 1.0
+    }
+  },
+  "whole_graph_holdout": true,
+  "graph_count": 2,
+  "probability_integration": "Exact masked distribution within measured sizes; deterministic greedy outside. Daily budget exhaustion can only remove exploration; no synthetic traffic ledger is assumed.",
+  "failure_cost": "Configured multiple of the slowest completed paired runtime; all measured timings retained.",
+  "removed_policy": "Per-problem regressions were removed at the user request; no current-policy comparison is fabricated.",
+  "live_ready": false,
+  "recommendation": "keep_native_until_paired_shadow_evidence",
+  "model_version": "20261206t040746.912324z-dfdac4027190",
+  "shadow": {
+    "rows": 0,
+    "agreement_count": 0,
+    "distinct_graphs": 0,
+    "metrics": null,
+    "live_ready": false,
+    "reason": "Paired real-traffic measurements are required to measure counterfactual runtime, failure and timeout rates."
+  },
+  "skipped_rows": 0,
+  "excluded_comparisons": {}
+}

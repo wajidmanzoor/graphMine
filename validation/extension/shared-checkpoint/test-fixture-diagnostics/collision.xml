@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.682" timestamp="2026-12-05T23:05:52.295518-05:00" hostname="guoglambda01"><testcase classname="" name="test_status_probe_can_reject_switch_exclusive_admission" time="0.000"><error message="failed on setup with &quot;file /tmp/graphmine-admin-switch-race/test_collision_diagnostic.py, line 11&#10;  def test_status_probe_can_reject_switch_exclusive_admission(control, monkeypatch):&#10;file /tmp/graphmine-admin-switch-race/test_admin_neo4j.py, line 23&#10;  @pytest.fixture&#10;  def control(console, monkeypatch):&#10;E       fixture 'console' not found&#10;&gt;       available fixtures: capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, catalog, control, database, doctest_namespace, fake_binary, graph_store, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, session, settings, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, triangle_graph&#10;&gt;       use 'pytest --fixtures [testpath]' for help on them.&#10;&#10;/tmp/graphmine-admin-switch-race/test_admin_neo4j.py:23&quot;">file /tmp/graphmine-admin-switch-race/test_collision_diagnostic.py, line 11
+  def test_status_probe_can_reject_switch_exclusive_admission(control, monkeypatch):
+file /tmp/graphmine-admin-switch-race/test_admin_neo4j.py, line 23
+  @pytest.fixture
+  def control(console, monkeypatch):
+E       fixture 'console' not found
+&gt;       available fixtures: capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, catalog, control, database, doctest_namespace, fake_binary, graph_store, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, session, settings, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, triangle_graph
+&gt;       use 'pytest --fixtures [testpath]' for help on them.
+
+/tmp/graphmine-admin-switch-race/test_admin_neo4j.py:23</error></testcase></testsuite></testsuites>

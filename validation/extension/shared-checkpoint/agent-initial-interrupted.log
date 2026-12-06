@@ -1,0 +1,256 @@
+........................................................................ [  2%]
+..............................................ss........................ [  5%]
+....s..................s...............s.....................ss........s [  8%]
+........................................................................ [ 10%]
+................................sssssss................................. [ 13%]
+.................................s...s.................................. [ 16%]
+.........................................s..........FF
+=================================== FAILURES ===================================
+____________ test_only_physical_gpu1_is_leased_and_runs_are_serial _____________
+
+settings = Settings(repository_root=PosixPath('/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint'), data_root=Pos...ure_penalty=10.0, backend_memory_reward_weight=0.1, backend_memory_safety=0.8, backend_default_timeout_seconds=21600.0)
+
+    @pytest.mark.asyncio
+    async def test_only_physical_gpu1_is_leased_and_runs_are_serial(settings):
+        service = scheduler(settings)
+>       async with service.reserve("gpu", 10 * 1024 * MIB, timeout=1) as first:  # noqa: SIM117 - exercise nested independent leases
+
+agent/tests/test_analytics_scheduler.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <graphmine_agent.analytics_scheduler.AnalyticsScheduler object at 0x74d00f7cc0b0>
+policy = 'gpu', requested = 10737418240
+
+    @asynccontextmanager
+    async def reserve(self, policy, requested, *, timeout, allowed_gpu_uuids=None):
+        if policy not in {"cpu", "gpu", "auto"} or requested <= 0:
+            raise AdmissionError("Invalid resource request", "invalid_input")
+        lease = None
+        deadline = asyncio.get_running_loop().time() + timeout if timeout is not None else None
+        try:
+            while lease is None:
+                devices = self.eligible(await self.probe()) if policy != "cpu" else []
+                if allowed_gpu_uuids is not None:
+                    devices = [
+                        device
+                        for device in devices
+                        if device["uuid"] in allowed_gpu_uuids
+                    ]
+                if policy == "gpu" and not devices:
+                    raise AdmissionError(
+                        "No permitted GPU with the required execution evidence is available outside the LLM reservation",
+                        "backend_unavailable",
+                    )
+                async with self.condition:
+                    ranked = []
+                    for device in devices:
+                        if any(item.gpu_uuid == device["uuid"] for item in self.leases.values()):
+                            continue  # One native workflow at a time on GPU 1.
+                        reserved = sum(
+                            item.reserved_bytes
+                            for item in self.leases.values()
+                            if item.gpu_uuid == device["uuid"]
+                        )
+                        capacity = min(
+                            device["free"],
+                            max(0, device["total"] - device["llm_reserve"]),
+                        )
+                        available = (
+                            capacity
+                            - reserved
+                            - self.settings.analytics_gpu_headroom_bytes
+                        )
+                        ranked.append((available, device))
+                    # Prefer the device with more admitted space; UUID breaks ties.
+                    ranked.sort(key=lambda item: (-item[0], item[1]["uuid"]))
+                    if ranked and ranked[0][0] >= requested:
+                        available, device = ranked[0]
+                        from .backend_learning.leases import GPULock
+    
+                        try:
+                            lock = GPULock.acquire(self.settings.backend_data_dir)
+                        except OSError as error:
+                            raise AdmissionError("The shared GPU 1 lease is unavailable") from error
+                        if lock:
+                            lease = Lease(str(uuid4()), "gpu", device["uuid"], requested,
+                                          available, device["llm_reserve"])
+                            self.gpu_locks[lease.id] = lock
+                    elif policy == "gpu" and requested > max(
+                        device["total"]
+                        - device["llm_reserve"]
+                        - self.settings.analytics_gpu_headroom_bytes
+                        for device in devices
+                    ):
+                        raise AdmissionError(
+                            "This workflow exceeds every permitted GPU's memory admission limit"
+                        )
+                    if lease is None and policy != "gpu":
+                        cpu = [
+                            item
+                            for item in self.leases.values()
+                            if item.device == "cpu"
+                        ]
+                        available = self.host_memory() - sum(
+                            item.reserved_bytes for item in cpu
+                        )
+                        if (
+                            len(cpu) < self.settings.analytics_cpu_workers
+                            and requested <= available
+                        ):
+                            lease = Lease(
+                                str(uuid4()), "cpu", None, requested, available
+                            )
+                    if lease is not None:
+                        self.leases[lease.id] = lease
+                        break
+                    remaining = deadline - asyncio.get_running_loop().time() if deadline is not None else None
+                    if remaining is not None and remaining <= 0:
+>                       raise AdmissionError(
+                            "Timed out waiting for an admitted execution slot"
+                        )
+E                       graphmine_agent.analytics_scheduler.AdmissionError: Timed out waiting for an admitted execution slot
+
+agent/graphmine_agent/analytics_scheduler.py:253: AdmissionError
+__________________ test_llm_exclusion_and_memory_reservation ___________________
+
+settings = Settings(repository_root=PosixPath('/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint'), data_root=Pos...ure_penalty=10.0, backend_memory_reward_weight=0.1, backend_memory_safety=0.8, backend_default_timeout_seconds=21600.0)
+
+    @pytest.mark.asyncio
+    async def test_llm_exclusion_and_memory_reservation(settings):
+        service = scheduler(settings)
+        service.settings = replace(
+            service.settings, llm_enabled=True, allow_shared_gpu=False
+        )
+>       async with service.reserve("gpu", 10 * 1024 * MIB, timeout=1) as lease:
+
+agent/tests/test_analytics_scheduler.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:210: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <graphmine_agent.analytics_scheduler.AnalyticsScheduler object at 0x74d00f7cdeb0>
+policy = 'gpu', requested = 10737418240
+
+    @asynccontextmanager
+    async def reserve(self, policy, requested, *, timeout, allowed_gpu_uuids=None):
+        if policy not in {"cpu", "gpu", "auto"} or requested <= 0:
+            raise AdmissionError("Invalid resource request", "invalid_input")
+        lease = None
+        deadline = asyncio.get_running_loop().time() + timeout if timeout is not None else None
+        try:
+            while lease is None:
+                devices = self.eligible(await self.probe()) if policy != "cpu" else []
+                if allowed_gpu_uuids is not None:
+                    devices = [
+                        device
+                        for device in devices
+                        if device["uuid"] in allowed_gpu_uuids
+                    ]
+                if policy == "gpu" and not devices:
+                    raise AdmissionError(
+                        "No permitted GPU with the required execution evidence is available outside the LLM reservation",
+                        "backend_unavailable",
+                    )
+                async with self.condition:
+                    ranked = []
+                    for device in devices:
+                        if any(item.gpu_uuid == device["uuid"] for item in self.leases.values()):
+                            continue  # One native workflow at a time on GPU 1.
+                        reserved = sum(
+                            item.reserved_bytes
+                            for item in self.leases.values()
+                            if item.gpu_uuid == device["uuid"]
+                        )
+                        capacity = min(
+                            device["free"],
+                            max(0, device["total"] - device["llm_reserve"]),
+                        )
+                        available = (
+                            capacity
+                            - reserved
+                            - self.settings.analytics_gpu_headroom_bytes
+                        )
+                        ranked.append((available, device))
+                    # Prefer the device with more admitted space; UUID breaks ties.
+                    ranked.sort(key=lambda item: (-item[0], item[1]["uuid"]))
+                    if ranked and ranked[0][0] >= requested:
+                        available, device = ranked[0]
+                        from .backend_learning.leases import GPULock
+    
+                        try:
+                            lock = GPULock.acquire(self.settings.backend_data_dir)
+                        except OSError as error:
+                            raise AdmissionError("The shared GPU 1 lease is unavailable") from error
+                        if lock:
+                            lease = Lease(str(uuid4()), "gpu", device["uuid"], requested,
+                                          available, device["llm_reserve"])
+                            self.gpu_locks[lease.id] = lock
+                    elif policy == "gpu" and requested > max(
+                        device["total"]
+                        - device["llm_reserve"]
+                        - self.settings.analytics_gpu_headroom_bytes
+                        for device in devices
+                    ):
+                        raise AdmissionError(
+                            "This workflow exceeds every permitted GPU's memory admission limit"
+                        )
+                    if lease is None and policy != "gpu":
+                        cpu = [
+                            item
+                            for item in self.leases.values()
+                            if item.device == "cpu"
+                        ]
+                        available = self.host_memory() - sum(
+                            item.reserved_bytes for item in cpu
+                        )
+                        if (
+                            len(cpu) < self.settings.analytics_cpu_workers
+                            and requested <= available
+                        ):
+                            lease = Lease(
+                                str(uuid4()), "cpu", None, requested, available
+                            )
+                    if lease is not None:
+                        self.leases[lease.id] = lease
+                        break
+                    remaining = deadline - asyncio.get_running_loop().time() if deadline is not None else None
+                    if remaining is not None and remaining <= 0:
+>                       raise AdmissionError(
+                            "Timed out waiting for an admitted execution slot"
+                        )
+E                       graphmine_agent.analytics_scheduler.AdmissionError: Timed out waiting for an admitted execution slot
+
+agent/graphmine_agent/analytics_scheduler.py:253: AdmissionError
+=============================== warnings summary ===============================
+../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/wajid/projects/graphDatabaseAgent/graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml -
+=========================== short test summary info ============================
+SKIPPED [1] agent/tests/test_admin_browser.py:76: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_browser.py:131: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_manage_browser.py:10: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_monitor_browser.py:6: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_neo4j_browser.py:8: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_semantic_browser.py:10: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_semantic_browser.py:94: Install Playwright Chromium to run browser acceptance
+SKIPPED [1] agent/tests/test_admin_work_browser.py:14: Install Playwright Chromium to run browser acceptance
+SKIPPED [6] agent/tests/test_analytics_hardware.py:67: Configure physical GPU UUIDs for the automatic execution test
+SKIPPED [1] agent/tests/test_analytics_hardware.py:144: Configure physical GPU 1 for the hardware admission test
+SKIPPED [1] agent/tests/test_analytics_planning.py:541: No verified GPU triangle-counting runtime in this test build
+SKIPPED [1] agent/tests/test_analytics_planning.py:608: No verified GPU community runtime in this test build
+SKIPPED [1] agent/tests/test_analytics_projection.py:24: Configure physical GPU 1 in GRAPHMINE_ANALYTICS_TEST_GPUS
+FAILED agent/tests/test_analytics_scheduler.py::test_only_physical_gpu1_is_leased_and_runs_are_serial
+FAILED agent/tests/test_analytics_scheduler.py::test_llm_exclusion_and_memory_reservation
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/usr/lib/python3.12/selectors.py:468: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+2 failed, 466 passed, 18 skipped, 1 warning in 1226.66s (0:20:26)
