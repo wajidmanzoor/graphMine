@@ -202,3 +202,94 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 `GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
+
+### gBolt (CSV 283)
+
+Optional native CPU backend uses unchanged gSpan executable at
+`83774d171c99fc22756d790c39d0158ec613e786` from https://github.com/Jokeren/gBolt,
+under BSD-2-Clause. Its cxxopts submodule is pinned at
+`a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5`, MIT. Both notices are installed.
+Enable `GRAPHMINE_WITH_GBOLT`; initialize the gBolt and nested cxxopts submodules.
+The serial upstream CLI runs in an isolated worker; `connected_only=true` and
+`induced=false` are required. Typed labels and transaction IDs are restored;
+existing native canonicalization and exact support filtering preserve output semantics.
+The build supplies the omitted `<limits>` include through compiler configuration,
+with no source modifications; provenance/cache checks cover both upstream pins.
+## cuVS IVF-Flat (optional native GPU worker)
+
+CSV 357 uses unchanged cuVS at `24ee1bf1cb17cad0ac611e39643af39ee1870124`
+(26.10.0), matching the installed official `libcuvs-cu12` distribution. This
+replaces the provisional research-source pin for this API integration. The
+original NN-Descent research record retains its own pin. `GRAPHMINE_WITH_CUVS`
+defaults OFF. The build verifies the source gitlink, pristine checkout, package
+GIT_COMMIT and public C headers. cuVS itself is reused, not rebuilt locally.
+
+The isolated native worker calls `cuvsIvfFlatBuild` and `cuvsIvfFlatSearch`.
+DLPack 0.8 header/LICENSE are unchanged at `365b823cedb281cd0240ca601aba9b78771f91a3`.
+Both licenses are Apache-2.0 and installed with the consumer. Runtime evidence
+records the actual worker and linked native dependency hashes. No Python runtime
+or Python cuVS call is used.
+## KaMIS ReduMIS (optional native CPU worker)
+
+CSV 309 pins the unchanged public KaMIS submodule at
+`2e4b3861b8063f05e8520434b97ce59e21ca49e7`. `GRAPHMINE_WITH_KAMIS` defaults
+OFF. The upstream `redumis` executable is installed as `graphmine-worker-kamis`;
+GraphMine converts the normalized graph to METIS text and checks its membership
+mask. No upstream source is patched. The build disables host-specific `-march=native`.
+
+The root license is MIT. Argtable uses BSD-3-Clause, and the bundled matching
+source carries BSD-3-Clause-LBNL including its additional enhancements paragraph.
+The root/Argtable licenses and embedded matching/LinearTime notice-bearing sources
+are installed verbatim. See `library/third_party/kamis/PROVENANCE.json`.
+## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
+
+`GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
+native worker. It defaults OFF. Source and dependency pins/notices are in
+`library/third_party/mt-kahypar/PROVENANCE.json`. The source includes MIT
+Mt-KaHyPar/shared-resources/WHFC, BSD-3-Clause CLI11 and Apache-2.0 oneTBB.
+Initialize all five submodules before enabling the option. Verified packages
+are reused through `GRAPHMINE_NATIVE_DEPENDENCY_CACHE`; dependency fetches in
+the upstream recipe are redirected to the pinned local repositories.
+
+The `mt-kahypar` backend requires `solution_quality=approximate`, supports
+cut-net and connectivity-minus-one without graph projection, and restores typed
+IDs. Positive integral weights and conservative signed-32-bit arithmetic
+bounds are required. Output coverage, nonempty parts, exact upper balance and
+the incidence objective are independently checked. Failures never certify
+infeasibility or optimality. Existing exact default behavior remains intact.
+Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
+
+## Optional KaHyPar hypergraph partitioning (CSV 167)
+
+The user approved S3 inclusion. `GRAPHMINE_WITH_KAHYPAR=ON` builds unchanged
+GPL-3.0-or-later KaHyPar in an isolated native worker; it defaults OFF. Source,
+nested dependency pins and license hashes are recorded in
+`library/third_party/kahypar/PROVENANCE.json`. Initialize the KaHyPar, WHFC,
+shared-resources, googletest and Boost.ProgramOptions submodules. The pinned
+Boost 1.83 ProgramOptions source uses system Boost 1.83 foundation headers;
+their actual compiled hashes are retained and verified before cache reuse.
+`GRAPHMINE_NATIVE_DEPENDENCY_CACHE` reuses the verified native package.
+
+The backend requires `solution_quality=approximate`, uses the original cut/km1
+kKaHyPar_sea20 presets and seed zero, and preserves original incidence and IDs.
+Positive integer weights and conservative signed integer bounds apply. Coverage,
+nonempty parts, exact balance and objective are independently verified. Failures
+do not certify infeasibility. Installed packages retain upstream and dependency
+notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.
+
+## Optional Infomap community detection (CSV 141)
+
+S3-approved `GRAPHMINE_WITH_INFOMAP=ON` builds unchanged pinned GPL-3.0-or-later
+Infomap in a native worker; default OFF. Its source pin and bundled MIT notices
+are in `library/third_party/infomap/PROVENANCE.json`. The verified static package
+cache avoids recompiling unchanged source. Build-time Python is not used during
+execution; installed C/C++17 consumers call the same native worker.
+
+Select `method=infomap`, `solution_quality=heuristic`, `quality_function=modularity`,
+`resolution=1` and an explicit positive uint32 `seed`. Upstream two-level
+undirected flow and one trial minimize map-equation codelength. The existing
+quality score remains diagnostic modularity; `codelength_bits` reports the actual
+Infomap objective. Both values are independently checked on the normalized
+original graph. Positive normalized weights, at least one vertex and finite
+float64 degree totals are required. Isolates retain typed IDs. No global optimum
+is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.

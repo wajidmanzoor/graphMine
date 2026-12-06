@@ -1,13 +1,13 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+  "native_implementation_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
   "source_sha256": {
-    "catalog/algo.json": "b4ee12e721619839062bf1144abb7db86d39b9714796ccf6bea590571e4a7250",
-    "catalog/artifact_sources.json": "ddd4ac33ccaf99681c1254a0376729c3a0522c2ae06618c21d841b4db635c52a",
+    "catalog/algo.json": "0bf494f2f081c21e542385c0ba1be6e6d01a7066d1a48b8fc18b318eb828e70b",
+    "catalog/artifact_sources.json": "fc1d397af0e8bd4846c1b1250c6c903648d12a9ae8418d3521f4822244ff4e9d",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
-    "catalog/problems.json": "0d189d3debb7f90ec1b112fbb8efd437172bca3ee104733558ef5b378af942a4",
+    "catalog/problems.json": "679c47f5c5b0dc9ff49225179783308598d03ba8e68625f3cc5657f320e08e2a",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
     "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
@@ -23,9 +23,9 @@
     "problems/11_graph_motif_counting/problem.json": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
-    "problems/14_frequent_subgraph_mining/problem.json": "ef66f668789b2e3d3a8a7298c0fa5028418b0117d98d8c84d52c8920d9c2b7b2",
+    "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "7fc0bcb96073a194cd6ccfaca6b984b4c997baf042d127c190724b5c490b1866",
+    "problems/16_community_detection/problem.json": "ab0712c163bfb44051ca90a4179affb68252e23de256b760d02d66ffdf575a30",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
     "problems/19_link_prediction/problem.json": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
@@ -63,7 +63,7 @@
     "problems/51_knowledge_graph_embedding/problem.json": "a1ae9084252a22d88ff810a6430e91787c03b7a8235ad1999cb5219871b50825",
     "problems/52_node_classification_regression/problem.json": "24cca68d063f9f91fc0ae9a427a8eff68f557561dece9245c571982a17d79795",
     "problems/53_graph_classification_regression/problem.json": "798204b807ab6cbf358b15b4ca0a1d1bd9aa8af67f3ec494a3972591e7578642",
-    "problems/54_hypergraph_partitioning/problem.json": "e72833fff5924e4eff85ebb328fb65a45e0b2746ade898b51cd56124b9315e39",
+    "problems/54_hypergraph_partitioning/problem.json": "6b52b9b609cab59d19b42df73ad684d8c73e3314cb9dc6fe33238a1687d950a7",
     "problems/55_spectral_graph_sparsification/problem.json": "b17f66799153c24e6d862d51f4cfc02c51ab0b3f6b34dc1e328e23639f999f1f",
     "problems/56_biconnected_components/problem.json": "77c6934bc41b6bba18314de22d1ee2c2fba436d311093db29f1de4a5921793a9",
     "problems/57_temporal_fastest_paths/problem.json": "1a17251cea7896fd375b9ca9d3101071cfb1330f4e13e099c9cd8edbd16e0382",
@@ -75,7 +75,7 @@
     "problems/63_graph_laplacian_eigenpairs/problem.json": "a7b699dc2dc65010054eb48b3ce2af2fd679415155c461bf4955590a58d646e7",
     "problems/64_knn_graph_construction/problem.json": "b8cc8ffd050fd811872eb0be6569c30a45bda03a5b15584a3c673e7ab7417c05",
     "problems/65_hypergraph_node_learning/problem.json": "993628e16571b076cae5b50f3690b026ed41ce0a7221e81fd6ebff577698b425",
-    "problems/66_maximum_independent_set/problem.json": "3121532e4a883d6c5a2085c86b54acd62f4923797f197b77b269b2b7579dc7ac",
+    "problems/66_maximum_independent_set/problem.json": "ab7c9020ed22de3bb824cd8aef7347b133c90075b0123d010513692bbffc27b1",
     "problems/67_persistent_homology/problem.json": "50e2ad823e15eadf042cba33d7ab7f2d725407bb05ff4349032338abe8e6e2b3",
     "problems/68_single_graph_frequent_subgraph_mining/problem.json": "7d25a947d219adda1bef7b63b94031266819082fc7b36b0f24b6f6f9ef9ad307",
     "problems/69_minimum_vertex_cover/problem.json": "f3ed423c1f0432978b725781405b613aec220e28770c14bc0a12618b34aee7f9",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 242
+    "research_algorithms": 246
   },
   "families": [
     {
@@ -2877,16 +2877,6 @@
       ],
       "research_algorithms": [
         {
-          "paper_id": "2022_parallel_k_clique_counting",
-          "title": "Parallel K-Clique Counting on GPUs",
-          "year": 2022,
-          "venue": "ACM ICS 2022",
-          "publication_url": "https://arxiv.org/abs/2104.13209",
-          "code_url": "https://github.com/ssmoha7/KCGPU",
-          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2023_graphset",
           "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
           "year": 2023,
@@ -2894,6 +2884,16 @@
           "publication_url": "https://doi.org/10.1145/3581784.3613213",
           "code_url": "https://github.com/sth1997/GraphSet",
           "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2023_graphset/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2022_parallel_k_clique_counting",
+          "title": "Parallel K-Clique Counting on GPUs",
+          "year": 2022,
+          "venue": "ACM ICS 2022",
+          "publication_url": "https://arxiv.org/abs/2104.13209",
+          "code_url": "https://github.com/ssmoha7/KCGPU",
+          "collection_metadata": "problems/03_k_clique_counting_enumeration/papers/2022_parallel_k_clique_counting/metadata.json",
           "note": null
         },
         {
@@ -3854,9 +3854,10 @@
               "label_propagation",
               "louvain",
               "leiden",
-              "ecg"
+              "ecg",
+              "infomap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -3865,6 +3866,14 @@
             "default": 1000,
             "constraints": ">=1",
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
           }
         ],
         "required_outputs": [
@@ -3899,6 +3908,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -3907,12 +3921,14 @@
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
           "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",
@@ -4035,6 +4051,16 @@
           "venue": null,
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2008_infomap",
+          "title": "Infomap map equation community detection",
+          "year": 2008,
+          "venue": "PNAS",
+          "publication_url": "https://doi.org/10.1073/pnas.0706851105",
+          "code_url": "https://github.com/mapequation/infomap",
           "collection_metadata": null,
           "note": null
         }
@@ -4571,6 +4597,17 @@
               "cut_net",
               "connectivity_minus_one"
             ]
+          },
+          {
+            "name": "solution_quality",
+            "type": "enum",
+            "required": false,
+            "default": "exact",
+            "allowed_values": [
+              "exact",
+              "approximate"
+            ],
+            "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
           }
         ],
         "required_outputs": [
@@ -4677,6 +4714,26 @@
           "publication_url": "https://arxiv.org/abs/2607.00055",
           "code_url": "https://github.com/NVlabs/HySpecPro",
           "collection_metadata": "problems/54_hypergraph_partitioning/papers/2026_hyspecpro/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_mt_kahypar_partition",
+          "title": "Mt-KaHyPar deterministic multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned Mt-KaHyPar 1.7.1 source",
+          "publication_url": "https://arxiv.org/abs/2106.08696",
+          "code_url": "https://github.com/kahypar/mt-kahypar",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_kahypar_partition",
+          "title": "KaHyPar multilevel hypergraph partitioning",
+          "year": 2026,
+          "venue": "Pinned KaHyPar source",
+          "publication_url": "https://doi.org/10.1145/3529090",
+          "code_url": "https://github.com/kahypar/kahypar",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -5351,16 +5408,6 @@
         "personalized-pagerank"
       ],
       "research_algorithms": [
-        {
-          "paper_id": "2017_gunrock_ppr",
-          "title": "Gunrock: GPU Graph Analytics",
-          "year": 2017,
-          "venue": "ACM Transactions on Parallel Computing",
-          "publication_url": "https://arxiv.org/abs/1701.01170",
-          "code_url": "https://github.com/gunrock/gunrock",
-          "collection_metadata": "problems/21_personalized_pagerank_rwr/papers/2017_gunrock_ppr/metadata.json",
-          "note": null
-        },
         {
           "paper_id": "2019_graphblast_seeded_diffusion",
           "title": "GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU",
@@ -7083,16 +7130,6 @@
           "note": null
         },
         {
-          "paper_id": "2023_graphset",
-          "title": "GraphSet: High Performance Graph Mining through Equivalent Set Transformations",
-          "year": 2023,
-          "venue": "SC 2023",
-          "publication_url": "https://doi.org/10.1145/3581784.3613213",
-          "code_url": "https://github.com/sth1997/GraphSet",
-          "collection_metadata": "problems/11_graph_motif_counting/papers/2023_graphset/metadata.json",
-          "note": null
-        },
-        {
           "paper_id": "2024_dumato",
           "title": "DuMato: A Dynamic GPU System for Graph Pattern Mining",
           "year": 2024,
@@ -7431,6 +7468,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
@@ -7531,7 +7575,18 @@
       "operation_ids": [
         "frequent-subgraphs"
       ],
-      "research_algorithms": []
+      "research_algorithms": [
+        {
+          "paper_id": "gbolt_gspan",
+          "title": "gBolt gSpan native CPU integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/Jokeren/gBolt",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     },
     {
       "id": "single_graph_frequent_subgraph_mining",
@@ -8189,7 +8244,7 @@
           },
           "normalization": [
             "Preserve external vertex identities and isolated vertices.",
-            "Reject self-loops and collapse parallel edges only under the declared aggregation rule."
+            "Drop self-loops, collapse parallel edges and ignore edge weights."
           ]
         },
         "problem_inputs": [
@@ -8198,7 +8253,7 @@
             "type": "enum",
             "required": false,
             "description": "Exact optimization or an explicitly heuristic feasible solution.",
-            "default": "heuristic",
+            "default": "exact",
             "allowed_values": [
               "exact",
               "heuristic"
@@ -8208,37 +8263,32 @@
             "name": "time_limit_seconds",
             "type": "number",
             "required": false,
-            "description": "Positive runtime budget; expiry must report incomplete optimization.",
+            "description": "Positive KaMIS search budget; the outer job deadline separately cancels the complete worker. Available only in heuristic mode.",
             "default": 60
           },
           {
             "name": "seed",
             "type": "integer",
             "required": false,
-            "description": "Random seed for heuristic methods.",
+            "description": "Nonnegative seed up to INT32_MAX for KaMIS heuristic mode.",
             "default": 0
           }
         ],
         "required_outputs": [
           {
-            "name": "independent_set",
+            "name": "vertices",
             "type": "array<vertex_id>",
-            "description": "Distinct pairwise nonadjacent vertices."
+            "description": "Distinct pairwise nonadjacent vertices, also returned in the vertex_set port."
           },
           {
-            "name": "cardinality",
+            "name": "size",
             "type": "integer",
-            "description": "Size of the returned set."
+            "description": "Size of the returned independent set."
           },
           {
-            "name": "optimality_proven",
+            "name": "maximum_certified",
             "type": "boolean",
-            "description": "True only if a valid exact proof or exhausted search establishes optimality."
-          },
-          {
-            "name": "termination_reason",
-            "type": "string",
-            "description": "Convergence, exhausted search, timeout, or other explicit reason."
+            "description": "True only for the exact backend; KaMIS heuristic output always returns false."
           }
         ],
         "optional_outputs": [],
@@ -8252,7 +8302,7 @@
           "Check every returned ID and every edge for independent-set feasibility.",
           "On small graphs compare cardinality with exhaustive search.",
           "A maximal independent set is not necessarily maximum; local maximality does not prove optimality.",
-          "Heuristic and learned methods must set optimality_proven=false absent a separate proof."
+          "Heuristic and learned methods must set maximum_certified=false absent a separate proof."
         ],
         "edge_cases": [
           "The empty graph has the empty optimum.",
@@ -8278,7 +8328,7 @@
           "largest independent set",
           "optimize independent set"
         ],
-        "research_only": true
+        "research_only": false
       },
       "operation_ids": [
         "maximum-independent-set"
@@ -8312,6 +8362,16 @@
           "publication_url": "https://proceedings.mlr.press/v267/alkhouri25a.html",
           "code_url": "https://github.com/ledenmat/pCQO-mis-benchmark",
           "collection_metadata": "problems/66_maximum_independent_set/papers/2025_pcqo_reference/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "kamis_redumis",
+          "title": "KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/KarlsruheMIS/KaMIS",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -9279,6 +9339,16 @@
           "publication_url": "https://doi.org/10.1145/3459637.3482344",
           "code_url": "https://github.com/rapidsai/cuvs",
           "collection_metadata": "problems/64_knn_graph_construction/papers/2021_cuvs_nn_descent/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "cuvs_ivf_flat",
+          "title": "cuVS native IVF-Flat approximate neighbor search",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cuvs",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -13424,7 +13494,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -13480,7 +13550,8 @@
             "label_propagation",
             "louvain",
             "leiden",
-            "ecg"
+            "ecg",
+            "infomap"
           ]
         },
         "label_propagation_iterations": {
@@ -13564,6 +13635,28 @@
             "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
             "quality_score": "diagnostic modularity at resolution 1; not an optimization claim",
             "license_file": "library/third_party/lagraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "infomap",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Infomap",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim",
+            "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt"
           }
         },
         {
@@ -14904,7 +14997,7 @@
       "problem_id": "frequent_subgraph_mining",
       "family": "patterns",
       "title": "Mine patterns shared across graph transactions",
-      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
+      "description": "Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.",
       "input_kind": "graph_collection",
       "parameters": {
         "minimum_support_fraction": {
@@ -14978,6 +15071,12 @@
           "required": false,
           "nullable": false,
           "default": false
+        },
+        "connected_only": {
+          "kind": "boolean",
+          "required": false,
+          "nullable": false,
+          "default": false
         }
       },
       "output_ports": {
@@ -15005,6 +15104,35 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "gbolt",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "gBolt",
+          "quality": "exact",
+          "license": "BSD-2-Clause AND MIT",
+          "source": "https://github.com/Jokeren/gBolt",
+          "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "connected_only": "true required",
+            "induced": "false required",
+            "direction": "undirected only",
+            "support": "exact decimal rational post-filter over upstream transaction-presence counts",
+            "labels": "typed JSON vertex types and edge types encoded bijectively",
+            "canonicalization": "existing native-lexicographic-v1",
+            "upstream_enumeration": "upstream enumerates every connected size; bounds are output filters; deadline and 64 MiB output bound apply",
+            "numeric": "INT32_MAX transactions/vertices/edges",
+            "license_files": [
+              "library/third_party/gbolt/upstream/LICENSE",
+              "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
+            ],
+            "license_file": "library/third_party/gbolt/upstream/LICENSE"
           }
         },
         {
@@ -16748,6 +16876,16 @@
             "cut_net",
             "connectivity_minus_one"
           ]
+        },
+        "solution_quality": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "exact",
+          "choices": [
+            "exact",
+            "approximate"
+          ]
         }
       },
       "output_ports": {
@@ -16771,6 +16909,52 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "mt-kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Mt-KaHyPar",
+          "quality": "approximate",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/mt-kahypar/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "kahypar",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaHyPar",
+          "quality": "approximate",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate",
+            "license_file": "library/third_party/kahypar/upstream/LICENSE.txt"
           }
         },
         {
@@ -17638,7 +17822,7 @@
       "problem_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Connect nearby feature vectors",
-      "description": "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with self-exclusion and input-order tie breaking. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical distances even when approximate is requested; preserves typed vector IDs.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "input_kind": "feature_vectors",
       "parameters": {
         "k": {
@@ -17704,6 +17888,31 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "cuvs",
+          "device": "gpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuVS",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cuvs",
+          "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "approximate explicitly required; exact default is not substituted",
+            "arithmetic": "float32 search; float64 original-feature distances with extended accumulation",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "normalization": "cosine search normalizes a copy; returned distances use original features",
+            "self_neighbors": "retrieve k+1 and remove own index; equal feature values with distinct IDs remain valid",
+            "ties": "input order among retrieved candidates",
+            "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
+            "precision": "approximate membership; no nearest-neighbor certificate",
+            "license_file": "library/third_party/cuvs/upstream/LICENSE"
           }
         },
         {
@@ -19156,7 +19365,7 @@
       "problem_id": "maximum_independent_set",
       "family": "selection",
       "title": "Find the largest non-conflicting group",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -19165,8 +19374,22 @@
           "nullable": false,
           "default": "exact",
           "choices": [
-            "exact"
+            "exact",
+            "heuristic"
           ]
+        },
+        "time_limit_seconds": {
+          "kind": "number",
+          "required": false,
+          "nullable": false,
+          "default": 60.0,
+          "minimum": 1e-06
+        },
+        "seed": {
+          "kind": "integer",
+          "required": false,
+          "nullable": false,
+          "default": 0
         }
       },
       "output_ports": {
@@ -19183,12 +19406,12 @@
           "runtime": "native",
           "language": "C++",
           "library": "graphmine-native",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "GraphMine",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -19200,12 +19423,12 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuda-ms",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "cuda-ms",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -19217,12 +19440,12 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "gpu-maximum-clique",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "gpu-maximum-clique",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
           }
         },
@@ -19234,13 +19457,37 @@
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "maximum-clique-on-gpu",
-          "quality": "exact",
+          "quality": "approximate",
           "license": "NOASSERTION",
           "source": "maximum-clique-on-gpu",
           "source_commit": null,
           "limits": {
-            "profile_quality": "exact",
+            "profile_quality": "backend_dependent",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "kamis",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "KaMIS",
+          "quality": "approximate",
+          "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+          "source": "https://github.com/KarlsruheMIS/KaMIS",
+          "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "mode": "heuristic explicitly required; default exact requests rejected",
+            "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+            "direction": "undirected",
+            "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+            "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+            "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+            "threads": 1,
+            "license_file": "library/third_party/kamis/upstream/LICENSE"
           }
         },
         {
@@ -19255,7 +19502,23 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "exact"
+                ]
+              },
+              "time_limit_seconds": {
+                "choices": [
+                  60.0
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
@@ -19263,7 +19526,7 @@
           }
         }
       ],
-      "quality": "exact",
+      "quality": "backend_dependent",
       "implementation_language": "c++/cuda",
       "evidence_status": "requires_matching_validation_report"
     },

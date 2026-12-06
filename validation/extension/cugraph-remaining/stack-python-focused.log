@@ -1,0 +1,12 @@
+........................................................................ [ 46%]
+....................................................ssssssssssssssssssss [ 92%]
+sssssssssss                                                              [100%]
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext3-cugraph-remaining/validation/extension/cugraph-remaining/stack-python-focused.xml -
+=========================== short test summary info ============================
+SKIPPED [12] python/graphmine/tests/test_tier_parity.py:102: Optional native NetworKit parity requires its compiled worker
+SKIPPED [6] python/graphmine/tests/test_tier_parity.py:138: Native LEMON parity requires the enabled dependency
+SKIPPED [6] python/graphmine/tests/test_tier_parity.py:152: Native Boost.Graph parity requires the enabled dependency
+SKIPPED [2] python/graphmine/tests/test_tier_parity.py:166: Native Boost.Graph parity requires the enabled dependency
+SKIPPED [2] python/graphmine/tests/test_tier_parity.py:181: Native LAGraph parity requires the enabled dependency
+SKIPPED [3] python/graphmine/tests/test_tier_parity.py:196: Approved private-fork parity requires its native GPU worker
+124 passed, 31 skipped in 1.52s

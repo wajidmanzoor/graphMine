@@ -1,0 +1,18 @@
+{
+  "check": "installed-consumers",
+  "started_utc": "2026-12-06T01:36:06.149127+00:00",
+  "wall_seconds": 0.397,
+  "exit_code": 0,
+  "command": [
+    "python3",
+    "tools/validate_networkit_install.py",
+    "--dependency",
+    "kahypar",
+    "--prefix",
+    "/tmp/graphmine-ext3-kahypar-install",
+    "--output",
+    "validation/extension/high-kahypar/installed"
+  ],
+  "log": "/tmp/graphmine-kahypar-installed.log",
+  "reused": false
+}

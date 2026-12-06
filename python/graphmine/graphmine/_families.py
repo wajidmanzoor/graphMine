@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "bae87adc200cf6b813b2ece8f8149caf744f2dfed636466c06ec1925f517d2bf"
+SOURCE_SHA256 = "d0bcee9ecb84455e693697feadf09398f4a981dcf041cb1fe737598e15174f8e"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -690,10 +690,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'preserve isolates.',
                                            'topic': 'maximal_independent_set'},
                'maximum-independent-set': {'title': 'Find the largest non-conflicting group',
-                                           'description': 'Exact maximum independent set via maximum clique '
-                                                          'of the complement. Undirected simple projection; '
-                                                          'loops, duplicate edges and weights ignored. '
-                                                          'Complement construction and search are bounded.',
+                                           'description': 'Maximum independent set with exact default or '
+                                                          'explicit heuristic mode. Undirected simple '
+                                                          'projection; loops, duplicate edges and weights '
+                                                          'ignored. Exact complement search is bounded; '
+                                                          'heuristic output never certifies optimality.',
                                            'topic': 'maximum_independent_set'},
                'minimum-vertex-cover': {'title': 'Cover every connection with as few vertices as possible',
                                         'description': 'Exact minimum vertex cover, or decision against k, '
@@ -736,12 +737,12 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'native materialization.',
                                       'topic': 'induced_subgraph_ego_extraction'},
                  'knn-graph': {'title': 'Connect nearby feature vectors',
-                               'description': 'Native exhaustive pairwise Euclidean, squared Euclidean or '
-                                              'cosine distances with self-exclusion and input-order tie '
-                                              'breaking. Directed, union or mutual symmetrization. Cosine '
-                                              'rejects zero vectors. Exact neighbor search under numerical '
-                                              'distances even when approximate is requested; preserves typed '
-                                              'vector IDs.',
+                               'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
+                                              'graphs with self-exclusion and typed vector IDs. Exact '
+                                              'exhaustive search is the default; cuVS requires explicit '
+                                              'approximate search. Directed, union or mutual symmetrization. '
+                                              'Cosine rejects zero vectors. Distances are recomputed from '
+                                              'original features.',
                                'topic': 'knn_graph_construction'},
                  'spectral-sparsification': {'title': 'Sample fewer edges and measure every Laplacian '
                                                       'distortion direction',

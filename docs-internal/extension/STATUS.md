@@ -114,7 +114,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 396 rows marked integrate, 29 source-present records, 17 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 18 candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -133,6 +133,66 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority Infomap batch
+
+CSV 141 passed 30 independent adapter cases, 300 enabled and 270 CUDA-off completion
+cases, both 42 oracle suites/129,076 requests, 53/59 CTest checks, 99 focused Python
+checks with 34 optional skips and two traced installed C/C++ calls.
+The S3-approved optional GPL worker preserves pinned upstream source. Explicit
+method=infomap reports its independently verified map-equation codelength while
+retaining diagnostic modularity and the existing defaults.
+[Measured report and reused native package](high_infomap_checks.json).
+Full Python/agent regression remains pending at the shared checkpoint.
+
+## High-priority cuVS batch
+
+CSV 357 uses the unchanged cuVS 26.10.0 IVF-Flat C API in an isolated GPU worker,
+with explicit approximate search. Native exact search remains the default.
+Every returned neighbor index is checked, self-neighbors removed, original IDs
+restored and distances recomputed from original feature vectors. The upstream
+package and source were repinned together; NN-Descent row359 remains separate.
+Focused GPU fixtures and measured recall are in [the batch report](high_cuvs_checks.json).
+The shared broad Python/agent checkpoint remains pending.
+
+## High-priority KaHyPar batch
+
+CSV 167 passed focused acceptance: 28 backend cases, 298 enabled and 270
+CUDA-off completion cases, both 42 oracle suites / 129,076 requests, all enabled
+CTest checks, 91 focused Python checks with 34 optional skips and two traced
+installed C/C++ calls. The optional GPL-3.0-or-later worker uses unchanged
+pinned KaHyPar and original cut/km1 presets. Exact balance and objective
+checks enforce the existing explicit approximate contract.
+[Measured report and dependency reuse](high_kahypar_checks.json).
+Broad Python/agent acceptance remains pending at the shared checkpoint.
+
+## High-priority KaMIS batch
+
+CSV 309 adds the pinned unchanged ReduMIS executable in an optional native CPU
+worker. Exact remains the default; `mode=heuristic` is required for KaMIS and
+returns `maximum_certified=false`. The adapter independently checks membership
+and isolated vertices. Focused fixtures passed; the shared Python/agent checkpoint
+is pending. Source-level notices include MIT, BSD-3-Clause and BSD-3-Clause-LBNL.
+The formal topic had contradicted the runtime default and output names; it now
+matches the runtime contract and describes the explicit heuristic mode.
+[Batch evidence](high_kamis_checks.json).
+
+## High-priority Mt-KaHyPar batch
+
+CSV 166 passed focused acceptance with a pinned optional native worker and four
+pinned unchanged dependencies. The original hyperedge incidence is retained;
+the new explicit approximate mode supports cut-net and connectivity-minus-one.
+Coverage, nonempty parts, exact balance and objective are independently checked.
+The exact default is preserved. 298 enabled and 270 CUDA-off completion cases,
+both sets of 42 oracle suites / 129,076 requests, and all enabled CTest checks
+passed. Installed C/C++17 consumers made two traced native calls. Focused Python
+evidence tests and the native audit passed. [Measured batch report](high_mt_kahypar_checks.json).
+This sixth focused candidate awaits the shared broad checkpoint.
+
+The user explicitly approved parallel coding agents on 2026-12-06: NetworkX,
+remaining native libraries, and CI/validation proceed in isolated branches
+while the primary agent completes partitioners. Reuse shared dependencies and
+combine broad regressions; preserve truthful per-candidate acceptance states.
 
 ## High-priority METIS batch
 
@@ -592,3 +652,33 @@ GPU enumeration retains the existing native CPU materialization/count check.
 The scoped validation report records source/binary hashes, actual calls,
 wall times, CUDA-off unavailability, and all development corrections. Full
 Python/agent regression and Phase 6 benchmarks/model training remain pending.
+
+## High gBolt focused acceptance
+
+CSV 283 calls unchanged pinned gSpan through an isolated native CPU executable.
+Explicit `connected_only=true` and `induced=false` distinguish its supported
+undirected-pattern scope from the existing default, which includes disconnected
+patterns. Typed labels, supporting transaction IDs, native canonical pattern IDs,
+and exact support thresholds are preserved. The pinned cxxopts build uses a
+compiler-supplied standard header; no upstream source bytes changed.
+
+33 focused checks, 303 native completion checks, 42 oracle suites, 53 enabled
+and 59 CUDA-off CTests, two installed C/C++ consumers, and 2,375 focused Python
+checks passed. [The batch report](high_gbolt_checks.json) records hashes and limits.
+CSV 283 is fixtures-passed pending the shared broad Python/agent checkpoint.
+
+The KaMIS PR now includes the resolved Mt-KaHyPar/expandLib stack. Shared
+build flags, worker evidence names and installed-consumer cases are unions;
+a matching CUDA-off catalog binary regenerated the combined catalog/site files.
+The immutable library reports retain their original source snapshots. Combined
+native execution evidence and full Python/agent acceptance will be rebuilt at
+the shared checkpoint; the merge does not claim that old evidence covers new
+combined sources.
+
+
+The native stack through gBolt and the seven cuGraph profiles is now combined.
+The community schema is the union of objective optimization, label propagation,
+Louvain, Leiden, ECG and Infomap; its default remains objective optimization.
+Affected GPU fixtures and exact-twin/catalog/evidence checks passed after the
+merge. Original per-library reports keep their original source snapshots;
+combined broad acceptance and native admission evidence remain pending.

@@ -175,6 +175,21 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph ECG profile requires resolution<=1";
       if (method == "louvain" && args.contains("seed") && uint(args.at("seed"), "seed") != 0)
         return "The pinned cuGraph Louvain API has no seed argument; only seed=0 is admitted";
+    }
+    const bool map_equation = args.contains("method") && args.at("method") == "infomap";
+    if (map_equation != (backend == "infomap"))
+      return map_equation ? "method=infomap requires the Infomap backend" : "Infomap requires explicit method=infomap";
+    if (map_equation) {
+      if (graph.directed()) return "Infomap profile requires undirected input";
+      if (graph.vertex_count() == 0 || graph.vertex_count() > std::numeric_limits<unsigned>::max())
+        return "Infomap profile requires 1..UINT32_MAX vertices";
+      if ((args.contains("quality_function") && args.at("quality_function") != "modularity") ||
+          (args.contains("resolution") && number(args.at("resolution"), "resolution") != 1) ||
+          (args.contains("solution_quality") && args.at("solution_quality") != "heuristic"))
+        return "Infomap optimizes the map equation; only diagnostic modularity at resolution=1 is supported";
+      const auto seed = args.contains("seed") ? uint(args.at("seed"), "seed") : 0;
+      if (!seed || seed > std::numeric_limits<unsigned>::max()) return "Infomap requires an explicit seed in 1..UINT32_MAX";
+      if (args.contains("label_propagation_iterations")) return "Infomap does not use label_propagation_iterations";
       return {};
     }
     const bool labels = args.contains("method") && args.at("method") == "label_propagation";

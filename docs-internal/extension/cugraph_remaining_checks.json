@@ -700,5 +700,59 @@
     "validation/extension/cugraph-remaining/rebuild-off-timing.json": "698370a78b7881a801e1da616c303fdcb0f17e8696e549386b3d4cd901aadabb",
     "validation/extension/cugraph-remaining/rebuild-off.log": "e7303dbac92878a6b84a0b228bc2862a0fc28a2bc2195b04d9e2cf8975c9691f"
   },
-  "studio_changes": false
+  "studio_changes": false,
+  "post_merge_checks": {
+    "scope": "Combined native stack through gBolt; original acceptance above remains bound to its original implementation snapshot",
+    "gpu": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_catalog_evidence_parity": {
+      "tests": 155,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 31
+    },
+    "compiled_source_inventory_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
+    "library_sha256": "2ab68e6b6cd7d7a5690f3d8be949337870ab1f11c4b23cb766d21dae10fdaa31",
+    "shared_combined_execution_evidence": "pending shared checkpoint",
+    "historical_enabled_binary_copy": "/tmp/graphmine-cugraph-parity-snapshot.so",
+    "stack-gpu-focused_timing": {
+      "check": "stack-gpu-focused",
+      "started_utc": "2026-12-06T02:04:14.819897+00:00",
+      "wall_seconds": 2.485,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_cugraph_remaining.py",
+        "library/tests/test_native_cugraph_extension.py",
+        "--junitxml=validation/extension/cugraph-remaining/stack-gpu-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-stack-gpu-focused.log",
+      "reused": false
+    },
+    "stack-python-focused_timing": {
+      "check": "stack-python-focused",
+      "started_utc": "2026-12-06T02:04:15.177033+00:00",
+      "wall_seconds": 1.954,
+      "exit_code": 0,
+      "command": [
+        "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_unified_catalog.py",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/cugraph-remaining/stack-python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-cugraph-remaining-stack-python-focused.log",
+      "reused": false
+    }
+  }
 }
