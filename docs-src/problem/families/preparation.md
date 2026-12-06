@@ -169,9 +169,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Fast Graph Representation Learning with PyTorch Geometric](https://arxiv.org/abs/1903.02428). ICLR 2019 workshop, 2019 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - cuGraph Ego-network extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Induced subgraph extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
-- subgraph / ego_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Pinned PyTorch Geometric induced-subgraph pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Pinned DGL induced-subgraph](https://github.com/dmlc/dgl). DGL2.5 pinned original CPU build, 2026 · [Author code](https://github.com/dmlc/dgl).
+- subgraph / ego_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Nearest-Neighbor Graph Construction {#knn_graph_construction}
 
@@ -542,8 +542,8 @@ The [problem details](../explorer.md#problem/negative_edge_sampling) list requir
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-- Negative edge sampling (non-edges for link-prediction training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Pinned PyTorch Geometric negative-edge-sampling pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- Negative edge sampling (non-edges for link-prediction training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## SNAP aggregation and dedensification {#graph_summarization}
 

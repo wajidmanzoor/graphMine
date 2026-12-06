@@ -719,3 +719,7 @@ CSV353/416 use pinned unchanged CPU runtime, original example models and subgrap
 ## SciPy focused acceptance
 
 CSV294/378 add original Jonker–Volgenant assignment, Lanczos and LOBPCG with verified release source and explicit bounds. Public/installed API and independent parity checks passed; native build reused unchanged. Shared checkpoint remains pending. [Measured report](scipy_checks.json).
+
+## CuPy focused acceptance
+
+CSV377/379 add original GPUdense/Lanczos/LOBPCG profiles with independentCPU verification, source/binary locks and explicitGPU dispatch. Shared checkpoint remains pending. [Measured report](cupy_checks.json).

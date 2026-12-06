@@ -71,6 +71,16 @@ No native source changed: the DGL CUDA-off build and its53CTest checks were reus
 with fresh public-API native parity in this batch. [Measured report](scipy_checks.json).
 Full shared regression and model-selection gates remain pending.
 
+## CuPy focused acceptance
+
+CSV377/379 passed49 focused GPU/catalog checks and39 installed-wheel GPU checks.
+Original dense, Lanczos and LOBPCG solves ran on GPU; independent host matrices
+and nativeLAPACK checked eigenvalues, residuals and orthogonality. All335Python
+source files match the release;62 tested nativewheel hashes are locked.
+The nativeCPU parity build was reused without recompilation because this batch
+changes no native source. [Checks, reused work and timings](cupy_checks.json).
+Full shared regression and model-selection gates remain pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately

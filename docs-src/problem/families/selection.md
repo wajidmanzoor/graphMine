@@ -70,10 +70,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU Accelerated Maximum Cardinality Matching Algorithms for Bipartite Graphs](https://doi.org/10.1007/978-3-642-40047-6_84). Euro-Par 2013, 2013 · [Author code](http://tda.gatech.edu/software/matchmaker2/index.html).
 - [Fast block distributed CUDA implementation of the Hungarian algorithm](https://github.com/paclopes/HungarianGPU). Journal of Parallel and Distributed Computing, 2019 · [Author code](https://github.com/paclopes/HungarianGPU).
 - cuGraph Dense Hungarian assignment — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned SciPy bipartite-matching scipy](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 - Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Hopcroft–Karp (max cardinality) — NetworkX](https://doi.org/10.1137/0202019). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Checked Edmonds cardinality matching — Boost Graph](https://doi.org/10.1137/0202019). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
-- [Pinned SciPy bipartite-matching scipy](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 
 ## General-Graph Weighted Matching {#general_graph_weighted_matching}
 
