@@ -63,6 +63,7 @@ CASES = [
     ("many-source-shortest-paths", {"origins": [0, "tail"]}),
     ("spanning-tree-forest", {}),
     ("connected-components", {}),
+    ("betweenness-centrality", {}),
     ("pagerank", {"tolerance": 1e-11, "max_iterations": 10000}),
     ("personalized-pagerank", {"seed_vertices": [0]}),
     ("link-prediction", {"scoring_measure": "jaccard"}),
@@ -86,11 +87,11 @@ def test_public_cugraph_baselines_against_independent_cpu(problem, parameters, e
     assert actual["ports"].keys() == expected["ports"].keys()
     for name in actual["ports"]:
         expected_value = expected["ports"][name]["value"]
-        if problem in {"single-source-shortest-paths", "many-source-shortest-paths"}:
+        if problem in {"single-source-shortest-paths", "many-source-shortest-paths", "betweenness-centrality"}:
             # CPU rational certificates are optional extra fields; the GPU
-            # profile declares float64 distances and does not emit certificates.
+            # profiles return float64 values without rational certificates.
             expected_value = [{k: v for k, v in row.items()
-                               if k not in {"distance_exact", "distance_rounded"}}
+                               if k not in {"distance_exact", "distance_rounded", "score_exact", "score_rounded"}}
                               for row in expected_value]
         compare(actual["ports"][name]["value"], expected_value, name)
 
