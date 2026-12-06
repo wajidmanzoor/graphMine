@@ -2462,7 +2462,7 @@
       "topic_id": "node_classification_regression",
       "family": "learning",
       "title": "Train a graph-based vertex classifier or regressor",
-      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "input_kind": "graph",
       "parameters": {
         "task": {
@@ -2682,6 +2682,9 @@
                   "graphsage",
                   "gat",
                   "sgconv",
+                  "dgl_gcn",
+                  "dgl_graphsage",
+                  "dgl_gat",
                   "harmonic_function",
                   "local_global_consistency"
                 ]
@@ -2784,6 +2787,40 @@
           "limits": {
             "profile_quality": "learned_estimate",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "dgl-gcn-graphsage-gat",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "dgl",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+            "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "architectures": [
+              "dgl_gcn",
+              "dgl_graphsage",
+              "dgl_gat"
+            ],
+            "layers": 2,
+            "fixed_dropout": "original GCN/GraphSAGE0.5; GAT0.6",
+            "sage_aggregation": "gcn",
+            "gat_heads": [
+              8,
+              1
+            ],
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -12730,6 +12767,28 @@
           }
         },
         {
+          "id": "dgl",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "dgl",
+          "license": "Apache-2.0",
+          "source": "https://github.com/dmlc/dgl",
+          "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "dgl",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+            "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+            "max_vertices": 10000,
+            "max_edges": 100000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -17906,7 +17965,7 @@
       ]
     }
   ],
-  "native_implementation_sha256": "dfd689afa64435f4641e15ede539e5ace385d570269284af01d3d38dcbbd58fd",
+  "native_implementation_sha256": "8b4d0035ac833289fb370a2f36cab51ab51b3c7512e43ea13141fe5b99e99c1a",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "29ea344b4a2952b37e6fedb120ac43c2f23562f88b218d8f869f812992336fbc",
@@ -18049,7 +18108,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "1e0caef76006bb9689c5ca391390943085cb9b79e3a9a1fbd4618cc865e023b3",
+    "library/runtime/registry.cpp": "2cfeb9b6eb5dba9295fa97eaaf70ec78e620874b750e4f4d3e043ae7a7d27f41",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",

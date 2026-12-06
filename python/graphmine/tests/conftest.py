@@ -51,6 +51,7 @@ def record_execution_evidence(request):
         "packages": {},
     }
     for name in (
+        "dgl",
         "torch",
         "torch-geometric",
         "networkx",

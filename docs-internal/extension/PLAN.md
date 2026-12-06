@@ -707,3 +707,7 @@ Five new GPU profiles and seven existing candidate profiles passed pinned public
 ## PyTorch Geometric focused acceptance
 
 CSV 354/363/415/418 use the exact planned unchanged source pin. Four explicit backend profiles passed public-API, installed-wheel, native-learning and CUDA-off checks. Full shared regression and model-selection gates remain pending. [Measured report](pyg_checks.json).
+
+## DGL focused acceptance
+
+CSV353/416 use pinned unchanged CPU runtime, original example models and subgraph APIs. The optional prerequisite extra plus source builder is documented. Public and installed API checks passed; shared regression and Phase6 remain pending. [Measured report](dgl_checks.json).

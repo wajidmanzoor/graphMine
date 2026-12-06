@@ -372,3 +372,33 @@ CPU bounds: 10,000 vertices, 100,000 edges; learning has at most 256 features an
 hidden channels, 16 layers and 10,000 epochs. Dense negative sampling is limited
 to 4,000 vertices. No GPU acceleration or globally optimal learning is claimed.
 See `docs-internal/extension/pyg_checks.json` for validation and timing evidence.
+
+## Pinned DGL CPU extension
+
+DGL commit `3d16000b4170fa741ed9e9667f22ba84d3493026` provides CPU
+node/ego extraction and the original two-layer GCN, GAT and GraphSAGE example
+models. `graphmine[dgl]` installs prerequisite packages; install DGL itself with
+`tools/build_dgl_dependencies.py --source <checkout> --core-build <build>
+--graphbolt-build <build> --target <import-directory> --work <package-work>`.
+Run the builder with the pinned Torch2.14.1 interpreter and put the target
+on its Python path. The builder verifies source and submodule pins, builds the
+CPU core and GraphBolt, packages the original Python source, and records native
+binary hashes. `--reuse-builds` checks the source and CMake settings before reuse.
+GraphBolt uses a compiler launcher to append C++20 for Torch2.14 headers; no
+upstream source is patched. Apache2 DGL/model terms and dependency license
+snapshots are retained in `python/graphmine/graphmine/upstream/dgl/`.
+
+The `dgl-gcn-graphsage-gat` node-learning backend requires explicit architecture
+`dgl_gcn`, `dgl_gat` or `dgl_graphsage`, exactly two layers, CPU float64,
+and the original model dropout (0.5/0.6), GAT heads (8/1) and GraphSAGE gcn
+aggregation. Feature scaling and fitting use training rows only; held-out
+labels affect metrics only. Model weights reload into the original classes.
+These are learned estimates with no convergence or global-optimum certificate.
+Graphs are limited to10000 vertices/100000 edges, features/hidden channels256
+and epochs10000. Existing nativeSGC and PyG model defaults are unchanged.
+
+The `dgl` induced-subgraph backend preserves loops, parallel edge instances,
+weights, attributes and typed IDs. Direction changes ego discovery only.
+Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
+unintegrated. Optional import and source/build mismatch report unavailable.
+[Validation and measured timings](../../docs-internal/extension/dgl_checks.json).

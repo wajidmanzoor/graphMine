@@ -432,7 +432,7 @@
   "node-learning": {
     "cpp": {
       "title": "Train a graph-based vertex classifier or regressor — cpp",
-      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -447,9 +447,45 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "dgl-gcn-graphsage-gat": {
+      "title": "Train a graph-based vertex classifier or regressor — dgl-gcn-graphsage-gat",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "backend_id": "dgl-gcn-graphsage-gat",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "dgl",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dmlc/dgl",
+      "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "dgl",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+        "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "architectures": [
+          "dgl_gcn",
+          "dgl_graphsage",
+          "dgl_gat"
+        ],
+        "layers": 2,
+        "fixed_dropout": "original GCN/GraphSAGE0.5; GAT0.6",
+        "sage_aggregation": "gcn",
+        "gat_heads": [
+          8,
+          1
+        ],
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
     "networkx": {
       "title": "Train a graph-based vertex classifier or regressor — networkx",
-      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -471,7 +507,7 @@
     },
     "pyg-gcn-graphsage-gat": {
       "title": "Train a graph-based vertex classifier or regressor — pyg-gcn-graphsage-gat",
-      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "pyg-gcn-graphsage-gat",
       "device": "cpu",
       "runtime": "python",
@@ -503,7 +539,7 @@
     },
     "pyg-sgconv": {
       "title": "Train a graph-based vertex classifier or regressor — pyg-sgconv",
-      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
+      "description": "Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.",
       "backend_id": "pyg-sgconv",
       "device": "cpu",
       "runtime": "python",
@@ -6520,6 +6556,30 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
         "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "dgl": {
+      "title": "Extract a graph around selected vertices — dgl",
+      "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
+      "backend_id": "dgl",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "dgl",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dmlc/dgl",
+      "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "dgl",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+        "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+        "max_vertices": 10000,
+        "max_edges": 100000,
         "contract_adapter": "legacy-reference-v1"
       }
     },

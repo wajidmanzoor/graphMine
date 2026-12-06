@@ -1392,12 +1392,14 @@
       "publication_url": "https://arxiv.org/abs/1909.01315",
       "code_url": "https://github.com/dmlc/dgl",
       "code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
-      "license_file": "code/LICENSE",
+      "license_file": "python/graphmine/graphmine/upstream/dgl/LICENSE",
       "license_note": "See upstream license and third-party notices.",
-      "research_collection_only": true,
+      "research_collection_only": false,
       "title": "Deep Graph Library: A Graph-Centric, Highly-Performant Package for Graph Neural Networks",
       "collection_metadata": "problems/48_induced_subgraph_ego_extraction/papers/2019_dgl_node_subgraph/metadata.json",
-      "collection_code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026"
+      "collection_code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/dgl",
+      "execution_validation": "docs-internal/extension/dgl_checks.json"
     },
     {
       "topic_id": "induced_subgraph_ego_extraction",
@@ -3873,6 +3875,40 @@
       "license": "MIT",
       "backend_id": "pyg",
       "execution_validation": "docs-internal/extension/pyg_checks.json"
+    },
+    {
+      "topic_id": "node_classification_regression",
+      "paper_id": "2026_dgl_node_learning",
+      "year": 2026,
+      "venue": "DGL2.5 pinned original CPU build",
+      "publication_url": "https://github.com/dmlc/dgl",
+      "code_url": "https://github.com/dmlc/dgl",
+      "code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "license_file": "python/graphmine/graphmine/upstream/dgl/LICENSE",
+      "license_note": "Unchanged Apache2 DGL source; original example model files vendored verbatim; dependency license snapshots retained.",
+      "research_collection_only": false,
+      "title": "Pinned DGL node-learning",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/dgl",
+      "license": "Apache-2.0",
+      "backend_id": "dgl-gcn-graphsage-gat",
+      "execution_validation": "docs-internal/extension/dgl_checks.json"
+    },
+    {
+      "topic_id": "induced_subgraph_ego_extraction",
+      "paper_id": "2026_dgl_induced_subgraph",
+      "year": 2026,
+      "venue": "DGL2.5 pinned original CPU build",
+      "publication_url": "https://github.com/dmlc/dgl",
+      "code_url": "https://github.com/dmlc/dgl",
+      "code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "license_file": "python/graphmine/graphmine/upstream/dgl/LICENSE",
+      "license_note": "Unchanged Apache2 DGL source; original example model files vendored verbatim; dependency license snapshots retained.",
+      "research_collection_only": false,
+      "title": "Pinned DGL induced-subgraph",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/dgl",
+      "license": "Apache-2.0",
+      "backend_id": "dgl",
+      "execution_validation": "docs-internal/extension/dgl_checks.json"
     },
     {
       "topic_id": "hop_constrained_cycle_path_enumeration",

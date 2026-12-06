@@ -27,12 +27,12 @@ def verify_source():
     return SOURCE_COMMIT
 
 
-def shared(problem, function, quality='approximate', backend_id='pyg'):
+def shared(problem, function, quality='approximate', backend_id='pyg', library='torch-geometric'):
     from ..catalog import packaged_catalog
     card=next(c for c in packaged_catalog()['problems'] if c['id']==problem)
     OUTPUT_PORTS.setdefault(problem,{name:spec['type'] for name,spec in card['output_ports'].items()})
     parameters={k:Parameter(**{a:b for a,b in v.items() if a in Parameter.__dataclass_fields__}) for k,v in card['parameters'].items()}
-    return register(id=problem,backend=backend_id,library='torch-geometric',topic_id=card['topic_id'],family=card['family'],title=card['title'],description=card['description'],parameters=parameters,quality=quality)(function)
+    return register(id=problem,backend=backend_id,library=library,topic_id=card['topic_id'],family=card['family'],title=card['title'],description=card['description'],parameters=parameters,quality=quality)(function)
 
 
 def fields(value,allowed,required=()):
@@ -145,35 +145,36 @@ def metrics(parts,labels,predictions,task,classes):
     return result
 
 
-def node_learning(graph,args,work,backend):
-    verify_source()
+def node_learning(graph,args,work,backend, *, source_verify=verify_source, configure=model_parameters, model_factory=make_model, graph_converter=edge_index, forward=None, source_commit=SOURCE_COMMIT, model_format='graphmine-pyg-model-v1'):
+    source_verify()
     import torch
     from torch.nn import functional as F
     if args['task'] not in ('classification','regression'):raise GraphMineError('Invalid learning task')
-    configuration=model_parameters(args['model_definition']);features,parts,train,labels=dataset(graph,args)
+    configuration=configure(args['model_definition']);features,parts,train,labels=dataset(graph,args)
     classes=sorted({labels[i] for i in train},key=lambda c:(isinstance(c,str),c)) if args['task']=='classification' else []
     x=torch.tensor(features,dtype=torch.float64);selection=torch.tensor(train,dtype=torch.long)
     mean=x[selection].mean(0) if configuration['standardize'] else torch.zeros(x.shape[1],dtype=x.dtype)
     scale=x[selection].std(0,unbiased=False) if configuration['standardize'] else torch.ones(x.shape[1],dtype=x.dtype);scale=torch.where(scale==0,torch.ones_like(scale),scale);x=(x-mean)/scale
     if not torch.isfinite(x).all():raise GraphMineError('Feature preprocessing overflowed')
-    edges=edge_index(graph,configuration);targets=torch.tensor([classes.index(labels[i]) for i in train],dtype=torch.long) if classes else torch.tensor([labels[i] for i in train],dtype=x.dtype)
+    edges=graph_converter(graph,configuration);edge_count=edges.shape[1] if hasattr(edges,'shape') else edges.num_edges();targets=torch.tensor([classes.index(labels[i]) for i in train],dtype=torch.long) if classes else torch.tensor([labels[i] for i in train],dtype=x.dtype)
     # Preserve the caller's random stream. All computation in this declared profile is CPU.
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(configuration['random_seed']);model=make_model(configuration,x.shape[1],len(classes) or 1)
+        torch.manual_seed(configuration['random_seed']);model=model_factory(configuration,x.shape[1],len(classes) or 1)
+        evaluate=forward or (lambda model,features,structure:model(features,structure))
         optimizer=torch.optim.SGD(model.parameters(),lr=configuration['learning_rate'],weight_decay=0.)
         def objective(logits):
             primary=F.cross_entropy(logits[selection],targets) if classes else F.mse_loss(logits[selection,0],targets)/2
             return primary+configuration['l2']*sum(p.square().sum() for p in model.parameters())/2
         history=[];gradient_norm=math.inf;converged=False
         for epoch in range(configuration['epochs']):
-            work.tick(max(1,graph.vertex_count+edges.shape[1])*configuration['layers'])
-            optimizer.zero_grad();loss=objective(model(x,edges))
+            work.tick(max(1,graph.vertex_count+edge_count)*configuration['layers'])
+            optimizer.zero_grad();loss=objective(evaluate(model,x,edges))
             if not torch.isfinite(loss):raise GraphMineError('Training loss is nonfinite; lower the learning rate')
             loss.backward();gradient_norm=math.sqrt(sum(float(p.grad.square().sum()) for p in model.parameters() if p.grad is not None));history.append(float(loss.detach()))
             if not math.isfinite(gradient_norm):raise GraphMineError('Training gradient is nonfinite')
             if gradient_norm<=configuration['tolerance']:converged=True;break
             optimizer.step()
-        model.eval();optimizer.zero_grad();logits=model(x,edges);attained=objective(logits);attained.backward()
+        model.eval();optimizer.zero_grad();logits=evaluate(model,x,edges);attained=objective(logits);attained.backward()
         gradient_norm=math.sqrt(sum(float(p.grad.square().sum()) for p in model.parameters() if p.grad is not None));converged=gradient_norm<=configuration['tolerance']
         if not torch.isfinite(logits).all() or not torch.isfinite(attained):raise GraphMineError('Trained model produced nonfinite predictions')
         logits=logits.detach();probabilities=logits.softmax(1).tolist() if classes else None
@@ -184,7 +185,7 @@ def node_learning(graph,args,work,backend):
             row={'vertex':graph.vertex_id(i),'split':parts[i],'prediction':predicted[i]}
             if classes:row['probabilities']=probabilities[i]
             rows.append(row)
-        state={'format':'graphmine-pyg-model-v1','task':args['task'],'classes':classes,'model_definition':configuration,'feature_mean':mean.tolist(),'feature_scale':scale.tolist(),'preprocessing_fit_split':'train','state_dict':{name:t.detach().tolist() for name,t in model.state_dict().items()},'input_features':x.shape[1],'output_features':len(classes) or 1,'source_commit':SOURCE_COMMIT,'device':'cpu'}
+        state={'format':model_format,'task':args['task'],'classes':classes,'model_definition':configuration,'feature_mean':mean.tolist(),'feature_scale':scale.tolist(),'preprocessing_fit_split':'train','state_dict':{name:t.detach().tolist() for name,t in model.state_dict().items()},'input_features':x.shape[1],'output_features':len(classes) or 1,'source_commit':source_commit,'device':'cpu'}
         report={'initial_loss':history[0],'attained_loss':float(attained.detach()),'gradient_norm':gradient_norm,'loss_history':history,'epochs':len(history),'converged':converged,'label_fit_split':'train','random_seed':configuration['random_seed'],'optimizer':'torch.optim.SGD','loss':'mean cross entropy or half squared error plus l2/2 times all squared parameters'}
         measures=metrics(parts,labels,predicted,args['task'],classes)
         work.output(len(rows)*(len(classes)+1)+sum(t.numel() for t in model.state_dict().values()))

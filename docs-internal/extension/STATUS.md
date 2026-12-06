@@ -48,6 +48,18 @@ native SGC defaults are preserved. [Checks, timings and limits](pyg_checks.json)
 The installed 2.8.0.post1 package differed from the plan pin, so the exact 2.9.0
 source pin was installed separately for this batch. Full checkpoint pending.
 
+## DGL focused acceptance
+
+CSV353/416 passed117 focused Python checks (41DGL,66PyG regression,10catalog),
+41 installed-wheel checks,11 native-learning checks and53 CUDA-off CTest cases.
+All354 upstream Python files and three whole example-model files match the pin;
+the native core/GraphBolt reuse verified builds with recorded hashes.
+The explicit original DGL model modes retain dropout, heads and aggregation.
+Induced/ego graph extraction preserves edge instances and typed IDs.
+This batch validates CPU only. GPU matching329 and GNN link prediction393
+remain pending. [Checks, reused builds, timings and limits](dgl_checks.json).
+Full shared regression and model-selection gates remain pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately
