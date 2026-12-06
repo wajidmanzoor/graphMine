@@ -1,0 +1,5 @@
+3590189 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/metis/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7fffa74a1238 /* 60 vars */) = 0
+3590190 execve("/tmp/graphmine-ext6-native-install/lib/../libexec/graphmine/graphmine-worker-metis", ["/tmp/graphmine-ext6-native-insta"..., "/tmp/graphmine-worker-NThXZC/req"..., "/tmp/graphmine-worker-NThXZC/res"...], 0x559d2ffb4da0 /* 61 vars */) = 0
+3590190 +++ exited with 0 +++
+3590189 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3590190, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3590189 +++ exited with 0 +++

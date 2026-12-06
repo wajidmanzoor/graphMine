@@ -198,7 +198,7 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis`, `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
 
 **`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 

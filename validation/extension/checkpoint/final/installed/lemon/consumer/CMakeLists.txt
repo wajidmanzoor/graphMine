@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(GraphInstalledConsumer LANGUAGES C CXX)
+find_package(GraphMineRuntime CONFIG REQUIRED)
+add_executable(consumer_c main.c)
+add_executable(consumer_cpp main.cpp)
+target_compile_features(consumer_cpp PRIVATE cxx_std_17)
+target_link_libraries(consumer_c PRIVATE GraphMine::runtime)
+target_link_libraries(consumer_cpp PRIVATE GraphMine::runtime)

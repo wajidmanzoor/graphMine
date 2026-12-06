@@ -1,0 +1,42 @@
+{
+  "source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "interpreter": "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+  "test_counts": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so.2.0.0",
+  "runtime_sha256": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9",
+  "runtime_unchanged": true,
+  "installed_package_unchanged": true,
+  "loaded_modules_file": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu-loaded-modules.json",
+  "junit": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu.xml",
+  "execution": {
+    "command": [
+      "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "--rootdir",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+      "--confcutdir",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+      "-p",
+      "gpu_installed_plugin",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "-q",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_nx_cugraph_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_cupy_extension.py",
+      "--junitxml",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/gpu.xml"
+    ],
+    "seconds": 6.891003014054149,
+    "exit_code": 0,
+    "log": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu-pytest.log"
+  }
+}

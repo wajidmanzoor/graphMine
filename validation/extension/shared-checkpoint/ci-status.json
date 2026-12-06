@@ -1,0 +1,241 @@
+{
+  "checked_utc": "2026-12-06T04:31:57.820002+00:00",
+  "expandLib": "ce59976afba34a991a6c7d8fa232f21541b80474",
+  "merged_this_checkpoint": [
+    25,
+    27,
+    30,
+    31,
+    32
+  ],
+  "already_merged_native_batches": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    29
+  ],
+  "waiting_for_prior_stack_merge": [],
+  "rule": "Every PR requires all three actual CI jobs successful at its exact final head. No pending check is bypassed.",
+  "heads": {
+    "graphMine-ext4-networkx": "6fb0ed393f4a4e757fa75168eda229427b6e0d64",
+    "graphMine-ext4-nx-cugraph": "c064a07b74b5f104f100d69f936739b4cd32339c",
+    "graphMine-ext4-pytorch-geometric": "0a3679b04b895518ef18b4b5bb39e5b6a0db455a",
+    "graphMine-ext4-dgl": "63decad89c2a5c89f86812b646e855ad6dbc769f",
+    "graphMine-ext4-scipy": "e15108b3e8120a96a5cbb646f5179f55bc1e481f",
+    "graphMine-ext5-boost": "cd1e7a95c23091b84675c469341c2a916bef8c87",
+    "graphMine-ext4-cupy": "b43083c3bf831376a662554a7c1493a351e7967b",
+    "graphMine-ext4-sklearn": "013b522fe312e9bdaa96f55f35a7ea27d0cde2c0",
+    "graphMine-ext6-networkit": "72b9660d5f3ce52621dc00c1b7e1ddd8e3e3d21a",
+    "graphMine-ext6-lemon-flow": "0e7457d04aa8f4a7a66282b57857e2ef2a9b4358"
+  },
+  "checkpoint_pr": {
+    "number": 38,
+    "status": "Final acceptance reports committed for publication; all three fresh exact-head CI jobs still required"
+  },
+  "previous_heads_three_job_success": [
+    {
+      "pr": 31,
+      "id": 47603827958,
+      "jobs": [
+        {
+          "id": 145944946201,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145944947228,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145944989872,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 32,
+      "id": 47603828262,
+      "jobs": [
+        {
+          "id": 145937836441,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145937836657,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145937836673,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 33,
+      "id": 47605718260,
+      "jobs": [
+        {
+          "id": 145943724972,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943725129,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943725140,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 34,
+      "id": 47605719113,
+      "jobs": [
+        {
+          "id": 145943798883,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943799024,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943799051,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 35,
+      "id": 47605722208,
+      "jobs": [
+        {
+          "id": 145943806624,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943806752,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943806828,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 36,
+      "id": 47605722978,
+      "jobs": [
+        {
+          "id": 145943802047,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943802198,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943802231,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 37,
+      "id": 47605723884,
+      "jobs": [
+        {
+          "id": 145943813030,
+          "name": "Browser checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943813177,
+          "name": "CPU tests and frontend contracts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145943813287,
+          "name": "Vendored semantic engine and fixture tests",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    {
+      "pr": 33,
+      "head": "cd1e7a95c23091b84675c469341c2a916bef8c87",
+      "status": "fresh exact-head CI required after agent-only merge resolution and test-harness stabilization"
+    },
+    {
+      "pr": 34,
+      "head": "b43083c3bf831376a662554a7c1493a351e7967b",
+      "status": "fresh exact-head CI required after agent-only merge resolution and test-harness stabilization"
+    },
+    {
+      "pr": 35,
+      "head": "013b522fe312e9bdaa96f55f35a7ea27d0cde2c0",
+      "status": "fresh exact-head CI required after agent-only merge resolution and test-harness stabilization"
+    },
+    {
+      "pr": 36,
+      "head": "72b9660d5f3ce52621dc00c1b7e1ddd8e3e3d21a",
+      "status": "fresh exact-head CI required after agent-only merge resolution and test-harness stabilization"
+    },
+    {
+      "pr": 37,
+      "head": "0e7457d04aa8f4a7a66282b57857e2ef2a9b4358",
+      "status": "fresh exact-head CI required after agent-only merge resolution and test-harness stabilization"
+    }
+  ],
+  "merge_resolution_scope": "Only agent result-view merge resolution and four previously verified test-harness corrections. The checkpoint merge itself changes no files; frozen package/native and final application snapshots remain byte-identical."
+}

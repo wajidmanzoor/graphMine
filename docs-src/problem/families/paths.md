@@ -56,7 +56,7 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional), `networkx-bfs-layers` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional), `networkx-bfs-layers` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
@@ -107,7 +107,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `boost-bidirectional-dijkstra-point`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional), `networkx-bidirectional-dijkstra-point` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -163,7 +163,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `boost-johnson-s-all`, `boost-floyd-warshall`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `boost-johnson-s-all`, `boost-floyd-warshall`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional), `networkx-johnson-s-all` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.
 

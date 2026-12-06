@@ -1,0 +1,2 @@
+3592205 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/installed/boost_graph/consumer/build/consumer_c", ["/home/wajid/projects/graphDataba"...], 0x7fffe0600778 /* 60 vars */) = 0
+3592205 +++ exited with 0 +++

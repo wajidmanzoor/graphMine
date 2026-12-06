@@ -1,0 +1,49 @@
+{
+  "suite": "agent",
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-off/runtime",
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "agent/pyproject.toml",
+    "agent/tests",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml"
+  ],
+  "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.log",
+  "junit": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/agent-full.xml",
+  "PYTHONPATH": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "cuda_visible_devices": "",
+  "commit": "c0e509e27b681f63301cc3357381865b3af13ae9",
+  "working_tree": [],
+  "bound_files": {
+    "/tmp/graphmine-ext6-native-off/runtime/graphmine-native": "1611f0ffd8fee125ee423a35064ddeb6495c0a735edd2da556c5b23b083b235f",
+    "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b",
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/catalog/native_execution_evidence.json": "14f4cd9b4dfb56d34a2c0e18a553e1628594fee51d4500f41e5a89fe169e584a"
+  },
+  "started_utc": "2026-12-06T03:33:19.635859+00:00",
+  "wall_seconds": 397.306,
+  "exit_code": 2,
+  "bound_files_unchanged": true,
+  "junit_sha256": "5881f6eb59bccc3e962c994a3923ad100fc9219c799ce5ee509d6027c0ec4336",
+  "counts": {
+    "tests": 338,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 15
+  },
+  "failed_cases": [
+    {
+      "classname": "tests.test_admin_semantic",
+      "name": "test_admin_mock_uses_the_real_engine_and_current_limits",
+      "time": "1.201"
+    },
+    {
+      "classname": "tests.test_admin_semantic",
+      "name": "test_queued_work_rechecks_access_and_run_uses_current_limits",
+      "time": "10.401"
+    }
+  ]
+}

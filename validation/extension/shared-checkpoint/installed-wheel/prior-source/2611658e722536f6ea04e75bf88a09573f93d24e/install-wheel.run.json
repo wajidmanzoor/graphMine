@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-m",
+    "pip",
+    "install",
+    "--no-deps",
+    "--no-compile",
+    "--target",
+    "/tmp/graphmine-extension-installed-final-2611658e/installed",
+    "/tmp/graphmine-extension-installed-final-2611658e/wheels/graphmine-2.0.0.dev0-py3-none-any.whl"
+  ],
+  "seconds": 0.31090479402337223,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-extension-installed-final-2611658e/install-wheel.log"
+}

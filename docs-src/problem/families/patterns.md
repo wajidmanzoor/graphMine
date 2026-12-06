@@ -88,7 +88,7 @@ A pattern is frequent when its graph-collection support reaches the declared thr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `gbolt` (optional build), `igraph` (python; optional) | — | Exact |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `gbolt`, `igraph` (python; optional) | — | Exact |
 
 **`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
 

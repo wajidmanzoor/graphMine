@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 396 integrate, 29 source-present, 17 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): the frozen library checkpoint has 220 fixture-backed candidate rows (162 Python, 58 native); 224 rows have no fixture-backed integration. Of the 220 covered rows, 43 retain named-method omissions and nine have other scope qualifications. Shared final-head checks are pending. The action ledger has 393 integrate, 29 source-present, 20 defer (including the explicit Rabbit exclusion) and two duplicate rejections. S1, S2 and S3 are approved; the no-code CSV was waived. See [STATUS.md](STATUS.md), [inventory_checkpoint.json](inventory_checkpoint.json) and [remaining_work.csv](remaining_work.csv). The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.

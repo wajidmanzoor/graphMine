@@ -1,0 +1,23 @@
+{
+  "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e",
+  "source_catalog_sha256": "d8df8d75e0b304c82242d39e7e13386571fd3a5032f88bbbaf429480fd3364b6",
+  "wheel": "/tmp/graphmine-extension-installed-final-2611658e/wheels/graphmine-2.0.0.dev0-py3-none-any.whl",
+  "wheel_sha256": "a9194b56ebe4faad4a0d9915dcc8e3b432d884ff11ea1403e4db33a7f778fbf5",
+  "installed_directory": "/tmp/graphmine-extension-installed-final-2611658e/installed",
+  "verified_package_file_count": 118,
+  "package_bytes_match_frozen_source": true,
+  "test_modules": {
+    "cpu": [
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_networkx_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_pyg_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_dgl_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_scipy_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/cpu/test_sklearn_extension.py"
+    ],
+    "gpu": [
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/gpu/test_nx_cugraph_extension.py",
+      "/tmp/graphmine-extension-installed-final-2611658e/tests/gpu/test_cupy_extension.py"
+    ]
+  },
+  "created_at_utc": "2026-12-06T03:30:50.186163+00:00"
+}

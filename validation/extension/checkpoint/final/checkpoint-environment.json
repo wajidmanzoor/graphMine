@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "Isolated checkpoint interpreter environment repair; no application source modification.",
+  "cause": "Semantic worker deliberately excludes PYTHONPATH from its child environment; isolated test interpreter did not have an installed agent package.",
+  "failure": "ModuleNotFoundError: No module named graphmine_agent; parent observed semantic_worker_failed HTTP502.",
+  "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+  "pth_path": "/tmp/graphmine-extension-checkpoint-venv/lib/python3.12/site-packages/graphmine_checkpoint_sources.pth",
+  "pth_contents": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent\n/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine\n",
+  "pth_sha256": "a700cc756c33cb1a7035edefda1071e96e445fb17fa00f2256134f77230af257",
+  "tested_source_root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "tested_source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "targeted_junit": "checkpoint-environment-semantic.xml",
+  "targeted_log": "checkpoint-environment-semantic.log",
+  "import_proof": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/graphmine_agent/__init__.py"
+}
