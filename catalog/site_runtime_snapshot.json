@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "cc2effb229693a4d7ae1ce8f12f0717dbb657a0240091fd48896c7912f429b23",
+    "catalog/algo.json": "33ab9f1d80d15833efabc4be387558053380477f3744a5836f661a0ba1eacc02",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -47,8 +47,8 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "5a80cc5ba465d9224889089db4a3be963a2b7589a7b03480203934988002648e",
-    "library/manifests/graphmine_manifest.json": "ddb9872c07be1228b5a6dda0b4011bc30510d3f99dc2ac5b71970f38255b0789",
+    "library/manifests/graphmine_catalog.json": "5893444c3eee27db0965ee9a917dba5d070349d74725a3ad5f7a1a38e7256bf4",
+    "library/manifests/graphmine_manifest.json": "fe4667fd4a5815ca50bb2cc98af1495a0ef9911bee7b906c6725c6f6bbe3bc12",
     "library/manifests/native_parameter_schemas.json": "b2a4320f76f516b84ae8f3a106c2fe58cbeb585400b118cead2cc8f9c96b3d3b",
     "library/manifests/problems.json": "84769f075c042cbf399e94af629051a4ad6df8fcd888d57c580dc2ba0fd9641f",
     "library/runtime/CMakeLists.txt": "3943d42cf5df93b38b877a2670cf50a1cc9eadd605e85c7e7ed71489a80e8ef4",
@@ -77,7 +77,7 @@
     "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
     "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "820e9ccb069036b05b40b23483be675fa1a54584c128e1c780c2baf82d4109a6",
+    "library/runtime/families/common.cpp": "3afbb5d0907d7129067e98bd1bcccf19de15b054b8c4c65b3a5be0357a606cc2",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -148,7 +148,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "a288da990c6c2d840cf3b80018c5ca9ef42843b778a65f65faa3e9a9c3f32f77",
+    "library/runtime/registry.cpp": "739b8f8853355446c211f1e4d0147acf90748cbd0806eafde7e8deb57056020d",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -357,7 +357,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "d97403e558adb1f6b0f9fc52464c198531712c854d3182c56c88bbe681e5354c",
+    "python/graphmine/graphmine/_catalog.json": "f668de74b97f27a5d02791ffde6fe0610a450037743f9cddbb8fa724e214dba2",
     "python/graphmine/graphmine/_families.py": "c7c94272c13a215277a57787b10bf7b3f5a063fbdc827858da3449cdcb769622",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -409,6 +409,7 @@
     "python/graphmine/graphmine/algorithms/sampling.py": "f2359be57126ddb68af3ec5b6e42ad3b6d9395de40db32980992cb608971f9ca",
     "python/graphmine/graphmine/algorithms/scipy_extension.py": "c5a713e0728240419b29d199f94a079cb71885e76cbcc7dbdbcb99858655216f",
     "python/graphmine/graphmine/algorithms/similarity.py": "5d6fb7186864d67b5de7179c89b2464201a1a081283d68e36445fde895fede2f",
+    "python/graphmine/graphmine/algorithms/sklearn_spectral.py": "f8a1473bb1e51b082e870faa7bc13d04d92939d8d9dfefd45949fa6e0fa75e58",
     "python/graphmine/graphmine/algorithms/sparsification.py": "5cbef8b296d8a3844f3299e8164f5b7f0aa5b1144d3aaa531aa4b8f77447da96",
     "python/graphmine/graphmine/algorithms/spectral.py": "1f50c88010b46e8551e3e33a92cef827d2a0dacd2aa084d1ff54be886cc8bcaa",
     "python/graphmine/graphmine/algorithms/steiner.py": "dd32ccd0464fc3dbb2bf1081dcbaad621007974f6ff1593bf88f5b935df1013b",
@@ -419,7 +420,7 @@
     "python/graphmine/graphmine/backends/__init__.py": "b218e3f7e9db44250d8f6e2f805af2dff1526574fcd1e9f1bbed76cffcffc8e4",
     "python/graphmine/graphmine/backends/cugraph.py": "02fd27f78d761a8141b66d9e3ed1b63736fd82a947f7fad001afbc3bfd3331eb",
     "python/graphmine/graphmine/backends/cupy.py": "d008031182e466cb9f07071a7acbca70700e90e3fbe5c42f4a36cfd6a16c374d",
-    "python/graphmine/graphmine/catalog.py": "3103f848685da5790e5af2f0bf71ad8048865de00d94eb0f420b608df5417709",
+    "python/graphmine/graphmine/catalog.py": "07ba034956ea6e068e169ce2b0d0248c3c34703a8144d0f00340671f99735101",
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
@@ -434,7 +435,7 @@
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
     "python/graphmine/graphmine/reference_evidence.py": "a679c9fb3877a5b77834ce4125d1b099edd6922c77168c1341b367729eb1e2fc",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
-    "python/graphmine/graphmine/registry.py": "94b44792fc6cd68899997807cdbcf0b474721a86e40167f925e95fad8718eb15",
+    "python/graphmine/graphmine/registry.py": "ac415c4ed958f6ec3eff0d31f2a39a68893619113f04a76c146f25277ddbaa1f",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
     "python/graphmine/graphmine/runtime_workers.py": "f8aab7f0c46ebd38e28592cbd953d38d850ee50b1fda1ebf6997116b0ffbf93e",
     "python/graphmine/graphmine/upstream/cupy/LICENSE": "231c4efc36295f733f4d278eb254f592cf9d1955a7503971fc47af4136c7442b",
@@ -468,6 +469,8 @@
     "python/graphmine/graphmine/upstream/scipy/LICENSE": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
     "python/graphmine/graphmine/upstream/scipy/LSAP_COPYRIGHT.txt": "afd21dbd9ad187388df7130f1c8387924020e690fb20860fa7804e118a4f5a49",
     "python/graphmine/graphmine/upstream/scipy/PROVENANCE.json": "4be443a1aa84e241fdfaeb4900b8cec32fed3cba5d150d1debf8a9e6c230c227",
+    "python/graphmine/graphmine/upstream/sklearn/LICENSE": "50d6a9d340f19ab355609917993114daf5f47e3161067bcf34955bbd05cd9cb0",
+    "python/graphmine/graphmine/upstream/sklearn/PROVENANCE.json": "13a2786c108e66be9293f6d0cfdf22ca2a49376fe9c570a27b06176aa155fff0",
     "python/graphmine/graphmine/worker.py": "e7fddce21e54b696f5053767985575229a5118852b5e4ceacbfa7f42576646f4",
     "python/graphmine/graphmine/workflows.py": "01ec80dd7db9f341fcd8cc6b7282433b8826c4641b6f68f30c805eb8afa872c3",
     "tools/generate_families.py": "dc52d1961973590557a5e1ce3ecd58972a0dc7afa7b8ba71d66c6bf3a2c39cc7",
@@ -6096,7 +6099,7 @@
         "topic_id": "community_detection",
         "family": "communities",
         "title": "Divide a network into communities",
-        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
         "input_kind": "graph",
         "parameters": {
           "quality_function": {
@@ -6155,7 +6158,8 @@
               "ecg",
               "infomap",
               "asynchronous_fluid",
-              "girvan_newman"
+              "girvan_newman",
+              "spectral"
             ]
           },
           "label_propagation_iterations": {
@@ -7151,7 +7155,7 @@
           {
             "id": "lemon",
             "device": "cpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "C++",
             "library": "LEMON",
@@ -9933,7 +9937,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "ce5e85d5727c5176ebcf1d8b89713bed6ce7928f450fdd1cd107631a262f2109",
+    "implementation_sha256": "6eb0ce9d7e7814777d842ec3eed159f51b6f8f9acaba53a4de9663484397b167",
     "python_runtime_required": false,
     "file_readers": [
       {

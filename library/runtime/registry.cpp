@@ -850,13 +850,13 @@ const std::vector<Problem>& definitions() {
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
               "modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg "
               "call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation "
-              "and returns independently checked codelength_bits.",
+              "and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman"})},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap", "asynchronous_fluid", "girvan_newman", "spectral"})},
                {"label_propagation_iterations", positive(1000)},
                {"num_communities", parameter("integer", nullptr, false, true)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},

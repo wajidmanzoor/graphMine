@@ -158,6 +158,8 @@ std::string backend_support_reason(const std::string& problem, const std::string
   }
   if (problem == "community-detection") {
     const auto method = args.contains("method") ? string(args.at("method"), "method") : "objective_optimization";
+    if (method == "spectral" || method == "asynchronous_fluid" || method == "girvan_newman")
+      return "This community method requires its supporting Python backend";
     const std::map<std::string, std::string> profiles{
         {"libcugraph-ensemble-clustering-ecg", "ecg"},
         {"libcugraph-leiden-community-detection", "leiden"},

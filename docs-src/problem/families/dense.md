@@ -119,8 +119,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Implementation of a Maximum Clique Search Procedure on CUDA](https://doi.org/10.1007/s10732-018-9393-x). Journal of Heuristics, 2019 · [Author code](https://github.com/pawelld/CUDA-MS).
 - [Maximum Clique Enumeration on the GPU](https://escholarship.org/uc/item/7j96s061). IPDPSW/GrAPL 2023, 2023 · [Author code](https://github.com/owensgroup/GPUMaximumClique).
 - [Efficiently Computing Maximum Clique of Sparse Graphs with Many-Core Graphical Processing Units](https://doi.org/10.5220/0012852700003753). ICSOFT 2024, 2024 · [Author code](https://github.com/stefanoquer/Maximum-Clique-on-GPU).
-- Maximum weight clique — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - max_weight_clique (unweighted) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Maximum weight clique — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Clique Counting and Enumeration {#k_clique_counting_enumeration}
 
@@ -403,8 +403,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Accelerating k-Core Decomposition by a GPU](https://doi.org/10.1109/ICDE55515.2023.00142). IEEE ICDE 2023, 2023 · [Author code](https://github.com/akhlaqueak/KCoreGPU).
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned nx-cugraph k-core](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
-- Onion layers, k-corona — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Onion layers, k-corona — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 

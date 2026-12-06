@@ -3220,7 +3220,8 @@
           "ecg",
           "infomap",
           "asynchronous_fluid",
-          "girvan_newman"
+          "girvan_newman",
+          "spectral"
         ]
       },
       "label_propagation_iterations": {
