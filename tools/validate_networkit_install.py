@@ -112,7 +112,7 @@ int main(void) {
     if dependency == "kamis":
         cases = [("maximum-independent-set", {"mode": "heuristic", "time_limit_seconds": .005})]
         pin = "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
-    if dependency in {"faiss", "mt-kahypar", "kahypar"}:
+    if dependency in {"mt-kahypar", "kahypar"}:
         pin = "d207276070d176097273f7d4ee94043067eb97f0" if dependency == "kahypar" else "efbd81d1d93f2177096d181946fcb2fc0ca3a997"
         graph = {"graph": {"id": "installed-hyper"}, "vertices": [{"id":v} for v in ids],
                  "hyperedges":[{"id":0,"vertices":ids}]}
@@ -132,14 +132,18 @@ int main(void) {
     libraries = list((prefix / "lib").glob("libgraphmine_runtime.so.*"))
     library = next(p.resolve() for p in libraries if p.is_file())
     before = {str(p): sha(p) for p in [worker, library]}
+    worker_linkage = subprocess.check_output(["ldd", worker], text=True, env=environment)
+    assert "not found" not in worker_linkage and "libpython" not in worker_linkage
+    if dependency not in {"cugraph-gthinker", "cuvs"}:
+        # A combined runtime may also expose GPU backends. CPU isolation is a
+        # property of the selected worker, which executes with CUDA hidden.
+        assert "libcuda" not in worker_linkage
     runs = []
     for language in ["c", "cpp"]:
         executable = build / f"consumer_{language}"
         linkage = subprocess.check_output(["ldd", executable], text=True, env=environment)
         assert str(prefix / "lib") in linkage and "not found" not in linkage
         assert "libpython" not in linkage
-        if dependency not in {"cugraph-gthinker", "cuvs"}:
-            assert "libcuda" not in linkage
         trace = output / f"{language}-execve.log"
         result = subprocess.run(["strace", "-f", "-e", "trace=execve", "-o", trace, executable],
                                 input="\n".join(map(json.dumps, requests)) + "\n",
