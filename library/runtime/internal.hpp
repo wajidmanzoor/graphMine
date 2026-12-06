@@ -147,6 +147,12 @@ std::vector<std::vector<VertexIndex>> cugraph_walks(const WeightedGraph&,
                                                     const std::vector<VertexIndex>&, std::uint64_t,
                                                     const std::string&, double, double,
                                                     std::uint64_t, int, Work&);
+std::vector<double> cugraph_similarity(const WeightedGraph&,
+    const std::vector<std::pair<VertexIndex, VertexIndex>>&, const std::string&, int, Work&);
+std::vector<std::uint64_t> cugraph_degrees(const WeightedGraph&, bool, int, Work&);
+std::vector<std::uint64_t> cugraph_vertex_triangles(const WeightedGraph&, int, Work&);
+std::vector<std::size_t> cugraph_communities(const WeightedGraph&, const std::string&,
+    double, std::uint64_t, int, Work&);
 std::vector<double> cugraph_betweenness(const WeightedGraph&, int, Work&);
 struct SampledBetweenness {
   std::vector<double> values;

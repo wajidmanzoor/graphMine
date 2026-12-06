@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "761fcc14c24a057eaf28451a73676d568c0f0a5e3e6b56d8ff7e589be6283d69",
+    "catalog/algo.json": "0bf494f2f081c21e542385c0ba1be6e6d01a7066d1a48b8fc18b318eb828e70b",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -45,8 +45,8 @@
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
     "library/manifests/graphlet_atlas.json": "5b393cf1f14ba4f03e88f1c6194a88bc884084e367b1ec53a7d04f457e6cddaa",
-    "library/manifests/graphmine_catalog.json": "7e17d5d370d2810073fa96ba10ca9e0f471db5db48acda3c74d78aaef040bc18",
-    "library/manifests/graphmine_manifest.json": "507fa9f04fd5c630db84166214afe30ede4f3a81741eb995bbda66960eabbfcd",
+    "library/manifests/graphmine_catalog.json": "0fd034ab75a35c0a5a0b713afbfb8754a837beccd1e6cdf70eda2ec003c66613",
+    "library/manifests/graphmine_manifest.json": "0634c15f902291e32867eef1e34ae6c72f77e8c30230b41f2147dc7923d526be",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
     "library/manifests/problems.json": "40934fe801e45ba3709d002fb0250a60754248aa42e6b18052bd1cd5c4cf3149",
     "library/runtime/CMakeLists.txt": "3a3f889b89fbccd136776c235f64d90a001a743cb7a36042882589bb03e183b3",
@@ -60,7 +60,7 @@
     "library/runtime/cugraph.cpp": "00051f2f671ce90ed0310ac2c808f55275f5029f502d3c1a88a39ddc7effd375",
     "library/runtime/cugraph_cpp.cpp": "5239a25947c37c29ba2dd69a8bfacbd8311ac6f95f3e710b29aa8a8eba4e822d",
     "library/runtime/cugraph_cpp_stub.cpp": "93edf3c7e7bbff5cce63625dc9dac6c271dec85b4a9b6e9a7810f3580319810d",
-    "library/runtime/cugraph_reference.cpp": "ff15e7f0c909d4b7a80c7b7edf8c871a0fe02a1226fa8a4c9008d820f77db0ef",
+    "library/runtime/cugraph_reference.cpp": "4423575eed745735d96148a770e87300690d0a7a04167e5c132a05790484cc89",
     "library/runtime/device_stub.cpp": "f6c338645e64d3e255365fd8a0cc845684985e11ed3332bfea62a62ec8c28730",
     "library/runtime/dynamic_input.hpp": "f66e64cf6b3a7bc520454334603923a3ccc75a68331dfd5938f08463d137b927",
     "library/runtime/edge_set_input.hpp": "1295f7b9e4202a34510d1af62235ac5b1608c9005d75c2f8fb7b6227a755836b",
@@ -72,10 +72,10 @@
     "library/runtime/families/anomalies.cpp": "b529cfc65aeb8da2842274ae602d14fd54eed9e1827759a04401bb55ad35b96f",
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
     "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
-    "library/runtime/families/centrality_measures.cpp": "f5faf1010d88be6f795a70a01f3b3b4c648f270dc8100ef58cf88940f781fbf8",
+    "library/runtime/families/centrality_measures.cpp": "552c1ff17cbe39f259aaf6f8ce029510cc388116415342682518a45e5d6bcdf8",
     "library/runtime/families/cliques.cpp": "ad8e951092964913f8af753c8c0f4bcdece5deeb284beb3f7aed365bafb68278",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "a31057092c0c0f316bedf8892af93f3fe06f64fd1428a436ecc3e49dc9b387cc",
+    "library/runtime/families/common.cpp": "857d5fc70e27786f5af13e33805b99c12f5c760360935b279e038aa27f57a886",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -93,14 +93,14 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "2efaa3dd664bbb9e12abb4459ae61ee526aa406b4c1ebaafb7c2731aabcb71dd",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "20ebc2e0fe13f6f482e31494e8647895873bad32056ab0f127cb807ddbe8e50c",
+    "library/runtime/families/partitioning.cpp": "ba921f44d523f04a7cd90c55eb15d5aefd5c4dde430a0b10e55a70bf9c5e32a6",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "8d52ec6af84ed17d7282ba1b6919f8f6d1ec501c96f1a5c79612b38e855ed530",
-    "library/runtime/families/patterns.cpp": "35a87051270bd3df32a03176c66981f53ac0e4b4a37e76f3dbb639b9676c6628",
+    "library/runtime/families/patterns.cpp": "a61e56b2eb87936205b08f44387ceb097e7e2a8fe1cbcf818b59b0e7aa05f402",
     "library/runtime/families/queries.cpp": "b2f250b94834770aa81153c210cee5d4b6d44b45492adc1a42721672154d2e25",
     "library/runtime/families/reachability.cpp": "90ba7c2b0ad818b82e320b90105286067db48278d142062dbfa579e21c84e399",
     "library/runtime/families/sampling.cpp": "f04b0d4b3e09f33919a48e2afd494915f9559b3af8ec3f056d25a11cae9407f4",
-    "library/runtime/families/similarity.cpp": "35a9c5dce78f96e43b3d16118533ddf76d6cb6c652bf96400bd93f92f99a70fb",
+    "library/runtime/families/similarity.cpp": "beac3666a0bd62229a50f55f82e168c018cd1f53030b6c3a905b8592ffc09c07",
     "library/runtime/families/simrank.cpp": "816c915acc474ce9f995bfa2f9c64fb36c83f1719dee10099f747d35d9367548",
     "library/runtime/families/sparsification.cpp": "6f199f6514de2b1d16c33783584f1de590781e79b76b7de94f27b9b8020a7cf8",
     "library/runtime/families/spectral.cpp": "977f2dab5b52c0d654dd4c4ffefc12904cc004577b4837f030d4e908c8b3e5d7",
@@ -119,12 +119,12 @@
     "library/runtime/flow_input.hpp": "c06e0ea5b10dfc764d208224d0eb5f099ed57f335dcfcba37595b7e2dc2d8570",
     "library/runtime/force_layout.hpp": "b177fc6e052c766d4f9c0b169766699f4fa69d19bbf8552fab2ec6b979596607",
     "library/runtime/frequent_input.hpp": "ffed947b3ea6675d088c6df661fc4b9c76549c428a59f9917cc7d5bd58427799",
-    "library/runtime/gpu_stub.cpp": "b44d731dcf7d51b93bd9db638e8f7a4acfd4bada42f1cb6ebc91ea65b5c85adc",
+    "library/runtime/gpu_stub.cpp": "6b12bf73ba4bcd6f35688e5d4d8290e8e477f5bd7d8f446907351c3a19d2aa36",
     "library/runtime/graph_output.cpp": "94495ac21efaa32a766078ac208ea17b16cb03b3f9d3145e0b66a0e25b7475d2",
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "2ff8428e3c3425e60430001ce40a4d7868a517e456e10a9c8d301d220476210e",
+    "library/runtime/internal.hpp": "1600e572526751ba29923315754d78b2ce5b0c238abff9ec8ddae2988c23f319",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -146,7 +146,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "31240da58a084738dbe864cacede1b750237394c647bf5f99dd663c49a6b3b24",
+    "library/runtime/registry.cpp": "06ef926139360247a540ffbb4b7d75af086496662c7fc61ce5c7d457f1303cb1",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "59b864bdb40911c5d00da6612b082e7e34a6a40adc3123583835fd88d0b7a248",
@@ -344,7 +344,7 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "e1a6e2e004a666594fafd3b7bd7161db13325df26c3d7d9f335bcf6ad9f32f30",
+    "python/graphmine/graphmine/_catalog.json": "8d6017f50808f58401d70bf82cc7ad258273cbfcdc6969314b1e073fb78ae820",
     "python/graphmine/graphmine/_families.py": "cd536125f85dddfc9035e453f31936c58ca900c6756e8779efa51d6fa1a635a4",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
@@ -393,7 +393,7 @@
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
     "python/graphmine/graphmine/native/__init__.py": "952bbe9f768b961b49197f2a84f5fc18101f77c7f3d5c04ceea96a5ba50a3eb8",
     "python/graphmine/graphmine/native_inputs.py": "257eae194635fdc33c3864ba9a26664357d40f5474afcbe0e775b8a8d6b08964",
-    "python/graphmine/graphmine/ports.py": "e6c58e4977bdc49e81f2de1ae74fba565dbf102e76dc695c4f39286da951ded6",
+    "python/graphmine/graphmine/ports.py": "36448ae40ff20b06ce59afe85d703ab1ac6f714b3c2b619156c3615d42a48473",
     "python/graphmine/graphmine/reference.py": "72569ffb17f63f5f14e3b252f5f18c221e737034b653bf02c9325e0c2aaa7a78",
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
     "python/graphmine/graphmine/reference_evidence.py": "5b65e4ccf5dcad46acba635db72659542c87960c8f2a14e1c0753125378684aa",
@@ -5603,7 +5603,7 @@
         "topic_id": "community_detection",
         "family": "communities",
         "title": "Divide a network into communities",
-        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+        "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
         "input_kind": "graph",
         "parameters": {
           "quality_function": {
@@ -5657,6 +5657,9 @@
             "choices": [
               "objective_optimization",
               "label_propagation",
+              "louvain",
+              "leiden",
+              "ecg",
               "infomap"
             ]
           },
@@ -5720,6 +5723,42 @@
             "license": "GPL-3.0-or-later",
             "source": "https://github.com/mapequation/infomap",
             "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a"
+          },
+          {
+            "id": "libcugraph-ensemble-clustering-ecg",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-leiden-community-detection",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-louvain-modularity-optimization",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "approximate",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "gleiden",
@@ -6473,7 +6512,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "exact",
@@ -6486,7 +6525,7 @@
         "topic_id": "triangle_counting_listing",
         "family": "motifs",
         "title": "Count or list triangles",
-        "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+        "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -6515,6 +6554,10 @@
           "groups": {
             "type": "vertex_groups",
             "availability": "runtime_checked"
+          },
+          "scores": {
+            "type": "vertex_scores",
+            "availability": "runtime_checked"
           }
         },
         "backends": [
@@ -6522,6 +6565,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "libcugraph-vertex-triangle-counting",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           },
           {
             "id": "tot",
@@ -6590,7 +6645,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "lemon",
@@ -6671,7 +6726,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "backend_dependent",
@@ -6726,7 +6781,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "exact",
@@ -6768,7 +6823,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "ecl-scc",
@@ -6864,7 +6919,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "numerical",
@@ -6910,6 +6965,18 @@
             "id": "cpp",
             "device": "cpu",
             "compiled": true
+          },
+          {
+            "id": "libcugraph",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "exact",
@@ -6970,7 +7037,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "turbo-bc",
@@ -6981,7 +7048,7 @@
           {
             "id": "libcugraph-sampled-betweenness",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7055,7 +7122,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7162,7 +7229,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7511,7 +7578,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false,
+            "compiled": true,
             "runtime": "native",
             "language": "CUDA/C++",
             "library": "cuGraph",
@@ -7646,7 +7713,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "kpar",
@@ -7669,7 +7736,7 @@
         "topic_id": "link_prediction",
         "family": "similarity",
         "title": "Score potential links from local neighborhoods",
-        "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+        "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
         "input_kind": "graph",
         "parameters": {
           "scoring_measure": {
@@ -7723,14 +7790,38 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
+          },
+          {
+            "id": "libcugraph-overlap-coefficient-link",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
+          },
+          {
+            "id": "libcugraph-sorensen-dice-link",
+            "device": "gpu",
+            "compiled": true,
+            "runtime": "native",
+            "language": "CUDA/C++",
+            "library": "cuGraph",
+            "quality": "exact",
+            "license": "Apache-2.0",
+            "source": "https://github.com/rapidsai/cugraph",
+            "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"
           }
         ],
         "quality": "numerical",
         "implementation_language": "c++/cuda",
         "evidence_status": "requires_matching_validation_report",
         "gpu_limitations": [
-          "Only scoring_measure=jaccard"
+          "Each dedicated cuGraph backend requires its declared scoring_measure"
         ]
       },
       {
@@ -7886,7 +7977,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "stochastic",
@@ -8033,7 +8124,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           }
         ],
         "quality": "exact",
@@ -8496,7 +8587,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "acctd",
@@ -8545,7 +8636,7 @@
           {
             "id": "libcugraph",
             "device": "gpu",
-            "compiled": false
+            "compiled": true
           },
           {
             "id": "kcore-gpu",
@@ -8793,7 +8884,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "51d4ab32a8d7af746d96c0125f531154205604c78ee87adb46b7fc63c2acca6d",
+    "implementation_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
     "python_runtime_required": false,
     "file_readers": [
       {

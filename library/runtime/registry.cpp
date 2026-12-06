@@ -100,6 +100,9 @@ const std::vector<Problem>& definitions() {
           {"source_commit", "8ff922fabf4521cf540a7ac3cfae857f7edc6f10"}};
     };
     const json::array spectral_gpu{extension_backend("libcugraph", "exact")};
+    auto link_backends = gpu;
+    link_backends.push_back(extension_backend("libcugraph-overlap-coefficient-link", "exact"));
+    link_backends.push_back(extension_backend("libcugraph-sorensen-dice-link", "exact"));
     const auto networkit_backend = [](const char* id, const char* quality) {
       return json::object{{"id", id}, {"device", "cpu"}, {"compiled", networkit_compiled()},
           {"runtime", "native"}, {"language", "C++"}, {"library", "NetworKit"},
@@ -836,17 +839,21 @@ const std::vector<Problem>& definitions() {
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
-              "modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses "
-              "the two-level map equation and returns independently checked codelength_bits.",
+              "modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg "
+              "call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation "
+              "and returns independently checked codelength_bits.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "infomap"})},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "louvain", "leiden", "ecg", "infomap"})},
                {"label_propagation_iterations", positive(1000)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
-              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend}),
+              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend,
+               extension_backend("libcugraph-ensemble-clustering-ecg", "approximate"),
+               extension_backend("libcugraph-leiden-community-detection", "approximate"),
+               extension_backend("libcugraph-louvain-modularity-optimization", "approximate")}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",
@@ -981,10 +988,13 @@ const std::vector<Problem>& definitions() {
         {card("triangle-counting", "triangle_counting_listing", "Count or list triangles",
               "Count three-vertex cliques of an undirected graph. Discard loops and collapse "
               "duplicate edges; weights are ignored. GPU enumeration uses native CPU "
-              "materialization with count verification.",
+              "materialization with count verification. The cuGraph vertex-count profile also "
+              "returns per-vertex triangle counts in its complete scores port.",
               {{"mode", mode}, {"result_limit", limit}},
-              {{"count", port("scalar")}, {"groups", port("vertex_groups")}},
-              {json::object{{"id", "tot"},
+              {{"count", port("scalar")}, {"groups", port("vertex_groups")},
+               {"scores", port("vertex_scores")}},
+              {extension_backend("libcugraph-vertex-triangle-counting", "exact"),
+               json::object{{"id", "tot"},
                             {"device", "gpu"},
                             {"compiled", original_triangles_compiled("tot")}},
                json::object{{"id", "wetric"},
@@ -1050,7 +1060,7 @@ const std::vector<Problem>& definitions() {
               {{"normalized", parameter("boolean", true)},
                {"direction_mode",
                 choice("outgoing", {"outgoing", "incoming", "both", "undirected_projection"})}},
-              {{"scores", port("vertex_scores")}}, {}),
+              {{"scores", port("vertex_scores")}}, spectral_gpu),
          degree_centrality},
         {card("betweenness-centrality", "centrality_influential_node_mining",
               "Rank vertices that connect shortest paths",
@@ -1128,7 +1138,7 @@ const std::vector<Problem>& definitions() {
         {card("link-prediction", "link_prediction",
               "Score potential links from local neighborhoods",
               "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight "
-              "local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped "
+              "local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped "
               "output is explicitly incomplete.",
               {{"scoring_measure",
                 choice("jaccard",
@@ -1137,7 +1147,7 @@ const std::vector<Problem>& definitions() {
                {"candidate_pairs", parameter("array", nullptr, false, true)},
                {"exclude_existing_edges", parameter("boolean", true)},
                {"top_k", positive(nullptr, true)}},
-              {{"pairs", port("table")}}, gpu),
+              {{"pairs", port("table")}}, link_backends),
          link_prediction},
         {card("maximal-independent-set", "maximal_independent_set",
               "Find a non-conflicting group that cannot be extended",
@@ -1463,7 +1473,7 @@ const std::vector<Problem>& definitions() {
                         "unweighted outgoing directed edges, dangling mass to seeds; epsilon is a "
                         "sampling parameter, no certified convergence tolerance; random_seed<=INT32_MAX"};
       if (id == "link-prediction")
-        metadata["gpu_limitations"] = json::array{"Only scoring_measure=jaccard"};
+        metadata["gpu_limitations"] = json::array{"Each dedicated cuGraph backend requires its declared scoring_measure"};
       if (id == "single-source-shortest-paths" || id == "many-source-shortest-paths")
         metadata["gpu_limitations"] = json::array{
             "Path cost bounds must fit float64; integral costs beyond 2^53 require CPU"};

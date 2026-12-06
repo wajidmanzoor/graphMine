@@ -1,4 +1,13 @@
-# Extension status — High-priority library integration
+# Extension status — library integration
+
+The remaining public cuGraph batch adds seven profiles (CSV 146, 157, 158,
+202, 254, 255, 276) with focused acceptance complete and the shared full
+Python/agent checkpoint pending. No additional candidate is marked done.
+CSV 9 lacks a usable entrypoint at the verified source pin; CSV 253 fails
+canonical cosine semantics. Both are explicitly deferred. See
+[candidate review](cugraph_remaining_review.json) and
+[measured evidence](cugraph_remaining_checks.json).
+
 
 Boost PR #14 passed all final CI jobs and merged into `expandLib` as
 `c2904f7b`. LAGraph passed all three final CI jobs and merged as `1b0fbf9b` through [PR #15](https://github.com/wajidmanzoor/graphMine/pull/15),
@@ -104,8 +113,8 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 ## Counts
 
-There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 10 LAGraph/private-fork/METIS/Mt-KaHyPar/KaMIS/KaHyPar/cuVS/Infomap candidates passed focused validation and await the shared regression checkpoint.**
+There are 396 rows marked integrate, 29 source-present records, 17 deferrals and 2 duplicate records rejected.
+**14 candidates are done; 18 candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -626,6 +635,24 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 `expandLib` as `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
 
 
+## Remaining cuGraph acceptance
+
+At this branch's base, 14 candidates are done and 12 candidates have focused
+validation pending the shared regression checkpoint. The complete inventory
+has 396 integrate, 29 source-present, 17 defer and 2 reject actions across all
+444 input records. Action counts do not imply runnable coverage.
+
+The seven new profiles use the same unmodified Apache-2.0 public source and
+verified cuGraph 26.10 package already used by the first cuGraph batch.
+Community methods are explicit heuristic modes. Degree, overlap, Sørensen,
+and triangle outputs preserve exact normalized-graph contracts and restored
+mixed-type IDs. Per-vertex triangle counts have a complete typed scores port;
+GPU enumeration retains the existing native CPU materialization/count check.
+
+The scoped validation report records source/binary hashes, actual calls,
+wall times, CUDA-off unavailability, and all development corrections. Full
+Python/agent regression and Phase 6 benchmarks/model training remain pending.
+
 ## High gBolt focused acceptance
 
 CSV 283 calls unchanged pinned gSpan through an isolated native CPU executable.
@@ -647,3 +674,11 @@ The immutable library reports retain their original source snapshots. Combined
 native execution evidence and full Python/agent acceptance will be rebuilt at
 the shared checkpoint; the merge does not claim that old evidence covers new
 combined sources.
+
+
+The native stack through gBolt and the seven cuGraph profiles is now combined.
+The community schema is the union of objective optimization, label propagation,
+Louvain, Leiden, ECG and Infomap; its default remains objective optimization.
+Affected GPU fixtures and exact-twin/catalog/evidence checks passed after the
+merge. Original per-library reports keep their original source snapshots;
+combined broad acceptance and native admission evidence remain pending.

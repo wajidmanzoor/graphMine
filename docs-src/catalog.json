@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "51d4ab32a8d7af746d96c0125f531154205604c78ee87adb46b7fc63c2acca6d",
+  "native_implementation_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
   "source_sha256": {
-    "catalog/algo.json": "761fcc14c24a057eaf28451a73676d568c0f0a5e3e6b56d8ff7e589be6283d69",
-    "catalog/artifact_sources.json": "45f26f5f7144fab9ce6dc96ee7cc664e8303ef117f9d05a40b99f7f95ce4c887",
+    "catalog/algo.json": "0bf494f2f081c21e542385c0ba1be6e6d01a7066d1a48b8fc18b318eb828e70b",
+    "catalog/artifact_sources.json": "fc1d397af0e8bd4846c1b1250c6c903648d12a9ae8418d3521f4822244ff4e9d",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
     "catalog/problems.json": "679c47f5c5b0dc9ff49225179783308598d03ba8e68625f3cc5657f320e08e2a",
@@ -19,13 +19,13 @@
     "problems/07_k_core_decomposition/problem.json": "757585dcc3b66406e6084398ea54bcd1633fffd04df60577e7b8b013a3da5ac8",
     "problems/08_k_truss_decomposition/problem.json": "1f74199e32ca502b07ce09bbca770b51269a74201e2d254412d8e36842911afd",
     "problems/09_maximal_biclique_enumeration/problem.json": "65ed65ac12072384c894d4a28839753988fe2350c83190e3fc89b08aeb9bca4b",
-    "problems/10_triangle_counting_listing/problem.json": "69e6e9cb5fea4e989042b63b479eaf9602bd608a730596eade9704d0729608ab",
+    "problems/10_triangle_counting_listing/problem.json": "a509acd42c99b4b4ebe1727246900891fc5f894a59bc19396562f6c6d0f2fb72",
     "problems/11_graph_motif_counting/problem.json": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "4ecda564aacebed42065323dddaa03f65e042c87829c350e34f88a855ff17b7a",
+    "problems/16_community_detection/problem.json": "ab0712c163bfb44051ca90a4179affb68252e23de256b760d02d66ffdf575a30",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
     "problems/18_centrality_influential_node_mining/problem.json": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
     "problems/19_link_prediction/problem.json": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
@@ -90,7 +90,7 @@
     "formal_problems": 74,
     "utility_problems": 1,
     "operations": 90,
-    "research_algorithms": 239
+    "research_algorithms": 246
   },
   "families": [
     {
@@ -3852,9 +3852,12 @@
             "allowed_values": [
               "objective_optimization",
               "label_propagation",
+              "louvain",
+              "leiden",
+              "ecg",
               "infomap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -3918,7 +3921,8 @@
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
-          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition."
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -4017,6 +4021,36 @@
           "venue": "Pinned LAGraph 1.2.2 source",
           "publication_url": null,
           "code_url": "https://github.com/GraphBLAS/LAGraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_146_cugraph",
+          "title": "Pinned cuGraph cugraph_ecg",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_157_cugraph",
+          "title": "Pinned cuGraph cugraph_leiden",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_158_cugraph",
+          "title": "Pinned cuGraph cugraph_louvain",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": null,
           "note": null
         },
@@ -5172,6 +5206,16 @@
           "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
+        },
+        {
+          "paper_id": "extension_csv_202_cugraph",
+          "title": "Pinned cuGraph cugraph_degrees",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -5967,6 +6011,26 @@
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/19_link_prediction/papers/2026_cugraph_sorensen/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "extension_csv_254_cugraph",
+          "title": "Pinned cuGraph cugraph_overlap_coefficients",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_255_cugraph",
+          "title": "Pinned cuGraph cugraph_sorensen_coefficients",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -6447,7 +6511,7 @@
           {
             "name": "per_vertex_count",
             "type": "map<vertex_id,integer>",
-            "description": "Triangles containing each vertex."
+            "description": "Triangles containing each vertex. The pinned cuGraph vertex-count profile exposes these integer counts as a complete typed scores port; global count and optional groups retain their existing meanings."
           },
           {
             "name": "per_edge_count",
@@ -6559,6 +6623,16 @@
           "publication_url": "https://doi.org/10.1109/TPDS.2025.3627974",
           "code_url": "https://github.com/WXZ0v0/EDTC",
           "collection_metadata": "problems/10_triangle_counting_listing/papers/2026_edtc/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "extension_csv_276_cugraph",
+          "title": "Pinned cuGraph cugraph_triangle_count",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/rapidsai/cugraph",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -12493,7 +12567,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -12527,7 +12601,7 @@
         {
           "id": "libcugraph-sampled-betweenness",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -12982,7 +13056,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -13420,7 +13494,7 @@
       "problem_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -13474,6 +13548,9 @@
           "choices": [
             "objective_optimization",
             "label_propagation",
+            "louvain",
+            "leiden",
+            "ecg",
             "infomap"
           ]
         },
@@ -13580,6 +13657,83 @@
             "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
             "validation": "independent map equation and rational modularity; no optimality claim",
             "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt"
+          }
+        },
+        {
+          "id": "libcugraph-ensemble-clustering-ecg",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_ecg",
+            "method": "ecg explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "ensemble_size": 16,
+            "min_weight": 0.05,
+            "quality_score": "diagnostic modularity of original weights",
+            "resolution": "0 < resolution <= 1",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-leiden-community-detection",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_leiden",
+            "method": "leiden explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "theta": 1.0,
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-louvain-modularity-optimization",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "approximate",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_louvain",
+            "method": "louvain explicitly required",
+            "solution_quality": "heuristic only",
+            "quality_function": "modularity only",
+            "max_level": 100,
+            "threshold": 1e-07,
+            "seed": "only zero; upstream exposes no seed argument",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -13739,7 +13893,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -13867,6 +14021,32 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "libcugraph",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_degrees",
+            "arithmetic": "int32 upstream counts; exact rational normalization",
+            "direction_modes": [
+              "outgoing",
+              "incoming",
+              "both",
+              "undirected_projection"
+            ],
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -14526,7 +14706,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16506,7 +16686,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16876,7 +17056,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17270,7 +17450,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17438,7 +17618,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17591,7 +17771,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -18021,7 +18201,7 @@
       "problem_id": "link_prediction",
       "family": "similarity",
       "title": "Score potential links from local neighborhoods",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "input_kind": "graph",
       "parameters": {
         "scoring_measure": {
@@ -18086,7 +18266,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -18097,6 +18277,50 @@
           "limits": {
             "profile_quality": "numerical",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "libcugraph-overlap-coefficient-link",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_overlap_coefficients",
+            "scoring_measure": "overlap required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "libcugraph-sorensen-dice-link",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_sorensen_coefficients",
+            "scoring_measure": "sorensen required",
+            "weight_mode": "unweighted neighborhoods",
+            "arithmetic": "float64",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {
@@ -18161,7 +18385,7 @@
       "implementation_language": "c++/cuda",
       "evidence_status": "requires_matching_validation_report",
       "gpu_limitations": [
-        "Only scoring_measure=jaccard"
+        "Each dedicated cuGraph backend requires its declared scoring_measure"
       ]
     },
     {
@@ -18312,7 +18536,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -20793,7 +21017,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21065,7 +21289,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21763,7 +21987,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -22297,7 +22521,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -22474,7 +22698,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": false,
+          "compiled": true,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -23191,7 +23415,7 @@
       "problem_id": "triangle_counting_listing",
       "family": "motifs",
       "title": "Count or list triangles",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -23220,6 +23444,10 @@
         "groups": {
           "type": "vertex_groups",
           "availability": "runtime_checked"
+        },
+        "scores": {
+          "type": "vertex_scores",
+          "availability": "runtime_checked"
         }
       },
       "backends": [
@@ -23237,6 +23465,29 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "libcugraph-vertex-triangle-counting",
+          "device": "gpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "CUDA/C++",
+          "library": "cuGraph",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/cugraph",
+          "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+            "upstream_entrypoint": "cugraph_triangle_count",
+            "max_vertices": 65536,
+            "count": "sum upstream per-vertex counts / 3",
+            "enumeration": "native CPU materialization independently checked against GPU count",
+            "vertex_counts": "result.vertex_triangle_counts contains typed vertex IDs and exact counts",
+            "license_file": "library/third_party/cugraph/upstream/LICENSE"
           }
         },
         {

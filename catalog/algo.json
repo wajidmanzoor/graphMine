@@ -1959,7 +1959,7 @@
   "community-detection": {
     "cpp": {
       "title": "Divide a network into communities — cpp",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -1976,7 +1976,7 @@
     },
     "networkit-label-propagation-lpa": {
       "title": "Divide a network into communities — networkit-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "networkit-label-propagation-lpa",
       "device": "cpu",
       "runtime": "native",
@@ -2003,7 +2003,7 @@
     },
     "lagraph": {
       "title": "Divide a network into communities — lagraph",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "lagraph",
       "device": "cpu",
       "runtime": "native",
@@ -2026,7 +2026,7 @@
     },
     "infomap": {
       "title": "Divide a network into communities — infomap",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "infomap",
       "device": "cpu",
       "runtime": "native",
@@ -2047,9 +2047,89 @@
         "license_file": "library/third_party/infomap/upstream/LICENSE_GPLv3.txt"
       }
     },
+    "libcugraph-ensemble-clustering-ecg": {
+      "title": "Divide a network into communities — libcugraph-ensemble-clustering-ecg",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "backend_id": "libcugraph-ensemble-clustering-ecg",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_ecg",
+        "method": "ecg explicitly required",
+        "solution_quality": "heuristic only",
+        "quality_function": "modularity only",
+        "max_level": 100,
+        "threshold": 1e-07,
+        "ensemble_size": 16,
+        "min_weight": 0.05,
+        "quality_score": "diagnostic modularity of original weights",
+        "resolution": "0 < resolution <= 1",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "libcugraph-leiden-community-detection": {
+      "title": "Divide a network into communities — libcugraph-leiden-community-detection",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "backend_id": "libcugraph-leiden-community-detection",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_leiden",
+        "method": "leiden explicitly required",
+        "solution_quality": "heuristic only",
+        "quality_function": "modularity only",
+        "max_level": 100,
+        "theta": 1.0,
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "libcugraph-louvain-modularity-optimization": {
+      "title": "Divide a network into communities — libcugraph-louvain-modularity-optimization",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "backend_id": "libcugraph-louvain-modularity-optimization",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "approximate",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_louvain",
+        "method": "louvain explicitly required",
+        "solution_quality": "heuristic only",
+        "quality_function": "modularity only",
+        "max_level": 100,
+        "threshold": 1e-07,
+        "seed": "only zero; upstream exposes no seed argument",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
     "gleiden": {
       "title": "Divide a network into communities — gleiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "gleiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2067,7 +2147,7 @@
     },
     "parallel-louvain": {
       "title": "Divide a network into communities — parallel-louvain",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "parallel-louvain",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2086,7 +2166,7 @@
     },
     "parallel-leiden": {
       "title": "Divide a network into communities — parallel-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "parallel-leiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2105,7 +2185,7 @@
     },
     "parallel-leiden-plus": {
       "title": "Divide a network into communities — parallel-leiden-plus",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "parallel-leiden-plus",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2124,7 +2204,7 @@
     },
     "networkx": {
       "title": "Divide a network into communities — networkx",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -2825,7 +2905,7 @@
   "triangle-counting": {
     "cpp": {
       "title": "Count or list triangles — cpp",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -2840,9 +2920,33 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "libcugraph-vertex-triangle-counting": {
+      "title": "Count or list triangles — libcugraph-vertex-triangle-counting",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
+      "backend_id": "libcugraph-vertex-triangle-counting",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_triangle_count",
+        "max_vertices": 65536,
+        "count": "sum upstream per-vertex counts / 3",
+        "enumeration": "native CPU materialization independently checked against GPU count",
+        "vertex_counts": "result.vertex_triangle_counts contains typed vertex IDs and exact counts",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
     "tot": {
       "title": "Count or list triangles — tot",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "backend_id": "tot",
       "device": "gpu",
       "runtime": "native",
@@ -2859,7 +2963,7 @@
     },
     "wetric": {
       "title": "Count or list triangles — wetric",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "backend_id": "wetric",
       "device": "gpu",
       "runtime": "native",
@@ -2876,7 +2980,7 @@
     },
     "cugraph": {
       "title": "Count or list triangles — cugraph",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "backend_id": "cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -2903,7 +3007,7 @@
     },
     "networkx": {
       "title": "Count or list triangles — networkx",
-      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.",
+      "description": "Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -3473,6 +3577,33 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "libcugraph": {
+      "title": "Rank vertices by their number of connections — libcugraph",
+      "description": "Exact degree scores with outgoing, incoming, both or undirected-projection semantics. Drop loops, collapse duplicate edges and ignore weights. Optional normalization divides by n-1; isolates score zero.",
+      "backend_id": "libcugraph",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_degrees",
+        "arithmetic": "int32 upstream counts; exact rational normalization",
+        "direction_modes": [
+          "outgoing",
+          "incoming",
+          "both",
+          "undirected_projection"
+        ],
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
       }
     },
     "networkx": {
@@ -4053,7 +4184,7 @@
   "link-prediction": {
     "cpp": {
       "title": "Score potential links from local neighborhoods — cpp",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -4070,7 +4201,7 @@
     },
     "libcugraph": {
       "title": "Score potential links from local neighborhoods — libcugraph",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "libcugraph",
       "device": "gpu",
       "runtime": "native",
@@ -4085,9 +4216,55 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "libcugraph-overlap-coefficient-link": {
+      "title": "Score potential links from local neighborhoods — libcugraph-overlap-coefficient-link",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "backend_id": "libcugraph-overlap-coefficient-link",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_overlap_coefficients",
+        "scoring_measure": "overlap required",
+        "weight_mode": "unweighted neighborhoods",
+        "arithmetic": "float64",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "libcugraph-sorensen-dice-link": {
+      "title": "Score potential links from local neighborhoods — libcugraph-sorensen-dice-link",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "backend_id": "libcugraph-sorensen-dice-link",
+      "device": "gpu",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "quality": "exact",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/cugraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "limits": {
+        "profile_quality": "numerical",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+        "upstream_entrypoint": "cugraph_sorensen_coefficients",
+        "scoring_measure": "sorensen required",
+        "weight_mode": "unweighted neighborhoods",
+        "arithmetic": "float64",
+        "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
     "cugraph": {
       "title": "Score potential links from local neighborhoods — cugraph",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -4114,7 +4291,7 @@
     },
     "networkx": {
       "title": "Score potential links from local neighborhoods — networkx",
-      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; GPU supports Jaccard. Candidate limits apply before top_k; capped output is explicitly incomplete.",
+      "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",

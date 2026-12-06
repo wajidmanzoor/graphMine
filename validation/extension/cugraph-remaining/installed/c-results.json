@@ -1,0 +1,1147 @@
+[
+  {
+    "parameters": {
+      "normalized": true,
+      "direction_mode": "outgoing"
+    },
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false
+        },
+        {
+          "vertex": "0",
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 1,
+          "score_exact": {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          "score_rounded": false,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "degree",
+        "direction_mode": "outgoing",
+        "weight_semantics": "unweighted",
+        "normalized": true,
+        "normalization_denominator": 2,
+        "parallel_edges": "collapse",
+        "self_loops": "discard",
+        "tie_break": "numeric IDs before strings, then ascending stored value"
+      },
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 1,
+            "score_exact": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "score_rounded": false
+          },
+          {
+            "vertex": "0",
+            "score": 1,
+            "score_exact": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "score_rounded": false
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 1,
+            "score_exact": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "score_rounded": false
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "exact_score_field": "score_exact",
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "schema_version": "2.0.0",
+    "problem": "degree-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "version": "26.10.0",
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "exact",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": false,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.228134493
+  },
+  {
+    "parameters": {
+      "mode": "enumerate",
+      "result_limit": null
+    },
+    "result": {
+      "count": 1,
+      "groups": [
+        {
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "vertex_triangle_counts": [
+        {
+          "vertex": 0,
+          "count": 1
+        },
+        {
+          "vertex": "0",
+          "count": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "count": 1
+        }
+      ]
+    },
+    "ports": {
+      "count": {
+        "type": "scalar",
+        "value": 1,
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      },
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 1
+          },
+          {
+            "vertex": "0",
+            "score": 1
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 1
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "schema_version": "2.0.0",
+    "problem": "triangle-counting",
+    "topic_id": "triangle_counting_listing",
+    "family": "motifs",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-vertex-triangle-counting",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "exact",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.018919367
+  },
+  {
+    "parameters": {
+      "scoring_measure": "overlap",
+      "candidate_pairs": [
+        [
+          0,
+          "0"
+        ]
+      ],
+      "exclude_existing_edges": false,
+      "top_k": null
+    },
+    "result": {
+      "pairs": [
+        {
+          "source": 0,
+          "target": "0",
+          "score": 0.5
+        }
+      ],
+      "candidate_count": 1
+    },
+    "ports": {
+      "pairs": {
+        "type": "table",
+        "value": [
+          {
+            "source": 0,
+            "target": "0",
+            "score": 0.5
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "schema_version": "2.0.0",
+    "problem": "link-prediction",
+    "topic_id": "link_prediction",
+    "family": "similarity",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-overlap-coefficient-link",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "exact",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.030489402
+  },
+  {
+    "parameters": {
+      "scoring_measure": "sorensen",
+      "candidate_pairs": [
+        [
+          0,
+          "0"
+        ]
+      ],
+      "exclude_existing_edges": false,
+      "top_k": null
+    },
+    "result": {
+      "pairs": [
+        {
+          "source": 0,
+          "target": "0",
+          "score": 0.5
+        }
+      ],
+      "candidate_count": 1
+    },
+    "ports": {
+      "pairs": {
+        "type": "table",
+        "value": [
+          {
+            "source": 0,
+            "target": "0",
+            "score": 0.5
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "schema_version": "2.0.0",
+    "problem": "link-prediction",
+    "topic_id": "link_prediction",
+    "family": "similarity",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-sorensen-dice-link",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "exact",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.006808566
+  },
+  {
+    "parameters": {
+      "quality_function": "modularity",
+      "resolution": 1,
+      "weight_mode": "unweighted",
+      "solution_quality": "heuristic",
+      "seed": 0,
+      "method": "ecg"
+    },
+    "result": {
+      "community_count": 1,
+      "quality_function": "modularity",
+      "optimal": false,
+      "quality_score": 0,
+      "quality_score_exact": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "quality_score_rounded": false,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "community_by_vertex": [
+        {
+          "vertex": 0,
+          "community": 0
+        },
+        {
+          "vertex": "0",
+          "community": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "community": 0
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "heuristic",
+    "diagnostics": {
+      "solver": "libcugraph-ensemble-clustering-ecg",
+      "arithmetic": "float64 upstream optimization; exact rational recomputed modularity",
+      "upstream_max_level": 100,
+      "upstream_threshold": 1e-07,
+      "upstream_ensemble_size": 16,
+      "upstream_min_weight": 0.05,
+      "quality_score_role": "diagnostic modularity on original normalized weights; ECG optimizes ensemble reweighted edges"
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-detection",
+    "topic_id": "community_detection",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-ensemble-clustering-ecg",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "approximate",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.076158332
+  },
+  {
+    "parameters": {
+      "quality_function": "modularity",
+      "resolution": 1,
+      "weight_mode": "unweighted",
+      "solution_quality": "heuristic",
+      "seed": 0,
+      "method": "leiden"
+    },
+    "result": {
+      "community_count": 1,
+      "quality_function": "modularity",
+      "optimal": false,
+      "quality_score": 0,
+      "quality_score_exact": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "quality_score_rounded": false,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "community_by_vertex": [
+        {
+          "vertex": 0,
+          "community": 0
+        },
+        {
+          "vertex": "0",
+          "community": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "community": 0
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "heuristic",
+    "diagnostics": {
+      "solver": "libcugraph-leiden-community-detection",
+      "arithmetic": "float64 upstream optimization; exact rational recomputed modularity",
+      "upstream_max_level": 100,
+      "upstream_threshold": null,
+      "upstream_theta": 1.0
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-detection",
+    "topic_id": "community_detection",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-leiden-community-detection",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "approximate",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.039431605
+  },
+  {
+    "parameters": {
+      "quality_function": "modularity",
+      "resolution": 1,
+      "weight_mode": "unweighted",
+      "solution_quality": "heuristic",
+      "seed": 0,
+      "method": "louvain"
+    },
+    "result": {
+      "community_count": 1,
+      "quality_function": "modularity",
+      "optimal": false,
+      "quality_score": 0,
+      "quality_score_exact": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "quality_score_rounded": false,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "community_by_vertex": [
+        {
+          "vertex": 0,
+          "community": 0
+        },
+        {
+          "vertex": "0",
+          "community": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "community": 0
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+        "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82"
+      }
+    },
+    "complete": true,
+    "quality": "heuristic",
+    "diagnostics": {
+      "solver": "libcugraph-louvain-modularity-optimization",
+      "arithmetic": "float64 upstream optimization; exact rational recomputed modularity",
+      "upstream_max_level": 100,
+      "upstream_threshold": 1e-07
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-detection",
+    "topic_id": "community_detection",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "graph_fingerprint": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82",
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "libcugraph-louvain-modularity-optimization",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuGraph",
+      "source_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "quality": "approximate",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:canonical-records-v1:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "9ced87d0ebbcbab75a67ec9c46d1cc02ee42bc2546f0f4efd4b792d25974ab82:55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe:9c840ec59da239151a831175170643e0492526877649904565193068202c9fff:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 10.0
+    },
+    "elapsed_seconds": 0.007887173
+  }
+]

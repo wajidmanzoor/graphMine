@@ -3184,6 +3184,9 @@
         "enum": [
           "objective_optimization",
           "label_propagation",
+          "louvain",
+          "leiden",
+          "ecg",
           "infomap"
         ]
       },
