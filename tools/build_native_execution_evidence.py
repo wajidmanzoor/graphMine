@@ -160,7 +160,7 @@ def build_record(build, source_root, directory, junit):
         ].items():
             problem, backend = key.rsplit(":", 1)
             assert count > 0
-            if backend.startswith(("networkit", "lagraph", "metis", "mt-kahypar")) or backend in {"cuplex", "fastqc"}:
+            if backend.startswith(("networkit", "lagraph", "metis", "kamis", "mt-kahypar")) or backend in {"cuplex", "fastqc"}:
                 assert json.loads(metadata.read_text()).get("native_workers") == worker_inventory, (
                     "Report does not bind the currently selected native workers"
                 )

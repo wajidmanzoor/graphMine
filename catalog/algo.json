@@ -5045,78 +5045,103 @@
   "maximum-independent-set": {
     "cpp": {
       "title": "Find the largest non-conflicting group — cpp",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
       "language": "C++",
       "library": "graphmine-native",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "GraphMine",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "cuda-ms": {
       "title": "Find the largest non-conflicting group — cuda-ms",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "cuda-ms",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "cuda-ms",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "cuda-ms",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "gpu-maximum-clique": {
       "title": "Find the largest non-conflicting group — gpu-maximum-clique",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "gpu-maximum-clique",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "gpu-maximum-clique",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "gpu-maximum-clique",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
       }
     },
     "maximum-clique-on-gpu": {
       "title": "Find the largest non-conflicting group — maximum-clique-on-gpu",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "maximum-clique-on-gpu",
       "device": "gpu",
       "execution": "not linked in this standalone build",
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "maximum-clique-on-gpu",
-      "quality": "exact",
+      "quality": "approximate",
       "license": "NOASSERTION",
       "source": "maximum-clique-on-gpu",
       "source_commit": null,
       "limits": {
-        "profile_quality": "exact",
+        "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "kamis": {
+      "title": "Find the largest non-conflicting group — kamis",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
+      "backend_id": "kamis",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "KaMIS",
+      "quality": "approximate",
+      "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+      "source": "https://github.com/KarlsruheMIS/KaMIS",
+      "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "mode": "heuristic explicitly required; default exact requests rejected",
+        "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+        "direction": "undirected",
+        "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+        "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+        "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+        "threads": 1,
+        "license_file": "library/third_party/kamis/upstream/LICENSE"
       }
     },
     "networkx": {
       "title": "Find the largest non-conflicting group — networkx",
-      "description": "Exact maximum independent set via maximum clique of the complement. Undirected simple projection; loops, duplicate edges and weights ignored. Complement construction and search are bounded.",
+      "description": "Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -5128,7 +5153,23 @@
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
-        "parameters": {},
+        "parameters": {
+          "mode": {
+            "choices": [
+              "exact"
+            ]
+          },
+          "time_limit_seconds": {
+            "choices": [
+              60.0
+            ]
+          },
+          "seed": {
+            "choices": [
+              0
+            ]
+          }
+        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed distribution version recorded per execution",

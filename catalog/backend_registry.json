@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 35,
-  "validated_backend_count": 58,
+  "validated_backend_count": 59,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1259,6 +1259,47 @@
           "validation_reports": [
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maximum-independent-set",
+      "research_problem": "maximum_independent_set",
+      "usage": "graphmine run maximum-independent-set --backend kamis --mode heuristic",
+      "backends": [
+        {
+          "id": "kamis",
+          "display_name": "KaMIS ReduMIS reductions and evolutionary search",
+          "topic": "maximum_independent_set",
+          "source_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaMIS",
+          "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+          "source": "https://github.com/KarlsruheMIS/KaMIS",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "heuristic_independent_set",
+            "independent_feasibility_check"
+          ],
+          "limits": {
+            "mode": "heuristic explicitly required; default exact requests rejected",
+            "optimality": "maximum_certified=false, even on fixtures with an optimal result",
+            "direction": "undirected",
+            "normalization": "loops dropped, parallel edges collapsed, weights ignored",
+            "integer_range": "vertices and adjacency entries <=2^29-1; seed 0..INT32_MAX",
+            "time_limit_seconds": "positive upstream search budget; outer job deadline cancels all worker processes",
+            "threads": 1
+          },
+          "validation_reports": [
+            "docs-internal/extension/high_kamis_checks.json"
           ]
         }
       ]
