@@ -1,0 +1,40 @@
+{
+  "suite": "python",
+  "root": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "build": "/tmp/graphmine-ext6-native-off/runtime",
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests",
+    "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/cpu-native-ingestion.xml"
+  ],
+  "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/cpu-native-ingestion.log",
+  "junit": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/python_analytics/cpu-native-ingestion.xml",
+  "PYTHONPATH": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/python/graphmine:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/agent/tests:/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "cuda_visible_devices": "",
+  "commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "working_tree": [],
+  "bound_files": {
+    "/tmp/graphmine-ext6-native-off/runtime/graphmine-native": "1611f0ffd8fee125ee423a35064ddeb6495c0a735edd2da556c5b23b083b235f",
+    "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b"
+  },
+  "started_utc": "2026-12-06T03:40:50.572217+00:00",
+  "wall_seconds": 797.002,
+  "exit_code": 0,
+  "bound_files_unchanged": true,
+  "junit_sha256": "076504999b0ac46cc17c4090a231b2b1407306160840458ced6c1e971dd73175",
+  "counts": {
+    "tests": 30307,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 98
+  },
+  "failed_cases": [],
+  "suite_metadata_sha256": "33a9f4e1901d17c3f71e7b6d91718cb174ba87b24f12adb1024d7e48a989a4d7",
+  "suite_source_stability": {
+    "sources_unchanged_during_run": true,
+    "contracts_unchanged_during_run": true
+  }
+}

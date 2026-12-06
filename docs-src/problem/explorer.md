@@ -122,7 +122,6 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/local_clustering_coefficient"></span>
 <span id="problem/maximal_k_plex_counting"></span>
 <span id="problem/edge_betweenness_centrality"></span>
-<span id="problem/negative_edge_sampling"></span>
 <span id="problem/current_flow_centrality"></span>
 <span id="problem/structural_holes"></span>
 <span id="problem/subgraph_centrality"></span>
@@ -168,8 +167,10 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/maximum_cut"></span>
 <span id="problem/graph_generators"></span>
 <span id="problem/line_graph_projection"></span>
+<span id="problem/negative_edge_sampling"></span>
 <span id="problem/graph_summarization"></span>
 <span id="problem/resistance_distance"></span>
 <span id="problem/spectral_embedding"></span>
 <span id="problem/graph_isomorphism_canonical_labeling"></span>
+<span id="problem/graph_reordering"></span>
 </div>

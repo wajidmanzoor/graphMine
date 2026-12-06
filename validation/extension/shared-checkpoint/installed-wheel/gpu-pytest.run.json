@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "/dev/null",
+    "--rootdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "--confcutdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "-p",
+    "gpu_installed_plugin",
+    "-p",
+    "no:cacheprovider",
+    "--import-mode=importlib",
+    "-q",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_nx_cugraph_extension.py",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_cupy_extension.py",
+    "--junitxml",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/gpu.xml"
+  ],
+  "seconds": 6.891003014054149,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu-pytest.log"
+}

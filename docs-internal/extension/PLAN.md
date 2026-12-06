@@ -1,6 +1,6 @@
 # Extension integration plan — gate S1
 
-Latest update (2026-12-06 UTC): S3 inclusion approved; 396 integrate, 29 source-present, 17 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+Latest update (2026-12-06 UTC): the frozen library checkpoint has 220 fixture-backed candidate rows (162 Python, 58 native); 224 rows have no fixture-backed integration. Of the 220 covered rows, 43 retain named-method omissions and nine have other scope qualifications. Shared final-head checks are pending. The action ledger has 393 integrate, 29 source-present, 20 defer (including the explicit Rabbit exclusion) and two duplicate rejections. S1, S2 and S3 are approved; the no-code CSV was waived. See [STATUS.md](STATUS.md), [inventory_checkpoint.json](inventory_checkpoint.json) and [remaining_work.csv](remaining_work.csv). The Phase 0 counts below are historical.
 
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
@@ -662,6 +662,10 @@ It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
 
+## Boost.Graph graph-reordering contract
+
+CSV349 adds `graph-reordering` to preparation as formal126. Reverse Cuthill-McKee returns a permutation and inverse mapping plus measured adjacency bandwidth; it is a heuristic without a minimum-bandwidth or improvement guarantee. No new family is needed. Gorder and Rabbit Order are not included.
+
 
 ## Remaining public cuGraph C APIs
 
@@ -712,6 +716,18 @@ CSV 354/363/415/418 use the exact planned unchanged source pin. Four explicit ba
 
 CSV353/416 use pinned unchanged CPU runtime, original example models and subgraph APIs. The optional prerequisite extra plus source builder is documented. Public and installed API checks passed; shared regression and Phase6 remain pending. [Measured report](dgl_checks.json).
 
+## Scikit-learn focused acceptance
+
+CSV150/386 add original spectral clustering and contract-compatible spectral embedding at verifiedrelease1.9.1. Independent objective/eigenspace, installed-package and CUDA-off checks passed. Full checkpoint remains pending. [Measured report](sklearn_checks.json).
+
 ## SciPy focused acceptance
 
 CSV294/378 add original Jonker–Volgenant assignment, Lanczos and LOBPCG with verified release source and explicit bounds. Public/installed API and independent parity checks passed; native build reused unchanged. Shared checkpoint remains pending. [Measured report](scipy_checks.json).
+
+## CuPy focused acceptance
+
+CSV377/379 add original GPUdense/Lanczos/LOBPCG profiles with independentCPU verification, source/binary locks and explicitGPU dispatch. Shared checkpoint remains pending. [Measured report](cupy_checks.json).
+
+## LEMON flow focused acceptance
+
+CSV95/98 add originalEdmondsKarp/Preflow with boundedinteger capacities and existing exact flow/cut certification.107focused,14installedconsumer,53CTest andOFFchecks passed. Shared checkpoint remainspending. [Measured report](lemon_flow_checks.json).

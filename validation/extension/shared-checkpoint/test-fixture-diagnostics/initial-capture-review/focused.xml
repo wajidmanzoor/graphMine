@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.271" timestamp="2026-12-05T23:11:27.955289-05:00" hostname="guoglambda01"><testcase classname="tests.test_capture_review_browser" name="test_two_turn_review_copy_validation_corrections_and_keyboard" time="4.044"><failure message="selenium.common.exceptions.NoSuchElementException: Message: Unable to locate element: .quality-stars; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception&#10;Stacktrace:&#10;RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8&#10;WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5&#10;NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5&#10;findElement@chrome://remote/content/marionette/driver.sys.mjs:1122:13">two_questions = {'corrected': {'device': 'cpu', 'steps': [{'bindings': {}, 'id': 'friends', 'input': {'input': 'main'}, 'parameters': ...ed calculation settings: return all ties = no.\nThe saved output is complete. Method: exact.', 'plan': None, ...}, ...}
+tmp_path = PosixPath('/tmp/graphmine-capture-review-diagnosis/fixtures/test_two_turn_review_copy_vali0')
+
+    async def test_two_turn_review_copy_validation_corrections_and_keyboard(two_questions, tmp_path):
+        r = two_questions
+        repo = Path(__file__).resolve().parents[2]
+        data = tmp_path / "datasets"
+        data.mkdir()
+        app = studio.Studio(data, tmp_path / "review", studio.Catalog(repo), studio.Schemas(repo / "agent"),
+                           graphmine=GraphMineAccounts(r["settings"].data_root))
+        key = app.sync_captures({"id": "local", "username": "Student"})
+        auth = Auth(tmp_path / "auth", graphmine=app.graphmine)
+        auth.create_user("supervisor", "test-password", role="admin")
+        token = auth.login("supervisor", "test-password")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), type("ReviewServer", (studio.Handler,), {"studio": app, "auth": auth}))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        driver = None
+        try:
+            opts = Options()
+            opts.binary_location = "/snap/firefox/current/usr/lib/firefox/firefox"
+            opts.add_argument("-headless")
+            driver = webdriver.Firefox(options=opts, service=Service(
+                executable_path="/snap/firefox/current/usr/lib/firefox/geckodriver", log_output=str(tmp_path / "gecko.log")))
+            driver.set_window_size(1500, 1100)
+            base = f"http://127.0.0.1:{server.server_port}"
+            driver.get(base + "/login.html")
+            driver.add_cookie({"name": studio.COOKIE, "value": token, "path": "/"})
+            driver.get(base)
+            wait = WebDriverWait(driver, 15)
+            wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, ".row.conv"))[0].click()
+            cards = wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, ".turn-review-card"))
+            assert len(cards) == 2
+            assert QUESTION in cards[0].text and FOLLOWUP in cards[1].text
+            assert "wrong_problem" not in cards[0].text and "Expert revision 2" not in cards[0].text
+&gt;           assert "wrong_problem" in cards[1].text and "Quality 1 of 5" == cards[1].find_element(By.CSS_SELECTOR, ".quality-stars").get_attribute("aria-label")
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_capture_review_browser.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:528: in find_element
+    return self._execute(Command.FIND_CHILD_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:504: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:506: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7bfeec3536b0&gt;
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"Unable to locate element: .quality-stars","st...t/shared/webdriver/Errors.sys.mjs:538:5\\nfindElement@chrome://remote/content/marionette/driver.sys.mjs:1122:13\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -&gt; None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: Unable to locate element: .quality-stars; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+E       Stacktrace:
+E       RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
+E       WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
+E       NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5
+E       findElement@chrome://remote/content/marionette/driver.sys.mjs:1122:13
+
+../../graphmine-data/environments/venvs/testing/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException</failure></testcase></testsuite></testsuites>

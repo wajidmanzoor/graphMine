@@ -1,0 +1,182 @@
+[
+  {
+    "parameters": {
+      "minimum_support_fraction": 1,
+      "minimum_edges": 1,
+      "maximum_edges": 1,
+      "minimum_vertices": 1,
+      "maximum_vertices": null,
+      "induced": false,
+      "connected_only": true,
+      "label_semantics": "vertex_and_edge_type",
+      "self_loops": "reject",
+      "parallel_edges": "reject",
+      "include_supporting_graph_ids": true
+    },
+    "result": {
+      "patterns": [
+        {
+          "pattern_id": "pattern-fde54f5c8861c11134ac894065e0e9a057307fa5826cf281d935294108fc78f8",
+          "pattern": {
+            "graph": {
+              "id": "pattern-fde54f5c8861c11134ac894065e0e9a057307fa5826cf281d935294108fc78f8",
+              "directed": false,
+              "allows_self_loops": false,
+              "allows_parallel_edges": false
+            },
+            "vertices": [
+              {
+                "id": 0
+              },
+              {
+                "id": 1
+              }
+            ],
+            "edges": [
+              {
+                "id": 0,
+                "source": 0,
+                "target": 1
+              }
+            ]
+          },
+          "vertex_count": 2,
+          "edge_count": 1,
+          "support_graph_count": 1,
+          "support_fraction": 1,
+          "supporting_graph_ids": [
+            "installed-networkit"
+          ]
+        }
+      ],
+      "complete": true,
+      "frequent_pattern_count": 1,
+      "transaction_count": 1
+    },
+    "ports": {
+      "patterns": {
+        "type": "pattern_collection",
+        "value": [
+          {
+            "pattern_id": "pattern-fde54f5c8861c11134ac894065e0e9a057307fa5826cf281d935294108fc78f8",
+            "pattern": {
+              "graph": {
+                "id": "pattern-fde54f5c8861c11134ac894065e0e9a057307fa5826cf281d935294108fc78f8",
+                "directed": false,
+                "allows_self_loops": false,
+                "allows_parallel_edges": false
+              },
+              "vertices": [
+                {
+                  "id": 0
+                },
+                {
+                  "id": 1
+                }
+              ],
+              "edges": [
+                {
+                  "id": 0,
+                  "source": 0,
+                  "target": 1
+                }
+              ]
+            },
+            "vertex_count": 2,
+            "edge_count": 1,
+            "support_graph_count": 1,
+            "support_fraction": 1,
+            "supporting_graph_ids": [
+              "installed-networkit"
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b",
+        "graph_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b"
+      },
+      "count": {
+        "type": "scalar",
+        "value": 1,
+        "complete": true,
+        "input_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b",
+        "graph_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "diagnostics": {
+      "support": "transaction_presence",
+      "canonicalization": "native-lexicographic-v1",
+      "pattern_vertex_namespace": "local to each canonical pattern",
+      "threshold_comparison": "exact decimal rational",
+      "algorithm": "unchanged upstream gSpan; connected non-induced patterns"
+    },
+    "schema_version": "2.0.0",
+    "problem": "frequent-subgraphs",
+    "topic_id": "frequent_subgraph_mining",
+    "family": "patterns",
+    "input_kind": "graph_collection",
+    "input_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b",
+    "graph_fingerprint": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "gbolt",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "gBolt",
+      "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "collection",
+        "key": "f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:f38857bedfc6cbac227aa684736945365d65504f0f92afcac394f503aa5e181b:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":true,\"index_width\":\"u32\",\"kind\":\"collection\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"collapse:first\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"none\"}",
+        "hit": false,
+        "retained": true,
+        "view_profile": "frequent-subgraphs:cpp:collection",
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": true,
+          "index_width": "u32",
+          "kind": "collection",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "collapse:first",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "none"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.008527337
+  }
+]

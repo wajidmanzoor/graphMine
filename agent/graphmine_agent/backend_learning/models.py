@@ -96,6 +96,8 @@ def admissible_rows(rows, cards, implementation, compatibility=None):
     # Timing compatibility is deliberately exact: a new implementation needs
     # new paired measurements. Historical logs remain readable for inspection.
     by_id = {c['id']: {b['id'] for b in c['backends'] if b.get('verified')} for c in cards}
+    runtime_sources = {(c['id'], b['id']): b['offline_source_sha256'] for c in cards
+                       for b in c['backends'] if b.get('offline_source_sha256')}
     records = {r['run_id']: r for r in rows if r.get('run_id')}
     superseded = {r['supersedes'] for r in records.values() if r.get('supersedes')}
     result, skipped = [], 0
@@ -108,10 +110,14 @@ def admissible_rows(rows, cards, implementation, compatibility=None):
             chosen = row.get('chosen_backend') or row.get('requested_backend')
             if chosen not in by_id.get(row.get('problem'), set()):
                 raise ValueError('Backend lacks current correctness evidence')
+            expected_source = runtime_sources.get((row.get('problem'), chosen))
+            if expected_source is not None and row.get('runtime_source_sha256') != expected_source:
+                raise ValueError('Python observation belongs to different sources')
             candidate = next(c for c in row['candidates'] if c['id'] == chosen)
-            if not candidate.get('compiled') or not candidate.get('admitted'):
+            if (not candidate.get('compiled') and not candidate.get('available')) or not candidate.get('admitted'):
                 raise ValueError('Unadmitted observation')
-            if candidate['device'] == 'gpu' and row['hardware'].get('leased_gpu_index') != 1:
+            permitted_index = row.get('benchmark_gpu_index', 1) if row.get('source') == 'benchmark' else 1
+            if candidate['device'] == 'gpu' and (permitted_index is None or row['hardware'].get('leased_gpu_index') != permitted_index):
                 raise ValueError('Unpermitted GPU')
             shape = row['graph_features']
             if not re.fullmatch(r'[0-9a-f]{64}', shape['snapshot_fingerprint']) or any(type(shape[k]) is not int or shape[k] < 0 for k in ('n', 'm')):

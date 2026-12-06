@@ -1,0 +1,247 @@
+[
+  {
+    "parameters": {
+      "k": 1,
+      "distance": "squared_euclidean",
+      "search_mode": "approximate",
+      "symmetrization": "directed"
+    },
+    "result": {
+      "graph": {
+        "graph": {
+          "id": "installed-cuvs:knn",
+          "directed": true,
+          "allows_self_loops": false,
+          "allows_parallel_edges": false
+        },
+        "vertices": [
+          {
+            "id": 0
+          },
+          {
+            "id": "0"
+          },
+          {
+            "id": 4611686018427387905
+          }
+        ],
+        "edges": [
+          {
+            "id": 0,
+            "source": 0,
+            "target": "0",
+            "weight": 1.0
+          },
+          {
+            "id": 1,
+            "source": "0",
+            "target": 0,
+            "weight": 1.0
+          },
+          {
+            "id": 2,
+            "source": 4611686018427387905,
+            "target": "0",
+            "weight": 1.0
+          }
+        ]
+      },
+      "neighbor_lists": [
+        {
+          "vertex": 0,
+          "neighbors": [
+            "0"
+          ],
+          "distances": [
+            1.0
+          ]
+        },
+        {
+          "vertex": "0",
+          "neighbors": [
+            0
+          ],
+          "distances": [
+            1.0
+          ]
+        },
+        {
+          "vertex": 4611686018427387905,
+          "neighbors": [
+            "0"
+          ],
+          "distances": [
+            1.0
+          ]
+        }
+      ],
+      "search_metadata": {
+        "algorithm": "cuVS IVF-Flat",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "n_lists": 1,
+        "n_probes": 1
+      }
+    },
+    "ports": {
+      "graph": {
+        "type": "graph",
+        "value": {
+          "graph": {
+            "id": "installed-cuvs:knn",
+            "directed": true,
+            "allows_self_loops": false,
+            "allows_parallel_edges": false
+          },
+          "vertices": [
+            {
+              "id": 0
+            },
+            {
+              "id": "0"
+            },
+            {
+              "id": 4611686018427387905
+            }
+          ],
+          "edges": [
+            {
+              "id": 0,
+              "source": 0,
+              "target": "0",
+              "weight": 1.0
+            },
+            {
+              "id": 1,
+              "source": "0",
+              "target": 0,
+              "weight": 1.0
+            },
+            {
+              "id": 2,
+              "source": 4611686018427387905,
+              "target": "0",
+              "weight": 1.0
+            }
+          ]
+        },
+        "complete": true,
+        "input_fingerprint": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd",
+        "graph_fingerprint": "ab469d0b2d633bf19ae3b43cca9262a0f2f1d9fafb597992d9be6d9baaef235f"
+      },
+      "neighbors": {
+        "type": "neighbor_lists",
+        "value": [
+          {
+            "vertex": 0,
+            "neighbors": [
+              "0"
+            ],
+            "distances": [
+              1.0
+            ]
+          },
+          {
+            "vertex": "0",
+            "neighbors": [
+              0
+            ],
+            "distances": [
+              1.0
+            ]
+          },
+          {
+            "vertex": 4611686018427387905,
+            "neighbors": [
+              "0"
+            ],
+            "distances": [
+              1.0
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd",
+        "graph_fingerprint": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd"
+      }
+    },
+    "complete": true,
+    "quality": "approximate",
+    "schema_version": "2.0.0",
+    "problem": "knn-graph",
+    "topic_id": "knn_graph_construction",
+    "family": "preparation",
+    "input_kind": "feature_vectors",
+    "input_fingerprint": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd",
+    "graph_fingerprint": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "gpu",
+    "backend": {
+      "id": "cuvs",
+      "device": "gpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "CUDA/C++",
+      "library": "cuVS",
+      "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+      "quality": "approximate",
+      "hardware": {
+        "device_ordinal": 0,
+        "name": "NVIDIA RTX 6000 Ada Generation",
+        "uuid": "GPU-177a4150-e6ff-62d9-810f-166fe6a4575b",
+        "cuda_runtime": 12090,
+        "cuda_driver": 12080
+      }
+    },
+    "representations": [
+      {
+        "kind": "dense",
+        "key": "3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:3b74891980069da21e7a8f9e209555226b1be964bda59183feb4528e1db6bafd:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"dense\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":false,\"parallel_edges\":\"keep\",\"require_edge_weights\":false,\"self_loops\":\"keep\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"edge.weight\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view_profile": "knn-graph:cuvs:features",
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "dense",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": false,
+          "parallel_edges": "keep",
+          "require_edge_weights": false,
+          "self_loops": "keep",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "edge.weight",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 3,
+          "vertices": 3,
+          "edges": 3
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.533262534
+  }
+]

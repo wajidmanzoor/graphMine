@@ -27,7 +27,7 @@
       "type": "enum",
       "required": false,
       "description": "Whether a global optimum is required.",
-      "default": "approximate",
+      "default": "exact",
       "allowed_values": [
         "exact",
         "approximate"
@@ -67,7 +67,9 @@
   "validation_rules": [
     "Every returned edge exists and no endpoint appears twice.",
     "Recompute total_weight from selected edges.",
-    "Validate any claimed approximation bound against small exact instances."
+    "Validate any claimed approximation bound against small exact instances.",
+    "The DGL CPU backend requires explicit solution_quality=approximate, returns optimal=false and no certified approximation ratio, and validates maximality of its original neighbor-matching witness.",
+    "The CPU DGL neighbor-matching implementation is a documented variant; validation does not imply execution of the cited 2012 CUDA algorithm."
   ],
   "edge_cases": [
     "An odd cycle is valid input.",

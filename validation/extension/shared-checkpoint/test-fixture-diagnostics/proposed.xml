@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.752" timestamp="2026-12-05T23:04:54.111377-05:00" hostname="guoglambda01"><testcase classname="" name="test_switch_blocks_new_admission_and_waits_for_live_sessions" time="1.060" /></testsuite></testsuites>

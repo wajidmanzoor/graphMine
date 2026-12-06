@@ -1,0 +1,186 @@
+{
+  "source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint",
+  "source_commit": "fe1f47aacf770e99fa24d1033a65d3dfd5f2c4ea",
+  "initialized_sources": [
+    {
+      "path": "library/third_party/cugraph-gthinker/upstream",
+      "pin": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/cugraph-gthinker/upstream"
+    },
+    {
+      "path": "library/third_party/cugraph/upstream",
+      "pin": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/cugraph/upstream"
+    },
+    {
+      "path": "library/third_party/cuvs/upstream",
+      "pin": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/cuvs/upstream"
+    },
+    {
+      "path": "library/third_party/faiss/upstream",
+      "pin": "07979b10e64d39a611196483f103b2d7b349b5f7",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/faiss/upstream"
+    },
+    {
+      "path": "library/third_party/gbolt/upstream",
+      "pin": "83774d171c99fc22756d790c39d0158ec613e786",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/gbolt/upstream"
+    },
+    {
+      "path": "library/third_party/gbolt/upstream/extern/cxxopts",
+      "pin": "a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/gbolt/upstream/extern/cxxopts"
+    },
+    {
+      "path": "library/third_party/gklib/upstream",
+      "pin": "a4aeab508ee27ae102ce9b5fcc268615d07eb400",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/gklib/upstream"
+    },
+    {
+      "path": "library/third_party/graphblas/upstream",
+      "pin": "7d4d263278f6583806c77e6e70a0a43c4a4dc723",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/graphblas/upstream"
+    },
+    {
+      "path": "library/third_party/infomap/upstream",
+      "pin": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/infomap/upstream"
+    },
+    {
+      "path": "library/third_party/kahypar/program_options",
+      "pin": "7bcbb4ea23c958800694436b411669f80c543e18",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kahypar/program_options"
+    },
+    {
+      "path": "library/third_party/kahypar/upstream",
+      "pin": "d207276070d176097273f7d4ee94043067eb97f0",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kahypar/upstream"
+    },
+    {
+      "path": "library/third_party/kahypar/upstream/external_tools/WHFC",
+      "pin": "383b0b9e7b4a2642a0548328fc4be4857e29b729",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kahypar/upstream/external_tools/WHFC"
+    },
+    {
+      "path": "library/third_party/kahypar/upstream/external_tools/googletest",
+      "pin": "9156d4caac880b513264ecbe0aa4746a3fead3d7",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kahypar/upstream/external_tools/googletest"
+    },
+    {
+      "path": "library/third_party/kahypar/upstream/external_tools/kahypar-shared-resources",
+      "pin": "6d5c8e2444e4310667ec1925e995f26179d7ee88",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kahypar/upstream/external_tools/kahypar-shared-resources"
+    },
+    {
+      "path": "library/third_party/kamis/upstream",
+      "pin": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/kamis/upstream"
+    },
+    {
+      "path": "library/third_party/lagraph/upstream",
+      "pin": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/lagraph/upstream"
+    },
+    {
+      "path": "library/third_party/metis/upstream",
+      "pin": "f86e4e1cd6f891a22676845f6f38a278b028919c",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/metis/upstream"
+    },
+    {
+      "path": "library/third_party/mt-kahypar/dependencies/cli11",
+      "pin": "cbd58a3696887b34c70949aef21a71735a0c2ad5",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/mt-kahypar/dependencies/cli11"
+    },
+    {
+      "path": "library/third_party/mt-kahypar/dependencies/shared",
+      "pin": "e01b552d49d9235fadb2dc4ca683e714694946c5",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/mt-kahypar/dependencies/shared"
+    },
+    {
+      "path": "library/third_party/mt-kahypar/dependencies/tbb",
+      "pin": "3046c8b0c29df995980003ea24f4d78c80ec0c8d",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/mt-kahypar/dependencies/tbb"
+    },
+    {
+      "path": "library/third_party/mt-kahypar/dependencies/whfc",
+      "pin": "d53f175660c54deebc65cdc10ec63a298841fd4c",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/mt-kahypar/dependencies/whfc"
+    },
+    {
+      "path": "library/third_party/mt-kahypar/upstream",
+      "pin": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/mt-kahypar/upstream"
+    },
+    {
+      "path": "library/third_party/networkit/upstream",
+      "pin": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream"
+    },
+    {
+      "path": "library/third_party/networkit/upstream/extlibs/dhb",
+      "pin": "fb413abb5936ccf30d47e30a448cb8799c63b127",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream/extlibs/dhb"
+    },
+    {
+      "path": "library/third_party/networkit/upstream/extlibs/dhb/test/lib/Catch2",
+      "pin": "4e8d92bf02f7d1c8006a0e7a5ecabd8e62d98502",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream/extlibs/dhb/test/lib/Catch2"
+    },
+    {
+      "path": "library/third_party/networkit/upstream/extlibs/googletest",
+      "pin": "cb455a71fb23303e37ce8ee5b1cde6a2c18f66a5",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream/extlibs/googletest"
+    },
+    {
+      "path": "library/third_party/networkit/upstream/extlibs/tlx",
+      "pin": "2dd63ab839909f0b43cd02108a1869c4670b2c8e",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream/extlibs/tlx"
+    },
+    {
+      "path": "library/third_party/networkit/upstream/extlibs/ttmath",
+      "pin": "5f90e8fadc0aeca6b2fb9ae8c75614887e952b93",
+      "local_source": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/third_party/networkit/upstream/extlibs/ttmath"
+    }
+  ],
+  "configure_command": [
+    "cmake",
+    "-S",
+    "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/library/runtime",
+    "-B",
+    "/tmp/graphmine-ext6-native-all",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_C_COMPILER=/usr/bin/cc",
+    "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+    "-DGRAPHMINE_NATIVE_DEPENDENCY_CACHE=/tmp/graphmine-native-dependencies",
+    "-DGRAPHMINE_RAPIDS_ROOT=/home/wajid/projects/graphDatabaseAgent/graphMine-repo/.venv-analytics/lib/python3.12/site-packages",
+    "-DGRAPHMINE_NATIVE_CUGRAPH=ON",
+    "-DGRAPHMINE_NATIVE_CUGRAPH_CPP=OFF",
+    "-DGRAPHMINE_NATIVE_CUDF=OFF",
+    "-DGRAPHMINE_NATIVE_OPTIMIZATION=OFF",
+    "-DGRAPHMINE_PRIVATE_FORK_ARCHITECTURES=89-real;89-virtual",
+    "-DGRAPHMINE_FAISS_BLAS=/usr/lib/x86_64-linux-gnu/libblas.so.3",
+    "-DGRAPHMINE_FAISS_LAPACK=/usr/lib/x86_64-linux-gnu/liblapack.so.3",
+    "-DGRAPHMINE_WITH_NETWORKIT=ON",
+    "-DGRAPHMINE_WITH_LEMON=ON",
+    "-DGRAPHMINE_WITH_BOOST_GRAPH=ON",
+    "-DGRAPHMINE_WITH_LAGRAPH=ON",
+    "-DGRAPHMINE_WITH_METIS=ON",
+    "-DGRAPHMINE_WITH_MT_KAHYPAR=ON",
+    "-DGRAPHMINE_WITH_KAHYPAR=ON",
+    "-DGRAPHMINE_WITH_KAMIS=ON",
+    "-DGRAPHMINE_WITH_INFOMAP=ON",
+    "-DGRAPHMINE_WITH_GBOLT=ON",
+    "-DGRAPHMINE_WITH_NAUTY=ON",
+    "-DGRAPHMINE_WITH_FAISS=ON",
+    "-DGRAPHMINE_WITH_CUGRAPH_GTHINKER=ON",
+    "-DGRAPHMINE_WITH_CUVS=ON",
+    "-DCMAKE_INSTALL_PREFIX=/tmp/graphmine-ext6-native-install",
+    "-DPython3_EXECUTABLE=/usr/bin/python3.12"
+  ],
+  "scope": "All integrated extension native CPU workers and public cuGraph C API/private fork/cuVS; legacy mining/C++ cuGraph/cuDF switches are outside this checkpoint.",
+  "reuse": "Verified package recipes reuse the shared cache. NetworKit and private fork currently compile directly from unchanged sources; no unverified prebuilt substitution.",
+  "helper_sha256": "df100adf393c9be4c6d19506231f01cabbaff1cd6748115d7d7abeb7f0eeec3c"
+}

@@ -23,10 +23,12 @@ GraphMine would commit the Git reference and its own adapters; building this
 dependency would require access to the private repository. This approval does
 not authorize publishing a copy of private source in GraphMine.
 
-Branch `ext/3-high-cugraph-gthinker` starts at `expandLib` commit
-`1b1fb993bb3849422c6023aaac3b01ca8edb50b8`. No private gitlink, source, adapter or
-catalog registration has been added. Source inspection remains in a temporary
-checkout outside GraphMine. This review records findings, not build validation.
+The initial inspection branch `ext/3-high-cugraph-gthinker` started at
+`expandLib` commit `1b1fb993bb3849422c6023aaac3b01ca8edb50b8`.
+The subsequent authorized integration uses a private gitlink, with GraphMine
+adapters and execution evidence recorded in
+[high_private_fork_checks.json](high_private_fork_checks.json). This source
+review retains its original provenance findings; it is not itself a build test.
 
 ## S3 findings at the proposed pin
 
@@ -53,15 +55,15 @@ The task's S3 instruction is: **“STOP (gate S3) before adding any copyleft or
 check-license code, even as an optional flag. Send me the list with what each
 would add.”** These two newly identified checks are in addition to the original
 45 input license-gate rows. S2 approved the source form; it did not answer these
-embedded-source questions. The next decision is whether to clear S3 for these
-two components in the approved private submodule, or retain the fork deferral
-and continue other permissive dependencies. No approval for the other 45 rows
-is implied.
+embedded-source questions. The later explicit **include** answer cleared S3
+for the review list, including these components. No further permission question
+is pending. This authorization does not resolve the missing upstream license
+evidence or change the recorded license metadata.
 
 One submodule pins the whole fork, including both components. Therefore Medium
-rows 128 (`gthinker-mce`) and 134 (`quickplus`) also await this shared dependency
-decision; this review does not independently label those two algorithms as
-unlicensed. They remain Medium priority.
+rows 128 (`gthinker-mce`) and 134 (`quickplus`) use that approved shared dependency.
+Their adapters and execution checks remain pending; this review does not
+independently label those two algorithms as unlicensed. They remain Medium priority.
 
 ## Implementation findings to carry forward after S3
 

@@ -1,0 +1,34 @@
+{
+  "scope": "Installed C and C++17 targets: lemon nonnegative, signed and cutoff shortest paths plus both original LEMON flow algorithms with terminal capacities",
+  "passed_calls": 14,
+  "binaries_and_license": {
+    "/tmp/graphmine-lemon-flow-install/lib/libgraphmine_runtime.so.2.0.0": "32c4a751189e87ddb8774e8acb7d432eb4469e3ca963c4442b38156b27e019da",
+    "/tmp/graphmine-lemon-flow-install/share/graphmine/licenses/lemon/LICENSE": "0057760df95992e06a0bc78f5632a389a03744f6725e497cedd85bc21e39b28a"
+  },
+  "solver_in_process_no_child_execve": true,
+  "binaries_unchanged": true,
+  "consumer_source_sha256": {
+    "CMakeLists.txt": "10265b6012befe45104b84221d9c5656f993b933377925a7981b00ed7c070cd0",
+    "main.c": "164b5d0140a3a7489a5b80c2720232a79b4cdd9e2ac0dd4c0cdb78323ef1a22a",
+    "main.cpp": "4e5061bf91d91852dc24b88dd2c1bad2e470035ce6ac017ddcc3c8879fd3ce68"
+  },
+  "validator_sha256": "19003635a50532f151d6705654f157fe60a60693d1ebbd6d7fb6108a89cb07f9",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 7,
+      "executable_sha256": "df9daad69c7977fd9214b2117956485aa4e562f1310b1d8e5133e1ad599951bf",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-lemon-flow/validation/extension/lemon-flow/installed/c-execve.log",
+      "execve_sha256": "2978a05f33d52f2c260441069c0ce733714d0f4701c0b69ee7979c5ef9639ecf",
+      "results_sha256": "0ea0ddf52ce563a0ea382e638ff54feef1a1eadb604d33f4575263de5c56508e"
+    },
+    {
+      "language": "cpp",
+      "requests": 7,
+      "executable_sha256": "5919508506608714a3dd2ef2bce88ab0bf4ca1569897792c0c148dd88d25db8d",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-lemon-flow/validation/extension/lemon-flow/installed/cpp-execve.log",
+      "execve_sha256": "a61d47c944e8ca07f58c00e0d4b8e9b9e25a273c12604bb7cc364ead7a8e8372",
+      "results_sha256": "1a535896680327d1c49770ec7a2483abb6e3213b4a69e4240a7335990df2f31e"
+    }
+  ]
+}

@@ -9,17 +9,22 @@ not reclassified as permissive. Rabbit Order remains explicitly excluded by
 the original task.
 
 
-All 45 input license-gate rows remain deferred: 15 classified as copyleft and 30 as check-license in the original CSV. This file prepares the later S3 review; it is not a request to approve these dependencies at S1. No gated source has been added, even behind an optional flag. Rabbit Order is evaluation-only and must not be vendored.
+At the original review, 45 input rows were behind S3: 15 classified as copyleft
+and 30 as check-license. The user has since authorized inclusion. The current
+implementation and evidence state is recorded per row in
+[integration_plan.csv](integration_plan.csv); these historical license labels
+do not establish completion or permissive licensing. Rabbit Order remains
+explicitly excluded and must not be vendored.
 
 The 2026-12-05 private-fork inspection adds **two embedded-source checks**:
 CSV 122 (CuPlex maximal k-plex counting) and CSV 133 (FastQC maximal quasi-clique
 enumeration). The fork advertises Apache-2.0, but the cited original sources have
 unresolved license/provenance evidence. The exact proposed pin, file hashes,
 public source revisions, review scope and requested private-submodule arrangement
-are in [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md). There are now **47 direct
-S3 review rows**; fork rows 128 and 134 also remain deferred because they share
-that submodule. The user's **private submodule** answer clears S2 only. The
-original CSV license labels below are preserved and are not license conclusions.
+are in [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md). The review therefore
+covered **47 direct S3 rows**. Fork rows 128 and 134 share that dependency and
+remain unimplemented; the S2 and S3 decisions are already resolved. The original
+CSV license labels below are preserved and are not license conclusions.
 
 The input license text is retained for traceability. ORCA is now confirmed as GPL by its [upstream download page](https://file.biolab.si/biolab/supp/orca/), so its unknown label is not permission to integrate. All other labels still require inspection of the pinned source license and applicable dependency notices before importing code.
 
@@ -71,4 +76,8 @@ The input license text is retained for traceability. ORCA is now confirmed as GP
 | 398 | python library | graph-geolocation | LuckyBoy0517/GT-Geo: Sparsity is not an obstacle: An accurate and efficient IP geolocation  (2026) | no license file |
 | 436 | java library | effective-diameter | WebGraph (HyperANF): HyperANF neighbourhood function | LGPL |
 
-Before S3 approval, attach the pinned license text, source revision/hash, requested distribution/linking arrangement and any contract limitation to each row. Missing local code or a build failure alone is not a license conclusion. Only the user can clear the specified S3 gate; source-presence findings do not clear it.
+For each implementation, retain its pinned license text, source revision/hash,
+distribution/linking arrangement and contract limitations. Missing local code
+or a build failure alone is not a license conclusion. S3 permission was supplied
+by the user's explicit **include** decision; source-presence findings alone do
+not establish license terms or successful execution.

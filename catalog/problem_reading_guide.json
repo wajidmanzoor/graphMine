@@ -12,13 +12,20 @@
   "single_source_shortest_paths": {
     "formula": "d(s,v)=\\min_{p:s\\leadsto v}\\sum_{e\\in p}w(e)",
     "notation": "Edge weights w are finite path costs, nonnegative by default. The explicit signed-length mode uses Bellman\u2013Ford and rejects source-reachable negative cycles after loop removal and minimum-parallel normalization.",
-    "question": "What is the lowest-cost route from this location?"
+    "question": "What is the lowest-cost route from this location?",
+    "boost_profiles": {
+      "boost-bidirectional-dijkstra-point": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering."
+    }
   },
   "many_source_shortest_paths": {
     "formula": "D_{ij}=d(s_i,t_j)",
     "notation": "D contains shortest-path costs for the requested origins and destinations.",
     "question": "What are the shortest distances between these locations?",
-    "networkx_modes": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null."
+    "networkx_modes": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null.",
+    "boost_profiles": {
+      "boost-johnson-s-all": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+      "boost-floyd-warshall": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle."
+    }
   },
   "widest_paths": {
     "formula": "b(s,v)=\\max_{p:s\\leadsto v}\\min_{e\\in p}c(e)",
@@ -38,7 +45,10 @@
   "hop_constrained_cycle_path_enumeration": {
     "formula": "\\mathcal P_k(s,t)=\\{p:s\\leadsto t,\\ p\\text{ simple},\\ \\ell(p)\\le k\\}",
     "notation": "The hop length is ell. Cycle mode instead closes a simple path through the requested vertex or edge.",
-    "question": "List simple paths between these vertices within four hops."
+    "question": "List simple paths between these vertices within four hops.",
+    "boost_profiles": {
+      "boost": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim."
+    }
   },
   "transitive_closure_reachability": {
     "formula": "R_{uv}=\\mathbf1[\\exists p:u\\leadsto v]",
@@ -63,7 +73,11 @@
   "max_flow_min_cut": {
     "formula": "\\max_f |f|=\\min_{(S,T)}c(S,T)",
     "notation": "Flow respects capacities and conservation. S contains the source and T the sink; optional vertex capacities require the corresponding cut model.",
-    "question": "What is the maximum flow between these terminals?"
+    "question": "What is the maximum flow between these terminals?",
+    "boost_profiles": {
+      "boost-dinic-edmonds-karp": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+      "boost-push-relabel": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained."
+    }
   },
   "spanning_tree_forest": {
     "formula": "F^*\\in\\arg\\min_F\\sum_{e\\in F}w(e)",
@@ -236,7 +250,10 @@
   "subgraph_isomorphism": {
     "formula": "f:V_H\\hookrightarrow V_G,\\quad (u,v)\\in E_H\\Rightarrow(f(u),f(v))\\in E_G",
     "notation": "f is injective; induced mode also preserves nonedges, and declared label predicates must hold.",
-    "question": "Find all matches of this query graph."
+    "question": "Find all matches of this query graph.",
+    "boost_profiles": {
+      "boost": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete."
+    }
   },
   "frequent_subgraph_mining": {
     "formula": "\\operatorname{support}(H)=|\\{G_i:H\\subseteq G_i\\}|",
@@ -251,12 +268,16 @@
   "bipartite_matching_assignment": {
     "formula": "\\max_{M\\subseteq E}\\sum_{e\\in M}w(e),\\qquad \\deg_M(v)\\le1",
     "notation": "M is a matching across declared sides; cardinality and minimum-cost modes have distinct objectives.",
-    "question": "Assign these tasks to workers at minimum cost."
+    "question": "Assign these tasks to workers at minimum cost.",
+    "boost_profiles": {
+      "boost": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained."
+    }
   },
   "general_graph_weighted_matching": {
     "formula": "\\max_{M\\subseteq E}\\sum_{e\\in M}w(e),\\qquad \\deg_M(v)\\le1",
     "notation": "No bipartite partition is assumed. A heuristic profile need not attain the maximum.",
-    "question": "Choose disjoint pairs with the highest total weight."
+    "question": "Choose disjoint pairs with the highest total weight.",
+    "backend_notes": "DGL provides the unchanged CPU greedy neighbor matcher in explicit approximate mode; it returns a feasible maximal witness without an optimum or approximation-ratio certificate. The cited 2012 CUDA implementation is outside this CPU profile."
   },
   "maximal_independent_set": {
     "formula": "E(G[S])=\\varnothing,\\quad\\forall v\\notin S:\\ N(v)\\cap S\\ne\\varnothing",
@@ -321,7 +342,10 @@
     "formula": "X=(x_v)_{v\\in V},\\quad x_v\\in\\mathbb R^d",
     "notation": "The declared force model updates these positions; a useful drawing is not a structural optimum certificate.",
     "question": "Draw this graph with connected vertices pulled together.",
-    "networkx_modes": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential."
+    "networkx_modes": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential.",
+    "boost_profiles": {
+      "boost": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling."
+    }
   },
   "graph_laplacian_eigenpairs": {
     "formula": "Lx_i=\\lambda_i x_i",
@@ -409,11 +433,6 @@
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
     "question": "Compute edge betweenness centrality."
   },
-  "negative_edge_sampling": {
-    "formula": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
-    "question": "Compute negative edge sampling."
-  },
   "current_flow_centrality": {
     "formula": "Solve L x=b for unit source-target currents.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.",
@@ -462,7 +481,10 @@
   "planarity": {
     "formula": "G is planar iff it has an embedding in the plane with no edge crossings.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
-    "question": "Compute planarity and planar embedding."
+    "question": "Compute planarity and planar embedding.",
+    "boost_profiles": {
+      "boost": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped."
+    }
   },
   "treewidth_tree_decomposition": {
     "formula": "width(T)=max_{bag B in T}|B|-1",
@@ -497,7 +519,10 @@
   "global_min_cut": {
     "formula": "min_{empty!=S!=V}sum_{u in S,v notin S}w_uv; vertex mode minimizes separator cardinality.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-    "question": "Compute global minimum cuts."
+    "question": "Compute global minimum cuts.",
+    "boost_profiles": {
+      "boost": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights."
+    }
   },
   "gomory_hu_tree": {
     "formula": "lambda_G(u,v)=minimum edge weight on the u-v tree path.",
@@ -547,7 +572,10 @@
   "dominator_tree": {
     "formula": "d dominates v iff every source-v path contains d.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-    "question": "Compute dominator tree."
+    "question": "Compute dominator tree.",
+    "boost_profiles": {
+      "boost": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents."
+    }
   },
   "eulerian_path": {
     "formula": "A trail uses every normalized edge exactly once.",
@@ -567,12 +595,18 @@
   "negative_cycles_min_mean_cycle": {
     "formula": "Exists cycle C with sum_{e in C}w_e<0.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-    "question": "Compute negative-cycle detection."
+    "question": "Compute negative-cycle detection.",
+    "boost_profiles": {
+      "boost": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs."
+    }
   },
   "transitive_reduction_condensation": {
     "formula": "Reduction preserves DAG reachability; condensation quotients by strongly connected components.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
-    "question": "Compute transitive reduction and condensation."
+    "question": "Compute transitive reduction and condensation.",
+    "boost_profiles": {
+      "boost": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping."
+    }
   },
   "traveling_salesperson": {
     "formula": "Approximate min sum of route lengths while visiting all vertices.",
@@ -639,6 +673,11 @@
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
     "question": "Compute line graph and bipartite projection."
   },
+  "negative_edge_sampling": {
+    "formula": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+    "question": "Compute negative edge sampling."
+  },
   "graph_summarization": {
     "formula": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
     "notation": "G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
@@ -658,5 +697,13 @@
     "formula": "G and H are isomorphic when a bijection f:V(G)\u2192V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.",
     "notation": "G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.",
     "question": "Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?"
+  },
+  "graph_reordering": {
+    "formula": "bandwidth(pi) = max_{uv in E} |pi(u)-pi(v)|, or zero when E is empty.",
+    "notation": "pi is the returned one-to-one mapping from original vertex IDs to positions0..n-1.",
+    "question": "Can reverse Cuthill-McKee reorder this graph and report its adjacency bandwidth?",
+    "boost_profiles": {
+      "boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
+    }
   }
 }

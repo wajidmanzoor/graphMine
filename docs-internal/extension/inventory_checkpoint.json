@@ -1,0 +1,1567 @@
+{
+  "generated_at_utc": "2026-12-06T03:28:46.939291+00:00",
+  "read_only": true,
+  "checkpoint_path": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint",
+  "checkpoint_commit": "2611658e722536f6ea04e75bf88a09573f93d24e",
+  "lemon_overlay_commit": null,
+  "row_count": 444,
+  "unique_csv_ids": 444,
+  "duplicate_candidate_rows": {
+    "338": 335,
+    "383": 381
+  },
+  "unique_implementation_records_after_duplicate_removal": 442,
+  "user_excluded_rows": [
+    351
+  ],
+  "in_scope_unique_implementation_records": 441,
+  "fixture_or_historical_done_rows": 220,
+  "rows_without_fixture_backed_integration": 224,
+  "actionable_unique_rows_without_fixture_backed_integration": 221,
+  "historical_done_rows": [
+    38,
+    39,
+    142,
+    184,
+    196,
+    197,
+    208,
+    210,
+    214,
+    216,
+    224,
+    226,
+    433,
+    438
+  ],
+  "pending_lemon_rows": [],
+  "projected_with_pending_lemon": null,
+  "counts_by_normalized_status": {
+    "blocked_upstream_correctness": 2,
+    "deferred": 19,
+    "duplicate_record": 2,
+    "excluded_by_user": 1,
+    "fixture_passed_shared_gate_pending": 206,
+    "historical_done_requires_final_checkpoint": 14,
+    "planned": 200
+  },
+  "counts_by_raw_status": {
+    "blocked: upstream correctness counterexample": 2,
+    "deferred: General induced subgraph is explicitly unimplemented in the upstream graph class; the existing ego profile remains available.": 1,
+    "deferred: Only Jaccard is implemented by this pinned nx-cugraph module and is already exposed; Adamic-Adar/resource-allocation and the additional requested measures have no entrypoint.": 1,
+    "deferred: Upstream deliberately disables SCC dispatch due to known issues; existing weak connectivity remains available.": 1,
+    "deferred: contract-mismatch": 1,
+    "deferred: explicitly excluded by user; do not vendor Rabbit Order": 1,
+    "deferred: method-mismatch": 1,
+    "deferred: missing-output": 3,
+    "deferred: missing-solver": 3,
+    "deferred: no direct upstream clustering-coefficient or transitivity entrypoint": 1,
+    "deferred: no usable entrypoint at verified pin": 1,
+    "deferred: no-verified-entrypoint": 1,
+    "deferred: pinned KADABRA sampler fails directed termination and undirected error-bound screening": 1,
+    "deferred: pinned upstream cosine contract mismatch": 1,
+    "deferred: screened-artifact-mismatch": 2,
+    "deferred: upstream returns no vertex-set witness": 1,
+    "done": 14,
+    "fixture-passed: pinned Boost public API; shared completion gate pending": 15,
+    "fixture-passed: pinned NetworKit public/native/installed API; shared completion gate pending": 7,
+    "fixture-passed: pinned NetworkX public API; shared completion gate pending": 138,
+    "fixtures passed: shared Python/agent checkpoint pending": 2,
+    "fixtures passed; awaiting shared regression checkpoint": 41,
+    "fixtures passed; shared Python/agent regression checkpoint pending": 2,
+    "fixtures passed; shared regression checkpoint pending": 1,
+    "planned: S1 approved; implementation and evidence pending": 156,
+    "planned: S3 inclusion approved; pinned source and execution checks pending": 37,
+    "planned: pinned dependency prebuild passed; adapter and execution evidence pending": 7,
+    "rejected: duplicate candidate record; implementation retained by another row": 2
+  },
+  "counts_by_action": {
+    "already-present": 29,
+    "defer": 20,
+    "integrate": 393,
+    "reject": 2
+  },
+  "counts_by_effective_tag": {
+    "Duplicate backend": {
+      "deferred": 12,
+      "duplicate_record": 2,
+      "fixture_passed_shared_gate_pending": 73,
+      "planned": 103
+    },
+    "New algorithm": {
+      "blocked_upstream_correctness": 1,
+      "deferred": 5,
+      "fixture_passed_shared_gate_pending": 53,
+      "historical_done_requires_final_checkpoint": 4,
+      "planned": 53
+    },
+    "New problem": {
+      "blocked_upstream_correctness": 1,
+      "deferred": 2,
+      "excluded_by_user": 1,
+      "fixture_passed_shared_gate_pending": 80,
+      "historical_done_requires_final_checkpoint": 10,
+      "planned": 44
+    }
+  },
+  "counts_by_original_tag": {
+    "Duplicate backend": {
+      "deferred": 13,
+      "duplicate_record": 2,
+      "fixture_passed_shared_gate_pending": 83,
+      "planned": 109
+    },
+    "New algorithm": {
+      "blocked_upstream_correctness": 1,
+      "deferred": 4,
+      "fixture_passed_shared_gate_pending": 43,
+      "historical_done_requires_final_checkpoint": 4,
+      "planned": 47
+    },
+    "New problem": {
+      "blocked_upstream_correctness": 1,
+      "deferred": 2,
+      "excluded_by_user": 1,
+      "fixture_passed_shared_gate_pending": 80,
+      "historical_done_requires_final_checkpoint": 10,
+      "planned": 44
+    }
+  },
+  "counts_by_target_library": {
+    "java library": {
+      "planned": 2
+    },
+    "matlab library": {
+      "planned": 1
+    },
+    "native (C++/CUDA library)": {
+      "deferred": 15,
+      "duplicate_record": 2,
+      "excluded_by_user": 1,
+      "fixture_passed_shared_gate_pending": 44,
+      "historical_done_requires_final_checkpoint": 14,
+      "planned": 164
+    },
+    "python library": {
+      "blocked_upstream_correctness": 2,
+      "deferred": 4,
+      "fixture_passed_shared_gate_pending": 162,
+      "planned": 33
+    }
+  },
+  "counts_by_implementation": {
+    "Abhijeetkumar96/FAST-BCC-on-GPUs": {
+      "planned": 1
+    },
+    "Boost Graph Library": {
+      "fixture_passed_shared_gate_pending": 15,
+      "historical_done_requires_final_checkpoint": 2
+    },
+    "CuPy (cupyx.scipy.sparse.linalg)": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "DGL": {
+      "fixture_passed_shared_gate_pending": 1,
+      "planned": 1
+    },
+    "DGL-KE": {
+      "planned": 1
+    },
+    "DeepGraphLearning/graphvite": {
+      "planned": 3
+    },
+    "EGSM": {
+      "planned": 1
+    },
+    "EMJzero/AxonCUDA": {
+      "planned": 1
+    },
+    "Edge-Addition Planarity Suite": {
+      "planned": 1
+    },
+    "Edward-Sun/DIFUSCO": {
+      "planned": 1
+    },
+    "Emory-Melody/GraphSlim": {
+      "planned": 3
+    },
+    "FAISS": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "Feng-Research/dyGRASS": {
+      "planned": 1
+    },
+    "FlowCutter (PACE 2017)": {
+      "planned": 1
+    },
+    "GAPBS": {
+      "planned": 7
+    },
+    "GBBS": {
+      "deferred": 1,
+      "planned": 11
+    },
+    "Google OR-Tools": {
+      "planned": 3
+    },
+    "Gorder": {
+      "planned": 1
+    },
+    "GraKeL": {
+      "planned": 1
+    },
+    "GraMi": {
+      "planned": 1
+    },
+    "Gunrock": {
+      "deferred": 1,
+      "planned": 4
+    },
+    "Hornet": {
+      "planned": 1
+    },
+    "HusseinAmro/component-aware-vertex-cover-gpu": {
+      "planned": 1
+    },
+    "Infomap": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "IntelligentSoftwareSystems/Galois": {
+      "planned": 2
+    },
+    "KaHIP": {
+      "planned": 1
+    },
+    "KaHyPar": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "KaMIS": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "KaMinPar": {
+      "planned": 1
+    },
+    "LAGraph (SuiteSparse:GraphBLAS)": {
+      "fixture_passed_shared_gate_pending": 2,
+      "planned": 6
+    },
+    "LEMON": {
+      "fixture_passed_shared_gate_pending": 2,
+      "historical_done_requires_final_checkpoint": 1,
+      "planned": 7
+    },
+    "LIONS-EPFL/dynamic-MIS": {
+      "planned": 2
+    },
+    "LIS-Laboratory/gim": {
+      "planned": 1
+    },
+    "Ligra": {
+      "planned": 4
+    },
+    "LuckyBoy0517/GT-Geo": {
+      "planned": 1
+    },
+    "LuckyBoy0517/HB-Geo": {
+      "planned": 1
+    },
+    "METIS": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "MQLib": {
+      "planned": 1
+    },
+    "MTB90/cuda-floyd_warshall": {
+      "planned": 1
+    },
+    "Mt-KaHyPar": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "NTUDDSNLab/WBPR": {
+      "planned": 1
+    },
+    "NVlabs/HySpecPro": {
+      "planned": 1
+    },
+    "NetworKit": {
+      "deferred": 1,
+      "fixture_passed_shared_gate_pending": 7,
+      "historical_done_requires_final_checkpoint": 7,
+      "planned": 9
+    },
+    "NetworkX": {
+      "blocked_upstream_correctness": 2,
+      "deferred": 1,
+      "fixture_passed_shared_gate_pending": 138
+    },
+    "ORCA": {
+      "planned": 1
+    },
+    "Peregrine": {
+      "planned": 1
+    },
+    "Pruned Landmark Labeling": {
+      "planned": 1
+    },
+    "PyGOD": {
+      "planned": 1
+    },
+    "PyGSP": {
+      "planned": 1
+    },
+    "PyKEEN": {
+      "planned": 2
+    },
+    "PyTorch Geometric": {
+      "fixture_passed_shared_gate_pending": 3,
+      "planned": 3
+    },
+    "Rabbit Order": {
+      "excluded_by_user": 1
+    },
+    "Ripples / cuRipples": {
+      "planned": 1
+    },
+    "Ripser": {
+      "planned": 1
+    },
+    "Ripser++": {
+      "planned": 1
+    },
+    "SNAP": {
+      "planned": 1
+    },
+    "SciPy": {
+      "fixture_passed_shared_gate_pending": 2
+    },
+    "SubgraphMatchGPU": {
+      "planned": 1
+    },
+    "Suitor (PNNL)": {
+      "planned": 1
+    },
+    "THU-numbda/HGNN-Part": {
+      "planned": 1
+    },
+    "Thinklab-SJTU/pygmtools": {
+      "planned": 1
+    },
+    "WebGraph (HyperANF)": {
+      "planned": 1
+    },
+    "arb-nucleus-decomp": {
+      "planned": 1
+    },
+    "awslabs/dgl-ke": {
+      "planned": 1
+    },
+    "biocenter.shu.edu.cn": {
+      "planned": 1
+    },
+    "bootcmatch/BootCMatchG": {
+      "planned": 1
+    },
+    "burtscher/ECL-SGB": {
+      "deferred": 1
+    },
+    "burtscher/MG-MIS": {
+      "planned": 1
+    },
+    "burtscher/graphBplus": {
+      "deferred": 1
+    },
+    "chenxuhao/GraphMiner": {
+      "deferred": 2,
+      "planned": 2
+    },
+    "chenxuhao/gardenia": {
+      "planned": 4
+    },
+    "concept-inversion/C-SAW": {
+      "planned": 2
+    },
+    "cs.txstate.edu": {
+      "planned": 1
+    },
+    "cseweb.ucsd.edu": {
+      "planned": 1
+    },
+    "cuGraph": {
+      "deferred": 1,
+      "fixture_passed_shared_gate_pending": 2,
+      "historical_done_requires_final_checkpoint": 4,
+      "planned": 11
+    },
+    "cuVS": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "cugraph-gthinker (private fork)": {
+      "fixture_passed_shared_gate_pending": 2,
+      "planned": 2
+    },
+    "cupy/cupy": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "dmlc/dgl": {
+      "fixture_passed_shared_gate_pending": 1,
+      "planned": 1
+    },
+    "fhxu00/MBE-GPU": {
+      "planned": 1
+    },
+    "gBolt (gSpan)": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "gitlab.jsc.fz-juelich.de": {
+      "planned": 1
+    },
+    "govertb/GPUGraphLayout": {
+      "planned": 1
+    },
+    "graph-tool": {
+      "planned": 1
+    },
+    "gunrock/graphblast": {
+      "deferred": 2,
+      "planned": 7
+    },
+    "gunrock/gunrock": {
+      "deferred": 1,
+      "planned": 11
+    },
+    "hornet-gt/hornet": {
+      "deferred": 1,
+      "planned": 6
+    },
+    "hpc.pnl.gov": {
+      "planned": 1
+    },
+    "hsiaoko/HyperBlocker": {
+      "planned": 1
+    },
+    "iMoonLab/DeepHypergraph": {
+      "planned": 3
+    },
+    "igraph (C core)": {
+      "planned": 7
+    },
+    "ledenmat/pCQO-mis-benchmark": {
+      "planned": 1
+    },
+    "mrprajesh/gpuSteiner": {
+      "planned": 1
+    },
+    "nauty & Traces": {
+      "fixture_passed_shared_gate_pending": 1
+    },
+    "nx-cugraph": {
+      "deferred": 3,
+      "fixture_passed_shared_gate_pending": 12
+    },
+    "pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs": {
+      "planned": 1
+    },
+    "plasma-umass/NextDoor": {
+      "planned": 2
+    },
+    "pnnl/ripples": {
+      "planned": 1
+    },
+    "ppSCAN": {
+      "planned": 1
+    },
+    "pyg-team/pytorch_geometric": {
+      "fixture_passed_shared_gate_pending": 1,
+      "planned": 4
+    },
+    "pygod-team/pygod": {
+      "planned": 1
+    },
+    "rapidsai/cugraph": {
+      "deferred": 2,
+      "duplicate_record": 1,
+      "fixture_passed_shared_gate_pending": 5,
+      "planned": 3
+    },
+    "rapidsai/cuvs": {
+      "planned": 1
+    },
+    "rapidsai/nvgraph": {
+      "planned": 2
+    },
+    "rusty1s/pytorch_cluster": {
+      "planned": 2
+    },
+    "scikit-learn": {
+      "fixture_passed_shared_gate_pending": 2
+    },
+    "seravee08/GPU-Computation-of-Persistent-Homology-for-Image-Data": {
+      "deferred": 1
+    },
+    "simonzhang00/ripser-plusplus": {
+      "duplicate_record": 1
+    },
+    "sjtu-SAIL-lab/Skywalker": {
+      "planned": 2
+    },
+    "sparcityeu/FastPartitioner": {
+      "planned": 1
+    },
+    "tanjary21/APSP_GPU": {
+      "planned": 1
+    },
+    "tda.gatech.edu": {
+      "planned": 1
+    },
+    "userweb.cs.txstate.edu": {
+      "planned": 1
+    },
+    "yosephbasileal/group-steiner-vlsi-routing-gpu": {
+      "planned": 1
+    },
+    "zlwu92/gHyPart_TACO": {
+      "planned": 1
+    }
+  },
+  "counts_by_priority": {
+    "High": {
+      "deferred": 3,
+      "fixture_passed_shared_gate_pending": 28,
+      "historical_done_requires_final_checkpoint": 14,
+      "planned": 3
+    },
+    "Low": {
+      "blocked_upstream_correctness": 2,
+      "deferred": 12,
+      "duplicate_record": 1,
+      "excluded_by_user": 1,
+      "fixture_passed_shared_gate_pending": 115,
+      "planned": 123
+    },
+    "Medium": {
+      "deferred": 4,
+      "duplicate_record": 1,
+      "fixture_passed_shared_gate_pending": 63,
+      "planned": 74
+    }
+  },
+  "covered_counts_by_target_library": {
+    "native (C++/CUDA library)": 58,
+    "python library": 162
+  },
+  "covered_counts_by_tag": {
+    "Duplicate backend": 73,
+    "New algorithm": 57,
+    "New problem": 90
+  },
+  "covered_counts_by_implementation": {
+    "Boost Graph Library": 17,
+    "CuPy (cupyx.scipy.sparse.linalg)": 1,
+    "DGL": 1,
+    "FAISS": 1,
+    "Infomap": 1,
+    "KaHyPar": 1,
+    "KaMIS": 1,
+    "LAGraph (SuiteSparse:GraphBLAS)": 2,
+    "LEMON": 3,
+    "METIS": 1,
+    "Mt-KaHyPar": 1,
+    "NetworKit": 14,
+    "NetworkX": 138,
+    "PyTorch Geometric": 3,
+    "SciPy": 2,
+    "cuGraph": 6,
+    "cuVS": 1,
+    "cugraph-gthinker (private fork)": 2,
+    "cupy/cupy": 1,
+    "dmlc/dgl": 1,
+    "gBolt (gSpan)": 1,
+    "nauty & Traces": 1,
+    "nx-cugraph": 12,
+    "pyg-team/pytorch_geometric": 1,
+    "rapidsai/cugraph": 5,
+    "scikit-learn": 2
+  },
+  "missing_catalog_pairs_for_covered_rows": [],
+  "conflicting_registry_csv_attributions": [],
+  "distinct_catalog_pairs_used_by_covered_rows": 222,
+  "batch_reports": [
+    {
+      "path": "docs-internal/extension/boost_remaining_checks.json",
+      "csv_ids": [
+        7,
+        22,
+        29,
+        32,
+        36,
+        42,
+        57,
+        80,
+        94,
+        97,
+        289,
+        296,
+        336,
+        349,
+        423
+      ],
+      "declared_status": "focused-fixtures-passed; shared-completion-gate-pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/cugraph_remaining_checks.json",
+      "csv_ids": [
+        146,
+        157,
+        158,
+        202,
+        254,
+        255,
+        276
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/cupy_checks.json",
+      "csv_ids": [
+        377,
+        379
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/dgl_checks.json",
+      "csv_ids": [
+        353,
+        416
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_boost_checks.json",
+      "csv_ids": [
+        38,
+        197
+      ],
+      "declared_status": "historical batch checks",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_cuvs_checks.json",
+      "csv_ids": [
+        357
+      ],
+      "declared_status": "fixtures passed; shared regression checkpoint pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_faiss_checks.json",
+      "csv_ids": [
+        358
+      ],
+      "declared_status": "fixtures passed; shared regression checkpoint pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_gbolt_checks.json",
+      "csv_ids": [
+        283
+      ],
+      "declared_status": "fixtures passed; shared regression checkpoint pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_infomap_checks.json",
+      "csv_ids": [
+        141
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_kahypar_checks.json",
+      "csv_ids": [
+        167
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_kamis_checks.json",
+      "csv_ids": [
+        309
+      ],
+      "declared_status": "fixtures passed; shared regression checkpoint pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_lagraph_checks.json",
+      "csv_ids": [
+        143,
+        439
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_lemon_checks.json",
+      "csv_ids": [
+        39
+      ],
+      "declared_status": "historical batch checks",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_libcugraph_checks.json",
+      "csv_ids": [
+        184,
+        208,
+        216,
+        224
+      ],
+      "declared_status": "historical batch checks",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_metis_checks.json",
+      "csv_ids": [
+        135
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_mt_kahypar_checks.json",
+      "csv_ids": [
+        166
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_nauty_checks.json",
+      "csv_ids": [
+        246
+      ],
+      "declared_status": "fixtures passed; shared regression checkpoint pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_networkit_checks.json",
+      "csv_ids": [
+        142,
+        196,
+        210,
+        214,
+        226,
+        433,
+        438
+      ],
+      "declared_status": "historical batch checks",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/high_private_fork_checks.json",
+      "csv_ids": [
+        122,
+        133
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/lemon_flow_checks.json",
+      "csv_ids": [
+        95,
+        98
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/networkit_remaining_checks.json",
+      "csv_ids": [
+        116,
+        156,
+        162,
+        188,
+        206,
+        212,
+        430
+      ],
+      "declared_status": "focused-fixtures-and-installed-consumers-passed; shared-completion-gate-pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/networkx_checks.json",
+      "csv_ids": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        18,
+        19,
+        20,
+        24,
+        26,
+        27,
+        28,
+        30,
+        33,
+        37,
+        40,
+        43,
+        51,
+        52,
+        55,
+        56,
+        58,
+        60,
+        61,
+        64,
+        74,
+        76,
+        79,
+        82,
+        83,
+        85,
+        87,
+        88,
+        91,
+        96,
+        102,
+        104,
+        105,
+        106,
+        110,
+        113,
+        114,
+        115,
+        121,
+        126,
+        129,
+        130,
+        131,
+        138,
+        139,
+        140,
+        144,
+        148,
+        151,
+        152,
+        154,
+        160,
+        163,
+        165,
+        174,
+        176,
+        186,
+        194,
+        195,
+        198,
+        200,
+        201,
+        203,
+        207,
+        211,
+        213,
+        215,
+        219,
+        221,
+        227,
+        228,
+        229,
+        235,
+        239,
+        242,
+        243,
+        245,
+        248,
+        252,
+        257,
+        258,
+        261,
+        262,
+        263,
+        268,
+        270,
+        271,
+        282,
+        290,
+        291,
+        295,
+        297,
+        306,
+        308,
+        313,
+        314,
+        315,
+        316,
+        321,
+        322,
+        326,
+        333,
+        337,
+        340,
+        344,
+        348,
+        352,
+        356,
+        361,
+        364,
+        372,
+        380,
+        385,
+        387,
+        391,
+        417,
+        419,
+        420,
+        421,
+        422,
+        425,
+        427,
+        428,
+        429,
+        431,
+        432,
+        434,
+        440,
+        441,
+        442,
+        443,
+        444
+      ],
+      "declared_status": "focused-fixtures-passed; shared-completion-gate-pending",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/nx_cugraph_checks.json",
+      "csv_ids": [
+        17,
+        50,
+        120,
+        159,
+        193,
+        205,
+        209,
+        218,
+        225,
+        234,
+        238,
+        281
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/pyg_checks.json",
+      "csv_ids": [
+        354,
+        363,
+        415,
+        418
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/scipy_checks.json",
+      "csv_ids": [
+        294,
+        378
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    },
+    {
+      "path": "docs-internal/extension/sklearn_checks.json",
+      "csv_ids": [
+        150,
+        386
+      ],
+      "declared_status": "fixtures passed; awaiting shared regression checkpoint",
+      "source_commit": "2611658e722536f6ea04e75bf88a09573f93d24e"
+    }
+  ],
+  "covered_rows_without_matching_batch_report": [],
+  "report_ids_not_fixture_backed_in_plan": [],
+  "scope_qualified_unique_row_count": 52,
+  "partial_named_scope_row_count": 38,
+  "scope_flag_counts": {
+    "corrected_algorithm_attribution": 5,
+    "guarantee_or_objective_limit": 4,
+    "method_alternative_subset": 5,
+    "partial_named_scope": 38
+  },
+  "scope_flagged_unique_rows": [
+    7,
+    8,
+    24,
+    28,
+    36,
+    37,
+    42,
+    43,
+    60,
+    76,
+    80,
+    82,
+    88,
+    94,
+    95,
+    96,
+    102,
+    105,
+    110,
+    140,
+    150,
+    156,
+    159,
+    160,
+    162,
+    174,
+    184,
+    196,
+    197,
+    198,
+    201,
+    212,
+    226,
+    246,
+    268,
+    289,
+    290,
+    296,
+    348,
+    349,
+    352,
+    357,
+    358,
+    363,
+    391,
+    421,
+    425,
+    427,
+    429,
+    430,
+    433,
+    434
+  ],
+  "scope_flags": [
+    {
+      "csv_id": 7,
+      "implementation": "Boost Graph Library",
+      "problem": "bounded-paths-cycles",
+      "algorithm": "Johnson / Hawick–James elementary cycles",
+      "category": "method_alternative_subset",
+      "reason": "Hawick-James bounded cycles only; no Johnson implementation."
+    },
+    {
+      "csv_id": 8,
+      "implementation": "NetworkX",
+      "problem": "bounded-paths-cycles",
+      "algorithm": "Johnson / Hawick–James elementary cycles",
+      "category": "method_alternative_subset",
+      "reason": "NetworkX simple_cycles (Johnson/Gupte variants) only; no Hawick-James."
+    },
+    {
+      "csv_id": 24,
+      "implementation": "NetworkX",
+      "problem": "dominator-tree",
+      "algorithm": "Lengauer–Tarjan",
+      "category": "corrected_algorithm_attribution",
+      "reason": "Cooper-Harvey-Kennedy immediate dominators, not the CSV Lengauer-Tarjan attribution."
+    },
+    {
+      "csv_id": 28,
+      "implementation": "NetworkX",
+      "problem": "lowest-common-ancestor",
+      "algorithm": "Euler tour + RMQ, Tarjan offline LCA",
+      "category": "partial_named_scope",
+      "reason": "Tarjan tree queries and DAG pairwise LCA are exposed; no Euler-tour/RMQ implementation."
+    },
+    {
+      "csv_id": 36,
+      "implementation": "Boost Graph Library",
+      "problem": "negative-cycles-min-mean-cycle",
+      "algorithm": "Negative-cycle detection, Karp / Howard min-mean cycle",
+      "category": "partial_named_scope",
+      "reason": "Negative-cycle detection only; no Karp/Howard minimum-mean-cycle solver."
+    },
+    {
+      "csv_id": 37,
+      "implementation": "NetworkX",
+      "problem": "negative-cycles-min-mean-cycle",
+      "algorithm": "Negative-cycle detection, Karp / Howard min-mean cycle",
+      "category": "partial_named_scope",
+      "reason": "Negative-cycle detection/witness only; no minimum-mean-cycle solver."
+    },
+    {
+      "csv_id": 42,
+      "implementation": "Boost Graph Library",
+      "problem": "single-source-shortest-paths",
+      "algorithm": "A* / bidirectional Dijkstra (point-to-point)",
+      "category": "method_alternative_subset",
+      "reason": "A* with zero heuristic only; no bidirectional Dijkstra."
+    },
+    {
+      "csv_id": 43,
+      "implementation": "NetworkX",
+      "problem": "single-source-shortest-paths",
+      "algorithm": "A* / bidirectional Dijkstra (point-to-point)",
+      "category": "method_alternative_subset",
+      "reason": "Bidirectional Dijkstra per target only; no A*."
+    },
+    {
+      "csv_id": 60,
+      "implementation": "NetworkX",
+      "problem": "traveling-salesperson",
+      "algorithm": "Christofides, 2-opt, guided local search",
+      "category": "partial_named_scope",
+      "reason": "Christofides and greedy TSP only; no 2-opt or guided local search."
+    },
+    {
+      "csv_id": 76,
+      "implementation": "NetworkX",
+      "problem": "disjoint-paths",
+      "algorithm": "Edge/node-disjoint paths (Suurballe / flow)",
+      "category": "method_alternative_subset",
+      "reason": "Flow-based edge/node-disjoint paths; no Suurballe implementation."
+    },
+    {
+      "csv_id": 80,
+      "implementation": "Boost Graph Library",
+      "problem": "global-min-cut",
+      "algorithm": "Stoer–Wagner, Nagamochi–Ibaraki",
+      "category": "partial_named_scope",
+      "reason": "Stoer-Wagner only; no Nagamochi-Ibaraki."
+    },
+    {
+      "csv_id": 82,
+      "implementation": "NetworkX",
+      "problem": "global-min-cut",
+      "algorithm": "Stoer–Wagner, Nagamochi–Ibaraki",
+      "category": "partial_named_scope",
+      "reason": "Stoer-Wagner only; no Nagamochi-Ibaraki."
+    },
+    {
+      "csv_id": 88,
+      "implementation": "NetworkX",
+      "problem": "group-steiner-tree",
+      "algorithm": "Steiner tree 2-approximation (Mehlhorn / Kou); single-vertex groups",
+      "category": "partial_named_scope",
+      "reason": "Mehlhorn terminal Steiner for singleton groups only; no Kou alternative."
+    },
+    {
+      "csv_id": 94,
+      "implementation": "Boost Graph Library",
+      "problem": "max-flow-min-cut",
+      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "category": "partial_named_scope",
+      "reason": "Edmonds-Karp only; no Dinic or Boykov-Kolmogorov."
+    },
+    {
+      "csv_id": 95,
+      "implementation": "LEMON",
+      "problem": "max-flow-min-cut",
+      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "category": "partial_named_scope",
+      "reason": "LEMON Edmonds-Karp only; no Dinic or Boykov-Kolmogorov. Row98 independently calls original Preflow through both phases."
+    },
+    {
+      "csv_id": 96,
+      "implementation": "NetworkX",
+      "problem": "max-flow-min-cut",
+      "algorithm": "Dinic / Edmonds–Karp / Boykov–Kolmogorov",
+      "category": "partial_named_scope",
+      "reason": "Edmonds-Karp only; no Dinic or Boykov-Kolmogorov."
+    },
+    {
+      "csv_id": 102,
+      "implementation": "NetworkX",
+      "problem": "min-cost-flow",
+      "algorithm": "Network simplex, cost scaling",
+      "category": "partial_named_scope",
+      "reason": "Network simplex only; no cost-scaling solver."
+    },
+    {
+      "csv_id": 105,
+      "implementation": "NetworkX",
+      "problem": "spanning-tree-count",
+      "algorithm": "Matrix-tree theorem (count spanning trees)",
+      "category": "guarantee_or_objective_limit",
+      "reason": "Numerical determinant count, classified approximate; no arbitrary-precision exact integer count."
+    },
+    {
+      "csv_id": 110,
+      "implementation": "NetworkX",
+      "problem": "spanning-tree-forest",
+      "algorithm": "minimum / maximum_spanning_tree (Kruskal, Prim, Borůvka; also YiGraph tools)",
+      "category": "partial_named_scope",
+      "reason": "Default upstream Kruskal minimum/maximum forest; no Prim/Boruvka selector."
+    },
+    {
+      "csv_id": 140,
+      "implementation": "NetworkX",
+      "problem": "balanced-partitioning",
+      "algorithm": "Spectral modularity bipartition / greedy node swap",
+      "category": "partial_named_scope",
+      "reason": "Spectral modularity bipartition only; no greedy node-swap solver."
+    },
+    {
+      "csv_id": 150,
+      "implementation": "scikit-learn",
+      "problem": "community-detection",
+      "algorithm": "Spectral clustering (balanced cut / modularity)",
+      "category": "guarantee_or_objective_limit",
+      "reason": "Original normalized-Laplacian spectral clustering/kmeans; no balanced-cut or modularity-optimum claim."
+    },
+    {
+      "csv_id": 156,
+      "implementation": "NetworKit",
+      "problem": "community-detection",
+      "algorithm": "Louvain / Leiden (CPU, NetworKit PLM / ParallelLeiden)",
+      "category": "partial_named_scope",
+      "reason": "PLM Louvain only; no ParallelLeiden."
+    },
+    {
+      "csv_id": 159,
+      "implementation": "nx-cugraph",
+      "problem": "community-detection",
+      "algorithm": "louvain_communities / leiden_communities",
+      "category": "partial_named_scope",
+      "reason": "nx-cugraph Louvain only; no Leiden."
+    },
+    {
+      "csv_id": 160,
+      "implementation": "NetworkX",
+      "problem": "community-detection",
+      "algorithm": "louvain_communities / leiden_communities",
+      "category": "partial_named_scope",
+      "reason": "NetworkX Louvain only; no Leiden."
+    },
+    {
+      "csv_id": 162,
+      "implementation": "NetworKit",
+      "problem": "community-quality-metrics",
+      "algorithm": "Modularity, conductance, coverage, cut ratios",
+      "category": "partial_named_scope",
+      "reason": "Unweighted supplied-partition modularity/coverage/performance at resolution1; no cut/conductance modes."
+    },
+    {
+      "csv_id": 174,
+      "implementation": "NetworkX",
+      "problem": "maximum-cut",
+      "algorithm": "Goemans–Williamson, local search heuristics",
+      "category": "partial_named_scope",
+      "reason": "One-exchange and randomized local heuristics only; no Goemans-Williamson."
+    },
+    {
+      "csv_id": 184,
+      "implementation": "cuGraph",
+      "problem": "betweenness-centrality",
+      "algorithm": "Sampling BC (KADABRA, k-source sampling)",
+      "category": "partial_named_scope",
+      "reason": "Fixed k-source Brandes sampling only; no adaptive KADABRA/error-bound guarantee."
+    },
+    {
+      "csv_id": 196,
+      "implementation": "NetworKit",
+      "problem": "closeness-centrality",
+      "algorithm": "Closeness (BFS/Dijkstra), top-k closeness",
+      "category": "partial_named_scope",
+      "reason": "Full-vector closeness only; no specialized top-k closeness solver."
+    },
+    {
+      "csv_id": 197,
+      "implementation": "Boost Graph Library",
+      "problem": "closeness-centrality",
+      "algorithm": "Closeness (BFS/Dijkstra), top-k closeness",
+      "category": "partial_named_scope",
+      "reason": "Full-vector closeness only; no specialized top-k closeness solver."
+    },
+    {
+      "csv_id": 198,
+      "implementation": "NetworkX",
+      "problem": "closeness-centrality",
+      "algorithm": "Closeness (BFS/Dijkstra), top-k closeness",
+      "category": "partial_named_scope",
+      "reason": "Full-vector closeness only; no specialized top-k closeness solver."
+    },
+    {
+      "csv_id": 201,
+      "implementation": "NetworkX",
+      "problem": "degree-centrality",
+      "algorithm": "Bipartite-normalized degree / closeness / betweenness",
+      "category": "partial_named_scope",
+      "reason": "Bipartite-normalized degree only; no bipartite closeness/betweenness."
+    },
+    {
+      "csv_id": 212,
+      "implementation": "NetworKit",
+      "problem": "group-centrality",
+      "algorithm": "Group closeness / group betweenness (greedy)",
+      "category": "partial_named_scope",
+      "reason": "Supplied-group closeness only; no supplied-group betweenness or greedy group selection."
+    },
+    {
+      "csv_id": 226,
+      "implementation": "NetworKit",
+      "problem": "katz-centrality",
+      "algorithm": "Katz centrality",
+      "category": "guarantee_or_objective_limit",
+      "reason": "Explicit neighbor_offset baseline required; default uniform Katz baseline not supported by this backend."
+    },
+    {
+      "csv_id": 246,
+      "implementation": "nauty & Traces",
+      "problem": "graph-isomorphism-canonical-labeling",
+      "algorithm": "nauty / Traces canonical labeling",
+      "category": "partial_named_scope",
+      "reason": "densenauty canonical labeling/isomorphism only; no Traces implementation."
+    },
+    {
+      "csv_id": 268,
+      "implementation": "NetworkX",
+      "problem": "motif-counting",
+      "algorithm": "Triadic census (16 directed triads)",
+      "category": "partial_named_scope",
+      "reason": "Connected directed triad queries only: disconnected classes 003/012/102 cannot be requested, despite upstream computing all16."
+    },
+    {
+      "csv_id": 289,
+      "implementation": "Boost Graph Library",
+      "problem": "subgraph-isomorphism",
+      "algorithm": "VF2 / VF2++ / VF3 and GPU matchers",
+      "category": "partial_named_scope",
+      "reason": "Boost VF2 only; no VF2++/VF3/GPU matcher."
+    },
+    {
+      "csv_id": 290,
+      "implementation": "NetworkX",
+      "problem": "subgraph-isomorphism",
+      "algorithm": "VF2 / VF2++ / VF3 and GPU matchers",
+      "category": "partial_named_scope",
+      "reason": "NetworkX VF2 GraphMatcher/DiGraphMatcher only; no VF2++/VF3/GPU matcher."
+    },
+    {
+      "csv_id": 296,
+      "implementation": "Boost Graph Library",
+      "problem": "bipartite-matching",
+      "algorithm": "Hopcroft–Karp (max cardinality)",
+      "category": "corrected_algorithm_attribution",
+      "reason": "Checked Edmonds cardinality matching, not Hopcroft-Karp."
+    },
+    {
+      "csv_id": 348,
+      "implementation": "NetworkX",
+      "problem": "graph-generators",
+      "algorithm": "R-MAT, Erdős–Rényi, Barabási–Albert, LFR benchmark",
+      "category": "partial_named_scope",
+      "reason": "Erdos-Renyi, Barabasi-Albert and LFR only; no R-MAT."
+    },
+    {
+      "csv_id": 349,
+      "implementation": "Boost Graph Library",
+      "problem": "graph-reordering",
+      "algorithm": "RCM, Gorder, Rabbit order",
+      "category": "partial_named_scope",
+      "reason": "Reverse Cuthill-McKee only; no Gorder or Rabbit Order."
+    },
+    {
+      "csv_id": 352,
+      "implementation": "NetworkX",
+      "problem": "graph-summarization",
+      "algorithm": "SNAP / k-SNAP aggregation, dedensification",
+      "category": "partial_named_scope",
+      "reason": "SNAP aggregation and dedensification only; no k-SNAP."
+    },
+    {
+      "csv_id": 357,
+      "implementation": "cuVS",
+      "problem": "knn-graph",
+      "algorithm": "Approximate nearest neighbours (HNSW / CAGRA / IVF)",
+      "category": "partial_named_scope",
+      "reason": "cuVS IVF-Flat only; no HNSW/CAGRA."
+    },
+    {
+      "csv_id": 358,
+      "implementation": "FAISS",
+      "problem": "knn-graph",
+      "algorithm": "Approximate nearest neighbours (HNSW / CAGRA / IVF)",
+      "category": "partial_named_scope",
+      "reason": "CPU HNSW only; no GPU IVF/CAGRA despite original CUDA tier."
+    },
+    {
+      "csv_id": 363,
+      "implementation": "PyTorch Geometric",
+      "problem": "negative-edge-sampling",
+      "algorithm": "Negative edge sampling (non-edges for link-prediction training)",
+      "category": "guarantee_or_objective_limit",
+      "reason": "Explicit upstream distribution; not uniform sampling because upstream can enumerate/truncate ordered missing pairs."
+    },
+    {
+      "csv_id": 391,
+      "implementation": "NetworkX",
+      "problem": "null-model-significance",
+      "algorithm": "configuration_model, double_edge_swap, gnm_random_graph",
+      "category": "partial_named_scope",
+      "reason": "configuration_model and G(n,m) only; no double_edge_swap profile."
+    },
+    {
+      "csv_id": 421,
+      "implementation": "NetworkX",
+      "problem": "graph-class-recognition",
+      "algorithm": "Recognize perfect, regular / k-factor, distance-regular / strongly regular, threshold, AT-free graphs",
+      "category": "partial_named_scope",
+      "reason": "Regular/strongly-regular/distance-regular/threshold/AT-free predicates; no perfect-graph or k-factor predicate."
+    },
+    {
+      "csv_id": 425,
+      "implementation": "NetworkX",
+      "problem": "planarity",
+      "algorithm": "Boyer–Myrvold planarity test and embedding",
+      "category": "corrected_algorithm_attribution",
+      "reason": "Left-Right planarity, not Boyer-Myrvold."
+    },
+    {
+      "csv_id": 427,
+      "implementation": "NetworkX",
+      "problem": "treewidth-tree-decomposition",
+      "algorithm": "Tree decomposition / treewidth (min-degree, min-fill, FlowCutter); chordal recognition",
+      "category": "partial_named_scope",
+      "reason": "Minimum-degree/minimum-fill treewidth upper bounds and chordality only; no FlowCutter."
+    },
+    {
+      "csv_id": 429,
+      "implementation": "NetworkX",
+      "problem": "bipartite-measures",
+      "algorithm": "Bipartite clustering (Latapy, Robins–Alexander), node redundancy, spectral bipartivity, maximal extendability",
+      "category": "partial_named_scope",
+      "reason": "Latapy/Robins-Alexander clustering and redundancy only; no spectral bipartivity or maximal extendability."
+    },
+    {
+      "csv_id": 430,
+      "implementation": "NetworKit",
+      "problem": "degree-assortativity-distribution",
+      "algorithm": "Degree distribution, assortativity, mixing matrices",
+      "category": "partial_named_scope",
+      "reason": "Undirected degree assortativity only; no histogram/distribution or mixing-matrix outputs."
+    },
+    {
+      "csv_id": 433,
+      "implementation": "NetworKit",
+      "problem": "eccentricity-diameter-radius",
+      "algorithm": "Eccentricity, diameter, radius, center/periphery (iFUB / double sweep)",
+      "category": "corrected_algorithm_attribution",
+      "reason": "Exact Eccentricity plus Diameter(EXACT), whose unweighted implementation is ExactSumSweep; not iFUB/double-sweep."
+    },
+    {
+      "csv_id": 434,
+      "implementation": "NetworkX",
+      "problem": "eccentricity-diameter-radius",
+      "algorithm": "Eccentricity, diameter, radius, center/periphery (iFUB / double sweep)",
+      "category": "corrected_algorithm_attribution",
+      "reason": "Exact eccentricity/diameter APIs, not an iFUB/double-sweep implementation."
+    }
+  ],
+  "metadata_findings": [
+    {
+      "csv_ids": [
+        1,
+        2
+      ],
+      "severity": "description mismatch",
+      "finding": "NetworkX rows1/2 screening descriptions were swapped at the source freeze; the reconciled plan now matches the correct handlers and catalog pairs.",
+      "status": "resolved in reconciled plan"
+    },
+    {
+      "csv_ids": [
+        351
+      ],
+      "severity": "decision-label mismatch",
+      "finding": "Rabbit Order remains unregistered and explicitly excluded by user. The obsolete S3-pending label was removed; no permission question remains.",
+      "status": "resolved in reconciled plan"
+    },
+    {
+      "csv_ids": [
+        38,
+        39,
+        142,
+        184,
+        196,
+        197,
+        208,
+        210,
+        214,
+        216,
+        224,
+        226,
+        433,
+        438
+      ],
+      "severity": "historical status",
+      "finding": "Fourteen legacy rows say done from prior source-bound gates; this does not certify the final combined head or all named CSV subalgorithms."
+    },
+    {
+      "severity": "historical prose",
+      "finding": "S3_LICENSE_REVIEW.md and PRIVATE_FORK_REVIEW.md now state the approved decisions explicitly. PLAN.md retains a clearly labeled historical Phase0 section with current totals above it.",
+      "status": "resolved by current decision notes"
+    }
+  ],
+  "decisions": {
+    "S1": "go approved",
+    "S2": "private submodule approved",
+    "S3": "include approved; source/license limitations still disclosed",
+    "rabbit_order": "excluded; no catalog pair",
+    "no_code_csv": "missing nine-row file explicitly waived; unknown rows not invented and not included in444 denominator",
+    "private_fork_gitlink": "160000 commit 5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e\tlibrary/third_party/cugraph-gthinker/upstream",
+    "private_fork_rows": {
+      "122": {
+        "status": "fixture_passed_shared_gate_pending",
+        "backend": "cuplex"
+      },
+      "128": {
+        "status": "planned",
+        "backend": "gthinker-mce"
+      },
+      "133": {
+        "status": "fixture_passed_shared_gate_pending",
+        "backend": "fastqc"
+      },
+      "134": {
+        "status": "planned",
+        "backend": "quickplus"
+      }
+    }
+  },
+  "interpretation": [
+    "Counts measure unique CSV rows with a supported fixture-backed profile, not complete algorithm-family coverage.",
+    "All newly fixture-passed rows remain pending shared final-head regression/CI.",
+    "A null strict_full_csv_scope_claim_allowed means this audit identified no specific gap; it is not a proof of unrestricted full scope.",
+    "The original nine unspecified no-code algorithms are outside the444 supplied rows.",
+    "Duplicate rejected rows338/383 do not supply extra implementations; their representatives335/381 remain pending."
+  ],
+  "reconciliation": {
+    "status": "Python/native/GPU/installed checks passed; full agent and exact-head CI pending",
+    "library_source_freeze": "2611658e722536f6ea04e75bf88a09573f93d24e",
+    "inventory_plan_sha256": "bef95d99405ed5d3e299ac124b03c6cb009f1da8e313c1f0a34c7c24d1a336eb",
+    "corrected_metadata": [
+      "Swapped NetworkX rows1/2 screening descriptions corrected.",
+      "Rabbit351 exclusion now explicit; S3 is not pending.",
+      "Removed stale LEMON pending/projection fields: rows95/98 are already included in220 covered rows."
+    ],
+    "scope_interpretation": "220 rows have a fixture-backed declared profile; 43 of those omit named methods or select only one listed alternative. Nine additional rows have attribution or guarantee qualifications. No aggregate full-scope completion claim is made.",
+    "next_batch_readiness": {
+      "python": "remaining_python_readiness.json",
+      "native": "remaining_native_readiness.json",
+      "new_completions_claimed": 0
+    }
+  }
+}

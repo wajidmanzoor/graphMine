@@ -46,7 +46,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `boost`, `networkx` (python; optional), `networkx-assignment-problem-hungarian` (python; optional), `networkx-hopcroft-karp-max` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -73,6 +73,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pinned SciPy bipartite-matching scipy](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 - Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Hopcroft–Karp (max cardinality) — NetworkX](https://doi.org/10.1137/0202019). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Checked Edmonds cardinality matching — Boost Graph](https://doi.org/10.1137/0202019). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
 
 ## General-Graph Weighted Matching {#general_graph_weighted_matching}
 
@@ -197,7 +198,7 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis` (optional build), `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
+| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis`, `networkx` (python; optional), `networkx-ramsey-approximation` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Backend dependent |
 
 **`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 
@@ -221,8 +222,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization](https://papers.nips.cc/paper_files/paper/2023/hash/0ba520d93c3df592c83a611961314c98-Abstract-Conference.html). NeurIPS 2023, 2023 · [Author code](https://github.com/Edward-Sun/DIFUSCO).
 - [Maximum Independent Set: Self-Training through Dynamic Programming](https://arxiv.org/abs/2310.18672). NeurIPS 2023, 2023 · [Author code](https://github.com/LIONS-EPFL/dynamic-MIS).
 - [Differentiable Quadratic Optimization For the Maximum Independent Set Topic](https://proceedings.mlr.press/v267/alkhouri25a.html). ICML 2025, 2025 · [Author code](https://github.com/ledenmat/pCQO-mis-benchmark).
-- KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic. Research reference, date not recorded · [Author code](https://github.com/KarlsruheMIS/KaMIS).
 - Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic. Research reference, date not recorded · [Author code](https://github.com/KarlsruheMIS/KaMIS).
 
 ## Minimum Vertex Cover {#minimum_vertex_cover}
 

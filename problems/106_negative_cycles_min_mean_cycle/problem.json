@@ -46,7 +46,10 @@
     "objective": "Exists cycle C with sum_{e in C}w_e<0.",
     "exactness": "exact",
     "normalization": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "negative-cycles-min-mean-cycle/boost": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs."
+    }
   },
   "validation_rules": [
     "Reject unsupported direction and parameter modes.",

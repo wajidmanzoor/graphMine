@@ -1,0 +1,34 @@
+{
+  "source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "test_source_sha256": "e0ee347812c388edc9ca9af7ecfe2109e002f7f6c822e5f7902bf53b2c576a06",
+  "test_counts": {
+    "tests": 9,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "/dev/null",
+    "--rootdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "--confcutdir",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+    "-p",
+    "cpu_installed_plugin",
+    "-p",
+    "no:cacheprovider",
+    "--import-mode=importlib",
+    "-q",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_unified_catalog.py",
+    "-k",
+    "new_providers_preserve_original_reference_defaults",
+    "--junitxml",
+    "/tmp/graphmine-extension-installed-final-4156d2a9/default-regression.xml"
+  ],
+  "installed_only_plugin": true,
+  "scope": "Nine newly added default-selection regression cases against final installed package; separate from365 affected library fixtures"
+}

@@ -1,0 +1,15 @@
+{"phase": "cpu", "label": "all-cpu", "command": ["/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python", "-m", "pytest", "library/tests/test_native_boost_extension.py", "library/tests/test_native_boost_remaining_extension.py", "library/tests/test_native_faiss_extension.py", "library/tests/test_native_gbolt_extension.py", "library/tests/test_native_infomap_extension.py", "library/tests/test_native_kahypar_extension.py", "library/tests/test_native_kamis_extension.py", "library/tests/test_native_lagraph_extension.py", "library/tests/test_native_lemon_extension.py", "library/tests/test_native_lemon_flow_extension.py", "library/tests/test_native_metis_extension.py", "library/tests/test_native_mt_kahypar_extension.py", "library/tests/test_native_nauty_extension.py", "library/tests/test_native_networkit_extension.py", "library/tests/test_native_networkit_remaining_extension.py", "library/tests/test_native_extended.py", "library/tests/test_native_learning.py", "library/tests/test_native_record_queries.py", "library/tests/test_native_application_contracts.py", "library/tests/test_native_table_projection.py", "library/tests/test_native_original_gpu.py", "-q", "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/all-cpu.xml"]}
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 52%]
+........................................................................ [ 61%]
+........................................................................ [ 70%]
+........................................................................ [ 79%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+.........................                                                [100%]
+- generated xml file: /home/wajid/projects/graphDatabaseAgent/graphMine-ext6-native-checkpoint/validation/extension/checkpoint/final/all-cpu.xml -
+817 passed in 27.51s

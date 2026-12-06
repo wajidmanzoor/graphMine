@@ -1409,6 +1409,36 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "boost": {
+      "title": "Find matches for a supplied graph pattern — boost",
+      "description": "Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "vertex_predicates": {
+          "choices": [
+            []
+          ]
+        },
+        "edge_predicates": {
+          "choices": [
+            []
+          ]
+        },
+        "scope": "VF2 induced isomorphism or noninduced monomorphism on loopless simple topology, unlabeled only. Direction and all embeddings retained; cap reports incomplete.",
+        "query_vertices_maximum": 128,
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "gmatch": {
       "title": "Find matches for a supplied graph pattern — gmatch",
       "description": "Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.",
@@ -2103,6 +2133,50 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "boost": {
+      "title": "Compute a force-directed network drawing — boost",
+      "description": "Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "approximate",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "heuristic",
+        "evidence_status": "requires_matching_validation_report",
+        "force_model": {
+          "choices": [
+            "kamada_kawai"
+          ]
+        },
+        "dimensions": {
+          "choices": [
+            2
+          ]
+        },
+        "random_seed": {
+          "choices": [
+            0
+          ]
+        },
+        "force_tolerance": {
+          "choices": [
+            1e-06
+          ]
+        },
+        "solution_quality": {
+          "choices": [
+            "approximate"
+          ]
+        },
+        "scope": "Unchanged Kamada-Kawai optimizer on connected positive-length graphs with at least3 vertices. Deterministic circle or complete distinct supplied2D positions. iterations caps global optimization steps; fixed upstream relative tolerance0.001, no absolute-force convergence claim. optimal_distance defaults1. Recompute shortest-path stress, no final rescaling.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "networkx": {
       "title": "Compute a force-directed network drawing — networkx",
       "description": "Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.",
@@ -2196,6 +2270,81 @@
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "cupy-cupy-numpy-compatible": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — cupy-cupy-numpy-compatible",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "cupy-cupy-numpy-compatible",
+      "device": "gpu",
+      "runtime": "python",
+      "language": "Python/CUDA",
+      "library": "cupy",
+      "license": "MIT",
+      "source": "https://github.com/cupy/cupy",
+      "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "cupy",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+        "max_vertices": 4000,
+        "max_edges": 50000,
+        "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+        "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "cupy-lanczos-lobpcg-sparse": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — cupy-lanczos-lobpcg-sparse",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "cupy-lanczos-lobpcg-sparse",
+      "device": "gpu",
+      "runtime": "python",
+      "language": "Python/CUDA",
+      "library": "cupy",
+      "license": "MIT",
+      "source": "https://github.com/cupy/cupy",
+      "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "cupy",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+        "max_vertices": 4000,
+        "max_edges": 50000,
+        "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+        "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "cupy-lobpcg": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — cupy-lobpcg",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "cupy-lobpcg",
+      "device": "gpu",
+      "runtime": "python",
+      "language": "Python/CUDA",
+      "library": "cupy",
+      "license": "MIT",
+      "source": "https://github.com/cupy/cupy",
+      "source_commit": "dc1552a32f5489bdf6a5a721dfd952a92d47d934",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "cupy",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "335 unchanged upstream Python files and tested wheel binaries verified",
+        "max_vertices": 4000,
+        "max_edges": 50000,
+        "num_eigenpairs": "k<=n for dense; k<n for sparse, LOBPCG n>=5k",
+        "verification": "CPU absolute residual and orthogonality checks after original GPU solver",
+        "contract_adapter": "legacy-reference-v1"
       }
     },
     "networkx": {
@@ -2651,6 +2800,43 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "boost": {
+      "title": "Enumerate bounded simple paths or cycles — boost",
+      "description": "Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "task": {
+          "choices": [
+            "all_cycles"
+          ]
+        },
+        "parallel_edge_policy": {
+          "choices": [
+            "collapse_first"
+          ]
+        },
+        "chronological_order_required": {
+          "choices": [
+            false
+          ]
+        },
+        "scope": "Unchanged Hawick-James bounded elementary circuits; no Johnson-path or chronological/parallel-identity claim.",
+        "max_hops": {
+          "maximum": 1024
+        },
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "networkx": {
       "title": "Enumerate bounded simple paths or cycles — networkx",
       "description": "Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.",
@@ -2727,7 +2913,7 @@
   "community-detection": {
     "cpp": {
       "title": "Divide a network into communities — cpp",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -2744,7 +2930,7 @@
     },
     "networkit-label-propagation-lpa": {
       "title": "Divide a network into communities — networkit-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkit-label-propagation-lpa",
       "device": "cpu",
       "runtime": "native",
@@ -2771,7 +2957,7 @@
     },
     "lagraph": {
       "title": "Divide a network into communities — lagraph",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "lagraph",
       "device": "cpu",
       "runtime": "native",
@@ -2794,7 +2980,7 @@
     },
     "infomap": {
       "title": "Divide a network into communities — infomap",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "infomap",
       "device": "cpu",
       "runtime": "native",
@@ -2817,7 +3003,7 @@
     },
     "libcugraph-ensemble-clustering-ecg": {
       "title": "Divide a network into communities — libcugraph-ensemble-clustering-ecg",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-ensemble-clustering-ecg",
       "device": "gpu",
       "runtime": "native",
@@ -2846,7 +3032,7 @@
     },
     "libcugraph-leiden-community-detection": {
       "title": "Divide a network into communities — libcugraph-leiden-community-detection",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-leiden-community-detection",
       "device": "gpu",
       "runtime": "native",
@@ -2871,7 +3057,7 @@
     },
     "libcugraph-louvain-modularity-optimization": {
       "title": "Divide a network into communities — libcugraph-louvain-modularity-optimization",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-louvain-modularity-optimization",
       "device": "gpu",
       "runtime": "native",
@@ -2895,9 +3081,49 @@
         "license_file": "library/third_party/cugraph/upstream/LICENSE"
       }
     },
+    "networkit-louvain-leiden-networkit": {
+      "title": "Divide a network into communities — networkit-louvain-leiden-networkit",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
+      "backend_id": "networkit-louvain-leiden-networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "approximate",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "Unchanged PLM Louvain only, heuristic modularity objective_optimization, resolution>0; one thread; no Leiden claim",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "method": {
+            "choices": [
+              "objective_optimization"
+            ]
+          },
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          }
+        },
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
     "gleiden": {
       "title": "Divide a network into communities — gleiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "gleiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2915,7 +3141,7 @@
     },
     "parallel-louvain": {
       "title": "Divide a network into communities — parallel-louvain",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-louvain",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2934,7 +3160,7 @@
     },
     "parallel-leiden": {
       "title": "Divide a network into communities — parallel-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-leiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2953,7 +3179,7 @@
     },
     "parallel-leiden-plus": {
       "title": "Divide a network into communities — parallel-leiden-plus",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-leiden-plus",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2972,7 +3198,7 @@
     },
     "networkx": {
       "title": "Divide a network into communities — networkx",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -3013,7 +3239,7 @@
     },
     "networkx-asynchronous-fluid-communities": {
       "title": "Divide a network into communities — networkx-asynchronous-fluid-communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-asynchronous-fluid-communities",
       "device": "cpu",
       "runtime": "python",
@@ -3056,7 +3282,7 @@
     },
     "networkx-girvan-newman-edge": {
       "title": "Divide a network into communities — networkx-girvan-newman-edge",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-girvan-newman-edge",
       "device": "cpu",
       "runtime": "python",
@@ -3099,7 +3325,7 @@
     },
     "networkx-greedy-modularity-clauset": {
       "title": "Divide a network into communities — networkx-greedy-modularity-clauset",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-greedy-modularity-clauset",
       "device": "cpu",
       "runtime": "python",
@@ -3137,7 +3363,7 @@
     },
     "networkx-label-propagation-lpa": {
       "title": "Divide a network into communities — networkx-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-label-propagation-lpa",
       "device": "cpu",
       "runtime": "python",
@@ -3180,7 +3406,7 @@
     },
     "networkx-label-propagation-traag": {
       "title": "Divide a network into communities — networkx-label-propagation-traag",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-label-propagation-traag",
       "device": "cpu",
       "runtime": "python",
@@ -3218,7 +3444,7 @@
     },
     "networkx-louvain-communities-leiden": {
       "title": "Divide a network into communities — networkx-louvain-communities-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-louvain-communities-leiden",
       "device": "cpu",
       "runtime": "python",
@@ -3256,7 +3482,7 @@
     },
     "nx-cugraph": {
       "title": "Divide a network into communities — nx-cugraph",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "nx-cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -3294,6 +3520,54 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
         "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "sklearn": {
+      "title": "Divide a network into communities — sklearn",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
+      "backend_id": "sklearn",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scikit-learn",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "method": {
+            "choices": [
+              "spectral"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "resolution": {
+            "const": 1
+          },
+          "num_communities": {
+            "required": true,
+            "minimum": 2
+          }
+        },
+        "dependency_extra": "sklearn",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+        "max_vertices": 1000,
+        "min_vertices": 3,
+        "max_edges": 50000,
+        "connectivity": "connected positive-strength support",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4131,13 +4405,13 @@
       "description": "Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -4360,13 +4634,13 @@
       "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -4416,6 +4690,30 @@
         "normalization": "drop loops; minimum parallel length; preserve direction",
         "cutoff": "nonnegative, inclusive, applied after solving",
         "arithmetic": "exact rational over admitted binary64 values",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "boost-bidirectional-dijkstra-point": {
+      "title": "Shortest weighted paths from one vertex — boost-bidirectional-dijkstra-point",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
+      "backend_id": "boost-bidirectional-dijkstra-point",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "weight_policy": {
+          "choices": [
+            "nonnegative"
+          ]
+        },
+        "scope": "Unchanged A* with a zero admissible heuristic returns the complete source-distance vector; no bidirectional-search claim. Nonnegative integer path lengths and safe2^50 path bound; final cutoff filtering.",
         "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
@@ -4555,16 +4853,54 @@
       "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "boost-johnson-s-all": {
+      "title": "Shortest paths between selected vertex sets — boost-johnson-s-all",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
+      "backend_id": "boost-johnson-s-all",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Johnson all-pairs on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "boost-floyd-warshall": {
+      "title": "Shortest paths between selected vertex sets — boost-floyd-warshall",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
+      "backend_id": "boost-floyd-warshall",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Floyd-Warshall on normalized integer path lengths; absolute arc-weight sum times(n+1) below2^50. Minimum parallel length, loops discarded; reject any negative cycle.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
     "cugraph": {
@@ -4703,13 +5039,13 @@
       "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -4838,13 +5174,13 @@
       "description": "Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -4984,13 +5320,13 @@
       "description": "Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
@@ -5240,13 +5576,13 @@
       "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "approximate",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "backend_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -5290,6 +5626,36 @@
         "normalization": "source-conditioned estimate",
         "sampling": "2 <= k <= n; k != n-1; unweighted; no confidence guarantee",
         "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "networkit-brandes-betweenness": {
+      "title": "Rank vertices that connect shortest paths — networkit-brandes-betweenness",
+      "description": "By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.",
+      "backend_id": "networkit-brandes-betweenness",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "All-source unsampled Brandes; positive weighted distances or hops; normalized or raw",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "sample_size": {
+            "choices": [
+              null
+            ]
+          }
+        },
+        "license_file": "library/third_party/networkit/upstream/License.txt"
       }
     },
     "cugraph": {
@@ -5967,13 +6333,13 @@
       "description": "Seeded PageRank with explicit direction, weight and dangling policies. Full score port stays complete when the displayed ranking is filtered or capped.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "approximate",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "parameter_dependent",
         "evidence_status": "requires_matching_validation_report"
@@ -6104,13 +6470,13 @@
       "description": "Undirected simple neighborhoods; loops and weights ignored. CPU supports eight local measures; dedicated GPU profiles support Jaccard, overlap and Sorensen. Candidate limits apply before top_k; capped output is explicitly incomplete.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
@@ -6439,13 +6805,13 @@
       "description": "Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "stochastic",
         "evidence_status": "requires_matching_validation_report"
@@ -6573,13 +6939,13 @@
       "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -6742,6 +7108,80 @@
         "license_file": "library/src/backends/expansion/upstream/ecl_flow/LICENSE"
       }
     },
+    "boost-dinic-edmonds-karp": {
+      "title": "Find capacity and bottlenecks between two places — boost-dinic-edmonds-karp",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "boost-dinic-edmonds-karp",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged Edmonds-Karp only, no Dinic/Boykov-Kolmogorov claim. Integral capacities with total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "boost-push-relabel": {
+      "title": "Find capacity and bottlenecks between two places — boost-push-relabel",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "boost-push-relabel",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged push-relabel with integral capacities and total below2^50; existing exact split-vertex, edge-flow, residual, conservation and cut certificate retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "lemon-dinic-edmonds-karp": {
+      "title": "Find capacity and bottlenecks between two places — lemon-dinic-edmonds-karp",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "lemon-dinic-edmonds-karp",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://lemon.cs.elte.hu",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "license_file": "library/third_party/lemon/upstream/LICENSE"
+      }
+    },
+    "lemon-push-relabel": {
+      "title": "Find capacity and bottlenecks between two places — lemon-push-relabel",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "lemon-push-relabel",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "LEMON",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://lemon.cs.elte.hu",
+      "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "license_file": "library/third_party/lemon/upstream/LICENSE"
+      }
+    },
     "networkx": {
       "title": "Find capacity and bottlenecks between two places — networkx",
       "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
@@ -6807,7 +7247,7 @@
   "weighted-matching": {
     "cpp": {
       "title": "Find the highest-value non-conflicting pairs — cpp",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -6822,9 +7262,44 @@
         "evidence_status": "requires_matching_validation_report"
       }
     },
+    "dgl": {
+      "title": "Find the highest-value non-conflicting pairs — dgl",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "backend_id": "dgl",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "dgl",
+      "license": "Apache-2.0",
+      "source": "https://github.com/dmlc/dgl",
+      "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "solution_quality": {
+            "choices": [
+              "approximate"
+            ],
+            "requires_explicit_value": true
+          }
+        },
+        "dependency_extra": "dgl",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned Python source, original example models and source-build receipt verified",
+        "runtime_install": "tools/build_dgl_dependencies.py (the extra installs prerequisites only)",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "guarantee": "feasible maximal matching; no maximum-weight or approximation-ratio certificate",
+        "source_scope": "original CPU WeightedNeighborMatching; cited 2012 CUDA implementation is not covered",
+        "weights": "explicit nonnegative binary64; maximum parallel edge retained",
+        "randomness": "original DGL CPU RNG; no seed parameter",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
     "networkx": {
       "title": "Find the highest-value non-conflicting pairs — networkx",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -6885,6 +7360,35 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "boost": {
+      "title": "Match items on two sides by count, value or cost — boost",
+      "description": "Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "objective": {
+          "choices": [
+            "maximum_cardinality"
+          ]
+        },
+        "weight_mode": {
+          "choices": [
+            "unweighted"
+          ]
+        },
+        "scope": "CSV attribution correction: unchanged checked Edmonds maximum-cardinality matching, not Hopcroft-Karp. Declared bipartite sides, first parallel representative and smaller-side perfect-coverage semantics retained.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     },
     "networkx": {
@@ -7427,13 +7931,13 @@
       "description": "Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -7526,13 +8030,13 @@
       "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
       "backend_id": "libcugraph",
       "device": "gpu",
+      "source_commit": null,
       "runtime": "native",
       "language": "CUDA/C++",
       "library": "libcugraph",
       "quality": "exact",
       "license": "NOASSERTION",
       "source": "libcugraph",
-      "source_commit": null,
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
@@ -7554,6 +8058,36 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "networkit": {
+      "title": "Find the well-connected core — networkit",
+      "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "Unweighted undirected core mode only",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "core"
+            ]
+          }
+        },
+        "license_file": "library/third_party/networkit/upstream/License.txt"
       }
     },
     "cugraph": {
@@ -8071,7 +8605,548 @@
       }
     }
   },
+  "dominator-tree": {
+    "boost": {
+      "title": "Dominator tree — boost",
+      "description": "Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Lengauer-Tarjan immediate dominators; directed simple topology, roots dominate themselves and unreachable vertices have null parents.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Dominator tree — networkx",
+      "description": "Exact immediate dominators on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "negative-cycles-min-mean-cycle": {
+    "boost": {
+      "title": "Negative-cycle detection — boost",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source": {
+          "choices": [
+            null
+          ]
+        },
+        "scope": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Negative-cycle detection — networkx",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Arithmetic and witness support depend on the selected backend. No minimum-mean-cycle optimization is claimed by the detection profiles.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "transitive-reduction-condensation": {
+    "boost": {
+      "title": "Transitive reduction and condensation — boost",
+      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Unchanged transitive_reduction for DAGs or strong_components plus quotient conversion for SCC condensation; preserve typed IDs and component mapping.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Transitive reduction and condensation — networkx",
+      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "global-min-cut": {
+    "boost": {
+      "title": "Global minimum cuts — boost",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "mode": {
+          "choices": [
+            "edge"
+          ]
+        },
+        "scope": "Unchanged Stoer-Wagner only; connected undirected input, nonnegative integer capacities and total below2^50. Unit mode collapses parallels; weighted mode sums them. Returned cut checked against original normalized weights.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx-all-minimum-vertex": {
+      "title": "Global minimum cuts — networkx-all-minimum-vertex",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-all-minimum-vertex",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "all_vertex"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-stoer-wagner-nagamochi": {
+      "title": "Global minimum cuts — networkx-stoer-wagner-nagamochi",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-stoer-wagner-nagamochi",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "edge"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "planarity": {
+    "boost": {
+      "title": "Planarity and planar embedding — boost",
+      "description": "Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Boyer-Myrvold planarity, embedding and optional Kuratowski edge witness on simple undirected projection; loops and duplicate arcs dropped.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Planarity and planar embedding — networkx",
+      "description": "Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "graph-reordering": {
+    "boost": {
+      "title": "Reorder graph vertices — boost",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "approximate",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "heuristic",
+        "evidence_status": "requires_matching_validation_report",
+        "scope": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order.",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    }
+  },
+  "edge-betweenness-centrality": {
+    "networkit": {
+      "title": "Edge betweenness centrality — networkit",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "All-source unsampled edge Brandes; positive lengths; drop loops; min parallel length",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {},
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx": {
+      "title": "Edge betweenness centrality — networkx",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "nx-cugraph": {
+      "title": "Edge betweenness centrality — nx-cugraph",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "backend_id": "nx-cugraph",
+      "device": "gpu",
+      "runtime": "python",
+      "language": "Python/CUDA",
+      "library": "nx-cugraph",
+      "license": "Apache-2.0",
+      "source": "https://github.com/rapidsai/nx-cugraph",
+      "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "weight_mode": {
+            "choices": [
+              "unweighted"
+            ]
+          }
+        },
+        "dependency_extra": "gpu",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+        "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "degree-assortativity-distribution": {
+    "networkit": {
+      "title": "Degree distribution and assortativity — networkit",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "Explicit mode=assortativity only; undirected degree correlation; undefined is null",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "assortativity"
+            ]
+          }
+        },
+        "conversion": "Both orientations of each undirected simple edge; upstream numeric Pearson correlation over original degrees",
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx-degree-distribution-assortativity": {
+      "title": "Degree distribution and assortativity — networkx-degree-distribution-assortativity",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "backend_id": "networkx-degree-distribution-assortativity",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "histogram",
+              "assortativity",
+              "mixing_matrix"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-s-metric": {
+      "title": "Degree distribution and assortativity — networkx-s-metric",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "backend_id": "networkx-s-metric",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "s_metric"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
+  "group-centrality": {
+    "networkit": {
+      "title": "Group centrality — networkit",
+      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "approximate",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "Supplied-group closeness only; undirected positive lengths; no greedy selection claim",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "closeness"
+            ]
+          }
+        },
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx": {
+      "title": "Group centrality — networkx",
+      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    }
+  },
   "community-quality-metrics": {
+    "networkit": {
+      "title": "Community quality metrics — networkit",
+      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+      "backend_id": "networkit",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "quality": "exact",
+      "license": "MIT",
+      "source": "https://github.com/networkit/networkit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "execution": "isolated native worker; one OpenMP thread",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+        "threads": 1,
+        "scope": "Unweighted supplied partition only; modularity at resolution1 and coverage; performance by exact pair-count reduction",
+        "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "partition"
+            ]
+          },
+          "weight_mode": {
+            "choices": [
+              "unweighted"
+            ]
+          },
+          "resolution": {
+            "choices": [
+              1
+            ]
+          }
+        },
+        "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
     "networkx": {
       "title": "Community quality metrics — networkx",
       "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
@@ -8090,7 +9165,8 @@
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -8179,62 +9255,6 @@
       "limits": {
         "profile_quality": "approximate",
         "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "global-min-cut": {
-    "networkx-all-minimum-vertex": {
-      "title": "Global minimum cuts — networkx-all-minimum-vertex",
-      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-      "backend_id": "networkx-all-minimum-vertex",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "all_vertex"
-            ]
-          }
-        },
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    },
-    "networkx-stoer-wagner-nagamochi": {
-      "title": "Global minimum cuts — networkx-stoer-wagner-nagamochi",
-      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
-      "backend_id": "networkx-stoer-wagner-nagamochi",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "edge"
-            ]
-          }
-        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -8426,79 +9446,6 @@
       }
     }
   },
-  "edge-betweenness-centrality": {
-    "networkx": {
-      "title": "Edge betweenness centrality — networkx",
-      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    },
-    "nx-cugraph": {
-      "title": "Edge betweenness centrality — nx-cugraph",
-      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
-      "backend_id": "nx-cugraph",
-      "device": "gpu",
-      "runtime": "python",
-      "language": "Python/CUDA",
-      "library": "nx-cugraph",
-      "license": "Apache-2.0",
-      "source": "https://github.com/rapidsai/nx-cugraph",
-      "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "weight_mode": {
-            "choices": [
-              "unweighted"
-            ]
-          }
-        },
-        "dependency_extra": "gpu",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
-        "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
-      }
-    }
-  },
-  "group-centrality": {
-    "networkx": {
-      "title": "Group centrality — networkx",
-      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "approximate",
-      "limits": {
-        "profile_quality": "approximate",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
   "other-centralities": {
     "networkx": {
       "title": "Additional centrality measures — networkx",
@@ -8607,64 +9554,6 @@
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "degree-assortativity-distribution": {
-    "networkx-degree-distribution-assortativity": {
-      "title": "Degree distribution and assortativity — networkx-degree-distribution-assortativity",
-      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
-      "backend_id": "networkx-degree-distribution-assortativity",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "histogram",
-              "assortativity",
-              "mixing_matrix"
-            ]
-          }
-        },
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    },
-    "networkx-s-metric": {
-      "title": "Degree distribution and assortativity — networkx-s-metric",
-      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
-      "backend_id": "networkx-s-metric",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {
-          "mode": {
-            "choices": [
-              "s_metric"
-            ]
-          }
-        },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -8787,29 +9676,6 @@
       }
     }
   },
-  "dominator-tree": {
-    "networkx": {
-      "title": "Dominator tree — networkx",
-      "description": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
   "eulerian-path": {
     "networkx": {
       "title": "Eulerian path and eulerization — networkx",
@@ -8860,52 +9726,6 @@
     "networkx": {
       "title": "Lowest common ancestors — networkx",
       "description": "Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "negative-cycles-min-mean-cycle": {
-    "networkx": {
-      "title": "Negative-cycle detection — networkx",
-      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "transitive-reduction-condensation": {
-    "networkx": {
-      "title": "Transitive reduction and condensation — networkx",
-      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -9210,6 +10030,32 @@
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt"
       }
+    },
+    "sklearn": {
+      "title": "Laplacian spectral embedding — sklearn",
+      "description": "NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+      "backend_id": "sklearn",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scikit-learn",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "sklearn",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+        "max_vertices": 1000,
+        "min_vertices": 3,
+        "max_edges": 50000,
+        "connectivity": "connected positive-strength support",
+        "dimensions": "dimensions+1<vertex_count",
+        "normalization": "unnormalized Laplacian, upstream NetworkX centering and scale"
+      }
     }
   },
   "cycle-basis-girth": {
@@ -9285,29 +10131,6 @@
     "networkx": {
       "title": "Chromatic and Tutte polynomials — networkx",
       "description": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
-      "backend_id": "networkx",
-      "device": "cpu",
-      "runtime": "python",
-      "language": "Python",
-      "library": "networkx",
-      "license": "BSD-3-Clause",
-      "source": "https://github.com/networkx/networkx",
-      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-      "quality": "exact",
-      "limits": {
-        "profile_quality": "exact",
-        "parameters": {},
-        "dependency_extra": "reference",
-        "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-      }
-    }
-  },
-  "planarity": {
-    "networkx": {
-      "title": "Planarity and planar embedding — networkx",
-      "description": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",

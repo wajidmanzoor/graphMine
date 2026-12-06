@@ -47,6 +47,24 @@ def test_multiple_registrations_preserve_each_backend_and_reject_duplicates(monk
         registry.register(**metadata)(second)
 
 
+@pytest.mark.parametrize("problem,original,alternative", [
+    ("balanced-partitioning", "scipy", "networkx-kernighan-lin-bisection"),
+    ("group-steiner-tree", "scipy", "networkx"),
+    ("laplacian-eigenpairs", "scipy", "networkx"),
+    ("simrank", "scipy", "networkx-panther-random-path"),
+    ("random-walks", "numpy", "networkx"),
+    ("common-neighbors", "python", "networkx"),
+    ("neighbors", "python", "networkx"),
+    ("query-paths", "python", "networkx"),
+    ("query-subgraph", "python", "networkx"),
+])
+def test_new_providers_preserve_original_reference_defaults(problem, original, alternative):
+    default = registry.reference_algorithm(problem)
+    assert default.backend == original
+    assert default is registry.reference_algorithm(problem, original)
+    assert registry.reference_algorithm(problem, alternative).backend == alternative
+
+
 def test_merge_rejects_contract_conflicts_and_duplicate_pairs():
     card = deepcopy(packaged_catalog()["problems"][0])
     card["backends"] = card["backends"][:1]
@@ -84,6 +102,23 @@ def test_explicit_python_never_calls_native_dispatch(monkeypatch):
         graphmine.run("triangle-counting", graph, backend="networkx", allowed_backends=["cpp"])
 
 
+@pytest.mark.parametrize("live_revision", ["a" * 40, None])
+def test_native_result_uses_loaded_library_identity(monkeypatch, live_revision):
+    document = deepcopy(packaged_catalog())
+    card = next(c for c in document["problems"] if c["id"] == "triangle-counting")
+    backend = next(b for b in card["backends"] if b["id"] == "cpp")
+    backend["source_commit"] = "b" * 40
+    monkeypatch.setattr("graphmine.catalog.packaged_catalog", lambda: document)
+    monkeypatch.setattr("graphmine.dispatch.native_request", lambda request: {
+        "problem": "triangle-counting", "quality": "exact", "result": {"count": 1},
+        "ports": {}, "backend": {"id": "cpp", "runtime": "native", "language": "C++",
+                                 "library": "loaded native build", "source_commit": live_revision}})
+    result = graphmine.run("triangle-counting", Graph.from_edges([(0, 1), (1, 2), (2, 0)]),
+                          backend="cpp", device="cpu")
+    assert result["backend"]["source_commit"] == live_revision
+    assert result["backend"]["library"] == "loaded native build"
+
+
 def test_explicit_missing_python_dependency_never_falls_back(monkeypatch):
     from graphmine import reference
     def missing(name):
@@ -104,6 +139,7 @@ def test_catalog_keeps_live_build_metadata_when_snapshot_describes_another_build
         for backend in card["backends"]:
             if backend["runtime"] == "native":
                 backend["compiled"] = not live[card["id"], backend["id"]]
+                backend["source_commit"] = "a" * 40
                 if "execution" in backend:
                     backend["execution"] = "description from a different build"
     monkeypatch.setattr("graphmine.catalog.packaged_catalog", lambda: deepcopy(snapshot))
@@ -121,6 +157,9 @@ def test_catalog_keeps_live_build_metadata_when_snapshot_describes_another_build
                 key = (card["id"], backend["id"])
                 if key in executions:
                     assert backend["execution"] == executions[key]
+                original = next(b for c in native["problems"] if c["id"] == card["id"]
+                                for b in c["backends"] if b["id"] == backend["id"])
+                assert all(backend[field] == value for field, value in original.items())
 
 
 def test_python_only_problem_runs_without_a_native_card(monkeypatch):

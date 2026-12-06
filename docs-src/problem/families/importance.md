@@ -48,13 +48,13 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-subset-betweenness-chosen` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
-| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost`, `networkx` (python; optional) | — | Exact |
-| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-bipartite-normalized-degree` (python; optional), `networkx-degree-centrality` (python; optional) | `libcugraph` (optional build) | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
-| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
-| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-birank-bipartite-ranking` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkit-brandes-betweenness`, `networkx` (python; optional), `networkx-subset-betweenness-chosen` (python; optional) | `libcugraph`, `turbo-bc` (optional build), `libcugraph-sampled-betweenness`, `cugraph` (python; optional) | Backend dependent |
+| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `boost`, `networkx` (python; optional) | — | Exact |
+| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-bipartite-normalized-degree` (python; optional), `networkx-degree-centrality` (python; optional) | `libcugraph` | Exact |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | `libcugraph`, `nx-cugraph` (python; optional) | Numerical |
+| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | — | Exact |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `networkx` (python; optional) | `libcugraph`, `nx-cugraph` (python; optional) | Numerical |
+| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional), `networkx-birank-bipartite-ranking` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
 
@@ -104,17 +104,17 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pinned nx-cugraph betweenness-centrality](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Pinned nx-cugraph pagerank](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
 - [Pinned nx-cugraph katz-centrality](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- Subset betweenness (chosen sources / targets) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - betweenness_centrality — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Closeness (BFS/Dijkstra), top-k closeness — NetworkX](https://doi.org/10.1007/BF02289527). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Bipartite-normalized degree / closeness / betweenness — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - degree_centrality — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Eigenvector centrality (power iteration) — NetworkX](https://doi.org/10.1080/0022250X.1972.9989806). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Harmonic closeness — NetworkX](https://doi.org/10.1080/15427951.2013.865686). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - [Katz centrality — NetworkX](https://doi.org/10.1007/BF02289026). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- BiRank (bipartite ranking) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - pagerank — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Pinned cuGraph cugraph_degrees. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
-- Subset betweenness (chosen sources / targets) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- Bipartite-normalized degree / closeness / betweenness — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
-- BiRank (bipartite ranking) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Personalized PageRank and Random Walk with Restart {#personalized_pagerank_rwr}
 
@@ -138,7 +138,7 @@ s is the seed distribution, alpha the restart probability, and P the declared tr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kpar` (optional build), `cugraph` (python; optional) | Parameter dependent |
+| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp`, `networkx` (python; optional) | `libcugraph`, `kpar` (optional build), `cugraph` (python; optional) | Parameter dependent |
 
 **`personalized-pagerank`** — Seeded PageRank with explicit direction, weight and dangling policies. Full score port stays complete when the displayed ranking is filtered or capped.
 
@@ -236,7 +236,7 @@ A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hits`](../explorer.md#problem/hits_hubs_authorities) | `networkx` (python; optional) | `libcugraph` (optional build), `nx-cugraph` (python; optional) | Numerical |
+| [`hits`](../explorer.md#problem/hits_hubs_authorities) | `networkx` (python; optional) | `libcugraph`, `nx-cugraph` (python; optional) | Numerical |
 
 **`hits`** — Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.
 
@@ -281,7 +281,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | `networkx` (python; optional) | `nx-cugraph` (python; optional) | Exact |
+| [`edge-betweenness-centrality`](../explorer.md#problem/edge_betweenness_centrality) | `networkit`, `networkx` (python; optional) | `nx-cugraph` (python; optional) | Exact |
 
 **`edge-betweenness-centrality`** — Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.
 
@@ -454,7 +454,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`group-centrality`](../explorer.md#problem/group_centrality) | `networkx` (python; optional) | — | Approximate |
+| [`group-centrality`](../explorer.md#problem/group_centrality) | `networkit`, `networkx` (python; optional) | — | Approximate |
 
 **`group-centrality`** — Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.
 

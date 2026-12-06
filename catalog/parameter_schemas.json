@@ -3220,7 +3220,8 @@
           "ecg",
           "infomap",
           "asynchronous_fluid",
-          "girvan_newman"
+          "girvan_newman",
+          "spectral"
         ]
       },
       "label_propagation_iterations": {
@@ -4928,6 +4929,212 @@
     "required": [],
     "additionalProperties": false
   },
+  "dominator-tree": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "description": ""
+      }
+    },
+    "required": [
+      "source"
+    ],
+    "additionalProperties": false
+  },
+  "negative-cycles-min-mean-cycle": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "source": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "description": "",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "transitive-reduction-condensation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "reduction",
+        "enum": [
+          "reduction",
+          "condensation"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "global-min-cut": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "edge",
+        "enum": [
+          "edge",
+          "all_vertex"
+        ]
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "planarity": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "counterexample": {
+        "type": "boolean",
+        "description": "",
+        "default": false
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "graph-reordering": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "default": "rcm",
+        "enum": [
+          "rcm"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "edge-betweenness-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "degree-assortativity-distribution": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "histogram",
+        "enum": [
+          "histogram",
+          "assortativity",
+          "mixing_matrix",
+          "s_metric"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "group-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "closeness",
+        "enum": [
+          "closeness",
+          "betweenness",
+          "degree",
+          "greedy_betweenness"
+        ]
+      },
+      "vertices": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 1
+      },
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "community-quality-metrics": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5060,32 +5267,6 @@
         "minimum": 1,
         "description": "",
         "default": 2
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "global-min-cut": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "edge",
-        "enum": [
-          "edge",
-          "all_vertex"
-        ]
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
       }
     },
     "required": [],
@@ -5268,72 +5449,6 @@
     "required": [],
     "additionalProperties": false
   },
-  "edge-betweenness-centrality": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "normalized": {
-        "type": "boolean",
-        "description": "",
-        "default": true
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "group-centrality": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "closeness",
-        "enum": [
-          "closeness",
-          "betweenness",
-          "degree",
-          "greedy_betweenness"
-        ]
-      },
-      "vertices": {
-        "type": "array",
-        "description": "",
-        "default": []
-      },
-      "k": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "",
-        "default": 1
-      },
-      "normalized": {
-        "type": "boolean",
-        "description": "",
-        "default": true
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
   "other-centralities": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5459,25 +5574,6 @@
           "dot",
           "min",
           "max"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "degree-assortativity-distribution": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "histogram",
-        "enum": [
-          "histogram",
-          "assortativity",
-          "mixing_matrix",
-          "s_metric"
         ]
       }
     },
@@ -5611,28 +5707,6 @@
     "required": [],
     "additionalProperties": false
   },
-  "dominator-tree": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "source": {
-        "anyOf": [
-          {
-            "type": "integer"
-          },
-          {
-            "type": "string",
-            "minLength": 1
-          }
-        ],
-        "description": ""
-      }
-    },
-    "required": [
-      "source"
-    ],
-    "additionalProperties": false
-  },
   "eulerian-path": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5699,51 +5773,6 @@
     "required": [
       "pairs"
     ],
-    "additionalProperties": false
-  },
-  "negative-cycles-min-mean-cycle": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "source": {
-        "anyOf": [
-          {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string",
-                "minLength": 1
-              }
-            ],
-            "description": "",
-            "default": null
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "transitive-reduction-condensation": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "reduction",
-        "enum": [
-          "reduction",
-          "condensation"
-        ]
-      }
-    },
-    "required": [],
     "additionalProperties": false
   },
   "traveling-salesperson": {
@@ -6137,19 +6166,6 @@
           "chromatic",
           "tutte"
         ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "planarity": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "counterexample": {
-        "type": "boolean",
-        "description": "",
-        "default": false
       }
     },
     "required": [],

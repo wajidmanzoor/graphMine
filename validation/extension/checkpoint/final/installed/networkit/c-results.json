@@ -1,0 +1,2064 @@
+[
+  {
+    "parameters": {
+      "direction_mode": "incoming",
+      "weight_mode": "unweighted",
+      "normalization": "wasserman_faust"
+    },
+    "quality": "numerical",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 1.0
+        },
+        {
+          "vertex": "0",
+          "score": 1.0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1.0
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 1.0,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1.0,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 1.0,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "closeness",
+        "direction_mode": "incoming",
+        "weight_semantics": "unweighted",
+        "normalization": "wasserman_faust",
+        "self_loops": "discard",
+        "parallel_edges": "minimum_length",
+        "unreachable_vertices": "Wasserman-Faust reachability correction"
+      },
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 1.0
+          },
+          {
+            "vertex": "0",
+            "score": 1.0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 1.0
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "arithmetic": "float64",
+      "upstream_threads": 1,
+      "execution": "isolated native NetworKit worker"
+    },
+    "schema_version": "2.0.0",
+    "problem": "closeness-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": false,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"reverse\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "reverse",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.008148155
+  },
+  {
+    "parameters": {
+      "direction_mode": "incoming",
+      "weight_mode": "unweighted",
+      "normalized": false
+    },
+    "quality": "numerical",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 2.0
+        },
+        {
+          "vertex": "0",
+          "score": 2.0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 2.0
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 2.0,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 2.0,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 2.0,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "harmonic",
+        "direction_mode": "incoming",
+        "weight_semantics": "unweighted",
+        "normalization": "none",
+        "self_loops": "discard",
+        "parallel_edges": "minimum_length",
+        "unreachable_vertices": "zero contribution"
+      },
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 2.0
+          },
+          {
+            "vertex": "0",
+            "score": 2.0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 2.0
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "arithmetic": "float64",
+      "upstream_threads": 1,
+      "execution": "isolated native NetworKit worker"
+    },
+    "schema_version": "2.0.0",
+    "problem": "harmonic-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"reverse\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "reverse",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.007162029
+  },
+  {
+    "parameters": {
+      "direction_mode": "undirected_projection",
+      "weight_mode": "unweighted"
+    },
+    "quality": "numerical",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 1.0
+        },
+        {
+          "vertex": "0",
+          "score": 1.0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1.0
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 1.0,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 1.0,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 1.0,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "measure": "local_clustering_coefficient",
+        "direction_mode": "undirected_projection",
+        "weights": "ignored",
+        "self_loops": "discard",
+        "parallel_edges": "collapse",
+        "degree_below_two": "zero",
+        "average_scope": "all_vertices"
+      },
+      "complete": true,
+      "transitivity": 1.0,
+      "average_clustering": 1.0
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 1.0
+          },
+          {
+            "vertex": "0",
+            "score": 1.0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 1.0
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "transitivity": {
+        "type": "scalar",
+        "value": 1.0,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "average_clustering": {
+        "type": "scalar",
+        "value": 1.0,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "arithmetic": "float64",
+      "upstream_threads": 1,
+      "execution": "isolated native NetworKit worker"
+    },
+    "schema_version": "2.0.0",
+    "problem": "local-clustering-coefficient",
+    "topic_id": "local_clustering_coefficient",
+    "family": "measures",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"symmetrize\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "symmetrize",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.00653268
+  },
+  {
+    "parameters": {
+      "direction_mode": "outgoing",
+      "weight_mode": "unweighted"
+    },
+    "quality": "exact",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "eccentricity": 1,
+          "farthest_vertex": 4611686018427387905
+        },
+        {
+          "vertex": "0",
+          "eccentricity": 1,
+          "farthest_vertex": 4611686018427387905
+        },
+        {
+          "vertex": 4611686018427387905,
+          "eccentricity": 1,
+          "farthest_vertex": "0"
+        }
+      ],
+      "diameter": 1,
+      "radius": 1,
+      "centers": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "periphery": [
+        0,
+        "0",
+        4611686018427387905
+      ],
+      "complete": true,
+      "distance_definition": "maximum finite hop distance; unreachable vertices omitted; isolate eccentricity zero"
+    },
+    "ports": {
+      "eccentricities": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "eccentricity": 1,
+            "farthest_vertex": 4611686018427387905
+          },
+          {
+            "vertex": "0",
+            "eccentricity": 1,
+            "farthest_vertex": 4611686018427387905
+          },
+          {
+            "vertex": 4611686018427387905,
+            "eccentricity": 1,
+            "farthest_vertex": "0"
+          }
+        ],
+        "complete": true,
+        "score_field": "eccentricity",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "diameter": {
+        "type": "scalar",
+        "value": 1,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "radius": {
+        "type": "scalar",
+        "value": 1,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "centers": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0",
+          4611686018427387905
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "periphery": {
+        "type": "vertex_set",
+        "value": [
+          0,
+          "0",
+          4611686018427387905
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "solver": "NetworKit::Eccentricity and exact Diameter",
+      "radius_and_extrema": "reductions of the returned exact eccentricity vector",
+      "upstream_threads": 1
+    },
+    "schema_version": "2.0.0",
+    "problem": "eccentricity-diameter-radius",
+    "topic_id": "eccentricity_diameter_radius",
+    "family": "measures",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.007043851
+  },
+  {
+    "parameters": {
+      "direction_mode": "incoming",
+      "weight_mode": "unweighted",
+      "tolerance": 1e-09,
+      "max_iterations": null
+    },
+    "quality": "numerical",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 0.5773502691896258
+        },
+        {
+          "vertex": "0",
+          "score": 0.5773502691896258
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.5773502691896258
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 0.5773502691896258,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.5773502691896258,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 0.5773502691896258,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "eigenvector",
+        "direction_mode": "incoming",
+        "weight_semantics": "unweighted",
+        "normalization": "L2",
+        "parallel_edges": "sum",
+        "self_loops": "discard",
+        "initialization": "all-ones vector",
+        "zero_weight_arcs": "discard",
+        "parameters": {
+          "direction_mode": "incoming",
+          "weight_mode": "unweighted",
+          "tolerance": 1e-09,
+          "max_iterations": null
+        },
+        "tie_break": "numeric IDs before strings, then ascending stored value"
+      },
+      "converged": true,
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 0.5773502691896258
+          },
+          {
+            "vertex": "0",
+            "score": 0.5773502691896258
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 0.5773502691896258
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "residual_l1": 4.652853623221541e-16,
+      "accepted_residual": 1e-09,
+      "upstream_tolerance": 6.944444444444446e-21,
+      "arithmetic": "float64",
+      "rayleigh_eigenvalue": 2.0000000000000004,
+      "upstream_threads": 1,
+      "iteration_limit": null,
+      "upstream_stopping": "vector-length change; result independently checked against the requested residual"
+    },
+    "schema_version": "2.0.0",
+    "problem": "eigenvector-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:sum\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": false,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:sum",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.00685118
+  },
+  {
+    "parameters": {
+      "direction_mode": "incoming",
+      "weight_mode": "unweighted",
+      "tolerance": 1e-09,
+      "max_iterations": null,
+      "alpha": 0.1,
+      "beta": 1.0,
+      "baseline_mode": "neighbor_offset"
+    },
+    "quality": "numerical",
+    "complete": true,
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 0.5773502691896257
+        },
+        {
+          "vertex": "0",
+          "score": 0.5773502691896257
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.5773502691896257
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 0.5773502691896257,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.5773502691896257,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 0.5773502691896257,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "katz",
+        "direction_mode": "incoming",
+        "weight_semantics": "unweighted",
+        "normalization": "L2",
+        "parallel_edges": "sum",
+        "self_loops": "discard",
+        "initialization": "all-ones vector",
+        "zero_weight_arcs": "discard",
+        "parameters": {
+          "direction_mode": "incoming",
+          "weight_mode": "unweighted",
+          "tolerance": 1e-09,
+          "max_iterations": null,
+          "alpha": 0.1,
+          "beta": 1.0,
+          "baseline_mode": "neighbor_offset"
+        },
+        "tie_break": "numeric IDs before strings, then ascending stored value"
+      },
+      "converged": true,
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 0.5773502691896257
+          },
+          {
+            "vertex": "0",
+            "score": 0.5773502691896257
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 0.5773502691896257
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "diagnostics": {
+      "residual_l1": 8.131516293641283e-20,
+      "accepted_residual": 1e-09,
+      "upstream_tolerance": 8.333333333333334e-11,
+      "arithmetic": "float64",
+      "upstream_threads": 1,
+      "iteration_limit": null,
+      "upstream_stopping": "vector-length change; result independently checked against the requested residual"
+    },
+    "schema_version": "2.0.0",
+    "problem": "katz-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:sum\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:sum",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006761435
+  },
+  {
+    "parameters": {
+      "quality_function": "modularity",
+      "resolution": 1,
+      "weight_mode": "unweighted",
+      "solution_quality": "heuristic",
+      "seed": 42,
+      "method": "label_propagation",
+      "label_propagation_iterations": 1000
+    },
+    "result": {
+      "community_count": 1,
+      "quality_function": "modularity",
+      "optimal": false,
+      "quality_score": 0,
+      "quality_score_exact": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "quality_score_rounded": false,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "community_by_vertex": [
+        {
+          "vertex": 0,
+          "community": 0
+        },
+        {
+          "vertex": "0",
+          "community": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "community": 0
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "heuristic",
+    "diagnostics": {
+      "solver": "networkit-label-propagation-lpa",
+      "arithmetic": "float64 label weights; exact rational diagnostic modularity",
+      "quality_score_role": "diagnostic; not the label-propagation objective",
+      "upstream_threads": 1,
+      "label_iterations": 2,
+      "label_stability": "upstream stopped before cap"
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-detection",
+    "topic_id": "community_detection",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit-label-propagation-lpa",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "approximate"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006653452
+  },
+  {
+    "parameters": {
+      "requested_k": null
+    },
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "core_number": 2
+        },
+        {
+          "vertex": "0",
+          "core_number": 2
+        },
+        {
+          "vertex": 4611686018427387905,
+          "core_number": 2
+        }
+      ]
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "core_number": 2
+          },
+          {
+            "vertex": "0",
+            "core_number": 2
+          },
+          {
+            "vertex": 4611686018427387905,
+            "core_number": 2
+          }
+        ],
+        "complete": true,
+        "score_field": "core_number",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "exact",
+    "schema_version": "2.0.0",
+    "problem": "k-core",
+    "topic_id": "k_core_decomposition",
+    "family": "dense",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.00693071
+  },
+  {
+    "parameters": {
+      "normalized": true,
+      "weight_mode": "unweighted"
+    },
+    "result": {
+      "vertices": [
+        {
+          "vertex": 0,
+          "score": 0.0
+        },
+        {
+          "vertex": "0",
+          "score": 0.0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.0
+        }
+      ],
+      "ranked_vertices": [
+        {
+          "vertex": 0,
+          "score": 0.0,
+          "rank": 1
+        },
+        {
+          "vertex": 4611686018427387905,
+          "score": 0.0,
+          "rank": 2
+        },
+        {
+          "vertex": "0",
+          "score": 0.0,
+          "rank": 3
+        }
+      ],
+      "score_definition": {
+        "centrality_measure": "betweenness",
+        "direction_mode": "undirected",
+        "weight_semantics": "unweighted",
+        "normalized": true,
+        "include_endpoints": false,
+        "source_set": "all_vertices",
+        "parallel_edges": "minimum_length",
+        "self_loops": "discard",
+        "tie_break": "numeric IDs before strings, then ascending stored value"
+      },
+      "complete": true
+    },
+    "ports": {
+      "scores": {
+        "type": "vertex_scores",
+        "value": [
+          {
+            "vertex": 0,
+            "score": 0.0
+          },
+          {
+            "vertex": "0",
+            "score": 0.0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "score": 0.0
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "diagnostics": {
+      "arithmetic": "float64",
+      "sampled": false
+    },
+    "schema_version": "2.0.0",
+    "problem": "betweenness-centrality",
+    "topic_id": "centrality_influential_node_mining",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit-brandes-betweenness",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.007533879
+  },
+  {
+    "parameters": {},
+    "result": {
+      "scores": [
+        {
+          "source": 0,
+          "target": "0",
+          "score": 0.3333333333333333
+        },
+        {
+          "source": 0,
+          "target": 4611686018427387905,
+          "score": 0.3333333333333333
+        },
+        {
+          "source": "0",
+          "target": 4611686018427387905,
+          "score": 0.3333333333333333
+        }
+      ]
+    },
+    "ports": {
+      "scores": {
+        "type": "edge_scores",
+        "value": [
+          {
+            "source": 0,
+            "target": "0",
+            "score": 0.3333333333333333
+          },
+          {
+            "source": 0,
+            "target": 4611686018427387905,
+            "score": 0.3333333333333333
+          },
+          {
+            "source": "0",
+            "target": 4611686018427387905,
+            "score": 0.3333333333333333
+          }
+        ],
+        "complete": true,
+        "score_field": "score",
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "diagnostics": {
+      "arithmetic": "float64",
+      "execution": "isolated native NetworKit worker",
+      "upstream_threads": 1
+    },
+    "schema_version": "2.0.0",
+    "problem": "edge-betweenness-centrality",
+    "topic_id": "edge_betweenness_centrality",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006909528
+  },
+  {
+    "parameters": {
+      "vertices": [
+        0
+      ]
+    },
+    "result": {
+      "value": 1.0,
+      "vertices": [
+        0
+      ]
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": 1.0,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "vertices": {
+        "type": "vertex_set",
+        "value": [
+          0
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "diagnostics": {
+      "arithmetic": "float64",
+      "execution": "isolated native NetworKit worker",
+      "upstream_threads": 1
+    },
+    "schema_version": "2.0.0",
+    "problem": "group-centrality",
+    "topic_id": "group_centrality",
+    "family": "importance",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006931441
+  },
+  {
+    "parameters": {
+      "quality_function": "modularity",
+      "resolution": 1,
+      "weight_mode": "unweighted",
+      "solution_quality": "heuristic",
+      "seed": 42
+    },
+    "result": {
+      "community_count": 1,
+      "quality_function": "modularity",
+      "optimal": false,
+      "quality_score": 0,
+      "quality_score_exact": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "quality_score_rounded": false,
+      "partition_assignment": [
+        {
+          "vertex": 0,
+          "part": 0
+        },
+        {
+          "vertex": "0",
+          "part": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "part": 0
+        }
+      ],
+      "groups": [
+        {
+          "group": 0,
+          "vertices": [
+            0,
+            "0",
+            4611686018427387905
+          ]
+        }
+      ],
+      "community_by_vertex": [
+        {
+          "vertex": 0,
+          "community": 0
+        },
+        {
+          "vertex": "0",
+          "community": 0
+        },
+        {
+          "vertex": 4611686018427387905,
+          "community": 0
+        }
+      ]
+    },
+    "ports": {
+      "partition": {
+        "type": "vertex_partition",
+        "value": [
+          {
+            "vertex": 0,
+            "part": 0
+          },
+          {
+            "vertex": "0",
+            "part": 0
+          },
+          {
+            "vertex": 4611686018427387905,
+            "part": 0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      },
+      "groups": {
+        "type": "vertex_groups",
+        "value": [
+          {
+            "group": 0,
+            "vertices": [
+              0,
+              "0",
+              4611686018427387905
+            ]
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "heuristic",
+    "diagnostics": {
+      "solver": "networkit-louvain-leiden-networkit",
+      "arithmetic": "exact rational"
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-detection",
+    "topic_id": "community_detection",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit-louvain-leiden-networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "approximate"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.00667251
+  },
+  {
+    "parameters": {
+      "mode": "assortativity"
+    },
+    "result": {
+      "value": null
+    },
+    "ports": {
+      "value": {
+        "type": "scalar",
+        "value": null,
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "diagnostics": {
+      "arithmetic": "float64",
+      "execution": "isolated native NetworKit worker",
+      "upstream_threads": 1
+    },
+    "schema_version": "2.0.0",
+    "problem": "degree-assortativity-distribution",
+    "topic_id": "degree_assortativity_distribution",
+    "family": "measures",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006569304
+  },
+  {
+    "parameters": {
+      "partition": [
+        [
+          0,
+          "0",
+          4611686018427387905
+        ]
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "metric": "modularity",
+          "value": 0.0
+        },
+        {
+          "metric": "unweighted_coverage",
+          "value": 1.0
+        },
+        {
+          "metric": "unweighted_performance",
+          "value": 1.0
+        }
+      ]
+    },
+    "ports": {
+      "metrics": {
+        "type": "table",
+        "value": [
+          {
+            "metric": "modularity",
+            "value": 0.0
+          },
+          {
+            "metric": "unweighted_coverage",
+            "value": 1.0
+          },
+          {
+            "metric": "unweighted_performance",
+            "value": 1.0
+          }
+        ],
+        "complete": true,
+        "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+        "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00"
+      }
+    },
+    "complete": true,
+    "quality": "numerical",
+    "diagnostics": {
+      "arithmetic": "float64",
+      "execution": "isolated native NetworKit worker",
+      "upstream_threads": 1,
+      "performance": "Algebraic pair-count reduction from returned partition and normalized input; modularity and coverage use unchanged upstream APIs"
+    },
+    "schema_version": "2.0.0",
+    "problem": "community-quality-metrics",
+    "topic_id": "community_quality_metrics",
+    "family": "communities",
+    "input_kind": "graph",
+    "input_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "graph_fingerprint": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00",
+    "implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+    "requested_device": "cpu",
+    "backend": {
+      "id": "networkit",
+      "device": "cpu",
+      "implementation_language": "c++/cuda",
+      "python_runtime_required": false,
+      "runtime": "native",
+      "language": "C++",
+      "library": "NetworKit",
+      "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+      "quality": "exact"
+    },
+    "representations": [
+      {
+        "kind": "canonical_graph",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:canonical-records-v1:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+        "hit": true,
+        "retained": true
+      },
+      {
+        "kind": "weighted_adjacency",
+        "key": "808b4c1a1afa63ab470fbe26aebe2b227aa07c21c460329edfb2c79d14f64c00:c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8:55a7e0b0c1f94504f97c70eb519fb914c0538dcce9cb05acea58affa9cdd9212:standard-view-v2:{\"bipartite_sides\":\"none\",\"coo_layout\":\"arcs\",\"direction\":\"keep\",\"drop_zero_weights\":false,\"edge_ids\":false,\"index_width\":\"u32\",\"kind\":\"csr\",\"labels\":[],\"limits\":{\"max_edges\":18446744073709551615,\"max_vertices\":4294967295},\"nonnegative_edge_weights\":false,\"nonnegative_weights\":true,\"parallel_edges\":\"collapse:min\",\"require_edge_weights\":false,\"self_loops\":\"drop\",\"sorted_neighbors\":true,\"sum_arithmetic\":\"standard\",\"weight_source\":\"unit\",\"weights\":\"f64\"}",
+        "hit": true,
+        "retained": true,
+        "view": {
+          "bipartite_sides": "none",
+          "coo_layout": "arcs",
+          "direction": "keep",
+          "drop_zero_weights": false,
+          "edge_ids": false,
+          "index_width": "u32",
+          "kind": "csr",
+          "labels": [],
+          "limits": {
+            "max_edges": 18446744073709551615,
+            "max_vertices": 4294967295
+          },
+          "nonnegative_edge_weights": false,
+          "nonnegative_weights": true,
+          "parallel_edges": "collapse:min",
+          "require_edge_weights": false,
+          "self_loops": "drop",
+          "sorted_neighbors": true,
+          "sum_arithmetic": "standard",
+          "weight_source": "unit",
+          "weights": "f64"
+        },
+        "normalization": {
+          "projection_applied": false,
+          "self_loops_removed": 0,
+          "parallel_edges_collapsed": 0,
+          "weights_cast": 0,
+          "vertices": 3,
+          "edges": 6
+        }
+      }
+    ],
+    "budget": {
+      "max_candidates": null,
+      "max_output_items": null,
+      "timeout_seconds": 5.0
+    },
+    "elapsed_seconds": 0.006887475
+  }
+]

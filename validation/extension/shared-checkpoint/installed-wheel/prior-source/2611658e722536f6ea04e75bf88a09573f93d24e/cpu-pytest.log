@@ -1,0 +1,82 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+cpu/test_networkx_extension.py::test_added_existing_path_traversal_and_flow_profiles
+cpu/test_networkx_extension.py::test_added_existing_path_traversal_and_flow_profiles
+cpu/test_networkx_extension.py::test_added_existing_path_traversal_and_flow_profiles
+cpu/test_networkx_extension.py::test_added_existing_path_traversal_and_flow_profiles
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/networkx_paths.py:155: DeprecationWarning: 
+  
+  bfs_predecessors is deprecated and will be removed in NetworkX 3.9
+  Use ``(t, s) for (s, t) in bfs_edges`` instead
+    parents=dict(nx.bfs_predecessors(g,source,depth_limit=args["depth_limit"]))
+
+cpu/test_pyg_extension.py::test_upstream_model_reload_and_independent_split_metrics[incoming-classification-gcn]
+  /tmp/graphmine-checkpoint-learning-deps/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[0-smallest-False-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited at iteration 40 with accuracies 
+  [4.80382248e-11 2.11181876e-10]
+  not reaching the requested tolerance 1e-10.
+  Use iteration 40 instead with accuracy 
+  1.2961005025742292e-10.
+  
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[0-smallest-False-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited postprocessing with accuracies 
+  [3.84919902e-11 2.13128934e-10]
+  not reaching the requested tolerance 1e-10.
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[0-smallest-True-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited at iteration 28 with accuracies 
+  [1.48349119e-11 2.44908285e-10]
+  not reaching the requested tolerance 1e-10.
+  Use iteration 28 instead with accuracy 
+  1.2987159825815996e-10.
+  
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[0-smallest-True-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited postprocessing with accuracies 
+  [2.25939612e-10 9.56631656e-11]
+  not reaching the requested tolerance 1e-10.
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[2-smallest-False-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited at iteration 46 with accuracies 
+  [7.18388909e-11 1.41440436e-10]
+  not reaching the requested tolerance 1e-10.
+  Use iteration 46 instead with accuracy 
+  1.0663966334865001e-10.
+  
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[2-smallest-False-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited postprocessing with accuracies 
+  [4.97739833e-11 1.50627219e-10]
+  not reaching the requested tolerance 1e-10.
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[2-smallest-True-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited at iteration 28 with accuracies 
+  [1.68340297e-11 1.77632075e-10]
+  not reaching the requested tolerance 1e-10.
+  Use iteration 28 instead with accuracy 
+  9.723305257169416e-11.
+  
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+cpu/test_scipy_extension.py::test_sparse_eigenpairs_against_independent_dense_matrix[2-smallest-True-scipy-lobpcg]
+  /tmp/graphmine-extension-installed-final-2611658e/installed/graphmine/algorithms/scipy_extension.py:93: UserWarning: Exited postprocessing with accuracies 
+  [3.86390458e-11 1.74194021e-10]
+  not reaching the requested tolerance 1e-10.
+    else:values,vectors=lobpcg(matrix,rng.normal(size=(n,k)),largest=not smallest,tol=min(args['tolerance']*.01,1e-10),maxiter=1000)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /tmp/graphmine-extension-installed-final-2611658e/cpu.xml -
+285 passed, 13 warnings in 12.57s

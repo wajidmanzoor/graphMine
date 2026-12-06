@@ -485,7 +485,7 @@
     },
     "weighted-matching": {
       "title": "Find the highest-value non-conflicting pairs",
-      "description": "Exact maximum-weight matching on an undirected graph, with no cardinality constraint. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
+      "description": "Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.",
       "topic": "general_graph_weighted_matching"
     },
     "maximal-independent-set": {
@@ -584,6 +584,11 @@
       "title": "SNAP aggregation and dedensification",
       "description": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
       "topic": "graph_summarization"
+    },
+    "graph-reordering": {
+      "title": "Reorder graph vertices",
+      "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.",
+      "topic": "graph_reordering"
     }
   },
   "spectral": {

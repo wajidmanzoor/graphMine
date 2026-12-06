@@ -119,8 +119,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Implementation of a Maximum Clique Search Procedure on CUDA](https://doi.org/10.1007/s10732-018-9393-x). Journal of Heuristics, 2019 · [Author code](https://github.com/pawelld/CUDA-MS).
 - [Maximum Clique Enumeration on the GPU](https://escholarship.org/uc/item/7j96s061). IPDPSW/GrAPL 2023, 2023 · [Author code](https://github.com/owensgroup/GPUMaximumClique).
 - [Efficiently Computing Maximum Clique of Sparse Graphs with Many-Core Graphical Processing Units](https://doi.org/10.5220/0012852700003753). ICSOFT 2024, 2024 · [Author code](https://github.com/stefanoquer/Maximum-Clique-on-GPU).
-- max_weight_clique (unweighted) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Maximum weight clique — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- max_weight_clique (unweighted) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Clique Counting and Enumeration {#k_clique_counting_enumeration}
 
@@ -242,7 +242,7 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc` (optional build), `cuqc` (optional build) | Exact |
+| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (python; optional) | `fastqc`, `cuqc` (optional build) | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -377,7 +377,7 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkit`, `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph`, `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.
 
@@ -403,8 +403,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Accelerating k-Core Decomposition by a GPU](https://doi.org/10.1109/ICDE55515.2023.00142). IEEE ICDE 2023, 2023 · [Author code](https://github.com/akhlaqueak/KCoreGPU).
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned nx-cugraph k-core](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
-- core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 - Onion layers, k-corona — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 
@@ -428,7 +428,7 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `acctd` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `networkx` (python; optional) | `libcugraph`, `acctd` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 
@@ -476,7 +476,7 @@ S is a vertex subset with at least minimum_size vertices. k counts the vertex it
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` (optional build) | Exact |
+| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` | Exact |
 
 **`k-plex`** — Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.
 

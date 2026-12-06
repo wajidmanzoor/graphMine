@@ -1,0 +1,91 @@
+{
+  "scope": {
+    "candidate_ids": [
+      329
+    ],
+    "new_profile_count": 1,
+    "fully_completed_original_named_rows": 0,
+    "partial_cpu_variant_rows": [
+      329
+    ],
+    "profiles": {
+      "weighted-matching": [
+        "dgl"
+      ]
+    }
+  },
+  "status": "82 focused and 82 installed fixtures passed; aggregate checkpoint pending; cited CUDA algorithm remains pending",
+  "source": {
+    "commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+    "license": "Apache-2.0",
+    "provenance": "python/graphmine/graphmine/upstream/dgl/PROVENANCE.json",
+    "runtime_build": "existing verified CPU DGL build and receipt reused unchanged",
+    "entrypoints": [
+      "python/dgl/geometry/edge_coarsening.py:neighbor_matching",
+      "src/geometry/cpu/geometry_op_impl.cc:WeightedNeighborMatching"
+    ],
+    "upstream_changes": false,
+    "package_source_commit": "7f178c8c79e45714284b7f4b08b841e2ecab5bac"
+  },
+  "contract": {
+    "problem": "weighted-matching",
+    "solution_quality": "approximate explicitly required; exact default unchanged",
+    "normalization": "require undirected nonnegative explicit weights, drop loops, max parallel binary64 weight, first original edge on equal-weight ties, sorted reciprocal arcs align original CPU CSR weight positions",
+    "outputs": "typed original edge IDs and endpoints; exact rational weights and totals; feasible=true,maximal=true,optimal=false,approximation_ratio=null",
+    "randomness": "original DGL CPU RNG consumed; no added seed parameter",
+    "bounds": {
+      "vertices": 10000,
+      "input_edges": 100000
+    }
+  },
+  "source_scope": "Upstream documentation explicitly attributes the GPU path to the 2012 paper; this batch executes the distinct original CPU variant only. No GPU algorithm or fully completed CSV329 claim.",
+  "focused": {
+    "junit": "validation/extension/dgl-matching/focused.xml",
+    "tests": 82,
+    "passed": 82,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0,
+    "checks": [
+      "typed matching witnesses",
+      "maximality independent of upstream",
+      "exact total recomputation",
+      "brute-force optimum upper bound",
+      "original upstream seeded replay",
+      "parallel max and edge identity preservation",
+      "loops and invalid domains",
+      "empty and singleton original calls",
+      "overflow-safe exact total display",
+      "optional-extra absence and exact-mode rejection",
+      "native exact default preservation"
+    ],
+    "new_profile_tests": 41,
+    "existing_dgl_regression_tests": 41
+  },
+  "counterexample": {
+    "graph": "four-node path with weights 1,100,1",
+    "upstream_observed_matching_weights": [
+      2,
+      100
+    ],
+    "exact_optimum": 100,
+    "conclusion": "No optimum or 1/2 ratio claim is valid for all visitation orders"
+  },
+  "aggregate_regressions": "not run; pending next shared checkpoint",
+  "installed": {
+    "tests": 82,
+    "new_profile_tests": 41,
+    "existing_dgl_regression_tests": 41,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "summary": "validation/extension/dgl-matching/installed-summary.json",
+    "junit": "validation/extension/dgl-matching/installed.xml",
+    "verified_package_file_count": 119,
+    "byte_identical_to_committed_source": true,
+    "wheel_sha256": "f2884d8db37bbe8520bc8537aa9ad07e80891b632f67799a193ffc025d803b2e",
+    "optional_extra_absence": "passed in isolated interpreter with site packages disabled",
+    "native_library_sha256": "b2af0ecd1f53501851e5d1ee9f422f70b782884b4147dfe0bd44d17019b9f478"
+  },
+  "catalog_validation": "Generated catalog and 142-problem taxonomy checks passed"
+}

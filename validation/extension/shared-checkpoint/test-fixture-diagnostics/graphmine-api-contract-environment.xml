@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.590" timestamp="2026-12-05T23:10:30.164368-05:00" hostname="guoglambda01"><testcase classname="tests.test_api_contracts" name="test_generated_contracts_and_type_checks_are_current" time="2.232" /></testsuite></testsuites>

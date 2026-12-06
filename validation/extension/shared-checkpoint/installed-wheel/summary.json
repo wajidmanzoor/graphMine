@@ -1,0 +1,124 @@
+{
+  "source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "source_catalog_sha256": "d8df8d75e0b304c82242d39e7e13386571fd3a5032f88bbbaf429480fd3364b6",
+  "wheel": "/tmp/graphmine-extension-installed-final-4156d2a9/wheels/graphmine-2.0.0.dev0-py3-none-any.whl",
+  "wheel_sha256": "0a79bb5626bfbce4e9ba8abb074e420d70ffd4ef5d0f88929d8ef96aa5cb3f56",
+  "installed_directory": "/tmp/graphmine-extension-installed-final-4156d2a9/installed",
+  "verified_package_file_count": 118,
+  "package_bytes_match_frozen_source": true,
+  "test_modules": {
+    "cpu": [
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_networkx_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_pyg_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_dgl_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_scipy_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_sklearn_extension.py"
+    ],
+    "gpu": [
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_nx_cugraph_extension.py",
+      "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_cupy_extension.py"
+    ]
+  },
+  "created_at_utc": "2026-12-06T03:40:39.027329+00:00",
+  "status": "passed",
+  "scope": "Final combined installed wheel; seven affected fixture modules copied outside repository without repository conftest",
+  "runs": {
+    "cpu": {
+      "source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+      "test_counts": {
+        "tests": 285,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "runtime": "/tmp/graphmine-ext6-native-off/runtime/libgraphmine_runtime.so.2.0.0",
+      "runtime_sha256": "5bcdbe9b7aeb11d2ea77a6608e07a195c7f8038e8cbf2ce3a71b286d49d2990b",
+      "runtime_unchanged": true,
+      "installed_package_unchanged": true,
+      "loaded_modules_file": "/tmp/graphmine-extension-installed-final-4156d2a9/cpu-loaded-modules.json",
+      "junit": "/tmp/graphmine-extension-installed-final-4156d2a9/cpu.xml",
+      "execution": {
+        "command": [
+          "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+          "-m",
+          "pytest",
+          "-c",
+          "/dev/null",
+          "--rootdir",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+          "--confcutdir",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+          "-p",
+          "cpu_installed_plugin",
+          "-p",
+          "no:cacheprovider",
+          "--import-mode=importlib",
+          "-q",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_networkx_extension.py",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_pyg_extension.py",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_dgl_extension.py",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_scipy_extension.py",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/cpu/test_sklearn_extension.py",
+          "--junitxml",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/cpu.xml"
+        ],
+        "seconds": 13.872044189018197,
+        "exit_code": 0,
+        "log": "/tmp/graphmine-extension-installed-final-4156d2a9/cpu-pytest.log"
+      }
+    },
+    "gpu": {
+      "source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "interpreter": "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+      "test_counts": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "runtime": "/tmp/graphmine-ext6-native-all/libgraphmine_runtime.so.2.0.0",
+      "runtime_sha256": "e8f87907363469e8834cdb2ff9369e9875e482a5ad9d5dd0f5ff4d5f7daff6e9",
+      "runtime_unchanged": true,
+      "installed_package_unchanged": true,
+      "loaded_modules_file": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu-loaded-modules.json",
+      "junit": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu.xml",
+      "execution": {
+        "command": [
+          "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+          "-m",
+          "pytest",
+          "-c",
+          "/dev/null",
+          "--rootdir",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+          "--confcutdir",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests",
+          "-p",
+          "gpu_installed_plugin",
+          "-p",
+          "no:cacheprovider",
+          "--import-mode=importlib",
+          "-q",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_nx_cugraph_extension.py",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/tests/gpu/test_cupy_extension.py",
+          "--junitxml",
+          "/tmp/graphmine-extension-installed-final-4156d2a9/gpu.xml"
+        ],
+        "seconds": 6.891003014054149,
+        "exit_code": 0,
+        "log": "/tmp/graphmine-extension-installed-final-4156d2a9/gpu-pytest.log"
+      }
+    }
+  },
+  "total_passed": 365,
+  "no_upstream_dependencies_reinstalled": true,
+  "final_shared_regressions_separate": true,
+  "additional_default_selection_regression": {
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "default-regression-summary.json"
+  }
+}

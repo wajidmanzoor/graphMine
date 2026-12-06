@@ -403,6 +403,36 @@ Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
 unintegrated. Optional import and source/build mismatch report unavailable.
 [Validation and measured timings](../../docs-internal/extension/dgl_checks.json).
 
+## Pinned scikit-learn spectral methods
+
+The `sklearn` extra pins original scikit-learn1.9.1, source commit
+`866c0f51e7560ef0303cbcc5f159df5382ea9e3f`. All353 installed non-test Python
+files match the original source, and69 Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The BSD3 license is retained
+in `python/graphmine/graphmine/upstream/sklearn/`. This verified release replaces
+the inventory HEAD; no upstream source was changed.
+
+The `sklearn` community-detection backend requires explicit `method=spectral`,
+`solution_quality=heuristic` and `num_communities` satisfying2<=k<n. Original
+SpectralClustering uses normalized-Laplacian spectral relaxation and kmeans
+with10 starts, precomputed affinity and the supplied uint32 seed. Modularity
+at resolution1 is a diagnostic score only; normalized cut is also recomputed.
+There is no balanced-cut or global-optimality certificate. Nondefault label
+propagation controls, exact quality and CPM are rejected.
+
+The `sklearn` spectral-embedding backend calls original spectral_embedding
+with `norm_laplacian=False`, `drop_first=True`, fixed seed0 and ARPACK, then
+original NetworkX rescale_layout to reproduce the shared centering/scale contract.
+Require dimensions+1<n to retain the upstream ARPACK path. Signs/rotations of
+eigenvectors are nonunique; tests compare the resulting eigenspaces.
+
+Both profiles require connected positive-strength support,3..1000 vertices
+and at most50000 input edges. Drop loops; collapse unweighted parallels or sum
+weighted strengths; retain typed IDs. Existing native/default methods are
+unchanged. Native requests for Python-only spectral/fluid/Girvan–Newman methods
+now reject explicitly, including when num_communities is absent.
+See `docs-internal/extension/sklearn_checks.json` for validation and timings.
+
 ## Pinned SciPy extension
 
 The `scipy-extension` extra pins SciPy1.18.1 at source revision
@@ -428,3 +458,45 @@ fallback. Lanczos rejects an identically zero Laplacian because originalARPACK
 fails that input; LOBPCG and the existing dense profile support it. Iteration
 caps are10000/1000, and unmet tolerance fails. Existing dense/native parameters
 and default solver behavior remain unchanged. See `docs-internal/extension/scipy_checks.json`.
+
+## Pinned CuPy GPU eigenpairs
+
+`graphmine[cupy]` pins the original CuPyCUDA12 release14.2.0, source commit
+`dc1552a32f5489bdf6a5a721dfd952a92d47d934`. All335 installed Python files
+match that source archive;62 tested Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The MIT license is retained
+in `python/graphmine/graphmine/upstream/cupy/`. This verified release replaces
+the inventory HEAD; no original source was changed.
+
+Laplacian eigenpairs expose three explicit GPU profiles:
+`cupy-lanczos-lobpcg-sparse` calls original `cupyx.scipy.sparse.linalg.eigsh`,
+`cupy-lobpcg` calls original `cupyx.scipy.sparse.linalg.lobpcg`, and
+`cupy-cupy-numpy-compatible` calls original `cupy.linalg.eigh`. Canonical
+normalization occurs on CPU; eigenvalue solving occurs on GPU; returned
+residuals and orthogonality are checked on CPU before success.
+
+Bounds are4000 vertices/50000 edges, finite float64 nonnegative weights,
+undirected graphs, rejected loops and summed parallels. Dense allows k<=n;
+sparse requires k<n; LOBPCG also requires n>=5k to prevent upstream dense
+fallback. Sparse iteration caps are10000/1000 with seeded initial vectors;
+failed residual or orthogonality tolerance returns an error. Typed vertex order
+is restored. Explicit CPU device requests reject these backends, and missing
+CuPy/GPU reports unavailable. Existing native/CPU defaults are unchanged.
+See `docs-internal/extension/cupy_checks.json` for tests, hashes and timings.
+
+## LEMON max-flow extension
+
+CSV95/98 reuse the unchanged LEMON1.3.1 snapshot at
+`bdabbf66b2ad131199059736178664f44c69adaf` and its BSL1 license.
+`lemon-dinic-edmonds-karp` invokes original `lemon::EdmondsKarp::run`;
+`lemon-push-relabel` invokes original `lemon::Preflow::run`, including its
+second phase yielding feasible flow. The first ID retains the candidate ID,
+while attribution specifies Edmonds–Karp (no Dinic/Boykov–Kolmogorov claim).
+
+`GRAPHMINE_WITH_LEMON` controls both profiles and defaultsON;OFF compiles explicit
+unavailable stubs. Native node splitting includes optional source/sink capacities.
+Nonnegative integer capacities and total edge capacity+1<2^50 are required, with
+at most200000 split nodes/1000000 normalized arcs. Existing exact flow capacity,
+conservation and min-cut equality checks certify each result; original edge and
+typed vertex IDs are restored. Upstream source files and lock are unchanged.
+[Measured validation and reuse](docs-internal/extension/lemon_flow_checks.json).

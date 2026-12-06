@@ -1,5 +1,7 @@
 #include <climits>
 #include <lemon/bellman_ford.h>
+#include <lemon/edmonds_karp.h>
+#include <lemon/preflow.h>
 #include <lemon/list_graph.h>
 
 #include "exact_number.hpp"
@@ -103,5 +105,32 @@ json::object lemon_shortest_paths(const Graph& graph, const json::object& args, 
                            {"negative_cycles", "reject source-reachable cycles after normalization"},
                            {"self_loops", "discard"}, {"parallel_edges", "minimum_length"},
                            {"cutoff", "filter final distances after the complete solve"}}}};
+}
+
+std::vector<std::int64_t> lemon_flow(std::size_t n, const std::vector<IntegerFlowArc>& input,
+    VertexIndex source, VertexIndex sink, const std::string& backend, Work& work) {
+  if (n > 200000 || input.size() > 1000000)
+    throw Failure("unsupported_input", "LEMON flow allows at most200000 split nodes and1000000 normalized arcs");
+  using G = lemon::ListDigraph;
+  G graph;
+  std::vector<G::Node> nodes;
+  for (std::size_t v = 0; v < n; ++v) { work.tick(); nodes.push_back(graph.addNode()); }
+  G::ArcMap<std::int64_t> capacity(graph);
+  std::vector<G::Arc> arcs;
+  for (const auto& arc : input) {
+    work.tick(); const auto edge = graph.addArc(nodes.at(arc.source), nodes.at(arc.target));
+    capacity[edge] = arc.capacity; arcs.push_back(edge);
+  }
+  std::vector<std::int64_t> result;
+  if (backend == "lemon-push-relabel") {
+    lemon::Preflow<G, decltype(capacity)> solver(graph, capacity, nodes.at(source), nodes.at(sink));
+    solver.run();
+    for (const auto arc : arcs) { work.tick(); result.push_back(solver.flow(arc)); }
+  } else {
+    lemon::EdmondsKarp<G, decltype(capacity)> solver(graph, capacity, nodes.at(source), nodes.at(sink));
+    solver.run();
+    for (const auto arc : arcs) { work.tick(); result.push_back(solver.flow(arc)); }
+  }
+  return result;
 }
 }  // namespace graphmine::runtime

@@ -1,0 +1,130 @@
+{
+  "status": "dependency prebuild only; no GraphMine integration or fixture completion claimed",
+  "csv_ids": [
+    23,
+    147,
+    153,
+    155,
+    241,
+    247,
+    267
+  ],
+  "source": {
+    "source_url": "https://github.com/igraph/igraph",
+    "commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+    "release": "1.0.0",
+    "archive_url": "https://codeload.github.com/igraph/igraph/tar.gz/b9b573902ccbe393a78252ab5e94c7876ed92597",
+    "sha256": "29473497a51b7259f6fe510d88d7bd7566a06ff5dc202c8320c69be7fbcf78ab",
+    "source_path": "/tmp/graphmine-igraph-preflight/igraph-b9b573902ccbe393a78252ab5e94c7876ed92597",
+    "status": "preflight only; not registered"
+  },
+  "release_archive": {
+    "release_archive_url": "https://github.com/igraph/igraph/releases/download/1.0.0/igraph-1.0.0.tar.gz",
+    "sha256": "91e23e080634393dec4dfb02c2ae53ac4e3837172bb9047d32e39380b16c0bb0",
+    "commit": "b9b573902ccbe393a78252ab5e94c7876ed92597",
+    "identical_to_git_files": 2506,
+    "different_from_git_files": [],
+    "release_generated_files": [
+      "IGRAPH_VERSION",
+      "doc/igraph-docs.info",
+      "src/io/parsers/ncol-parser.h",
+      "src/io/parsers/dl-lexer.c",
+      "src/io/parsers/gml-parser.c",
+      "src/io/parsers/lgl-lexer.h",
+      "src/io/parsers/lgl-parser.c",
+      "src/io/parsers/dl-parser.h",
+      "src/io/parsers/pajek-parser.c",
+      "src/io/parsers/ncol-lexer.h",
+      "src/io/parsers/pajek-lexer.h",
+      "src/io/parsers/dl-parser.c",
+      "src/io/parsers/gml-lexer.c",
+      "src/io/parsers/gml-parser.h",
+      "src/io/parsers/lgl-parser.h",
+      "src/io/parsers/ncol-parser.c",
+      "src/io/parsers/dl-lexer.h",
+      "src/io/parsers/lgl-lexer.c",
+      "src/io/parsers/pajek-parser.h",
+      "src/io/parsers/pajek-lexer.c",
+      "src/io/parsers/ncol-lexer.c",
+      "src/io/parsers/gml-lexer.h",
+      "doc/html/igraph-Error.html",
+      "doc/html/igraph-Structural.html",
+      "doc/html/stamp",
+      "doc/html/igraph-Iterators.html",
+      "doc/html/igraph-Cliques.html",
+      "doc/html/igraph-Visitors.html",
+      "doc/html/igraph-Bipartite.html",
+      "doc/html/igraph-Licenses.html",
+      "doc/html/igraph-Processes.html",
+      "doc/html/igraph-Nongraph.html",
+      "doc/html/igraph-Foreign.html",
+      "doc/html/igraph-Data-structures.html",
+      "doc/html/igraph-Isomorphism.html",
+      "doc/html/igraph-HRG.html",
+      "doc/html/igraph-Cycles.html",
+      "doc/html/igraph-Basic.html",
+      "doc/html/igraph-Introduction.html",
+      "doc/html/igraph-Spatial.html",
+      "doc/html/index.html",
+      "doc/html/igraph-Generators.html",
+      "doc/html/igraph-Flows.html",
+      "doc/html/igraph-Separators.html",
+      "doc/html/igraph-Games.html",
+      "doc/html/igraph-Operators.html",
+      "doc/html/igraph-Linalg.html",
+      "doc/html/igraph-Coloring.html",
+      "doc/html/igraph-Glossary.html",
+      "doc/html/igraph-Installation.html",
+      "doc/html/igraph-Layout.html",
+      "doc/html/igraph-Community.html",
+      "doc/html/igraph-Motifs.html",
+      "doc/html/igraph-Random.html",
+      "doc/html/igraph-Embedding.html",
+      "doc/html/igraph-Memory.html",
+      "doc/html/igraph-Graphlets.html",
+      "doc/html/ix01.html",
+      "doc/html/igraph-Tutorial.html",
+      "doc/html/igraph-Attributes.html",
+      "doc/html/igraph-Advanced.html"
+    ]
+  },
+  "build": {
+    "status": "passed",
+    "source_path": "/tmp/graphmine-igraph-preflight/igraph-1.0.0",
+    "build_path": "/tmp/graphmine-igraph-preflight/release-build",
+    "install_prefix": "/tmp/graphmine-igraph-preflight/install",
+    "static_library_sha256": "3142e20c74657c2726d1f6d27741ae25dc799cafa6c3b9e1c6bf14f155ca25bf",
+    "configuration": "Release static library,64-bit igraph integers; bundledBLAS/LAPACK/ARPACK/GMP/PLFIT andInfomap; GLPK/GraphML/OpenMP off; two build jobs",
+    "flags_and_logs": {
+      "cache": "/tmp/graphmine-igraph-preflight/release-build/CMakeCache.txt",
+      "configure": "/tmp/graphmine-igraph-preflight/release-configure-infomap.log",
+      "build": "/tmp/graphmine-igraph-preflight/release-build-infomap.log",
+      "install": "/tmp/graphmine-igraph-preflight/install.log"
+    },
+    "source_changes": "None:2,506 release files byte-match pinnedGit;61 officialrelease-generated files retained unchanged."
+  },
+  "initial_attempts": [
+    "Git source configuration requires Bison, unavailable in this environment. Official release tarball includes upstream-generated parsers.",
+    "Original1.0.0 Infomap-OFF configuration fails in upstreaminfomap.cpp. Enabling bundledInfomap builds successfully withoutsourcepatch."
+  ],
+  "scope_findings": [
+    "Canonical labeling delegates to BLISS; CSV247 nauty/Traces attribution needs correction before registration.",
+    "CSV241 names constraint and effective size. igraph_constraint is present; an upstream effective-size entrypoint has not yet been established."
+  ],
+  "remaining": "Original API fixture/independent checks, canonical adapters, optional build/stub, source/license packaging, catalog/docs and completion evidence.",
+  "other_high_priority_dependencies": {
+    "gunrock": {
+      "pins": [
+        "386d04450b9ae11097e9789a648042d4d310f199",
+        "748f79e66cc26762cd3f99422b028e742a737bde"
+      ],
+      "state": "source inspection only; no build or GPU probe",
+      "finding": "Legacy pin exposes HITS host/device CSR C++ API withmax_iterations,tolerance,normalization and initializedvectors. HistoricalModernGPU/RapidJSON/CUDA compatibility remains untested. Modernpin HITS has suspicious allzero initialization; it is not accepted."
+    },
+    "ripples": {
+      "pin": "82b20dc261ea8d097ecd31c2d2ad07c218abc488",
+      "state": "source inspection only; no build or GPU probe",
+      "finding": "OriginalCPUIMM API andoptionalCUDA are present;TRNG4,CLI11,Catch2,spdlog/json dependency pins/builds remain to prepare."
+    }
+  }
+}

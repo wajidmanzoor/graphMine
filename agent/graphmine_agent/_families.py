@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "2575f5a32febeeab2d9cc3019af1802fb01b416ff11c8444380b42c5947dca07"
+SOURCE_SHA256 = "7a14555ee36a6c6d082171edd9ff572acdaa27645aaa0f16e2e1909f90725293"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -185,7 +185,8 @@ FAMILIES = [{'id': 'records',
                'negative-edge-sampling',
                'graph-generators',
                'line-graph-projection',
-               'graph-summarization']},
+               'graph-summarization',
+               'graph-reordering']},
  {'id': 'spectral',
   'title': 'Spectral & topology',
   'description': 'Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute '
@@ -989,12 +990,15 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'port.',
                                       'topic': 'bipartite_matching_assignment'},
                'weighted-matching': {'title': 'Find the highest-value non-conflicting pairs',
-                                     'description': 'Exact maximum-weight matching on an undirected graph, '
-                                                    'with no cardinality constraint. Require nonnegative '
-                                                    'weights; discard loops and keep the largest parallel '
-                                                    'weight. Preserve selected original edge IDs and return '
-                                                    'exact rational totals over admitted binary64 weights. '
-                                                    'Zero-weight edges may be omitted.',
+                                     'description': 'Maximum-weight matching objective on an undirected '
+                                                    'graph, with no cardinality constraint. Exact mode '
+                                                    'requires an optimum; explicit approximate mode permits '
+                                                    'a feasible heuristic witness without an optimality '
+                                                    'claim. Require nonnegative weights; discard loops and '
+                                                    'keep the largest parallel weight. Preserve selected '
+                                                    'original edge IDs and return exact rational totals over '
+                                                    'admitted binary64 weights. Zero-weight edges may be '
+                                                    'omitted.',
                                      'topic': 'general_graph_weighted_matching'},
                'maximal-independent-set': {'title': 'Find a non-conflicting group that cannot be extended',
                                            'description': 'Greedy maximal independent set with verified '
@@ -1161,7 +1165,17 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                         'Dedensification preserves original typed vertices '
                                                         'and adds identified compressor nodes. No k-SNAP or '
                                                         'learned compression is claimed.',
-                                         'topic': 'graph_summarization'}},
+                                         'topic': 'graph_summarization'},
+                 'graph-reordering': {'title': 'Reorder graph vertices',
+                                      'description': 'Return a complete vertex permutation and inverse '
+                                                     'position mapping for a declared reordering heuristic. '
+                                                     'Reverse Cuthill-McKee uses the simple undirected '
+                                                     'projection, dropping loops and collapsing reciprocal '
+                                                     'or parallel edges; weights are ignored. Report '
+                                                     'before/after adjacency bandwidth without claiming '
+                                                     'minimum bandwidth or guaranteed improvement. Preserve '
+                                                     'typed original IDs.',
+                                      'topic': 'graph_reordering'}},
  'spectral': {'laplacian-eigenpairs': {'title': 'Compute Laplacian eigenvalues and eigenvectors',
                                        'description': 'Native LAPACK symmetric eigensolver with '
                                                       'independently recomputed absolute residual and '
@@ -1760,15 +1774,6 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                 'simple graph. Drop loops, collapse parallel edges with '
                                                 'minimum positive length; return original typed endpoint '
                                                 'IDs. Weighted normalization follows NetworkX; no sampling.'},
- 'negative_edge_sampling': {'title': 'Negative edge sampling',
-                            'description': 'Sampling without replacement from missing nonloop pairs on '
-                                           'simple directed or undirected topology. The default '
-                                           'distribution=uniform is uniform; explicit upstream uses the '
-                                           "selected backend's distribution without a uniformity guarantee. "
-                                           'Drop loops, collapse parallel edges and ignore weights. Return '
-                                           'exactly count pairs with original typed IDs; directed pairs '
-                                           'retain orientation. Reject count above the available nonedge '
-                                           'count.'},
  'current_flow_centrality': {'title': 'Current-flow centrality',
                              'description': 'Exact numerical current-flow betweenness or closeness on a '
                                             'connected simple undirected graph with positive conductances. '
@@ -2046,6 +2051,15 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                           'original endpoint mappings; bipartite projection restores '
                                           'original typed vertex IDs and uses common-neighbor counts as '
                                           'weights.'},
+ 'negative_edge_sampling': {'title': 'Negative edge sampling',
+                            'description': 'Sampling without replacement from missing nonloop pairs on '
+                                           'simple directed or undirected topology. The default '
+                                           'distribution=uniform is uniform; explicit upstream uses the '
+                                           "selected backend's distribution without a uniformity guarantee. "
+                                           'Drop loops, collapse parallel edges and ignore weights. Return '
+                                           'exactly count pairs with original typed IDs; directed pairs '
+                                           'retain orientation. Reject count above the available nonedge '
+                                           'count.'},
  'graph_summarization': {'title': 'SNAP aggregation and dedensification',
                          'description': 'NetworkX SNAP aggregation by declared node/edge attributes, or '
                                         'dedensification at a degree threshold. Preserve direction, drop '
@@ -2075,4 +2089,11 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                                          'parallel edges, ignore weights and edge labels; '
                                                          'optionally preserve vertex type labels. Canonical '
                                                          'IDs use a backend/version namespace; mappings '
-                                                         'preserve original typed IDs.'}}
+                                                         'preserve original typed IDs.'},
+ 'graph_reordering': {'title': 'Graph reordering',
+                      'description': 'Return a complete vertex permutation and inverse position mapping for '
+                                     'a declared reordering heuristic. Reverse Cuthill-McKee uses the simple '
+                                     'undirected projection, dropping loops and collapsing reciprocal or '
+                                     'parallel edges; weights are ignored. Report before/after adjacency '
+                                     'bandwidth without claiming minimum bandwidth or guaranteed '
+                                     'improvement. Preserve typed original IDs.'}}
