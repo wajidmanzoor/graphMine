@@ -2154,6 +2154,10 @@
       "include_supporting_graph_ids": {
         "type": "boolean",
         "default": false
+      },
+      "connected_only": {
+        "type": "boolean",
+        "default": false
       }
     },
     "required": [
@@ -2313,6 +2317,14 @@
         "enum": [
           "cut_net",
           "connectivity_minus_one"
+        ]
+      },
+      "solution_quality": {
+        "type": "string",
+        "default": "exact",
+        "enum": [
+          "exact",
+          "approximate"
         ]
       }
     },
@@ -3171,7 +3183,11 @@
         "default": "objective_optimization",
         "enum": [
           "objective_optimization",
-          "label_propagation"
+          "label_propagation",
+          "louvain",
+          "leiden",
+          "ecg",
+          "infomap"
         ]
       },
       "label_propagation_iterations": {
@@ -4619,8 +4635,18 @@
         "type": "string",
         "default": "exact",
         "enum": [
-          "exact"
+          "exact",
+          "heuristic"
         ]
+      },
+      "time_limit_seconds": {
+        "type": "number",
+        "minimum": 1e-06,
+        "default": 60.0
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0
       }
     },
     "required": [],

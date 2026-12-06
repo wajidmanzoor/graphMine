@@ -12,6 +12,7 @@
     "normalization": ["Apply one self-loop and parallel-edge policy consistently to all collection members.", "Preserve direction when mining directed patterns.", "Use stable categorical values for any labels included in matching."]
   },
   "problem_inputs": [
+    {"name": "connected_only", "type": "boolean", "required": false, "default": false, "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."},
     {"name": "minimum_support_fraction", "type": "number", "required": true, "constraints": "0 < value <= 1", "description": "Minimum fraction of collection graphs containing at least one pattern occurrence."},
     {"name": "minimum_edges", "type": "integer", "required": false, "default": 1, "constraints": "value >= 0", "description": "Minimum edges in a returned pattern."},
     {"name": "maximum_edges", "type": "integer", "required": true, "constraints": "value >= minimum_edges", "description": "Maximum edges in a returned pattern."},

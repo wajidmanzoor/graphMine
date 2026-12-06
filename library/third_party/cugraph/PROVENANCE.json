@@ -15,6 +15,13 @@
     "cugraph_katz_centrality",
     "cugraph_hits",
     "cugraph_select_random_vertices",
-    "cugraph_betweenness_centrality"
+    "cugraph_betweenness_centrality",
+    "cugraph_ecg",
+    "cugraph_leiden",
+    "cugraph_louvain",
+    "cugraph_degrees",
+    "cugraph_overlap_coefficients",
+    "cugraph_sorensen_coefficients",
+    "cugraph_triangle_count"
   ]
 }

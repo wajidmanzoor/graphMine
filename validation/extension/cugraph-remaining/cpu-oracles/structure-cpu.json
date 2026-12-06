@@ -1,0 +1,34 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 14,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  },
+  {
+    "suite": "truss",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 5135,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  },
+  {
+    "suite": "blocks",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 1027,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  },
+  {
+    "suite": "boundaries",
+    "backend": "cpp",
+    "gpu_device": 0,
+    "passed_requests": 37,
+    "failed": 0,
+    "implementation_sha256": "55ff0d679e9e62f4ec58ac36251fd470c17ba09d9d864e0fca24cef0ea29cabe"
+  }
+]

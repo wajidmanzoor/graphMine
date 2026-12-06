@@ -18,6 +18,7 @@ from ._milp import BinaryModel, integral_balance_row
     parameters={
         "num_parts": P("integer", required=True, minimum=1),
         "imbalance_tolerance": P("number", 0.03, minimum=0),
+        "solution_quality": P("string", "exact", choices=("exact", "approximate")),
         "objective": P(
             "string", "cut_net", choices=("cut_net", "connectivity_minus_one")
         ),

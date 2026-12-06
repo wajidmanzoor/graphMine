@@ -1,0 +1,23 @@
+{
+  "check": "cpu-completion",
+  "started_utc": "2026-12-06T01:48:02.551512+00:00",
+  "wall_seconds": 6.482,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "library/tests/test_native_extended.py",
+    "library/tests/test_native_original_gpu.py",
+    "library/tests/test_native_learning.py",
+    "library/tests/test_native_record_queries.py",
+    "library/tests/test_native_application_contracts.py",
+    "library/tests/test_native_table_projection.py",
+    "library/tests/test_native_lemon_extension.py",
+    "library/tests/test_native_boost_extension.py",
+    "--junitxml=validation/extension/cugraph-remaining/cpu-completion.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-cpu-completion.log",
+  "reused": false
+}

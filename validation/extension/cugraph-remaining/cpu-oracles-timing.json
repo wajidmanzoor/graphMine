@@ -1,0 +1,13 @@
+{
+  "check": "cpu-oracles",
+  "started_utc": "2026-12-06T01:48:02.550147+00:00",
+  "wall_seconds": 20.208,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-c",
+    "from pathlib import Path; from tools.validate_native_runtime import validate; validate(Path(\"/tmp/graphmine-ext3-cugraph-remaining\"),\"cpu\",0,Path(\"validation/extension/cugraph-remaining/cpu-oracles\"))"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-cpu-oracles.log",
+  "reused": false
+}

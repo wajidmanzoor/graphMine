@@ -1,0 +1,15 @@
+{
+  "check": "build-off",
+  "started_utc": "2026-12-06T01:33:09.868399+00:00",
+  "wall_seconds": 67.877,
+  "exit_code": 0,
+  "command": [
+    "cmake",
+    "--build",
+    "/tmp/graphmine-ext3-cugraph-remaining-off",
+    "--parallel",
+    "6"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-build-off.log",
+  "reused": false
+}
