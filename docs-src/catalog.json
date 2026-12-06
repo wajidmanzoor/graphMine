@@ -1,22 +1,22 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "9efa087daaee8818dc523949734eefa97ce5baa70d9990e09e89a07577790bf8",
+  "native_implementation_sha256": "799690bfb6cbc005c063223ce4942141fa15e95a46591efca7bc975b3475c456",
   "source_sha256": {
-    "catalog/algo.json": "48d48fd202c7d7a5d02a57a2032da8dd1789da866175ffd46213af8e43a39573",
-    "catalog/artifact_sources.json": "892cec5b2f285877acbf15ff8e19be196ff22a87d61fe09fd1723c4c80ad7da5",
+    "catalog/algo.json": "618290725fa703094db2223b400017ec283985db8e1a8a838bf9b7dfef6e50a0",
+    "catalog/artifact_sources.json": "1c9810b372e53f9129a0023eb8f16bf69ab9573f4c224caa6ac10053896532d3",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "4a18ff44ae186c85fe28d4db1e33be8ca45d2da02014a2ea16f9eab9b94e4679",
-    "catalog/problems.json": "acfdaa83de317c93a388c146375a2ef53d57a5e35401a88047666b33324cdc40",
+    "catalog/problem_reading_guide.json": "f77dae58e7406c550f477b8aff07224c6cea6a3c347f1b88fd54edd5b35c7ec3",
+    "catalog/problems.json": "51ddd4fe66d2661f1f23831200f69110fef554be906f0f8d477023aeeed87398",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "2667339c1b4e4d4ffeef6d77566c572270f8518a7cecb098799fc1cc1538d33a",
+    "catalog/topics.json": "40c9d68d0303f3eff0c237c6ee762d663d69e3369f7cab09a7297ba0e5b42994",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
-    "problems/02_maximum_clique/problem.json": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
+    "problems/02_maximum_clique/problem.json": "17ed588e7e9382f64c09d1f27ca6159fb4508427b44b8c2888505a4e8ad221a6",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
     "problems/04_quasi_clique_mining/problem.json": "fd7900a4ce27d83ded5ccbfe66eb15ecdc2f00097c4b458d1b7e7ec237ec4c3c",
     "problems/05_densest_subgraph/problem.json": "544836d30ee7a12fde979337981d780ff4b0aff6dcbc13663a31c24f1173f4eb",
     "problems/06_densest_k_subgraph/problem.json": "447f1fcffbe9f9818c60506644c0ba6f8ecc8442fd30615d4905ebd9f1319dc0",
-    "problems/07_k_core_decomposition/problem.json": "757585dcc3b66406e6084398ea54bcd1633fffd04df60577e7b8b013a3da5ac8",
+    "problems/07_k_core_decomposition/problem.json": "bcff83450944187f257cb47b56a844acc11897fb3cd49e9151f35f1db4499d31",
     "problems/08_k_truss_decomposition/problem.json": "1f74199e32ca502b07ce09bbca770b51269a74201e2d254412d8e36842911afd",
     "problems/09_maximal_biclique_enumeration/problem.json": "65ed65ac12072384c894d4a28839753988fe2350c83190e3fc89b08aeb9bca4b",
     "problems/100_causal_dag_queries/problem.json": "03458686ca72a1ffb0f23b5954da07766c7480d343f0d258a4a307647164f5c2",
@@ -30,20 +30,20 @@
     "problems/108_traveling_salesperson/problem.json": "a9a4194af805baade69e8b4c1b1b85d365d47fa36aadad47b37b7c7c4a4b223e",
     "problems/109_tree_broadcast/problem.json": "bcee77dfdfd1c4cd93df97b8f736fce1c23ca9b0b23816b7d364deb5cc5f3d92",
     "problems/10_triangle_counting_listing/problem.json": "a509acd42c99b4b4ebe1727246900891fc5f894a59bc19396562f6c6d0f2fb72",
-    "problems/110_group_centrality/problem.json": "c4e335305eee72864d402701d403b1f92c1f38955c07581b31c46595d3e33e2f",
-    "problems/111_other_centralities/problem.json": "292b9860bf8a9b7dfd693a3889eccefeb92ea0adebf737ab221640f75b2cc729",
+    "problems/110_group_centrality/problem.json": "43852744a72b4ec2ad354072fd38c3472884a497e504ca66aba63599a20dfe93",
+    "problems/111_other_centralities/problem.json": "e4b96a956b0d3596e0b775c108d3f31e59db1dc6fffb1f945923146e98d152c7",
     "problems/112_citation_disruption_index/problem.json": "9d85e0a52ebf96f9e3be72cc78515bcb5c708d07fee3587734b420175a2923cf",
     "problems/113_maximal_matching/problem.json": "e5ccf76690576780209ff24eee0a8b8481b50918c48b569d9c2eb5edddafa1f2",
     "problems/114_minimum_dominating_set/problem.json": "13df016d51710803a3f9d16005c25dcf13950b211b822ca854002bf66c21de13",
     "problems/115_minimum_edge_cover/problem.json": "7aa4696fc65c52015c9246c683a72b86a88a2b1264786ea6929231ccd6d151e0",
-    "problems/116_community_quality_metrics/problem.json": "25317b102a4153dea46b82e67b6675a685a90bac0187ea01e784e36b86d76b9d",
-    "problems/117_graph_voronoi_cells/problem.json": "9fe6212fe52831b7ba160f75d76e136cda1f3aeb3eed857e4f5de6b755fa5719",
+    "problems/116_community_quality_metrics/problem.json": "10edfee3870847931d0eed8a987e5ab6f40be95c8b123d587055ef338e9c8a2f",
+    "problems/117_graph_voronoi_cells/problem.json": "1421a003fd02874373c058b97945d497286c4c20e615f6d5b8a20ee99b06354d",
     "problems/118_maximum_cut/problem.json": "095b6a05838476cab1fef6e5e190f6696542830b1e83773df3438c40bfaeb520",
     "problems/119_graph_generators/problem.json": "e02cfa0f005cc4223fbea1d75df870e9d03e2a08917b52023da1e7ef3b873c44",
     "problems/11_graph_motif_counting/problem.json": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
-    "problems/120_line_graph_projection/problem.json": "2049216d0037aeb94dc9e9df0ffdbf2a0823a117737f079a09cdb3343b4c3bd7",
-    "problems/121_negative_edge_sampling/problem.json": "acf2e162ffe0566b6b189fd8a28c039dfd12e1120ee138a127fc676dca3346be",
-    "problems/122_graph_summarization/problem.json": "43db4e00fdc416df262f31a5043408f8d5362c74f83ef0c9e37df7fa1eacbceb",
+    "problems/120_line_graph_projection/problem.json": "ad50974d7e4722f1afcabcd42316f5b75c21ec6c1f176592cdb1cca0c6bef3c6",
+    "problems/121_negative_edge_sampling/problem.json": "a375c981677e561945b2afa6761994e24ae53cdf6c752b33d3da08c12c5f6dd3",
+    "problems/122_graph_summarization/problem.json": "3168defb195180fc5b49e123804dfb362cfab934306c1f19f74377b9b56461b2",
     "problems/123_resistance_distance/problem.json": "188b17beabbf10c6ef300126d22d2139b834828670879a14d6ec0400cb906377",
     "problems/124_spectral_embedding/problem.json": "2159ae970ee63958502036e3680726eb656685a7ab35e0653a7bf11fb960063e",
     "problems/125_graph_isomorphism_canonical_labeling/problem.json": "3b7729ef963259fe19ee20b31891ee4c20be900cb7e7255dc5e637c201361a55",
@@ -51,10 +51,10 @@
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
     "problems/15_temporal_motif_mining/problem.json": "0505623cc5a73e8e776bef610487ae36fe716669d8a6fbf2d43a911658dc1431",
-    "problems/16_community_detection/problem.json": "ab0712c163bfb44051ca90a4179affb68252e23de256b760d02d66ffdf575a30",
+    "problems/16_community_detection/problem.json": "cb00272ff6df42d045606af3e8fdf6e30f79354a87fc89b9054e4814a22e4a60",
     "problems/17_overlapping_community_detection/problem.json": "73015b0d5a3cdff90b7d42b8bdb620861cb97824fe085370fd09e44bfeb85a60",
-    "problems/18_centrality_influential_node_mining/problem.json": "eb8e89a0fca85f662f86b0691dfcc4fbd2ccbc68c9e7aec5f220b8ac96db63c0",
-    "problems/19_link_prediction/problem.json": "2e135c9a782ab05480f9bae6dad750c553763400c6ed287c31853d438d8b0a2d",
+    "problems/18_centrality_influential_node_mining/problem.json": "1d74e2ac2ccc1afd96937e881fe1f33330900f8557e4a7d0c86f65276a4204ce",
+    "problems/19_link_prediction/problem.json": "0292b5632a6cb4610fb70118ddb16c6a1dea7ac387f20b0b574d078096ecd75e",
     "problems/20_graph_anomaly_detection/problem.json": "00c19126f14106a749cf90068c335bf7ad35a86d89f55ac27fea879258845e9a",
     "problems/21_personalized_pagerank_rwr/problem.json": "59317489023917ce6848869e0639f5aaf92840438420715c72896c31e2932109",
     "problems/22_max_flow_min_cut/problem.json": "021eaca83c9356b451e9fdd6cec954156afb354f94f461349c99f62fd3a7158d",
@@ -63,20 +63,20 @@
     "problems/25_network_alignment/problem.json": "1fd9ef2550cb17468e38eeaa793fd595bed0c495f5ebea17cc59cdd4a488776b",
     "problems/26_hop_constrained_cycle_path_enumeration/problem.json": "e2d1ff5849b3adb7e999a53a5d56e290b1c80581994b7875d1735378d9b7210a",
     "problems/27_group_steiner_tree/problem.json": "99d77a6582c95ec09ab949f51b4737ca1c2aef7c5017727fa61665b49d374c00",
-    "problems/28_influence_maximization/problem.json": "1745215f7d75a65e41d3cf9bd5117a22bc587decd837d70473408f059744eaed",
-    "problems/29_simrank_vertex_similarity/problem.json": "15a3b29f80106be874a17d01cdf5e6707943ef782bed4241561ddbc46d94bd42",
-    "problems/30_balanced_graph_partitioning/problem.json": "f9799ac229573eccaf45f1299b7f65f1d7983ed1008d44bf31f1a6bbcca5e455",
+    "problems/28_influence_maximization/problem.json": "b595e41980af0fe2837dfb6cb5edf5b75ea74fcc9142e18808b65cf4cdc5cf0a",
+    "problems/29_simrank_vertex_similarity/problem.json": "3a12b3547f310857fb4ec883988ca4dfef0c1150eb031ee6e89abfed52086bac",
+    "problems/30_balanced_graph_partitioning/problem.json": "8a342c5a781a457b4bc05586a21b930ae731d2e25b4417a6e23d73d441436d64",
     "problems/31_bipartite_matching_assignment/problem.json": "d515fbe48cbf69957ae696bcdbc12824f0bab089f246dee4ea060f5b61350c72",
     "problems/32_signed_network_structural_balance/problem.json": "482e0f966dcca379d9ee09abde3800c7560c2e23930c4ff55bed11cf95fa2484",
     "problems/33_transitive_closure_reachability/problem.json": "3ad2e0a61b09f4ff566b97144aec5b2fe09643281664a0f4bc9aa73b192b262c",
     "problems/34_entity_resolution_blocking/problem.json": "03dfecbb16dafe2f4ad02bce964d0c828a03a5e8fe3c2cbb7cfa3d3308753db9",
     "problems/35_connected_components/problem.json": "5339cf1568fe8f13851a57bbdcbbe38113a378cae2a03a541fcb970c2b38aaa1",
-    "problems/36_graph_layout_force_directed/problem.json": "7831bbf967ce9c09ef6bf680b19e663bb2f01d37a2f65957acd9767b9b1d6c87",
+    "problems/36_graph_layout_force_directed/problem.json": "ea8ddf8d01a8a1cd7d4e205981b8466a33afb343dc6ca2b1aa564e5e780db3ca",
     "problems/37_null_model_significance_testing/problem.json": "09013c64967f91369db6fe24f370d6a819bb739c52ad2d11413d7514b2499f19",
     "problems/38_breadth_first_search/problem.json": "a69220f4c64b827fdff540c5f8a58a61ce0114467d1027689d1f18e42311646f",
     "problems/39_single_source_shortest_paths/problem.json": "9231a04706217911382d536375dbaeec7051ec4929a722310f3eeb068cfc3498",
-    "problems/40_many_source_shortest_paths/problem.json": "94f9edfcb2b311b9b4b57bb482a4b426d2e560ba41ca48dfeeac402b58061d75",
-    "problems/41_spanning_tree_forest/problem.json": "ed35a62b8824f1bcac330d9502dfc809c9f47631631d480454910dd973694092",
+    "problems/40_many_source_shortest_paths/problem.json": "daf0d3c430306af707ba5c62eb49a20027c017660d95cab55629da533e1f716a",
+    "problems/41_spanning_tree_forest/problem.json": "f16ecc8f20cad828111d96f4a527dd88b3cc80f9afd1d7b70a14cad0ab24e959",
     "problems/42_maximal_independent_set/problem.json": "1362d407a545918eeff29622261924f6beefbd300c14f311739a9aa4985dbb89",
     "problems/43_vertex_coloring/problem.json": "732ba73c15c525ecf11d604de0c6ffd42eaeb754c7b6d030233004d9de43b7ac",
     "problems/44_general_graph_weighted_matching/problem.json": "733793441a583c706c6e907b6205918a7bc79e6d4593517b8399be12b6e161cc",
@@ -101,14 +101,14 @@
     "problems/63_graph_laplacian_eigenpairs/problem.json": "a7b699dc2dc65010054eb48b3ce2af2fd679415155c461bf4955590a58d646e7",
     "problems/64_knn_graph_construction/problem.json": "b8cc8ffd050fd811872eb0be6569c30a45bda03a5b15584a3c673e7ab7417c05",
     "problems/65_hypergraph_node_learning/problem.json": "993628e16571b076cae5b50f3690b026ed41ce0a7221e81fd6ebff577698b425",
-    "problems/66_maximum_independent_set/problem.json": "ab7c9020ed22de3bb824cd8aef7347b133c90075b0123d010513692bbffc27b1",
+    "problems/66_maximum_independent_set/problem.json": "ee9a653744f0be66c0e13428666226b5aebbb11efd76e698edb2e303edebf0f2",
     "problems/67_persistent_homology/problem.json": "50e2ad823e15eadf042cba33d7ab7f2d725407bb05ff4349032338abe8e6e2b3",
     "problems/68_single_graph_frequent_subgraph_mining/problem.json": "7d25a947d219adda1bef7b63b94031266819082fc7b36b0f24b6f6f9ef9ad307",
-    "problems/69_minimum_vertex_cover/problem.json": "f3ed423c1f0432978b725781405b613aec220e28770c14bc0a12618b34aee7f9",
+    "problems/69_minimum_vertex_cover/problem.json": "95c24c17f6b09106fb144effe4bba2a70cce6251afe714d3874ce5366b4e3aba",
     "problems/70_graph_condensation/problem.json": "8beddd9a02fd6f3168b6a327e0e4a6ffebe3b258fc7d5bb90f13d31abe36865e",
     "problems/71_hits_hubs_authorities/problem.json": "9fbe578ac340405e04ad5e9b815daa3fcf51adb19831fc50cc08a3950ee21df7",
     "problems/72_eccentricity_diameter_radius/problem.json": "a7a3ff404e26f0710c7e964cd3517ccc6c0625d01a3ee0274d4f65a025da43fe",
-    "problems/73_local_clustering_coefficient/problem.json": "8df974f5daea9975fb7c969e8b5e1b2e5c4fc752e554def9816158e2f89eeadf",
+    "problems/73_local_clustering_coefficient/problem.json": "88291bb235b2412eb730d098953632e2d50c9708385cd30a9a522520c8c14483",
     "problems/74_maximal_k_plex_counting/problem.json": "cf5a08aa55f85287b2c069fc9b1319a8045c6646b78648895949f4d23b300dae",
     "problems/75_edge_betweenness_centrality/problem.json": "643d2af37bcab8256cc8472f2fafb29ad91a694c781827834e685df1a1ebf86d",
     "problems/76_current_flow_centrality/problem.json": "238e16824bca0ca406a114305ddad4898222cdf0c1845bc4d0a1d384deea99cf",
@@ -141,7 +141,7 @@
     "formal_problems": 125,
     "utility_problems": 1,
     "operations": 141,
-    "research_algorithms": 354
+    "research_algorithms": 386
   },
   "families": [
     {
@@ -435,7 +435,48 @@
         "query-paths",
         "query-subgraph"
       ],
-      "research_algorithms": []
+      "research_algorithms": [
+        {
+          "paper_id": "networkx-extension-1",
+          "title": "common_neighbors — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-2",
+          "title": "ego_graph / bfs_layers — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-4",
+          "title": "all_simple_paths / all_shortest_paths — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-5",
+          "title": "subgraph / edge_subgraph / ego_graph — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     },
     {
       "id": "breadth_first_search",
@@ -820,6 +861,16 @@
           "note": null
         },
         {
+          "paper_id": "networkx-extension-43",
+          "title": "A* / bidirectional Dijkstra (point-to-point) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1109/TSSC.1968.300136",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-51",
           "title": "single_source_dijkstra — NetworkX",
           "year": 2026,
@@ -886,6 +937,17 @@
               "unweighted",
               "edge_weight"
             ]
+          },
+          {
+            "name": "weight_policy",
+            "type": "enum",
+            "required": false,
+            "default": "nonnegative",
+            "description": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null.",
+            "allowed_values": [
+              "nonnegative",
+              "allow_negative"
+            ]
           }
         ],
         "required_outputs": [
@@ -909,7 +971,8 @@
         },
         "validation_rules": [
           "Compare against repeated CPU Dijkstra or Floyd-Warshall.",
-          "Diagonal entries for identical origin and destination are zero."
+          "Diagonal entries for identical origin and destination are zero.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Empty origin/destination sets produce an empty matrix.",
@@ -926,6 +989,9 @@
             "peak host memory",
             "peak device memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null."
         }
       },
       "operation_ids": [
@@ -970,6 +1036,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/40_many_source_shortest_paths/papers/2026_cugraph_od_distances/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-30",
+          "title": "Johnson's all-pairs (negative weights) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1145/321992.321993",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -1371,6 +1447,16 @@
           "publication_url": "https://yi-huaaa.github.io/publications/g-pathgen/",
           "code_url": null,
           "collection_metadata": "problems/58_top_k_critical_paths_dag/papers/2026_gpathgen/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-52",
+          "title": "dag_longest_path (k=1 only) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -2438,11 +2524,13 @@
             "name": "objective",
             "type": "enum",
             "required": false,
-            "description": "Optimization direction.",
+            "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality.",
             "default": "minimum",
             "allowed_values": [
               "minimum",
-              "maximum"
+              "maximum",
+              "random_uniform",
+              "random_product"
             ]
           },
           {
@@ -2451,6 +2539,13 @@
             "required": false,
             "description": "Reject disconnected graphs when true.",
             "default": false
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
           }
         ],
         "required_outputs": [
@@ -2480,7 +2575,8 @@
         "validation_rules": [
           "Selected edges are acyclic and preserve each input connected component.",
           "Edge count equals vertex count minus component count.",
-          "Compare objective with a Kruskal oracle."
+          "Compare objective with a Kruskal oracle.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Negative weights are valid.",
@@ -2499,6 +2595,9 @@
             "peak host memory",
             "peak device memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
         }
       },
       "operation_ids": [
@@ -2533,6 +2632,16 @@
           "publication_url": "https://arxiv.org/abs/1701.01170",
           "code_url": "https://github.com/gunrock/gunrock",
           "collection_metadata": "problems/41_spanning_tree_forest/papers/2017_gunrock_boruvka/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-106",
+          "title": "Random spanning tree sampling — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -2911,6 +3020,25 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "A valid known lower bound on the optimal clique size."
+          },
+          {
+            "name": "objective",
+            "type": "enum",
+            "required": false,
+            "default": "cardinality",
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "allowed_values": [
+              "cardinality",
+              "vertex_weight"
+            ]
+          },
+          {
+            "name": "vertex_weights",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -2946,7 +3074,8 @@
         "validation_rules": [
           "Every returned set is a clique.",
           "Every returned clique has maximum_size vertices.",
-          "optimal=true is valid only when no larger clique exists."
+          "optimal=true is valid only when no larger clique exists.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "An empty graph has maximum_size 0 and one empty solution conventionally represented by an empty clique list.",
@@ -2965,6 +3094,9 @@
             "end-to-end time",
             "peak memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective."
         }
       },
       "operation_ids": [
@@ -2999,6 +3131,16 @@
           "publication_url": "https://doi.org/10.5220/0012852700003753",
           "code_url": "https://github.com/stefanoquer/Maximum-Clique-on-GPU",
           "collection_metadata": "problems/02_maximum_clique/papers/2024_maximum_clique_many_core_gpu/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-130",
+          "title": "Maximum weight clique — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -3803,9 +3945,22 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "Optionally materialize the vertices and edges of one k-core in addition to the full decomposition."
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "core",
+            "description": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port.",
+            "allowed_values": [
+              "core",
+              "onion",
+              "corona"
+            ]
           }
         ],
-        "required_outputs": [
+        "required_outputs": [],
+        "optional_outputs": [
           {
             "name": "core_number_by_vertex",
             "type": "map<vertex_id,integer>",
@@ -3815,9 +3970,7 @@
             "name": "degeneracy",
             "type": "integer",
             "description": "Maximum core number in the graph."
-          }
-        ],
-        "optional_outputs": [
+          },
           {
             "name": "requested_core_vertices",
             "type": "array<vertex_id>",
@@ -3843,7 +3996,8 @@
         "validation_rules": [
           "Every vertex assigned core c belongs to the c-core.",
           "No vertex belongs to a core with order greater than its reported core number.",
-          "The requested k-core equals vertices with core number at least k."
+          "The requested k-core equals vertices with core number at least k.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Isolated vertices have core number zero.",
@@ -3862,6 +4016,9 @@
             "peak memory",
             "edges processed per second"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port."
         }
       },
       "operation_ids": [
@@ -3906,6 +4063,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/07_k_core_decomposition/papers/2026_cugraph_core_number/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-115",
+          "title": "Onion layers, k-corona — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -4148,9 +4315,11 @@
               "louvain",
               "leiden",
               "ecg",
-              "infomap"
+              "infomap",
+              "asynchronous_fluid",
+              "girvan_newman"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
           },
           {
             "name": "label_propagation_iterations",
@@ -4167,6 +4336,14 @@
             "default": 0,
             "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
             "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
+          },
+          {
+            "name": "num_communities",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -4215,7 +4392,10 @@
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
           "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
-          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
+          "executable_profiles": {
+            "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+          }
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -4338,11 +4518,31 @@
           "note": null
         },
         {
+          "paper_id": "networkx-extension-151",
+          "title": "Asynchronous fluid communities — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-152",
           "title": "Fast label propagation (Traag 2023) — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-154",
+          "title": "Girvan–Newman (edge betweenness) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1073/pnas.122653799",
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -4812,7 +5012,10 @@
           "objective": "Minimize objective_value over partition_assignment subject to every part's balance_mode size being within imbalance_tolerance of the ideal average size (total size divided by num_parts).",
           "exactness": "Exact mode requires optimal=true and is only expected to terminate on small graphs; approximate mode must disclose imbalance_ratio and, when known, approximation_bound.",
           "duplicate_policy": "Each vertex is assigned to exactly one part.",
-          "ordering": "Part indices are an arbitrary stable labeling, not a ranking."
+          "ordering": "Part indices are an arbitrary stable labeling, not a ranking.",
+          "executable_profiles": {
+            "balanced-partitioning/networkx": "NetworkX Lukes supports nonempty trees, nonnegative weights and vertex-count balance. It returns a certified optimum only when the unchanged size-bounded optimum also meets the requested part count and both balance bounds; otherwise it reports unsupported. Spectral modularity bipartition supports regular unweighted even-order graphs with two parts, and only accepts equal-size upstream halves; on this domain maximizing modularity is equivalent to minimizing cut. It remains approximate and does not claim greedy swap refinement."
+          }
         },
         "validation_rules": [
           "Every vertex appears in partition_assignment with exactly one part index in [0, num_parts).",
@@ -4891,6 +5094,26 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1002/j.1538-7305.1970.tb01770.x",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-139",
+          "title": "Lukes tree partitioning — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-140",
+          "title": "Spectral modularity bipartition / greedy node swap — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -5349,6 +5572,44 @@
               "approximate"
             ],
             "description": "Whether approximation or sampling is permitted for expensive measures."
+          },
+          {
+            "name": "ranking_model",
+            "type": "enum",
+            "required": false,
+            "default": "pagerank",
+            "description": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "allowed_values": [
+              "pagerank",
+              "birank"
+            ]
+          },
+          {
+            "name": "normalization",
+            "type": "enum",
+            "required": false,
+            "default": "standard",
+            "description": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "allowed_values": [
+              "standard",
+              "bipartite"
+            ]
+          },
+          {
+            "name": "sources",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
+          },
+          {
+            "name": "targets",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -5390,7 +5651,10 @@
             "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). baseline_mode=uniform remains the default. Explicit baseline_mode=neighbor_offset instead solves z=alpha*A^T*z + alpha*A^T*1 + beta*1, as implemented by the pinned NetworKit routine; alpha must be strictly positive for that backend. Verify the normalized residual against its nonuniform positive baseline, without changing the upstream iteration. NetworKit likewise requires explicit max_iterations=null and honors the job deadline; the default capped uniform-beta profile is unchanged.",
             "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance.",
             "closeness-centrality": "For the chosen incoming/outgoing/undirected-projection distances, let r(v) count reachable vertices including v and S(v) sum their positive distances. wasserman_faust (default) gives (r-1)^2/((n-1)*S), or zero when S=0. standard gives (n-1)/S and requires connected/strongly connected input; singleton scores zero. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. Return complete float64 scores and typed IDs.",
-            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively."
+            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively.",
+            "pagerank/networkx": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "degree-centrality/networkx": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "betweenness-centrality/networkx": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged."
           }
         },
         "validation_rules": [
@@ -5562,6 +5826,16 @@
           "note": null
         },
         {
+          "paper_id": "networkx-extension-186",
+          "title": "Subset betweenness (chosen sources / targets) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-194",
           "title": "betweenness_centrality — NetworkX",
           "year": 2026,
@@ -5577,6 +5851,16 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1007/BF02289527",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-201",
+          "title": "Bipartite-normalized degree / closeness / betweenness — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -5617,6 +5901,16 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1007/BF02289026",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-229",
+          "title": "BiRank (bipartite ranking) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -5996,7 +6290,10 @@
           "objective": "Choose seed_set of size seed_set_size maximizing expected_spread under diffusion_model, where expected_spread is the expectation over the model's randomness of the number of eventually-activated vertices.",
           "exactness": "Exact computation of expected_spread is #P-hard in general; guarantee_met=true requires the disclosed approximation_guarantee and failure_probability to hold under the estimation_method's established theoretical bounds.",
           "duplicate_policy": "seed_set contains each vertex at most once.",
-          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence."
+          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence.",
+          "executable_profiles": {
+            "influence-maximization/networkx": "NetworkX VoteRank is a heuristic seed selector for explicit independent-cascade probabilities restricted to zero or one. Drop zero-probability arcs, require exactly the requested seed count from upstream, and certify deterministic spread by reachability. No fractional-probability influence approximation ratio is claimed."
+          }
         },
         "validation_rules": [
           "seed_set has exactly seed_set_size distinct vertices that exist in the graph.",
@@ -6066,6 +6363,16 @@
           "publication_url": "https://arxiv.org/abs/2410.14047",
           "code_url": null,
           "collection_metadata": "problems/28_influence_maximization/papers/2024_difuser/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-221",
+          "title": "VoteRank — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -6171,6 +6478,31 @@
             "default": 0.0001,
             "constraints": "value > 0",
             "description": "Maximum per-pair residual for declaring convergence in exact mode."
+          },
+          {
+            "name": "similarity_measure",
+            "type": "enum",
+            "required": false,
+            "default": "simrank",
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate.",
+            "allowed_values": [
+              "simrank",
+              "panther"
+            ]
+          },
+          {
+            "name": "path_length",
+            "type": "integer",
+            "required": false,
+            "default": 5,
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
+          },
+          {
+            "name": "random_seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
           }
         ],
         "required_outputs": [
@@ -6206,7 +6538,10 @@
           "objective": "Compute the SimRank fixed point sim(a,b) = (decay_factor / (|In(a)||In(b)|)) * sum over in-neighbor pairs of sim(i,j), with sim(a,a) = 1 for every vertex a, under direction_mode.",
           "exactness": "Exact mode requires every reported score within convergence_tolerance of the fixed point; approximate mode must disclose error_bound.",
           "duplicate_policy": "Each unordered vertex pair is scored once; sim(a,b) == sim(b,a).",
-          "ordering": "single_source_all and top_k_pairs are ordered by descending score with a stable vertex-ID tie break; single_pair returns one score."
+          "ordering": "single_source_all and top_k_pairs are ordered by descending score with a stable vertex-ID tie break; single_pair returns one score.",
+          "executable_profiles": {
+            "simrank/networkx": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
+          }
         },
         "validation_rules": [
           "Every similarity score is in [0,1].",
@@ -6248,6 +6583,26 @@
           "code_url": null,
           "collection_metadata": "problems/29_simrank_vertex_similarity/papers/2023_clipsim/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "networkx-extension-261",
+          "title": "Panther (random-path similarity) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-262",
+          "title": "simrank_similarity — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -6285,7 +6640,7 @@
           {
             "name": "scoring_measure",
             "type": "enum",
-            "required": true,
+            "required": false,
             "allowed_values": [
               "common_neighbors",
               "jaccard",
@@ -6294,9 +6649,13 @@
               "preferential_attachment",
               "sorensen",
               "overlap",
-              "cosine"
+              "cosine",
+              "community_common_neighbors",
+              "community_resource_allocation",
+              "within_inter_cluster"
             ],
-            "description": "Structural definition used to assign pair scores."
+            "description": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics.",
+            "default": "jaccard"
           },
           {
             "name": "candidate_pairs",
@@ -6374,6 +6733,9 @@
             "cosine": "|N(u) intersection N(v)| / sqrt(|N(u)| * |N(v)|)",
             "zero_denominator": "Return zero for each of these three measures when the denominator is zero.",
             "weighting": "These definitions use unweighted neighborhoods under graph_input normalization; do not silently substitute weighted similarity."
+          },
+          "executable_profiles": {
+            "link-prediction/networkx": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics."
           }
         },
         "validation_rules": [
@@ -6444,6 +6806,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/19_link_prediction/papers/2026_cugraph_sorensen/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-252",
+          "title": "Community-aware scores (Soundarajan–Hopcroft, WIC) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -6660,6 +7032,26 @@
           "publication_url": "https://arxiv.org/abs/2605.00830",
           "code_url": "https://gitlab.jsc.fz-juelich.de/dabah2/fast-ged.git",
           "collection_metadata": "problems/24_graph_edit_distance_mcs/papers/2026_fast_ged/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-245",
+          "title": "graph_edit_distance / optimize_graph_edit_distance — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-258",
+          "title": "ISMAGS.largest_common_subgraph — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -7283,6 +7675,16 @@
           "publication_url": "https://arxiv.org/abs/2403.07858",
           "code_url": null,
           "collection_metadata": "problems/23_butterfly_counting_bipartite/papers/2024_gbc_biclique/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-263",
+          "title": "bipartite.butterflies — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -7924,6 +8326,16 @@
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1109/TPAMI.2004.75",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-291",
+          "title": "ISMAGS (symmetry-aware matching) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
           "code_url": "https://github.com/networkx/networkx",
           "collection_metadata": null,
           "note": null
@@ -8786,7 +9198,7 @@
             "name": "mode",
             "type": "enum",
             "required": false,
-            "description": "Exact optimization or an explicitly heuristic feasible solution.",
+            "description": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged.",
             "default": "exact",
             "allowed_values": [
               "exact",
@@ -8830,7 +9242,10 @@
           "objective": "Find an independent vertex set of maximum cardinality in a simple undirected graph.",
           "exactness": "Exact mathematical objective; implementations must declare approximation and termination status.",
           "duplicate_policy": "Each external vertex ID occurs once; output multiplicities follow the declared task.",
-          "ordering": "No ordering among equally valid solutions is required."
+          "ordering": "No ordering among equally valid solutions is required.",
+          "executable_profiles": {
+            "maximum-independent-set/networkx": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged."
+          }
         },
         "validation_rules": [
           "Check every returned ID and every edge for independent-set feasibility.",
@@ -8899,6 +9314,16 @@
           "note": null
         },
         {
+          "paper_id": "networkx-extension-313",
+          "title": "Ramsey-based clique / independent set approximation (Boppana–Halldórsson) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "kamis_redumis",
           "title": "KaMIS ReduMIS reductions and evolutionary maximum independent set heuristic",
           "year": null,
@@ -8944,12 +9369,13 @@
             "name": "mode",
             "type": "enum",
             "required": false,
-            "description": "Optimization, parameterized decision, or heuristic feasible cover.",
+            "description": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged.",
             "default": "exact",
             "allowed_values": [
               "exact",
               "decision",
-              "heuristic"
+              "heuristic",
+              "approximate"
             ]
           },
           {
@@ -9006,7 +9432,8 @@
           "Validate optimum sizes and bounded decisions by exhaustive search on small graphs.",
           "Timeout without a witness is unknown, not proof that no cover exists.",
           "A size-only solver must declare that it did not return a witness.",
-          "The complement of a cover is independent, but maximality alone does not establish minimum cover size."
+          "The complement of a cover is independent, but maximality alone does not establish minimum cover size.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Edgeless graphs have an empty optimum cover.",
@@ -9034,7 +9461,10 @@
           "parameterized vertex cover",
           "k vertex cover"
         ],
-        "research_only": true
+        "research_only": true,
+        "extension_profiles": {
+          "networkx": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged."
+        }
       },
       "operation_ids": [
         "minimum-vertex-cover"
@@ -9068,6 +9498,16 @@
           "publication_url": "https://arxiv.org/abs/2512.18334",
           "code_url": "https://github.com/HusseinAmro/component-aware-vertex-cover-gpu",
           "collection_metadata": "problems/69_minimum_vertex_cover/papers/2026_component_aware_mvc/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-316",
+          "title": "2-approximation (matching / local ratio) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -9565,6 +10005,16 @@
           "code_url": "https://github.com/rapidsai/nvgraph",
           "collection_metadata": "problems/62_graph_coarsening/papers/2026_nvgraph_contraction/metadata.json",
           "note": null
+        },
+        {
+          "paper_id": "networkx-extension-344",
+          "title": "quotient_graph (supplied partition) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
         }
       ]
     },
@@ -9922,6 +10372,16 @@
           "venue": null,
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cuvs",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "faiss_hnsw",
+          "title": "FAISS CPU HNSW native integration",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://github.com/facebookresearch/faiss",
           "collection_metadata": null,
           "note": null
         }
@@ -10469,12 +10929,14 @@
           {
             "name": "force_model",
             "type": "enum",
-            "required": true,
+            "required": false,
             "allowed_values": [
               "force_atlas2",
-              "fruchterman_reingold"
+              "fruchterman_reingold",
+              "kamada_kawai"
             ],
-            "description": "Exact force law defining attractive and repulsive potentials; layout quality is only well-defined relative to a declared model."
+            "description": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential.",
+            "default": "fruchterman_reingold"
           },
           {
             "name": "weight_mode",
@@ -10553,7 +11015,8 @@
           "Every vertex has a position vector of exactly dimensions real-valued coordinates.",
           "final_energy recomputes from vertex_positions and the normalized graph under the declared force_model within numeric tolerance.",
           "Given the same random_seed, parameters, and graph, two runs of the same implementation reproduce final_energy within tolerance.",
-          "Coincident vertex positions are permitted and are not treated as invalid."
+          "Coincident vertex positions are permitted and are not treated as invalid.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "A single isolated vertex may be placed at an arbitrary position; it contributes no attractive force.",
@@ -10574,6 +11037,9 @@
             "iterations to convergence",
             "vertices updated per second"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential."
         }
       },
       "operation_ids": [
@@ -10598,6 +11064,16 @@
           "publication_url": null,
           "code_url": "https://github.com/rapidsai/cugraph",
           "collection_metadata": "problems/36_graph_layout_force_directed/papers/2026_cugraph_force_atlas2/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-337",
+          "title": "Kamada–Kawai — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -11564,6 +12040,16 @@
           "publication_url": "https://arxiv.org/abs/1706.02216",
           "code_url": "https://github.com/pyg-team/pytorch_geometric",
           "collection_metadata": "problems/52_node_classification_regression/papers/2017_pyg_graphsage/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-417",
+          "title": "Harmonic function / label spreading (no training) — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": null,
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
           "note": null
         }
       ]
@@ -12811,9 +13297,22 @@
               "unweighted"
             ],
             "description": "Ignore edge weights; this profile counts unweighted adjacency."
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "triangle",
+            "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection.",
+            "allowed_values": [
+              "triangle",
+              "square",
+              "generalized_degree"
+            ]
           }
         ],
-        "required_outputs": [
+        "required_outputs": [],
+        "optional_outputs": [
           {
             "name": "vertices",
             "type": "array<object>",
@@ -12833,9 +13332,13 @@
             "name": "complete",
             "type": "boolean",
             "description": "True only when every vertex was scored."
+          },
+          {
+            "name": "generalized_degree",
+            "type": "table",
+            "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
           }
         ],
-        "optional_outputs": [],
         "solution_semantics": {
           "objective": "For the simple undirected projection, c(v)=2*t(v)/(deg(v)*(deg(v)-1)) for deg(v)>=2 and zero otherwise. Transitivity=sum_v 2*t(v)/sum_v deg(v)*(deg(v)-1).",
           "exactness": "Exact combinatorial coefficients represented as float64; no triangle sampling.",
@@ -12846,7 +13349,8 @@
         "validation_rules": [
           "Return each original vertex exactly once in vertex outputs.",
           "Compare all statistics against an independent small-graph oracle.",
-          "Reject unsupported modes rather than substituting another algorithm."
+          "Reject unsupported modes rather than substituting another algorithm.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Empty graph: empty score vector and zero aggregate coefficients.",
@@ -12862,6 +13366,9 @@
             "elapsed wall time",
             "peak memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
         }
       },
       "operation_ids": [
@@ -12891,6 +13398,16 @@
         {
           "paper_id": "networkx-extension-440",
           "title": "Local clustering coefficient / transitivity — NetworkX",
+          "year": 2026,
+          "venue": "Pinned NetworkX source",
+          "publication_url": "https://doi.org/10.1038/30918",
+          "code_url": "https://github.com/networkx/networkx",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "networkx-extension-441",
+          "title": "Square clustering, generalized degree — NetworkX",
           "year": 2026,
           "venue": "Pinned NetworkX source",
           "publication_url": "https://doi.org/10.1038/30918",
@@ -16579,7 +17096,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "optional",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -16712,7 +17229,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -17185,7 +17702,7 @@
     {
       "id": "community_quality_metrics",
       "title": "Community quality metrics",
-      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
       "contract": "problems/116_community_quality_metrics/problem.json",
       "name": "Community quality metrics",
       "family": "communities",
@@ -17194,7 +17711,7 @@
         "topic_id": "community_quality_metrics",
         "name": "Community quality metrics",
         "category": "communities",
-        "problem_statement": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+        "problem_statement": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
@@ -17207,7 +17724,7 @@
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+            "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
             "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
           ]
         },
@@ -17265,9 +17782,9 @@
           }
         ],
         "solution_semantics": {
-          "objective": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+          "objective": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
           "exactness": "exact",
-          "normalization": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+          "normalization": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
           "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
         },
         "validation_rules": [
@@ -17326,7 +17843,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -17702,7 +18219,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -17793,7 +18310,7 @@
     {
       "id": "negative_edge_sampling",
       "title": "Negative edge sampling",
-      "description": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
       "contract": "problems/121_negative_edge_sampling/problem.json",
       "name": "Negative edge sampling",
       "family": "preparation",
@@ -17802,20 +18319,20 @@
         "topic_id": "negative_edge_sampling",
         "name": "Negative edge sampling",
         "category": "preparation",
-        "problem_statement": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+        "problem_statement": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+            "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
             "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
           ]
         },
@@ -17832,6 +18349,17 @@
             "required": false,
             "default": 0,
             "description": "seed"
+          },
+          {
+            "name": "distribution",
+            "type": "enum",
+            "required": false,
+            "default": "uniform",
+            "allowed_values": [
+              "uniform",
+              "upstream"
+            ],
+            "description": "distribution"
           }
         ],
         "required_outputs": [],
@@ -17848,9 +18376,9 @@
           }
         ],
         "solution_semantics": {
-          "objective": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+          "objective": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
           "exactness": "exact",
-          "normalization": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+          "normalization": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
           "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
         },
         "validation_rules": [
@@ -17909,7 +18437,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -18597,6 +19125,83 @@
           }
         },
         {
+          "id": "networkx-lukes-tree-partitioning",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "balance_mode": {
+                "choices": [
+                  "vertex_count"
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "edge_cut"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-spectral-modularity-bipartition",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "num_parts": {
+                "choices": [
+                  2
+                ]
+              },
+              "balance_mode": {
+                "choices": [
+                  "vertex_count"
+                ]
+              },
+              "edge_weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "edge_cut"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "scipy",
           "device": "cpu",
           "runtime": "python",
@@ -18660,6 +19265,18 @@
           "required": false,
           "nullable": false,
           "default": 42
+        },
+        "sources": {
+          "kind": "array",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "targets": {
+          "kind": "array",
+          "required": false,
+          "nullable": true,
+          "default": null
         }
       },
       "output_ports": {
@@ -18762,6 +19379,16 @@
                   42
                 ]
               },
+              "sources": {
+                "choices": [
+                  null
+                ]
+              },
+              "targets": {
+                "choices": [
+                  null
+                ]
+              },
               "weight_mode": {
                 "choices": [
                   "unweighted"
@@ -18796,8 +19423,38 @@
                 "choices": [
                   42
                 ]
+              },
+              "sources": {
+                "choices": [
+                  null
+                ]
+              },
+              "targets": {
+                "choices": [
+                  null
+                ]
               }
             },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-subset-betweenness-chosen",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -19569,6 +20226,33 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-bipartite-butterflies",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "count",
+                  "per_vertex"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -19936,6 +20620,26 @@
           }
         },
         {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "python",
           "device": "cpu",
           "runtime": "python",
@@ -20021,7 +20725,9 @@
             "louvain",
             "leiden",
             "ecg",
-            "infomap"
+            "infomap",
+            "asynchronous_fluid",
+            "girvan_newman"
           ]
         },
         "label_propagation_iterations": {
@@ -20030,6 +20736,12 @@
           "nullable": false,
           "default": 1000,
           "minimum": 1
+        },
+        "num_communities": {
+          "kind": "integer",
+          "required": false,
+          "nullable": true,
+          "default": null
         }
       },
       "output_ports": {
@@ -20302,6 +21014,93 @@
                 "choices": [
                   1000
                 ]
+              },
+              "num_communities": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-asynchronous-fluid-communities",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "asynchronous_fluid"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-girvan-newman-edge",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "girvan_newman"
+                ]
               }
             },
             "dependency_extra": "reference",
@@ -20473,7 +21272,7 @@
       "problem_id": "community_quality_metrics",
       "family": "communities",
       "title": "Community quality metrics",
-      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -20972,6 +21771,16 @@
           "nullable": false,
           "default": true
         },
+        "normalization": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "standard",
+          "choices": [
+            "standard",
+            "bipartite"
+          ]
+        },
         "direction_mode": {
           "kind": "string",
           "required": false,
@@ -21047,11 +21856,47 @@
           "limits": {
             "profile_quality": "exact",
             "parameters": {
+              "normalization": {
+                "choices": [
+                  "standard"
+                ]
+              },
               "direction_mode": {
                 "choices": [
                   "incoming",
                   "outgoing",
                   "both"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-bipartite-normalized-degree",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "normalized": {
+                "choices": [
+                  true
+                ]
+              },
+              "normalization": {
+                "choices": [
+                  "bipartite"
                 ]
               }
             },
@@ -22311,7 +23156,8 @@
           "nullable": false,
           "default": "fruchterman_reingold",
           "choices": [
-            "fruchterman_reingold"
+            "fruchterman_reingold",
+            "kamada_kawai"
           ]
         },
         "weight_mode": {
@@ -22408,6 +23254,11 @@
                   3
                 ]
               },
+              "force_model": {
+                "choices": [
+                  "fruchterman_reingold"
+                ]
+              },
               "iterations": {
                 "minimum": 0
               },
@@ -22416,6 +23267,37 @@
               },
               "optimal_distance": {
                 "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-kamada-kawai",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "force_model": {
+                "choices": [
+                  "kamada_kawai"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
               }
             },
             "dependency_extra": "reference",
@@ -23169,6 +24051,26 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-quotient-graph-supplied-partition",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -23418,6 +24320,26 @@
         },
         {
           "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-graph-edit-distance-optimize-graph-edit-distance",
           "device": "cpu",
           "runtime": "python",
           "language": "Python",
@@ -23873,7 +24795,19 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "tree",
+                  "rooted_tree"
+                ]
+              },
+              "label_semantics": {
+                "choices": [
+                  "unlabeled"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -25628,6 +26562,37 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-voterank",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "diffusion_model": {
+                "choices": [
+                  "independent_cascade"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "parameter_dependent",
@@ -25782,7 +26747,7 @@
       "problem_id": "k_core_decomposition",
       "family": "dense",
       "title": "Find the well-connected core",
-      "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.",
+      "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
       "input_kind": "graph",
       "parameters": {
         "requested_k": {
@@ -25791,6 +26756,17 @@
           "nullable": true,
           "default": null,
           "minimum": 0
+        },
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "core",
+          "choices": [
+            "core",
+            "onion",
+            "corona"
+          ]
         }
       },
       "output_ports": {
@@ -25865,7 +26841,13 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
@@ -25884,7 +26866,40 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-onion-layers-k",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "onion",
+                  "corona"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -26281,7 +27296,7 @@
       "problem_id": "knn_graph_construction",
       "family": "preparation",
       "title": "Connect nearby feature vectors",
-      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "input_kind": "feature_vectors",
       "parameters": {
         "k": {
@@ -26372,6 +27387,31 @@
             "index": "n_lists=min(256,floor(sqrt(n))); initial n_probes=min(8,n_lists), doubled only if needed to obtain k valid non-self neighbors",
             "precision": "approximate membership; no nearest-neighbor certificate",
             "license_file": "library/third_party/cuvs/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "faiss",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "quality": "approximate",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "limits": {
+            "profile_quality": "numerical",
+            "evidence_status": "requires_matching_validation_report",
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API.",
+            "license_file": "library/third_party/faiss/upstream/LICENSE"
           }
         },
         {
@@ -26759,7 +27799,10 @@
             "preferential_attachment",
             "sorensen",
             "overlap",
-            "cosine"
+            "cosine",
+            "community_common_neighbors",
+            "community_resource_allocation",
+            "within_inter_cluster"
           ]
         },
         "candidate_pairs": {
@@ -26922,6 +27965,34 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-community-aware-scores",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "scoring_measure": {
+                "choices": [
+                  "community_common_neighbors",
+                  "community_resource_allocation",
+                  "within_inter_cluster"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "numerical",
@@ -26936,9 +28007,20 @@
       "problem_id": "local_clustering_coefficient",
       "family": "measures",
       "title": "Measure neighbor clustering and transitivity",
-      "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+      "description": "Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
       "input_kind": "graph",
       "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "triangle",
+          "choices": [
+            "triangle",
+            "square",
+            "generalized_degree"
+          ]
+        },
         "direction_mode": {
           "kind": "string",
           "required": false,
@@ -26969,6 +28051,10 @@
         },
         "average_clustering": {
           "type": "scalar",
+          "availability": "runtime_checked"
+        },
+        "generalized_degree": {
+          "type": "table",
           "availability": "runtime_checked"
         }
       },
@@ -27030,6 +28116,33 @@
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-square-clustering-generalized",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "square",
+                  "generalized_degree"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -27105,7 +28218,7 @@
       "problem_id": "many_source_shortest_paths",
       "family": "paths",
       "title": "Shortest paths between selected vertex sets",
-      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
       "input_kind": "graph",
       "parameters": {
         "origins": {
@@ -27128,6 +28241,16 @@
           "choices": [
             "edge_weight",
             "unweighted"
+          ]
+        },
+        "weight_policy": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "nonnegative",
+          "choices": [
+            "nonnegative",
+            "allow_negative"
           ]
         }
       },
@@ -27188,6 +28311,11 @@
                   "unweighted",
                   "edge_weight"
                 ]
+              },
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
               }
             },
             "dependency_extra": "gpu",
@@ -27214,6 +28342,11 @@
                   "unweighted",
                   "edge_weight"
                 ]
+              },
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
               }
             },
             "dependency_extra": "reference",
@@ -27225,6 +28358,26 @@
         },
         {
           "id": "networkx-floyd-warshall",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-johnson-s-all",
           "device": "cpu",
           "runtime": "python",
           "language": "Python",
@@ -27839,7 +28992,7 @@
       "problem_id": "maximum_clique",
       "family": "dense",
       "title": "Find the largest fully connected group",
-      "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
+      "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization. Explicit vertex_weight uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties must be false and edge weights remain ignored.",
       "input_kind": "graph",
       "parameters": {
         "return_all_ties": {
@@ -27847,6 +29000,22 @@
           "required": false,
           "nullable": false,
           "default": false
+        },
+        "objective": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "cardinality",
+          "choices": [
+            "cardinality",
+            "vertex_weight"
+          ]
+        },
+        "vertex_weights": {
+          "kind": "array",
+          "required": false,
+          "nullable": true,
+          "default": null
         }
       },
       "output_ports": {
@@ -27942,7 +29111,18 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "cardinality"
+                ]
+              },
+              "vertex_weights": {
+                "choices": [
+                  null
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -27966,6 +29146,37 @@
               "return_all_ties": {
                 "choices": [
                   false
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-maximum-weight-clique",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "return_all_ties": {
+                "choices": [
+                  false
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "vertex_weight"
                 ]
               }
             },
@@ -28092,6 +29303,32 @@
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-ismags-largest-common-subgraph",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -28333,6 +29570,32 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-ramsey-approximation",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "backend_dependent",
@@ -28547,7 +29810,7 @@
       "problem_id": "minimum_vertex_cover",
       "family": "selection",
       "title": "Cover every connection with as few vertices as possible",
-      "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
+      "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded. Explicit approximate mode uses the NetworkX local-ratio 2-approximation and does not certify minimality.",
       "input_kind": "graph",
       "parameters": {
         "mode": {
@@ -28557,7 +29820,8 @@
           "default": "exact",
           "choices": [
             "exact",
-            "decision"
+            "decision",
+            "approximate"
           ]
         },
         "k": {
@@ -28654,7 +29918,40 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "exact",
+                  "decision"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-2-approximation-matching-local-ratio",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -28930,7 +30227,7 @@
       "problem_id": "negative_edge_sampling",
       "family": "preparation",
       "title": "Negative edge sampling",
-      "description": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
       "parameters": {
         "count": {
           "kind": "integer",
@@ -28945,6 +30242,17 @@
           "description": "",
           "minimum": 0,
           "default": 0,
+          "nullable": false
+        },
+        "distribution": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "uniform",
+          "choices": [
+            "uniform",
+            "upstream"
+          ],
           "nullable": false
         }
       },
@@ -28976,7 +30284,13 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "distribution": {
+                "choices": [
+                  "uniform"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -29206,6 +30520,30 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -29802,6 +31140,26 @@
             "profile_quality": "learned_estimate",
             "evidence_status": "requires_matching_validation_report"
           }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "learned_estimate",
@@ -30243,6 +31601,16 @@
       "description": "Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.",
       "input_kind": "graph",
       "parameters": {
+        "ranking_model": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "pagerank",
+          "choices": [
+            "pagerank",
+            "birank"
+          ]
+        },
         "alpha": {
           "kind": "number",
           "required": false,
@@ -30327,7 +31695,13 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
-            "parameters": {},
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "pagerank"
+                ]
+              }
+            },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
@@ -30346,7 +31720,39 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "numerical",
-            "parameters": {},
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "pagerank"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-birank-bipartite-ranking",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "birank"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -31010,6 +32416,30 @@
           }
         },
         {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "python",
           "device": "cpu",
           "runtime": "python",
@@ -31223,6 +32653,30 @@
           "limits": {
             "profile_quality": "exact",
             "evidence_status": "requires_matching_validation_report"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         },
         {
@@ -31769,6 +33223,29 @@
       "description": "Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.",
       "input_kind": "graph",
       "parameters": {
+        "similarity_measure": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "simrank",
+          "choices": [
+            "simrank",
+            "panther"
+          ]
+        },
+        "path_length": {
+          "kind": "integer",
+          "required": false,
+          "nullable": false,
+          "default": 5,
+          "minimum": 1
+        },
+        "random_seed": {
+          "kind": "integer",
+          "required": false,
+          "nullable": false,
+          "default": 0
+        },
         "query_mode": {
           "kind": "string",
           "required": true,
@@ -31860,6 +33337,71 @@
           }
         },
         {
+          "id": "networkx-panther-random-path",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "similarity_measure": {
+                "choices": [
+                  "panther"
+                ]
+              },
+              "random_seed": {
+                "minimum": 0
+              },
+              "query_mode": {
+                "choices": [
+                  "single_source_all"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-simrank-similarity",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
           "id": "scipy",
           "device": "cpu",
           "runtime": "python",
@@ -31872,6 +33414,21 @@
           "limits": {
             "profile_quality": "numerical",
             "parameters": {
+              "similarity_measure": {
+                "choices": [
+                  "simrank"
+                ]
+              },
+              "path_length": {
+                "choices": [
+                  5
+                ]
+              },
+              "random_seed": {
+                "choices": [
+                  0
+                ]
+              },
               "query_mode": {
                 "choices": [
                   "single_pair",
@@ -32210,6 +33767,32 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-bidirectional-dijkstra-point",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "backend_dependent",
@@ -32348,7 +33931,7 @@
       "problem_id": "spanning_tree_forest",
       "family": "connectivity",
       "title": "Minimum or maximum spanning forest",
-      "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.",
+      "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.",
       "input_kind": "graph",
       "parameters": {
         "objective": {
@@ -32358,7 +33941,9 @@
           "default": "minimum",
           "choices": [
             "minimum",
-            "maximum"
+            "maximum",
+            "random_uniform",
+            "random_product"
           ]
         },
         "require_connected": {
@@ -32366,6 +33951,12 @@
           "required": false,
           "nullable": false,
           "default": false
+        },
+        "seed": {
+          "kind": "integer",
+          "required": false,
+          "nullable": false,
+          "default": 0
         }
       },
       "output_ports": {
@@ -32423,7 +34014,19 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "minimum",
+                  "maximum"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
             "dependency_extra": "gpu",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
@@ -32442,7 +34045,49 @@
           "quality": "exact",
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "minimum",
+                  "maximum"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-random-spanning-tree",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "random_uniform",
+                  "random_product"
+                ]
+              },
+              "seed": {
+                "minimum": 0
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -32828,6 +34473,32 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "networkx-ismags-symmetry-aware",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -33123,6 +34794,31 @@
             "parameters": {
               "k": {
                 "minimum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-dag-longest-path-k-1-only",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "k": {
+                "minimum": 1,
+                "maximum": 1
               }
             },
             "dependency_extra": "reference",

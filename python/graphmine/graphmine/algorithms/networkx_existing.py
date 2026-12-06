@@ -74,6 +74,7 @@ shared("bounded-paths-cycles","networkx-yen-s-k",yen,restrictions={
 
 def community(graph,args,work,backend,method):
     import networkx as nx
+    if args.get('num_communities') is not None:raise UnsupportedProblem('This method does not accept num_communities')
     if args["solution_quality"]!="heuristic" or args["quality_function"]!="modularity":
         raise UnsupportedProblem("This NetworkX method supports heuristic modularity profiles only")
     label=method in {"label_propagation","fast_label_propagation"}
@@ -185,6 +186,8 @@ shared("balanced-partitioning","networkx-kernighan-lin-bisection",kl_partition,q
 def maximum_weight_clique_unweighted(graph,args,work,backend):
     import networkx as nx
     from ._common import groups
+    if args.get('objective','cardinality')!='cardinality' or args.get('vertex_weights') is not None:
+        raise UnsupportedProblem('This backend supports unweighted cardinality clique only')
     g=topology(graph);clique,size=nx.max_weight_clique(g,weight=None)
     result=groups(graph,[clique] if clique else [])
     result.data["maximum_size"]=size
@@ -264,3 +267,145 @@ for bid,method in [("networkx-assignment-problem-hungarian","assignment"),("netw
     restrictions={"objective":P("string",required=True,choices=("minimum_cost",) if method=="assignment" else ("maximum_cardinality",))}
     if method=="assignment":restrictions.update(weight_mode=P("string","edge_weight",choices=("edge_weight",)),perfect_matching_required=P("boolean",True,choices=(True,)))
     shared("bipartite-matching",bid,call,restrictions=restrictions)
+
+
+def bidirectional_distances(graph,args,work,backend):
+    import networkx as nx
+    if args['weight_policy']!='nonnegative':raise UnsupportedProblem('Bidirectional Dijkstra requires nonnegative lengths')
+    g=topology(graph,direction='preserve',weighted=True,aggregation='min')
+    if any(d['weight']<0 for _,_,d in g.edges(data=True)):raise GraphMineError('Dijkstra requires nonnegative lengths')
+    for _,_,d in g.edges(data=True):d['weight']=Fraction(float(d['weight']))
+    source=graph.index(args['source']);rows=[]
+    for v in g:
+        try:d,path=nx.bidirectional_dijkstra(g,source,v,weight='weight')
+        except nx.NetworkXNoPath:d,path=None,[]
+        if d is not None and args['cutoff'] is not None and d>args['cutoff']:d,path=None,[]
+        row={'vertex':graph.vertex_id(v),'distance':None if d is None else int(d) if d.denominator==1 else float(d)}
+        if args['return_predecessors']:row['predecessor']=graph.vertex_id(path[-2]) if len(path)>1 else None
+        rows.append(row)
+    return AlgorithmOutput({'distances':rows},{'distances':port('vertex_scores',rows,score_field='distance')},diagnostics={'solver':'networkx.bidirectional_dijkstra','scope':'one point-to-point call per destination'})
+
+
+shared('single-source-shortest-paths','networkx-bidirectional-dijkstra-point',bidirectional_distances,restrictions={'weight_policy':P('string','nonnegative',choices=('nonnegative',))})
+
+
+def longest_dag_path(graph,args,work,backend):
+    import networkx as nx
+    if args['k']!=1 or args['sources'] is not None or args['sinks'] is not None:
+        raise UnsupportedProblem('dag_longest_path supports k=1 and the full source/sink sets')
+    g=graph.to_networkx(direction='require_directed',parallel_edges='max',self_loops='keep',weighted=True)
+    records=graph.to_canonical()['edges']
+    if any('weight' not in e or e['weight']<=0 for e in records):raise UnsupportedProblem('This source-to-sink profile requires explicit strictly positive weights')
+    for _,_,d in g.edges(data=True):d['weight']=Fraction(float(d['weight']))
+    path=nx.dag_longest_path(g,weight='weight')
+    chosen=[]
+    for u,v in zip(path,path[1:]):
+        candidates=[e for e in records if graph.index(e['source'])==u and graph.index(e['target'])==v]
+        chosen.append(max(candidates,key=lambda e:e['weight']))
+    value=sum((Fraction(e['weight']) for e in chosen),Fraction())
+    rows=[{'vertices':vertex_set(graph,path) if len(path)<2 else [graph.vertex_id(v) for v in path],
+        'edges':[e['id'] for e in chosen],'total_weight':int(value) if value.denominator==1 else float(value),
+        'weight_fraction':{'numerator':value.numerator,'denominator':value.denominator}}] if path else []
+    # Count only up to two source-to-sink paths to preserve the completeness flag.
+    from itertools import islice
+    paths=(p for s in g if not g.in_degree(s) for t in g if not g.out_degree(t) for p in nx.all_simple_paths(g,s,t))
+    complete=len(list(islice(paths,2)))<=1 and len(records)==g.number_of_edges()
+    return AlgorithmOutput({'paths':rows,'complete':True,'all_paths_returned':complete},{'paths':{**port('path_set',rows),'complete':complete}},diagnostics={'solver':'networkx.dag_longest_path'})
+
+
+shared('top-k-critical-paths','networkx-dag-longest-path-k-1-only',longest_dag_path,restrictions={'k':P('integer',required=True,minimum=1,maximum=1)})
+
+
+def butterfly_count(graph,args,work,backend):
+    import networkx as nx
+    from .bipartite import _partitions,_graph
+    if args['mode'] not in {'count','per_vertex'} or args['alpha'] is not None or args['beta'] is not None or args['core_measure']!='butterfly_participation':
+        raise UnsupportedProblem('Upstream butterflies supports total count and per-vertex participation')
+    left,_=_partitions(graph);g=_graph(graph,left)
+    counts=nx.bipartite.butterflies(g);total=sum(counts.values())//4
+    data={'butterfly_count':total,'complete':True};ports={'count':port('scalar',total)}
+    if args['mode']=='per_vertex':
+        rows=[{'vertex':graph.vertex_id(v),'count':counts[v]} for v in g];data['vertices']=rows;ports['scores']=port('vertex_scores',rows,score_field='count')
+    return AlgorithmOutput(data,ports)
+
+
+shared('butterfly-counting','networkx-bipartite-butterflies',butterfly_count,restrictions={'mode':P('string','count',choices=('count','per_vertex'))})
+
+
+def tree_partition(graph,args,work,backend):
+    import networkx as nx
+    if args['balance_mode']!='vertex_count' or args['vertex_weights'] is not None or args['objective']!='edge_cut':raise UnsupportedProblem('Lukes profile supports unweighted vertex-count balance and edge-cut objective')
+    weighted=args['edge_weight_mode']=='edge_weight';g=topology(graph,weighted=weighted,aggregation='sum' if weighted else 'collapse')
+    if len(g)<2 or not nx.is_tree(g):raise UnsupportedProblem('Lukes profile requires a tree with at least two vertices')
+    if any(d['weight']<0 for _,_,d in g.edges(data=True)):raise GraphMineError('Tree partition cut weights must be nonnegative')
+    for _,_,d in g.edges(data=True):d['weight']=Fraction(float(d['weight']))
+    k=args['num_parts']
+    if not 1<=k<=len(g):raise GraphMineError('num_parts must be within1..vertex_count')
+    ideal=Fraction(len(g),k);tolerance=Fraction(str(args['imbalance_tolerance']));upper=math.floor((1+tolerance)*ideal)
+    parts=nx.community.lukes_partitioning(g,max_size=upper,node_weight=None,edge_weight='weight')
+    if parts is None or len(parts)!=k or any(abs(len(p)-ideal)>tolerance*ideal for p in parts):
+        raise UnsupportedProblem('The upstream size-bounded optimum does not satisfy the requested exact part count and both balance bounds')
+    parts=sorted(parts,key=min);assignment={v:i for i,p in enumerate(parts) for v in p}
+    value=sum((d['weight'] for u,v,d in g.edges(data=True) if assignment[u]!=assignment[v]),Fraction())
+    return _assignment_output(graph,parts,{'feasible':True,'balanced':True,'part_sizes':[len(p) for p in parts],
+        'objective_value':int(value) if value.denominator==1 else float(value),'edge_cut':int(value) if value.denominator==1 else float(value),
+        'optimal':True,'imbalance_ratio':float(max(abs(len(p)-ideal)/ideal for p in parts))},quality='exact',
+        diagnostics={'solver':'networkx.community.lukes_partitioning','certificate':'Size-bounded tree optimum also satisfies requested part count and both balance bounds; any disconnected feasible part refines to size-bounded connected parts at the same cut cost'})
+
+
+shared('balanced-partitioning','networkx-lukes-tree-partitioning',tree_partition,restrictions={'balance_mode':P('string','vertex_count',choices=('vertex_count',)),'objective':P('string','edge_cut',choices=('edge_cut',))})
+
+
+def spectral_bisection(graph,args,work,backend):
+    import networkx as nx
+    if args['num_parts']!=2 or args['balance_mode']!='vertex_count' or args['vertex_weights'] is not None or args['objective']!='edge_cut' or args['solution_quality']!='approximate' or args['edge_weight_mode']!='unweighted':
+        raise UnsupportedProblem('Spectral bisection supports approximate two-way unweighted vertex-count edge cuts')
+    g=topology(graph)
+    if len(g)<2 or len(g)%2 or len(set(dict(g.degree()).values()))!=1 or not g.number_of_edges():raise UnsupportedProblem('This cut-equivalent modularity profile requires a nonempty regular graph of even order')
+    parts=nx.community.spectral_modularity_bipartition(g)
+    if any(len(p)!=len(g)//2 for p in parts):raise UnsupportedProblem('The upstream spectral partition is not exactly balanced')
+    parts=sorted(parts,key=min);value=nx.cut_size(g,*parts)
+    return _assignment_output(graph,parts,{'feasible':True,'balanced':True,'part_sizes':[len(p) for p in parts],
+        'objective_value':value,'edge_cut':value,'optimal':False,'imbalance_ratio':0.},quality='approximate',
+        diagnostics={'solver':'networkx.community.spectral_modularity_bipartition','objective_equivalence':'For regular graphs and equally sized halves, Q=1/2-cut/m'})
+
+
+shared('balanced-partitioning','networkx-spectral-modularity-bipartition',spectral_bisection,quality='approximate',restrictions={
+    'num_parts':P('integer',required=True,choices=(2,)),'balance_mode':P('string','vertex_count',choices=('vertex_count',)),
+    'objective':P('string','edge_cut',choices=('edge_cut',)),'solution_quality':P('string','approximate',choices=('approximate',)),'edge_weight_mode':P('string','unweighted',choices=('unweighted',))})
+
+
+def voterank(graph,args,work,backend):
+    import networkx as nx
+    if not graph.directed or args['diffusion_model']!='independent_cascade' or args['solution_quality']!='heuristic' or args['vertex_thresholds'] is not None:
+        raise UnsupportedProblem('VoteRank profile supports heuristic deterministic independent cascade on directed input')
+    if any('weight' not in e or e['weight'] not in (0,1) for e in graph.to_canonical()['edges']):raise UnsupportedProblem('This exact spread certificate requires edge probabilities0 or1')
+    g=topology(graph,direction='preserve',weighted=True,aggregation='max')
+    g.remove_edges_from([(u,v) for u,v,d in g.edges(data=True) if d['weight']==0])
+    k=args['seed_set_size']
+    if not 1<=k<=len(g):raise GraphMineError('seed_set_size must be within1..vertex_count')
+    selected=nx.voterank(g,number_of_nodes=k)
+    if len(selected)!=k:raise UnsupportedProblem('VoteRank exhausted positive vote scores before returning the requested seed count')
+    activated=set(selected)
+    for v in selected:activated.update(nx.descendants(g,v))
+    vertices=vertex_set(graph,selected);spread=len(activated)
+    return AlgorithmOutput({'seed_set':vertices,'expected_spread':spread,'expected_spread_rational':{'numerator':spread,'denominator':1},
+        'optimal':False,'guarantee_met':False,'approximation_ratio':None,'failure_probability':None,'seed_sets_evaluated':1,'diffusion_states_evaluated':1},
+        {'vertices':port('vertex_set',vertices),'spread':port('scalar',spread)},quality='approximate',
+        diagnostics={'solver':'networkx.voterank','expectation_method':'exact_reachability_for_deterministic_0_1_probabilities','sampling_used':False})
+
+
+shared('influence-maximization','networkx-voterank',voterank,quality='approximate',restrictions={'solution_quality':P('string','heuristic',choices=('heuristic',)),'diffusion_model':P('string',required=True,choices=('independent_cascade',))})
+
+
+def ramsey_independent(graph,args,work,backend):
+    import networkx as nx
+    if args['mode']!='heuristic':raise UnsupportedProblem('Ramsey approximation requires explicit mode=heuristic')
+    if args.get('seed',0)!=0 or args.get('time_limit_seconds',60.)!=60.:raise UnsupportedProblem('Ramsey does not expose seed or solver time controls; use the public worker budget')
+    g=topology(graph);selected=nx.approximation.maximum_independent_set(g)
+    if g.subgraph(selected).number_of_edges():raise GraphMineError('Independent-set certificate failed')
+    vertices=vertex_set(graph,selected)
+    return AlgorithmOutput({'vertices':vertices,'size':len(vertices),'maximum_certified':False},{'vertices':port('vertex_set',vertices)},quality='approximate',diagnostics={'solver':'networkx.approximation.maximum_independent_set'})
+
+
+shared('maximum-independent-set','networkx-ramsey-approximation',ramsey_independent,quality='approximate',restrictions={'mode':P('string','heuristic',choices=('heuristic',))})

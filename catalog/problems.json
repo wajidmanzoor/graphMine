@@ -295,7 +295,7 @@
     },
     "community-quality-metrics": {
       "title": "Community quality metrics",
-      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
       "topic": "community_quality_metrics"
     },
     "graph-voronoi-cells": {
@@ -542,7 +542,7 @@
     },
     "knn-graph": {
       "title": "Connect nearby feature vectors",
-      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+      "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
       "topic": "knn_graph_construction"
     },
     "spectral-sparsification": {
@@ -577,7 +577,7 @@
     },
     "negative-edge-sampling": {
       "title": "Negative edge sampling",
-      "description": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+      "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
       "topic": "negative_edge_sampling"
     },
     "graph-summarization": {

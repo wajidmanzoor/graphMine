@@ -34,6 +34,7 @@ shared("eccentricity-diameter-radius","networkx",eccentricity)
 
 def clustering(graph,args,work,backend):
     import networkx as nx
+    if args.get('mode','triangle')!='triangle':raise GraphMineError('This backend supports triangle clustering only')
     g=topology(graph,direction="undirected")
     result=node_scores(graph,nx.clustering(g))
     result.data.update(transitivity=nx.transitivity(g),average_clustering=nx.average_clustering(g) if g else 0.)

@@ -27,6 +27,7 @@ COMPLETION_MODULES = {
     "test_native_boost_extension.py",
     "test_native_lagraph_extension.py",
     "test_native_metis_extension.py",
+    "test_native_faiss_extension.py",
     "test_native_nauty_extension.py",
     "test_native_gbolt_extension.py",
     "test_native_cuvs_extension.py",

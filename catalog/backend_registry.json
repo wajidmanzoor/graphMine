@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 110,
-  "validated_backend_count": 178,
+  "problem_count": 121,
+  "validated_backend_count": 210,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -158,6 +158,53 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             131
+          ]
+        },
+        {
+          "id": "networkx-maximum-weight-clique",
+          "display_name": "NetworkX / Maximum weight clique",
+          "topic": "maximum_clique",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "return_all_ties": {
+                "choices": [
+                  false
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "vertex_weight"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            130
           ]
         }
       ]
@@ -324,7 +371,13 @@
           ],
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -337,6 +390,49 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             121
+          ]
+        },
+        {
+          "id": "networkx-onion-layers-k",
+          "display_name": "NetworkX / Onion layers, k-corona",
+          "topic": "k_core_decomposition",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "onion",
+                  "corona"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            115
           ]
         }
       ]
@@ -573,6 +669,48 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             290
+          ]
+        },
+        {
+          "id": "networkx-ismags-symmetry-aware",
+          "display_name": "NetworkX / ISMAGS (symmetry-aware matching)",
+          "topic": "subgraph_isomorphism",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            291
           ]
         }
       ]
@@ -1076,6 +1214,120 @@
             "validation/extension/high-infomap/enabled-completion.xml",
             "validation/extension/high-infomap/installed/summary.json"
           ]
+        },
+        {
+          "id": "networkx-asynchronous-fluid-communities",
+          "display_name": "NetworkX / Asynchronous fluid communities",
+          "topic": "community_detection",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "asynchronous_fluid"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            151
+          ]
+        },
+        {
+          "id": "networkx-girvan-newman-edge",
+          "display_name": "NetworkX / Girvan\u2013Newman (edge betweenness)",
+          "topic": "community_detection",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "method": {
+                "choices": [
+                  "girvan_newman"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            154
+          ]
         }
       ]
     },
@@ -1154,6 +1406,16 @@
                 "choices": [
                   42
                 ]
+              },
+              "sources": {
+                "choices": [
+                  null
+                ]
+              },
+              "targets": {
+                "choices": [
+                  null
+                ]
               }
             },
             "dependency_extra": "reference",
@@ -1168,6 +1430,42 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             194
+          ]
+        },
+        {
+          "id": "networkx-subset-betweenness-chosen",
+          "display_name": "NetworkX / Subset betweenness (chosen sources / targets)",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            186
           ]
         }
       ]
@@ -1384,6 +1682,49 @@
           "capabilities": [
             "exact global butterfly count from injective unlabelled C4 embeddings / 8",
             "declared bipartite sides; single GPU; no listing or alpha/beta cores"
+          ]
+        },
+        {
+          "id": "networkx-bipartite-butterflies",
+          "display_name": "NetworkX / bipartite.butterflies",
+          "topic": "butterfly_counting_bipartite",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "count",
+                  "per_vertex"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            263
           ]
         }
       ]
@@ -1679,6 +2020,53 @@
           "capabilities": [
             "approximate independent-cascade seed selection; guarantee_met=false",
             "explicit edge probabilities; independent holdout spread; single GPU; no linear threshold"
+          ]
+        },
+        {
+          "id": "networkx-voterank",
+          "display_name": "NetworkX / VoteRank",
+          "topic": "influence_maximization",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "diffusion_model": {
+                "choices": [
+                  "independent_cascade"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            221
           ]
         }
       ]
@@ -2313,6 +2701,49 @@
           "extension_csv_ids": [
             440
           ]
+        },
+        {
+          "id": "networkx-square-clustering-generalized",
+          "display_name": "NetworkX / Square clustering, generalized degree",
+          "topic": "local_clustering_coefficient",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "square",
+                  "generalized_degree"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            441
+          ]
         }
       ]
     },
@@ -2468,6 +2899,48 @@
           "extension_csv_ids": [
             51
           ]
+        },
+        {
+          "id": "networkx-bidirectional-dijkstra-point",
+          "display_name": "NetworkX / A* / bidirectional Dijkstra (point-to-point)",
+          "topic": "single_source_shortest_paths",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_policy": {
+                "choices": [
+                  "nonnegative"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            43
+          ]
         }
       ]
     },
@@ -2601,6 +3074,115 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             138
+          ]
+        },
+        {
+          "id": "networkx-lukes-tree-partitioning",
+          "display_name": "NetworkX / Lukes tree partitioning",
+          "topic": "balanced_graph_partitioning",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "balance_mode": {
+                "choices": [
+                  "vertex_count"
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "edge_cut"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            139
+          ]
+        },
+        {
+          "id": "networkx-spectral-modularity-bipartition",
+          "display_name": "NetworkX / Spectral modularity bipartition / greedy node swap",
+          "topic": "balanced_graph_partitioning",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "num_parts": {
+                "choices": [
+                  2
+                ]
+              },
+              "balance_mode": {
+                "choices": [
+                  "vertex_count"
+                ]
+              },
+              "edge_weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "objective": {
+                "choices": [
+                  "edge_cut"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            140
           ]
         }
       ]
@@ -3046,6 +3628,42 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             33
+          ]
+        },
+        {
+          "id": "networkx-johnson-s-all",
+          "display_name": "NetworkX / Johnson's all-pairs (negative weights)",
+          "topic": "many_source_shortest_paths",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            30
           ]
         }
       ]
@@ -3755,7 +4373,19 @@
           ],
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "minimum",
+                  "maximum"
+                ]
+              },
+              "seed": {
+                "choices": [
+                  0
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -3768,6 +4398,52 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             110
+          ]
+        },
+        {
+          "id": "networkx-random-spanning-tree",
+          "display_name": "NetworkX / Random spanning tree sampling",
+          "topic": "spanning_tree_forest",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "objective": {
+                "choices": [
+                  "random_uniform",
+                  "random_product"
+                ]
+              },
+              "seed": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            106
           ]
         }
       ]
@@ -4102,6 +4778,53 @@
           "validation_reports": [
             "docs-internal/extension/cugraph_remaining_checks.json"
           ]
+        },
+        {
+          "id": "networkx-bipartite-normalized-degree",
+          "display_name": "NetworkX / Bipartite-normalized degree / closeness / betweenness",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "normalized": {
+                "choices": [
+                  true
+                ]
+              },
+              "normalization": {
+                "choices": [
+                  "bipartite"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            201
+          ]
         }
       ]
     },
@@ -4257,7 +4980,13 @@
           ],
           "limits": {
             "profile_quality": "numerical",
-            "parameters": {},
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "pagerank"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -4270,6 +4999,48 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             235
+          ]
+        },
+        {
+          "id": "networkx-birank-bipartite-ranking",
+          "display_name": "NetworkX / BiRank (bipartite ranking)",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "ranking_model": {
+                "choices": [
+                  "birank"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            229
           ]
         }
       ]
@@ -4384,7 +5155,19 @@
           ],
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "tree",
+                  "rooted_tree"
+                ]
+              },
+              "label_semantics": {
+                "choices": [
+                  "unlabeled"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -4537,6 +5320,50 @@
           },
           "validation_reports": [
             "docs-internal/extension/cugraph_remaining_checks.json"
+          ]
+        },
+        {
+          "id": "networkx-community-aware-scores",
+          "display_name": "NetworkX / Community-aware scores (Soundarajan\u2013Hopcroft, WIC)",
+          "topic": "link_prediction",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "scoring_measure": {
+                "choices": [
+                  "community_common_neighbors",
+                  "community_resource_allocation",
+                  "within_inter_cluster"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            252
           ]
         }
       ]
@@ -5151,6 +5978,11 @@
                   3
                 ]
               },
+              "force_model": {
+                "choices": [
+                  "fruchterman_reingold"
+                ]
+              },
               "iterations": {
                 "minimum": 0
               },
@@ -5173,6 +6005,53 @@
           "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
           "extension_csv_ids": [
             340
+          ]
+        },
+        {
+          "id": "networkx-kamada-kawai",
+          "display_name": "NetworkX / Kamada\u2013Kawai",
+          "topic": "graph_layout_force_directed",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "force_model": {
+                "choices": [
+                  "kamada_kawai"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            337
           ]
         }
       ]
@@ -5372,7 +6251,13 @@
           ],
           "limits": {
             "profile_quality": "exact",
-            "parameters": {},
+            "parameters": {
+              "distribution": {
+                "choices": [
+                  "uniform"
+                ]
+              }
+            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -6279,8 +7164,40 @@
     {
       "id": "knn-graph",
       "research_problem": "knn_graph_construction",
-      "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5",
       "backends": [
+        {
+          "id": "faiss",
+          "display_name": "FAISS CPU HNSW",
+          "topic": "knn_graph_construction",
+          "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+          "validated": true,
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C++",
+          "library": "FAISS HNSW",
+          "license": "MIT",
+          "source": "https://github.com/facebookresearch/faiss",
+          "quality": "approximate",
+          "capabilities": [
+            "approximate_knn",
+            "typed_neighbor_lists"
+          ],
+          "limits": {
+            "search_mode": "explicit approximate required; default exact remains cpp",
+            "arithmetic": "float32 HNSW search; distances recomputed from original float64 values with extended accumulation",
+            "normalization": "cosine searches normalized copy; returned distances use original features; zero vectors rejected",
+            "index": "HNSW M=32, efConstruction=80, efSearch=max(32,k+1); wider retry only if too few distinct non-self results",
+            "dimensions": "1..65536; vector count<=INT32_MAX; absolute feature magnitude<=1e15",
+            "ties": "input order among retrieved candidates; no exact global tie guarantee",
+            "native_ordering": "cpp remains the first CPU auto-selection; explicit backend=faiss selects HNSW",
+            "coverage": "CPU HNSW only. GPU IVF/CAGRA outstanding; CSV CUDA tier corrected to C++ CPU based on actual source API."
+          },
+          "validation_reports": [
+            "validation/extension/high-faiss/native-completion.xml",
+            "validation/extension/high-faiss/installed/summary.json",
+            "validation/extension/high-faiss/recall.json"
+          ]
+        },
         {
           "id": "cuvs",
           "display_name": "cuVS GPU IVF-Flat approximate nearest neighbors",
@@ -6316,12 +7233,13 @@
             "docs-internal/extension/high_cuvs_checks.json"
           ]
         }
-      ]
+      ],
+      "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5"
     },
     {
       "id": "maximum-independent-set",
       "research_problem": "maximum_independent_set",
-      "usage": "graphmine run maximum-independent-set --backend kamis --mode heuristic",
+      "usage": "graphmine run maximum-independent-set --backend kamis --mode heuristic; graphmine-python run maximum-independent-set --backend networkx-ramsey-approximation",
       "backends": [
         {
           "id": "kamis",
@@ -6355,6 +7273,611 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_kamis_checks.json"
+          ]
+        },
+        {
+          "id": "networkx-ramsey-approximation",
+          "display_name": "NetworkX / Ramsey-based clique / independent set approximation (Boppana\u2013Halld\u00f3rsson)",
+          "topic": "maximum_independent_set",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            313
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-neighbors",
+      "research_problem": "graph_record_queries",
+      "usage": "graphmine-python run common-neighbors --backend networkx",
+      "backends": [
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / common_neighbors",
+          "topic": "graph_record_queries",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neighbors",
+      "research_problem": "graph_record_queries",
+      "usage": "graphmine-python run neighbors --backend networkx",
+      "backends": [
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / ego_graph / bfs_layers",
+          "topic": "graph_record_queries",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-paths",
+      "research_problem": "graph_record_queries",
+      "usage": "graphmine-python run query-paths --backend networkx",
+      "backends": [
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / all_simple_paths / all_shortest_paths",
+          "topic": "graph_record_queries",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "max_hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "query-subgraph",
+      "research_problem": "graph_record_queries",
+      "usage": "graphmine-python run query-subgraph --backend networkx",
+      "backends": [
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / subgraph / edge_subgraph / ego_graph",
+          "topic": "graph_record_queries",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "hops": {
+                "minimum": 0
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top-k-critical-paths",
+      "research_problem": "top_k_critical_paths_dag",
+      "usage": "graphmine-python run top-k-critical-paths --backend networkx-dag-longest-path-k-1-only",
+      "backends": [
+        {
+          "id": "networkx-dag-longest-path-k-1-only",
+          "display_name": "NetworkX / dag_longest_path (k=1 only)",
+          "topic": "top_k_critical_paths_dag",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "k": {
+                "minimum": 1,
+                "maximum": 1
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-edit-distance",
+      "research_problem": "graph_edit_distance_mcs",
+      "usage": "graphmine-python run graph-edit-distance --backend networkx-graph-edit-distance-optimize-graph-edit-distance",
+      "backends": [
+        {
+          "id": "networkx-graph-edit-distance-optimize-graph-edit-distance",
+          "display_name": "NetworkX / graph_edit_distance / optimize_graph_edit_distance",
+          "topic": "graph_edit_distance_mcs",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            245
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maximum-common-subgraph",
+      "research_problem": "graph_edit_distance_mcs",
+      "usage": "graphmine-python run maximum-common-subgraph --backend networkx-ismags-largest-common-subgraph",
+      "backends": [
+        {
+          "id": "networkx-ismags-largest-common-subgraph",
+          "display_name": "NetworkX / ISMAGS.largest_common_subgraph",
+          "topic": "graph_edit_distance_mcs",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "induced": {
+                "choices": [
+                  true
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            258
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simrank",
+      "research_problem": "simrank_vertex_similarity",
+      "usage": "graphmine-python run simrank --backend networkx-panther-random-path",
+      "backends": [
+        {
+          "id": "networkx-panther-random-path",
+          "display_name": "NetworkX / Panther (random-path similarity)",
+          "topic": "simrank_vertex_similarity",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "similarity_measure": {
+                "choices": [
+                  "panther"
+                ]
+              },
+              "random_seed": {
+                "minimum": 0
+              },
+              "query_mode": {
+                "choices": [
+                  "single_source_all"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            261
+          ]
+        },
+        {
+          "id": "networkx-simrank-similarity",
+          "display_name": "NetworkX / simrank_similarity",
+          "topic": "simrank_vertex_similarity",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "solution_quality": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            262
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minimum-vertex-cover",
+      "research_problem": "minimum_vertex_cover",
+      "usage": "graphmine-python run minimum-vertex-cover --backend networkx-2-approximation-matching-local-ratio",
+      "backends": [
+        {
+          "id": "networkx-2-approximation-matching-local-ratio",
+          "display_name": "NetworkX / 2-approximation (matching / local ratio)",
+          "topic": "minimum_vertex_cover",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "approximate"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-coarsening",
+      "research_problem": "graph_coarsening",
+      "usage": "graphmine-python run graph-coarsening --backend networkx-quotient-graph-supplied-partition",
+      "backends": [
+        {
+          "id": "networkx-quotient-graph-supplied-partition",
+          "display_name": "NetworkX / quotient_graph (supplied partition)",
+          "topic": "graph_coarsening",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "exact",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "id": "node-learning",
+      "research_problem": "node_classification_regression",
+      "usage": "graphmine-python run node-learning --backend networkx",
+      "backends": [
+        {
+          "id": "networkx",
+          "display_name": "NetworkX / Harmonic function / label spreading (no training)",
+          "topic": "node_classification_regression",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "validated": true,
+          "runtime": "python",
+          "language": "Python",
+          "device": "cpu",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "quality": "approximate",
+          "capabilities": [
+            "python_cpu",
+            "canonical_graph",
+            "typed_external_ids",
+            "pinned_source_hash_verification"
+          ],
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          },
+          "validation_reports": [
+            "validation/extension/networkx/focused.xml"
+          ],
+          "completion_gate": "focused_fixture_passed; installed_consumer_and_shared_regressions_pending",
+          "extension_csv_ids": [
+            417
           ]
         }
       ]

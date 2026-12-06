@@ -85,15 +85,13 @@ t(v) counts triangles incident to v in the simple undirected projection. A verte
 
 **Guarantee.** Exact combinatorial coefficients represented as float64; no triangle sampling.
 
-**Required outputs:** `vertices`, `average_clustering`, `transitivity`, `complete`.
-
 ### Available problems
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build), `networkx-local-clustering-coefficient` (python; optional) | — | Exact |
+| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build), `networkx-local-clustering-coefficient` (python; optional), `networkx-square-clustering-generalized` (python; optional) | — | Exact |
 
-**`local-clustering-coefficient`** — Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
+**`local-clustering-coefficient`** — Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
 
 ### Run it
 
@@ -115,6 +113,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - NetworKit local-clustering-coefficient — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - LAGraph LCC — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
 - [Local clustering coefficient / transitivity — NetworkX](https://doi.org/10.1038/30918). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Square clustering, generalized degree — NetworkX](https://doi.org/10.1038/30918). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Average path length and efficiency {#average_path_length_efficiency}
 

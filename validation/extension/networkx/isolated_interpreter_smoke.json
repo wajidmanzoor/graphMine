@@ -1,0 +1,34 @@
+{
+  "scope": "Isolated public-API interpreter smoke with PYTHONPATH removed, using the application worker interpreter. The real worker capability command also ran; workflow execution remains behind the shared full-suite evidence gate. This is not installed-package or application-workflow completion evidence.",
+  "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+  "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+  "public_api_checks": [
+    {
+      "problem": "edge-betweenness-centrality",
+      "backend": "networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "ports": [
+        "scores"
+      ]
+    },
+    {
+      "problem": "k-core",
+      "backend": "networkx-onion-layers-k",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "ports": [
+        "scores"
+      ]
+    },
+    {
+      "problem": "negative-edge-sampling",
+      "backend": "networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "ports": [
+        "pairs",
+        "count"
+      ]
+    }
+  ],
+  "worker_capability_problem_count": 141,
+  "pythonpath_present": false
+}

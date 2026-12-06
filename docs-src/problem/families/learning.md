@@ -44,7 +44,7 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp` | — | Learned estimate |
+| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp`, `networkx` (python; optional) | — | Learned estimate |
 
 **`node-learning`** — Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.
 
@@ -68,6 +68,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907). ICLR 2017, 2016 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Graph Attention Networks](https://arxiv.org/abs/1710.10903). ICLR 2018, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS 2017, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- Harmonic function / label spreading (no training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Classification and Regression {#graph_classification_regression}
 

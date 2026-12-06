@@ -636,10 +636,25 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 
 ## NetworkX extension batch (2026-12-06)
 
-107 CSV candidates have passed focused public API fixtures: 22 previously source-present rows and 85 newly registered backends. This batch adds 51 Python-only problem contracts, each with catalog metadata, documentation and three routing examples. All ten High NetworkX rows are included. No candidate is marked done yet: installed consumer checks, final-head CI and the shared broad regression gate remain pending.
+138 CSV candidates have passed focused public API fixtures: 22 previously source-present rows and 116 newly registered backends. This batch adds 51 Python-only problem contracts, each with catalog metadata, documentation and three routing examples. All ten High NetworkX rows are included. No candidate is marked done yet: installed consumer checks, final-head CI and the shared broad regression gate remain pending.
 
 Evidence: `validation/extension/networkx/focused.xml`, its source-bound metadata and `networkx_checks.json`. The pinned source is verified at runtime and the core package still imports without optional libraries. Approximation labels and unsupported literature variants are recorded per row. Several CSV algorithm attributions were corrected without altering upstream code.
 
+## High-priority FAISS focused acceptance
+
+CSV 358 has an optional native CPU HNSW profile at the exact planned source pin.
+`GRAPHMINE_WITH_FAISS=ON` builds unchanged `IndexHNSWFlat` behind an isolated
+worker; explicit approximate mode leaves the exact default intact. The CSV tier
+is corrected to C++ CPU from the source API. GPU IVF/CAGRA remain outstanding.
+
+All 37 focused cases and 307 native completion checks passed, along with 42
+native oracle suites, 53 enabled CTest checks, 59 CUDA-off checks, two installed
+C/C++17 worker traces and 75 focused Python checks (34 optional skips). The
+declared ten-query subset of a 100-vector fixture achieved recall@3=1.0; this
+is fixture evidence, not a general recall guarantee. The native audit verified
+86 CPU profiles with no issues. Source, build cache, native BLAS/LAPACK and
+installed hashes are recorded in `high_faiss_checks.json`. This row remains
+**fixtures passed** until the shared broad Python/agent checkpoint.
 
 ## High nauty focused acceptance
 

@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "bde285c7578c1ad7d2678a720a58ceaa99e5767c270f06b06de3e3adf103a3a1"
+SOURCE_SHA256 = "79bbc28ba1a1a6e2900ec03b2755ad07680d9354e00fe3c8a0174129b452c542"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -689,9 +689,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                               'unit edges or sum nonnegative weighted '
                                                               'strengths. Partition mode requires disjoint '
                                                               'groups covering all vertices; cut mode '
-                                                              'requires a nonempty proper subset. These '
-                                                              'measure supplied groups and do not optimize a '
-                                                              'partition.',
+                                                              'requires a nonempty proper subset. Edgeless '
+                                                              'modularity is zero and coverage is null; '
+                                                              'performance for fewer than two vertices is '
+                                                              'one. These measure supplied groups and do not '
+                                                              'optimize a partition.',
                                                'topic': 'community_quality_metrics'},
                  'graph-voronoi-cells': {'title': 'Graph Voronoi cells',
                                          'description': 'Exact nearest-center Voronoi cells by multi-source '
@@ -1074,10 +1076,10 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                  'knn-graph': {'title': 'Connect nearby feature vectors',
                                'description': 'Euclidean, squared Euclidean or cosine k-nearest-neighbor '
                                               'graphs with self-exclusion and typed vector IDs. Exact '
-                                              'exhaustive search is the default; cuVS requires explicit '
-                                              'approximate search. Directed, union or mutual symmetrization. '
-                                              'Cosine rejects zero vectors. Distances are recomputed from '
-                                              'original features.',
+                                              'exhaustive search is the default; FAISS HNSW and cuVS require '
+                                              'explicit approximate search. Directed, union or mutual '
+                                              'symmetrization. Cosine rejects zero vectors. Distances are '
+                                              'recomputed from original features.',
                                'topic': 'knn_graph_construction'},
                  'spectral-sparsification': {'title': 'Sample fewer edges and measure every Laplacian '
                                                       'distortion direction',
@@ -1139,14 +1141,16 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                           'uses common-neighbor counts as weights.',
                                            'topic': 'line_graph_projection'},
                  'negative-edge-sampling': {'title': 'Negative edge sampling',
-                                            'description': 'Uniform sampling without replacement from '
-                                                           'NetworkX non_edges on simple directed or '
-                                                           'undirected topology. Drop loops, collapse '
-                                                           'parallel edges and ignore weights. Enumerate all '
-                                                           'eligible nonedges, then use the seeded Python '
-                                                           'standard-library sampler unchanged. Samples '
-                                                           'exclude self-pairs and existing edges; directed '
-                                                           'pairs retain orientation. Restore typed IDs.',
+                                            'description': 'Sampling without replacement from missing '
+                                                           'nonloop pairs on simple directed or undirected '
+                                                           'topology. The default distribution=uniform is '
+                                                           'uniform; explicit upstream uses the selected '
+                                                           "backend's distribution without a uniformity "
+                                                           'guarantee. Drop loops, collapse parallel edges '
+                                                           'and ignore weights. Return exactly count pairs '
+                                                           'with original typed IDs; directed pairs retain '
+                                                           'orientation. Reject count above the available '
+                                                           'nonedge count.',
                                             'topic': 'negative_edge_sampling'},
                  'graph-summarization': {'title': 'SNAP aggregation and dedensification',
                                          'description': 'NetworkX SNAP aggregation by declared node/edge '
@@ -2003,8 +2007,9 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                               'loops; collapse unit edges or sum nonnegative weighted '
                                               'strengths. Partition mode requires disjoint groups covering '
                                               'all vertices; cut mode requires a nonempty proper subset. '
-                                              'These measure supplied groups and do not optimize a '
-                                              'partition.'},
+                                              'Edgeless modularity is zero and coverage is null; performance '
+                                              'for fewer than two vertices is one. These measure supplied '
+                                              'groups and do not optimize a partition.'},
  'graph_voronoi_cells': {'title': 'Graph Voronoi cells',
                          'description': 'Exact nearest-center Voronoi cells by multi-source Dijkstra on '
                                         'directed or undirected nonnegative weighted topology. Drop loops, '
@@ -2033,12 +2038,14 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                           'original typed vertex IDs and uses common-neighbor counts as '
                                           'weights.'},
  'negative_edge_sampling': {'title': 'Negative edge sampling',
-                            'description': 'Uniform sampling without replacement from NetworkX non_edges on '
-                                           'simple directed or undirected topology. Drop loops, collapse '
-                                           'parallel edges and ignore weights. Enumerate all eligible '
-                                           'nonedges, then use the seeded Python standard-library sampler '
-                                           'unchanged. Samples exclude self-pairs and existing edges; '
-                                           'directed pairs retain orientation. Restore typed IDs.'},
+                            'description': 'Sampling without replacement from missing nonloop pairs on '
+                                           'simple directed or undirected topology. The default '
+                                           'distribution=uniform is uniform; explicit upstream uses the '
+                                           "selected backend's distribution without a uniformity guarantee. "
+                                           'Drop loops, collapse parallel edges and ignore weights. Return '
+                                           'exactly count pairs with original typed IDs; directed pairs '
+                                           'retain orientation. Reject count above the available nonedge '
+                                           'count.'},
  'graph_summarization': {'title': 'SNAP aggregation and dedensification',
                          'description': 'NetworkX SNAP aggregation by declared node/edge attributes, or '
                                         'dedensification at a degree threshold. Preserve direction, drop '

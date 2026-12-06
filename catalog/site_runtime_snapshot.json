@@ -1,6 +1,6 @@
 {
   "source_sha256": {
-    "catalog/algo.json": "48d48fd202c7d7a5d02a57a2032da8dd1789da866175ffd46213af8e43a39573",
+    "catalog/algo.json": "618290725fa703094db2223b400017ec283985db8e1a8a838bf9b7dfef6e50a0",
     "java/catalog.json": "f5b88cbe153bb7d87b753b3b18ea417825985f9ab2a2bd926add46ef38da19bf",
     "java/pom.xml": "95ccefd444062960616d5d945b78a00027f8ff08cc527b53dc34a0b3a4068dff",
     "java/src/main/java/org/graphmine/Registry.java": "2206c2e9c491cbed5b0dd404d463938deba83bbf162e6759057b10fe6dc536d3",
@@ -9,6 +9,7 @@
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",
     "library/cmake/CuVS.cmake": "931cf0a827f35c5615c608887c6ad4abf611e8ff03ae7d65e66ed91c15a36606",
+    "library/cmake/FAISS.cmake": "6dac37132a726afbefef1d1026fdf6712afc9adc13daf4061a66d1cd740fe484",
     "library/cmake/GBolt.cmake": "37857e570344251aa4d3904835759149a4a217bf0f66f81ab8e07025d19b9291",
     "library/cmake/GraphMineConfig.cmake.in": "87df77591496645075a850736d3691852f8552659852e10a16b118289a171e70",
     "library/cmake/GraphViews.cmake": "98f98733a4c29cd2f3f2c7e5f189518a9e538f7fd94db84e7f48fc9c5e89cde6",
@@ -49,8 +50,8 @@
     "library/manifests/graphmine_catalog.json": "39eb10562075db9bdcd9bf32658f642df3a5966171da5c172d604afbfaaed023",
     "library/manifests/graphmine_manifest.json": "695f2f1f006df29267098243d93d0cb491ba393787c4c1b88c4ad4b154e6d6de",
     "library/manifests/native_parameter_schemas.json": "eb4f46b0c22da3135d8a027e93de9cc21dffbf1ec2727533867cc68720abdb01",
-    "library/manifests/problems.json": "03f83f9098d5c3bc838c7d108266668cfd3003ac093716376a4cb9e8ba12e68d",
-    "library/runtime/CMakeLists.txt": "9b1b4393b9e68ec39e9d16617d670129c819947f56d39e8ce6d5176ad7e5fa5c",
+    "library/manifests/problems.json": "41632484b0b572a65aabce81df6e2fe094f1fcb5a831e349a6e8ab27ba185744",
+    "library/runtime/CMakeLists.txt": "801629d315e88c19060e098da5aa35b51ce98781ab49d6f7c443903daa633b75",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -72,9 +73,9 @@
     "library/runtime/families/alignment.cpp": "065133d315c2c6472d860b0c05c33e41555d6f3ce404aab56ae628ec1149a761",
     "library/runtime/families/anomalies.cpp": "b529cfc65aeb8da2842274ae602d14fd54eed9e1827759a04401bb55ad35b96f",
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
-    "library/runtime/families/centrality.cpp": "8d454515e4de5c201bc5017c17ed2a37e8bec7ba3e8e27f04a2382474dfeab8e",
-    "library/runtime/families/centrality_measures.cpp": "552c1ff17cbe39f259aaf6f8ce029510cc388116415342682518a45e5d6bcdf8",
-    "library/runtime/families/cliques.cpp": "ad8e951092964913f8af753c8c0f4bcdece5deeb284beb3f7aed365bafb68278",
+    "library/runtime/families/centrality.cpp": "287f62d41976a5866ab5bcca28660f8b2ae2e8a9aa6047056ca9b5a7cd38ac00",
+    "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
+    "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
     "library/runtime/families/common.cpp": "857d5fc70e27786f5af13e33805b99c12f5c760360935b279e038aa27f57a886",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
@@ -94,7 +95,7 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "2efaa3dd664bbb9e12abb4459ae61ee526aa406b4c1ebaafb7c2731aabcb71dd",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "ba921f44d523f04a7cd90c55eb15d5aefd5c4dde430a0b10e55a70bf9c5e32a6",
+    "library/runtime/families/partitioning.cpp": "cce4d3f5aaf44c9703a677203fa3e22cbc3fb9a296c7cf7c0c1a421a6499f56c",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "8d52ec6af84ed17d7282ba1b6919f8f6d1ec501c96f1a5c79612b38e855ed530",
     "library/runtime/families/patterns.cpp": "a61e56b2eb87936205b08f44387ceb097e7e2a8fe1cbcf818b59b0e7aa05f402",
@@ -102,7 +103,7 @@
     "library/runtime/families/reachability.cpp": "90ba7c2b0ad818b82e320b90105286067db48278d142062dbfa579e21c84e399",
     "library/runtime/families/sampling.cpp": "f04b0d4b3e09f33919a48e2afd494915f9559b3af8ec3f056d25a11cae9407f4",
     "library/runtime/families/similarity.cpp": "beac3666a0bd62229a50f55f82e168c018cd1f53030b6c3a905b8592ffc09c07",
-    "library/runtime/families/simrank.cpp": "816c915acc474ce9f995bfa2f9c64fb36c83f1719dee10099f747d35d9367548",
+    "library/runtime/families/simrank.cpp": "263812ec9e20d28c0dd4aa42563f1ecae1bbc534c498bd1d78556ea2628a8c27",
     "library/runtime/families/sparsification.cpp": "6f199f6514de2b1d16c33783584f1de590781e79b76b7de94f27b9b8020a7cf8",
     "library/runtime/families/spectral.cpp": "977f2dab5b52c0d654dd4c4ffefc12904cc004577b4837f030d4e908c8b3e5d7",
     "library/runtime/families/spectral_centrality.cpp": "ca1dcc8ae2d3c29f28df9fd240a2293644fb4a7489f022a6a6ad66e7c55965a4",
@@ -113,7 +114,7 @@
     "library/runtime/families/temporal_motifs.cpp": "54e6f484571ac5fb2eb369c071b975069d086aeb5a86f0fadee76e01b0aa153a",
     "library/runtime/families/topology.cpp": "e9cb2f3c9c3b94da2bddf34315a855b450bf473bd71cec36f0dc3f961612fc51",
     "library/runtime/families/traversal.cpp": "1d6eb5f7f648330f460f3af789bf1bbed88e8cf7e13151fa431819ba7d74f678",
-    "library/runtime/families/weighted_paths.cpp": "bc2c40d336c6db2930d823b79586bd7bbd79337a00ed1e74ebabd35060cc24bd",
+    "library/runtime/families/weighted_paths.cpp": "b54ba6d958c8417ec2deb36c235727287def55fd1a6cff809317454b5ff8ad24",
     "library/runtime/family_util.hpp": "53899537744e6f9994e1f0fd281648c384c6011841ff924c1202c3c85313d3b3",
     "library/runtime/feature_input.hpp": "6ce324114bc957c9de8d0b39a65452860f64e98288bc6da3ab2598fb7bafc663",
     "library/runtime/filtration_input.hpp": "144c926681e0f548d111e66cd3eabb8b0d5fdf8c0ef8cd5751b8bf68334c9372",
@@ -125,7 +126,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "1c90aa11688cb27225e295733c6629ec48c3cb4b768d25d694a9d4e22040354f",
+    "library/runtime/internal.hpp": "448a59116e0b187405dcba017194a1898046dfe0148d5f9a5355c1f9704c26a4",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -147,10 +148,10 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "5f646cb81ea4296186236a2659c00d63700253b13a7f3091a67a5c1ea00fa570",
+    "library/runtime/registry.cpp": "e24d5efdd1b32d559917fe9b676bc78eae9d4f2e84f48f8c522399dd50bdd26a",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
-    "library/runtime/runtime.cpp": "59b864bdb40911c5d00da6612b082e7e34a6a40adc3123583835fd88d0b7a248",
+    "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
     "library/runtime/sampling_input.hpp": "e7bf3c6c4ec5445f05b44d9cf022f8d4515fef5a5314e7f672f42685f7860e32",
     "library/runtime/signed_input.hpp": "f5ffa1c95db572f1f9426d19088e9861ea447497d78e9451e2a714db6b680c9f",
     "library/runtime/sparsification_input.hpp": "dfd5c8cdaa2094fac70c617daf9bcfa4faed7fc95366fb4de2f520880e2e10ab",
@@ -186,6 +187,11 @@
     "library/runtime/thirdparty/cuvs_protocol.hpp": "b22908865b3300b9588760602f030b61adf1f02ca29b305ee5c65d5c1869af0f",
     "library/runtime/thirdparty/cuvs_stub.cpp": "f345e6c1de0e4f5eec820b4cc80dc3224d772cd56f451b05995431c3e38eada6",
     "library/runtime/thirdparty/cuvs_worker.cpp": "dfae412e0b82f6b3b28d6a63457525839e14eb6221fcf8e135bb5e670ea19f9d",
+    "library/runtime/thirdparty/faiss.cpp": "077277b1f665f903af7b764f75a6b601648b4703d1ef74e2a9ee7f8405486fc7",
+    "library/runtime/thirdparty/faiss_preparation.cpp": "e4fc922093fc61af609452b000e7223fe5e87b449ebdd817c4cd9ad9d1b9d7d0",
+    "library/runtime/thirdparty/faiss_protocol.hpp": "ab77865fa9eb6492530d28d5a7bf21c8af8e2505e678f324ae4dc5b5f7f0006a",
+    "library/runtime/thirdparty/faiss_stub.cpp": "ef4e9032ae15a51aaa3081cbd6bc0d29d08d4dc240f16c21a5df8cba897b3322",
+    "library/runtime/thirdparty/faiss_worker.cpp": "31011f5da9417b37affc97333454a583fdaa079235562997bdf48aabc3b70ffb",
     "library/runtime/thirdparty/gbolt.cpp": "dee8c0d2b6eebadcbd59343c38aaa6d753ae2c46d5085a6201c31a25b3ae1fc1",
     "library/runtime/thirdparty/gbolt_patterns.cpp": "3d3d8c052b2fd03f9d3f20b387afabf4fc09c8746d290e857a697c7279f4c664",
     "library/runtime/thirdparty/gbolt_stub.cpp": "25d0f871df96d06b61947e4e79ba2358cca5547490eea5d5d5192c724235ede9",
@@ -219,7 +225,7 @@
     "library/runtime/thirdparty/nauty_stub.cpp": "66ee8af91a5f50c221de49acc85667b02c90fa8bb0ad2303de05148b998b28c5",
     "library/runtime/thirdparty/nauty_worker.cpp": "2a425cda6c9e4c275490cfe07072588b430a445dc0df87db02bd5af4b651fa88",
     "library/runtime/thirdparty/networkit.cpp": "6cac69271a07ebe12c3d3b450c2c41255defd7b5056772032ec24e22fba35bfe",
-    "library/runtime/thirdparty/networkit_measures.cpp": "d5fa92769cd0e8ba7d552d14d459f494b6bf41c8784ff07302cf02e0501e54da",
+    "library/runtime/thirdparty/networkit_measures.cpp": "0adf8143ddb716dd257d9af4c58087b0d75b5d783db2f1a6d6137a39535e02bf",
     "library/runtime/thirdparty/networkit_protocol.hpp": "c5b5c10c0be26953266a70821a1cc71b52a4728d9a621da1995445c076eaf215",
     "library/runtime/thirdparty/networkit_stub.cpp": "62426e58583bff5aa9650ca45bfba8390d5e4f6f9e57ccf85a807ac2e40dea11",
     "library/runtime/thirdparty/networkit_worker.cpp": "825bb895adde19c0cd49be146e8da362639aa54be46b548d4621c1c9f440654f",
@@ -350,14 +356,14 @@
     "matlab/graphmine_worker.m": "db97854ff493845b63a6d3c63145469f7da0ec6cd29835583fe096031061a689",
     "python/graphmine/graphmine/__init__.py": "87e547109b6b3af34b449ada84b2b38522e8484c13f8b92ea446dc5e73ef355f",
     "python/graphmine/graphmine/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "python/graphmine/graphmine/_catalog.json": "42155bb31a43f74f1a1cf80307e6adc20e188055c99a3ac3848aa1e5d28d156d",
-    "python/graphmine/graphmine/_families.py": "7bb0d4f6605dcece2dce8ff7ce30b870d0fdd7c769abcdb80af4b6c73699735c",
+    "python/graphmine/graphmine/_catalog.json": "1742961cc0ab9afdb08b5d06e0e8366f2ce42373285289cd39c045722994fb89",
+    "python/graphmine/graphmine/_families.py": "5174c0ff0b64590b8138f4dbdc79dfb011fe1ba7e925e5424f1ccdd9cdbe2dc1",
     "python/graphmine/graphmine/_workflow_common.py": "f37cab3703f475bd8a39d94f834d94988a93dfabfb0ea37610e0f62b7c0bbf2d",
     "python/graphmine/graphmine/algorithms/__init__.py": "53382699408e6aa2062563bd8280220201846569a525274a82950f27ff621c1a",
     "python/graphmine/graphmine/algorithms/_common.py": "3a5407bb8a8fcf15e3ee5c184aca16f8fc87a9e94d67023862cd6b568ad061f2",
     "python/graphmine/graphmine/algorithms/_events.py": "53f7711903989cd7ddc00d02b4a7ac2fc74b248b310892596f07a0e225597e42",
     "python/graphmine/graphmine/algorithms/_milp.py": "d76531c7198e3123ddf387d3b3ab10c960580deabaaad948251b31d84a437b25",
-    "python/graphmine/graphmine/algorithms/_networkx.py": "230ddcfbf8186923ea52558eb5a1607e5d65f003b05bb2167729aa43f87d6ffd",
+    "python/graphmine/graphmine/algorithms/_networkx.py": "a737843a031cd7d77d6b727945cbfe8f887c9b2f28b528f8ee12585c6d2bc0d0",
     "python/graphmine/graphmine/algorithms/_numeric.py": "25bf353163f8bcfa1c28f29d477cbfcbc770746c6f5a3f27c0e7f3f7d4006a36",
     "python/graphmine/graphmine/algorithms/alignment.py": "acda6c4a659af7dcbcf112eff1b8154be4a27cca6cc6f08305def5f3ef8d7dc7",
     "python/graphmine/graphmine/algorithms/anomalies.py": "3119152ecf9eeee67254519d9bed665b394b70e1131aa42026ea803c6fc7ea10",
@@ -373,16 +379,20 @@
     "python/graphmine/graphmine/algorithms/influence.py": "9731eaf9e90a9d9212a2fc3c845c360a04fe84a16dc159964a832eb2cafa6637",
     "python/graphmine/graphmine/algorithms/layout.py": "b346df0bfaff0f8d68c5a317aa29982a09ea8425d153853a329c5bc045688d49",
     "python/graphmine/graphmine/algorithms/local_community.py": "5c706e2ec56c1de0f535bf4948d23f0d29aadc386e9cd4f060fb134f76811267",
-    "python/graphmine/graphmine/algorithms/networkx_centrality.py": "a9e8f8a15beaf58529dd3bce7caba7e38aee31e2ae99c2071a060083d979055d",
-    "python/graphmine/graphmine/algorithms/networkx_communities.py": "8cd8d7d970c8d9f4dd779fae1ce4c7d7a48e6501474b0b09bab6451a9d9d88ac",
+    "python/graphmine/graphmine/algorithms/networkx_centrality.py": "760940ba6660c7a6688cc240b326dc98f54a8d8147f4e6a3704a5db89e431aeb",
+    "python/graphmine/graphmine/algorithms/networkx_communities.py": "cd1169699f923f14c66f040c612e6a32743b0517c869628c88c97b316e521345",
+    "python/graphmine/graphmine/algorithms/networkx_comparison.py": "415f8926b5efcb3e6552636ab387d5fa7b91b2b0d2e5ac30bcd8bf47b04c47e7",
     "python/graphmine/graphmine/algorithms/networkx_connectivity.py": "b02f53854776d46a0f4732c0a670839488a34c4621fc56fe20a235cb82203ddb",
-    "python/graphmine/graphmine/algorithms/networkx_existing.py": "db2546a0ef9b507a2b4d8ef2880c587eabfa699ca158bc1a397dad00486b5d82",
-    "python/graphmine/graphmine/algorithms/networkx_measures.py": "b3cdb74ecce7f62ccef802a738ed7e128f5424941046ddacf0500e6602cf38a3",
+    "python/graphmine/graphmine/algorithms/networkx_existing.py": "57d8521db61571545545b6b3c000570c5bb7d880c3a56dfd66b3a6f56918cd5b",
+    "python/graphmine/graphmine/algorithms/networkx_learning.py": "50e8511f37dde7ae7ee72d6c4322416f57965480ba57df86814335836cdf1fd1",
+    "python/graphmine/graphmine/algorithms/networkx_measures.py": "f87a834ae36181825ba4ec23696f2899414c625adbc6d922384900519dea055a",
+    "python/graphmine/graphmine/algorithms/networkx_modes.py": "722de46e5486deeeb06093db1b1d0b2d67f21509481a9cd810385e1719c8ba72",
     "python/graphmine/graphmine/algorithms/networkx_motifs.py": "72e23db60ec2de885ac2b30aa23c2981d96b35c9be7b92ad88d0d3912eb91c4a",
     "python/graphmine/graphmine/algorithms/networkx_paths.py": "542e6af9b8079bb927fb384d1e7c0205dc0b8aa8e36345cd3c80280194c5da40",
-    "python/graphmine/graphmine/algorithms/networkx_preparation.py": "8d09075af1a517ff7ba12fbbf1bf009842acc09381f40adcfd5ef3d17bc8a340",
+    "python/graphmine/graphmine/algorithms/networkx_preparation.py": "d69fec9e4bf10807136da0918458a2a4473c43e9ab4953364d426b05e898f0bc",
+    "python/graphmine/graphmine/algorithms/networkx_records.py": "d3a9ecad9419dc2e2189ef26800cc0bf682b1def25998fe2718f415a113acc4a",
     "python/graphmine/graphmine/algorithms/networkx_selection.py": "8bdb24ec08442bc0900cde6d92b06a9941c97ba4a00ae007e72fb8a83561ecc3",
-    "python/graphmine/graphmine/algorithms/networkx_similarity.py": "28f18112f4bbc1cace6328612464ad42623734a16b4c485432de11b5dd24255b",
+    "python/graphmine/graphmine/algorithms/networkx_similarity.py": "7e3e173a5df1b7958f7b58707108ec58ed7cc764f128d4c2e26c7bb5ec1198a9",
     "python/graphmine/graphmine/algorithms/networkx_spectral.py": "5d02c42b3fe73a7a49cc44d83009c07cfbfd6add52c1989bb0e9591420ed983f",
     "python/graphmine/graphmine/algorithms/networkx_structure.py": "37cf2241ab69926cc3c1118fae4858ab4313c5b86e95bbfc2a3fcd0776992629",
     "python/graphmine/graphmine/algorithms/null_models.py": "0737d0d94e88c122437990c0a228c7000ab77938728b3bf3b37120350a3d3da5",
@@ -406,7 +416,7 @@
     "python/graphmine/graphmine/cli.py": "fb5995f3be98dcda83fbc1334a07ffd606518bd68e5c4948d8dc591256834a22",
     "python/graphmine/graphmine/contracts.py": "9a5c7bbe4dab3e7b88248befe04e35847f8b5189eec029fd47c1023da1fea831",
     "python/graphmine/graphmine/dispatch.py": "a22d296f847dbd3827cc62e523f31f7a60fd1d20a48230a6c2777a0e9f4874e2",
-    "python/graphmine/graphmine/evidence.py": "e95975e4c5c7462e6f82feaadb4fb77adfa9194a3fb8209dae0fcf45e0772f4e",
+    "python/graphmine/graphmine/evidence.py": "05b14f2bbf5e063bc1453942c1064028b0e6e4b8de012f324379628879cd3db4",
     "python/graphmine/graphmine/exceptions.py": "986a27bb9dbca21e7984c05ef2fd1a6ff129393de0c83fe225f52c05b36c6c95",
     "python/graphmine/graphmine/graph.py": "8e5cbdca7297971fdfdfc8fb42f19af5e712d5beee915c243c87307e892d3f2c",
     "python/graphmine/graphmine/inputs.py": "dab91e976a95c5d80c4ee42af05d01dc8e45c20c27ae0e3bdb192d8b4508a3b9",
@@ -417,7 +427,7 @@
     "python/graphmine/graphmine/reference_adapter.py": "218d6603a9212f1341cd789b1d42ff1ab427608c33583cb975dba9c5ee36535a",
     "python/graphmine/graphmine/reference_evidence.py": "a679c9fb3877a5b77834ce4125d1b099edd6922c77168c1341b367729eb1e2fc",
     "python/graphmine/graphmine/reference_workflows.py": "d042c824eda05324fa5932dea122f4462105f020edcb8f98c928ddb009be84c8",
-    "python/graphmine/graphmine/registry.py": "299c9f50f0ee0194c97ed818c7932082e248c154032ddf342dd81f8be6666d09",
+    "python/graphmine/graphmine/registry.py": "08933658f26002062445942e89927dc9885746e8450376eca3e653996e5e5e52",
     "python/graphmine/graphmine/result_layout.py": "635afedc0c6caa6b083d5b03681d41d6642ec499ccf25ce2684770d81d342841",
     "python/graphmine/graphmine/runtime_workers.py": "f8aab7f0c46ebd38e28592cbd953d38d850ee50b1fda1ebf6997116b0ffbf93e",
     "python/graphmine/graphmine/upstream/networkx/LICENSE.txt": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
@@ -1370,7 +1380,7 @@
       {
         "id": "community_quality_metrics",
         "title": "Community quality metrics",
-        "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+        "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
         "problems": []
       },
       {
@@ -1400,7 +1410,7 @@
       {
         "id": "negative_edge_sampling",
         "title": "Negative edge sampling",
-        "description": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+        "description": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
         "problems": []
       },
       {
@@ -4643,7 +4653,7 @@
         "topic_id": "knn_graph_construction",
         "family": "preparation",
         "title": "Connect nearby feature vectors",
-        "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
+        "description": "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default; FAISS HNSW and cuVS require explicit approximate search. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.",
         "input_kind": "feature_vectors",
         "parameters": {
           "k": {
@@ -4711,6 +4721,18 @@
             "license": "Apache-2.0",
             "source": "https://github.com/rapidsai/cuvs",
             "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124"
+          },
+          {
+            "id": "faiss",
+            "device": "cpu",
+            "compiled": false,
+            "runtime": "native",
+            "language": "C++",
+            "library": "FAISS HNSW",
+            "quality": "approximate",
+            "license": "MIT",
+            "source": "https://github.com/facebookresearch/faiss",
+            "source_commit": "07979b10e64d39a611196483f103b2d7b349b5f7"
           }
         ],
         "quality": "numerical",
@@ -5423,7 +5445,8 @@
             "nullable": false,
             "default": "fruchterman_reingold",
             "choices": [
-              "fruchterman_reingold"
+              "fruchterman_reingold",
+              "kamada_kawai"
             ]
           },
           "weight_mode": {
@@ -5631,6 +5654,29 @@
         "description": "Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.",
         "input_kind": "graph",
         "parameters": {
+          "similarity_measure": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "simrank",
+            "choices": [
+              "simrank",
+              "panther"
+            ]
+          },
+          "path_length": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 5,
+            "minimum": 1
+          },
+          "random_seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
+          },
           "query_mode": {
             "kind": "string",
             "required": true,
@@ -5991,7 +6037,9 @@
               "louvain",
               "leiden",
               "ecg",
-              "infomap"
+              "infomap",
+              "asynchronous_fluid",
+              "girvan_newman"
             ]
           },
           "label_propagation_iterations": {
@@ -6000,6 +6048,12 @@
             "nullable": false,
             "default": 1000,
             "minimum": 1
+          },
+          "num_communities": {
+            "kind": "integer",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -7016,7 +7070,7 @@
         "topic_id": "many_source_shortest_paths",
         "family": "paths",
         "title": "Shortest paths between selected vertex sets",
-        "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.",
+        "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs. Explicit weight_policy=allow_negative is supported by the Python Johnson backend; negative cycles are rejected.",
         "input_kind": "graph",
         "parameters": {
           "origins": {
@@ -7039,6 +7093,16 @@
             "choices": [
               "edge_weight",
               "unweighted"
+            ]
+          },
+          "weight_policy": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "nonnegative",
+            "choices": [
+              "nonnegative",
+              "allow_negative"
             ]
           }
         },
@@ -7073,7 +7137,7 @@
         "topic_id": "spanning_tree_forest",
         "family": "connectivity",
         "title": "Minimum or maximum spanning forest",
-        "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops.",
+        "description": "Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.",
         "input_kind": "graph",
         "parameters": {
           "objective": {
@@ -7083,7 +7147,9 @@
             "default": "minimum",
             "choices": [
               "minimum",
-              "maximum"
+              "maximum",
+              "random_uniform",
+              "random_product"
             ]
           },
           "require_connected": {
@@ -7091,6 +7157,12 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "seed": {
+            "kind": "integer",
+            "required": false,
+            "nullable": false,
+            "default": 0
           }
         },
         "output_ports": {
@@ -7202,6 +7274,16 @@
         "description": "Directed random-walk scores with uniform restart and dangling distribution. Drop loops, sum parallel weights and independently verify the fixed-point residual.",
         "input_kind": "graph",
         "parameters": {
+          "ranking_model": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "pagerank",
+            "choices": [
+              "pagerank",
+              "birank"
+            ]
+          },
           "alpha": {
             "kind": "number",
             "required": false,
@@ -7271,6 +7353,16 @@
             "required": false,
             "nullable": false,
             "default": true
+          },
+          "normalization": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "standard",
+            "choices": [
+              "standard",
+              "bipartite"
+            ]
           },
           "direction_mode": {
             "kind": "string",
@@ -7351,6 +7443,18 @@
             "required": false,
             "nullable": false,
             "default": 42
+          },
+          "sources": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
+          },
+          "targets": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -7804,9 +7908,20 @@
         "topic_id": "local_clustering_coefficient",
         "family": "measures",
         "title": "Measure neighbor clustering and transitivity",
-        "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+        "description": "Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
         "input_kind": "graph",
         "parameters": {
+          "mode": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "triangle",
+            "choices": [
+              "triangle",
+              "square",
+              "generalized_degree"
+            ]
+          },
           "direction_mode": {
             "kind": "string",
             "required": false,
@@ -7837,6 +7952,10 @@
           },
           "average_clustering": {
             "type": "scalar",
+            "availability": "runtime_checked"
+          },
+          "generalized_degree": {
+            "type": "table",
             "availability": "runtime_checked"
           }
         },
@@ -8083,7 +8202,10 @@
               "preferential_attachment",
               "sorensen",
               "overlap",
-              "cosine"
+              "cosine",
+              "community_common_neighbors",
+              "community_resource_allocation",
+              "within_inter_cluster"
             ]
           },
           "candidate_pairs": {
@@ -8727,7 +8849,7 @@
         "topic_id": "maximum_clique",
         "family": "dense",
         "title": "Find the largest fully connected group",
-        "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
+        "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization. Explicit vertex_weight uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties must be false and edge weights remain ignored.",
         "input_kind": "graph",
         "parameters": {
           "return_all_ties": {
@@ -8735,6 +8857,22 @@
             "required": false,
             "nullable": false,
             "default": false
+          },
+          "objective": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "cardinality",
+            "choices": [
+              "cardinality",
+              "vertex_weight"
+            ]
+          },
+          "vertex_weights": {
+            "kind": "array",
+            "required": false,
+            "nullable": true,
+            "default": null
           }
         },
         "output_ports": {
@@ -8937,7 +9075,7 @@
         "topic_id": "k_core_decomposition",
         "family": "dense",
         "title": "Find the well-connected core",
-        "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero.",
+        "description": "Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.",
         "input_kind": "graph",
         "parameters": {
           "requested_k": {
@@ -8946,6 +9084,17 @@
             "nullable": true,
             "default": null,
             "minimum": 0
+          },
+          "mode": {
+            "kind": "string",
+            "required": false,
+            "nullable": false,
+            "default": "core",
+            "choices": [
+              "core",
+              "onion",
+              "corona"
+            ]
           }
         },
         "output_ports": {
@@ -9066,7 +9215,7 @@
         "topic_id": "minimum_vertex_cover",
         "family": "selection",
         "title": "Cover every connection with as few vertices as possible",
-        "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded.",
+        "description": "Exact minimum vertex cover, or decision against k, from a maximum independent set. Undirected simple projection; loops, duplicate edges and weights ignored. Native complement construction and search are bounded. Explicit approximate mode uses the NetworkX local-ratio 2-approximation and does not certify minimality.",
         "input_kind": "graph",
         "parameters": {
           "mode": {
@@ -9076,7 +9225,8 @@
             "default": "exact",
             "choices": [
               "exact",
-              "decision"
+              "decision",
+              "approximate"
             ]
           },
           "k": {
@@ -9301,7 +9451,7 @@
       }
     ],
     "abi_version": 2,
-    "implementation_sha256": "9efa087daaee8818dc523949734eefa97ce5baa70d9990e09e89a07577790bf8",
+    "implementation_sha256": "799690bfb6cbc005c063223ce4942141fa15e95a46591efca7bc975b3475c456",
     "python_runtime_required": false,
     "file_readers": [
       {
