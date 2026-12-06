@@ -105,7 +105,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 ## Counts
 
 There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
-**14 candidates are done; 5 LAGraph/private-fork/METIS candidates passed focused validation and await the shared regression checkpoint.**
+**14 candidates are done; 6 LAGraph/private-fork/METIS/Mt-KaHyPar candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
 | Target library | Integrate | Already present | Deferred | Rejected duplicate | Total |
@@ -124,6 +124,23 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 
 
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority Mt-KaHyPar batch
+
+CSV 166 passed focused acceptance with a pinned optional native worker and four
+pinned unchanged dependencies. The original hyperedge incidence is retained;
+the new explicit approximate mode supports cut-net and connectivity-minus-one.
+Coverage, nonempty parts, exact balance and objective are independently checked.
+The exact default is preserved. 298 enabled and 270 CUDA-off completion cases,
+both sets of 42 oracle suites / 129,076 requests, and all enabled CTest checks
+passed. Installed C/C++17 consumers made two traced native calls. Focused Python
+evidence tests and the native audit passed. [Measured batch report](high_mt_kahypar_checks.json).
+This sixth focused candidate awaits the shared broad checkpoint.
+
+The user explicitly approved parallel coding agents on 2026-12-06: NetworkX,
+remaining native libraries, and CI/validation proceed in isolated branches
+while the primary agent completes partitioners. Reuse shared dependencies and
+combine broad regressions; preserve truthful per-candidate acceptance states.
 
 ## High-priority METIS batch
 
