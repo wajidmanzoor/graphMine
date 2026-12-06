@@ -46,3 +46,6 @@
 [submodule "graphmine-kahypar-program-options"]
 	path = library/third_party/kahypar/program_options
 	url = https://github.com/boostorg/program_options.git
+[submodule "library/third_party/infomap/upstream"]
+	path = library/third_party/infomap/upstream
+	url = https://github.com/mapequation/infomap.git

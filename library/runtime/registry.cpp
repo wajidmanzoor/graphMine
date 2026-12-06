@@ -125,6 +125,10 @@ const std::vector<Problem>& definitions() {
           {"source", "https://github.com/GraphBLAS/LAGraph"},
           {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
     };
+    const json::object infomap_backend{{"id", "infomap"}, {"device", "cpu"}, {"compiled", infomap_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "Infomap"},
+        {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
+        {"source", "https://github.com/mapequation/infomap"}, {"source_commit", "6f0dc9547eddc810169c7b13423babbabc5ab31a"}};
     const json::object kahypar_backend{{"id", "kahypar"}, {"device", "cpu"}, {"compiled", kahypar_compiled()},
         {"runtime", "native"}, {"language", "C++"}, {"library", "KaHyPar"},
         {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
@@ -824,16 +828,17 @@ const std::vector<Problem>& definitions() {
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
-              "modularity as a diagnostic, without a modularity-optimization claim.",
+              "modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses "
+              "the two-level map equation and returns independently checked codelength_bits.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation"})},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "infomap"})},
                {"label_propagation_iterations", positive(1000)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
-              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate")}),
+              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",

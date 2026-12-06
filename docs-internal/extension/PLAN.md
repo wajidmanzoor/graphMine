@@ -676,3 +676,9 @@ CSV 167 passed focused native, installed-consumer, oracle and CUDA-off checks.
 S3-approved GPL-3.0-or-later remains optional OFF. Original presets and
 incidence are unchanged; shared broad acceptance is pending. See
 [measured checks and reused dependency package](high_kahypar_checks.json).
+
+## Infomap focused acceptance
+
+CSV141 passed focused map-equation, native, consumer and CUDA-off checks.
+S3-approved optional GPL source remains unchanged. Shared broad gate pending.
+[Measured acceptance and dependency reuse](high_infomap_checks.json).

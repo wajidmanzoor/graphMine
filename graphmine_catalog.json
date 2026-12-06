@@ -5809,7 +5809,7 @@
             "name": "resolution",
             "type": "number",
             "required": false,
-            "default": 1,
+            "default": 1.0,
             "constraints": "value > 0",
             "description": "Resolution parameter controlling the preferred community scale."
           },
@@ -5842,9 +5842,10 @@
             "default": "objective_optimization",
             "allowed_values": [
               "objective_optimization",
-              "label_propagation"
+              "label_propagation",
+              "infomap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -5853,6 +5854,14 @@
             "default": 1000,
             "constraints": ">=1",
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
           }
         ],
         "required_outputs": [
@@ -5887,6 +5896,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -5894,12 +5908,14 @@
           "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
-          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",

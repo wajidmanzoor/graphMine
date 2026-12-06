@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 35,
-  "validated_backend_count": 61,
+  "validated_backend_count": 62,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -479,6 +479,39 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_lagraph_checks.json"
+          ]
+        },
+        {
+          "id": "infomap",
+          "display_name": "Infomap two-level map equation",
+          "topic": "community_detection",
+          "source_commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Infomap",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/mapequation/infomap",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "map_equation",
+            "weighted_undirected"
+          ],
+          "limits": {
+            "mode": "explicit method=infomap, solution_quality=heuristic; modularity at resolution1 is diagnostic",
+            "seed": "explicit1..UINT32_MAX; original upstream restriction",
+            "input": "1..UINT32_MAX vertices; positive representable normalized edge weights; finite float64 degree sum",
+            "preset": "two-level; one trial; sequential; original upstream defaults otherwise",
+            "validation": "independent map equation and rational modularity; no optimality claim"
+          },
+          "validation_reports": [
+            "validation/extension/high-infomap/enabled-completion.xml",
+            "validation/extension/high-infomap/installed/summary.json"
           ]
         }
       ]
@@ -1264,6 +1297,83 @@
       ]
     },
     {
+      "id": "hypergraph-partitioning",
+      "research_problem": "hypergraph_partitioning",
+      "usage": "graphmine run hypergraph-partitioning --backend mt-kahypar --num-parts 2 --solution-quality approximate",
+      "backends": [
+        {
+          "id": "mt-kahypar",
+          "display_name": "Mt-KaHyPar deterministic hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Mt-KaHyPar",
+          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
+          "source": "https://github.com/kahypar/mt-kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "DETERMINISTIC; one thread; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-mt-kahypar/enabled-completion.xml",
+            "validation/extension/high-mt-kahypar/installed/summary.json"
+          ]
+        },
+        {
+          "id": "kahypar",
+          "display_name": "KaHyPar hypergraph partitioning",
+          "topic": "hypergraph_partitioning",
+          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "KaHyPar",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/kahypar/kahypar",
+          "quality": "approximate",
+          "capabilities": [
+            "native_cpu",
+            "isolated_worker",
+            "typed_external_ids",
+            "deadline_enforced",
+            "canonical_hypergraph",
+            "cut_net",
+            "connectivity_minus_one"
+          ],
+          "limits": {
+            "solution_quality": "approximate explicitly required",
+            "weights": "positive integral vertex/hyperedge weights",
+            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
+            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
+            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
+            "failure": "no optimality or infeasibility certificate"
+          },
+          "validation_reports": [
+            "validation/extension/high-kahypar/enabled-completion.xml",
+            "validation/extension/high-kahypar/installed/summary.json"
+          ]
+        }
+      ]
+    },
+    {
       "id": "knn-graph",
       "research_problem": "knn_graph_construction",
       "usage": "graphmine run knn-graph --backend cuvs --search-mode approximate --k 5",
@@ -1342,83 +1452,6 @@
           },
           "validation_reports": [
             "docs-internal/extension/high_kamis_checks.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hypergraph-partitioning",
-      "research_problem": "hypergraph_partitioning",
-      "usage": "graphmine run hypergraph-partitioning --backend mt-kahypar --num-parts 2 --solution-quality approximate",
-      "backends": [
-        {
-          "id": "mt-kahypar",
-          "display_name": "Mt-KaHyPar deterministic hypergraph partitioning",
-          "topic": "hypergraph_partitioning",
-          "source_commit": "efbd81d1d93f2177096d181946fcb2fc0ca3a997",
-          "validated": true,
-          "runtime": "native",
-          "language": "C++",
-          "device": "cpu",
-          "library": "Mt-KaHyPar",
-          "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
-          "source": "https://github.com/kahypar/mt-kahypar",
-          "quality": "approximate",
-          "capabilities": [
-            "native_cpu",
-            "isolated_worker",
-            "typed_external_ids",
-            "deadline_enforced",
-            "canonical_hypergraph",
-            "cut_net",
-            "connectivity_minus_one"
-          ],
-          "limits": {
-            "solution_quality": "approximate explicitly required",
-            "weights": "positive integral vertex/hyperedge weights",
-            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
-            "preset": "DETERMINISTIC; one thread; seed=0",
-            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
-            "failure": "no optimality or infeasibility certificate"
-          },
-          "validation_reports": [
-            "validation/extension/high-mt-kahypar/enabled-completion.xml",
-            "validation/extension/high-mt-kahypar/installed/summary.json"
-          ]
-        },
-        {
-          "id": "kahypar",
-          "display_name": "KaHyPar hypergraph partitioning",
-          "topic": "hypergraph_partitioning",
-          "source_commit": "d207276070d176097273f7d4ee94043067eb97f0",
-          "validated": true,
-          "runtime": "native",
-          "language": "C++",
-          "device": "cpu",
-          "library": "KaHyPar",
-          "license": "GPL-3.0-or-later",
-          "source": "https://github.com/kahypar/kahypar",
-          "quality": "approximate",
-          "capabilities": [
-            "native_cpu",
-            "isolated_worker",
-            "typed_external_ids",
-            "deadline_enforced",
-            "canonical_hypergraph",
-            "cut_net",
-            "connectivity_minus_one"
-          ],
-          "limits": {
-            "solution_quality": "approximate explicitly required",
-            "weights": "positive integral vertex/hyperedge weights",
-            "range": "counts, vertex-weight sum, incidence count and conservative objective bound <= 2^29-1",
-            "preset": "Original cut/km1 kKaHyPar_sea20 presets; sequential; seed=0",
-            "balance": "floor of exact rational upper bound passed as individual targets; nonempty parts and exact balance independently verified",
-            "failure": "no optimality or infeasibility certificate"
-          },
-          "validation_reports": [
-            "validation/extension/high-kahypar/enabled-completion.xml",
-            "validation/extension/high-kahypar/installed/summary.json"
           ]
         }
       ]

@@ -1,0 +1,1 @@
+/usr/bin/cc CMakeFiles/consumer_c.dir/main.c.o -o consumer_c  -Wl,-rpath,/tmp/graphmine-ext3-infomap-install/lib /tmp/graphmine-ext3-infomap-install/lib/libgraphmine_runtime.so.2.0.0 

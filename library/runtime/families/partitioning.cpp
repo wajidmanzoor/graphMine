@@ -104,7 +104,51 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   const bool labels = backend == "networkit-label-propagation-lpa" || backend == "lagraph";
   const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
   std::optional<std::uint64_t> label_iterations;
-  if (labels) {
+  std::optional<double> map_codelength;
+  if (backend == "infomap") {
+    const auto flow_total = total.convert_to<long double>();
+    if (!std::isfinite(flow_total) || flow_total > std::numeric_limits<double>::max()/2)
+      throw Failure("unsupported_input", "Infomap degree sum exceeds float64 range");
+    for (const auto& edge : normalized)
+      if (edge.weight <= 0 || edge.weight.convert_to<double>() <= 0)
+        throw Failure("unsupported_input", "Infomap requires positive representable normalized edge weights");
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+                                     weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    const auto response = infomap_call(input, weight_mode == "edge_weight", "infomap", {{"seed", seed}}, work);
+    const auto& assignment = response.at("assignment").as_array();
+    if (assignment.size() != n) throw Failure("backend_failure", "Infomap omitted vertices");
+    std::map<std::uint64_t, std::size_t> canonical;
+    for (VertexIndex v = 0; v < n; ++v) {
+      work.tick();const auto raw = uint(assignment[v], "Infomap module");
+      if (raw > n) throw Failure("backend_failure", "Invalid Infomap module label");
+      selected[v] = canonical.emplace(raw, canonical.size()).first->second;
+    }
+    // Independent two-level map-equation check on the original normalized
+    // undirected graph. This evaluates a returned partition; it never searches.
+    long double checked = 0;
+    if (total > 0) {
+      std::vector<long double> mass(canonical.size(), 0), boundary(canonical.size(), 0);
+      const auto xlogx = [](long double x) { return x > 0 ? x*std::log2(x) : 0.L; };
+      for (VertexIndex v = 0; v < n; ++v) {
+        const long double probability = degrees[v].convert_to<long double>()/(2*flow_total);
+        mass[selected[v]] += probability;checked -= xlogx(probability);
+      }
+      for (const auto& edge : normalized) {
+        work.tick();if (selected[edge.u] == selected[edge.v]) continue;
+        const long double q = edge.weight.convert_to<long double>()/(2*flow_total);
+        boundary[selected[edge.u]] += q;boundary[selected[edge.v]] += q;
+      }
+      long double exits = 0;
+      for (std::size_t i=0;i<mass.size();++i) {
+        exits += boundary[i];checked += xlogx(mass[i]+boundary[i])-2*xlogx(boundary[i]);
+      }
+      checked += xlogx(exits);
+    }
+    const auto reported = number(response.at("codelength_bits"), "Infomap codelength");
+    if (!std::isfinite(reported) || std::fabs(checked-reported) > 1e-8L*(1+std::fabs(checked)))
+      throw Failure("backend_failure", "Infomap codelength differs from independent map-equation evaluation");
+    map_codelength = reported;
+  } else if (labels) {
     const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
                                      weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
     const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, weight_mode == "edge_weight", "label_propagation",
@@ -207,10 +251,12 @@ json::object community_detection(const Graph& graph, const json::object& args, c
         throw Failure("correctness_mismatch", "Community objective failed recomputation");
     }
   }
+  if (backend == "infomap") optimal = false;
   json::object data{
       {"community_count", std::set<std::size_t>(selected.begin(), selected.end()).size()},
       {"quality_function", objective},
       {"optimal", optimal}};
+  if (map_codelength) data["codelength_bits"] = *map_codelength;
   exact_field(data, "quality_score", best);
   auto result = assignment_output(graph, selected,
                                   {{"quality_function", objective},
@@ -218,7 +264,7 @@ json::object community_detection(const Graph& graph, const json::object& args, c
                                    {"weight_mode", weight_mode},
                                    {"solution_quality", requested},
                                    {"seed", seed}},
-                                  data, work, optimal ? "exact" : "heuristic");
+                                  data, work, backend == "infomap" ? "approximate" : optimal ? "exact" : "heuristic");
   json::array communities;
   for (const auto& row : result.at("result").as_object().at("partition_assignment").as_array())
     communities.push_back(json::object{{"vertex", row.as_object().at("vertex")},
@@ -227,6 +273,14 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   result["diagnostics"] = json::object{
       {"solver", backend != "cpp" ? backend : optimal ? "native_exact_partition_search" : "native_positive_gain_vertex_moves"},
       {"arithmetic", "exact rational"}};
+  if (map_codelength) {
+    result.at("parameters").as_object()["method"] = "infomap";
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["solver"] = "unchanged InfomapWrapper::run; two-level map equation";
+    diagnostics["arithmetic"] = "float64 upstream flow; long-double map-equation verification; exact rational modularity";
+    diagnostics["quality_score_role"] = "diagnostic modularity; Infomap minimizes codelength_bits";
+    diagnostics["upstream_threads"] = 1;diagnostics["num_trials"] = 1;
+  }
   if (labels) {
     result.at("parameters").as_object()["method"] = "label_propagation";
     result.at("parameters").as_object()["label_propagation_iterations"] = label_limit;
