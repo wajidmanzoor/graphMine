@@ -377,7 +377,7 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
+| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `networkit` (optional build), `networkx` (python; optional), `networkx-onion-layers-k` (python; optional) | `libcugraph` (optional build), `kcore-gpu` (optional build), `cugraph` (python; optional) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.
 

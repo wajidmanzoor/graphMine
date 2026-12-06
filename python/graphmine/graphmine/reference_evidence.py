@@ -9,7 +9,6 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .backends.cugraph import PROBLEMS
 from .exceptions import GraphMineError
 from .reference import implementation_hash
 from .registry import reference_algorithms as algorithms
@@ -71,22 +70,25 @@ def verify_report(root, report):
                 raise ValueError(f"Contract changed: {name}")
         if metadata["python"] != sys.version:
             raise ValueError("Python runtime changed")
-        for package, expected in metadata["packages"].items():
+        # Legacy reports have no per-profile observations and cannot admit a
+        # backend. Keep their historical environment check for diagnostics.
+        for package, expected in (metadata["packages"] if "observed_profiles" not in metadata else {}).items():
             try:
                 version = importlib.metadata.version(package)
             except importlib.metadata.PackageNotFoundError:
                 version = None
             if version != expected:
                 raise ValueError(f"Dependency changed: {package}")
-        suites = ET.parse(xml).getroot().findall("testsuite")
+        document = ET.parse(xml).getroot()
+        suites = [document] if document.tag == "testsuite" else document.findall("testsuite")
         counts = {
             key: sum(int(s.attrib[key]) for s in suites)
             for key in ("tests", "failures", "errors", "skipped")
         }
-        if not counts["tests"] or any(
-            counts[k] for k in ("failures", "errors", "skipped")
+        if not counts["tests"] or counts["tests"] == counts["skipped"] or any(
+            counts[k] for k in ("failures", "errors")
         ):
-            raise ValueError("Report is empty or contains failures, errors or skips")
+            raise ValueError("Report is empty or contains failures or errors")
         if counts["tests"] != metadata["collected_test_count"]:
             raise ValueError("Report and collected test count disagree")
         if metadata["device"] == "cpu":
@@ -103,12 +105,56 @@ def verify_report(root, report):
                 )
         elif metadata["device"] != "gpu":
             raise ValueError("Unknown test device")
+        passed_tests, skipped_tests = set(), set()
+        for suite in suites:
+            for case in suite.findall("testcase"):
+                identifiers = [p.attrib["value"] for p in case.findall("properties/property")
+                               if p.attrib.get("name") == "graphmine_nodeid"]
+                if len(identifiers) != 1:
+                    continue
+                (skipped_tests if case.find("skipped") is not None else passed_tests).add(identifiers[0])
+        if counts["skipped"] and (len(skipped_tests) != counts["skipped"] or
+                skipped_tests != set(metadata.get("skipped_tests", []))):
+            raise ValueError("Skipped tests are not matched by recorded test outcomes")
+        observed, dependency_issues = [], []
+        seen = set()
+        for row in metadata.get("observed_profiles", []):
+            key = (row["problem"], row["backend"], row["device"])
+            tests = row["tests"]
+            if (not all(isinstance(v, str) and v for v in key) or key[2] not in {"cpu", "gpu"}
+                    or key in seen or not isinstance(row["calls"], int) or isinstance(row["calls"], bool)
+                    or row["calls"] < len(tests) or not tests or not set(tests) <= passed_tests
+                    or len(set(tests)) != len(tests)):
+                raise ValueError("Profile observations do not match successful test cases")
+            seen.add(key)
+            changed_dependencies = []
+            for package, expected in row["packages"].items():
+                try:
+                    current = importlib.metadata.version(package)
+                except importlib.metadata.PackageNotFoundError:
+                    current = None
+                if current != expected:
+                    changed_dependencies.append({"package": package, "tested": expected, "current": current})
+            if changed_dependencies:
+                dependency_issues.append({"problem": key[0], "backend": key[1], "device": key[2],
+                                          "dependencies": changed_dependencies})
+                continue
+            if metadata["device"] == "cpu" and row["device"] != "cpu":
+                raise ValueError("GPU execution cannot establish CPU evidence")
+            # CPU oracle calls in a GPU run do not establish a GPU profile, nor
+            # CUDA-hidden CPU acceptance. Keep only the actual report device.
+            if row["device"] == metadata["device"]:
+                observed.append(row)
         return {
             "id": report["id"],
             "status": "passed",
             "device": metadata["device"],
             "case_shard": metadata.get("case_shard"),
             "tests": counts["tests"],
+            "skipped": counts["skipped"],
+            "observed_profiles": observed,
+            "profile_dependency_issues": dependency_issues,
+            "cuda_visible_devices": metadata.get("cuda_visible_devices"),
             "report": report["report"],
         }
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
@@ -128,26 +174,28 @@ def capabilities(repository_root):
     except (OSError, ValueError):
         inventory = {}
     reports = [verify_report(root, report) for report in inventory.get("reports", [])]
-    cpu = any(r["status"] == "passed" and r["device"] == "cpu" for r in reports)
-    gpu_shards = {
-        r.get("case_shard")
-        for r in reports
-        if r["status"] == "passed" and r["device"] == "gpu"
-    }
-    gpu = {"0/2", "1/2"} <= gpu_shards
     recorded = {(card["id"], card.get("backend_id", card.get("library", "networkx"))): card
                 for card in inventory.get("problems", [])}
-    cards = algorithms()
+    from .catalog import packaged_catalog
+    devices = {(p["id"], b["id"]): b["device"]
+               for p in packaged_catalog()["problems"] for b in p["backends"]
+               if b["runtime"] == "python"}
+    cards = algorithms(include_backends=True)
     for card in cards:
         profile = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()
         matches = recorded.get((card["id"], card["backend_id"]), {}).get("profile_sha256") == profile
         card["profile_sha256"] = profile
-        card["execution"] = {
-            "cpu": bool(cpu and matches),
-            "gpu": bool(gpu and matches and card["id"] in PROBLEMS),
-        }
+        key = (card["id"], card["backend_id"])
+        matching = [r for r in reports if r["status"] == "passed" and any(
+            (row["problem"], row["backend"], row["device"]) == (*key, devices.get(key))
+            for row in r.get("observed_profiles", []))]
+        card["execution"] = {device: bool(matches and devices.get(key) == device
+            and any(r["device"] == device for r in matching)) for device in ("cpu", "gpu")}
+        card["evidence"] = [r["id"] for r in matching] if matches else []
+        card["tested_gpu_visibility"] = sorted({r["cuda_visible_devices"] for r in matching
+            if r["device"] == "gpu" and r.get("cuda_visible_devices")}) if matches else []
         card["evidence_state"] = (
-            "verified_profile" if card["execution"]["cpu"] else "verification_required"
+            "verified_profile" if any(card["execution"].values()) else "verification_required"
         )
     return {
         "schema_version": "2.0.0",
@@ -160,11 +208,15 @@ def capabilities(repository_root):
 
 
 def require_workflow_evidence(checked, caps):
-    cards = {card["id"]: card for card in caps["problems"]}
+    from .registry import reference_algorithm
+    cards = {(card["id"], card["backend_id"]): card for card in caps["problems"]}
     for step in checked["plan"]["steps"]:
-        card = cards[step["problem"]]
+        backend = step.get("backend")
+        if backend in (None, "auto"):
+            backend = reference_algorithm(step["problem"]).backend
+        card = cards.get((step["problem"], backend))
         device = "gpu" if step["device"] == "gpu" else "cpu"
-        if not card["execution"][device]:
+        if card is None or not card["execution"][device]:
             raise GraphMineError(
                 f"Current {device} correctness evidence is missing or stale for {step['problem']}"
             )

@@ -7508,7 +7508,7 @@
       "topic_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -7567,7 +7567,8 @@
             "ecg",
             "infomap",
             "asynchronous_fluid",
-            "girvan_newman"
+            "girvan_newman",
+            "spectral"
           ]
         },
         "label_propagation_iterations": {
@@ -7749,6 +7750,44 @@
             "threshold": 1e-07,
             "seed": "only zero; upstream exposes no seed argument",
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "networkit-louvain-leiden-networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "approximate",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "parameter_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unchanged PLM Louvain only, heuristic modularity objective_optimization, resolution>0; one thread; no Leiden claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "objective_optimization"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
           }
         },
         {
@@ -8126,6 +8165,52 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
             "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "spectral"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "resolution": {
+                "const": 1
+              },
+              "num_communities": {
+                "required": true,
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -11011,6 +11096,34 @@
             "normalization": "source-conditioned estimate",
             "sampling": "2 <= k <= n; k != n-1; unweighted; no confidence guarantee",
             "license_file": "library/third_party/cugraph/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "networkit-brandes-betweenness",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled Brandes; positive weighted distances or hops; normalized or raw",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "sample_size": {
+                "choices": [
+                  null
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
           }
         },
         {
@@ -14397,6 +14510,34 @@
           }
         },
         {
+          "id": "networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted undirected core mode only",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "core"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
           "id": "cugraph",
           "device": "gpu",
           "runtime": "python",
@@ -15556,12 +15697,363 @@
       "evidence_status": "requires_matching_validation_report"
     },
     {
+      "id": "edge-betweenness-centrality",
+      "problem_id": "edge-betweenness-centrality",
+      "topic_id": "edge_betweenness_centrality",
+      "family": "importance",
+      "title": "Edge betweenness centrality",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "input_kind": "graph",
+      "parameters": {
+        "normalized": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "output_ports": {
+        "scores": {
+          "type": "edge_scores",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "All-source unsampled edge Brandes; positive lengths; drop loops; min parallel length",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {},
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "nx-cugraph",
+          "device": "gpu",
+          "runtime": "python",
+          "language": "Python/CUDA",
+          "library": "nx-cugraph",
+          "license": "Apache-2.0",
+          "source": "https://github.com/rapidsai/nx-cugraph",
+          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              }
+            },
+            "dependency_extra": "gpu",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
+            "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        }
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
+      "id": "degree-assortativity-distribution",
+      "problem_id": "degree-assortativity-distribution",
+      "topic_id": "degree_assortativity_distribution",
+      "family": "measures",
+      "title": "Degree distribution and assortativity",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "input_kind": "graph",
+      "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "histogram",
+          "choices": [
+            "histogram",
+            "assortativity",
+            "mixing_matrix",
+            "s_metric"
+          ],
+          "nullable": false
+        }
+      },
+      "output_ports": {
+        "value": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        },
+        "rows": {
+          "type": "table",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Explicit mode=assortativity only; undirected degree correlation; undefined is null",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "assortativity"
+                ]
+              }
+            },
+            "conversion": "Both orientations of each undirected simple edge; upstream numeric Pearson correlation over original degrees",
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "networkx-degree-distribution-assortativity",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "histogram",
+                  "assortativity",
+                  "mixing_matrix"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "networkx-s-metric",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "s_metric"
+                ]
+              }
+            },
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        }
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
+      "id": "group-centrality",
+      "problem_id": "group-centrality",
+      "topic_id": "group_centrality",
+      "family": "importance",
+      "title": "Group centrality",
+      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "input_kind": "graph",
+      "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "closeness",
+          "choices": [
+            "closeness",
+            "betweenness",
+            "degree",
+            "greedy_betweenness"
+          ],
+          "nullable": false
+        },
+        "vertices": {
+          "kind": "array",
+          "required": false,
+          "description": "",
+          "default": [],
+          "nullable": false
+        },
+        "k": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "default": 1,
+          "nullable": false
+        },
+        "normalized": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": true,
+          "nullable": false
+        },
+        "weight_mode": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "unweighted",
+          "choices": [
+            "unweighted",
+            "edge_weight"
+          ],
+          "nullable": false
+        }
+      },
+      "output_ports": {
+        "value": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        },
+        "vertices": {
+          "type": "vertex_set",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "approximate",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Supplied-group closeness only; undirected positive lengths; no greedy selection claim",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "closeness"
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "networkx",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "networkx",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/networkx/networkx",
+          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {},
+            "dependency_extra": "reference",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        }
+      ],
+      "quality": "approximate",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
       "id": "community-quality-metrics",
       "problem_id": "community-quality-metrics",
       "topic_id": "community_quality_metrics",
       "family": "communities",
       "title": "Community quality metrics",
       "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
+      "input_kind": "graph",
       "parameters": {
         "mode": {
           "kind": "string",
@@ -15608,11 +16100,6 @@
           "nullable": false
         }
       },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
       "output_ports": {
         "metrics": {
           "type": "table",
@@ -15620,6 +16107,44 @@
         }
       },
       "backends": [
+        {
+          "id": "networkit",
+          "device": "cpu",
+          "runtime": "native",
+          "language": "C++",
+          "library": "NetworKit",
+          "quality": "exact",
+          "license": "MIT",
+          "source": "https://github.com/networkit/networkit",
+          "source_commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+          "execution": "isolated native worker; one OpenMP thread",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_required": "81664f058c5fab70683cd76e61202e76db0acf91",
+            "threads": 1,
+            "scope": "Unweighted supplied partition only; modularity at resolution1 and coverage; performance by exact pair-count reduction",
+            "arithmetic": "float64; exact algorithm, no arbitrary precision claim",
+            "parameters": {
+              "mode": {
+                "choices": [
+                  "partition"
+                ]
+              },
+              "weight_mode": {
+                "choices": [
+                  "unweighted"
+                ]
+              },
+              "resolution": {
+                "choices": [
+                  1
+                ]
+              }
+            },
+            "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
         {
           "id": "networkx",
           "device": "cpu",
@@ -15636,10 +16161,14 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+            "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+            "contract_adapter": "legacy-reference-v1"
           }
         }
-      ]
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
     },
     {
       "id": "graph-voronoi-cells",
@@ -16333,183 +16862,6 @@
       ]
     },
     {
-      "id": "edge-betweenness-centrality",
-      "problem_id": "edge-betweenness-centrality",
-      "topic_id": "edge_betweenness_centrality",
-      "family": "importance",
-      "title": "Edge betweenness centrality",
-      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
-      "parameters": {
-        "normalized": {
-          "kind": "boolean",
-          "required": false,
-          "description": "",
-          "default": true,
-          "nullable": false
-        },
-        "weight_mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "unweighted",
-          "choices": [
-            "unweighted",
-            "edge_weight"
-          ],
-          "nullable": false
-        }
-      },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
-      "output_ports": {
-        "scores": {
-          "type": "edge_scores",
-          "availability": "runtime_checked"
-        }
-      },
-      "backends": [
-        {
-          "id": "networkx",
-          "device": "cpu",
-          "runtime": "python",
-          "language": "Python",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "quality": "exact",
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          }
-        },
-        {
-          "id": "nx-cugraph",
-          "device": "gpu",
-          "runtime": "python",
-          "language": "Python/CUDA",
-          "library": "nx-cugraph",
-          "license": "Apache-2.0",
-          "source": "https://github.com/rapidsai/nx-cugraph",
-          "source_commit": "1785947964424a0de187362af1a2c9b51a170c90",
-          "quality": "exact",
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {
-              "weight_mode": {
-                "choices": [
-                  "unweighted"
-                ]
-              }
-            },
-            "dependency_extra": "gpu",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
-            "license_file": "graphmine/upstream/nx_cugraph/LICENSE"
-          }
-        }
-      ]
-    },
-    {
-      "id": "group-centrality",
-      "problem_id": "group-centrality",
-      "topic_id": "group_centrality",
-      "family": "importance",
-      "title": "Group centrality",
-      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
-      "parameters": {
-        "mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "closeness",
-          "choices": [
-            "closeness",
-            "betweenness",
-            "degree",
-            "greedy_betweenness"
-          ],
-          "nullable": false
-        },
-        "vertices": {
-          "kind": "array",
-          "required": false,
-          "description": "",
-          "default": [],
-          "nullable": false
-        },
-        "k": {
-          "kind": "integer",
-          "required": false,
-          "description": "",
-          "minimum": 1,
-          "default": 1,
-          "nullable": false
-        },
-        "normalized": {
-          "kind": "boolean",
-          "required": false,
-          "description": "",
-          "default": true,
-          "nullable": false
-        },
-        "weight_mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "unweighted",
-          "choices": [
-            "unweighted",
-            "edge_weight"
-          ],
-          "nullable": false
-        }
-      },
-      "library": "networkx",
-      "backend_id": "networkx",
-      "quality": "approximate",
-      "references": [],
-      "input_kind": "graph",
-      "output_ports": {
-        "value": {
-          "type": "scalar",
-          "availability": "runtime_checked"
-        },
-        "vertices": {
-          "type": "vertex_set",
-          "availability": "runtime_checked"
-        }
-      },
-      "backends": [
-        {
-          "id": "networkx",
-          "device": "cpu",
-          "runtime": "python",
-          "language": "Python",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "quality": "approximate",
-          "limits": {
-            "profile_quality": "approximate",
-            "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          }
-        }
-      ]
-    },
-    {
       "id": "other-centralities",
       "problem_id": "other-centralities",
       "topic_id": "other_centralities",
@@ -16833,98 +17185,6 @@
           "limits": {
             "profile_quality": "exact",
             "parameters": {},
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          }
-        }
-      ]
-    },
-    {
-      "id": "degree-assortativity-distribution",
-      "problem_id": "degree-assortativity-distribution",
-      "topic_id": "degree_assortativity_distribution",
-      "family": "measures",
-      "title": "Degree distribution and assortativity",
-      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
-      "parameters": {
-        "mode": {
-          "kind": "string",
-          "required": false,
-          "description": "",
-          "default": "histogram",
-          "choices": [
-            "histogram",
-            "assortativity",
-            "mixing_matrix",
-            "s_metric"
-          ],
-          "nullable": false
-        }
-      },
-      "library": "networkx",
-      "backend_id": "networkx-degree-distribution-assortativity",
-      "quality": "exact",
-      "references": [],
-      "input_kind": "graph",
-      "output_ports": {
-        "value": {
-          "type": "scalar",
-          "availability": "runtime_checked"
-        },
-        "rows": {
-          "type": "table",
-          "availability": "runtime_checked"
-        }
-      },
-      "backends": [
-        {
-          "id": "networkx-degree-distribution-assortativity",
-          "device": "cpu",
-          "runtime": "python",
-          "language": "Python",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "quality": "exact",
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {
-              "mode": {
-                "choices": [
-                  "histogram",
-                  "assortativity",
-                  "mixing_matrix"
-                ]
-              }
-            },
-            "dependency_extra": "reference",
-            "evidence_status": "requires_matching_validation_report",
-            "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
-            "license_file": "graphmine/upstream/networkx/LICENSE.txt"
-          }
-        },
-        {
-          "id": "networkx-s-metric",
-          "device": "cpu",
-          "runtime": "python",
-          "language": "Python",
-          "library": "networkx",
-          "license": "BSD-3-Clause",
-          "source": "https://github.com/networkx/networkx",
-          "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
-          "quality": "exact",
-          "limits": {
-            "profile_quality": "exact",
-            "parameters": {
-              "mode": {
-                "choices": [
-                  "s_metric"
-                ]
-              }
-            },
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
@@ -18209,6 +18469,30 @@
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
           }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
+            "dimensions": "dimensions+1<vertex_count",
+            "normalization": "unnormalized Laplacian, upstream NetworkX centering and scale"
+          }
         }
       ]
     },
@@ -18518,7 +18802,7 @@
       ]
     }
   ],
-  "native_implementation_sha256": "52d6ddb7b7453305cf09818010a457c139e671084403a0f8d732a371046f1ace",
+  "native_implementation_sha256": "0e09f769b1208efdc50f2e2ab8e6038e7cbc82eec2103f9b107c00f43b80b861",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
@@ -18564,7 +18848,7 @@
     "library/include/graphmine/runtime_c.h": "228af698dd32fe186ecb8a12570b4f69bc494f73d6976cb4ef2c616e4b27acd7",
     "library/include/graphmine/status.hpp": "d6466420780b543df013ba6eb1a4dfddf9980626ed552e2a18f37a627577233d",
     "library/include/graphmine/views.hpp": "27c8dc86bcdc22935a974febf649b9d2fa412bf907757f550b982e417a045bea",
-    "library/runtime/CMakeLists.txt": "3943d42cf5df93b38b877a2670cf50a1cc9eadd605e85c7e7ed71489a80e8ef4",
+    "library/runtime/CMakeLists.txt": "c100538a6da06984fe564046aebc36def9e136703322434457f2705f9a01df07",
     "library/runtime/anomaly_input.hpp": "f595d50bb0cea1df49d70e7166a2e60f9ab865ca35b70c77f0370dfeefd2cb42",
     "library/runtime/bipartite_input.hpp": "47f61351dcbd4353ff10dc1be8290f6d53a00cb33854f691e26ea4af8bf9165f",
     "library/runtime/c_api.cpp": "42903df6d7b7e695efe180136580aaf62338bb5cc30b67962d6c51bc7678dfcf",
@@ -18587,10 +18871,10 @@
     "library/runtime/families/anomalies.cpp": "b529cfc65aeb8da2842274ae602d14fd54eed9e1827759a04401bb55ad35b96f",
     "library/runtime/families/bipartite.cpp": "efbfe82196cd468638587dc92218a05b9ec246769357a856f287e6f6d3edc152",
     "library/runtime/families/centrality.cpp": "287f62d41976a5866ab5bcca28660f8b2ae2e8a9aa6047056ca9b5a7cd38ac00",
-    "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
-    "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
+    "library/runtime/families/centrality_measures.cpp": "a4dbd429cae417acbce2b7eec47ae38bdcdffebc85ed455a92946b2020d837a8",
+    "library/runtime/families/cliques.cpp": "3b9224a299b81f73d3d75ef6f708022d5eecec7d2d3ff375bcb5f7cfd85edf97",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "83e3177f57b18fbab6781f541cb7d3a4ece8079d61c27b7a69cded6b6ef98282",
+    "library/runtime/families/common.cpp": "2136594c20779e80e518db4c36e99e15e08738fc37490fc791129d1d37857759",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -18608,7 +18892,7 @@
     "library/runtime/families/local_community.cpp": "7e93de1c27934665ff70262a29e21385ed8278bda2b6239ac1760c0ae7c74320",
     "library/runtime/families/matching.cpp": "1f5982f221bc13768f08cbf53c7a5e4ac683839bf59ce547916b0f3eb4a18b71",
     "library/runtime/families/null_models.cpp": "b5b90b29c15865df7bcd8a91d2779cac67d0b9bd11a7429b1f46848e4079c716",
-    "library/runtime/families/partitioning.cpp": "cce4d3f5aaf44c9703a677203fa3e22cbc3fb9a296c7cf7c0c1a421a6499f56c",
+    "library/runtime/families/partitioning.cpp": "67b1240649b109f4296f10a0159f79f353df715efd985285b8f8c32634b15e4b",
     "library/runtime/families/path_profiles.cpp": "eec126e18519fcd0cab6453b15f3d1da86d550c16b92481ab5a46e95b5a02a17",
     "library/runtime/families/pattern_matching.cpp": "848535168e5e98c9b833adeac4aebb45f4afb7bc0dc96fbd110157f997f30e91",
     "library/runtime/families/patterns.cpp": "a61e56b2eb87936205b08f44387ceb097e7e2a8fe1cbcf818b59b0e7aa05f402",
@@ -18639,7 +18923,7 @@
     "library/runtime/graph_output_view.hpp": "86388d81921c584db2ce7f980bebaf8ad32d1ebbe221cd8a35c9f4507f7576ba",
     "library/runtime/hypergraph_input.hpp": "c0968e38c0f7c5d5518aa020e7a8ebf7edab0b4cac98baf6b51cf56dcf38c1c2",
     "library/runtime/influence_input.hpp": "7652b38ace5eb00afaff17ec1301c4d6ae193f3d839e58d55ea95c5419f6c926",
-    "library/runtime/internal.hpp": "ad34d8a7493b02673ad25e5d310eefb7b42843b5fc0fd79be37e322c73ec23a4",
+    "library/runtime/internal.hpp": "55aa7e3f80bfccc2b773ca6511d4b920b8e53b760e161c7be4ee794a555cc1d7",
     "library/runtime/io/cudf_csv.cpp": "ec670d4adf36e09fc9c853e1f047b470dfb9bd4f948a0d699da6631c8f43455a",
     "library/runtime/io/graph_projection.cpp": "32e44acd667c92756a78ed2bc4ce01edc914c4da03da1a4501b7a0969ed9b5fe",
     "library/runtime/io/table_projection.cpp": "dd5e627c83d8e4dcd76b34548fac8f6c54bb27fdd0bf2c5fec7d418b7a36e905",
@@ -18661,7 +18945,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "4d4c47e194be094af88e582b144036ea63a5b4a853a261db13192d15b0b0bc65",
+    "library/runtime/registry.cpp": "bb2fc2f8ce69835a90d0779ebb5dffac3974efbd81efb687659f3d433a997868",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",
@@ -18738,11 +19022,12 @@
     "library/runtime/thirdparty/nauty_similarity.cpp": "534106fcbcd8948943384edc695c8e70e4cef03ff9be2fedb549868e3fb0c6b2",
     "library/runtime/thirdparty/nauty_stub.cpp": "66ee8af91a5f50c221de49acc85667b02c90fa8bb0ad2303de05148b998b28c5",
     "library/runtime/thirdparty/nauty_worker.cpp": "2a425cda6c9e4c275490cfe07072588b430a445dc0df87db02bd5af4b651fa88",
-    "library/runtime/thirdparty/networkit.cpp": "6cac69271a07ebe12c3d3b450c2c41255defd7b5056772032ec24e22fba35bfe",
+    "library/runtime/thirdparty/networkit.cpp": "72b300fb51632804bd2f64b0db9d8c53a1123eb56fca39c8ca68c8a91e184e88",
+    "library/runtime/thirdparty/networkit_extension.cpp": "3ee07310b7978336eeec1d1e6de0174265a1a6df2f4a43829080dfb01d20f06c",
     "library/runtime/thirdparty/networkit_measures.cpp": "0adf8143ddb716dd257d9af4c58087b0d75b5d783db2f1a6d6137a39535e02bf",
     "library/runtime/thirdparty/networkit_protocol.hpp": "c5b5c10c0be26953266a70821a1cc71b52a4728d9a621da1995445c076eaf215",
     "library/runtime/thirdparty/networkit_stub.cpp": "62426e58583bff5aa9650ca45bfba8390d5e4f6f9e57ccf85a807ac2e40dea11",
-    "library/runtime/thirdparty/networkit_worker.cpp": "825bb895adde19c0cd49be146e8da362639aa54be46b548d4621c1c9f440654f",
+    "library/runtime/thirdparty/networkit_worker.cpp": "7cfd7eb3afdc2bac8c3349e2cc2f1dab2b726c6f742d172eafc90a1ad8342997",
     "library/runtime/validation.cpp": "b2ba693af6cf021926e64e4c8bf748d1cdcd6261bfa1d52239dfb49f2a61fdb5",
     "library/runtime/vertex_records_input.hpp": "150738b9f685288c0150ae172adb761a5f49fcb38892f1fefbe6860ec378d016",
     "library/runtime/view_profiles.cpp": "11ba7524516472903f38838ebdc0400da285304981a504fb86ec5ecce8330af0",

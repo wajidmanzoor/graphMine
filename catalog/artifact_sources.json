@@ -7341,6 +7341,40 @@
       "license": "BSL-1.0",
       "backend_id": "lemon-push-relabel",
       "execution_validation": "docs-internal/extension/lemon_flow_checks.json"
+    },
+    {
+      "topic_id": "community_detection",
+      "paper_id": "2026_sklearn_community_detection",
+      "year": 2026,
+      "venue": "scikit-learn1.9.1",
+      "publication_url": "https://github.com/scikit-learn/scikit-learn",
+      "code_url": "https://github.com/scikit-learn/scikit-learn",
+      "code_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "license_file": "python/graphmine/graphmine/upstream/sklearn/LICENSE",
+      "license_note": "Original BSD3 upstream;353Python sourcefiles and69 testedLinuxCPython3.12binary hashes verified.",
+      "research_collection_only": false,
+      "title": "Pinned scikit-learn community-detection",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/sklearn",
+      "license": "BSD-3-Clause",
+      "backend_id": "sklearn",
+      "execution_validation": "docs-internal/extension/sklearn_checks.json"
+    },
+    {
+      "topic_id": "spectral_embedding",
+      "paper_id": "2026_sklearn_spectral_embedding",
+      "year": 2026,
+      "venue": "scikit-learn1.9.1",
+      "publication_url": "https://github.com/scikit-learn/scikit-learn",
+      "code_url": "https://github.com/scikit-learn/scikit-learn",
+      "code_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "license_file": "python/graphmine/graphmine/upstream/sklearn/LICENSE",
+      "license_note": "Original BSD3 upstream;353Python sourcefiles and69 testedLinuxCPython3.12binary hashes verified.",
+      "research_collection_only": false,
+      "title": "Pinned scikit-learn spectral-embedding",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/sklearn",
+      "license": "BSD-3-Clause",
+      "backend_id": "sklearn",
+      "execution_validation": "docs-internal/extension/sklearn_checks.json"
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

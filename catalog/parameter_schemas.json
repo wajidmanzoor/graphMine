@@ -3220,7 +3220,8 @@
           "ecg",
           "infomap",
           "asynchronous_fluid",
-          "girvan_newman"
+          "girvan_newman",
+          "spectral"
         ]
       },
       "label_propagation_iterations": {
@@ -5049,6 +5050,91 @@
     "required": [],
     "additionalProperties": false
   },
+  "edge-betweenness-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "degree-assortativity-distribution": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "histogram",
+        "enum": [
+          "histogram",
+          "assortativity",
+          "mixing_matrix",
+          "s_metric"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "group-centrality": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "description": "",
+        "default": "closeness",
+        "enum": [
+          "closeness",
+          "betweenness",
+          "degree",
+          "greedy_betweenness"
+        ]
+      },
+      "vertices": {
+        "type": "array",
+        "description": "",
+        "default": []
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "",
+        "default": 1
+      },
+      "normalized": {
+        "type": "boolean",
+        "description": "",
+        "default": true
+      },
+      "weight_mode": {
+        "type": "string",
+        "description": "",
+        "default": "unweighted",
+        "enum": [
+          "unweighted",
+          "edge_weight"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "community-quality-metrics": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5363,72 +5449,6 @@
     "required": [],
     "additionalProperties": false
   },
-  "edge-betweenness-centrality": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "normalized": {
-        "type": "boolean",
-        "description": "",
-        "default": true
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "group-centrality": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "closeness",
-        "enum": [
-          "closeness",
-          "betweenness",
-          "degree",
-          "greedy_betweenness"
-        ]
-      },
-      "vertices": {
-        "type": "array",
-        "description": "",
-        "default": []
-      },
-      "k": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "",
-        "default": 1
-      },
-      "normalized": {
-        "type": "boolean",
-        "description": "",
-        "default": true
-      },
-      "weight_mode": {
-        "type": "string",
-        "description": "",
-        "default": "unweighted",
-        "enum": [
-          "unweighted",
-          "edge_weight"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
   "other-centralities": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -5554,25 +5574,6 @@
           "dot",
           "min",
           "max"
-        ]
-      }
-    },
-    "required": [],
-    "additionalProperties": false
-  },
-  "degree-assortativity-distribution": {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "properties": {
-      "mode": {
-        "type": "string",
-        "description": "",
-        "default": "histogram",
-        "enum": [
-          "histogram",
-          "assortativity",
-          "mixing_matrix",
-          "s_metric"
         ]
       }
     },

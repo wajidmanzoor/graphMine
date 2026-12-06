@@ -178,7 +178,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`degree-assortativity-distribution`](../explorer.md#problem/degree_assortativity_distribution) | `networkx-degree-distribution-assortativity` (python; optional), `networkx-s-metric` (python; optional) | — | Exact |
+| [`degree-assortativity-distribution`](../explorer.md#problem/degree_assortativity_distribution) | `networkit` (optional build), `networkx-degree-distribution-assortativity` (python; optional), `networkx-s-metric` (python; optional) | — | Exact |
 
 **`degree-assortativity-distribution`** — Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.
 

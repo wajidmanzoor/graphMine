@@ -21,6 +21,13 @@
 #include <networkit/centrality/KatzCentrality.hpp>
 #include <networkit/centrality/LocalClusteringCoefficient.hpp>
 #include <networkit/community/PLP.hpp>
+#include <networkit/community/PLM.hpp>
+#include <networkit/community/Modularity.hpp>
+#include <networkit/community/Coverage.hpp>
+#include <networkit/centrality/CoreDecomposition.hpp>
+#include <networkit/centrality/Betweenness.hpp>
+#include <networkit/centrality/GroupCloseness.hpp>
+#include <networkit/correlation/Assortativity.hpp>
 #include <networkit/distance/Diameter.hpp>
 #include <networkit/distance/Eccentricity.hpp>
 #include <networkit/global/ClusteringCoefficient.hpp>
@@ -69,7 +76,44 @@ json::object execute(const json::object& request) {
   omp_set_num_threads(1);
   if (p.contains("seed")) Aux::Random::setSeed(natural(p.at("seed")), false);
   json::object result{{"threads", 1}};
-  if (operation == "eigenvector") {
+  if (operation == "core") {
+    NetworKit::CoreDecomposition algorithm(graph, false); algorithm.run();
+    result["scores"] = scores(algorithm.scores());
+  } else if (operation == "brandes" || operation == "edge_brandes") {
+    if(n==0) {result["scores"]=json::array{};result["edges"]=json::array{};return result;}
+    graph.indexEdges();
+    NetworKit::Betweenness algorithm(graph, false, operation == "edge_brandes"); algorithm.run();
+    result["scores"] = scores(algorithm.scores());
+    if (operation == "edge_brandes") {
+      const auto values = algorithm.edgeScores(); json::array rows;
+      graph.forEdges([&](NetworKit::node u, NetworKit::node v, double, NetworKit::edgeid e) {
+        if (!std::isfinite(values[e])) throw std::runtime_error("Nonfinite edge betweenness");
+        rows.push_back(json::array{u,v,values[e]});
+      }); result["edges"] = std::move(rows);
+    }
+  } else if (operation == "plm") {
+    NetworKit::PLM algorithm(graph, false, p.at("resolution").to_number<double>(), "none"); algorithm.run();
+    const auto partition = algorithm.getPartition(); json::array assignment;
+    for (NetworKit::node v=0;v<n;++v) assignment.push_back(partition.subsetOf(v));
+    result["assignment"] = std::move(assignment); result["iterations"] = nullptr;
+  } else if (operation == "group_closeness") {
+    std::vector<NetworKit::node> group; for (const auto& v:p.at("vertices").as_array()) group.push_back(natural(v));
+    NetworKit::GroupCloseness algorithm(graph); result["value"] = algorithm.scoreOfGroup(group);
+  } else if (operation == "assortativity") {
+    std::vector<double> degrees(n); for(NetworKit::node v=0;v<n;++v) degrees[v]=graph.degree(v);
+    // Numeric upstream assortativity visits each edge once. Supply both orientations
+    // to represent the undirected endpoint-pair distribution in the shared contract.
+    NetworKit::Graph symmetric(n,false,true);
+    graph.forEdges([&](NetworKit::node u,NetworKit::node v){symmetric.addEdge(u,v);symmetric.addEdge(v,u);});
+    NetworKit::Assortativity algorithm(symmetric,degrees); algorithm.run(); const auto value=algorithm.getCoefficient();
+    result["value"] = std::isfinite(value) ? json::value(value) : json::value(nullptr);
+  } else if (operation == "partition_quality") {
+    std::vector<NetworKit::index> labels; for(const auto& v:p.at("assignment").as_array()) labels.push_back(natural(v));
+    NetworKit::Partition partition(labels);
+    NetworKit::Modularity modularity; NetworKit::Coverage coverage;
+    result["modularity"] = graph.numberOfEdges() ? modularity.getQuality(partition,graph) : 0.;
+    result["coverage"] = graph.numberOfEdges() ? json::value(coverage.getQuality(partition,graph)) : json::value(nullptr);
+  } else if (operation == "eigenvector") {
     NetworKit::EigenvectorCentrality algorithm(graph, p.at("tolerance").to_number<double>());
     algorithm.run();
     result["scores"] = scores(algorithm.scores());

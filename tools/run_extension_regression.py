@@ -31,7 +31,7 @@ if not reports.is_relative_to(root):
     parser.error('Report directory must be within the tested checkout.')
 interpreter = args.interpreter
 python_paths = [str(root / 'python/graphmine'), str(root / 'agent'), str(root / 'agent/tests'), str(root)]
-env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'PYTHONPATH': os.pathsep.join(python_paths),
+env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'PYTHONPATH': os.pathsep.join(python_paths),
        'CUDA_VISIBLE_DEVICES': '', 'GRAPHMINE_EVIDENCE_DEVICE': 'cpu',
        'GRAPHMINE_TEST_DEVICE': 'cpu', 'GRAPHMINE_NATIVE_CPU_BUILD': str(build),
        'GRAPHMINE_NATIVE_BINARY': str(build / 'graphmine-native'),
@@ -49,7 +49,7 @@ if args.suite == 'gpu':
     label = f'gpu-{args.gpu_index}-native-ingestion'
     env.update(CUDA_VISIBLE_DEVICES=str(args.gpu_index), GRAPHMINE_TEST_DEVICE='gpu',
                GRAPHMINE_CASE_SHARD=f'{args.gpu_index}/2', GRAPHMINE_TEST_CUPY='1',
-               GRAPHMINE_TEST_EXTENSION_GPU='1')
+               GRAPHMINE_TEST_EXTENSION_GPU='1', GRAPHMINE_TEST_PRIVATE_FORK='1')
 xml = reports / (label + '.xml') if args.suite == 'agent' else root / 'validation/python_analytics' / (label + '.xml')
 command = [interpreter, '-m', 'pytest', '-q']
 if args.suite == 'agent':
@@ -81,7 +81,11 @@ def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
-bound_files = [root / 'catalog/native_execution_evidence.json', build / 'graphmine-native', build / 'libgraphmine_runtime.so']
+bound_files = [build / 'graphmine-native', build / 'libgraphmine_runtime.so']
+if args.suite == 'agent':
+    bound_files.append(root / 'catalog/native_execution_evidence.json')
+# Python correctness observes real calls and binds package/contracts itself.
+# The independently produced native admission inventory may arrive concurrently.
 metadata['bound_files'] = {str(p): digest(p) for p in bound_files}
 metadata['started_utc'] = datetime.now(timezone.utc).isoformat()
 start = time.monotonic()

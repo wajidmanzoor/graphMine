@@ -1,0 +1,29 @@
+{
+  "scope": "Installed C and C++17 targets, native networkit profiles",
+  "passed_calls": 28,
+  "binaries": {
+    "/tmp/graphmine-ext6-networkit-install/libexec/graphmine/graphmine-worker-networkit": "63649881df01e9e373498c7309e67aa8e5c47bf3b6b53d29eefb2aca46cbe820",
+    "/tmp/graphmine-ext6-networkit-install/lib/libgraphmine_runtime.so.2.0.0": "ef803679fb706ca77dd60295642ad7bd38e5beda6347ff25dfca67929626d96e"
+  },
+  "installed_workers_observed_in_execve": true,
+  "binaries_unchanged": true,
+  "validator_sha256": "6e88df9ae778485663aa9136db7a1235992f819db2e2bd9ceab3c11749f8cf45",
+  "runs": [
+    {
+      "language": "c",
+      "requests": 14,
+      "executable_sha256": "5997f61e1dcc461d44b9862e9f4601a835dd0b6f833bf2d22506834423dd8162",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-networkit/validation/extension/networkit-remaining/installed/c-execve.log",
+      "execve_sha256": "8fb5b66f61d2bfee7eb904ed2ccdd4064f070f3468d426d75b0c51bdb5f38bc3",
+      "results_sha256": "2634eec7fa8791e508a2da10cec76d84e855621b61c02b4d482a3c26e96603bf"
+    },
+    {
+      "language": "cpp",
+      "requests": 14,
+      "executable_sha256": "2b508658d3b40e5578742d81a4cba40004ae1ba1f0c0bf5371522d19431755a7",
+      "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-networkit/validation/extension/networkit-remaining/installed/cpp-execve.log",
+      "execve_sha256": "41ad2d3a4df2a83ae95d58be33b99a4c2163ff55e3737cd2579800f856efe968",
+      "results_sha256": "8903acd5d691ca6a23382a0f7b18d0010d5fe0d98fcdb874d6d2d2d7453123fd"
+    }
+  ]
+}

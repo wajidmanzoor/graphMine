@@ -121,6 +121,7 @@ def test_catalog_keeps_live_build_metadata_when_snapshot_describes_another_build
         for backend in card["backends"]:
             if backend["runtime"] == "native":
                 backend["compiled"] = not live[card["id"], backend["id"]]
+                backend["source_commit"] = "a" * 40
                 if "execution" in backend:
                     backend["execution"] = "description from a different build"
     monkeypatch.setattr("graphmine.catalog.packaged_catalog", lambda: deepcopy(snapshot))
@@ -138,6 +139,9 @@ def test_catalog_keeps_live_build_metadata_when_snapshot_describes_another_build
                 key = (card["id"], backend["id"])
                 if key in executions:
                     assert backend["execution"] == executions[key]
+                original = next(b for c in native["problems"] if c["id"] == card["id"]
+                                for b in c["backends"] if b["id"] == backend["id"])
+                assert all(backend[field] == value for field, value in original.items())
 
 
 def test_python_only_problem_runs_without_a_native_card(monkeypatch):

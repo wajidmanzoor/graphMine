@@ -32,7 +32,7 @@ def main():
            "GRAPHMINE_ANALYTICS_PYTHON": sys.executable, "GRAPHMINE_NATIVE_CPU_BUILD": str(build),
            "GRAPHMINE_NATIVE_LIBRARY": str(build / "libgraphmine_runtime.so"),
            "GRAPHMINE_NATIVE_BINARY": str(build / "graphmine-native"),
-           "PYTHONPATH": os.pathsep.join(map(str, [ROOT / "agent", ROOT / "agent/tests", ROOT]))}
+           "PYTHONPATH": os.pathsep.join(map(str, [ROOT / "python/graphmine", ROOT / "agent", ROOT / "agent/tests", ROOT]))}
     for name in list(env):
         if name.startswith(("GRAPHMINE_TEST_DATABASE", "GRAPHMINE_TEST_BENCHMARK", "GRAPHMINE_TEST_SYNC_NEO4J")) or name in {"GRAPHMINE_ANALYTICS_TEST_GPUS", "GRAPHMINE_TEST_GRAPH_GPU_UUID", "GRAPHMINE_RUNTIME_REPOSITORY_ROOT"}:
             env.pop(name)

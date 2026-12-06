@@ -54,7 +54,8 @@ json::object networkit_call(const WeightedGraph& graph, bool weighted, const std
   work.tick(0);
   std::error_code error;
   const auto length = fs::file_size(response_path, error);
-  const auto n = graph.rows.size();
+  std::uint64_t n = graph.rows.size();
+  for (const auto& row:graph.rows) { if(row.size()>UINT64_MAX-n) throw Failure("resource_limit","NetworKit response size overflow"); n+=row.size(); }
   if (error || n > (std::numeric_limits<std::uint64_t>::max() - 65536) / 128 ||
       length > 65536 + 128 * n)
     throw Failure("backend_failure", "Missing or oversized NetworKit worker response");
