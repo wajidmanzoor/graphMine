@@ -16,6 +16,12 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 
 - [Eccentricity, Diameter, Radius, Center and Periphery](#eccentricity_diameter_radius)
 - [Local Clustering Coefficient and Transitivity](#local_clustering_coefficient)
+- [Average path length and efficiency](#average_path_length_efficiency)
+- [Degree distribution and assortativity](#degree_assortativity_distribution)
+- [Directed reciprocity](#reciprocity)
+- [Rich-club coefficient](#rich_club_coefficient)
+- [Small-world coefficients](#small_world_coefficients)
+- [Bipartite clustering and redundancy](#bipartite_measures)
 
 ## Eccentricity, Diameter, Radius, Center and Periphery {#eccentricity_diameter_radius}
 
@@ -39,7 +45,7 @@ Distances follow the selected direction and count hops. Centers attain R and per
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit` (optional build) | — | Exact |
+| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit` (optional build), `networkx` (python; optional) | — | Exact |
 
 **`eccentricity-diameter-radius`** — Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.
 
@@ -61,6 +67,7 @@ The [problem details](../explorer.md#problem/eccentricity_diameter_radius) list 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - NetworKit eccentricity-diameter-radius — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- [Eccentricity, diameter, radius, center/periphery (iFUB / double sweep) — NetworkX](https://doi.org/10.1016/j.tcs.2012.09.018). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Local Clustering Coefficient and Transitivity {#local_clustering_coefficient}
 
@@ -78,15 +85,13 @@ t(v) counts triangles incident to v in the simple undirected projection. A verte
 
 **Guarantee.** Exact combinatorial coefficients represented as float64; no triangle sampling.
 
-**Required outputs:** `vertices`, `average_clustering`, `transitivity`, `complete`.
-
 ### Available problems
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build) | — | Exact |
+| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` (optional build), `networkx-local-clustering-coefficient` (python; optional), `networkx-square-clustering-generalized` (python; optional) | — | Exact |
 
-**`local-clustering-coefficient`** — Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
+**`local-clustering-coefficient`** — Exact unweighted triangle, square clustering, or generalized-degree counts on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
 
 ### Run it
 
@@ -107,3 +112,264 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - NetworKit local-clustering-coefficient — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - LAGraph LCC — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
+- [Local clustering coefficient / transitivity — NetworkX](https://doi.org/10.1038/30918). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Square clustering, generalized degree — NetworkX](https://doi.org/10.1038/30918). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Average path length and efficiency {#average_path_length_efficiency}
+
+Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.
+
+$$
+L=sum_{u!=v} d(u,v)/(n(n-1)); E=sum_{u!=v} 1/d(u,v)/(n(n-1))
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.
+
+**Example question:** “Compute average path length and efficiency.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`average-path-length-efficiency`](../explorer.md#problem/average_path_length_efficiency) | `networkx` (python; optional) | — | Exact |
+
+**`average-path-length-efficiency`** — Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run average-path-length-efficiency INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/average_path_length_efficiency) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/79_average_path_length_efficiency/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Average shortest path, global/local efficiency, Wiener index — NetworkX](https://doi.org/10.1103/PhysRevLett.87.198701). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Degree distribution and assortativity {#degree_assortativity_distribution}
+
+Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.
+
+$$
+P(k)=|{v:degree(v)=k}|; s(G)=sum_{uv in E}degree(u)degree(v)
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.
+
+**Example question:** “Compute degree distribution and assortativity.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`degree-assortativity-distribution`](../explorer.md#problem/degree_assortativity_distribution) | `networkx-degree-distribution-assortativity` (python; optional), `networkx-s-metric` (python; optional) | — | Exact |
+
+**`degree-assortativity-distribution`** — Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run degree-assortativity-distribution INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/degree_assortativity_distribution) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/80_degree_assortativity_distribution/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Degree distribution, assortativity, mixing matrices — NetworkX](https://doi.org/10.1103/PhysRevLett.89.208701). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [s-metric — NetworkX](https://doi.org/10.1103/PhysRevLett.89.208701). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Directed reciprocity {#reciprocity}
+
+Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.
+
+$$
+r=|{(u,v) in E:(v,u) in E}|/|E|
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.
+
+**Example question:** “Compute directed reciprocity.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`reciprocity`](../explorer.md#problem/reciprocity) | `networkx` (python; optional) | — | Exact |
+
+**`reciprocity`** — Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run reciprocity INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/reciprocity) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/81_reciprocity/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Reciprocity — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Rich-club coefficient {#rich_club_coefficient}
+
+Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.
+
+$$
+phi(k)=2 E_{>k}/(N_{>k}(N_{>k}-1))
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.
+
+**Example question:** “Compute rich-club coefficient.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`rich-club-coefficient`](../explorer.md#problem/rich_club_coefficient) | `networkx` (python; optional) | — | Approximate |
+
+**`rich-club-coefficient`** — Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run rich-club-coefficient INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/rich_club_coefficient) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/82_rich_club_coefficient/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Rich-club coefficient — NetworkX](https://doi.org/10.1038/nphys209). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Small-world coefficients {#small_world_coefficients}
+
+Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.
+
+$$
+sigma=(C/C_random)/(L/L_random); omega=L_random/L-C/C_lattice
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.
+
+**Example question:** “Compute small-world coefficients.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`small-world-coefficients`](../explorer.md#problem/small_world_coefficients) | `networkx` (python; optional) | — | Approximate |
+
+**`small-world-coefficients`** — Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run small-world-coefficients INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/small_world_coefficients) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/83_small_world_coefficients/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Small-world σ and ω — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Bipartite clustering and redundancy {#bipartite_measures}
+
+Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.
+
+$$
+c(u,v)=|N(u) intersect N(v)|/|N(u) union N(v)|
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.
+
+**Example question:** “Compute bipartite clustering and redundancy.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`bipartite-measures`](../explorer.md#problem/bipartite_measures) | `networkx` (python; optional) | — | Exact |
+
+**`bipartite-measures`** — Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run bipartite-measures INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/bipartite_measures) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/84_bipartite_measures/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Bipartite clustering (Latapy, Robins–Alexander), node redundancy, spectral bipartivity, maximal extendability — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

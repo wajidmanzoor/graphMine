@@ -70,7 +70,7 @@ json::object link_prediction(const Graph& graph, const json::object& args,
   const std::vector<Pair> pairs(selected.begin(), selected.end());
   std::vector<double> scores;
   if (backend != "cpp")
-    scores = cugraph_jaccard(*gpu_input, pairs, device, work);
+    scores = cugraph_similarity(*gpu_input, pairs, measure, device, work);
   else
     for (const auto [u, v] : pairs) {
       work.tick(adj[u].size() + adj[v].size());

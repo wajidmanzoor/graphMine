@@ -1,0 +1,5 @@
+3354683 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-cugraph-remaining/validation/extension/cugraph-remaining/installed/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7ffe08a4bf78 /* 53 vars */) = 0
+3354689 +++ exited with 0 +++
+3354688 +++ exited with 0 +++
+3354687 +++ exited with 0 +++
+3354683 +++ exited with 0 +++

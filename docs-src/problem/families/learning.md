@@ -44,7 +44,7 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp`, `pyg-gcn-graphsage-gat` (python; optional), `pyg-sgconv` (python; optional) | — | Learned estimate |
+| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp`, `networkx` (python; optional), `pyg-gcn-graphsage-gat` (python; optional), `pyg-sgconv` (python; optional) | — | Learned estimate |
 
 **`node-learning`** — Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.
 
@@ -70,6 +70,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS 2017, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Pinned PyTorch Geometric node-learning pyg-gcn-graphsage-gat](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Pinned PyTorch Geometric node-learning pyg-sgconv](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- Harmonic function / label spreading (no training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Classification and Regression {#graph_classification_regression}
 

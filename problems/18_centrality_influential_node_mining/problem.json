@@ -87,6 +87,44 @@
         "approximate"
       ],
       "description": "Whether approximation or sampling is permitted for expensive measures."
+    },
+    {
+      "name": "ranking_model",
+      "type": "enum",
+      "required": false,
+      "default": "pagerank",
+      "description": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+      "allowed_values": [
+        "pagerank",
+        "birank"
+      ]
+    },
+    {
+      "name": "normalization",
+      "type": "enum",
+      "required": false,
+      "default": "standard",
+      "description": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+      "allowed_values": [
+        "standard",
+        "bipartite"
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "array",
+      "required": false,
+      "default": null,
+      "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+      "nullable": true
+    },
+    {
+      "name": "targets",
+      "type": "array",
+      "required": false,
+      "default": null,
+      "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+      "nullable": true
     }
   ],
   "required_outputs": [
@@ -128,7 +166,10 @@
       "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). baseline_mode=uniform remains the default. Explicit baseline_mode=neighbor_offset instead solves z=alpha*A^T*z + alpha*A^T*1 + beta*1, as implemented by the pinned NetworKit routine; alpha must be strictly positive for that backend. Verify the normalized residual against its nonuniform positive baseline, without changing the upstream iteration. NetworKit likewise requires explicit max_iterations=null and honors the job deadline; the default capped uniform-beta profile is unchanged.",
       "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance.",
       "closeness-centrality": "For the chosen incoming/outgoing/undirected-projection distances, let r(v) count reachable vertices including v and S(v) sum their positive distances. wasserman_faust (default) gives (r-1)^2/((n-1)*S), or zero when S=0. standard gives (n-1)/S and requires connected/strongly connected input; singleton scores zero. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. Return complete float64 scores and typed IDs.",
-      "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively."
+      "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively.",
+      "pagerank/networkx": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+      "degree-centrality/networkx": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+      "betweenness-centrality/networkx": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged."
     }
   },
   "validation_rules": [

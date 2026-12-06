@@ -1,0 +1,16 @@
+{
+  "check": "prior-gpu",
+  "started_utc": "2026-12-06T01:45:09.470961+00:00",
+  "wall_seconds": 1.525,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "library/tests/test_native_cugraph_extension.py",
+    "-q",
+    "--junitxml=validation/extension/cugraph-remaining/prior-gpu.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-prior-gpu.log",
+  "reused": false
+}

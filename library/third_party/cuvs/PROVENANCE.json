@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/rapidsai/cuvs",
+  "commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+  "version": "26.10.0",
+  "source_form": "unchanged pinned public git submodule",
+  "planned_pin": "24b0b17069ee1547354d15847d9c614dd4fb4a43",
+  "repin_reason": "Match the available official libcuvs-cu12 26.10.0 native distribution; verify GIT_COMMIT and public C headers against this unchanged source.",
+  "license": "Apache-2.0",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "756005f963846334943e8bfc08ef98cd254257d8467ac7a7ffd42a1be262f442",
+  "patches": [],
+  "build": "GraphMine links unchanged official native package; cuVS itself was not rebuilt locally. Runtime evidence hashes actual library and dependencies.",
+  "entrypoints": [
+    "cuvsIvfFlatBuild",
+    "cuvsIvfFlatSearch"
+  ]
+}

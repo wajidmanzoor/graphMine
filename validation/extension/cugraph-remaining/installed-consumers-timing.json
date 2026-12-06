@@ -1,0 +1,16 @@
+{
+  "check": "installed-consumers",
+  "started_utc": "2026-12-06T01:48:06.352019+00:00",
+  "wall_seconds": 1.596,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "tools/validate_cugraph_remaining_install.py",
+    "--prefix",
+    "/tmp/graphmine-ext3-cugraph-remaining-install",
+    "--output",
+    "validation/extension/cugraph-remaining/installed"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-installed-consumers.log",
+  "reused": false
+}
