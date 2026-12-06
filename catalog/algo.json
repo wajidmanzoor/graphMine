@@ -2673,7 +2673,7 @@
   "community-detection": {
     "cpp": {
       "title": "Divide a network into communities — cpp",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -2690,7 +2690,7 @@
     },
     "networkit-label-propagation-lpa": {
       "title": "Divide a network into communities — networkit-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkit-label-propagation-lpa",
       "device": "cpu",
       "runtime": "native",
@@ -2717,7 +2717,7 @@
     },
     "lagraph": {
       "title": "Divide a network into communities — lagraph",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "lagraph",
       "device": "cpu",
       "runtime": "native",
@@ -2740,7 +2740,7 @@
     },
     "infomap": {
       "title": "Divide a network into communities — infomap",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "infomap",
       "device": "cpu",
       "runtime": "native",
@@ -2763,7 +2763,7 @@
     },
     "libcugraph-ensemble-clustering-ecg": {
       "title": "Divide a network into communities — libcugraph-ensemble-clustering-ecg",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-ensemble-clustering-ecg",
       "device": "gpu",
       "runtime": "native",
@@ -2792,7 +2792,7 @@
     },
     "libcugraph-leiden-community-detection": {
       "title": "Divide a network into communities — libcugraph-leiden-community-detection",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-leiden-community-detection",
       "device": "gpu",
       "runtime": "native",
@@ -2817,7 +2817,7 @@
     },
     "libcugraph-louvain-modularity-optimization": {
       "title": "Divide a network into communities — libcugraph-louvain-modularity-optimization",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "libcugraph-louvain-modularity-optimization",
       "device": "gpu",
       "runtime": "native",
@@ -2843,7 +2843,7 @@
     },
     "gleiden": {
       "title": "Divide a network into communities — gleiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "gleiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2861,7 +2861,7 @@
     },
     "parallel-louvain": {
       "title": "Divide a network into communities — parallel-louvain",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-louvain",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2880,7 +2880,7 @@
     },
     "parallel-leiden": {
       "title": "Divide a network into communities — parallel-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-leiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2899,7 +2899,7 @@
     },
     "parallel-leiden-plus": {
       "title": "Divide a network into communities — parallel-leiden-plus",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "parallel-leiden-plus",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -2918,7 +2918,7 @@
     },
     "networkx": {
       "title": "Divide a network into communities — networkx",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -2959,7 +2959,7 @@
     },
     "networkx-asynchronous-fluid-communities": {
       "title": "Divide a network into communities — networkx-asynchronous-fluid-communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-asynchronous-fluid-communities",
       "device": "cpu",
       "runtime": "python",
@@ -3002,7 +3002,7 @@
     },
     "networkx-girvan-newman-edge": {
       "title": "Divide a network into communities — networkx-girvan-newman-edge",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-girvan-newman-edge",
       "device": "cpu",
       "runtime": "python",
@@ -3045,7 +3045,7 @@
     },
     "networkx-greedy-modularity-clauset": {
       "title": "Divide a network into communities — networkx-greedy-modularity-clauset",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-greedy-modularity-clauset",
       "device": "cpu",
       "runtime": "python",
@@ -3083,7 +3083,7 @@
     },
     "networkx-label-propagation-lpa": {
       "title": "Divide a network into communities — networkx-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-label-propagation-lpa",
       "device": "cpu",
       "runtime": "python",
@@ -3126,7 +3126,7 @@
     },
     "networkx-label-propagation-traag": {
       "title": "Divide a network into communities — networkx-label-propagation-traag",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-label-propagation-traag",
       "device": "cpu",
       "runtime": "python",
@@ -3164,7 +3164,7 @@
     },
     "networkx-louvain-communities-leiden": {
       "title": "Divide a network into communities — networkx-louvain-communities-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "networkx-louvain-communities-leiden",
       "device": "cpu",
       "runtime": "python",
@@ -3202,7 +3202,7 @@
     },
     "nx-cugraph": {
       "title": "Divide a network into communities — nx-cugraph",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "backend_id": "nx-cugraph",
       "device": "gpu",
       "runtime": "python",
@@ -3240,6 +3240,54 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
         "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "sklearn": {
+      "title": "Divide a network into communities — sklearn",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
+      "backend_id": "sklearn",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scikit-learn",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "method": {
+            "choices": [
+              "spectral"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "resolution": {
+            "const": 1
+          },
+          "num_communities": {
+            "required": true,
+            "minimum": 2
+          }
+        },
+        "dependency_extra": "sklearn",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+        "max_vertices": 1000,
+        "min_vertices": 3,
+        "max_edges": 50000,
+        "connectivity": "connected positive-strength support",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -9131,6 +9179,32 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    },
+    "sklearn": {
+      "title": "Laplacian spectral embedding — sklearn",
+      "description": "NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+      "backend_id": "sklearn",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scikit-learn",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "sklearn",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+        "max_vertices": 1000,
+        "min_vertices": 3,
+        "max_edges": 50000,
+        "connectivity": "connected positive-strength support",
+        "dimensions": "dimensions+1<vertex_count",
+        "normalization": "unnormalized Laplacian, upstream NetworkX centering and scale"
       }
     }
   },

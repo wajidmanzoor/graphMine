@@ -52,6 +52,7 @@ def record_execution_evidence(request):
     }
     for name in (
         "dgl",
+        "scikit-learn",
         "torch",
         "torch-geometric",
         "networkx",

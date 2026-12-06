@@ -155,6 +155,7 @@ def parameter_schemas(document):
 
 
 _PYTHON_SOURCES = {
+    "scikit-learn": ("BSD-3-Clause", "https://github.com/scikit-learn/scikit-learn"),
     "dgl": ("Apache-2.0", "https://github.com/dmlc/dgl"),
     "torch-geometric": ("MIT", "https://github.com/pyg-team/pytorch_geometric"),
     "networkx": ("BSD-3-Clause", "https://github.com/networkx/networkx"),
@@ -237,6 +238,10 @@ def python_catalog(contracts=None):
         if bid == "nx-cugraph":
             from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
+        if provider == "scikit-learn":
+            limits.update(dependency_extra="sklearn", source_pin_status="353 unchanged original Python files and tested wheel binaries verified", max_vertices=1000, min_vertices=3, max_edges=50000, connectivity="connected positive-strength support")
+            if identifier == "community-detection": limits["parameters"].update(method={"choices":["spectral"]},solution_quality={"choices":["heuristic"]},quality_function={"choices":["modularity"]},resolution={"const":1},num_communities={"required":True,"minimum":2})
+            else: limits.update(dimensions="dimensions+1<vertex_count", normalization="unnormalized Laplacian, upstream NetworkX centering and scale")
         if provider == "dgl":
             limits.update(dependency_extra="dgl", runtime_install="tools/build_dgl_dependencies.py (the extra installs prerequisites only)", source_pin_status="Pinned Python source, original example models and source-build receipt verified", max_vertices=10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["dgl_gcn", "dgl_graphsage", "dgl_gat"], layers=2, fixed_dropout="original GCN/GraphSAGE0.5; GAT0.6", sage_aggregation="gcn", gat_heads=[8,1])
@@ -255,7 +260,7 @@ def python_catalog(contracts=None):
             "id": bid, "device": "gpu" if gpu else "cpu",
             "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

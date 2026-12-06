@@ -7278,7 +7278,7 @@
       "topic_id": "community_detection",
       "family": "communities",
       "title": "Divide a network into communities",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain, leiden and ecg call the pinned cuGraph methods in heuristic modularity mode; ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee.",
       "input_kind": "graph",
       "parameters": {
         "quality_function": {
@@ -7337,7 +7337,8 @@
             "ecg",
             "infomap",
             "asynchronous_fluid",
-            "girvan_newman"
+            "girvan_newman",
+            "spectral"
           ]
         },
         "label_propagation_iterations": {
@@ -7896,6 +7897,52 @@
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "71 installed Python source hashes and native dependency commit verified before execution",
             "license_file": "graphmine/upstream/nx_cugraph/LICENSE",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "approximate",
+          "limits": {
+            "profile_quality": "approximate",
+            "parameters": {
+              "method": {
+                "choices": [
+                  "spectral"
+                ]
+              },
+              "solution_quality": {
+                "choices": [
+                  "heuristic"
+                ]
+              },
+              "quality_function": {
+                "choices": [
+                  "modularity"
+                ]
+              },
+              "resolution": {
+                "const": 1
+              },
+              "num_communities": {
+                "required": true,
+                "minimum": 2
+              }
+            },
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
             "contract_adapter": "legacy-reference-v1"
           }
         }
@@ -17599,6 +17646,30 @@
             "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
             "license_file": "graphmine/upstream/networkx/LICENSE.txt"
           }
+        },
+        {
+          "id": "sklearn",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scikit-learn",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scikit-learn/scikit-learn",
+          "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "sklearn",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "353 unchanged original Python files and tested wheel binaries verified",
+            "max_vertices": 1000,
+            "min_vertices": 3,
+            "max_edges": 50000,
+            "connectivity": "connected positive-strength support",
+            "dimensions": "dimensions+1<vertex_count",
+            "normalization": "unnormalized Laplacian, upstream NetworkX centering and scale"
+          }
         }
       ]
     },
@@ -17965,7 +18036,7 @@
       ]
     }
   ],
-  "native_implementation_sha256": "8b4d0035ac833289fb370a2f36cab51ab51b3c7512e43ea13141fe5b99e99c1a",
+  "native_implementation_sha256": "f54b5c80f460a676683a07bf21f52bf70d453625de69b55f509ce151ae489d03",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problems.json": "29ea344b4a2952b37e6fedb120ac43c2f23562f88b218d8f869f812992336fbc",
@@ -18037,7 +18108,7 @@
     "library/runtime/families/centrality_measures.cpp": "7f5044a33bf0c2999dfabd1c332e3e10969572ac4749dd7add6a7a0a99201c55",
     "library/runtime/families/cliques.cpp": "dc370d03f0dc060c084860877158b0fb1de50ffbfb0b2d465d5f5d2688626335",
     "library/runtime/families/coloring.cpp": "5d7e7dfc97fd6604c878e92e826b2055a9b2e62338a6b8df7d5032b614d671a2",
-    "library/runtime/families/common.cpp": "857d5fc70e27786f5af13e33805b99c12f5c760360935b279e038aa27f57a886",
+    "library/runtime/families/common.cpp": "93e66576fad06623bf6f82a77819fd6a10ca433330b3274dd5b3d2348e0cbf82",
     "library/runtime/families/comparison.cpp": "e951623fdf4662682d71152842f335ade0282a5aab477fe14ef3fbfe6686875b",
     "library/runtime/families/condensation.cpp": "bfc397d041629a5efe452a91ee7485d47dce969587fe742908a6ffa725344840",
     "library/runtime/families/connectivity.cpp": "a94083876886a3c8aab46756663db4085154d2b451e8c78ef9d85c32a4efd33c",
@@ -18108,7 +18179,7 @@
     "library/runtime/pattern_match.hpp": "3ecf57ff5d97c4db192f94ea8f49d49b1e389fc246f87cf54ff1e7a1d99ae367",
     "library/runtime/record_query.cpp": "29cec953259d1d5456e6b17f1a4e787bc3abde230ad5587f93dc55dc191b0e25",
     "library/runtime/record_query.hpp": "31a2a1b50cda91f91a3603590e32f10878a6b49650864393aa99c124100e1c64",
-    "library/runtime/registry.cpp": "2cfeb9b6eb5dba9295fa97eaaf70ec78e620874b750e4f4d3e043ae7a7d27f41",
+    "library/runtime/registry.cpp": "f888dd3f10f5e14a57849d44ae01ffc7b5421a8c1d51ad83d859c3d55f0e500d",
     "library/runtime/representation_cache.cpp": "68d41a78a47635a7dda82ff3f1d431561b677ad812c71be1b7adfff13a49034f",
     "library/runtime/representation_cache.hpp": "5b3db481cebe377af0f1a813e46f840c44c9ff4297245b0c82d7891ad5d7441f",
     "library/runtime/runtime.cpp": "c17722d6c79fcd2cc55b1af37ab30db8c7b56c597e8e77f93756de118ac3a820",

@@ -60,6 +60,16 @@ This batch validates CPU only. GPU matching329 and GNN link prediction393
 remain pending. [Checks, reused builds, timings and limits](dgl_checks.json).
 Full shared regression and model-selection gates remain pending.
 
+## Scikit-learn focused acceptance
+
+CSV150/386 passed57 focused checks,47 installed-wheel checks and53 CUDA-off
+CTest cases. Original spectral/kmeans communities report diagnosticmodularity
+and independently recomputed normalizedcut without a balance/optimality claim.
+Embedding preserves the shared unnormalized-Laplacian/centering/scaling contract;
+independent eigenspace and NetworkX parity checks pass. Native Python-only method
+rejection is now explicit.353 originalPythonfiles and69 testedbinary hashes are
+locked. [Checks, reuse and timings](sklearn_checks.json). Shared checkpoint pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately

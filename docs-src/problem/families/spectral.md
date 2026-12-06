@@ -223,7 +223,7 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`spectral-embedding`](../explorer.md#problem/spectral_embedding) | `networkx` (python; optional) | — | Exact |
+| [`spectral-embedding`](../explorer.md#problem/spectral_embedding) | `networkx` (python; optional), `sklearn` (python; optional) | — | Exact |
 
 **`spectral-embedding`** — NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
 
@@ -245,3 +245,4 @@ The [problem details](../explorer.md#problem/spectral_embedding) list required p
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Laplacian eigenmaps — NetworkX](https://doi.org/10.1162/089976603321780317). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Pinned scikit-learn spectral-embedding](https://github.com/scikit-learn/scikit-learn). scikit-learn1.9.1, 2026 · [Author code](https://github.com/scikit-learn/scikit-learn).

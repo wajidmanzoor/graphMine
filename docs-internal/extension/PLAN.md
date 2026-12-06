@@ -711,3 +711,7 @@ CSV 354/363/415/418 use the exact planned unchanged source pin. Four explicit ba
 ## DGL focused acceptance
 
 CSV353/416 use pinned unchanged CPU runtime, original example models and subgraph APIs. The optional prerequisite extra plus source builder is documented. Public and installed API checks passed; shared regression and Phase6 remain pending. [Measured report](dgl_checks.json).
+
+## Scikit-learn focused acceptance
+
+CSV150/386 add original spectral clustering and contract-compatible spectral embedding at verifiedrelease1.9.1. Independent objective/eigenspace, installed-package and CUDA-off checks passed. Full checkpoint remains pending. [Measured report](sklearn_checks.json).

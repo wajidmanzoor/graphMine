@@ -281,3 +281,33 @@ weights, attributes and typed IDs. Direction changes ego discovery only.
 Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
 unintegrated. Optional import and source/build mismatch report unavailable.
 [Validation and measured timings](../../docs-internal/extension/dgl_checks.json).
+
+## Pinned scikit-learn spectral methods
+
+The `sklearn` extra pins original scikit-learn1.9.1, source commit
+`866c0f51e7560ef0303cbcc5f159df5382ea9e3f`. All353 installed non-test Python
+files match the original source, and69 Linuxx86_64CPython3.12 wheel binaries are
+locked. Other builds require a verified lock update. The BSD3 license is retained
+in `python/graphmine/graphmine/upstream/sklearn/`. This verified release replaces
+the inventory HEAD; no upstream source was changed.
+
+The `sklearn` community-detection backend requires explicit `method=spectral`,
+`solution_quality=heuristic` and `num_communities` satisfying2<=k<n. Original
+SpectralClustering uses normalized-Laplacian spectral relaxation and kmeans
+with10 starts, precomputed affinity and the supplied uint32 seed. Modularity
+at resolution1 is a diagnostic score only; normalized cut is also recomputed.
+There is no balanced-cut or global-optimality certificate. Nondefault label
+propagation controls, exact quality and CPM are rejected.
+
+The `sklearn` spectral-embedding backend calls original spectral_embedding
+with `norm_laplacian=False`, `drop_first=True`, fixed seed0 and ARPACK, then
+original NetworkX rescale_layout to reproduce the shared centering/scale contract.
+Require dimensions+1<n to retain the upstream ARPACK path. Signs/rotations of
+eigenvectors are nonunique; tests compare the resulting eigenspaces.
+
+Both profiles require connected positive-strength support,3..1000 vertices
+and at most50000 input edges. Drop loops; collapse unweighted parallels or sum
+weighted strengths; retain typed IDs. Existing native/default methods are
+unchanged. Native requests for Python-only spectral/fluid/Girvan–Newman methods
+now reject explicitly, including when num_communities is absent.
+See `docs-internal/extension/sklearn_checks.json` for validation and timings.
