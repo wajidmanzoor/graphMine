@@ -130,11 +130,35 @@ const std::vector<Problem>& definitions() {
         {"quality", "exact"}, {"license", "BSD-2-Clause AND MIT"},
         {"source", "https://github.com/Jokeren/gBolt"},
         {"source_commit", "83774d171c99fc22756d790c39d0158ec613e786"}};
+    const json::object infomap_backend{{"id", "infomap"}, {"device", "cpu"}, {"compiled", infomap_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "Infomap"},
+        {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
+        {"source", "https://github.com/mapequation/infomap"}, {"source_commit", "6f0dc9547eddc810169c7b13423babbabc5ab31a"}};
+    const json::object kahypar_backend{{"id", "kahypar"}, {"device", "cpu"}, {"compiled", kahypar_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "KaHyPar"},
+        {"quality", "approximate"}, {"license", "GPL-3.0-or-later"},
+        {"source", "https://github.com/kahypar/kahypar"}, {"source_commit", "d207276070d176097273f7d4ee94043067eb97f0"}};
+    const json::object mt_backend{{"id", "mt-kahypar"}, {"device", "cpu"}, {"compiled", mt_kahypar_compiled()},
+        {"runtime", "native"}, {"language", "C++"}, {"library", "Mt-KaHyPar"},
+        {"quality", "approximate"}, {"license", "MIT AND Apache-2.0 AND BSD-3-Clause"},
+        {"source", "https://github.com/kahypar/mt-kahypar"}, {"source_commit", "efbd81d1d93f2177096d181946fcb2fc0ca3a997"}};
     const json::object metis_backend{{"id", "metis"}, {"device", "cpu"}, {"compiled", metis_compiled()},
         {"runtime", "native"}, {"language", "C/C++"}, {"library", "METIS / GKlib"},
         {"quality", "approximate"}, {"license", "Apache-2.0"},
         {"source", "https://github.com/KarypisLab/METIS"},
         {"source_commit", "f86e4e1cd6f891a22676845f6f38a278b028919c"}};
+    const json::object cuvs_backend{{"id", "cuvs"}, {"device", "gpu"}, {"compiled", cuvs_compiled()},
+        {"runtime", "native"}, {"language", "CUDA/C++"}, {"library", "cuVS"},
+        {"quality", "approximate"}, {"license", "Apache-2.0"},
+        {"source", "https://github.com/rapidsai/cuvs"},
+        {"source_commit", "24ee1bf1cb17cad0ac611e39643af39ee1870124"}};
+    auto independent_backends = original_mining_backends("maximum-clique");
+    independent_backends.push_back(json::object{{"id", "kamis"}, {"device", "cpu"},
+        {"compiled", kamis_compiled()}, {"runtime", "native"}, {"language", "C++"},
+        {"library", "KaMIS"}, {"quality", "approximate"},
+        {"license", "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause"},
+        {"source", "https://github.com/KarlsruheMIS/KaMIS"},
+        {"source_commit", "2e4b3861b8063f05e8520434b97ce59e21ca49e7"}});
     const auto fork_backend = [](const char* id) {
       return json::object{{"id",id},{"device","gpu"},{"compiled",cugraph_gthinker_compiled()},
           {"runtime","native"},{"language","CUDA/C++"},{"library","cugraph-gthinker"},
@@ -550,16 +574,16 @@ const std::vector<Problem>& definitions() {
               {{"instances", port("temporal_occurrence_collection")}}, {}),
          temporal_motifs},
         {card("knn-graph", "knn_graph_construction", "Connect nearby feature vectors",
-              "Native exhaustive pairwise Euclidean, squared Euclidean or cosine distances with "
-              "self-exclusion and input-order tie breaking. Directed, union or mutual "
-              "symmetrization. Cosine rejects zero vectors. Exact neighbor search under numerical "
-              "distances even when approximate is requested; preserves typed vector IDs.",
+              "Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion "
+              "and typed vector IDs. Exact exhaustive search is the default; cuVS requires explicit "
+              "approximate search. Directed, union or mutual symmetrization. Cosine rejects zero "
+              "vectors. Distances are recomputed from original features.",
               {{"k", parameter("integer", nullptr, true)},
                {"distance",
                 choice("squared_euclidean", {"squared_euclidean", "euclidean", "cosine"})},
                {"search_mode", choice("exact", {"exact", "approximate"})},
                {"symmetrization", choice("directed", {"directed", "union", "mutual"})}},
-              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {}),
+              {{"graph", port("graph")}, {"neighbors", port("neighbor_lists")}}, {cuvs_backend}),
          nullptr, knn_graph},
         {card(
              "hypergraph-partitioning", "hypergraph_partitioning",
@@ -570,8 +594,9 @@ const std::vector<Problem>& definitions() {
              "infeasibility when no partition qualifies; exponential search obeys work budgets.",
              {{"num_parts", parameter("integer", nullptr, true)},
               {"imbalance_tolerance", real(0.03, 0)},
-              {"objective", choice("cut_net", {"cut_net", "connectivity_minus_one"})}},
-             {{"partition", port("vertex_partition")}}, {}),
+              {"objective", choice("cut_net", {"cut_net", "connectivity_minus_one"})},
+              {"solution_quality", choice("exact", {"exact", "approximate"})}},
+             {{"partition", port("vertex_partition")}}, {mt_backend, kahypar_backend}),
          nullptr, hypergraph_partitioning},
         {card("subgraph-isomorphism", "subgraph_isomorphism",
               "Find matches for a supplied graph pattern",
@@ -811,16 +836,17 @@ const std::vector<Problem>& definitions() {
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
               "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
-              "modularity as a diagnostic, without a modularity-optimization claim.",
+              "modularity as a diagnostic, without a modularity-optimization claim. Explicit infomap uses "
+              "the two-level map equation and returns independently checked codelength_bits.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
                {"weight_mode", weights},
                {"solution_quality", choice("heuristic", {"exact", "heuristic"})},
                {"seed", parameter("integer", 0)},
-               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation"})},
+               {"method", choice("objective_optimization", {"objective_optimization", "label_propagation", "infomap"})},
                {"label_propagation_iterations", positive(1000)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
-              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate")}),
+              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate"), infomap_backend}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",
@@ -1257,11 +1283,12 @@ const std::vector<Problem>& definitions() {
          core_numbers},
         {card("maximum-independent-set", "maximum_independent_set",
               "Find the largest non-conflicting group",
-              "Exact maximum independent set via maximum clique of the complement. Undirected "
-              "simple projection; loops, duplicate edges and weights ignored. Complement "
-              "construction and search are bounded.",
-              {{"mode", choice("exact", {"exact"})}}, {{"vertices", port("vertex_set")}},
-              original_mining_backends("maximum-clique")),
+              "Maximum independent set with exact default or explicit heuristic mode. Undirected "
+              "simple projection; loops, duplicate edges and weights ignored. Exact complement "
+              "search is bounded; heuristic output never certifies optimality.",
+              {{"mode", choice("exact", {"exact", "heuristic"})},
+               {"time_limit_seconds", real(60.0, 0.000001)}, {"seed", parameter("integer", 0)}},
+              {{"vertices", port("vertex_set")}}, independent_backends),
          maximum_independent_set},
         {card("minimum-vertex-cover", "minimum_vertex_cover",
               "Cover every connection with as few vertices as possible",
@@ -1407,6 +1434,7 @@ const std::vector<Problem>& definitions() {
         metadata.at("parameters").as_object().at("requested_k").as_object()["minimum"] = 0;
       if (id == "minimum-vertex-cover")
         metadata.at("parameters").as_object().at("k").as_object()["minimum"] = 0;
+      if (id == "maximum-independent-set") metadata["quality"] = "backend_dependent";
       if (id == "community-detection") metadata["quality"] = "parameter_dependent";
       if (id == "seeded-local-community" || id == "force-directed-layout")
         metadata["quality"] = "heuristic";

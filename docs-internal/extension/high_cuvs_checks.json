@@ -1,0 +1,169 @@
+{
+  "csv_ids": [
+    357
+  ],
+  "status": "fixtures passed; shared regression checkpoint pending",
+  "branch": "ext/3-high-cuvs",
+  "source_commit": "24ee1bf1cb17cad0ac611e39643af39ee1870124",
+  "planned_commit": "24b0b17069ee1547354d15847d9c614dd4fb4a43",
+  "repin_reason": "Use unchanged official libcuvs-cu12 26.10.0 matching its GIT_COMMIT and every upstream public C header.",
+  "upstream_changes": [],
+  "native_build": "/tmp/graphmine-ext3-cuvs",
+  "cuda_off_build": "/tmp/graphmine-ext3-cuvs-off",
+  "validation": {
+    "gpu_focused": {
+      "tests": "37",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.328"
+    },
+    "native_completion": {
+      "tests": "270",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.802"
+    },
+    "python_focused": {
+      "tests": "109",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "34",
+      "time": "0.550"
+    },
+    "enabled_ctest": {
+      "passed": 53,
+      "seconds": 4.18
+    },
+    "root_cuda_off_ctest": {
+      "passed": 59,
+      "disabled_gpu_checks": 17
+    },
+    "installed": {
+      "scope": "Installed C and C++17 targets, native cuvs profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-cuvs-install/libexec/graphmine/graphmine-worker-cuvs": "501c99426357a9baf85fc6c9b58ec93d03feb1dc610fbcb595c58fe92a6b9add",
+        "/tmp/graphmine-ext3-cuvs-install/lib/libgraphmine_runtime.so.2.0.0": "abeddb228c14d955e92eaf93fa40a9cc6df89b9dc366336416facd86b019aeb1"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "1032260283d8d50b0f7611dcf61420ead2a9ea62f67d5fb64e385ae5dc0115e9",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "e89d281939c2e2e67edf813b27c547743d2c3576cda64d67de015c49d0187bed",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cuvs/validation/extension/high-cuvs/installed/c-execve.log",
+          "execve_sha256": "61ce456822641c602fa4456a192655d5fcdca1402c4dbcd9b8be523d33a38f34",
+          "results_sha256": "d62640df4b241e2b18f7588b6d055e4541d370b611b46b3dce693360e207385e"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "b471101d2e50f089cb876f8379eee6d7cb45662f5b058b9d841172e1c838a77a",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-cuvs/validation/extension/high-cuvs/installed/cpp-execve.log",
+          "execve_sha256": "98a3cf292e24f693a85f7b093f84974c500f196cf3e43a2aae69ce67607f59ed",
+          "results_sha256": "ad62eb075b8015ef26dc8e6bd7bc0c2a77a1e1236ec14414aa8dbd33049a8d16"
+        }
+      ]
+    },
+    "recall": {
+      "seed": 17,
+      "vectors": 100,
+      "dimension": 3,
+      "query_subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "k": 3,
+      "recall_at_k": 1.0,
+      "index": {
+        "algorithm": "cuVS IVF-Flat",
+        "actual_search_mode": "approximate",
+        "requested_search_mode": "approximate",
+        "distance": "squared_euclidean",
+        "tie_break": "input_vector_order_among_retrieved_candidates",
+        "arithmetic": "float32 search; original float64 distances with extended accumulation",
+        "n_lists": 10,
+        "n_probes": 8
+      }
+    },
+    "stub": {
+      "disabled_request_status": "backend_unavailable",
+      "build": "/tmp/graphmine-ext3-cuvs-off/runtime",
+      "cuda_enabled": false
+    },
+    "family_validator": "16 families; 90 problems; passed",
+    "generated_catalog_check": "passed",
+    "cpu_oracles": {
+      "suites": 42,
+      "requests": 129076
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 85,
+      "issues": [],
+      "scope": "CUDA-off linkage and CPU profiles; admitted execution evidence uses enabled build"
+    }
+  },
+  "shared_checkpoint": {
+    "python": "pending",
+    "agent": "pending"
+  },
+  "limits": [
+    "Explicit search_mode=approximate only; cpp exact remains default.",
+    "Native IVF-Flat float32 index; all output distances recomputed from original float64 features for retrieved candidates only.",
+    "Tie ordering is by input order among retrieved candidates, not an exact global tie guarantee.",
+    "Maximum INT32_MAX vectors, 65536 dimensions, feature magnitude 1e15; cosine rejects zero vectors.",
+    "IVF lists min(256,floor(sqrt(n))); initial probes min(8,lists), widened only when required to return k distinct non-self neighbors.",
+    "Recall 1.0 is measured on the fixed 10-query subset of a 100-vector fixture; it is not a general recall guarantee.",
+    "Official native cuVS distribution remains an external runtime dependency; actual package libraries are hashed in native evidence."
+  ],
+  "initial_corrections": [
+    "Unmodified cuVS balanced k-means rejected L2Unexpanded; adapter now requests its supported L2Expanded metric.",
+    "GPU and installed execve checks use the authorized unsandboxed runner because sandbox CUDA/ptrace access is unavailable.",
+    "Installed validator initially shadowed the response-list variable; final report counts the actual two C/C++ calls.",
+    "CPU-only audit targets the separate CUDA-off build; the enabled cuVS build intentionally links CUDA runtime discovery.",
+    "Evidence builder now omits cross-device observations from report bindings; the GPU suite CPU fallback checks no longer displace CUDA-hidden CPU kNN evidence."
+  ],
+  "dependency_reuse": "Reused the installed pinned official native package after source/header verification; no algorithm changes, no repeated broad Python/agent regression.",
+  "evidence_artifacts": {
+    "validation/extension/high-cuvs/enabled-oracles/centrality-cpu.json": "641b0a1573cedd6efcca853730c78d8a9f99ad13be9d58fb4aca675ccf56df0d",
+    "validation/extension/high-cuvs/enabled-oracles/centrality-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/cpu.json": "0c4815ed1035ede042df736f42bfd20ad33abc72f33b2882db7b866343ad4a02",
+    "validation/extension/high-cuvs/enabled-oracles/cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/flow-cpu.json": "3e64b6b178c30a5b4ac94480dae304e4b5251ea88e5bc16795e87d4b8fc54a71",
+    "validation/extension/high-cuvs/enabled-oracles/flow-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/matching-cpu.json": "67f811755ac6b110fb1769f7976ba564a0c6b77ad9d9ae13f4aa1e49e2068846",
+    "validation/extension/high-cuvs/enabled-oracles/matching-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/mining-cpu.json": "430d3271fa896f482555cfa7500a539ffa4a0c6fe2edd4f392ca17ed0b9ffded",
+    "validation/extension/high-cuvs/enabled-oracles/mining-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/reference-cpu.json": "346e539315cfc4a4dcd4e142ef3ef401672fbfd3c80daede8310c7d48ba204fe",
+    "validation/extension/high-cuvs/enabled-oracles/reference-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/selection-cpu.json": "59faba49164b65026b812d10ede3505d92f5f934d02bcb6a10d8d0547a9211f1",
+    "validation/extension/high-cuvs/enabled-oracles/selection-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/enabled-oracles/structure-cpu.json": "32f6e52d377fec4946491aba74b43406752a496af29fb0ab3dcd912e87eac86d",
+    "validation/extension/high-cuvs/enabled-oracles/structure-cpu.json.metadata.json": "49f2e9770d181aff741839457aab50066dccd8d39fb82a6869598f99f5559561",
+    "validation/extension/high-cuvs/gpu-completion.xml": "b4c31897f705c2b5b3e31e082963bb90fb9fe73c04346a980e953c0ff63e7806",
+    "validation/extension/high-cuvs/gpu-completion.xml.native.metadata.json": "ccb936d8b839b44746b937b6712d8f7ee40414a8c52bef5b84cf26c587d90c32",
+    "validation/extension/high-cuvs/installed/c-results.json": "d62640df4b241e2b18f7588b6d055e4541d370b611b46b3dce693360e207385e",
+    "validation/extension/high-cuvs/installed/cpp-results.json": "ad62eb075b8015ef26dc8e6bd7bc0c2a77a1e1236ec14414aa8dbd33049a8d16",
+    "validation/extension/high-cuvs/installed/summary.json": "b53e0d118e70e871734fc7d54d7d4a9d635c777ad1eba754dea4136271ca9d79",
+    "validation/extension/high-cuvs/native-completion.xml": "4dcd7653bc70cbf09c7a7a4f6d1727520882531f0d4014de0552e58f82130e3b",
+    "validation/extension/high-cuvs/native-completion.xml.native.metadata.json": "fa15cfa41efb7fc4e1fcc952f8666df55ac0d6e89e2b3f04ba35501ba9642133",
+    "validation/extension/high-cuvs/python-focused.xml": "c03ed067ddc367aee602820c1c530d5eb3d7f24889e3d9998c84114295cea303",
+    "validation/extension/high-cuvs/python-focused.xml.metadata.json": "4250024ddf2a89362bbf1d842ba5b14da9254b6644202d7f7c1849db4c25d4cf",
+    "validation/extension/high-cuvs/recall.json": "2530418d16a93ece87d2ac76b51d784be4a4ff8057dd0c1987cb63a31918877d",
+    "validation/extension/high-cuvs/stub.json": "5bc24f5495f58c9144552db65723d1b8f2d88a477cb85e0dec83458658acf1cc",
+    "validation/extension/high-cuvs/audit-cpu-only.json": "e1195ae315880190e4cd10fbffeea099c444bc0aeea7aed05347987e17f4db97"
+  }
+}

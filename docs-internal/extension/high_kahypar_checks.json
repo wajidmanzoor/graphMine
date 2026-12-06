@@ -1,0 +1,358 @@
+{
+  "scope": "CSV 167: unchanged optional KaHyPar hypergraph partitioning",
+  "implementation_commit": "82f162026ef549301a6f308bab4ccf572c09342e",
+  "status": "fixtures passed; awaiting shared regression checkpoint",
+  "source": {
+    "upstream": "https://github.com/kahypar/kahypar",
+    "commit": "d207276070d176097273f7d4ee94043067eb97f0",
+    "source_form": "unchanged pinned public submodule with nested pinned dependencies",
+    "license": "GPL-3.0-or-later",
+    "license_path": "upstream/LICENSE.txt",
+    "license_sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+    "s3": "User approved inclusion 2026-12-06; optional OFF",
+    "dependencies": [
+      {
+        "path": "upstream/external_tools/WHFC",
+        "commit": "383b0b9e7b4a2642a0548328fc4be4857e29b729",
+        "license": "MIT",
+        "license_path": "upstream/external_tools/WHFC/LICENSE",
+        "license_sha256": "dde9a06cf3b62982a324aadb821744764eff117ef8a1d0821a6cf7c80aff2e8a"
+      },
+      {
+        "path": "upstream/external_tools/googletest",
+        "commit": "9156d4caac880b513264ecbe0aa4746a3fead3d7",
+        "license": "BSD-3-Clause",
+        "license_path": "upstream/external_tools/googletest/LICENSE",
+        "license_sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+      },
+      {
+        "path": "upstream/external_tools/kahypar-shared-resources",
+        "commit": "6d5c8e2444e4310667ec1925e995f26179d7ee88",
+        "license": "MIT",
+        "license_path": "upstream/external_tools/kahypar-shared-resources/LICENSE",
+        "license_sha256": "997abb8b3e90950224c15df88d21a39e7995d62281617e2fa648d564b7458f13"
+      },
+      {
+        "path": "program_options",
+        "commit": "7bcbb4ea23c958800694436b411669f80c543e18",
+        "license": "BSL-1.0",
+        "license_path": "program_options/../PROGRAM_OPTIONS_LICENSE.txt",
+        "license_sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+      }
+    ],
+    "external_foundation": "Boost 1.83 headers; compiled header hashes retained in verified package manifest",
+    "patches": [],
+    "validation": "See docs-internal/extension/high_kahypar_checks.json."
+  },
+  "checks": {
+    "enabled_completion": {
+      "tests": 298,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cuda_off_completion": {
+      "tests": 270,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focused_python": {
+      "tests": 125,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 34
+    },
+    "oracles": {
+      "suites_per_build": 42,
+      "requests_per_build": 129076,
+      "builds": [
+        "enabled",
+        "CUDA-off"
+      ]
+    },
+    "ctest": {
+      "enabled_passed": 53,
+      "cuda_off_passed": 59,
+      "disabled_gpu_tests": 17
+    },
+    "installed_consumer": {
+      "scope": "Installed C and C++17 targets, native kahypar profiles",
+      "passed_calls": 2,
+      "binaries": {
+        "/tmp/graphmine-ext3-kahypar-install/libexec/graphmine/graphmine-worker-kahypar": "d55e858dccc7b43edfc73316459e81fb272579020df1cd499f3a1aecdaec1b46",
+        "/tmp/graphmine-ext3-kahypar-install/lib/libgraphmine_runtime.so.2.0.0": "b52d5440fe75f1d3e9214f6df3376b239114671dbb7c073b0dbe08d1aea48dfd"
+      },
+      "installed_workers_observed_in_execve": true,
+      "binaries_unchanged": true,
+      "validator_sha256": "48b02ab74f337d54480e903c7aefafc8515df5948aa41f7b66df861261c86170",
+      "runs": [
+        {
+          "language": "c",
+          "requests": 1,
+          "executable_sha256": "913a92203a5531a1f604ac4d40561f99952bbaa7c1904d51a15191ad3d7b4ba4",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/installed/c-execve.log",
+          "execve_sha256": "420dc2c41fda07dba484ca4a4c955daa1147d8acde40f75b3487f8385b2e3809",
+          "results_sha256": "3167dc8f95ac75a1c5b8f58c4776e6b6d05f0236164053f56444f33f08db4fdd"
+        },
+        {
+          "language": "cpp",
+          "requests": 1,
+          "executable_sha256": "6c4a044eaf9dc2d4185b4aae6319ae0f86fc0f0ee9b1df00b36654705ae2bee4",
+          "execve_log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/installed/cpp-execve.log",
+          "execve_sha256": "0beba93ff45d2dedde30d895a71aebc0a9a126c31bbcf7da28ad66d37de54b81",
+          "results_sha256": "70ce346fb8a9489d66159d20e78baf6fe78a626965767d1955b23db6fc7ed811"
+        }
+      ]
+    },
+    "disabled_stub": {
+      "backend": "kahypar",
+      "compiled": false,
+      "error_code": "backend_unavailable",
+      "passed": true
+    },
+    "native_audit": {
+      "verified_cpu_profiles": 86,
+      "verification_issues": []
+    },
+    "family_catalog_site_contracts": "passed; vendor-encoding scan corrected and taxonomy suite passed"
+  },
+  "native_workers": {
+    "binaries": {
+      "/tmp/graphmine-ext3-kahypar/graphmine-worker-kahypar": "cda1eb0c5f80d2cc6eece474e2573f8aa9bb537ca0d330fa28d82de92814e7de"
+    },
+    "dependencies": {
+      "/tmp/graphmine-native-dependencies/kahypar-557f50323b0f8cfe3e818648/install/lib/libkahypar.so": "41439cae105b5f9295367f35ef06d4a4a7c70cbec0208bfa47315903cbe28485",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+    }
+  },
+  "timings": [
+    {
+      "check": "audit",
+      "started_utc": "2026-12-06T01:36:06.358957+00:00",
+      "wall_seconds": 0.928,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "tools/audit_native_runtime.py",
+        "--cpu-only",
+        "--cpu-build",
+        "/tmp/graphmine-ext3-kahypar",
+        "--output",
+        "validation/extension/high-kahypar/audit.json"
+      ],
+      "log": "/tmp/graphmine-kahypar-audit.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-completion",
+      "started_utc": "2026-12-06T01:35:17.139639+00:00",
+      "wall_seconds": 7.375,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "library/tests/test_native_kahypar_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/enabled-completion.xml"
+      ],
+      "log": "/tmp/graphmine-kahypar-enabled-completion.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-ctest",
+      "started_utc": "2026-12-06T01:35:17.139868+00:00",
+      "wall_seconds": 3.824,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-kahypar",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-kahypar-enabled-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "enabled-oracles",
+      "started_utc": "2026-12-06T01:35:17.140233+00:00",
+      "wall_seconds": 16.484,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-kahypar'),\"cpu\",0,Path(\"validation/extension/high-kahypar/enabled-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-kahypar-enabled-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "installed-consumers",
+      "started_utc": "2026-12-06T01:36:06.149127+00:00",
+      "wall_seconds": 0.397,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "tools/validate_networkit_install.py",
+        "--dependency",
+        "kahypar",
+        "--prefix",
+        "/tmp/graphmine-ext3-kahypar-install",
+        "--output",
+        "validation/extension/high-kahypar/installed"
+      ],
+      "log": "/tmp/graphmine-kahypar-installed.log",
+      "reused": false
+    },
+    {
+      "check": "off-completion",
+      "started_utc": "2026-12-06T01:35:17.141050+00:00",
+      "wall_seconds": 6.315,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "library/tests/test_native_extended.py",
+        "library/tests/test_native_original_gpu.py",
+        "library/tests/test_native_learning.py",
+        "library/tests/test_native_record_queries.py",
+        "library/tests/test_native_application_contracts.py",
+        "library/tests/test_native_table_projection.py",
+        "library/tests/test_native_lemon_extension.py",
+        "library/tests/test_native_boost_extension.py",
+        "--junitxml=/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-kahypar/validation/extension/high-kahypar/off-completion.xml"
+      ],
+      "log": "/tmp/graphmine-kahypar-off-completion.log",
+      "reused": false
+    },
+    {
+      "check": "off-ctest",
+      "started_utc": "2026-12-06T01:35:23.480867+00:00",
+      "wall_seconds": 3.799,
+      "exit_code": 0,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/tmp/graphmine-ext3-kahypar-off",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "log": "/tmp/graphmine-kahypar-off-ctest.log",
+      "reused": false
+    },
+    {
+      "check": "off-oracles",
+      "started_utc": "2026-12-06T01:35:20.989520+00:00",
+      "wall_seconds": 17.095,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-c",
+        "from pathlib import Path;from tools.validate_native_runtime import validate;validate(Path('/tmp/graphmine-ext3-kahypar-off/runtime'),\"cpu\",0,Path(\"validation/extension/high-kahypar/off-oracles\"))"
+      ],
+      "log": "/tmp/graphmine-kahypar-off-oracles.log",
+      "reused": false
+    },
+    {
+      "check": "python-focused",
+      "started_utc": "2026-12-06T01:36:05.446220+00:00",
+      "wall_seconds": 0.889,
+      "exit_code": 0,
+      "command": [
+        "/home/wajid/projects/graphDatabaseAgent/graphMine-database-cypher/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "python/graphmine/tests/test_native_evidence.py",
+        "python/graphmine/tests/test_tier_parity.py",
+        "--junitxml=validation/extension/high-kahypar/python-focused.xml"
+      ],
+      "log": "/tmp/graphmine-kahypar-python-focused.log",
+      "reused": false
+    }
+  ],
+  "dependency_reuse": "Verified KaHyPar package reused by runtime builds. Initial build elapsed time was not measured; initial packaging referenced an incorrect googletest notice path, corrected without changing upstream bytes. Compiler/source/recipe/installed hashes and Boost foundation headers verified.",
+  "shared_checkpoint": {
+    "full_python": "pending",
+    "full_agent": "pending",
+    "performance_and_model_training": "Phase 6 only"
+  },
+  "limits": [
+    "Explicit solution_quality=approximate; exact default remains native enumeration.",
+    "Positive integral weights; counts, vertex-weight total, incidence count and conservative objective upper bound <=2^29-1.",
+    "Original incidence preserved; unchanged cut/km1 kKaHyPar_sea20 presets, sequential, seed0.",
+    "Exact upper-bound floor passed as target weights; coverage, nonempty parts, balance and objective independently verified. No optimality or infeasibility certificate.",
+    "S3-approved GPL-3.0-or-later; optional OFF, all dependency notices installed."
+  ],
+  "evidence_artifacts": {
+    "validation/extension/high-kahypar/audit.json": "384827bb7fe889bbcf92529d5289e881e0956e0ab0dcf1bba8522c332ca461ed",
+    "validation/extension/high-kahypar/enabled-completion.xml": "9868259e60a47a9fad4bb02b544758e5ce27a1d304da0d3e9c94c73398a1f483",
+    "validation/extension/high-kahypar/enabled-completion.xml.native.metadata.json": "7ebdda27c356be8628464225cf2feac65f67d6b6580741428e3f0375aa4890c4",
+    "validation/extension/high-kahypar/enabled-oracles/centrality-cpu.json": "52183d46e9b5f559eda684b67661a5ed19f525c998d4ddd00eea4933bac843ad",
+    "validation/extension/high-kahypar/enabled-oracles/centrality-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/cpu.json": "a391f187f8aa8ff081a21ecc80d93f0a29af6c5e6d0a81c0806bc9eb0a2f2cf1",
+    "validation/extension/high-kahypar/enabled-oracles/cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/flow-cpu.json": "296d277aa551294a1396e8a53af35b621eef564b82be658ccf665d5573ea0eab",
+    "validation/extension/high-kahypar/enabled-oracles/flow-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/matching-cpu.json": "07a7801e877f5c320420167034b6ab9c04ef58c5cc14ea01fa4abe3cc126cb5b",
+    "validation/extension/high-kahypar/enabled-oracles/matching-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/mining-cpu.json": "4866e7e449db8669edc9d5428066132f5eea8fcadabda568bfd3b67a246d77e5",
+    "validation/extension/high-kahypar/enabled-oracles/mining-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/reference-cpu.json": "88f56df5ae15b6ee31d39be654903ad797637c3a0eb8528568a1ba91cae05ca3",
+    "validation/extension/high-kahypar/enabled-oracles/reference-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/selection-cpu.json": "e93df69cdf444ff202b6ca03879ab12c2dee02dbc3b56469f09153f04cf779ac",
+    "validation/extension/high-kahypar/enabled-oracles/selection-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/enabled-oracles/structure-cpu.json": "3c842391efbc1b0b9e7543fe33b549d88f3064f6a6fdb21ddc7bd4e8ffc01bdc",
+    "validation/extension/high-kahypar/enabled-oracles/structure-cpu.json.metadata.json": "983f6ad669a83cd36ab95e1ecf3e1d38ac2b043e7f487c60570fdc16145f149c",
+    "validation/extension/high-kahypar/installed/c-results.json": "3167dc8f95ac75a1c5b8f58c4776e6b6d05f0236164053f56444f33f08db4fdd",
+    "validation/extension/high-kahypar/installed/cpp-results.json": "70ce346fb8a9489d66159d20e78baf6fe78a626965767d1955b23db6fc7ed811",
+    "validation/extension/high-kahypar/installed/summary.json": "adc284c7686905fb6907d2dba8e5b70f4ffb4cd1920bcc3f14f5339cf8b4d3b3",
+    "validation/extension/high-kahypar/off-completion.xml": "3dae75c69f16c4c25e40277d18ec49aa5d2ec44c2aac2f1345656deb904443f1",
+    "validation/extension/high-kahypar/off-completion.xml.native.metadata.json": "297396a4ee246968b14e2466f8d1d24c04afd498857013d294eabf9e2dc4a149",
+    "validation/extension/high-kahypar/off-oracles/centrality-cpu.json": "e6083579449feb280efbeba0b9ffe62b9a749fc9f71121e5b71f273f94b3a1ff",
+    "validation/extension/high-kahypar/off-oracles/centrality-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/cpu.json": "45aab3467b1bf77778180167fdffc391c1623847aaefbb5a66e67f117a336e59",
+    "validation/extension/high-kahypar/off-oracles/cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/flow-cpu.json": "d37d5cf585ddca771034da6d752dae1aa8e451059f1f6ae458ff63cee1c08702",
+    "validation/extension/high-kahypar/off-oracles/flow-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/matching-cpu.json": "6f5339030a28ed5b536bd76e8de55e26835918f3d2aee108fdb3754b875661e9",
+    "validation/extension/high-kahypar/off-oracles/matching-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/mining-cpu.json": "a47831050ba05e29e3efd6032ff5c5892fa33cc9b22937aebc2267514758d72e",
+    "validation/extension/high-kahypar/off-oracles/mining-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/reference-cpu.json": "e0468b7d05b2b256698fac32763a1b1b03c0b17d2cc9f235b9ca46823144c786",
+    "validation/extension/high-kahypar/off-oracles/reference-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/selection-cpu.json": "d7b6763bdf276b30670deac362b25dc3c2a6a8e82f52c12213daaaee2a352852",
+    "validation/extension/high-kahypar/off-oracles/selection-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/off-oracles/structure-cpu.json": "ed4e1830bcccce04148a712ff93bcfcb3b7d358da2bb5ec948e95900175d4725",
+    "validation/extension/high-kahypar/off-oracles/structure-cpu.json.metadata.json": "9fbea67abcfa74f8ac39c8506da8c4cbf59b404bd0c79e7e1f2f9f68b089c33a",
+    "validation/extension/high-kahypar/python-focused.xml": "79df966622c8035dbe5be72670864da64e6f8295694c60f7b28a07c1ceecdc9c",
+    "validation/extension/high-kahypar/python-focused.xml.metadata.json": "56001faf3f5dcf1b5564b9c6c75948b59cb0a485ec160b8efa27ea7753c41941",
+    "validation/extension/high-kahypar/stubs.json": "8a4b5aa33f26240f278395f1645d56c0745b6dfd27f6f50796a5ecc11d6af080",
+    "validation/extension/high-kahypar/timings/audit.json": "3a2e3c512b170e278b9eedcec512151b1992a90a5538b0be8db9f634a2251068",
+    "validation/extension/high-kahypar/timings/enabled-completion.json": "a7dca8876a31c7630e94e2bd7625a554f32ca936c7653a0bc301c62349b90831",
+    "validation/extension/high-kahypar/timings/enabled-ctest.json": "6cb8d11ba936513cc2948a6922a944e54b961ff25eef410fe74a5b1bc642607f",
+    "validation/extension/high-kahypar/timings/enabled-oracles.json": "1aa0435a4235bdc858b52552ec856088ef08048610928549a7a81181055a774e",
+    "validation/extension/high-kahypar/timings/installed-consumers.json": "265ee728d7f9617e8c1c331fab9ad211ddb39d880d3a49cd82671ddb2a60b090",
+    "validation/extension/high-kahypar/timings/off-completion.json": "e666e77e37ee8212713c6e65207e7d3ad7a76ed80b5a55831f96c2747cfc9d84",
+    "validation/extension/high-kahypar/timings/off-ctest.json": "abb21bd6a8d98e2b5443f348d6325fd76f404ecd5e1216edc7984e4ed2f7da1e",
+    "validation/extension/high-kahypar/timings/off-oracles.json": "3a7bcfefddba14983812dd71666a6b8f6c8075cf7478a097d5eaa076c94a56e1",
+    "validation/extension/high-kahypar/timings/python-focused.json": "ac76be2c65d18de7e0da9e3b5bd44f81f16d7d8980e1afad2cadc3de5d0953ce"
+  }
+}

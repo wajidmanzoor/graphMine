@@ -1,0 +1,5 @@
+3349300 execve("/home/wajid/projects/graphDatabaseAgent/graphMine-ext3-high-infomap/validation/extension/high-infomap/installed/consumer/build/consumer_cpp", ["/home/wajid/projects/graphDataba"...], 0x7ffc390f3178 /* 54 vars */) = 0
+3349301 execve("/tmp/graphmine-ext3-infomap-install/lib/../libexec/graphmine/graphmine-worker-infomap", ["/tmp/graphmine-ext3-infomap-inst"..., "/tmp/graphmine-worker-Htjwg6/req"..., "/tmp/graphmine-worker-Htjwg6/res"...], 0x5ffb9deac230 /* 56 vars */) = 0
+3349301 +++ exited with 0 +++
+3349300 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=3349301, si_uid=1002, si_status=0, si_utime=0, si_stime=0} ---
+3349300 +++ exited with 0 +++

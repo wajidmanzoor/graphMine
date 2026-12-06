@@ -661,3 +661,24 @@ installed-consumer, worker containment, oracle, catalog and CUDA-off checks.
 It remains pending the shared broad regression checkpoint. METIS and GKlib
 static packages are reused with source/compiler/recipe/installed-file checks.
 [Measured results and limits](high_metis_checks.json).
+
+## Mt-KaHyPar focused acceptance and parallel throughput
+
+CSV 166 passed focused native/consumer/oracle/CUDA-off checks; shared broad
+acceptance remains pending. `solution_quality=approximate` explicitly selects
+heuristic upstream partitioning while the existing exact default is preserved.
+The user approved parallel agents for larger library batches, with a single
+shared full-regression checkpoint. See [evidence](high_mt_kahypar_checks.json).
+
+## KaHyPar focused acceptance
+
+CSV 167 passed focused native, installed-consumer, oracle and CUDA-off checks.
+S3-approved GPL-3.0-or-later remains optional OFF. Original presets and
+incidence are unchanged; shared broad acceptance is pending. See
+[measured checks and reused dependency package](high_kahypar_checks.json).
+
+## Infomap focused acceptance
+
+CSV141 passed focused map-equation, native, consumer and CUDA-off checks.
+S3-approved optional GPL source remains unchanged. Shared broad gate pending.
+[Measured acceptance and dependency reuse](high_infomap_checks.json).
