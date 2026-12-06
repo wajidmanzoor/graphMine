@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import replace
+import os
+from pathlib import Path
 
 import pytest
 from graphmine_agent.analytics_scheduler import (
@@ -12,6 +14,20 @@ from graphmine_agent.analytics_scheduler import (
     AnalyticsScheduler,
     execution_admission,
 )
+
+
+@pytest.fixture(autouse=True)
+def private_gpu_lease_directory(tmp_path, monkeypatch):
+    """Keep real flock behavior while isolating these synthetic GPU devices."""
+    from graphmine_agent.backend_learning import leases
+
+    runtime = tmp_path / "runtime"
+    (runtime / str(os.getuid())).mkdir(parents=True)
+    monkeypatch.setattr(
+        leases,
+        "Path",
+        lambda value: runtime if value == "/run/user" else Path(value),
+    )
 
 
 async def devices():
