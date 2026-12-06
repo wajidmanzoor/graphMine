@@ -31,7 +31,7 @@ if not reports.is_relative_to(root):
     parser.error('Report directory must be within the tested checkout.')
 interpreter = args.interpreter
 python_paths = [str(root / 'python/graphmine'), str(root / 'agent'), str(root / 'agent/tests'), str(root)]
-env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'PYTHONPATH': os.pathsep.join(python_paths),
+env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'PYTHONPATH': os.pathsep.join(python_paths),
        'CUDA_VISIBLE_DEVICES': '', 'GRAPHMINE_EVIDENCE_DEVICE': 'cpu',
        'GRAPHMINE_TEST_DEVICE': 'cpu', 'GRAPHMINE_NATIVE_CPU_BUILD': str(build),
        'GRAPHMINE_NATIVE_BINARY': str(build / 'graphmine-native'),
