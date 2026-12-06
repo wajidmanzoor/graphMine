@@ -137,7 +137,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -329,7 +329,7 @@ P follows the declared walk rule; biased walks may also depend on the previous v
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `numpy` (python; optional) | `libcugraph` | Stochastic |
+| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `numpy` (python; optional) | `libcugraph` (optional build) | Stochastic |
 
 **`random-walks`** — Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.
 

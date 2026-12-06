@@ -4680,6 +4680,81 @@
     "required": [],
     "additionalProperties": false
   },
+  "graph-isomorphism-canonical-labeling": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "default": "tree",
+        "enum": [
+          "tree",
+          "rooted_tree",
+          "canonical_labeling",
+          "isomorphism"
+        ]
+      },
+      "other_graph": {
+        "anyOf": [
+          {
+            "type": "object",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "other_root": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ],
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label_semantics": {
+        "type": "string",
+        "default": "unlabeled",
+        "enum": [
+          "unlabeled",
+          "vertex_type"
+        ]
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
   "dynamic-triangle-counting": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",

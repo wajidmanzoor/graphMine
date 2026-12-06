@@ -41,13 +41,13 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph`, `turbo-bc` (optional build), `libcugraph-sampled-betweenness`, `cugraph` (python; optional) | Backend dependent |
+| [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
 | [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost` | — | Exact |
-| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` | Numerical |
+| [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build) | Exact |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
 | [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | — | Exact |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` | Numerical |
-| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph`, `cugraph` (python; optional) | Numerical |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
+| [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.
 
@@ -117,7 +117,7 @@ s is the seed distribution, alpha the restart probability, and P the declared tr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp`, `networkx` (python; optional) | `libcugraph`, `kpar` (optional build), `cugraph` (python; optional) | Parameter dependent |
+| [`personalized-pagerank`](../explorer.md#problem/personalized_pagerank_rwr) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `kpar` (optional build), `cugraph` (python; optional) | Parameter dependent |
 
 **`personalized-pagerank`** — Seeded PageRank with explicit direction, weight and dangling policies. Full score port stays complete when the displayed ranking is filtered or capped.
 
@@ -212,7 +212,7 @@ A is the unweighted loop-free adjacency matrix. Hubs point to strong authorities
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hits`](../explorer.md#problem/hits_hubs_authorities) | — | `libcugraph` | Numerical |
+| [`hits`](../explorer.md#problem/hits_hubs_authorities) | — | `libcugraph` (optional build) | Numerical |
 
 **`hits`** — Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.
 

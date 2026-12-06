@@ -1,15 +1,15 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "077e8789af4d79bd047845a4131edf25b5656228925f2fcb5e61ff1250020b14",
+  "native_implementation_sha256": "608c31c72cee7e9b4dba8670ef75dd990ca51f4bf3c1d9cc81cf24c7c93354b8",
   "source_sha256": {
-    "catalog/algo.json": "0bf494f2f081c21e542385c0ba1be6e6d01a7066d1a48b8fc18b318eb828e70b",
-    "catalog/artifact_sources.json": "fc1d397af0e8bd4846c1b1250c6c903648d12a9ae8418d3521f4822244ff4e9d",
+    "catalog/algo.json": "75fdd94dca820834115c126aca1f39037c2ecbd0ace8ad62627e937dc6333c2a",
+    "catalog/artifact_sources.json": "1a8d08a1a545bb2a90298966f608fe6f97aa5c6bd60ccdae1e7e915b88d5b220",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problem_reading_guide.json": "2c3520d9451556242c235d981541aac4cd5901e74838084e6ee655c4c647069d",
-    "catalog/problems.json": "679c47f5c5b0dc9ff49225179783308598d03ba8e68625f3cc5657f320e08e2a",
+    "catalog/problem_reading_guide.json": "081354957b67944149ccec877e334941750e9f3b0798c90846a8db4a9682c930",
+    "catalog/problems.json": "f0a16d81cb97fccb505d83d492384bf4c1f8c8df8a92542140a3e99a80bb1908",
     "catalog/site_reference_links.json": "20be4614423fee06d584f800f7baf709532910c58ee71d7c51dc208ea014a2f9",
-    "catalog/topics.json": "a4931696de799acc2d6a0299e9c3d407d0fcb677c982026cb5694ba768fb70aa",
+    "catalog/topics.json": "563bb63aaf3bd77d0011b5415789c9a1d5cf52fcd1466aa7728f8b185c56f8a3",
     "problems/01_maximal_clique_enumeration/problem.json": "2e859c104db38472eae2b097072eb787735e5626f539dc63d6b97aafdd7f248f",
     "problems/02_maximum_clique/problem.json": "cfa4c306f831d07b92a9ae12a97f32c77523a3773690e60cb25fa15485bec839",
     "problems/03_k_clique_counting_enumeration/problem.json": "fb553da516c5ced88a69b955445e497e1687fd3d056415ad131d7c3c79257618",
@@ -21,6 +21,7 @@
     "problems/09_maximal_biclique_enumeration/problem.json": "65ed65ac12072384c894d4a28839753988fe2350c83190e3fc89b08aeb9bca4b",
     "problems/10_triangle_counting_listing/problem.json": "a509acd42c99b4b4ebe1727246900891fc5f894a59bc19396562f6c6d0f2fb72",
     "problems/11_graph_motif_counting/problem.json": "6b3b8cfca5626f229911b53bce3281a573f2e3ddc1e99ce7aed71c0905912478",
+    "problems/125_graph_isomorphism_canonical_labeling/problem.json": "3b7729ef963259fe19ee20b31891ee4c20be900cb7e7255dc5e637c201361a55",
     "problems/12_graphlet_counting/problem.json": "961a4ab31df79ee9513d85613bc8f6952505bde423057f0727ce97529511b08e",
     "problems/13_subgraph_isomorphism/problem.json": "8742e5faa7a0f26cf5450d53f9fbb62032d72915860787853b0285c7eb342b58",
     "problems/14_frequent_subgraph_mining/problem.json": "b19558cecd808e6fb683d0fe5677f3b1372bb6ff471b3448696d2316819ed518",
@@ -87,10 +88,10 @@
   },
   "counts": {
     "families": 16,
-    "formal_problems": 74,
+    "formal_problems": 75,
     "utility_problems": 1,
-    "operations": 90,
-    "research_algorithms": 246
+    "operations": 91,
+    "research_algorithms": 247
   },
   "families": [
     {
@@ -199,7 +200,8 @@
         "link-prediction",
         "graph-edit-distance",
         "maximum-common-subgraph",
-        "network-alignment"
+        "network-alignment",
+        "graph-isomorphism-canonical-labeling"
       ]
     },
     {
@@ -12353,6 +12355,157 @@
           "note": null
         }
       ]
+    },
+    {
+      "id": "graph_isomorphism_canonical_labeling",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode preserves AHU-compatible behavior. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings preserve original typed IDs.",
+      "contract": "problems/125_graph_isomorphism_canonical_labeling/problem.json",
+      "name": "Compare graphs and compute canonical labels",
+      "family": "similarity",
+      "spec": {
+        "schema_version": "1.0.0",
+        "topic_id": "graph_isomorphism_canonical_labeling",
+        "name": "Graph isomorphism and canonical labeling",
+        "category": "similarity",
+        "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
+        "graph_input": {
+          "format": "canonical_edge_list_v1",
+          "schema_ref": "../graph_input.schema.json",
+          "cardinality": "single_graph",
+          "requirements": {
+            "direction": "mode_dependent",
+            "weights": "ignored",
+            "timestamps": "ignored",
+            "vertex_attributes": "as_declared",
+            "edge_attributes": "as_declared"
+          },
+          "normalization": [
+            "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+            "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+            "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
+          ]
+        },
+        "problem_inputs": [
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "tree",
+            "allowed_values": [
+              "tree",
+              "rooted_tree",
+              "canonical_labeling",
+              "isomorphism"
+            ],
+            "description": "mode"
+          },
+          {
+            "name": "other_graph",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "description": "other graph"
+          },
+          {
+            "name": "root",
+            "type": "vertex_id",
+            "required": false,
+            "default": null,
+            "description": "root"
+          },
+          {
+            "name": "other_root",
+            "type": "vertex_id",
+            "required": false,
+            "default": null,
+            "description": "other root"
+          },
+          {
+            "name": "label_semantics",
+            "type": "enum",
+            "required": false,
+            "default": "unlabeled",
+            "allowed_values": [
+              "unlabeled",
+              "vertex_type"
+            ],
+            "description": "label semantics"
+          }
+        ],
+        "required_outputs": [],
+        "optional_outputs": [
+          {
+            "name": "isomorphic",
+            "type": "boolean",
+            "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
+          },
+          {
+            "name": "mapping",
+            "type": "cross_graph_mapping",
+            "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+          },
+          {
+            "name": "canonical_graph",
+            "type": "graph",
+            "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+          },
+          {
+            "name": "canonical_mapping",
+            "type": "cross_graph_mapping",
+            "description": "Original typed source IDs to canonical integer targets."
+          },
+          {
+            "name": "canonical_id",
+            "type": "string",
+            "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
+          }
+        ],
+        "solution_semantics": {
+          "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
+          "exactness": "exact",
+          "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+          "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+          "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
+        },
+        "validation_rules": [
+          "Validate canonical relabeling against original normalized adjacency and labels.",
+          "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+          "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+          "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
+        ],
+        "edge_cases": [
+          "Undefined mathematical quantities follow the null or error policy stated above.",
+          "Empty and disconnected inputs follow the selected upstream function domain.",
+          "Loop and parallel-edge policies are explicit in the problem statement."
+        ],
+        "evaluation_metrics": {
+          "correctness": [
+            "independent small fixture",
+            "typed external IDs",
+            "public API provenance"
+          ],
+          "performance": [
+            "wall time",
+            "peak memory"
+          ]
+        }
+      },
+      "operation_ids": [
+        "graph-isomorphism-canonical-labeling"
+      ],
+      "research_algorithms": [
+        {
+          "paper_id": "nauty_2_9_3",
+          "title": "Nauty dense canonical labeling",
+          "year": null,
+          "venue": null,
+          "publication_url": null,
+          "code_url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+          "collection_metadata": null,
+          "note": null
+        }
+      ]
     }
   ],
   "operations": [
@@ -12567,7 +12720,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -12601,7 +12754,7 @@
         {
           "id": "libcugraph-sampled-betweenness",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -13056,7 +13209,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -13662,7 +13815,7 @@
         {
           "id": "libcugraph-ensemble-clustering-ecg",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -13690,7 +13843,7 @@
         {
           "id": "libcugraph-leiden-community-detection",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -13714,7 +13867,7 @@
         {
           "id": "libcugraph-louvain-modularity-optimization",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -13893,7 +14046,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -14026,7 +14179,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -14706,7 +14859,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -15992,6 +16145,103 @@
       "evidence_status": "requires_matching_validation_report"
     },
     {
+      "id": "graph-isomorphism-canonical-labeling",
+      "problem_id": "graph_isomorphism_canonical_labeling",
+      "family": "similarity",
+      "title": "Compare graphs and compute canonical labels",
+      "description": "Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.",
+      "input_kind": "graph",
+      "parameters": {
+        "mode": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "tree",
+          "choices": [
+            "tree",
+            "rooted_tree",
+            "canonical_labeling",
+            "isomorphism"
+          ]
+        },
+        "other_graph": {
+          "kind": "object",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "root": {
+          "kind": "vertex_id",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "other_root": {
+          "kind": "vertex_id",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "label_semantics": {
+          "kind": "string",
+          "required": false,
+          "nullable": false,
+          "default": "unlabeled",
+          "choices": [
+            "unlabeled",
+            "vertex_type"
+          ]
+        }
+      },
+      "output_ports": {
+        "isomorphic": {
+          "type": "scalar",
+          "availability": "runtime_checked"
+        },
+        "mapping": {
+          "type": "cross_graph_mapping",
+          "availability": "runtime_checked"
+        },
+        "canonical_graph": {
+          "type": "graph",
+          "availability": "runtime_checked"
+        },
+        "canonical_mapping": {
+          "type": "cross_graph_mapping",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "nauty",
+          "device": "cpu",
+          "compiled": false,
+          "runtime": "native",
+          "language": "C",
+          "library": "nauty & Traces",
+          "quality": "exact",
+          "license": "Apache-2.0",
+          "source": "https://pallini.di.uniroma1.it",
+          "source_commit": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "normalization": "drop loops; collapse parallel edges; ignore weights/edge labels",
+            "labels": "unlabeled or exact vertex type colors",
+            "tree_modes": "nonempty undirected trees; roots optional pair or required in rooted_tree",
+            "general_modes": "directed or undirected graphs, including empty/disconnected; canonical_labeling takes one graph; isomorphism requires other_graph",
+            "canonical_namespace": "nauty-2.9.3-dense-v1; compare forms only within same backend/version/options",
+            "matrix_limit": "128 MiB per dense matrix; two matrices plus nauty workspace",
+            "upstream_entrypoint": "densenauty; unchanged upstream algorithms",
+            "license_file": "library/third_party/nauty/COPYRIGHT"
+          }
+        }
+      ],
+      "quality": "exact",
+      "implementation_language": "c++/cuda",
+      "evidence_status": "requires_matching_validation_report"
+    },
+    {
       "id": "graph-learning",
       "problem_id": "graph_classification_regression",
       "family": "learning",
@@ -16686,7 +16936,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -17056,7 +17306,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17450,7 +17700,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17618,7 +17868,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17771,7 +18021,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -18266,7 +18516,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -18282,7 +18532,7 @@
         {
           "id": "libcugraph-overlap-coefficient-link",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -18304,7 +18554,7 @@
         {
           "id": "libcugraph-sorensen-dice-link",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -18536,7 +18786,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21017,7 +21267,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21289,7 +21539,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21987,7 +22237,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -22521,7 +22771,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -22698,7 +22948,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -23470,7 +23720,7 @@
         {
           "id": "libcugraph-vertex-triangle-counting",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",

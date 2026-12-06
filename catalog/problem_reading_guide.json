@@ -373,5 +373,10 @@
     "formula": "deg_S(v) >= |S| - k for all v in S; no proper superset qualifies.",
     "notation": "S is a vertex subset with at least minimum_size vertices. k counts the vertex itself among its allowed non-neighbors.",
     "question": "How many maximal k-plexes of size at least q are in this graph?"
+  },
+  "graph_isomorphism_canonical_labeling": {
+    "formula": "G and H are isomorphic when a bijection f:V(G)→V(H) preserves adjacency, direction and selected vertex types. Equal full canonical forms from the same backend/version/options establish isomorphism.",
+    "notation": "G and H are normalized simple graphs. Source and target mappings retain typed external IDs; canonical graph vertices use synthetic integers. The default tree mode requires nonempty undirected trees; explicit isomorphism and canonical_labeling modes allow general graphs. Loops are dropped, parallel edges collapse, and weights/edge labels are ignored.",
+    "question": "Are these graphs the same up to vertex relabeling, or what is a stable canonical form within one backend namespace?"
   }
 }

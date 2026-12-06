@@ -43,7 +43,7 @@ Each unordered triple is counted once after the contract's normalization.
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` (optional build) | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting`, `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting` (optional build), `tot` (optional build), `wetric` (optional build), `cugraph` (python; optional) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 

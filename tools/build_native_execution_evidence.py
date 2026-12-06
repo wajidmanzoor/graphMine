@@ -167,7 +167,7 @@ def build_record(build, source_root, directory, junit):
             # report cannot establish the CUDA-hidden CPU profile evidence.
             if declared["device"] != report["device"]:
                 continue
-            if backend.startswith(("networkit", "lagraph", "metis", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar")) or backend in {"cuplex", "fastqc"}:
+            if backend.startswith(("networkit", "lagraph", "metis", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar")) or backend in {"cuplex", "fastqc"}:
                 assert json.loads(metadata.read_text()).get("native_workers") == worker_inventory, (
                     "Report does not bind the currently selected native workers"
                 )
