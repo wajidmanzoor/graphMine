@@ -1,0 +1,220 @@
+{
+  "generated_at_utc": "2026-12-06T03:56:00.884335+00:00",
+  "status": "shared completion pending",
+  "full_extension_complete": false,
+  "package_source_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+  "native_evidence_commit": "9b07f2f8",
+  "inventory_counts": {
+    "supplied_rows": 444,
+    "fixture_backed_rows": 220,
+    "unique_unintegrated_rows": 221,
+    "unintegrated_rows_including_exclusions": 224,
+    "covered_rows_with_named_scope_gaps": 43,
+    "additional_attribution_or_guarantee_qualifications": 9
+  },
+  "reports": {
+    "native": {
+      "path": "validation/extension/checkpoint/final/summary.json",
+      "sha256": "2f1fd25120c873c9e81a4c1a042e5acef8d50b1847a5e8d2d4e496f2703743af",
+      "reported_commit": "ea224fc5b0b2dfeebad747364a763e33a6f3e8fd",
+      "status": "passed",
+      "profiles": {
+        "cpu": 126,
+        "gpu": 27
+      },
+      "suites": {
+        "all-cpu": {
+          "tests": 817,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 0,
+          "passed": 817,
+          "wall_seconds": 27.504
+        },
+        "all-ctest": {
+          "tests": 53,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 0,
+          "passed": 53,
+          "wall_seconds": 20.0
+        },
+        "gpu0": {
+          "tests": 255,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 0,
+          "passed": 255,
+          "wall_seconds": 19.574
+        },
+        "gpu1": {
+          "tests": 255,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 0,
+          "passed": 255,
+          "wall_seconds": 43.921
+        },
+        "off-cpu": {
+          "tests": 817,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 0,
+          "passed": 817,
+          "wall_seconds": 23.898
+        },
+        "off-ctest": {
+          "tests": 76,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "disabled": 17,
+          "passed": 59,
+          "wall_seconds": 15.0
+        }
+      },
+      "oracle_requests_per_build": 129076,
+      "installed_calls": 100,
+      "worker_count": 12
+    },
+    "gpu0": {
+      "path": "validation/extension/shared-checkpoint/gpu-0-native-ingestion-summary.json",
+      "sha256": "4130255df366e15c782caf65b13802da4ee26df2694838456f664bf52e585d95",
+      "reported_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "status": "passed",
+      "counts": {
+        "tests": 1683,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "wall_seconds": 48.311,
+      "source_stability": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      },
+      "bound_files_unchanged": true
+    },
+    "gpu1": {
+      "path": "validation/extension/shared-checkpoint/gpu-1-native-ingestion-summary.json",
+      "sha256": "68a6fc01dda845258d6baa37cbbd70f8eb7bdefaeed95c16a65a69159437c878",
+      "reported_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "status": "passed",
+      "counts": {
+        "tests": 1683,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "wall_seconds": 48.088,
+      "source_stability": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      },
+      "bound_files_unchanged": true
+    },
+    "installed_wheel": {
+      "path": "validation/extension/shared-checkpoint/installed-wheel/summary.json",
+      "sha256": "a1f79541f3bc0684bdc7cfe2833c83ea9ac1b8b217a63268df8e172f19dd4bd4",
+      "reported_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "status": "passed",
+      "fixtures_passed": 365,
+      "additional_default_regressions": {
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "default-regression-summary.json"
+      },
+      "package_file_count": 118,
+      "package_bytes_match": true,
+      "timings": {
+        "cpu": 13.872044189018197,
+        "gpu": 6.891003014054149
+      }
+    },
+    "python_full": {
+      "path": "validation/extension/shared-checkpoint/cpu-native-ingestion-summary.json",
+      "sha256": "35857a7a2351143f585d3f1f4a472ae6e6160f7bfe53e5756e729bbc6ac49c8a",
+      "reported_commit": "4156d2a9b72ba02445e7ffdcf3ce7d719ab87b64",
+      "status": "passed",
+      "counts": {
+        "tests": 30307,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 98
+      },
+      "wall_seconds": 797.002,
+      "source_stability": {
+        "sources_unchanged_during_run": true,
+        "contracts_unchanged_during_run": true
+      },
+      "bound_files_unchanged": true
+    },
+    "agent_full": {
+      "path": "validation/extension/shared-checkpoint/agent-full-summary.json",
+      "sha256": "e2b7b310b934fa21d84763e7242fe410ba98b005b7e39e2c8fe822d1b079cafc",
+      "reported_commit": "c0e509e27b681f63301cc3357381865b3af13ae9",
+      "status": "pending; report is a superseded interrupted attempt",
+      "superseded_counts": {
+        "tests": 338,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 15
+      },
+      "superseded_wall_seconds": 397.306
+    },
+    "phase6": {
+      "path": "validation/extension/shared-checkpoint/phase6/run.json",
+      "sha256": "29552249eb451a6835e78596e9834d3fe9351e586312ef3e3e236f1c221df6f1",
+      "reported_commit": "9b07f2f85d528a3ada2ad55253a6e85cccc51c3a",
+      "status": "running or incomplete",
+      "steps": [
+        {
+          "name": "runtime-fixtures",
+          "exit_code": 0,
+          "wall_seconds": 1.121,
+          "log": "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/runtime-fixtures.log",
+          "command": [
+            "/tmp/graphmine-extension-gpu-checkpoint-venv/bin/python",
+            "tools/validate_offline_python_twins.py",
+            "--output",
+            "/home/wajid/projects/graphDatabaseAgent/graphMine-ext6-checkpoint/validation/extension/shared-checkpoint/phase6/python-runtime-evidence.json"
+          ]
+        }
+      ],
+      "eligible_problems": null,
+      "benchmark_summary": null,
+      "full_phase6_coverage_complete": false
+    }
+  },
+  "environment_repairs": [
+    "Temporary GPU environment now executes the unchanged installed CUDA-bindings and numba-cuda .pth hooks; initial missing numba.cuda.core caused168 failures on each GPU.",
+    "Temporary CPU/agent interpreter now has a local .pth for the tested agent/package source so child processes that clear PYTHONPATH can import the application; two semantic tests pass after repair."
+  ],
+  "source_correction": "The registry now preserves all73 pre-extension reference defaults. Nine had drifted to newly added providers; explicit backend requests are unchanged.21 unified-catalog and2 existing exact-oracle checks passed before the shared rerun.",
+  "reused_work": [
+    "Nine pinned native dependency caches verified/reused.",
+    "Native binaries,42 independent oracle suites per build,53/59 enabled CTest checks and100 installed C/C++ calls reused after the Python-only default-selection fix; package-bound native fixtures/audits refreshed.",
+    "Shared broad suites replace per-library repetition; repeat runs were required only by the confirmed default-selection regression and test environment failures."
+  ],
+  "production_selection": "native ordering; review-only model output stays isolated",
+  "dataset_studio_modified": false,
+  "agent_catalog_correction": {
+    "commit": "9966ceef",
+    "files": [
+      "graphmine_catalog.json",
+      "library/manifests/graphmine_catalog.json"
+    ],
+    "scope": "Regenerate missing graph-reordering formal topic in legacy agent catalogs; source edits were outside frozen package/native hash inventories.",
+    "focused_passed": 156,
+    "focused_skipped": 6,
+    "seconds": 8.05,
+    "broad_run_relationship": "Focused affected-module checks complement the already-running full agent suite."
+  }
+}
