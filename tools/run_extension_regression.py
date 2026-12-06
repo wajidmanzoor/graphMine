@@ -49,7 +49,7 @@ if args.suite == 'gpu':
     label = f'gpu-{args.gpu_index}-native-ingestion'
     env.update(CUDA_VISIBLE_DEVICES=str(args.gpu_index), GRAPHMINE_TEST_DEVICE='gpu',
                GRAPHMINE_CASE_SHARD=f'{args.gpu_index}/2', GRAPHMINE_TEST_CUPY='1',
-               GRAPHMINE_TEST_EXTENSION_GPU='1')
+               GRAPHMINE_TEST_EXTENSION_GPU='1', GRAPHMINE_TEST_PRIVATE_FORK='1')
 xml = reports / (label + '.xml') if args.suite == 'agent' else root / 'validation/python_analytics' / (label + '.xml')
 command = [interpreter, '-m', 'pytest', '-q']
 if args.suite == 'agent':
