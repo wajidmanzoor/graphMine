@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link installed C and C++ consumers and verify all seven NetworKit profiles."""
+"""Link installed C and C++ consumers and verify NetworKit or LAGraph profiles."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +16,7 @@ def sha(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def validate(prefix, output):
+def validate(prefix, output, dependency="networkit"):
     prefix, output = prefix.resolve(), output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = output / "consumer"
@@ -79,14 +79,19 @@ int main(void) {
              ("eigenvector-centrality", {"max_iterations": None}),
              ("katz-centrality", {"max_iterations": None, "baseline_mode": "neighbor_offset"}),
              ("community-detection", {"method": "label_propagation", "seed": 42})]
+    if dependency == "lagraph":
+        cases = [("local-clustering-coefficient", {}),
+                 ("community-detection", {"method": "label_propagation"})]
+    pin = ("7543de1f310371c540c23ff5da82705aa4e94ea0" if dependency == "lagraph"
+           else "81664f058c5fab70683cd76e61202e76db0acf91")
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "backend": "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
                  "device": "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
                    if k not in {"GRAPHMINE_WORKER_DIR", "LD_LIBRARY_PATH", "LD_PRELOAD"}}
     environment["CUDA_VISIBLE_DEVICES"] = ""
-    worker = prefix / "libexec/graphmine/graphmine-worker-networkit"
+    worker = prefix / ("libexec/graphmine/graphmine-worker-" + dependency)
     libraries = list((prefix / "lib").glob("libgraphmine_runtime.so.*"))
     library = next(p.resolve() for p in libraries if p.is_file())
     before = {str(p): sha(p) for p in [worker, library]}
@@ -106,7 +111,7 @@ int main(void) {
         for request, row in zip(requests, rows):
             assert "error" not in row, row
             assert row["backend"]["id"] == request["backend"]
-            assert row["backend"]["source_commit"] == "81664f058c5fab70683cd76e61202e76db0acf91"
+            assert row["backend"]["source_commit"] == pin
             assert row["backend"]["runtime"] == "native" and row["backend"]["device"] == "cpu"
             assert row["complete"] and all(p["complete"] for p in row["ports"].values())
             problem = request["problem"]
@@ -123,16 +128,18 @@ int main(void) {
                 values = {r["vertex"]: r["score"] for r in row["ports"]["scores"]["value"]}
                 assert set(values) == set(ids) and all(abs(v - expected) < 1e-10 for v in values.values())
         trace_text = trace.read_text()
-        assert trace_text.count("libexec/graphmine/graphmine-worker-networkit") == len(requests)
+        assert trace_text.count("libexec/graphmine/graphmine-worker-" + dependency) == len(requests)
         assert "python" not in trace_text
         result_file = output / f"{language}-results.json"
         result_file.write_text(json.dumps(rows, indent=2) + "\n")
         runs.append({"language": language, "requests": len(rows), "executable_sha256": sha(executable),
                      "execve_log": str(trace), "execve_sha256": sha(trace), "results_sha256": sha(result_file)})
     assert before == {p: sha(p) for p in before}
-    for relative in ["License.txt", "tlx/LICENSE", "ttmath/COPYRIGHT", "dhb/LICENSE"]:
-        assert (prefix / "share/graphmine/licenses/networkit" / relative).is_file()
-    report = {"scope": "Installed C and C++17 targets, all seven native NetworKit profiles",
+    notices = (["networkit/" + p for p in ["License.txt", "tlx/LICENSE", "ttmath/COPYRIGHT", "dhb/LICENSE"]]
+               if dependency == "networkit" else ["lagraph/LICENSE", "lagraph/deps/json_h/LICENSE", "graphblas/LICENSE", "graphblas/cpu_features/LICENSE"])
+    for relative in notices:
+        assert (prefix / "share/graphmine/licenses" / relative).is_file()
+    report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
               "passed_calls": sum(r["requests"] for r in runs), "binaries": before,
               "installed_workers_observed_in_execve": True, "binaries_unchanged": True,
               "validator_sha256": sha(__file__), "runs": runs}
@@ -144,5 +151,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dependency", choices=["networkit", "lagraph"], default="networkit")
     args = parser.parse_args()
-    validate(args.prefix, args.output)
+    validate(args.prefix, args.output, args.dependency)

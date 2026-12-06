@@ -150,15 +150,24 @@ std::string backend_support_reason(const std::string& problem, const std::string
     const bool labels = args.contains("method") && args.at("method") == "label_propagation";
     if (!labels && args.contains("label_propagation_iterations"))
       return "label_propagation_iterations requires method=label_propagation";
-    if (labels != (backend == "networkit-label-propagation-lpa"))
-      return labels ? "Label propagation requires the NetworKit LPA backend"
-                    : "The NetworKit LPA backend requires method=label_propagation";
+    if (labels != (backend == "networkit-label-propagation-lpa" || backend == "lagraph"))
+      return labels ? "Label propagation requires a label-propagation backend"
+                    : "This backend requires method=label_propagation";
     if (labels) {
       if (graph.directed()) return "Label propagation requires undirected input";
       if ((args.contains("quality_function") && args.at("quality_function") != "modularity") ||
           (args.contains("resolution") && number(args.at("resolution"), "resolution") != 1) ||
           (args.contains("solution_quality") && args.at("solution_quality") != "heuristic"))
         return "Label propagation is heuristic; only diagnostic modularity at resolution=1 is supported";
+      if (backend == "lagraph") {
+        if (args.contains("weight_mode") && args.at("weight_mode") != "unweighted")
+          return "LAGraph CDLP supports unweighted label propagation only";
+        if (args.contains("seed") && uint(args.at("seed"), "seed") != 0)
+          return "LAGraph CDLP is deterministic and accepts only seed=0";
+        if (args.contains("label_propagation_iterations") &&
+            uint(args.at("label_propagation_iterations"), "label iterations") > static_cast<std::uint64_t>(std::numeric_limits<int>::max()))
+          return "LAGraph label-propagation iteration limit must fit a positive int";
+      }
       return {};
     }
   }
@@ -189,7 +198,7 @@ std::string backend_support_reason(const std::string& problem, const std::string
         return "The pinned cuGraph n-1-source rescaling is inconsistent; use at most n-2 sources or all n";
     }
   }
-  if (backend == "networkit") return {};
+  if (backend == "networkit" || backend == "lagraph") return {};
   if (backend == "cpp") return {};
   if (original_extension_backend(problem, backend))
     return original_extension_support(problem, backend, graph, args, work);

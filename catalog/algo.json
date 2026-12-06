@@ -1855,7 +1855,7 @@
   "community-detection": {
     "cpp": {
       "title": "Divide a network into communities — cpp",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -1872,7 +1872,7 @@
     },
     "networkit-label-propagation-lpa": {
       "title": "Divide a network into communities — networkit-label-propagation-lpa",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "networkit-label-propagation-lpa",
       "device": "cpu",
       "runtime": "native",
@@ -1897,9 +1897,32 @@
         "license_file": "library/third_party/networkit/upstream/License.txt"
       }
     },
+    "lagraph": {
+      "title": "Divide a network into communities — lagraph",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "lagraph",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "LAGraph / SuiteSparse:GraphBLAS",
+      "quality": "approximate",
+      "license": "BSD-2-Clause AND Apache-2.0",
+      "source": "https://github.com/GraphBLAS/LAGraph",
+      "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "limits": {
+        "profile_quality": "parameter_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "method": "label_propagation explicitly required",
+        "weight_mode": "unweighted only",
+        "seed": "deterministic smallest-label ties; seed=0 only",
+        "label_propagation_iterations": "positive int <= INT_MAX; executed count and stability not reported by upstream",
+        "quality_score": "diagnostic modularity at resolution 1; not an optimization claim",
+        "license_file": "library/third_party/lagraph/upstream/LICENSE"
+      }
+    },
     "gleiden": {
       "title": "Divide a network into communities — gleiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "gleiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1917,7 +1940,7 @@
     },
     "parallel-louvain": {
       "title": "Divide a network into communities — parallel-louvain",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-louvain",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1936,7 +1959,7 @@
     },
     "parallel-leiden": {
       "title": "Divide a network into communities — parallel-leiden",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-leiden",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1955,7 +1978,7 @@
     },
     "parallel-leiden-plus": {
       "title": "Divide a network into communities — parallel-leiden-plus",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "parallel-leiden-plus",
       "device": "gpu",
       "execution": "original native CUDA adapter; runtime profile and output checks",
@@ -1974,7 +1997,7 @@
     },
     "networkx": {
       "title": "Divide a network into communities — networkx",
-      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls upstream PLP and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
       "backend_id": "networkx",
       "device": "cpu",
       "runtime": "python",
@@ -3643,6 +3666,28 @@
         "weights": "ignored",
         "average_scope": "all vertices, including degree below two",
         "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "lagraph": {
+      "title": "Measure neighbor clustering and transitivity — lagraph",
+      "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+      "backend_id": "lagraph",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C/C++",
+      "library": "LAGraph / SuiteSparse:GraphBLAS",
+      "quality": "exact",
+      "license": "BSD-2-Clause AND Apache-2.0",
+      "source": "https://github.com/GraphBLAS/LAGraph",
+      "source_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "direction": "simple undirected projection",
+        "weight_mode": "unweighted only",
+        "arithmetic": "upstream float64 local coefficients; signed-64-bit-bounded wedge/triangle counts",
+        "normalization": "drop loops and parallel duplicates; degree below two is zero; average includes all vertices",
+        "license_file": "library/third_party/lagraph/upstream/LICENSE"
       }
     }
   },

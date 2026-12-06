@@ -122,7 +122,7 @@
     "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
     "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
     "ordering": "No ordering is required.",
-    "label_propagation": "Explicit method=label_propagation uses the pinned upstream PLP algorithm, one thread, update threshold zero, undirected nonnegative weighted or unweighted simple input. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+    "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
   },
   "validation_rules": [
     "Every vertex belongs to exactly one nonempty community.",

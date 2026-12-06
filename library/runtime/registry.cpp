@@ -118,6 +118,15 @@ const std::vector<Problem>& definitions() {
     };
     auto closeness_backends = networkit_exact;
     closeness_backends.push_back(boost_backend("boost"));
+    const auto lagraph_backend = [](const char* quality) {
+      return json::object{{"id", "lagraph"}, {"device", "cpu"}, {"compiled", lagraph_compiled()},
+          {"runtime", "native"}, {"language", "C/C++"}, {"library", "LAGraph / SuiteSparse:GraphBLAS"},
+          {"quality", quality}, {"license", "BSD-2-Clause AND Apache-2.0"},
+          {"source", "https://github.com/GraphBLAS/LAGraph"},
+          {"source_commit", "7543de1f310371c540c23ff5da82705aa4e94ea0"}};
+    };
+    auto clustering_backends = networkit_exact;
+    clustering_backends.push_back(lagraph_backend("exact"));
     auto shortest_path_backends = gpu;
     shortest_path_backends.push_back(json::object{{"id", "lemon"}, {"device", "cpu"},
         {"compiled", lemon_compiled()}, {"runtime", "native"}, {"language", "C++"},
@@ -782,7 +791,7 @@ const std::vector<Problem>& definitions() {
               "with rational objectives; heuristic mode uses seeded positive-gain vertex moves and "
               "makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted "
               "parallel edges. CPM is internal edge weight minus resolution times within-part "
-              "vertex pairs. Explicit label_propagation instead calls upstream PLP and reports "
+              "vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports "
               "modularity as a diagnostic, without a modularity-optimization claim.",
               {{"quality_function", choice("modularity", {"modularity", "constant_potts_model"})},
                {"resolution", real(1, 0)},
@@ -792,7 +801,7 @@ const std::vector<Problem>& definitions() {
                {"method", choice("objective_optimization", {"objective_optimization", "label_propagation"})},
                {"label_propagation_iterations", positive(1000)}},
               {{"partition", port("vertex_partition")}, {"groups", port("vertex_groups")}},
-              {networkit_backend("networkit-label-propagation-lpa", "approximate")}),
+              {networkit_backend("networkit-label-propagation-lpa", "approximate"), lagraph_backend("approximate")}),
          community_detection},
         {card("balanced-partitioning", "balanced_graph_partitioning",
               "Split a graph into balanced groups with few crossing edges",
@@ -1041,7 +1050,7 @@ const std::vector<Problem>& definitions() {
               {{"direction_mode", choice("undirected_projection", {"undirected_projection"})},
                {"weight_mode", choice("unweighted", {"unweighted"})}},
               {{"scores", port("vertex_scores")}, {"transitivity", port("scalar")},
-               {"average_clustering", port("scalar")}}, networkit_exact, false), local_clustering_coefficient},
+               {"average_clustering", port("scalar")}}, clustering_backends, false), local_clustering_coefficient},
         {card("hits", "hits_hubs_authorities", "Rank hubs and authorities",
               "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
               {{"tolerance", real(1e-9, 0)}, {"max_iterations", positive(1000)}},

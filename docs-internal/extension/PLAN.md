@@ -1,5 +1,7 @@
 # Extension integration plan — gate S1
 
+Latest update (2026-12-06 UTC): S3 inclusion approved; 399 integrate, 29 source-present, 14 deferred and 2 rejected rows. Four-hour target: 04:19 UTC. LAGraph focused checks passed; broad acceptance is shared with subsequent libraries. See STATUS.md and high_lagraph_checks.json. The Phase 0 counts below are historical.
+
 Prepared on `expandLib` from `bbe01c14b598450092441ab3b7ea35c04b27a002`.
 The original Phase 0 inventory below was approved at S1 with the user's **go**.
 It records the pre-implementation state; later batch changes are recorded in the

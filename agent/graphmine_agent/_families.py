@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "b51034de4d4bc21cc5326be9be2d0074f4bc0adf5bdfd69c9981ada4a668167a"
+SOURCE_SHA256 = "6686520b952b89181b718261094719444679eef1b211012941d50d8a83521161"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -409,7 +409,11 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                         'global-optimum claim. Drop loops and collapse '
                                                         'unweighted or sum weighted parallel edges. CPM is '
                                                         'internal edge weight minus resolution times '
-                                                        'within-part vertex pairs.',
+                                                        'within-part vertex pairs. Explicit '
+                                                        'label_propagation instead calls an upstream '
+                                                        'label-propagation method and reports modularity as '
+                                                        'a diagnostic, without a modularity-optimization '
+                                                        'claim.',
                                          'topic': 'community_detection'},
                  'seeded-local-community': {'title': 'Find a community around required seeds',
                                             'description': 'Heuristic personalized-PageRank '

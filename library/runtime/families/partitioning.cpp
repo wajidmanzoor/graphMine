@@ -101,13 +101,13 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   }
   std::vector<std::size_t> selected(n);
   std::iota(selected.begin(), selected.end(), 0);
-  const bool labels = backend == "networkit-label-propagation-lpa";
+  const bool labels = backend == "networkit-label-propagation-lpa" || backend == "lagraph";
   const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
-  std::uint64_t label_iterations = 0;
+  std::optional<std::uint64_t> label_iterations;
   if (labels) {
     const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
                                      weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
-    const auto response = networkit_call(input, weight_mode == "edge_weight", "label_propagation",
+    const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, weight_mode == "edge_weight", "label_propagation",
                                         {{"max_iterations", label_limit}, {"seed", seed}}, work);
     const auto& assignment = response.at("assignment").as_array();
     if (assignment.size() != n) throw Failure("correctness_mismatch", "Incomplete label-propagation partition");
@@ -115,7 +115,8 @@ json::object community_detection(const Graph& graph, const json::object& args, c
       selected[v] = uint(assignment[v], "community label");
       if (selected[v] >= n) throw Failure("correctness_mismatch", "Invalid upstream community label");
     }
-    label_iterations = uint(response.at("iterations"), "label iterations");
+    if (!response.at("iterations").is_null())
+      label_iterations = uint(response.at("iterations"), "label iterations");
   } else if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
   Exact best = 0;
   bool optimal = n == 0 || total == 0;
@@ -230,11 +231,13 @@ json::object community_detection(const Graph& graph, const json::object& args, c
     result.at("parameters").as_object()["method"] = "label_propagation";
     result.at("parameters").as_object()["label_propagation_iterations"] = label_limit;
     auto& diagnostics = result.at("diagnostics").as_object();
-    diagnostics["arithmetic"] = "float64 label weights; exact rational diagnostic modularity";
+    diagnostics["arithmetic"] = backend == "lagraph" ? "unweighted integer label counts; exact rational diagnostic modularity"
+                                                    : "float64 label weights; exact rational diagnostic modularity";
     diagnostics["quality_score_role"] = "diagnostic; not the label-propagation objective";
     diagnostics["upstream_threads"] = 1;
-    diagnostics["label_iterations"] = label_iterations;
-    diagnostics["label_stability"] = label_iterations < label_limit ? "upstream stopped before cap" : "not certified at cap";
+    diagnostics["label_iterations"] = label_iterations ? json::value(*label_iterations) : json::value(nullptr);
+    diagnostics["label_stability"] = !label_iterations ? "not reported by upstream"
+        : *label_iterations < label_limit ? "upstream stopped before cap" : "not certified at cap";
   }
   return result;
 }

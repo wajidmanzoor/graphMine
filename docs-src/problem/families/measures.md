@@ -39,7 +39,7 @@ Distances follow the selected direction and count hops. Centers attain R and per
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit` | — | Exact |
+| [`eccentricity-diameter-radius`](../explorer.md#problem/eccentricity_diameter_radius) | `networkit` (optional build) | — | Exact |
 
 **`eccentricity-diameter-radius`** — Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.
 
@@ -84,7 +84,7 @@ t(v) counts triangles incident to v in the simple undirected projection. A verte
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` | — | Exact |
+| [`local-clustering-coefficient`](../explorer.md#problem/local_clustering_coefficient) | `networkit` (optional build), `lagraph` | — | Exact |
 
 **`local-clustering-coefficient`** — Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.
 
@@ -106,3 +106,4 @@ The [problem details](../explorer.md#problem/local_clustering_coefficient) list 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - NetworKit local-clustering-coefficient — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- LAGraph LCC — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).

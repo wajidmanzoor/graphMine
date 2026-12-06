@@ -42,11 +42,11 @@ c is the chosen centrality, such as degree, PageRank, or betweenness; these meas
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
 | [`betweenness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `turbo-bc` (optional build), `libcugraph-sampled-betweenness` (optional build), `cugraph` (python; optional) | Backend dependent |
-| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit`, `boost` | — | Exact |
+| [`closeness-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build), `boost` | — | Exact |
 | [`degree-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | — | Exact |
-| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | `libcugraph` (optional build) | Numerical |
-| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | — | Exact |
-| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` | `libcugraph` (optional build) | Numerical |
+| [`eigenvector-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
+| [`harmonic-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | — | Exact |
+| [`katz-centrality`](../explorer.md#problem/centrality_influential_node_mining) | `networkit` (optional build) | `libcugraph` (optional build) | Numerical |
 | [`pagerank`](../explorer.md#problem/centrality_influential_node_mining) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Numerical |
 
 **`betweenness-centrality`** — By default, all-source betweenness excluding endpoints. Preserve direction, drop loops and keep minimum parallel length. CPU supports exact rational scores and strictly positive weighted paths; GPU profiles use unweighted paths with declared floating-point arithmetic. Explicit sample_size selects a source-sampling estimate with disclosed source IDs and no confidence guarantee.

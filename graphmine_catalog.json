@@ -18,7 +18,7 @@
   },
   "scope": {
     "unified_problem_count": 89,
-    "unified_backend_count": 241,
+    "unified_backend_count": 243,
     "catalog_topic_count": 73,
     "library_supported_topic_count": 22,
     "library_unsupported_topic_count": 51,
@@ -5887,7 +5887,7 @@
           "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
-          "label_propagation": "Explicit method=label_propagation uses the pinned upstream PLP algorithm, one thread, update threshold zero, undirected nonnegative weighted or unweighted simple input. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -22963,6 +22963,42 @@
       "license": "BSL-1.0",
       "backend_id": "boost",
       "execution_validation": "Public API fixtures and installed C/C++ consumers passed; current-build admission requires matching reports in catalog/native_execution_evidence.json."
+    },
+    {
+      "topic_id": "community_detection",
+      "paper_id": "2026_lagraph_cdlp",
+      "year": 2026,
+      "venue": "Pinned LAGraph 1.2.2 source",
+      "publication_url": null,
+      "code_url": "https://github.com/GraphBLAS/LAGraph",
+      "code_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "license_file": "library/third_party/lagraph/upstream/LICENSE",
+      "license_note": "BSD-2-Clause LAGraph with Apache-2.0 SuiteSparse:GraphBLAS; bundled permissive notices retained.",
+      "research_collection_only": false,
+      "title": "LAGraph CDLP — unchanged upstream API",
+      "vendored_code_root": "library/third_party/lagraph/upstream",
+      "license": "BSD-2-Clause AND Apache-2.0",
+      "backend_id": "lagraph",
+      "execution_validation": "Adapter work in progress; public-API and checkpoint completion pending.",
+      "notes": "Unchanged upstream entrypoints; focused public API fixtures passed; shared broad regression checkpoint pending."
+    },
+    {
+      "topic_id": "local_clustering_coefficient",
+      "paper_id": "2026_lagraph_lcc",
+      "year": 2026,
+      "venue": "Pinned LAGraph 1.2.2 source",
+      "publication_url": null,
+      "code_url": "https://github.com/GraphBLAS/LAGraph",
+      "code_commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+      "license_file": "library/third_party/lagraph/upstream/LICENSE",
+      "license_note": "BSD-2-Clause LAGraph with Apache-2.0 SuiteSparse:GraphBLAS; bundled permissive notices retained.",
+      "research_collection_only": false,
+      "title": "LAGraph LCC — unchanged upstream API",
+      "vendored_code_root": "library/third_party/lagraph/upstream",
+      "license": "BSD-2-Clause AND Apache-2.0",
+      "backend_id": "lagraph",
+      "execution_validation": "Adapter work in progress; public-API and checkpoint completion pending.",
+      "notes": "Unchanged upstream entrypoints; focused public API fixtures passed; shared broad regression checkpoint pending."
     }
   ]
 }

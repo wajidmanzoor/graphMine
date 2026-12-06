@@ -21,6 +21,7 @@ def native_sources():
         "library/runtime", "library/include", "library/src", "library/cmake", "library/CMakeLists.txt",
         "library/third_party/cugraph/PROVENANCE.json",
         "library/third_party/networkit/PROVENANCE.json",
+        "library/third_party/lagraph/PROVENANCE.json", "library/third_party/graphblas/PROVENANCE.json",
         "library/third_party/lemon/PROVENANCE.json", "library/third_party/lemon/SOURCE_LOCK.json",
         "library/third_party/lemon/upstream",
         "library/third_party/boost_graph/PROVENANCE.json", "library/third_party/boost_graph/SOURCE_LOCK.json",
@@ -52,7 +53,7 @@ def enrich_native(native):
             upstream = artifact.get("code_url") or ("GraphMine" if bid == "cpp" else bid)
             # Preserve existing declarations; an absent license is not inferred
             # from the repository name or a proposed extension dependency pin.
-            backend.update(runtime="native", language="C++" if backend["device"] == "cpu" else "CUDA/C++",
+            backend.update(runtime="native", language=record.get("language", backend.get("language", "C++" if backend["device"] == "cpu" else "CUDA/C++")),
                            library=record.get("library", "graphmine-native" if bid == "cpp" else bid),
                            quality=record.get("quality", quality(card["id"], card["quality"], bid)),
                            license=record.get("license", "NOASSERTION"),

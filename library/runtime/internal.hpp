@@ -80,6 +80,9 @@ Search cpu_bfs(const std::vector<std::vector<VertexIndex>>& adjacency, VertexInd
 
 bool cugraph_compiled() noexcept;
 bool networkit_compiled() noexcept;
+bool lagraph_compiled() noexcept;
+json::object lagraph_call(const WeightedGraph& graph, bool weighted, const std::string& operation,
+                         const json::object& parameters, Work& work);
 bool lemon_compiled() noexcept;
 json::object lemon_shortest_paths(const Graph&, const json::object&, Work&);
 bool boost_graph_compiled() noexcept;

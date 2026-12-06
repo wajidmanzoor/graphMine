@@ -144,3 +144,18 @@ def test_boost_closeness_matches_upstream_python_twin(directed):
     ref.add_edges_from(edges)
     result = run("closeness-centrality", graph, backend="boost", device="cpu")
     assert {r["vertex"]: r["score"] for r in result["ports"]["scores"]["value"]} == pytest.approx(nx.closeness_centrality(ref), abs=1e-12)
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_LAGRAPH") != "1",
+                   reason="Native LAGraph parity requires the enabled dependency")
+@pytest.mark.parametrize("directed", [False, True])
+def test_lagraph_clustering_matches_upstream_python_twin(directed):
+    nx = pytest.importorskip("networkx")
+    vertices = [0, "0", 2**62 + 1, "end", "isolate"]
+    edges = [(vertices[i], vertices[(i+1) % 4]) for i in range(4)] + [(0, 2**62 + 1)]
+    graph = Graph.from_edges(edges, vertices=vertices, directed=directed)
+    ref = nx.Graph()
+    ref.add_nodes_from(vertices)
+    ref.add_edges_from(edges)
+    result = run("local-clustering-coefficient", graph, backend="lagraph", device="cpu")
+    assert {r["vertex"]: r["score"] for r in result["ports"]["scores"]["value"]} == pytest.approx(nx.clustering(ref), abs=1e-12)
