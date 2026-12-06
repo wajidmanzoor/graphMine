@@ -138,7 +138,7 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `networkx` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (python; optional), `networkx` (python; optional), `pyg` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -165,6 +165,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Ego-network extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Induced subgraph extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Pinned PyTorch Geometric induced-subgraph pyg](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- [Pinned DGL induced-subgraph](https://github.com/dmlc/dgl). DGL2.5 pinned original CPU build, 2026 · [Author code](https://github.com/dmlc/dgl).
 
 ## k-Nearest-Neighbor Graph Construction {#knn_graph_construction}
 

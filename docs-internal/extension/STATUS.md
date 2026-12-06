@@ -51,6 +51,17 @@ This batch validates CPU only. GPU matching329 and GNN link prediction393
 remain pending. [Checks, reused builds, timings and limits](dgl_checks.json).
 Full shared regression and model-selection gates remain pending.
 
+## SciPy focused acceptance
+
+CSV294/378 passed92 focused checks and82 installed-wheel checks. Assignment
+objectives were checked by exhaustive enumeration; sparse eigenpairs were checked
+against independent dense matrices and nativeLAPACK, including isolates and parallel
+weights. The source-verified1.18.1 release replaces the inventory HEAD. Integer
+assignment limits and original Lanczos zero-operator rejection are explicit.
+No native source changed: the DGL CUDA-off build and its53CTest checks were reused,
+with fresh public-API native parity in this batch. [Measured report](scipy_checks.json).
+Full shared regression and model-selection gates remain pending.
+
 ## Latest user instructions — 2026-12-06 UTC
 
 The user requested completion within the next four hours at approximately

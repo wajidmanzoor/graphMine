@@ -43,7 +43,7 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional) | `hungarian-cuda` (optional build) | Exact |
+| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `networkx` (python; optional), `scipy` (python; optional) | `hungarian-cuda` (optional build) | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -67,6 +67,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU Accelerated Maximum Cardinality Matching Algorithms for Bipartite Graphs](https://doi.org/10.1007/978-3-642-40047-6_84). Euro-Par 2013, 2013 · [Author code](http://tda.gatech.edu/software/matchmaker2/index.html).
 - [Fast block distributed CUDA implementation of the Hungarian algorithm](https://github.com/paclopes/HungarianGPU). Journal of Parallel and Distributed Computing, 2019 · [Author code](https://github.com/paclopes/HungarianGPU).
 - cuGraph Dense Hungarian assignment — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned SciPy bipartite-matching scipy](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
 
 ## General-Graph Weighted Matching {#general_graph_weighted_matching}
 

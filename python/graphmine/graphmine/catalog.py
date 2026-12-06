@@ -237,6 +237,11 @@ def python_catalog(contracts=None):
         if bid == "nx-cugraph":
             from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
+        scipy_extension = (identifier == "bipartite-matching" and bid == "scipy") or bid in {"scipy-lanczos-lobpcg-sparse-eigensolvers", "scipy-lobpcg"}
+        if scipy_extension:
+            limits.update(dependency_extra="scipy-extension", source_pin_status="Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified")
+            if identifier == "bipartite-matching": limits.update(max_vertices_per_side=1000, max_edges=100000, weights="integers with absolute value<=1e9; exact totals<=1e12")
+            else: limits.update(max_vertices=4000, max_edges=50000, num_eigenpairs="k<n; LOBPCG also n>=5k", zero_laplacian="unsupported by Lanczos; supported by LOBPCG", solver="lobpcg" if bid == "scipy-lobpcg" else "eigsh", iteration_cap=1000 if bid == "scipy-lobpcg" else 10000)
         if provider == "dgl":
             limits.update(dependency_extra="dgl", runtime_install="tools/build_dgl_dependencies.py (the extra installs prerequisites only)", source_pin_status="Pinned Python source, original example models and source-build receipt verified", max_vertices=10000, max_edges=100000)
             if identifier == "node-learning": limits.update(architectures=["dgl_gcn", "dgl_graphsage", "dgl_gat"], layers=2, fixed_dropout="original GCN/GraphSAGE0.5; GAT0.6", sage_aggregation="gcn", gat_heads=[8,1])
@@ -250,7 +255,7 @@ def python_catalog(contracts=None):
             "id": bid, "device": "gpu" if gpu else "cpu",
             "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)
