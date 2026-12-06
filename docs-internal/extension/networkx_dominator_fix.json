@@ -1,0 +1,48 @@
+{
+  "status": "focused correction passed; next aggregate source-bound acceptance pending",
+  "backend": "networkx",
+  "baseline_commit": "3400bb1a3",
+  "upstream_pin": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+  "source_file": "python/graphmine/graphmine/algorithms/networkx_paths.py",
+  "source_sha256": "b78cc3c281833943f0e048a39c5c0da88d238d38fc675474c947518e514bf7fe",
+  "correction": "Restore the root self-parent in the adapter only; the original upstream solver is called unchanged.",
+  "before": {
+    "tests": "3",
+    "failures": "3",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.799"
+  },
+  "after": {
+    "tests": "52",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "6.534"
+  },
+  "evidence": "validation/extension/networkx-dominator-fix",
+  "new_cases": "Numeric0, string0 and large-integer isolated root; preserve typed IDs, table and port, and unreachable null values.",
+  "reused": "Unchanged pinned NetworkX installation and native runtime; no algorithm source or native binary change.",
+  "installed_wheel_refresh": "pending next aggregate checkpoint",
+  "fixture_row_count_change": 0,
+  "issue": "Pinned NetworkX omits the source vertex from immediate_dominators; GraphMine contract requires root\u2192itself and unreachable\u2192null.",
+  "problem": "dominator-tree",
+  "raw_artifacts": [
+    {
+      "path": "validation/extension/networkx-dominator-fix/after.log.gz",
+      "uncompressed_sha256": "77bf5c8077e717a96617489aa74dd7795f1e63aca597e62f14603e18a97043d0"
+    },
+    {
+      "path": "validation/extension/networkx-dominator-fix/after.xml.gz",
+      "uncompressed_sha256": "7486029514463cf963087d93d17e2d5ffefc179023209abfd068f8e4cc0caf33"
+    },
+    {
+      "path": "validation/extension/networkx-dominator-fix/before-runtime.log.gz",
+      "uncompressed_sha256": "807455b723d69dc71217b810fa6e90455ee9b3fafc01baa0abf0b2fe1986ed16"
+    },
+    {
+      "path": "validation/extension/networkx-dominator-fix/before-runtime.xml.gz",
+      "uncompressed_sha256": "6914b7c169a8218bc8c45b1cb034fea3910dca7f5eac95954a706c88bbcd9d41"
+    }
+  ]
+}
