@@ -115,3 +115,32 @@ def test_lemon_nonnegative_mode_matches_existing_exact_python_twin(directed, sou
     values = [{r["vertex"]: r["distance"] for r in result["ports"]["distances"]["value"]}
               for result in [native, python]]
     assert values[0] == values[1]
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_BOOST_GRAPH") != "1",
+                   reason="Native Boost.Graph parity requires the enabled dependency")
+@pytest.mark.parametrize("directed", [False, True])
+@pytest.mark.parametrize("source", [0, "0", "isolate"])
+def test_boost_nonnegative_mode_matches_existing_exact_python_twin(directed, source):
+    graph = Graph.from_edges([(0, "0", 3), ("0", "tail", 2), (0, "tail", 8)],
+                             vertices=[0, "0", "tail", "isolate"], directed=directed)
+    native, python = [run("single-source-shortest-paths", graph, backend=b, device="cpu",
+                         parameters={"source": source}) for b in ["boost-bellman-ford-negative", "networkx"]]
+    values = [{r["vertex"]: r["distance"] for r in result["ports"]["distances"]["value"]}
+              for result in [native, python]]
+    assert values[0] == values[1]
+
+
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_BOOST_GRAPH") != "1",
+                   reason="Native Boost.Graph parity requires the enabled dependency")
+@pytest.mark.parametrize("directed", [False, True])
+def test_boost_closeness_matches_upstream_python_twin(directed):
+    nx = pytest.importorskip("networkx")
+    vertices = [0, "0", 2**62 + 1, "end", "isolate"]
+    edges = [(vertices[i], vertices[(i+1) % 4]) for i in range(4)] + [(0, 2**62 + 1)]
+    graph = Graph.from_edges(edges, vertices=vertices, directed=directed)
+    ref = nx.DiGraph() if directed else nx.Graph()
+    ref.add_nodes_from(vertices)
+    ref.add_edges_from(edges)
+    result = run("closeness-centrality", graph, backend="boost", device="cpu")
+    assert {r["vertex"]: r["score"] for r in result["ports"]["scores"]["value"]} == pytest.approx(nx.closeness_centrality(ref), abs=1e-12)

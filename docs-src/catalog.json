@@ -1,10 +1,10 @@
 {
   "schema_version": "graphmine-docs-catalog-v1",
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
-  "native_implementation_sha256": "0fad1a20c498f47dbe1d759b84718997b3b80ddbc33ccb9a92adbc1d6779f344",
+  "native_implementation_sha256": "2634f4ef4482184fdd01e3781df0565212e39ed8bf46e816f8e74463eeb13220",
   "source_sha256": {
-    "catalog/algo.json": "89513cab317c33e31e2d75020a9008ce8e6a682974d49c0d82af67fc2131949f",
-    "catalog/artifact_sources.json": "2bec32f9299d1d94ca305d26623c4e830332a4bf6a8e53cb4e4f14f2cede4502",
+    "catalog/algo.json": "1befe9fe9281be998fafd823dcc7708e24ffef8210711d02c38334f0682594e7",
+    "catalog/artifact_sources.json": "fe4583cd3ebc63ee517a03d735292eb4f964f0f91b0d4c2032e60841a594b31a",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "9da25851e7059bed5d4d2da30e485bc8160ce7f23a5746989c4cbc846731ce70",
     "catalog/problems.json": "057a971e054b72d6a6a0fd60881fb3f5afbcaea7ec7844dd6746072b1f477e47",
@@ -89,7 +89,7 @@
     "formal_problems": 73,
     "utility_problems": 1,
     "operations": 89,
-    "research_algorithms": 228
+    "research_algorithms": 230
   },
   "families": [
     {
@@ -681,6 +681,16 @@
           "venue": "Official LEMON 1.3.1 source release",
           "publication_url": null,
           "code_url": "https://lemon.cs.elte.hu",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_boost_graph_bellman_ford",
+          "title": "Boost.Graph bellman ford — unchanged upstream API",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": null,
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -5061,6 +5071,16 @@
           "venue": "Official upstream implementation and API documentation",
           "publication_url": null,
           "code_url": "https://github.com/networkit/networkit",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_boost_graph_closeness",
+          "title": "Boost.Graph closeness — unchanged upstream API",
+          "year": 2026,
+          "venue": "Pinned Boost.Graph source",
+          "publication_url": null,
+          "code_url": "https://github.com/boostorg/graph",
           "collection_metadata": null,
           "note": null
         }
@@ -12237,7 +12257,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -12271,7 +12291,7 @@
         {
           "id": "libcugraph-sampled-betweenness",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -12726,7 +12746,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -12998,6 +13018,28 @@
             "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
             "weights": "unweighted or strictly positive distance",
             "license_file": "library/third_party/networkit/upstream/License.txt"
+          }
+        },
+        {
+          "id": "boost",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "exact",
+            "evidence_status": "requires_matching_validation_report",
+            "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
+            "weights": "unweighted or strictly positive distance; minimum parallel length; drop loops",
+            "direction": "incoming, outgoing or undirected projection",
+            "arithmetic": "long double accumulation and float64 output; reject nonfinite path sums or scores",
+            "scope": "full vector using upstream Dijkstra and closeness; no specialized top-k pruning",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
           }
         }
       ],
@@ -13416,7 +13458,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -14203,7 +14245,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16148,7 +16190,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -16462,7 +16504,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -16856,7 +16898,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -16971,7 +17013,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17124,7 +17166,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "cuGraph",
@@ -17594,7 +17636,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -17799,7 +17841,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -20226,7 +20268,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -20498,7 +20540,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21174,7 +21216,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21708,7 +21750,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",
@@ -21742,6 +21784,28 @@
             "cutoff": "nonnegative, inclusive, applied after solving",
             "arithmetic": "exact rational over admitted binary64 values",
             "license_file": "library/third_party/lemon/upstream/LICENSE"
+          }
+        },
+        {
+          "id": "boost-bellman-ford-negative",
+          "device": "cpu",
+          "compiled": true,
+          "runtime": "native",
+          "language": "C++",
+          "library": "Boost Graph Library",
+          "quality": "exact",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "limits": {
+            "profile_quality": "backend_dependent",
+            "evidence_status": "requires_matching_validation_report",
+            "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+            "negative_cycles": "reject source-reachable cycles in the normalized graph",
+            "normalization": "drop loops; minimum parallel length; preserve direction",
+            "cutoff": "nonnegative, inclusive, applied after solving",
+            "arithmetic": "exact rational over admitted binary64 values",
+            "license_file": "library/third_party/boost_graph/upstream/LICENSE"
           }
         },
         {
@@ -21863,7 +21927,7 @@
         {
           "id": "libcugraph",
           "device": "gpu",
-          "compiled": true,
+          "compiled": false,
           "runtime": "native",
           "language": "CUDA/C++",
           "library": "libcugraph",

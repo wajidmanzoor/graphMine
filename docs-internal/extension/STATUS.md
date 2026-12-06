@@ -1,6 +1,13 @@
-# Extension status — High LEMON batch validated
+# Extension status — High Boost.Graph batch validated
 
 ## User directive: apply the revised testing cadence now
+
+The latest speedup request extends this directive: **share broad Python/agent
+regressions across several consecutive libraries**. Keep focused correctness
+and consumer checks per library, reuse pinned dependency builds, and distinguish
+fixtures passed from full checkpoint completion. Boost's broad runs are already
+complete; this change applies to the following batches. Do not rerun its broad
+suites for these documentation updates.
 
 The user explicitly requested that the active integration task adopt
 [the revised validation cadence](PLAN.md#validation-cadence-user-update-2026-12-05).
@@ -9,7 +16,8 @@ batch branches:
 
 - Use small deterministic graphs and focused public-API/oracle checks during
   development; retain the relevant contract edge cases.
-- Run broad regression suites once for a stable dependency batch. Repeat checks
+- Run broad regression suites once for a stable checkpoint spanning several
+  dependencies. Repeat checks
   only when a failure or relevant change invalidates their results; reuse
   matching builds and CI results with the coverage limits recorded in PLAN.md.
 - Keep performance benchmarks and model training in Phase 6. Reuse packaged
@@ -40,10 +48,18 @@ PR #10 passed all three CI jobs and merged into `expandLib` as `57fb47ad`.
 The first implementation batch, `ext/3-high-libcugraph`, passed all three final
 CI jobs and merged through PR #11 as `1b1fb993`. NetworKit also passed all three
 final CI jobs and merged through [PR #12](https://github.com/wajidmanzoor/graphMine/pull/12)
-as `603ec362`. The LEMON batch on `ext/3-high-lemon` validates CSV 39; its results
-and remaining scope are recorded below. The fork remains deferred pending the
+as `603ec362`. LEMON passed all three final CI jobs and merged through
+[PR #13](https://github.com/wajidmanzoor/graphMine/pull/13) as `d8191cee`, completing
+CSV 39. Its results and remaining scope are recorded below. The fork remains deferred pending the
 separate S3 decision.
 The overall extension goal is not complete.
+
+The next batch, `ext/3-high-boost`, validates CSV 38 and 197 with unchanged
+Boost.Graph Bellman–Ford and closeness entry points. Development fixtures use
+at most seven vertices. The full agent regression used a CPU-only configuration
+with NetworKit enabled; GPU regression ran separately. The
+[batch report](high_boost_checks.json) records one completed full Python run,
+one completed full agent run, measured timings and reused frontend checks.
 
 Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [dependency_plan.csv](dependency_plan.csv), [NO_CODE.md](NO_CODE.md),
@@ -52,6 +68,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 [phase1_checks.json](phase1_checks.json), [high_libcugraph_checks.json](high_libcugraph_checks.json),
 [high_networkit_checks.json](high_networkit_checks.json),
 [high_lemon_checks.json](high_lemon_checks.json),
+[high_boost_checks.json](high_boost_checks.json),
 [PRIVATE_FORK_REVIEW.md](PRIVATE_FORK_REVIEW.md), [private_fork_review.json](private_fork_review.json),
 [DISPATCH.md](DISPATCH.md).
 
@@ -59,8 +76,8 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 There are 351 rows marked integrate, 29 source-present records, 62 deferrals and
 2 duplicate candidate records rejected in favor of their retained implementations.
-**Twelve native candidate backends are done**, including seven NetworKit profiles
-(CSV 142, 196, 210, 214, 226, 433, 438) and LEMON CSV 39, leaving 339 integrations
+**Fourteen native candidate backends are done**, including seven NetworKit profiles
+(CSV 142, 196, 210, 214, 226, 433, 438), LEMON CSV 39 and Boost CSV 38/197, leaving 337 integrations
 planned.
 Source-present records still require their individual completion gates.
 CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screening.
@@ -80,19 +97,63 @@ CSV 437 is deferred for a missing upstream solver and CSV 185 for failed screeni
 
 | Status | Native | Python | Java | MATLAB | Total |
 |---|---:|---:|---:|---:|---:|
-| Done | 12 | 0 | 0 | 0 | 12 |
-| Planned integrate | 173 | 166 | 0 | 0 | 339 |
+| Done | 14 | 0 | 0 | 0 | 14 |
+| Planned integrate | 171 | 166 | 0 | 0 | 337 |
 | Already present; completion pending | 0 | 29 | 0 | 0 | 29 |
 | Deferred | 53 | 6 | 2 | 1 | 62 |
 | Rejected duplicate record | 2 | 0 | 0 | 0 | 2 |
 
-The completed rows are nine New problem records and three New algorithm records.
+The completed rows are ten New problem records and four New algorithm records.
 
 The tag table uses reviewed tags. The original input has 207 duplicate-backend,
 99 new-algorithm and 138 new-problem rows. Sixteen duplicate tags change to new
 algorithm/profile; all original tags remain in the CSV's `Original tag` column.
 The inventory covers 148 distinct problems: 73 new and 75 existing. Of the new
 problems, only distance-oracle and k-plex currently have every candidate gated.
+
+## High-priority Boost.Graph batch
+
+CSV 38 adds `boost-bellman-ford-negative` for the existing explicit signed-length
+shortest-path contract. CSV 197 adds `boost` for complete closeness scores. Both
+call unchanged upstream entry points at
+`e62d023c0bef25b748f4b3d8a5af0e4769bfa627`. All 202 selected headers and notices
+match the source pin byte for byte, with BSL-1.0 provenance and a source lock.
+The header-only dependency defaults ON, has an OFF stub and uses the existing
+Boost common headers (1.83.0 locally). Native C++17 and C ABI 2 are preserved.
+See [the guide](../../library/docs/boost_graph.md).
+
+Shortest paths use exact rational operation traits and reject source-reachable
+negative cycles. Closeness uses upstream Dijkstra and reciprocal-distance
+centrality with the declared standard or Wasserman–Faust normalization. It
+returns the full vector; no specialized top-k pruning is claimed. These add no
+new problems. The unified catalog now has **89 problems, 155 native pairs and
+86 Python profiles** (241 pairs total).
+
+| Check | Result | Measured time / reuse |
+|---|---|---|
+| Development fixtures | 51 passed; at most seven vertices | 0.65 s wall |
+| Full Python | 29,859 passed; 3 GPU skips | 522.8 s wall; one run |
+| Full agent | 2,454 passed; 63 skipped; one known Studio failure | 1,011.2 s wall; one run |
+| Native completion enabled / disabled / combined | 388 / 219 / 388 passed | 8.8 / 6.1 / 8.2 s wall |
+| Independent oracles | 42 suites / 129,076 requests per build | 17.7 / 16.6 / 21.1 s wall |
+| Installed C/C++ consumers | 10 Boost calls; 6 existing LEMON calls | 0.65 / 0.64 s wall |
+| cuGraph compatibility | 68 passed | 1.9 s wall; separate GPU run |
+| CTest standalone / root CUDA-off | 53 / 59 passed; 17 root GPU tests disabled | 15.3 / 15.2 s wall |
+| Frontend | API contracts passed; 39 unit tests and TypeScript reused | Contracts 1.8 s; 137 unchanged source/input hashes; reused unit run 0.096 s |
+
+There were no failures attributable to these adapters. The full agent run's
+sole failure is the previously recorded Studio `.quality-stars` browser check.
+`dataset-studio/` remains unchanged and out of scope. No broad rerun was needed.
+Optional browser, database and GPU skips are preserved in the report.
+
+The evidence audits admit 92 CPU profiles in the enabled build, 83 in the
+Boost-disabled CUDA-off build, and 92 CPU plus four tested cuGraph profiles in
+the combined build. There are no verification issues. Python evidence matches
+the current source and dependencies. Catalog, family, contract and site checks
+passed. Detailed hashes, setup corrections and timing/reuse records are in
+[high_boost_checks.json](high_boost_checks.json). Timings reflect overlapping
+checks and are not performance benchmarks. Lower-priority Boost candidates and
+Phase 6 benchmarks/model training remain pending.
 
 ## High-priority LEMON batch
 
@@ -101,7 +162,7 @@ explicit `weight_policy=allow_negative` mode calls unchanged upstream
 `lemon::BellmanFord::checkedStart`, rejects source-reachable negative cycles, and
 uses exact rational costs over native binary64 weights. The nonnegative default
 and its existing CPU selection are preserved. The cutoff filters final distances;
-a retained row can have a predecessor outside the cutoff. The unified catalog now
+a retained row can have a predecessor outside the cutoff. At this checkpoint the unified catalog
 has **89 problems, 153 native pairs and 86 Python profiles** (239 pairs total).
 
 The official LEMON 1.3.1 archive identifies Mercurial revision

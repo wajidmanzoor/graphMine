@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "problem_count": 32,
-  "validated_backend_count": 50,
+  "validated_backend_count": 52,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -878,6 +878,38 @@
             "validation/extension/high-networkit/native-completion.xml",
             "validation/extension/high-networkit/installed/summary.json"
           ]
+        },
+        {
+          "id": "boost",
+          "display_name": "Boost.Graph closeness",
+          "topic": "centrality_influential_node_mining",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "directed_or_undirected",
+            "full_score_vector",
+            "typed_external_ids",
+            "deadline_accounting"
+          ],
+          "limits": {
+            "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
+            "weights": "unweighted or strictly positive distance; minimum parallel length; drop loops",
+            "direction": "incoming, outgoing or undirected projection",
+            "arithmetic": "long double accumulation and float64 output; reject nonfinite path sums or scores",
+            "scope": "full vector using upstream Dijkstra and closeness; no specialized top-k pruning"
+          },
+          "validation_reports": [
+            "validation/extension/high-boost/native-completion.xml",
+            "validation/extension/high-boost/installed/summary.json"
+          ]
         }
       ]
     },
@@ -1031,6 +1063,39 @@
           "validation_reports": [
             "validation/extension/high-lemon/native-completion.xml",
             "validation/extension/high-lemon/installed/summary.json"
+          ]
+        },
+        {
+          "id": "boost-bellman-ford-negative",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
+          "topic": "single_source_shortest_paths",
+          "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+          "validated": true,
+          "runtime": "native",
+          "language": "C++",
+          "device": "cpu",
+          "library": "Boost Graph Library",
+          "license": "BSL-1.0",
+          "source": "https://github.com/boostorg/graph",
+          "quality": "exact",
+          "capabilities": [
+            "native_cpu",
+            "directed_or_undirected",
+            "negative_weights_explicit",
+            "exact_rational_costs",
+            "typed_external_ids",
+            "deadline_accounting"
+          ],
+          "limits": {
+            "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+            "negative_cycles": "reject source-reachable cycles in the normalized graph",
+            "normalization": "drop loops; minimum parallel length; preserve direction",
+            "cutoff": "nonnegative, inclusive, applied after solving",
+            "arithmetic": "exact rational over admitted binary64 values"
+          },
+          "validation_reports": [
+            "validation/extension/high-boost/native-completion.xml",
+            "validation/extension/high-boost/installed/summary.json"
           ]
         }
       ]

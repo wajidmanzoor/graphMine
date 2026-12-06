@@ -11,7 +11,7 @@
     {
       "id": "cpu-native-ingestion",
       "status": "passed",
-      "tests": 29854,
+      "tests": 29862,
       "failures": 0,
       "skipped": 3,
       "changed_sources": [],
@@ -36,9 +36,9 @@
         "tests/test_workflows.py"
       ],
       "report": "validation/python_analytics/cpu-native-ingestion.xml",
-      "report_sha256": "e931d68ee877913fe5a73ff4f9ca6e5a5de4048e6c6b6c6e8a4ff4a2156d35b7",
+      "report_sha256": "4ab9dce83c2d378aa667543c723532e654a025df3cb1314de01edb1eab215b71",
       "metadata": "validation/python_analytics/cpu-native-ingestion.xml.metadata.json",
-      "metadata_sha256": "bbf47dd15b5642c495e3e532dd42ae2221e32400ffab6ae7f299343b11257859",
+      "metadata_sha256": "9bdd3d0cf1995e6bf500522544f3b5ca91bf022708ca8ec3cfe30dcbb0ed6236",
       "packages": {
         "networkx": "3.7",
         "numpy": "2.5.5",

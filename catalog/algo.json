@@ -2758,6 +2758,29 @@
         "license_file": "library/third_party/lemon/upstream/LICENSE"
       }
     },
+    "boost-bellman-ford-negative": {
+      "title": "Shortest weighted paths from one vertex — boost-bellman-ford-negative",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
+      "backend_id": "boost-bellman-ford-negative",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "backend_dependent",
+        "evidence_status": "requires_matching_validation_report",
+        "weight_policy": "nonnegative by default; allow_negative explicitly admits signed lengths",
+        "negative_cycles": "reject source-reachable cycles in the normalized graph",
+        "normalization": "drop loops; minimum parallel length; preserve direction",
+        "cutoff": "nonnegative, inclusive, applied after solving",
+        "arithmetic": "exact rational over admitted binary64 values",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
+      }
+    },
     "cugraph": {
       "title": "Shortest weighted paths from one vertex — cugraph",
       "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
@@ -3520,6 +3543,29 @@
         "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
         "weights": "unweighted or strictly positive distance",
         "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "boost": {
+      "title": "Rank vertices by closeness — boost",
+      "description": "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
+      "backend_id": "boost",
+      "device": "cpu",
+      "runtime": "native",
+      "language": "C++",
+      "library": "Boost Graph Library",
+      "quality": "exact",
+      "license": "BSL-1.0",
+      "source": "https://github.com/boostorg/graph",
+      "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+      "limits": {
+        "profile_quality": "exact",
+        "evidence_status": "requires_matching_validation_report",
+        "normalization": "Wasserman-Faust by default; standard requires connected/strongly connected input",
+        "weights": "unweighted or strictly positive distance; minimum parallel length; drop loops",
+        "direction": "incoming, outgoing or undirected projection",
+        "arithmetic": "long double accumulation and float64 output; reject nonfinite path sums or scores",
+        "scope": "full vector using upstream Dijkstra and closeness; no specialized top-k pruning",
+        "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
     }
   },

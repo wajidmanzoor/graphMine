@@ -1,0 +1,33 @@
+{
+  "upstream": "https://github.com/boostorg/graph",
+  "commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
+  "source_form": "unchanged selected files from pinned public Git revision",
+  "snapshot_selection": [
+    "include/**",
+    "LICENSE",
+    "README.md",
+    "CMakeLists.txt"
+  ],
+  "selected_files": 202,
+  "source_lock": "SOURCE_LOCK.json",
+  "source_lock_sha256": "b9ce1e6f1d459bc68b7ea92d9ef98772d952fcac2afd19abe1936a314e7fa929",
+  "license": "BSL-1.0",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+  "patches": [],
+  "entrypoints": [
+    "boost::bellman_ford_shortest_paths",
+    "boost::dijkstra_shortest_paths",
+    "boost::closeness_centrality"
+  ],
+  "dependencies": [
+    {
+      "name": "Boost common headers",
+      "provider": "GraphMine existing Boost include path",
+      "tested_version": "1.83.0",
+      "scope": "The unchanged snapshot supplies Boost.Graph and its pending headers; the existing native foundation supplies other Boost headers."
+    }
+  ],
+  "build": "Header-only adapters compiled into the C++17 native runtime; upstream optional compiled GraphML and parallel/distributed libraries are not enabled.",
+  "validation": "Source provenance does not confer execution admission. Matching public API, independent oracles, parity, installed consumers and current-build evidence are required."
+}
