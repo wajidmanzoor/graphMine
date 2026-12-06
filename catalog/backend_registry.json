@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "problem_count": 34,
-  "validated_backend_count": 57,
+  "problem_count": 35,
+  "validated_backend_count": 58,
   "problems": [
     {
       "id": "maximal-cliques",
@@ -1119,7 +1119,7 @@
       "backends": [
         {
           "id": "lemon",
-          "display_name": "LEMON Bellman–Ford",
+          "display_name": "LEMON Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "bdabbf66b2ad131199059736178664f44c69adaf",
           "validated": true,
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "boost-bellman-ford-negative",
-          "display_name": "Boost.Graph Bellman–Ford",
+          "display_name": "Boost.Graph Bellman\u2013Ford",
           "topic": "single_source_shortest_paths",
           "source_commit": "e62d023c0bef25b748f4b3d8a5af0e4769bfa627",
           "validated": true,
@@ -1260,6 +1260,44 @@
             "validation/extension/high-metis/native-completion.xml",
             "validation/extension/high-metis/installed/summary.json"
           ]
+        }
+      ]
+    },
+    {
+      "id": "frequent-subgraphs",
+      "research_problem": "frequent_subgraph_mining",
+      "backends": [
+        {
+          "id": "gbolt",
+          "display_name": "gBolt",
+          "topic": "frequent_subgraph_mining",
+          "source_commit": "83774d171c99fc22756d790c39d0158ec613e786",
+          "validated": true,
+          "capabilities": [
+            "exact_count",
+            "pattern_collection"
+          ],
+          "runtime": "native",
+          "device": "cpu",
+          "language": "C++",
+          "library": "gBolt",
+          "license": "BSD-2-Clause AND MIT",
+          "source": "https://github.com/Jokeren/gBolt",
+          "quality": "exact",
+          "limits": {
+            "connected_only": "true required",
+            "induced": "false required",
+            "direction": "undirected only",
+            "support": "exact decimal rational post-filter over upstream transaction-presence counts",
+            "labels": "typed JSON vertex types and edge types encoded bijectively",
+            "canonicalization": "existing native-lexicographic-v1",
+            "upstream_enumeration": "upstream enumerates every connected size; bounds are output filters; deadline and 64 MiB output bound apply",
+            "numeric": "INT32_MAX transactions/vertices/edges",
+            "license_files": [
+              "library/third_party/gbolt/upstream/LICENSE",
+              "library/third_party/gbolt/upstream/extern/cxxopts/LICENSE"
+            ]
+          }
         }
       ]
     }

@@ -196,3 +196,16 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 `GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
+
+### gBolt (CSV 283)
+
+Optional native CPU backend uses unchanged gSpan executable at
+`83774d171c99fc22756d790c39d0158ec613e786` from https://github.com/Jokeren/gBolt,
+under BSD-2-Clause. Its cxxopts submodule is pinned at
+`a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5`, MIT. Both notices are installed.
+Enable `GRAPHMINE_WITH_GBOLT`; initialize the gBolt and nested cxxopts submodules.
+The serial upstream CLI runs in an isolated worker; `connected_only=true` and
+`induced=false` are required. Typed labels and transaction IDs are restored;
+existing native canonicalization and exact support filtering preserve output semantics.
+The build supplies the omitted `<limits>` include through compiler configuration,
+with no source modifications; provenance/cache checks cover both upstream pins.

@@ -19,3 +19,6 @@
 [submodule "graphmine-gklib"]
 	path = library/third_party/gklib/upstream
 	url = https://github.com/KarypisLab/GKlib.git
+[submodule "graphmine-gbolt"]
+	path = library/third_party/gbolt/upstream
+	url = https://github.com/Jokeren/gBolt.git
