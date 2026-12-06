@@ -95,13 +95,33 @@ int main(void) {
     if dependency == "nauty":
         cases = [("graph-isomorphism-canonical-labeling", {"mode": "isomorphism", "other_graph": graph})]
         pin = "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
+    if dependency == "gbolt":
+        cases = [("frequent-subgraphs", {"minimum_support_fraction": 1, "maximum_edges": 1, "connected_only": True, "include_supporting_graph_ids": True})]
+        pin = "83774d171c99fc22756d790c39d0158ec613e786"
+        graph = {"dataset_id": "installed-gbolt", "graphs": [graph]}
+    if dependency == "cuvs":
+        cases = [("knn-graph", {"k": 1, "search_mode": "approximate"})]
+        pin = "24ee1bf1cb17cad0ac611e39643af39ee1870124"
+        graph = {"dataset_id": "installed-cuvs", "dimension": 1,
+                 "vectors": [{"id": id, "values": [i]} for i, id in enumerate(ids)]}
+    if dependency == "kamis":
+        cases = [("maximum-independent-set", {"mode": "heuristic", "time_limit_seconds": .005})]
+        pin = "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
+    if dependency in {"mt-kahypar", "kahypar"}:
+        pin = "d207276070d176097273f7d4ee94043067eb97f0" if dependency == "kahypar" else "efbd81d1d93f2177096d181946fcb2fc0ca3a997"
+        graph = {"graph": {"id": "installed-hyper"}, "vertices": [{"id":v} for v in ids],
+                 "hyperedges":[{"id":0,"vertices":ids}]}
+        cases = [("hypergraph-partitioning", {"num_parts":2,"solution_quality":"approximate","imbalance_tolerance":.34})]
+    if dependency == "infomap":
+        pin = "6f0dc9547eddc810169c7b13423babbabc5ab31a"
+        cases = [("community-detection", {"method":"infomap","seed":1})]
     requests = [{"command": "run", "problem": problem, "graph": graph,
-                 "backend": "nauty" if dependency == "nauty" else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
-                 "device": "gpu" if dependency == "cugraph-gthinker" else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
+                 "backend": dependency if dependency in {"mt-kahypar", "kahypar", "kamis", "cuvs", "infomap", "gbolt", "nauty"} else "metis" if dependency == "metis" else ("cuplex" if problem == "k-plex" else "fastqc") if dependency == "cugraph-gthinker" else "lagraph" if dependency == "lagraph" else "networkit-label-propagation-lpa" if problem == "community-detection" else "networkit",
+                 "device": "gpu" if dependency in {"cugraph-gthinker", "cuvs"} else "cpu", "parameters": parameters, "budget": {"timeout_seconds": 5}}
                 for problem, parameters in cases]
     environment = {k: v for k, v in os.environ.items()
                    if k not in {"GRAPHMINE_WORKER_DIR", "LD_LIBRARY_PATH", "LD_PRELOAD"}}
-    if dependency != "cugraph-gthinker":
+    if dependency not in {"cugraph-gthinker", "cuvs"}:
         environment["CUDA_VISIBLE_DEVICES"] = ""
     worker = prefix / ("libexec/graphmine/graphmine-worker-" + dependency)
     libraries = list((prefix / "lib").glob("libgraphmine_runtime.so.*"))
@@ -113,7 +133,7 @@ int main(void) {
         linkage = subprocess.check_output(["ldd", executable], text=True, env=environment)
         assert str(prefix / "lib") in linkage and "not found" not in linkage
         assert "libpython" not in linkage
-        if dependency != "cugraph-gthinker":
+        if dependency not in {"cugraph-gthinker", "cuvs"}:
             assert "libcuda" not in linkage
         trace = output / f"{language}-execve.log"
         result = subprocess.run(["strace", "-f", "-e", "trace=execve", "-o", trace, executable],
@@ -133,6 +153,24 @@ int main(void) {
                 assert row["result"]["isomorphic"] and len(row["result"]["mapping"]) == 3
                 assert {r["source"] for r in row["result"]["mapping"]} == set(ids)
                 assert {r["target"] for r in row["result"]["mapping"]} == set(ids)
+            elif problem == "frequent-subgraphs":
+                assert row["result"]["frequent_pattern_count"] == 1
+                assert row["result"]["patterns"][0]["supporting_graph_ids"] == ["installed-networkit"]
+            elif problem == "knn-graph":
+                neighbors_result = row["ports"]["neighbors"]["value"]
+                assert len(neighbors_result) == 3 and [r["vertex"] for r in neighbors_result] == ids
+                assert all(len(r["neighbors"]) == 1 and r["neighbors"][0] != r["vertex"] for r in neighbors_result)
+                assert all(r["distances"] == [1.0] for r in neighbors_result)
+                assert row["backend"]["quality"] == "approximate"
+            elif problem == "maximum-independent-set":
+                vertices = row["ports"]["vertices"]["value"]
+                assert len(vertices) == 1 and set(vertices) <= set(ids)
+                assert not row["result"]["maximum_certified"] and row["backend"]["quality"] == "approximate"
+            elif problem == "hypergraph-partitioning":
+                assignment = row["ports"]["partition"]["value"]
+                assert {r["vertex"] for r in assignment} == set(ids) and len({r["part"] for r in assignment}) == 2
+                assert row["result"]["objective_value"] == 1 and row["result"]["feasible"]
+                assert not row["result"]["optimal"]
             elif problem == "balanced-partitioning":
                 groups = row["ports"]["groups"]["value"]
                 assert len(groups) == 2 and set(v for g in groups for v in g["vertices"]) == set(ids)
@@ -147,6 +185,8 @@ int main(void) {
                 groups = row["ports"]["groups"]["value"]
                 assert len(groups) == 1 and set(groups[0]["vertices"]) == set(ids)
                 assert row["result"]["quality_score"] == 0
+                if dependency == "infomap":
+                    assert abs(row["result"]["codelength_bits"]-math.log2(3)) < 1e-8 and not row["result"]["optimal"]
             elif problem == "eccentricity-diameter-radius":
                 assert row["result"]["diameter"] == row["result"]["radius"] == 1
                 assert {r["vertex"]: r["eccentricity"] for r in row["ports"]["eccentricities"]["value"]} == dict.fromkeys(ids, 1)
@@ -171,6 +211,22 @@ int main(void) {
         notices = ["metis/LICENSE", "gklib/LICENSE.txt"]
     if dependency == "nauty":
         notices = ["nauty/COPYRIGHT", "nauty/LICENSE-2.0.txt"]
+    if dependency == "gbolt":
+        notices = ["gbolt/LICENSE", "gbolt/extern/cxxopts/LICENSE"]
+    if dependency == "cuvs":
+        notices = ["cuvs/LICENSE", "dlpack/LICENSE"]
+    if dependency == "kamis":
+        notices = ["kamis/LICENSE", "kamis/extern/argtable3-3.0.3/LICENSE",
+                   "kamis/lib/mis/kernel/ParFastKer/fast_reductions/src/MaximumMatching.cpp"]
+    if dependency == "mt-kahypar":
+        notices = ["mt-kahypar/upstream/LICENSE", "mt-kahypar/dependencies/tbb/LICENSE.txt",
+                   "mt-kahypar/dependencies/cli11/LICENSE", "mt-kahypar/dependencies/shared/LICENSE", "mt-kahypar/dependencies/whfc/LICENSE"]
+    if dependency == "kahypar":
+        notices = ["kahypar/upstream/LICENSE.txt", "kahypar/upstream/external_tools/WHFC/LICENSE",
+                   "kahypar/upstream/external_tools/googletest/LICENSE", "kahypar/upstream/external_tools/kahypar-shared-resources/LICENSE",
+                   "kahypar/PROGRAM_OPTIONS_LICENSE.txt"]
+    if dependency == "infomap":
+        notices = ["infomap/LICENSE_GPLv3.txt", "infomap/vendor/fmt/LICENSE", "infomap/vendor/nlohmann_json/LICENSE.MIT"]
     for relative in notices:
         assert (prefix / "share/graphmine/licenses" / relative).is_file()
     report = {"scope": "Installed C and C++17 targets, native " + dependency + " profiles",
@@ -185,6 +241,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "nauty"], default="networkit")
+    parser.add_argument("--dependency", choices=["networkit", "lagraph", "cugraph-gthinker", "metis", "nauty", "gbolt", "infomap", "cuvs", "kamis", "mt-kahypar", "kahypar"], default="networkit")
     args = parser.parse_args()
     validate(args.prefix, args.output, args.dependency)

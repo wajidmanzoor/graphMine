@@ -1,0 +1,18 @@
+{
+  "check": "stack-python-focused",
+  "started_utc": "2026-12-06T02:04:15.177033+00:00",
+  "wall_seconds": 1.954,
+  "exit_code": 0,
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "python/graphmine/tests/test_unified_catalog.py",
+    "python/graphmine/tests/test_native_evidence.py",
+    "python/graphmine/tests/test_tier_parity.py",
+    "--junitxml=validation/extension/cugraph-remaining/stack-python-focused.xml"
+  ],
+  "log": "/tmp/graphmine-cugraph-remaining-stack-python-focused.log",
+  "reused": false
+}

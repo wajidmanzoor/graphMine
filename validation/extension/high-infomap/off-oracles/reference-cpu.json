@@ -1,0 +1,50 @@
+[
+  {
+    "suite": "contracts",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 28,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  },
+  {
+    "suite": "paths",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 3645,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  },
+  {
+    "suite": "forests",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 1458,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  },
+  {
+    "suite": "connectivity",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 320,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  },
+  {
+    "suite": "rank",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 706,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  },
+  {
+    "suite": "similarity",
+    "backend": "cpu",
+    "gpu_device": 0,
+    "passed_requests": 1024,
+    "failed": 0,
+    "implementation_sha256": "d7dcb0c5aaa3804396292f69e15195151fe94b242a2b2036d7e6b90c4449aa4b"
+  }
+]

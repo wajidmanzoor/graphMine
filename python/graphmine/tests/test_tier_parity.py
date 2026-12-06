@@ -67,6 +67,38 @@ def test_cugraph_centrality_matches_upstream_python_twin(problem):
         assert {r["vertex"]:r["score"] for r in result["ports"][port]["value"]} == pytest.approx(reference, abs=2e-8)
 
 
+@pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_EXTENSION_GPU") != "1",
+                   reason="Native cuGraph parity requires an explicitly selected GPU")
+@pytest.mark.parametrize("seed", [0, 17, 31])
+@pytest.mark.parametrize("profile", ["degree", "triangle", "overlap", "sorensen"])
+def test_remaining_cugraph_exact_profiles_match_python_twin(seed, profile):
+    pytest.importorskip("networkx")
+    vertices = [0, "0", 2**62 + 1, "tail", "isolate"]
+    rng = random.Random(seed)
+    edges = [(u, v) for i, u in enumerate(vertices[:-1]) for v in vertices[i+1:-1]
+             if rng.random() < .65]
+    graph = Graph.from_edges(edges, vertices=vertices)
+    if profile == "degree":
+        problem, backend, parameters, port = "degree-centrality", "libcugraph", {}, "scores"
+    elif profile == "triangle":
+        problem, backend, parameters, port = "triangle-counting", "libcugraph-vertex-triangle-counting", {"mode": "enumerate"}, "groups"
+    else:
+        problem, backend, port = "link-prediction", ("libcugraph-overlap-coefficient-link" if profile == "overlap" else "libcugraph-sorensen-dice-link"), "pairs"
+        parameters = {"scoring_measure": profile, "exclude_existing_edges": False,
+                      "candidate_pairs": [[u, v] for i, u in enumerate(vertices) for v in vertices[i+1:]]}
+    gpu = run(problem, graph, backend=backend, device="gpu", parameters=parameters)
+    reference = run(problem, graph, backend="networkx", device="cpu", parameters=parameters)
+    if profile == "triangle":
+        assert gpu["ports"]["count"]["value"] == reference["ports"]["count"]["value"]
+        assert {frozenset(r["vertices"]) for r in gpu["ports"][port]["value"]} == {
+            frozenset(r["vertices"]) for r in reference["ports"][port]["value"]}
+    else:
+        def scores(result):
+            return {(r["vertex"] if profile == "degree" else frozenset((r["source"], r["target"]))): r["score"]
+                    for r in result["ports"][port]["value"]}
+        assert scores(gpu) == pytest.approx(scores(reference), abs=1e-12)
+
+
 @pytest.mark.skipif(os.getenv("GRAPHMINE_TEST_NETWORKIT") != "1",
                    reason="Optional native NetworKit parity requires its compiled worker")
 @pytest.mark.parametrize("directed", [False, True])

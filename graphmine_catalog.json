@@ -4211,7 +4211,7 @@
           {
             "name": "per_vertex_count",
             "type": "map<vertex_id,integer>",
-            "description": "Triangles containing each vertex."
+            "description": "Triangles containing each vertex. The pinned cuGraph vertex-count profile exposes these integer counts as a complete typed scores port; global count and optional groups retain their existing meanings."
           },
           {
             "name": "per_edge_count",
@@ -5131,6 +5131,13 @@
         },
         "problem_inputs": [
           {
+            "name": "connected_only",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "description": "Restrict patterns to one weakly connected component. gBolt requires true with non-induced undirected transactions."
+          },
+          {
             "name": "minimum_support_fraction",
             "type": "number",
             "required": true,
@@ -5483,7 +5490,7 @@
         {
           "checks": [
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_small.log",
               "expected": 0.6041666666666667,
               "name": "small final modularity",
@@ -5491,7 +5498,7 @@
               "passed": true
             },
             {
-              "absolute_tolerance": 0.000001,
+              "absolute_tolerance": 1e-06,
               "evidence": "run_logs/gleiden_medium.log",
               "expected": 0.7123425030604968,
               "name": "medium final modularity",
@@ -5809,7 +5816,7 @@
             "name": "resolution",
             "type": "number",
             "required": false,
-            "default": 1,
+            "default": 1.0,
             "constraints": "value > 0",
             "description": "Resolution parameter controlling the preferred community scale."
           },
@@ -5842,9 +5849,13 @@
             "default": "objective_optimization",
             "allowed_values": [
               "objective_optimization",
-              "label_propagation"
+              "label_propagation",
+              "louvain",
+              "leiden",
+              "ecg",
+              "infomap"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
           },
           {
             "name": "label_propagation_iterations",
@@ -5853,6 +5864,14 @@
             "default": 1000,
             "constraints": ">=1",
             "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
+            "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
           }
         ],
         "required_outputs": [
@@ -5887,6 +5906,11 @@
             "name": "hierarchy",
             "type": "array<map<vertex_id,community_id>>",
             "description": "Intermediate or multilevel partitions when meaningful."
+          },
+          {
+            "name": "codelength_bits",
+            "type": "number",
+            "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
           }
         ],
         "solution_semantics": {
@@ -5894,12 +5918,15 @@
           "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
           "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
           "ordering": "No ordering is required.",
-          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability."
+          "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+          "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
           "No unknown vertex appears.",
-          "Recomputed quality equals quality_score within declared numeric tolerance."
+          "Recomputed quality equals quality_score within declared numeric tolerance.",
+          "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed))."
         ],
         "edge_cases": [
           "An empty graph has no communities.",
@@ -6111,7 +6138,7 @@
               "name": "medium GPU betweenness values",
               "observed": {
                 "max_absolute_error": 0.018807592012308305,
-                "max_relative_error_nonzero": 0.000003990971107375532
+                "max_relative_error_nonzero": 3.990971107375532e-06
               },
               "passed": true
             },
@@ -6139,7 +6166,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-07",
               "name": "small pagerankStaticCuda L1 error",
-              "observed": 1.3013443656006984e-9,
+              "observed": 1.3013443656006984e-09,
               "passed": true
             },
             {
@@ -6160,7 +6187,7 @@
               "evidence": "run_logs/dynamic_pagerank_small.log",
               "expected": "<= 1e-05",
               "name": "small pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 0.0000021702979981219617,
+              "observed": 2.1702979981219617e-06,
               "passed": true
             },
             {
@@ -6181,35 +6208,35 @@
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankStaticCuda L1 error",
-              "observed": 4.046266781918342e-9,
+              "observed": 4.046266781918342e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankNaiveDynamicCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicFrontierCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-05",
               "name": "medium pagerankPruneDynamicFrontierCuda L1 error",
-              "observed": 6.349382170238276e-7,
+              "observed": 6.349382170238276e-07,
               "passed": true
             },
             {
               "evidence": "run_logs/dynamic_pagerank_medium.log",
               "expected": "<= 1e-07",
               "name": "medium pagerankDynamicTraversalCuda L1 error",
-              "observed": 6.0949437018665426e-9,
+              "observed": 6.0949437018665426e-09,
               "passed": true
             },
             {
@@ -6880,7 +6907,7 @@
             "name": "convergence_tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "value > 0",
             "description": "L1 residual threshold for declaring convergence in exact_or_converged mode."
           },
@@ -12302,6 +12329,17 @@
               "cut_net",
               "connectivity_minus_one"
             ]
+          },
+          {
+            "name": "solution_quality",
+            "type": "enum",
+            "required": false,
+            "default": "exact",
+            "allowed_values": [
+              "exact",
+              "approximate"
+            ],
+            "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
           }
         ],
         "required_outputs": [
@@ -12901,7 +12939,7 @@
             "type": "number",
             "required": false,
             "description": "Positive solver convergence tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           }
         ],
         "required_outputs": [
@@ -13428,7 +13466,7 @@
             "type": "number",
             "required": false,
             "description": "Positive residual and orthogonality tolerance.",
-            "default": 0.000001
+            "default": 1e-06
           },
           {
             "name": "max_iterations",
@@ -13851,7 +13889,7 @@
           },
           "normalization": [
             "Preserve external vertex identities and isolated vertices.",
-            "Reject self-loops and collapse parallel edges only under the declared aggregation rule."
+            "Drop self-loops, collapse parallel edges and ignore edge weights."
           ]
         },
         "problem_inputs": [
@@ -13860,7 +13898,7 @@
             "type": "enum",
             "required": false,
             "description": "Exact optimization or an explicitly heuristic feasible solution.",
-            "default": "heuristic",
+            "default": "exact",
             "allowed_values": [
               "exact",
               "heuristic"
@@ -13870,37 +13908,32 @@
             "name": "time_limit_seconds",
             "type": "number",
             "required": false,
-            "description": "Positive runtime budget; expiry must report incomplete optimization.",
+            "description": "Positive KaMIS search budget; the outer job deadline separately cancels the complete worker. Available only in heuristic mode.",
             "default": 60
           },
           {
             "name": "seed",
             "type": "integer",
             "required": false,
-            "description": "Random seed for heuristic methods.",
+            "description": "Nonnegative seed up to INT32_MAX for KaMIS heuristic mode.",
             "default": 0
           }
         ],
         "required_outputs": [
           {
-            "name": "independent_set",
+            "name": "vertices",
             "type": "array<vertex_id>",
-            "description": "Distinct pairwise nonadjacent vertices."
+            "description": "Distinct pairwise nonadjacent vertices, also returned in the vertex_set port."
           },
           {
-            "name": "cardinality",
+            "name": "size",
             "type": "integer",
-            "description": "Size of the returned set."
+            "description": "Size of the returned independent set."
           },
           {
-            "name": "optimality_proven",
+            "name": "maximum_certified",
             "type": "boolean",
-            "description": "True only if a valid exact proof or exhausted search establishes optimality."
-          },
-          {
-            "name": "termination_reason",
-            "type": "string",
-            "description": "Convergence, exhausted search, timeout, or other explicit reason."
+            "description": "True only for the exact backend; KaMIS heuristic output always returns false."
           }
         ],
         "optional_outputs": [],
@@ -13914,7 +13947,7 @@
           "Check every returned ID and every edge for independent-set feasibility.",
           "On small graphs compare cardinality with exhaustive search.",
           "A maximal independent set is not necessarily maximum; local maximality does not prove optimality.",
-          "Heuristic and learned methods must set optimality_proven=false absent a separate proof."
+          "Heuristic and learned methods must set maximum_certified=false absent a separate proof."
         ],
         "edge_cases": [
           "The empty graph has the empty optimum.",
@@ -13940,7 +13973,7 @@
           "largest independent set",
           "optimize independent set"
         ],
-        "research_only": true
+        "research_only": false
       }
     },
     {
@@ -14544,7 +14577,7 @@
             "name": "tolerance",
             "type": "number",
             "required": false,
-            "default": 1e-9,
+            "default": 1e-09,
             "constraints": "finite and >0",
             "description": "Accepted sum of L1 residuals of the normalized hub and authority equations, with a 1e-12 numerical floor."
           },
@@ -17636,7 +17669,7 @@
             "note": "Final modularity matched the independently computed planted-partition modularity (within printed precision).",
             "checks": [
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_small.log",
                 "expected": 0.6041666666666667,
                 "name": "small final modularity",
@@ -17644,7 +17677,7 @@
                 "passed": true
               },
               {
-                "absolute_tolerance": 0.000001,
+                "absolute_tolerance": 1e-06,
                 "evidence": "run_logs/gleiden_medium.log",
                 "expected": 0.7123425030604968,
                 "name": "medium final modularity",
@@ -18448,7 +18481,7 @@
                 "name": "medium GPU betweenness values",
                 "observed": {
                   "max_absolute_error": 0.018807592012308305,
-                  "max_relative_error_nonzero": 0.000003990971107375532
+                  "max_relative_error_nonzero": 3.990971107375532e-06
                 },
                 "passed": true
               },

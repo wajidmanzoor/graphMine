@@ -256,8 +256,8 @@ json::object betweenness(const Graph& graph, const json::object& args, const std
   return result;
 }
 
-json::object degree_centrality(const Graph& graph, const json::object& args, const std::string&,
-                               int, Work& work) {
+json::object degree_centrality(const Graph& graph, const json::object& args, const std::string& backend,
+                               int device, Work& work) {
   fields(args, {"normalized", "direction_mode"});
   const bool normalized = boolean(args, "normalized", true);
   const auto direction = args.contains("direction_mode")
@@ -267,14 +267,21 @@ json::object degree_centrality(const Graph& graph, const json::object& args, con
               direction == "undirected_projection",
           "Unknown direction_mode");
   work.output(graph.vertex_count());
-  const auto view = consume_view(graph, degree_profile(direction), work, ViewBudget::weighted_adjacency);
-  const WeightedCsrInput input(std::get<CsrView>(view->view));
   std::vector<Exact> scores(graph.vertex_count(), 0);
-  for (VertexIndex u = 0; u < input.rows.size(); ++u) {
-    work.tick(input.rows[u].size() + 1);
-    scores[u] += input.rows[u].size();
-    if (direction == "both" && graph.directed())
-      for (const auto& arc : input.rows[u]) ++scores[arc.target];
+  if (backend == "libcugraph") {
+    const auto input = weighted_graph(graph, false, false, "collapse", direction, work);
+    const auto counts = cugraph_degrees(input, direction == "both", device, work);
+    require(counts.size() == scores.size(), "cuGraph returned incomplete degree scores");
+    for (std::size_t i = 0; i < scores.size(); ++i) scores[i] = counts[i];
+  } else {
+    const auto view = consume_view(graph, degree_profile(direction), work, ViewBudget::weighted_adjacency);
+    const WeightedCsrInput input(std::get<CsrView>(view->view));
+    for (VertexIndex u = 0; u < input.rows.size(); ++u) {
+      work.tick(input.rows[u].size() + 1);
+      scores[u] += input.rows[u].size();
+      if (direction == "both" && graph.directed())
+        for (const auto& arc : input.rows[u]) ++scores[arc.target];
+    }
   }
   if (normalized && graph.vertex_count() > 1)
     for (auto& score : scores) score /= graph.vertex_count() - 1;

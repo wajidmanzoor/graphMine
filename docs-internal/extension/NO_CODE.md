@@ -44,3 +44,10 @@ The pinned repository contains three implementations, but all return density
 only; none exposes the selected vertices required by GraphMine. This is an
 unusable-output finding for this contract, not an absence-of-code claim. See
 [the pinned source review](high_gbbs_review.json). No algorithm was rewritten.
+
+
+CSV 9 source screening: no elementary/simple-cycle enumeration declaration or
+implementation was found in the public cuGraph `cpp/include` and `cpp/src`
+trees at verified commit `8ff922fabf4521cf540a7ac3cfae857f7edc6f10`.
+This is a pinned-version limitation, not a claim that no other revision has
+code. The candidate is deferred; no algorithm was reconstructed.

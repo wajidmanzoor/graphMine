@@ -80,9 +80,9 @@ std::string gpu_support_reason(const std::string& problem, const Graph& graph,
     return "Native GPU betweenness profiles support unweighted paths; positive weighted paths use "
            "exact C++ CPU code";
   if (problem == "link-prediction" && args.contains("scoring_measure") &&
-      args.at("scoring_measure") != "jaccard")
-    return "The native libcugraph link-prediction profile supports Jaccard; the other measures use "
-           "C++ CPU code";
+      args.at("scoring_measure") != "jaccard" &&
+      args.at("scoring_measure") != "overlap" && args.at("scoring_measure") != "sorensen")
+    return "Native cuGraph link profiles support Jaccard, overlap and Sorensen";
   if (problem == "personalized-pagerank" && args.contains("dangling_policy") &&
       args.at("dangling_policy") == "redistribute_uniformly")
     return "The native libcugraph personalized PageRank profile does not expose custom dangling "
@@ -147,7 +147,51 @@ std::string backend_support_reason(const std::string& problem, const std::string
       args.at("weight_policy") == "allow_negative" && backend != "lemon" && backend != "boost-bellman-ford-negative")
     return "Negative-weight shortest paths require a Bellman-Ford backend";
   if (backend == "lemon" || backend == "boost" || backend == "boost-bellman-ford-negative") return {};
+  if (problem == "link-prediction") {
+    const auto measure = args.contains("scoring_measure") ? string(args.at("scoring_measure"), "scoring_measure") : "jaccard";
+    const std::map<std::string, std::string> profiles{
+        {"libcugraph", "jaccard"},
+        {"libcugraph-overlap-coefficient-link", "overlap"}, {"libcugraph-sorensen-dice-link", "sorensen"}};
+    const auto selected = profiles.find(backend);
+    if (selected != profiles.end() && measure != selected->second)
+      return "This cuGraph backend requires scoring_measure=" + selected->second;
+  }
   if (problem == "community-detection") {
+    const auto method = args.contains("method") ? string(args.at("method"), "method") : "objective_optimization";
+    const std::map<std::string, std::string> profiles{
+        {"libcugraph-ensemble-clustering-ecg", "ecg"},
+        {"libcugraph-leiden-community-detection", "leiden"},
+        {"libcugraph-louvain-modularity-optimization", "louvain"}};
+    const auto selected = profiles.find(backend);
+    if (selected != profiles.end() || method == "ecg" || method == "leiden" || method == "louvain") {
+      if (selected == profiles.end() || selected->second != method)
+        return "Explicit cuGraph community methods require their matching backend";
+      if (args.contains("label_propagation_iterations"))
+        return "label_propagation_iterations requires method=label_propagation";
+      if ((args.contains("quality_function") && args.at("quality_function") != "modularity") ||
+          (args.contains("solution_quality") && args.at("solution_quality") != "heuristic"))
+        return "cuGraph community methods require heuristic modularity mode";
+      if (method == "ecg" && args.contains("resolution") && number(args.at("resolution"), "resolution") > 1)
+        return "The pinned cuGraph ECG profile requires resolution<=1";
+      if (method == "louvain" && args.contains("seed") && uint(args.at("seed"), "seed") != 0)
+        return "The pinned cuGraph Louvain API has no seed argument; only seed=0 is admitted";
+    }
+    const bool map_equation = args.contains("method") && args.at("method") == "infomap";
+    if (map_equation != (backend == "infomap"))
+      return map_equation ? "method=infomap requires the Infomap backend" : "Infomap requires explicit method=infomap";
+    if (map_equation) {
+      if (graph.directed()) return "Infomap profile requires undirected input";
+      if (graph.vertex_count() == 0 || graph.vertex_count() > std::numeric_limits<unsigned>::max())
+        return "Infomap profile requires 1..UINT32_MAX vertices";
+      if ((args.contains("quality_function") && args.at("quality_function") != "modularity") ||
+          (args.contains("resolution") && number(args.at("resolution"), "resolution") != 1) ||
+          (args.contains("solution_quality") && args.at("solution_quality") != "heuristic"))
+        return "Infomap optimizes the map equation; only diagnostic modularity at resolution=1 is supported";
+      const auto seed = args.contains("seed") ? uint(args.at("seed"), "seed") : 0;
+      if (!seed || seed > std::numeric_limits<unsigned>::max()) return "Infomap requires an explicit seed in 1..UINT32_MAX";
+      if (args.contains("label_propagation_iterations")) return "Infomap does not use label_propagation_iterations";
+      return {};
+    }
     const bool labels = args.contains("method") && args.at("method") == "label_propagation";
     if (!labels && args.contains("label_propagation_iterations"))
       return "label_propagation_iterations requires method=label_propagation";
