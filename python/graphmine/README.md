@@ -281,3 +281,29 @@ weights, attributes and typed IDs. Direction changes ego discovery only.
 Both profiles are CPU-only; DGL GPU matching and GNN link prediction remain
 unintegrated. Optional import and source/build mismatch report unavailable.
 [Validation and measured timings](../../docs-internal/extension/dgl_checks.json).
+
+## Pinned SciPy extension
+
+The `scipy-extension` extra pins SciPy1.18.1 at source revision
+`e4e854eaa8f18d807cd3496028e257e36caa93cc`. The adapters verify88 original
+Python source files and the tested Linuxx86_64 CPython3.12 LSAP/ARPACK binaries.
+Different binary builds need a new verified lock. The original BSD license and
+LSAP attribution are retained in `graphmine/upstream/scipy`. The inventory HEAD
+was replaced by this installed, source-verified release; no upstream code changed.
+
+Bipartite matching backend `scipy` calls `scipy.optimize.linear_sum_assignment`.
+It accepts integer costs/weights with magnitude<=1e9, at most1000 vertices per
+side and100000 input edges. Its objective sums are bounded by1e12, preserving
+integer arithmetic in binary64. Optional zero-cost dummy columns represent
+unmatched vertices; required coverage matches the smaller side or returns
+infeasible without a witness. Selected original edge IDs and typed vertex IDs
+are restored. Unsupported fractional/large weights fail explicitly.
+
+Laplacian eigenpair backends `scipy-lanczos-lobpcg-sparse-eigensolvers` (eigsh)
+and `scipy-lobpcg` call original sparse solvers with fixed seeded initial vectors.
+Both check absolute residuals and orthogonality independently. They require k<n,
+up to4000 vertices/50000 edges; LOBPCG requires n>=5k to avoid upstream dense
+fallback. Lanczos rejects an identically zero Laplacian because originalARPACK
+fails that input; LOBPCG and the existing dense profile support it. Iteration
+caps are10000/1000, and unmet tolerance fails. Existing dense/native parameters
+and default solver behavior remain unchanged. See `docs-internal/extension/scipy_checks.json`.

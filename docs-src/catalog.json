@@ -3,8 +3,8 @@
   "scope": "Problem profiles across native, Python, Java and MATLAB runtimes, with research references organized by the authoritative topic taxonomy. Compiled flags describe native build availability; execution also requires compatible inputs, dependencies, hardware and matching validation evidence.",
   "native_implementation_sha256": "8b4d0035ac833289fb370a2f36cab51ab51b3c7512e43ea13141fe5b99e99c1a",
   "source_sha256": {
-    "catalog/algo.json": "4635c653cccf7e2c627d82a87de29af5507a8c8b75aaf71648079cf6b9f1f66f",
-    "catalog/artifact_sources.json": "d0a86d3a0d07a65cde1bd40fc5090b6cef07ff510b0027e5cfafe65e566febe1",
+    "catalog/algo.json": "4d6b1b7d1be3ad446b7ebba42a468b71f3cd151942cb9726f6e6ab68d9fb55ce",
+    "catalog/artifact_sources.json": "28091b42dd4bae3a1bf94cda07a087011c8777c109d8006d02e70f5be36ab6d6",
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
     "catalog/problem_reading_guide.json": "3301e54feae65176a94ffdac928ff69757508a7a3ef8ad2f1a2d301895dcf827",
     "catalog/problems.json": "29ea344b4a2952b37e6fedb120ac43c2f23562f88b218d8f869f812992336fbc",
@@ -141,7 +141,7 @@
     "formal_problems": 125,
     "utility_problems": 1,
     "operations": 141,
-    "research_algorithms": 404
+    "research_algorithms": 407
   },
   "families": [
     {
@@ -8927,6 +8927,16 @@
           "note": null
         },
         {
+          "paper_id": "2026_scipy_bipartite_matching_scipy",
+          "title": "Pinned SciPy bipartite-matching scipy",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
           "paper_id": "networkx-extension-295",
           "title": "Assignment problem (Hungarian / Jonker–Volgenant) — NetworkX",
           "year": 2026,
@@ -11380,6 +11390,26 @@
           "publication_url": "https://learningsys.github.io/nips17/schedule.html",
           "code_url": "https://github.com/cupy/cupy",
           "collection_metadata": "problems/63_graph_laplacian_eigenpairs/papers/2017_cupy_lobpcg/metadata.json",
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lanczos_lobpcg_sparse_eigensolvers",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
+          "note": null
+        },
+        {
+          "paper_id": "2026_scipy_laplacian_eigenpairs_scipy_lobpcg",
+          "title": "Pinned SciPy laplacian-eigenpairs scipy-lobpcg",
+          "year": 2026,
+          "venue": "SciPy1.18.1",
+          "publication_url": "https://github.com/scipy/scipy",
+          "code_url": "https://github.com/scipy/scipy",
+          "collection_metadata": null,
           "note": null
         },
         {
@@ -19885,6 +19915,28 @@
             "license_file": "graphmine/upstream/networkx/LICENSE.txt",
             "contract_adapter": "legacy-reference-v1"
           }
+        },
+        {
+          "id": "scipy",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices_per_side": 1000,
+            "max_edges": 100000,
+            "weights": "integers with absolute value<=1e9; exact totals<=1e12",
+            "contract_adapter": "legacy-reference-v1"
+          }
         }
       ],
       "quality": "exact",
@@ -28080,6 +28132,56 @@
             "dependency_extra": "reference",
             "evidence_status": "requires_matching_validation_report",
             "source_pin_status": "installed distribution version recorded per execution",
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lanczos-lobpcg-sparse-eigensolvers",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "eigsh",
+            "iteration_cap": 10000,
+            "contract_adapter": "legacy-reference-v1"
+          }
+        },
+        {
+          "id": "scipy-lobpcg",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "scipy",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/scipy/scipy",
+          "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "numerical",
+            "parameters": {},
+            "dependency_extra": "scipy-extension",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+            "max_vertices": 4000,
+            "max_edges": 50000,
+            "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+            "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+            "solver": "lobpcg",
+            "iteration_cap": 1000,
             "contract_adapter": "legacy-reference-v1"
           }
         }

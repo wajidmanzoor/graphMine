@@ -2244,6 +2244,60 @@
         "source_pin_status": "installed distribution version recorded per execution",
         "contract_adapter": "legacy-reference-v1"
       }
+    },
+    "scipy-lanczos-lobpcg-sparse-eigensolvers": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — scipy-lanczos-lobpcg-sparse-eigensolvers",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "scipy-lanczos-lobpcg-sparse-eigensolvers",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scipy",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scipy/scipy",
+      "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "scipy-extension",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+        "max_vertices": 4000,
+        "max_edges": 50000,
+        "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+        "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+        "solver": "eigsh",
+        "iteration_cap": 10000,
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "scipy-lobpcg": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — scipy-lobpcg",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "scipy-lobpcg",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scipy",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scipy/scipy",
+      "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {},
+        "dependency_extra": "scipy-extension",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+        "max_vertices": 4000,
+        "max_edges": 50000,
+        "num_eigenpairs": "k<n; LOBPCG also n>=5k",
+        "zero_laplacian": "unsupported by Lanczos; supported by LOBPCG",
+        "solver": "lobpcg",
+        "iteration_cap": 1000,
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "graph-signal-denoising": {
@@ -6918,6 +6972,30 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "scipy": {
+      "title": "Match items on two sides by count, value or cost — scipy",
+      "description": "Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.",
+      "backend_id": "scipy",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "scipy",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/scipy/scipy",
+      "source_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "scipy-extension",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "Pinned1.18.1 Python source and tested LSAP/ARPACK wheel binaries verified",
+        "max_vertices_per_side": 1000,
+        "max_edges": 100000,
+        "weights": "integers with absolute value<=1e9; exact totals<=1e12",
         "contract_adapter": "legacy-reference-v1"
       }
     }
