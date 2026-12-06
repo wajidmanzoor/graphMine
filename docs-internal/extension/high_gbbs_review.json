@@ -1,0 +1,31 @@
+{
+  "candidate_ids": [
+    112
+  ],
+  "source_commit": "dbd1dcad582c0a316c5ba0d5524319d596dd82da",
+  "result": "deferred",
+  "reason": "All three pinned densest-subgraph entry points return only a density scalar. The GraphMine contract requires the selected vertex set. Recovering the witness would require an algorithm change or replacement, outside the unchanged-upstream adapter rule.",
+  "sources": [
+    {
+      "variant": "GreedyCharikar",
+      "url": "https://github.com/ParAlg/gbbs/blob/dbd1dcad582c0a316c5ba0d5524319d596dd82da/benchmarks/ApproximateDensestSubgraph/GreedyCharikar/DensestSubgraph.h",
+      "git_blob": "d64711c7586938e5684ac5f065ecc3f6c0456f1e",
+      "sha256": "4dc7dde46a5e1453ae96e49748400fb9679d093f9f07c60f874ec8fb18cf00d5"
+    },
+    {
+      "variant": "ApproxPeelingBKV12",
+      "url": "https://github.com/ParAlg/gbbs/blob/dbd1dcad582c0a316c5ba0d5524319d596dd82da/benchmarks/ApproximateDensestSubgraph/ApproxPeelingBKV12/DensestSubgraph.h",
+      "git_blob": "debc7561ef1358c07843814941f8093f1bd1d8cd",
+      "sha256": "1dd5fe1510399abd8715d79a4b04df988b978fb5ef7908ce3ca7e0f4e9ea9b2e"
+    },
+    {
+      "variant": "GreedyPlusPlus",
+      "url": "https://github.com/ParAlg/gbbs/blob/dbd1dcad582c0a316c5ba0d5524319d596dd82da/benchmarks/ApproximateDensestSubgraph/GreedyPlusPlus/DensestSubgraph.h",
+      "git_blob": "2efda3fe221b90f36e4e94ab5d9896db2d78b6b8",
+      "sha256": "bca86b4d453f84eafb7009f046c1764a96c835e391fd1b6ee1686b3692402ef1"
+    }
+  ],
+  "validation": "Static inspection of all three complete upstream headers and the existing densest-subgraph contract; no runtime or build claim.",
+  "license": "MIT",
+  "date_utc": "2026-12-06"
+}

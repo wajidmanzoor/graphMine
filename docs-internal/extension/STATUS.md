@@ -1,9 +1,9 @@
-# Extension status — private fork integration in progress
+# Extension status — High-priority library integration
 
 Boost PR #14 passed all final CI jobs and merged into `expandLib` as
 `c2904f7b`. LAGraph passed all three final CI jobs and merged as `1b0fbf9b` through [PR #15](https://github.com/wajidmanzoor/graphMine/pull/15),
 with focused acceptance complete and the shared broad checkpoint pending.
-The active branch is `ext/3-high-cugraph-fork`; the private submodule is now
+Private-fork [PR #16](https://github.com/wajidmanzoor/graphMine/pull/16) is open; the private submodule is now
 present at the reviewed pin, under the approved S2/S3 arrangement. The GraphMine adapters passed 60 focused GPU checks, including an exact
 CPU-fallback case, and 84 focused Python evidence/parity checks. Installed
 C and C++17 consumers made four verified GPU calls. Broad checkpoint
@@ -104,7 +104,7 @@ Artifacts: [PLAN.md](PLAN.md), [integration_plan.csv](integration_plan.csv),
 
 ## Counts
 
-There are 399 rows marked integrate, 29 source-present records, 14 deferrals and 2 duplicate records rejected.
+There are 398 rows marked integrate, 29 source-present records, 15 deferrals and 2 duplicate records rejected.
 **14 candidates are done; 4 LAGraph/private-fork candidates passed focused validation and await the shared regression checkpoint.**
 S3 approval moved 48 rows into planned integration; the explicit Rabbit Order exclusion remains.
 
@@ -112,16 +112,25 @@ S3 approval moved 48 rows into planned integration; the explicit Rabbit Order ex
 |---|---:|---:|---:|---:|---:|
 | java library | 2 | 0 | 0 | 0 | 2 |
 | matlab library | 1 | 0 | 0 | 0 | 1 |
-| native (C++/CUDA library) | 225 | 0 | 13 | 2 | 240 |
+| native (C++/CUDA library) | 224 | 0 | 14 | 2 | 240 |
 | python library | 171 | 29 | 1 | 0 | 201 |
+
 
 | Tag | Integrate | Already present | Deferred | Rejected duplicate | Total |
 |---|---:|---:|---:|---:|---:|
 | Duplicate backend | 152 | 29 | 8 | 2 | 191 |
-| New algorithm | 112 | 0 | 3 | 0 | 115 |
+| New algorithm | 111 | 0 | 4 | 0 | 115 |
 | New problem | 135 | 0 | 3 | 0 | 138 |
 
+
 The completed rows are ten New problem records and four New algorithm records. The inventory covers 148 distinct problems. All S3 approval decisions are now resolved; source and execution findings remain explicit in the plan.
+
+## High-priority GBBS source review
+
+CSV 112 is deferred after inspecting all three pinned upstream densest-subgraph
+headers: each returns only a density scalar, without the required vertex set.
+No adapter or replacement algorithm was added. The other 11 GBBS candidates
+remain planned. [Source review](high_gbbs_review.json).
 
 ## High-priority private-fork batch
 
