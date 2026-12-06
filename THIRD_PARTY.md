@@ -196,3 +196,7 @@ submodules under `library/third_party/`, with Apache-2.0 notices and provenance.
 `GRAPHMINE_WITH_METIS=ON` builds static dependencies in a verified reusable
 package and calls `METIS_PartGraphKway` in an isolated CPU worker. The option
 defaults OFF. No upstream patch or algorithm rewrite is applied.
+
+## NetworkX extension batch
+
+NetworkX is installed from unchanged public commit `b09a78d3536eb08b0874abe621c22eb7771a5c7c` (3.7.1rc0.dev0), under the [BSD-3-Clause license](python/graphmine/graphmine/upstream/networkx/LICENSE.txt). The [provenance lock](python/graphmine/graphmine/upstream/networkx/PROVENANCE.json) records the source archive SHA-256 and every shipped non-test Python source hash. The `reference` extra pins that archive; execution refuses a different source tree before recording the commit. No upstream patch is applied. SymPy supplies unchanged symbolic arithmetic for NetworkX graph polynomials. The Python runtime also uses its existing NumPy/SciPy dependencies.

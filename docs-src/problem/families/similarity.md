@@ -18,6 +18,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Link Prediction](#link_prediction)
 - [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs)
 - [Pairwise Network Alignment](#network_alignment)
+- [Tree isomorphism](#graph_isomorphism_canonical_labeling)
 
 ## SimRank and General Vertex-to-Vertex Structural Similarity {#simrank_vertex_similarity}
 
@@ -111,6 +112,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Jaccard link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Overlap-coefficient link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - cuGraph Sorensen-Dice link scores — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- jaccard_coefficient, adamic_adar_index, resource_allocation_index … — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Edit Distance and Maximum Common Subgraph {#graph_edit_distance_mcs}
 
@@ -210,3 +212,46 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
 - [Pygmtools: A Python Graph Matching Toolkit](https://jmlr.org/papers/v25/23-0572.html). Journal of Machine Learning Research 25(33), 2024 · [Author code](https://github.com/Thinklab-SJTU/pygmtools).
+
+## Tree isomorphism {#graph_isomorphism_canonical_labeling}
+
+Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+
+$$
+Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+
+**Example question:** “Compute tree isomorphism.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `networkx` (python; optional) | — | Exact |
+
+**`graph-isomorphism-canonical-labeling`** — Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-isomorphism-canonical-labeling INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_isomorphism_canonical_labeling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/125_graph_isomorphism_canonical_labeling/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Rooted / unrooted tree isomorphism (AHU) — NetworkX](https://doi.org/10.1016/j.jsc.2013.09.003). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

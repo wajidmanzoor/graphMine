@@ -20,6 +20,9 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Balanced k-Way Graph Partitioning](#balanced_graph_partitioning)
 - [Balanced Hypergraph Partitioning](#hypergraph_partitioning)
 - [Signed Network Structural Balance and Frustration Minimization](#signed_network_structural_balance)
+- [Community quality metrics](#community_quality_metrics)
+- [Graph Voronoi cells](#graph_voronoi_cells)
+- [Approximate maximum cut](#maximum_cut)
 
 ## Disjoint Community Detection {#community_detection}
 
@@ -43,7 +46,7 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa` (optional build), `lagraph` (optional build), `networkx` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa` (optional build), `lagraph` (optional build), `networkx` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional) | `gleiden` (optional build), `parallel-louvain` (optional build), `parallel-leiden` (optional build), `parallel-leiden-plus` (optional build) | Parameter dependent |
 
 **`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.
 
@@ -71,6 +74,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [GPU-Accelerated Multilevel Graph Clustering: A Parallel Perspective on Louvain and Leiden](https://arxiv.org/abs/2608.01503). IEEE IPDPS 2026, 2026 · [Author code](https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering).
 - NetworKit community-detection — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
 - LAGraph CDLP — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
+- [Label propagation (LPA / CDLP) — NetworkX](https://doi.org/10.1103/PhysRevE.76.036106). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Greedy modularity (Clauset–Newman–Moore) — NetworkX](https://doi.org/10.1103/PhysRevE.70.066111). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Fast label propagation (Traag 2023) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- louvain_communities / leiden_communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Seeded Local Community Detection {#seeded_local_community_detection}
 
@@ -162,7 +169,7 @@ The [problem details](../explorer.md#problem/overlapping_community_detection) li
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- k-clique percolation (CPM) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Balanced k-Way Graph Partitioning {#balanced_graph_partitioning}
 
@@ -186,7 +193,7 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `scipy` (python; optional) | — | Exact |
+| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `networkx-kernighan-lin-bisection` (python; optional), `scipy` (python; optional) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -211,6 +218,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [HyperG: Multilevel GPU-Accelerated k-way Hypergraph Partitioner](https://doi.org/10.1145/3658617.3697551). ACM/IEEE ICCAD 2024, 2024.
 - [iG-kway: Incremental k-way Graph Partitioning on GPU](https://www.researchgate.net/publication/395608469_iG-kway_Incremental_k-way_Graph_Partitioning_on_GPU). ACM/IEEE DAC 2025, 2025.
 - METIS multilevel k-way partitioning — unchanged upstream API. Pinned METIS source, 2026 · [Author code](https://github.com/KarypisLab/METIS).
+- [Kernighan–Lin bisection — NetworkX](https://doi.org/10.1002/j.1538-7305.1970.tb01770.x). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Balanced Hypergraph Partitioning {#hypergraph_partitioning}
 
@@ -306,3 +314,132 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Discovering and Balancing Fundamental Cycles in Large Signed Graphs](https://doi.org/10.1145/3458817.3476153). ACM/IEEE SC 2021, 2021 · [Author code](https://github.com/burtscher/graphBplus).
 - [Signed Graph Balancing in Linear Time](https://doi.org/10.1145/3818671.3818675). ACM GPGPU 2026 (18th Workshop on General Purpose Processing Using GPU), 2026 · [Author code](https://github.com/burtscher/ECL-SGB).
+
+## Community quality metrics {#community_quality_metrics}
+
+Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.
+
+$$
+Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.
+
+**Example question:** “Compute community quality metrics.”
+
+**Input assumptions.** direction: undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`community-quality-metrics`](../explorer.md#problem/community_quality_metrics) | `networkx` (python; optional) | — | Exact |
+
+**`community-quality-metrics`** — Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run community-quality-metrics INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/community_quality_metrics) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/116_community_quality_metrics/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Modularity, conductance, coverage, cut ratios — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Graph Voronoi cells {#graph_voronoi_cells}
+
+Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+$$
+Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+**Example question:** “Compute graph voronoi cells.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-voronoi-cells`](../explorer.md#problem/graph_voronoi_cells) | `networkx` (python; optional) | — | Exact |
+
+**`graph-voronoi-cells`** — Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-voronoi-cells INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/graph_voronoi_cells) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/117_graph_voronoi_cells/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Graph Voronoi cells (multi-source Dijkstra) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Approximate maximum cut {#maximum_cut}
+
+Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.
+
+$$
+Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.
+
+**Example question:** “Compute approximate maximum cut.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`maximum-cut`](../explorer.md#problem/maximum_cut) | `networkx` (python; optional) | — | Approximate |
+
+**`maximum-cut`** — Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run maximum-cut INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/maximum_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/118_maximum_cut/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Goemans–Williamson, local search heuristics — NetworkX](https://doi.org/10.1145/227683.227684). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

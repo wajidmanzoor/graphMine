@@ -71,6 +71,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Parallelizing Maximal Clique Enumeration on GPUs](https://arxiv.org/abs/2212.01473). PACT 2023, 2023 · [Author code](https://github.com/yen-hsiang-chang/mce-gpu).
 - [G2-AIMD: A Memory-Efficient Subgraph-Centric Framework for Efficient Subgraph Finding on GPUs](https://doi.org/10.1109/ICDE60146.2024.00245). IEEE ICDE 2024, 2024 · [Author code](https://github.com/Pz1996/g2-aimd).
 - [Root-Down Exposure for Maximal Clique Enumeration on GPUs](https://craft.cs.tsinghua.edu.cn/publication/root-down-exposure-for-maximal-clique-enumeration-on-gpus/). PPoPP 2026, 2026 · [Author code](https://github.com/Pz1996/RDMCE).
+- find_cliques (Bron–Kerbosch) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Maximum Clique {#maximum_clique}
 
@@ -94,7 +95,7 @@ Every pair of selected vertices must be adjacent; the objective is group size.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
+| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (python; optional), `networkx-max-weight-clique` (python; optional) | `cuda-ms` (optional build), `gpu-maximum-clique` (optional build), `maximum-clique-on-gpu` (optional build) | Exact |
 
 **`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.
 
@@ -118,6 +119,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Implementation of a Maximum Clique Search Procedure on CUDA](https://doi.org/10.1007/s10732-018-9393-x). Journal of Heuristics, 2019 · [Author code](https://github.com/pawelld/CUDA-MS).
 - [Maximum Clique Enumeration on the GPU](https://escholarship.org/uc/item/7j96s061). IPDPSW/GrAPL 2023, 2023 · [Author code](https://github.com/owensgroup/GPUMaximumClique).
 - [Efficiently Computing Maximum Clique of Sparse Graphs with Many-Core Graphical Processing Units](https://doi.org/10.5220/0012852700003753). ICSOFT 2024, 2024 · [Author code](https://github.com/stefanoquer/Maximum-Clique-on-GPU).
+- max_weight_clique (unweighted) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Clique Counting and Enumeration {#k_clique_counting_enumeration}
 
@@ -165,6 +167,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Parallel K-Clique Counting on GPUs](https://arxiv.org/abs/2104.13209). ACM ICS 2022, 2022 · [Author code](https://github.com/ssmoha7/KCGPU).
 - [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
+- enumerate_all_cliques — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Maximal Biclique Enumeration {#maximal_biclique_enumeration}
 
@@ -284,7 +287,7 @@ C_k counts k-cliques. k=2 gives edges per vertex; weighted k=2 uses the sum of e
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp`, `networkx` (python; optional) | `cds` (optional build) | Exact |
+| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp`, `networkx` (python; optional), `networkx-greedy-iterative-peeling` (python; optional) | `cds` (optional build) | Exact |
 
 **`densest-subgraph`** — Exact induced k-clique count divided by vertex count. Weighted density is defined for clique_order=2, summing parallel weights. Undirected input; loops discarded. Native rational maximum-weight closure for minimum_vertices=1; bounded exhaustive cardinality search otherwise.
 
@@ -306,6 +309,7 @@ The [problem details](../explorer.md#problem/densest_subgraph) list required par
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Bound-Tightened Densest Subgraph Discovery on GPU](https://doi.org/10.1145/3802023). PACMMOD / SIGMOD 2026, 2026 · [Author code](https://github.com/wajidmanzoor/CDS).
+- [Greedy++ (iterative peeling) — NetworkX](https://doi.org/10.1145/3366423.3380140). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Densest k-Subgraph {#densest_k_subgraph}
 
@@ -399,6 +403,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [Accelerating k-Core Decomposition by a GPU](https://doi.org/10.1109/ICDE55515.2023.00142). IEEE ICDE 2023, 2023 · [Author code](https://github.com/akhlaqueak/KCoreGPU).
 - cuGraph Core-number peeling — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- core_number / k_core — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## k-Truss Decomposition {#k_truss_decomposition}
 
@@ -446,6 +451,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [Accelerating Truss Decomposition on Heterogeneous Processors](https://www.vldb.org/pvldb/vol13/p1751-che.pdf). PVLDB, 2020 · [Author code](https://github.com/RapidsAtHKUST/AccTrussDecomposition).
 - cuGraph Fixed-k truss extraction — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- k_truss — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Maximal k-plex counting {#maximal_k_plex_counting}
 

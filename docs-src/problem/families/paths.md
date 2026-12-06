@@ -23,6 +23,16 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Hop-Constrained Simple Path and Cycle Enumeration](#hop_constrained_cycle_path_enumeration)
 - [Transitive Closure and Reachability Indexing](#transitive_closure_reachability)
 - [Topological Sorting and DAG Levels](#topological_sort)
+- [Causal DAG queries](#causal_dag_queries)
+- [DAG generations and antichains](#dag_layering)
+- [Dominator tree](#dominator_tree)
+- [Eulerian path and eulerization](#eulerian_path)
+- [Tournament Hamiltonian path](#hamiltonian_path)
+- [Lowest common ancestors](#lowest_common_ancestor)
+- [Negative-cycle detection](#negative_cycles_min_mean_cycle)
+- [Transitive reduction and condensation](#transitive_reduction_condensation)
+- [Approximate traveling salesperson](#traveling_salesperson)
+- [Tree broadcast time and center](#tree_broadcast)
 
 ## Breadth-First Search and Unweighted Shortest Paths {#breadth_first_search}
 
@@ -46,7 +56,7 @@ The distance is the number of edges in a shortest path; unreachable vertices hav
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
+| [`breadth-first-search`](../explorer.md#problem/breadth_first_search) | `cpp`, `networkx` (python; optional), `networkx-bfs-layers` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Exact |
 
 **`breadth-first-search`** — Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.
 
@@ -72,6 +82,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hornet: An Efficient Data Structure for Dynamic Sparse Graphs and Matrices on GPUs](https://davidbader.net/publication/2018-bgbb/). IEEE HPEC 2018, 2018 · [Author code](https://github.com/hornet-gt/hornet).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 - cuGraph Breadth-first traversal — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- bfs_layers / shortest_path_length — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Weighted Single-Source Shortest Paths {#single_source_shortest_paths}
 
@@ -95,7 +106,7 @@ Edge weights w are finite path costs, nonnegative by default. The explicit signe
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`single-source-shortest-paths`](../explorer.md#problem/single_source_shortest_paths) | `cpp`, `lemon`, `boost-bellman-ford-negative`, `networkx` (python; optional), `networkx-bellman-ford-negative` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`single-source-shortest-paths`** — Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.
 
@@ -123,6 +134,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Single-source shortest paths — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - LEMON Bellman–Ford — unchanged upstream template. Official LEMON 1.3.1 source release, 2014 · [Author code](https://lemon.cs.elte.hu).
 - Boost.Graph bellman ford — unchanged upstream API. Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- Bellman–Ford (negative weights) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- single_source_dijkstra — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Many-Source and All-Pairs Shortest Distances {#many_source_shortest_paths}
 
@@ -146,7 +159,7 @@ D contains shortest-path costs for the requested origins and destinations.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
+| [`many-source-shortest-paths`](../explorer.md#problem/many_source_shortest_paths) | `cpp`, `networkx` (python; optional), `networkx-floyd-warshall` (python; optional) | `libcugraph` (optional build), `cugraph` (python; optional) | Backend dependent |
 
 **`many-source-shortest-paths`** — Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.
 
@@ -171,6 +184,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - [The Floyd-Warshall Algorithm Re-implemented Using 3D-Tensors and Hardware Acceleration](https://arxiv.org/abs/2310.03983). Research reference, 2023 · [Author code](https://github.com/tanjary21/APSP_GPU).
 - cuGraph origin-destination shortest distances (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- [Floyd–Warshall — NetworkX](https://doi.org/10.1145/367766.368168). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Single-Source Widest Paths {#widest_paths}
 
@@ -333,7 +347,7 @@ The hop length is ell. Cycle mode instead closes a simple path through the reque
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `networkx` (python; optional) | — | Exact |
+| [`bounded-paths-cycles`](../explorer.md#problem/hop_constrained_cycle_path_enumeration) | `cpp`, `networkx` (python; optional), `networkx-yen-s-k` (python; optional) | — | Exact |
 
 **`bounded-paths-cycles`** — Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.
 
@@ -357,6 +371,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [A GPU-based parallel algorithm for enumerating all chordless cycles in graphs](https://arxiv.org/abs/1410.4876). arXiv preprint, 2014.
 - [Fast parallel algorithms for finding elementary circuits of a directed graph: a GPU-based approach](https://link.springer.com/article/10.1007/s11227-022-04835-3). The Journal of Supercomputing, 2022.
 - cuGraph Elementary cycle enumeration — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
+- [Yen's k shortest simple paths — NetworkX](https://doi.org/10.1287/mnsc.17.11.712). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Johnson / Hawick–James elementary cycles — NetworkX](https://doi.org/10.1137/0204007). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Transitive Closure and Reachability Indexing {#transitive_closure_reachability}
 
@@ -380,7 +396,7 @@ The contract declares whether zero-length paths count as reachability.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp`, `networkx` (python; optional) | `gdlog` (optional build) | Exact |
+| [`transitive-closure`](../explorer.md#problem/transitive_closure_reachability) | `cpp`, `networkx` (python; optional), `networkx-transitive-closure-transitive-closure-dag` (python; optional) | `gdlog` (optional build) | Exact |
 
 **`transitive-closure`** — Exact reflexive reachability: every vertex reaches itself by a zero-length path. Preserve graph direction, ignore weights, loops and duplicates. Count-only closure has a complete scalar and incomplete pair-list port.
 
@@ -404,6 +420,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Anti-Section Transitive Closure](https://ieeexplore.ieee.org/document/9680370/). IEEE HiPC 2021, 2021.
 - [Optimizing Datalog for the GPU](https://doi.org/10.1145/3669940.3707274). ACM PPoPP 2025, 2024 · [Author code](https://github.com/harp-lab/gdlog).
 - [cuRPQ: A High-Performance GPU-Based Framework for Processing Regular and Conjunctive Regular Path Queries](https://arxiv.org/abs/2602.20748). ACM SIGMOD 2026, 2026.
+- transitive_closure / transitive_closure_dag — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Topological Sorting and DAG Levels {#topological_sort}
 
@@ -451,3 +468,434 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Parallel Depth-First Search for Directed Acyclic Graphs](https://mgarland.org/papers/2017/dfs/). NVIDIA technical report; IA3 2017, 2017.
 - cuGraph frontier-based topological levels (software entry; no paper collected). Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 - [GPU-Accelerated Computation of Persistent Homology for Topological Analysis of Image Data](https://arxiv.org/abs/2610.10959). TPAMI 2026 accepted, 2026 · [Author code](https://github.com/seravee08/GPU-Computation-of-Persistent-Homology-for-Image-Data).
+- topological_sort / lexicographical_topological_sort — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Causal DAG queries {#causal_dag_queries}
+
+Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.
+
+$$
+X is d-separated from Y conditional on Z iff no active trail connects them.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.
+
+**Example question:** “Compute causal dag queries.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`causal-dag-queries`](../explorer.md#problem/causal_dag_queries) | `networkx` (python; optional) | — | Exact |
+
+**`causal-dag-queries`** — Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run causal-dag-queries INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/causal_dag_queries) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/100_causal_dag_queries/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- d-separation, v-structures, moral graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## DAG generations and antichains {#dag_layering}
+
+Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.
+
+$$
+layer(v)=0 for sources, else 1+max_{u->v}layer(u).
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.
+
+**Example question:** “Compute dag generations and antichains.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`dag-layering`](../explorer.md#problem/dag_layering) | `networkx` (python; optional) | — | Exact |
+
+**`dag-layering`** — Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run dag-layering INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/dag_layering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/101_dag_layering/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Topological generations, antichains — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Dominator tree {#dominator_tree}
+
+Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
+
+$$
+d dominates v iff every source-v path contains d.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
+
+**Example question:** “Compute dominator tree.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`dominator-tree`](../explorer.md#problem/dominator_tree) | `networkx` (python; optional) | — | Exact |
+
+**`dominator-tree`** — Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run dominator-tree INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/dominator_tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/102_dominator_tree/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Lengauer–Tarjan — NetworkX](https://doi.org/10.1145/357062.357071). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Eulerian path and eulerization {#eulerian_path}
+
+Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.
+
+$$
+A trail uses every normalized edge exactly once.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.
+
+**Example question:** “Compute eulerian path and eulerization.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`eulerian-path`](../explorer.md#problem/eulerian_path) | `networkx` (python; optional) | — | Exact |
+
+**`eulerian-path`** — Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run eulerian-path INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/eulerian_path) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/103_eulerian_path/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Hierholzer (plus eulerize) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Tournament Hamiltonian path {#hamiltonian_path}
+
+Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.
+
+$$
+A path contains every tournament vertex exactly once.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.
+
+**Example question:** “Compute tournament hamiltonian path.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`hamiltonian-path`](../explorer.md#problem/hamiltonian_path) | `networkx` (python; optional) | — | Exact |
+
+**`hamiltonian-path`** — Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run hamiltonian-path INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/hamiltonian_path) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/104_hamiltonian_path/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Hamiltonian path (NetworkX: tournaments only) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Lowest common ancestors {#lowest_common_ancestor}
+
+Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.
+
+$$
+Return a common ancestor with no descendant that is also a common ancestor.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.
+
+**Example question:** “Compute lowest common ancestors.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`lowest-common-ancestor`](../explorer.md#problem/lowest_common_ancestor) | `networkx` (python; optional) | — | Exact |
+
+**`lowest-common-ancestor`** — Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run lowest-common-ancestor INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/lowest_common_ancestor) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/105_lowest_common_ancestor/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Euler tour + RMQ, Tarjan offline LCA — NetworkX](https://doi.org/10.1007/10719839_9). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Negative-cycle detection {#negative_cycles_min_mean_cycle}
+
+Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.
+
+$$
+Exists cycle C with sum_{e in C}w_e<0.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.
+
+**Example question:** “Compute negative-cycle detection.”
+
+**Input assumptions.** direction: directed or undirected; weights: required; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`negative-cycles-min-mean-cycle`](../explorer.md#problem/negative_cycles_min_mean_cycle) | `networkx` (python; optional) | — | Exact |
+
+**`negative-cycles-min-mean-cycle`** — Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run negative-cycles-min-mean-cycle INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/negative_cycles_min_mean_cycle) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/106_negative_cycles_min_mean_cycle/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Negative-cycle detection, Karp / Howard min-mean cycle — NetworkX](https://doi.org/10.1016/0012-365X(78)90011-0). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Transitive reduction and condensation {#transitive_reduction_condensation}
+
+Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.
+
+$$
+Reduction preserves DAG reachability; condensation quotients by strongly connected components.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.
+
+**Example question:** “Compute transitive reduction and condensation.”
+
+**Input assumptions.** direction: directed; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`transitive-reduction-condensation`](../explorer.md#problem/transitive_reduction_condensation) | `networkx` (python; optional) | — | Exact |
+
+**`transitive-reduction-condensation`** — Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run transitive-reduction-condensation INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/transitive_reduction_condensation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/107_transitive_reduction_condensation/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Transitive reduction, SCC condensation DAG — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Approximate traveling salesperson {#traveling_salesperson}
+
+NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.
+
+$$
+Approximate min sum of route lengths while visiting all vertices.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.
+
+**Example question:** “Compute approximate traveling salesperson.”
+
+**Input assumptions.** direction: undirected; weights: required; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`traveling-salesperson`](../explorer.md#problem/traveling_salesperson) | `networkx` (python; optional) | — | Approximate |
+
+**`traveling-salesperson`** — NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run traveling-salesperson INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/traveling_salesperson) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/108_traveling_salesperson/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Christofides, 2-opt, guided local search — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Tree broadcast time and center {#tree_broadcast}
+
+Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.
+
+$$
+Minimize time until all tree vertices are informed when each informed vertex contacts at most one neighbor per time unit.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.
+
+**Example question:** “Compute tree broadcast time and center.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`tree-broadcast`](../explorer.md#problem/tree_broadcast) | `networkx` (python; optional) | — | Exact |
+
+**`tree-broadcast`** — Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run tree-broadcast INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/tree_broadcast) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/109_tree_broadcast/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Broadcast time and broadcast center on trees — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "degree_sequence_realizability",
+  "name": "Degree sequence realizability",
+  "category": "structure",
+  "problem_statement": "Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "degrees",
+      "type": "array",
+      "required": true,
+      "description": "degrees"
+    },
+    {
+      "name": "method",
+      "type": "enum",
+      "required": false,
+      "default": "eg",
+      "allowed_values": [
+        "eg",
+        "hh"
+      ],
+      "description": "method"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "realizable",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Exists simple G with sorted degrees d iff sum d is even and sum_{i<=k}d_i<=k(k-1)+sum_{i>k}min(d_i,k).",
+    "exactness": "exact",
+    "normalization": "Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

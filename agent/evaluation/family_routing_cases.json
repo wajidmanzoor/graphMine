@@ -523,6 +523,1230 @@
       "problems": [
         "maximal-cliques"
       ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-direct",
+      "family": "importance",
+      "question": "Compute edge betweenness centrality.",
+      "problems": [
+        "edge-betweenness-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-profile",
+      "family": "importance",
+      "question": "For this graph, exact brandes edge betweenness on a directed or undirected simple graph.",
+      "problems": [
+        "edge-betweenness-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-betweenness-centrality-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-current-flow-centrality-direct",
+      "family": "importance",
+      "question": "Compute current-flow centrality.",
+      "problems": [
+        "current-flow-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-current-flow-centrality-profile",
+      "family": "importance",
+      "question": "For this graph, exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances.",
+      "problems": [
+        "current-flow-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-current-flow-centrality-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-structural-holes-direct",
+      "family": "importance",
+      "question": "Compute structural holes.",
+      "problems": [
+        "structural-holes"
+      ]
+    },
+    {
+      "id": "extension-networkx-structural-holes-profile",
+      "family": "importance",
+      "question": "For this graph, burt constraint and effective size on a simple graph.",
+      "problems": [
+        "structural-holes"
+      ]
+    },
+    {
+      "id": "extension-networkx-structural-holes-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-subgraph-centrality-direct",
+      "family": "importance",
+      "question": "Compute subgraph centrality and estrada index.",
+      "problems": [
+        "subgraph-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-subgraph-centrality-profile",
+      "family": "importance",
+      "question": "For this graph, compute diagonal entries of exp(a), the estrada trace, or pair communicability on a simple undirected unweighted graph.",
+      "problems": [
+        "subgraph-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-subgraph-centrality-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-group-centrality-direct",
+      "family": "importance",
+      "question": "Compute group centrality.",
+      "problems": [
+        "group-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-group-centrality-profile",
+      "family": "importance",
+      "question": "For this graph, exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k.",
+      "problems": [
+        "group-centrality"
+      ]
+    },
+    {
+      "id": "extension-networkx-group-centrality-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-other-centralities-direct",
+      "family": "importance",
+      "question": "Compute additional centrality measures.",
+      "problems": [
+        "other-centralities"
+      ]
+    },
+    {
+      "id": "extension-networkx-other-centralities-profile",
+      "family": "importance",
+      "question": "For this graph, networkx load, information, percolation, laplacian, second-order, local/global reaching centrality, or pair dispersion.",
+      "problems": [
+        "other-centralities"
+      ]
+    },
+    {
+      "id": "extension-networkx-other-centralities-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-citation-disruption-index-direct",
+      "family": "importance",
+      "question": "Compute citation disruption index.",
+      "problems": [
+        "citation-disruption-index"
+      ]
+    },
+    {
+      "id": "extension-networkx-citation-disruption-index-profile",
+      "family": "importance",
+      "question": "For this graph, funk-owen-smith cd index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals.",
+      "problems": [
+        "citation-disruption-index"
+      ]
+    },
+    {
+      "id": "extension-networkx-citation-disruption-index-near-miss",
+      "family": "importance",
+      "question": "Rank all vertices by their global PageRank influence.",
+      "problems": [
+        "pagerank"
+      ]
+    },
+    {
+      "id": "extension-networkx-average-path-length-efficiency-direct",
+      "family": "measures",
+      "question": "Compute average path length and efficiency.",
+      "problems": [
+        "average-path-length-efficiency"
+      ]
+    },
+    {
+      "id": "extension-networkx-average-path-length-efficiency-profile",
+      "family": "measures",
+      "question": "For this graph, exact unweighted average shortest path, global or local efficiency, or wiener index.",
+      "problems": [
+        "average-path-length-efficiency"
+      ]
+    },
+    {
+      "id": "extension-networkx-average-path-length-efficiency-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-assortativity-distribution-direct",
+      "family": "measures",
+      "question": "Compute degree distribution and assortativity.",
+      "problems": [
+        "degree-assortativity-distribution"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-assortativity-distribution-profile",
+      "family": "measures",
+      "question": "For this graph, exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology.",
+      "problems": [
+        "degree-assortativity-distribution"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-assortativity-distribution-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-reciprocity-direct",
+      "family": "measures",
+      "question": "Compute directed reciprocity.",
+      "problems": [
+        "reciprocity"
+      ]
+    },
+    {
+      "id": "extension-networkx-reciprocity-profile",
+      "family": "measures",
+      "question": "For this graph, exact fraction of directed arcs whose reverse exists, globally or per vertex.",
+      "problems": [
+        "reciprocity"
+      ]
+    },
+    {
+      "id": "extension-networkx-reciprocity-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-rich-club-coefficient-direct",
+      "family": "measures",
+      "question": "Compute rich-club coefficient.",
+      "problems": [
+        "rich-club-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-rich-club-coefficient-profile",
+      "family": "measures",
+      "question": "For this graph, exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph.",
+      "problems": [
+        "rich-club-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-rich-club-coefficient-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-small-world-coefficients-direct",
+      "family": "measures",
+      "question": "Compute small-world coefficients.",
+      "problems": [
+        "small-world-coefficients"
+      ]
+    },
+    {
+      "id": "extension-networkx-small-world-coefficients-profile",
+      "family": "measures",
+      "question": "For this graph, seeded networkx sigma or omega small-world coefficients using random/lattice reference rewiring.",
+      "problems": [
+        "small-world-coefficients"
+      ]
+    },
+    {
+      "id": "extension-networkx-small-world-coefficients-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-bipartite-measures-direct",
+      "family": "measures",
+      "question": "Compute bipartite clustering and redundancy.",
+      "problems": [
+        "bipartite-measures"
+      ]
+    },
+    {
+      "id": "extension-networkx-bipartite-measures-profile",
+      "family": "measures",
+      "question": "For this graph, exact latapy clustering, robins-alexander clustering, or node redundancy on simple undirected bipartite topology.",
+      "problems": [
+        "bipartite-measures"
+      ]
+    },
+    {
+      "id": "extension-networkx-bipartite-measures-near-miss",
+      "family": "measures",
+      "question": "Measure the fraction of connected neighbor pairs around every vertex.",
+      "problems": [
+        "local-clustering-coefficient"
+      ]
+    },
+    {
+      "id": "extension-networkx-planarity-direct",
+      "family": "structure",
+      "question": "Compute planarity and planar embedding.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-planarity-profile",
+      "family": "structure",
+      "question": "For this graph, exact left-right planarity testing on the simple undirected projection.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-planarity-near-miss",
+      "family": "structure",
+      "question": "Determine whether the degree sequence can be realized by a simple graph.",
+      "problems": [
+        "degree-sequence-realizability"
+      ]
+    },
+    {
+      "id": "extension-networkx-treewidth-tree-decomposition-direct",
+      "family": "structure",
+      "question": "Compute tree decomposition and chordality.",
+      "problems": [
+        "treewidth-tree-decomposition"
+      ]
+    },
+    {
+      "id": "extension-networkx-treewidth-tree-decomposition-profile",
+      "family": "structure",
+      "question": "For this graph, minimum-degree or minimum-fill networkx heuristic tree decomposition of a simple undirected graph, or exact chordal recognition.",
+      "problems": [
+        "treewidth-tree-decomposition"
+      ]
+    },
+    {
+      "id": "extension-networkx-treewidth-tree-decomposition-near-miss",
+      "family": "structure",
+      "question": "Determine whether this graph can be drawn in the plane without crossing edges.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-cycle-basis-girth-direct",
+      "family": "structure",
+      "question": "Compute cycle basis and girth.",
+      "problems": [
+        "cycle-basis-girth"
+      ]
+    },
+    {
+      "id": "extension-networkx-cycle-basis-girth-profile",
+      "family": "structure",
+      "question": "For this graph, exact cycle basis, minimum unweighted cycle basis, girth, or chordless cycles of a simple undirected graph.",
+      "problems": [
+        "cycle-basis-girth"
+      ]
+    },
+    {
+      "id": "extension-networkx-cycle-basis-girth-near-miss",
+      "family": "structure",
+      "question": "Determine whether this graph can be drawn in the plane without crossing edges.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-sequence-realizability-direct",
+      "family": "structure",
+      "question": "Compute degree sequence realizability.",
+      "problems": [
+        "degree-sequence-realizability"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-sequence-realizability-profile",
+      "family": "structure",
+      "question": "For this graph, exact graphical-sequence recognition by erdos-gallai or havel-hakimi.",
+      "problems": [
+        "degree-sequence-realizability"
+      ]
+    },
+    {
+      "id": "extension-networkx-degree-sequence-realizability-near-miss",
+      "family": "structure",
+      "question": "Determine whether this graph can be drawn in the plane without crossing edges.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-class-recognition-direct",
+      "family": "structure",
+      "question": "Compute graph class recognition.",
+      "problems": [
+        "graph-class-recognition"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-class-recognition-profile",
+      "family": "structure",
+      "question": "For this graph, exact recognition of regular, strongly regular, distance regular, threshold, or asteroidal-triple-free simple undirected graphs.",
+      "problems": [
+        "graph-class-recognition"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-class-recognition-near-miss",
+      "family": "structure",
+      "question": "Determine whether this graph can be drawn in the plane without crossing edges.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-polynomials-direct",
+      "family": "structure",
+      "question": "Compute chromatic and tutte polynomials.",
+      "problems": [
+        "graph-polynomials"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-polynomials-profile",
+      "family": "structure",
+      "question": "For this graph, exact symbolic chromatic or tutte polynomial of simple undirected topology.",
+      "problems": [
+        "graph-polynomials"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-polynomials-near-miss",
+      "family": "structure",
+      "question": "Determine whether this graph can be drawn in the plane without crossing edges.",
+      "problems": [
+        "planarity"
+      ]
+    },
+    {
+      "id": "extension-networkx-disjoint-paths-direct",
+      "family": "connectivity",
+      "question": "Compute disjoint paths.",
+      "problems": [
+        "disjoint-paths"
+      ]
+    },
+    {
+      "id": "extension-networkx-disjoint-paths-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology.",
+      "problems": [
+        "disjoint-paths"
+      ]
+    },
+    {
+      "id": "extension-networkx-disjoint-paths-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-global-min-cut-direct",
+      "family": "connectivity",
+      "question": "Compute global minimum cuts.",
+      "problems": [
+        "global-min-cut"
+      ]
+    },
+    {
+      "id": "extension-networkx-global-min-cut-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact stoer-wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts.",
+      "problems": [
+        "global-min-cut"
+      ]
+    },
+    {
+      "id": "extension-networkx-global-min-cut-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-gomory-hu-tree-direct",
+      "family": "connectivity",
+      "question": "Compute gomory-hu cut tree.",
+      "problems": [
+        "gomory-hu-tree"
+      ]
+    },
+    {
+      "id": "extension-networkx-gomory-hu-tree-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact gomory-hu tree encoding pairwise minimum cuts in an undirected nonnegative-capacity graph.",
+      "problems": [
+        "gomory-hu-tree"
+      ]
+    },
+    {
+      "id": "extension-networkx-gomory-hu-tree-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-k-edge-vertex-connected-components-direct",
+      "family": "connectivity",
+      "question": "Compute higher-order connected components.",
+      "problems": [
+        "k-edge-vertex-connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-k-edge-vertex-connected-components-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact k-edge components or moody-white hierarchy of k-vertex components of simple undirected unweighted topology.",
+      "problems": [
+        "k-edge-vertex-connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-k-edge-vertex-connected-components-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-augmentation-direct",
+      "family": "connectivity",
+      "question": "Compute edge-connectivity augmentation.",
+      "problems": [
+        "edge-augmentation"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-augmentation-profile",
+      "family": "connectivity",
+      "question": "For this graph, find an unweighted augmentation to reach k-edge connectivity on simple undirected topology.",
+      "problems": [
+        "edge-augmentation"
+      ]
+    },
+    {
+      "id": "extension-networkx-edge-augmentation-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-spanners-direct",
+      "family": "connectivity",
+      "question": "Compute graph spanner.",
+      "problems": [
+        "graph-spanners"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-spanners-profile",
+      "family": "connectivity",
+      "question": "For this graph, seeded baswana-sen stretch spanner of simple undirected topology with nonnegative edge lengths.",
+      "problems": [
+        "graph-spanners"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-spanners-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-spanning-arborescence-direct",
+      "family": "connectivity",
+      "question": "Compute minimum spanning arborescence.",
+      "problems": [
+        "min-spanning-arborescence"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-spanning-arborescence-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact edmonds minimum or maximum spanning arborescence of a directed weighted graph.",
+      "problems": [
+        "min-spanning-arborescence"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-spanning-arborescence-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-spanning-tree-count-direct",
+      "family": "connectivity",
+      "question": "Compute spanning tree count.",
+      "problems": [
+        "spanning-tree-count"
+      ]
+    },
+    {
+      "id": "extension-networkx-spanning-tree-count-profile",
+      "family": "connectivity",
+      "question": "For this graph, matrix-tree theorem count on simple unweighted undirected topology, or rooted out-arborescences of directed topology.",
+      "problems": [
+        "spanning-tree-count"
+      ]
+    },
+    {
+      "id": "extension-networkx-spanning-tree-count-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-cost-flow-direct",
+      "family": "connectivity",
+      "question": "Compute minimum-cost flow.",
+      "problems": [
+        "min-cost-flow"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-cost-flow-profile",
+      "family": "connectivity",
+      "question": "For this graph, exact integer network-simplex minimum-cost flow on directed simple topology.",
+      "problems": [
+        "min-cost-flow"
+      ]
+    },
+    {
+      "id": "extension-networkx-min-cost-flow-near-miss",
+      "family": "connectivity",
+      "question": "Find all disconnected components including isolated vertices.",
+      "problems": [
+        "connected-components"
+      ]
+    },
+    {
+      "id": "extension-networkx-causal-dag-queries-direct",
+      "family": "paths",
+      "question": "Compute causal dag queries.",
+      "problems": [
+        "causal-dag-queries"
+      ]
+    },
+    {
+      "id": "extension-networkx-causal-dag-queries-profile",
+      "family": "paths",
+      "question": "For this graph, exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph.",
+      "problems": [
+        "causal-dag-queries"
+      ]
+    },
+    {
+      "id": "extension-networkx-causal-dag-queries-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-dag-layering-direct",
+      "family": "paths",
+      "question": "Compute dag generations and antichains.",
+      "problems": [
+        "dag-layering"
+      ]
+    },
+    {
+      "id": "extension-networkx-dag-layering-profile",
+      "family": "paths",
+      "question": "For this graph, exact topological generations or all antichains of a directed acyclic graph.",
+      "problems": [
+        "dag-layering"
+      ]
+    },
+    {
+      "id": "extension-networkx-dag-layering-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-dominator-tree-direct",
+      "family": "paths",
+      "question": "Compute dominator tree.",
+      "problems": [
+        "dominator-tree"
+      ]
+    },
+    {
+      "id": "extension-networkx-dominator-tree-profile",
+      "family": "paths",
+      "question": "For this graph, exact immediate dominators from the networkx cooper-harvey-kennedy algorithm on directed unweighted topology.",
+      "problems": [
+        "dominator-tree"
+      ]
+    },
+    {
+      "id": "extension-networkx-dominator-tree-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-eulerian-path-direct",
+      "family": "paths",
+      "question": "Compute eulerian path and eulerization.",
+      "problems": [
+        "eulerian-path"
+      ]
+    },
+    {
+      "id": "extension-networkx-eulerian-path-profile",
+      "family": "paths",
+      "question": "For this graph, exact hierholzer eulerian path/circuit or undirected unweighted eulerization.",
+      "problems": [
+        "eulerian-path"
+      ]
+    },
+    {
+      "id": "extension-networkx-eulerian-path-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-hamiltonian-path-direct",
+      "family": "paths",
+      "question": "Compute tournament hamiltonian path.",
+      "problems": [
+        "hamiltonian-path"
+      ]
+    },
+    {
+      "id": "extension-networkx-hamiltonian-path-profile",
+      "family": "paths",
+      "question": "For this graph, exact hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair.",
+      "problems": [
+        "hamiltonian-path"
+      ]
+    },
+    {
+      "id": "extension-networkx-hamiltonian-path-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-lowest-common-ancestor-direct",
+      "family": "paths",
+      "question": "Compute lowest common ancestors.",
+      "problems": [
+        "lowest-common-ancestor"
+      ]
+    },
+    {
+      "id": "extension-networkx-lowest-common-ancestor-profile",
+      "family": "paths",
+      "question": "For this graph, exact pairwise lowest common ancestor on a directed acyclic graph, or tarjan all-pairs queries on a rooted directed tree.",
+      "problems": [
+        "lowest-common-ancestor"
+      ]
+    },
+    {
+      "id": "extension-networkx-lowest-common-ancestor-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-cycles-min-mean-cycle-direct",
+      "family": "paths",
+      "question": "Compute negative-cycle detection.",
+      "problems": [
+        "negative-cycles-min-mean-cycle"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-cycles-min-mean-cycle-profile",
+      "family": "paths",
+      "question": "For this graph, exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction.",
+      "problems": [
+        "negative-cycles-min-mean-cycle"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-cycles-min-mean-cycle-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-transitive-reduction-condensation-direct",
+      "family": "paths",
+      "question": "Compute transitive reduction and condensation.",
+      "problems": [
+        "transitive-reduction-condensation"
+      ]
+    },
+    {
+      "id": "extension-networkx-transitive-reduction-condensation-profile",
+      "family": "paths",
+      "question": "For this graph, exact transitive reduction of a dag, or strongly connected component condensation of a directed graph.",
+      "problems": [
+        "transitive-reduction-condensation"
+      ]
+    },
+    {
+      "id": "extension-networkx-transitive-reduction-condensation-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-traveling-salesperson-direct",
+      "family": "paths",
+      "question": "Compute approximate traveling salesperson.",
+      "problems": [
+        "traveling-salesperson"
+      ]
+    },
+    {
+      "id": "extension-networkx-traveling-salesperson-profile",
+      "family": "paths",
+      "question": "For this graph, networkx christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology.",
+      "problems": [
+        "traveling-salesperson"
+      ]
+    },
+    {
+      "id": "extension-networkx-traveling-salesperson-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-tree-broadcast-direct",
+      "family": "paths",
+      "question": "Compute tree broadcast time and center.",
+      "problems": [
+        "tree-broadcast"
+      ]
+    },
+    {
+      "id": "extension-networkx-tree-broadcast-profile",
+      "family": "paths",
+      "question": "For this graph, exact telephone-model broadcast time and centers on a nonempty simple undirected tree.",
+      "problems": [
+        "tree-broadcast"
+      ]
+    },
+    {
+      "id": "extension-networkx-tree-broadcast-near-miss",
+      "family": "paths",
+      "question": "Find all vertices reachable within three hops from the selected source.",
+      "problems": [
+        "breadth-first-search"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximal-matching-direct",
+      "family": "selection",
+      "question": "Compute maximal matching.",
+      "problems": [
+        "maximal-matching"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximal-matching-profile",
+      "family": "selection",
+      "question": "For this graph, greedy inclusion-maximal matching on simple undirected unweighted topology.",
+      "problems": [
+        "maximal-matching"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximal-matching-near-miss",
+      "family": "selection",
+      "question": "Find a maximum-weight matching of disjoint edges.",
+      "problems": [
+        "weighted-matching"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-dominating-set-direct",
+      "family": "selection",
+      "question": "Compute approximate minimum dominating set.",
+      "problems": [
+        "minimum-dominating-set"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-dominating-set-profile",
+      "family": "selection",
+      "question": "For this graph, networkx greedy weighted dominating-set approximation on simple undirected topology.",
+      "problems": [
+        "minimum-dominating-set"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-dominating-set-near-miss",
+      "family": "selection",
+      "question": "Find a maximum-weight matching of disjoint edges.",
+      "problems": [
+        "weighted-matching"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-edge-cover-direct",
+      "family": "selection",
+      "question": "Compute minimum edge cover.",
+      "problems": [
+        "minimum-edge-cover"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-edge-cover-profile",
+      "family": "selection",
+      "question": "For this graph, exact minimum-cardinality edge cover of simple undirected topology.",
+      "problems": [
+        "minimum-edge-cover"
+      ]
+    },
+    {
+      "id": "extension-networkx-minimum-edge-cover-near-miss",
+      "family": "selection",
+      "question": "Find a maximum-weight matching of disjoint edges.",
+      "problems": [
+        "weighted-matching"
+      ]
+    },
+    {
+      "id": "extension-networkx-community-quality-metrics-direct",
+      "family": "communities",
+      "question": "Compute community quality metrics.",
+      "problems": [
+        "community-quality-metrics"
+      ]
+    },
+    {
+      "id": "extension-networkx-community-quality-metrics-profile",
+      "family": "communities",
+      "question": "For this graph, modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology.",
+      "problems": [
+        "community-quality-metrics"
+      ]
+    },
+    {
+      "id": "extension-networkx-community-quality-metrics-near-miss",
+      "family": "communities",
+      "question": "Partition this graph into nonoverlapping modularity communities.",
+      "problems": [
+        "community-detection"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-voronoi-cells-direct",
+      "family": "communities",
+      "question": "Compute graph voronoi cells.",
+      "problems": [
+        "graph-voronoi-cells"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-voronoi-cells-profile",
+      "family": "communities",
+      "question": "For this graph, exact nearest-center voronoi cells by multi-source dijkstra on directed or undirected nonnegative weighted topology.",
+      "problems": [
+        "graph-voronoi-cells"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-voronoi-cells-near-miss",
+      "family": "communities",
+      "question": "Partition this graph into nonoverlapping modularity communities.",
+      "problems": [
+        "community-detection"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximum-cut-direct",
+      "family": "communities",
+      "question": "Compute approximate maximum cut.",
+      "problems": [
+        "maximum-cut"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximum-cut-profile",
+      "family": "communities",
+      "question": "For this graph, seeded networkx one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut.",
+      "problems": [
+        "maximum-cut"
+      ]
+    },
+    {
+      "id": "extension-networkx-maximum-cut-near-miss",
+      "family": "communities",
+      "question": "Partition this graph into nonoverlapping modularity communities.",
+      "problems": [
+        "community-detection"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-generators-direct",
+      "family": "preparation",
+      "question": "Compute random graph generators.",
+      "problems": [
+        "graph-generators"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-generators-profile",
+      "family": "preparation",
+      "question": "For this graph, seeded erdos-renyi, barabasi-albert, or lfr benchmark generation using upstream networkx.",
+      "problems": [
+        "graph-generators"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-generators-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "extension-networkx-line-graph-projection-direct",
+      "family": "preparation",
+      "question": "Compute line graph and bipartite projection.",
+      "problems": [
+        "line-graph-projection"
+      ]
+    },
+    {
+      "id": "extension-networkx-line-graph-projection-profile",
+      "family": "preparation",
+      "question": "For this graph, exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph.",
+      "problems": [
+        "line-graph-projection"
+      ]
+    },
+    {
+      "id": "extension-networkx-line-graph-projection-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-direct",
+      "family": "preparation",
+      "question": "Compute negative edge sampling.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-profile",
+      "family": "preparation",
+      "question": "For this graph, uniform sampling without replacement from networkx non_edges on simple directed or undirected topology.",
+      "problems": [
+        "negative-edge-sampling"
+      ]
+    },
+    {
+      "id": "extension-networkx-negative-edge-sampling-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-summarization-direct",
+      "family": "preparation",
+      "question": "Compute snap aggregation and dedensification.",
+      "problems": [
+        "graph-summarization"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-summarization-profile",
+      "family": "preparation",
+      "question": "For this graph, networkx snap aggregation by declared node/edge attributes, or dedensification at a degree threshold.",
+      "problems": [
+        "graph-summarization"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-summarization-near-miss",
+      "family": "preparation",
+      "question": "Extract the induced subgraph on the selected vertices.",
+      "problems": [
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "extension-networkx-resistance-distance-direct",
+      "family": "spectral",
+      "question": "Compute resistance distance and kemeny constant.",
+      "problems": [
+        "resistance-distance"
+      ]
+    },
+    {
+      "id": "extension-networkx-resistance-distance-profile",
+      "family": "spectral",
+      "question": "For this graph, numerical effective resistance pairs or kemeny constant of a connected undirected conductance graph.",
+      "problems": [
+        "resistance-distance"
+      ]
+    },
+    {
+      "id": "extension-networkx-resistance-distance-near-miss",
+      "family": "spectral",
+      "question": "Compute the smallest Laplacian eigenvalues and eigenvectors.",
+      "problems": [
+        "laplacian-eigenpairs"
+      ]
+    },
+    {
+      "id": "extension-networkx-spectral-embedding-direct",
+      "family": "spectral",
+      "question": "Compute laplacian spectral embedding.",
+      "problems": [
+        "spectral-embedding"
+      ]
+    },
+    {
+      "id": "extension-networkx-spectral-embedding-profile",
+      "family": "spectral",
+      "question": "For this graph, networkx unnormalized-laplacian spectral layout of an undirected nonnegative-strength graph.",
+      "problems": [
+        "spectral-embedding"
+      ]
+    },
+    {
+      "id": "extension-networkx-spectral-embedding-near-miss",
+      "family": "spectral",
+      "question": "Compute the smallest Laplacian eigenvalues and eigenvectors.",
+      "problems": [
+        "laplacian-eigenpairs"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-isomorphism-canonical-labeling-direct",
+      "family": "similarity",
+      "question": "Compute tree isomorphism.",
+      "problems": [
+        "graph-isomorphism-canonical-labeling"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-isomorphism-canonical-labeling-profile",
+      "family": "similarity",
+      "question": "For this graph, exact ahu rooted or unrooted isomorphism between two nonempty simple undirected trees.",
+      "problems": [
+        "graph-isomorphism-canonical-labeling"
+      ]
+    },
+    {
+      "id": "extension-networkx-graph-isomorphism-canonical-labeling-near-miss",
+      "family": "similarity",
+      "question": "Rank missing edges using Jaccard similarity.",
+      "problems": [
+        "link-prediction"
+      ]
     }
   ]
 }

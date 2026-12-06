@@ -73,6 +73,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Wedge-Parallel Triangle Counting for GPUs](https://doi.org/10.1007/978-3-031-99872-0_1). Euro-Par 2025, 2025 · [Author code](https://github.com/jeffreyspaan/wedge-parallel-triangle-counting).
 - cuGraph Vertex triangle counting — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Exact Triangle Counting for Dynamic Graphs on GPU](https://doi.org/10.1109/TPDS.2025.3627974). IEEE TPDS, 2026 · [Author code](https://github.com/WXZ0v0/EDTC).
+- triangles — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs {#butterfly_counting_bipartite}
 
@@ -191,7 +192,7 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `networkx` (python; optional), `networkx-4-5-cycle` (python; optional), `networkx-triadic-census-16` (python; optional) | `graphminer` (optional build), `graphset` (optional build), `dumato` (optional build) | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
 
@@ -215,6 +216,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
 - [DuMato: A Dynamic GPU System for Graph Pattern Mining](https://doi.org/10.1016/j.jpdc.2024.104903). Journal of Parallel and Distributed Computing, 2024 · [Author code](https://github.com/samuelbferraz/DuMato).
+- Triadic census (16 directed triads) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- 4- and 5-cycle counting — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Temporal Motif Mining {#temporal_motif_mining}
 
@@ -261,3 +264,4 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Everest: GPU-Accelerated System for Mining Temporal Motifs](https://www.vldb.org/pvldb/vol17/p162-yuan.pdf). PVLDB, 2024 · [Author code](https://github.com/yichao-yuan-99/Everest).
 - [Mayura: Exploiting Similarities in Motifs for Temporal Co-Mining](https://arxiv.org/abs/2507.14813). PVLDB, 2025 · [Author code](https://github.com/singam-sanjay/Mayura).
+- Time-respecting VF2 matcher — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

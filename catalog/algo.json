@@ -550,14 +550,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -590,14 +591,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -630,14 +632,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -861,7 +864,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -872,7 +875,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1012,14 +1016,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1106,14 +1111,76 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-4-5-cycle": {
+      "title": "Count supplied connected motifs — networkx-4-5-cycle",
+      "description": "Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.",
+      "backend_id": "networkx-4-5-cycle",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "list_instances": {
+            "choices": [
+              false
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-triadic-census-16": {
+      "title": "Count supplied connected motifs — networkx-triadic-census-16",
+      "description": "Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.",
+      "backend_id": "networkx-triadic-census-16",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "induced": {
+            "choices": [
+              true
+            ]
+          },
+          "list_instances": {
+            "choices": [
+              false
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1146,14 +1213,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1192,6 +1260,34 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "networkx": {
+      "title": "Connect representatives of every required group — networkx",
+      "description": "Exact bounded vertex-subset optimization with a minimum spanning tree for each feasible induced subgraph. Covers every group and required vertex, allowing overlapping representatives. Undirected nonnegative weighted input, loops removed, cheapest original parallel edge retained. Reports exact rational cost or certified infeasibility.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "solution_quality": {
+            "choices": [
+              "approximate"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     },
     "scipy": {
@@ -1302,7 +1398,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -1334,7 +1430,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1367,7 +1464,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "approximate",
       "limits": {
         "profile_quality": "statistical_estimate",
@@ -1381,7 +1478,30 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-configuration-model-double": {
+      "title": "Compare a statistic with a random graph ensemble — networkx-configuration-model-double",
+      "description": "Uniform G(n,m), or uniform stub pairing conditioned on simplicity and exact degree invariants. Dense fixed-degree graphs use complement sampling. Preserve direction, discard loops and collapse duplicates. Statistics: triangles, directed triangles, k-cliques, density or a supplied-partition modularity. Report every sample, population standard deviation and declared empirical tail; no hidden pseudocount.",
+      "backend_id": "networkx-configuration-model-double",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1465,7 +1585,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "approximate",
       "limits": {
         "profile_quality": "heuristic",
@@ -1476,7 +1596,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1509,7 +1630,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "approximate",
       "limits": {
         "profile_quality": "heuristic",
@@ -1532,7 +1653,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1553,6 +1675,28 @@
       "limits": {
         "profile_quality": "numerical",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "networkx": {
+      "title": "Compute Laplacian eigenvalues and eigenvectors — networkx",
+      "description": "Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     },
     "scipy": {
@@ -1704,14 +1848,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1744,7 +1889,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -1755,7 +1900,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1788,14 +1934,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -1828,7 +1975,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -1847,7 +1994,46 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-yen-s-k": {
+      "title": "Enumerate bounded simple paths or cycles — networkx-yen-s-k",
+      "description": "Exact directed simple edge paths and cycles up to max_hops. Drop loops; collapse to first parallel edge or retain identities. Optional strict chronological order applies after canonical cycle rotation. A result cap retains the shortest sequences while the total count remains exhaustive.",
+      "backend_id": "networkx-yen-s-k",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "task": {
+            "choices": [
+              "s_t_path"
+            ]
+          },
+          "chronological_order_required": {
+            "choices": [
+              false
+            ]
+          },
+          "parallel_edge_policy": {
+            "choices": [
+              "collapse_first"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2005,7 +2191,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "approximate",
       "limits": {
         "profile_quality": "heuristic",
@@ -2026,7 +2212,165 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-greedy-modularity-clauset": {
+      "title": "Divide a network into communities — networkx-greedy-modularity-clauset",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "networkx-greedy-modularity-clauset",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "method": {
+            "choices": [
+              "objective_optimization"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-label-propagation-lpa": {
+      "title": "Divide a network into communities — networkx-label-propagation-lpa",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "networkx-label-propagation-lpa",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "weight_mode": {
+            "choices": [
+              "unweighted"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "method": {
+            "choices": [
+              "label_propagation"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-label-propagation-traag": {
+      "title": "Divide a network into communities — networkx-label-propagation-traag",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "networkx-label-propagation-traag",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "method": {
+            "choices": [
+              "label_propagation"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-louvain-communities-leiden": {
+      "title": "Divide a network into communities — networkx-louvain-communities-leiden",
+      "description": "Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim.",
+      "backend_id": "networkx-louvain-communities-leiden",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "quality_function": {
+            "choices": [
+              "modularity"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "heuristic"
+            ]
+          },
+          "method": {
+            "choices": [
+              "objective_optimization"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2073,6 +2417,49 @@
         "seed": 0,
         "threads": 1,
         "license_file": "library/third_party/metis/upstream/LICENSE"
+      }
+    },
+    "networkx-kernighan-lin-bisection": {
+      "title": "Split a graph into balanced groups with few crossing edges — networkx-kernighan-lin-bisection",
+      "description": "Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.",
+      "backend_id": "networkx-kernighan-lin-bisection",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "num_parts": {
+            "choices": [
+              2
+            ]
+          },
+          "balance_mode": {
+            "choices": [
+              "vertex_count"
+            ]
+          },
+          "objective": {
+            "choices": [
+              "edge_cut"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "approximate"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     },
     "scipy": {
@@ -2129,7 +2516,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -2143,7 +2530,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2194,7 +2582,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -2205,7 +2593,51 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-greedy-iterative-peeling": {
+      "title": "Find the region with the most edges or cliques per vertex — networkx-greedy-iterative-peeling",
+      "description": "Exact induced k-clique count divided by vertex count. Weighted density is defined for clique_order=2, summing parallel weights. Undirected input; loops discarded. Native rational maximum-weight closure for minimum_vertices=1; bounded exhaustive cardinality search otherwise.",
+      "backend_id": "networkx-greedy-iterative-peeling",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "clique_order": {
+            "choices": [
+              2
+            ]
+          },
+          "minimum_vertices": {
+            "choices": [
+              1
+            ]
+          },
+          "weight_mode": {
+            "choices": [
+              "unweighted"
+            ]
+          },
+          "solution_quality": {
+            "choices": [
+              "approximate"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2418,7 +2850,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -2432,7 +2864,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2502,14 +2935,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2561,14 +2995,37 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-transitive-closure-transitive-closure-dag": {
+      "title": "Find which places can reach each other — networkx-transitive-closure-transitive-closure-dag",
+      "description": "Exact reflexive reachability: every vertex reaches itself by a zero-length path. Preserve graph direction, ignore weights, loops and duplicates. Count-only closure has a complete scalar and incomplete pair-list port.",
+      "backend_id": "networkx-transitive-closure-transitive-closure-dag",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2601,7 +3058,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -2612,7 +3069,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2683,14 +3141,37 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-bfs-layers": {
+      "title": "Connections within a number of steps — networkx-bfs-layers",
+      "description": "Minimum hop distances with explicit independent or nearest-source searches. Preserve direction; discard loops and collapse duplicate arcs; weights are ignored. IDs are signed int64 or strings.",
+      "backend_id": "networkx-bfs-layers",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2784,14 +3265,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -2918,7 +3400,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -2934,7 +3416,30 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-bellman-ford-negative": {
+      "title": "Shortest weighted paths from one vertex — networkx-bellman-ford-negative",
+      "description": "Nonnegative lengths by default; explicit weight_policy=allow_negative enables Bellman-Ford and rejects source-reachable negative cycles. Preserve direction, drop loops and keep minimum parallel length. CPU returns exact rational costs over admitted binary64 weights; GPU returns float64 costs. Cutoff is inclusive and filters final distances after solving.",
+      "backend_id": "networkx-bellman-ford-negative",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3012,7 +3517,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -3026,7 +3531,30 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-floyd-warshall": {
+      "title": "Shortest paths between selected vertex sets — networkx-floyd-warshall",
+      "description": "Selected origins and destinations, or all vertices for null. Nonnegative lengths, minimum parallel length and preserved direction; CPU exact costs and GPU float64 costs.",
+      "backend_id": "networkx-floyd-warshall",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3097,14 +3625,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3200,14 +3729,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3240,14 +3770,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3318,14 +3849,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "numerical",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3358,7 +3890,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -3373,7 +3905,30 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-degree-centrality": {
+      "title": "Rank vertices by their number of connections — networkx-degree-centrality",
+      "description": "Exact degree scores with outgoing, incoming, both or undirected-projection semantics. Drop loops, collapse duplicate edges and ignore weights. Optional normalization divides by n-1; isolates score zero.",
+      "backend_id": "networkx-degree-centrality",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3500,7 +4055,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "numerical",
@@ -3518,7 +4073,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3568,6 +4124,32 @@
         "normalization": "L2",
         "license_file": "library/third_party/networkit/upstream/License.txt"
       }
+    },
+    "networkx": {
+      "title": "Rank vertices by eigenvector centrality — networkx",
+      "description": "Nonnegative principal eigenvector scores from incoming or outgoing connections, or an undirected projection. Drop loops and zero-weight arcs; sum parallel strengths (unit strengths when unweighted). Return L2-normalized float64 scores with restored typed IDs and a checked eigenvector residual. The all-ones initialization defines the choice when the dominant eigenspace is not unique; nonconvergence fails.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "max_iterations": {
+            "nullable": false
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "katz-centrality": {
@@ -3615,6 +4197,32 @@
         "max_iterations": "must explicitly be null; job deadline enforced",
         "normalization": "L2; positive nonuniform-baseline residual checked",
         "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx": {
+      "title": "Rank vertices by attenuated walk influence — networkx",
+      "description": "Default Katz scores solve z=alpha A-transpose z+beta with positive uniform beta. Explicit neighbor_offset adds alpha A-transpose 1 to that baseline. Alpha must remain below the inverse spectral radius. Incoming, outgoing or undirected projection; drop loops and zero-weight arcs and sum parallel strengths. Return L2-normalized float64 scores with restored typed IDs and a checked residual; nonconvergence fails.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "max_iterations": {
+            "nullable": false
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -3664,6 +4272,28 @@
         "scope": "full vector using upstream Dijkstra and closeness; no specialized top-k pruning",
         "license_file": "library/third_party/boost_graph/upstream/LICENSE"
       }
+    },
+    "networkx": {
+      "title": "Rank vertices by closeness — networkx",
+      "description": "Complete incoming/outgoing or undirected-projection closeness using positive path lengths. Drop loops and retain minimum parallel length. Default Wasserman-Faust correction handles unreachable vertices; standard normalization requires connected input. Preserve typed IDs; isolates score zero.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "harmonic-centrality": {
@@ -3688,6 +4318,28 @@
         "normalization": "sum by default; optional division by n-1",
         "weights": "unweighted or strictly positive distance",
         "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx": {
+      "title": "Rank vertices by harmonic centrality — networkx",
+      "description": "Sum reciprocal positive shortest-path distances along incoming/outgoing arcs or an undirected projection. Drop loops and retain minimum parallel length; unreachable vertices contribute zero. Optional normalization divides by n-1. Preserve typed IDs and isolates.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -3714,6 +4366,28 @@
         "unreachable": "omit unreachable vertices from each maximum; not infinite-distance semantics",
         "algorithm": "exact Eccentricity and Diameter, with reductions for radius/centers/periphery",
         "license_file": "library/third_party/networkit/upstream/License.txt"
+      }
+    },
+    "networkx": {
+      "title": "Measure graph distances and their extremes — networkx",
+      "description": "Exact finite hop eccentricities, diameter, radius, centers and periphery. Choose outgoing/incoming traversal or undirected projection; drop loops, collapse duplicates and ignore weights. Unreachable vertices are omitted from each maximum, isolates score zero, and empty extrema are null. Preserve typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -3763,6 +4437,28 @@
         "normalization": "drop loops and parallel duplicates; degree below two is zero; average includes all vertices",
         "license_file": "library/third_party/lagraph/upstream/LICENSE"
       }
+    },
+    "networkx-local-clustering-coefficient": {
+      "title": "Measure neighbor clustering and transitivity — networkx-local-clustering-coefficient",
+      "description": "Exact unweighted clustering coefficients on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Degree below two scores zero; average over all vertices, including zeros. Return global transitivity, using zero for an empty denominator, with typed IDs.",
+      "backend_id": "networkx-local-clustering-coefficient",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
     }
   },
   "hits": {
@@ -3785,6 +4481,28 @@
         "normalization": "L1 per vector",
         "sampling": null,
         "license_file": "library/third_party/cugraph/upstream/LICENSE"
+      }
+    },
+    "networkx": {
+      "title": "Rank hubs and authorities — networkx",
+      "description": "Two mutually reinforcing HITS score vectors on unweighted topology. Preserve directed arcs and use both arcs for undirected edges; drop loops, collapse parallel edges and ignore weights. Return L1-normalized hub and authority vectors with restored typed IDs and a checked residual. Empty input returns empty vectors; a nonempty edgeless graph is unsupported.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -3895,7 +4613,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "numerical",
@@ -3918,7 +4636,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -3995,7 +4714,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -4015,7 +4734,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4065,14 +4785,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4122,14 +4843,59 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "feasible",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-dsatur": {
+      "title": "Assign different colors to nearby vertices — networkx-dsatur",
+      "description": "Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.",
+      "backend_id": "networkx-dsatur",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-equitable-coloring": {
+      "title": "Assign different colors to nearby vertices — networkx-equitable-coloring",
+      "description": "Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.",
+      "backend_id": "networkx-equitable-coloring",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4167,6 +4933,35 @@
       "limits": {
         "profile_quality": "stochastic",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "networkx": {
+      "title": "Generate walks from chosen vertices — networkx",
+      "description": "Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "walk_model": {
+            "choices": [
+              "uniform",
+              "weighted"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
       }
     },
     "numpy": {
@@ -4311,14 +5106,37 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-subgraph-ego-graph": {
+      "title": "Extract a graph around selected vertices — networkx-subgraph-ego-graph",
+      "description": "Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.",
+      "backend_id": "networkx-subgraph-ego-graph",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4370,7 +5188,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -4388,7 +5206,36 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-dinic-edmonds-karp-boykov-kolmogorov": {
+      "title": "Find capacity and bottlenecks between two places — networkx-dinic-edmonds-karp-boykov-kolmogorov",
+      "description": "Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.",
+      "backend_id": "networkx-dinic-edmonds-karp-boykov-kolmogorov",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "solution_quality": {
+            "choices": [
+              "exact"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4421,7 +5268,7 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
@@ -4434,7 +5281,8 @@
         },
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4485,14 +5333,81 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-assignment-problem-hungarian": {
+      "title": "Match items on two sides by count, value or cost — networkx-assignment-problem-hungarian",
+      "description": "Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.",
+      "backend_id": "networkx-assignment-problem-hungarian",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "objective": {
+            "choices": [
+              "minimum_cost"
+            ]
+          },
+          "weight_mode": {
+            "choices": [
+              "edge_weight"
+            ]
+          },
+          "perfect_matching_required": {
+            "choices": [
+              true
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-hopcroft-karp-max": {
+      "title": "Match items on two sides by count, value or cost — networkx-hopcroft-karp-max",
+      "description": "Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.",
+      "backend_id": "networkx-hopcroft-karp-max",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "objective": {
+            "choices": [
+              "maximum_cardinality"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4581,14 +5496,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4678,14 +5594,43 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "networkx-max-weight-clique": {
+      "title": "Find the largest fully connected group — networkx-max-weight-clique",
+      "description": "Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization.",
+      "backend_id": "networkx-max-weight-clique",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "return_all_ties": {
+            "choices": [
+              false
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4773,14 +5718,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4813,14 +5759,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -4910,14 +5857,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -5006,14 +5954,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -5100,14 +6049,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -5194,14 +6144,15 @@
       "library": "networkx",
       "license": "BSD-3-Clause",
       "source": "https://github.com/networkx/networkx",
-      "source_commit": null,
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
       "quality": "exact",
       "limits": {
         "profile_quality": "exact",
         "parameters": {},
         "dependency_extra": "reference",
         "evidence_status": "requires_matching_validation_report",
-        "source_pin_status": "installed distribution version recorded per execution",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -5277,6 +6228,1247 @@
       "limits": {
         "profile_quality": "exact",
         "evidence_status": "requires_matching_validation_report"
+      }
+    }
+  },
+  "community-quality-metrics": {
+    "networkx": {
+      "title": "Community quality metrics — networkx",
+      "description": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-voronoi-cells": {
+    "networkx": {
+      "title": "Graph Voronoi cells — networkx",
+      "description": "Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "maximum-cut": {
+    "networkx": {
+      "title": "Approximate maximum cut — networkx",
+      "description": "Seeded NetworkX one-exchange local-search or randomized partitioning heuristic for weighted undirected maximum cut. Drop loops and sum parallel weights; signed weights are admitted without an approximation-ratio claim. Return both vertex sides and their independently recomputed cut weight. No optimality certificate or Goemans-Williamson solver is claimed.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "disjoint-paths": {
+    "networkx": {
+      "title": "Disjoint paths — networkx",
+      "description": "Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "edge-augmentation": {
+    "networkx": {
+      "title": "Edge-connectivity augmentation — networkx",
+      "description": "Find an unweighted augmentation to reach k-edge connectivity on simple undirected topology. Drop loops and collapse parallel edges. NetworkX is optimal for k=1 or k=2 and approximate for larger k; returned added pairs use existing typed IDs and are independently checked for k-edge connectivity.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "global-min-cut": {
+    "networkx-all-minimum-vertex": {
+      "title": "Global minimum cuts — networkx-all-minimum-vertex",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-all-minimum-vertex",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "all_vertex"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    },
+    "networkx-stoer-wagner-nagamochi": {
+      "title": "Global minimum cuts — networkx-stoer-wagner-nagamochi",
+      "description": "Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.",
+      "backend_id": "networkx-stoer-wagner-nagamochi",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "edge"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "gomory-hu-tree": {
+    "networkx": {
+      "title": "Gomory-Hu cut tree — networkx",
+      "description": "Exact Gomory-Hu tree encoding pairwise minimum cuts in an undirected nonnegative-capacity graph. Drop loops and sum parallel edge weights, using unit capacity when absent. Preserve all typed IDs; empty input is unsupported. Tree edge weights are pairwise cut values.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-spanners": {
+    "networkx": {
+      "title": "Graph spanner — networkx",
+      "description": "Seeded Baswana-Sen stretch spanner of simple undirected topology with nonnegative edge lengths. Drop loops and keep minimum parallel length. Return an original-vertex subgraph; stretch is a distance guarantee and edge sparsity is randomized, without a minimum-edge optimum claim.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "k-edge-vertex-connected-components": {
+    "networkx-k-edge-k": {
+      "title": "Higher-order connected components — networkx-k-edge-k",
+      "description": "Exact k-edge components or Moody-White hierarchy of k-vertex components of simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex components can overlap; return k-tagged groups with typed IDs. The hierarchy mode returns all levels; k selects edge connectivity.",
+      "backend_id": "networkx-k-edge-k",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "min-cost-flow": {
+    "networkx": {
+      "title": "Minimum-cost flow — networkx",
+      "description": "Exact integer network-simplex minimum-cost flow on directed simple topology. Canonical edge weight is integral cost; attributes.capacity is a nonnegative integer (default one). Vertex demand rows cover all vertices and sum to zero. Drop loops, reject parallel arcs, preserve typed IDs, and report infeasibility explicitly.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "min-spanning-arborescence": {
+    "networkx": {
+      "title": "Minimum spanning arborescence — networkx",
+      "description": "Exact Edmonds minimum or maximum spanning arborescence of a directed weighted graph. Drop loops, keep minimum or maximum parallel edge weight for the selected objective, and allow negative weights. The root is selected by the solver; no fixed-root claim. Reject infeasible inputs; preserve typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "spanning-tree-count": {
+    "networkx": {
+      "title": "Spanning tree count — networkx",
+      "description": "Matrix-tree theorem count on simple unweighted undirected topology, or rooted out-arborescences of directed topology. Drop loops and collapse parallel edges; directed input requires a root. The determinant is numerical, returned as a finite float without rounding or an arbitrary-precision count claim.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "citation-disruption-index": {
+    "networkx": {
+      "title": "Citation disruption index — networkx",
+      "description": "Funk-Owen-Smith CD index for a selected vertex in a directed citation graph, preserving upstream rounding to two decimals. Drop loops, collapse parallel arcs and ignore weights. Every vertex must supply finite numeric attributes.time, and time_delta is positive. Return the rounded score for the requested typed vertex ID; this is a citation-structure statistic, not a causal estimate.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "current-flow-centrality": {
+    "networkx": {
+      "title": "Current-flow centrality — networkx",
+      "description": "Exact numerical current-flow betweenness or closeness on a connected simple undirected graph with positive conductances. Drop loops and sum parallel conductances; restore typed vertex IDs. Reject disconnected inputs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "edge-betweenness-centrality": {
+    "networkx": {
+      "title": "Edge betweenness centrality — networkx",
+      "description": "Exact Brandes edge betweenness on a directed or undirected simple graph. Drop loops, collapse parallel edges with minimum positive length; return original typed endpoint IDs. Weighted normalization follows NetworkX; no sampling.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "group-centrality": {
+    "networkx": {
+      "title": "Group centrality — networkx",
+      "description": "Exact group closeness, group betweenness, or group degree for a supplied nonempty proper vertex group, or a greedy approximate group-betweenness selection of size k. Preserve direction, drop loops and retain minimum positive parallel path length. Directed closeness uses incoming paths. Restore typed IDs; greedy selection has no optimality certificate.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "other-centralities": {
+    "networkx": {
+      "title": "Additional centrality measures — networkx",
+      "description": "NetworkX load, information, percolation, Laplacian, second-order, local/global reaching centrality, or pair dispersion. Drop loops and collapse parallel edges; this profile ignores weights. Information and second-order require connected undirected input. Percolation requires states in [0,1] for every vertex. Undefined finite-denominator scores are null; preserve typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "structural-holes": {
+    "networkx": {
+      "title": "Structural holes — networkx",
+      "description": "Burt constraint and effective size on a simple graph. Preserve direction, drop loops and sum parallel nonnegative strengths. Undefined isolate scores are null; typed IDs are preserved.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "subgraph-centrality": {
+    "networkx": {
+      "title": "Subgraph centrality and Estrada index — networkx",
+      "description": "Compute diagonal entries of exp(A), the Estrada trace, or pair communicability on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Numerical matrix exponential, with restored typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "average-path-length-efficiency": {
+    "networkx": {
+      "title": "Average path length and efficiency — networkx",
+      "description": "Exact unweighted average shortest path, global or local efficiency, or Wiener index. Drop loops and collapse parallel edges. Average path length requires connected input (strongly connected if directed); efficiencies require undirected input. Unreachable Wiener pairs return null, and empty/singleton average path length is zero.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "bipartite-measures": {
+    "networkx": {
+      "title": "Bipartite clustering and redundancy — networkx",
+      "description": "Exact Latapy clustering, Robins-Alexander clustering, or node redundancy on simple undirected bipartite topology. Drop loops and collapse parallel edges; reject nonbipartite input. Redundancy is null for degree below two. Restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "degree-assortativity-distribution": {
+    "networkx-degree-distribution-assortativity": {
+      "title": "Degree distribution and assortativity — networkx-degree-distribution-assortativity",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "backend_id": "networkx-degree-distribution-assortativity",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "histogram",
+              "assortativity",
+              "mixing_matrix"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    },
+    "networkx-s-metric": {
+      "title": "Degree distribution and assortativity — networkx-s-metric",
+      "description": "Exact degree histogram, degree assortativity, mixing matrix, or s-metric on simple unweighted topology. Preserve direction, drop loops and collapse parallel edges. Directed assortativity uses source out-degree and target in-degree. Undefined correlation is null; histogram includes zero-degree vertices.",
+      "backend_id": "networkx-s-metric",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {
+          "mode": {
+            "choices": [
+              "s_metric"
+            ]
+          }
+        },
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "reciprocity": {
+    "networkx": {
+      "title": "Directed reciprocity — networkx",
+      "description": "Exact fraction of directed arcs whose reverse exists, globally or per vertex. Requires directed input; drop loops, collapse parallel edges and ignore weights. Empty global denominator and isolated vertex values are null; restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "rich-club-coefficient": {
+    "networkx": {
+      "title": "Rich-club coefficient — networkx",
+      "description": "Exact unnormalized rich-club coefficient or seeded degree-preserving randomized normalization on a simple undirected unweighted graph. Drop loops and collapse parallel edges. Normalization is a stochastic reference ratio; swap failure is reported, never replaced.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "small-world-coefficients": {
+    "networkx": {
+      "title": "Small-world coefficients — networkx",
+      "description": "Seeded NetworkX sigma or omega small-world coefficients using random/lattice reference rewiring. Requires a connected simple undirected graph with at least four vertices. Drop loops, collapse parallel edges and ignore weights. Statistical approximation; undefined nonfinite results are null.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "causal-dag-queries": {
+    "networkx": {
+      "title": "Causal DAG queries — networkx",
+      "description": "Exact d-separation, unshielded collider (v-structure) enumeration, or moral graph on a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. D-separation uses disjoint x/y/conditioned vertex sets. Return typed original IDs; no causal-effect estimation is implied.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "dag-layering": {
+    "networkx": {
+      "title": "DAG generations and antichains — networkx",
+      "description": "Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "dominator-tree": {
+    "networkx": {
+      "title": "Dominator tree — networkx",
+      "description": "Exact immediate dominators from the NetworkX Cooper-Harvey-Kennedy algorithm on directed unweighted topology. Drop loops and collapse parallel arcs. The start dominates itself; unreachable vertices have null immediate dominators. Restore every typed vertex ID.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "eulerian-path": {
+    "networkx": {
+      "title": "Eulerian path and eulerization — networkx",
+      "description": "Exact Hierholzer Eulerian path/circuit or undirected unweighted eulerization. Drop loops, collapse parallel input edges and ignore weights. Path/circuit requires the upstream Eulerian connectivity and degree conditions. Eulerization duplicates existing edges using minimum-cardinality augmentation, returning a multigraph with typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "hamiltonian-path": {
+    "networkx": {
+      "title": "Tournament Hamiltonian path — networkx",
+      "description": "Exact Hamiltonian path in a directed tournament, where exactly one arc joins every unordered pair. Drop loops and collapse parallel arcs; ignore weights. Reject general graphs rather than claiming a general Hamiltonian solver. Return each original typed vertex exactly once.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "lowest-common-ancestor": {
+    "networkx": {
+      "title": "Lowest common ancestors — networkx",
+      "description": "Exact pairwise lowest common ancestor on a directed acyclic graph, or Tarjan all-pairs queries on a rooted directed tree. Drop loops, collapse parallel arcs and ignore weights. DAGs can have several valid lowest ancestors; return one representative or null when none exists. Restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "negative-cycles-min-mean-cycle": {
+    "networkx": {
+      "title": "Negative-cycle detection — networkx",
+      "description": "Exact negative-cycle detection anywhere in directed or undirected weighted topology, with optional source-reachable witness extraction. Drop loops and retain minimum parallel length. Weights are converted to exact binary64 rationals before upstream Bellman-Ford operations. Minimum-mean-cycle optimization is unavailable in this NetworkX revision.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "transitive-reduction-condensation": {
+    "networkx": {
+      "title": "Transitive reduction and condensation — networkx",
+      "description": "Exact transitive reduction of a DAG, or strongly connected component condensation of a directed graph. Drop loops, collapse parallel arcs and ignore weights. Reduction restores original typed IDs. Condensation creates component:<index> IDs and returns a complete original-vertex mapping to them.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "traveling-salesperson": {
+    "networkx": {
+      "title": "Approximate traveling salesperson — networkx",
+      "description": "NetworkX Christofides or greedy traveling-salesperson approximation on connected undirected nonnegative weighted topology. Drop loops and retain minimum parallel length. Solve the complete shortest-path metric closure and expand its tour to original edges, so repeated original vertices are allowed. No global-optimum claim.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "tree-broadcast": {
+    "networkx": {
+      "title": "Tree broadcast time and center — networkx",
+      "description": "Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-generators": {
+    "networkx": {
+      "title": "Random graph generators — networkx",
+      "description": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-summarization": {
+    "networkx": {
+      "title": "SNAP aggregation and dedensification — networkx",
+      "description": "NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "line-graph-projection": {
+    "networkx": {
+      "title": "Line graph and bipartite projection — networkx",
+      "description": "Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "negative-edge-sampling": {
+    "networkx": {
+      "title": "Negative edge sampling — networkx",
+      "description": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "maximal-matching": {
+    "networkx": {
+      "title": "Maximal matching — networkx",
+      "description": "Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "minimum-dominating-set": {
+    "networkx": {
+      "title": "Approximate minimum dominating set — networkx",
+      "description": "NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "minimum-edge-cover": {
+    "networkx": {
+      "title": "Minimum edge cover — networkx",
+      "description": "Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-isomorphism-canonical-labeling": {
+    "networkx": {
+      "title": "Tree isomorphism — networkx",
+      "description": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "resistance-distance": {
+    "networkx": {
+      "title": "Resistance distance and Kemeny constant — networkx",
+      "description": "Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "spectral-embedding": {
+    "networkx": {
+      "title": "Laplacian spectral embedding — networkx",
+      "description": "NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "cycle-basis-girth": {
+    "networkx": {
+      "title": "Cycle basis and girth — networkx",
+      "description": "Exact cycle basis, minimum unweighted cycle basis, girth, or chordless cycles of a simple undirected graph. Drop loops, collapse parallel edges and ignore weights. Basis rows are vertex sets; chordless rows preserve cyclic order. Acyclic girth is null. Restore typed IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "degree-sequence-realizability": {
+    "networkx": {
+      "title": "Degree sequence realizability — networkx",
+      "description": "Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-class-recognition": {
+    "networkx": {
+      "title": "Graph class recognition — networkx",
+      "description": "Exact recognition of regular, strongly regular, distance regular, threshold, or asteroidal-triple-free simple undirected graphs. Drop loops, collapse parallel edges and ignore weights. Only the selected predicate is asserted; perfect-graph recognition is not provided by this upstream revision.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "graph-polynomials": {
+    "networkx": {
+      "title": "Chromatic and Tutte polynomials — networkx",
+      "description": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "planarity": {
+    "networkx": {
+      "title": "Planarity and planar embedding — networkx",
+      "description": "Exact Left-Right planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "exact",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
+      }
+    }
+  },
+  "treewidth-tree-decomposition": {
+    "networkx": {
+      "title": "Tree decomposition and chordality — networkx",
+      "description": "Minimum-degree or minimum-fill NetworkX heuristic tree decomposition of a simple undirected graph, or exact chordal recognition. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound, never an optimal-treewidth certificate. Bags restore typed IDs; tree edges address bag indices.",
+      "backend_id": "networkx",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "networkx",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/networkx/networkx",
+      "source_commit": "b09a78d3536eb08b0874abe621c22eb7771a5c7c",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {},
+        "dependency_extra": "reference",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
+        "license_file": "graphmine/upstream/networkx/LICENSE.txt"
       }
     }
   }

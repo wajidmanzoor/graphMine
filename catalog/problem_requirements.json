@@ -681,6 +681,363 @@
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
+    },
+    "edge-betweenness-centrality": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "current-flow-centrality": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "structural-holes": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "subgraph-centrality": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "average-path-length-efficiency": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "degree-assortativity-distribution": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "reciprocity": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "rich-club-coefficient": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "small-world-coefficients": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "bipartite-measures": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "planarity": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "treewidth-tree-decomposition": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "cycle-basis-girth": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "degree-sequence-realizability": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-class-recognition": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-polynomials": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "disjoint-paths": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "global-min-cut": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "gomory-hu-tree": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "required",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "k-edge-vertex-connected-components": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "edge-augmentation": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-spanners": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "min-spanning-arborescence": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "required",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "spanning-tree-count": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "min-cost-flow": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "required",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "causal-dag-queries": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "dag-layering": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "dominator-tree": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "eulerian-path": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "hamiltonian-path": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "lowest-common-ancestor": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "negative-cycles-min-mean-cycle": {
+      "input_kind": "graph",
+      "direction": "either",
+      "weights": "required",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "transitive-reduction-condensation": {
+      "input_kind": "graph",
+      "direction": "directed",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "traveling-salesperson": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "required",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "tree-broadcast": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "group-centrality": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "other-centralities": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "citation-disruption-index": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "maximal-matching": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "minimum-dominating-set": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "minimum-edge-cover": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "community-quality-metrics": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "optional",
+      "unit_weight_mode": true,
+      "needs": []
+    },
+    "graph-voronoi-cells": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "maximum-cut": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-generators": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "line-graph-projection": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "negative-edge-sampling": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-summarization": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "resistance-distance": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "spectral-embedding": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
+    },
+    "graph-isomorphism-canonical-labeling": {
+      "input_kind": "graph",
+      "direction": "undirected",
+      "weights": "ignored",
+      "unit_weight_mode": false,
+      "needs": []
     }
   }
 }
