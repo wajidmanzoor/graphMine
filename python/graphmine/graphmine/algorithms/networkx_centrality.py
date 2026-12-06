@@ -222,6 +222,7 @@ def citation_disruption(graph,args,work,backend):
 
 def degree_centrality(graph,args,work,backend):
     import networkx as nx
+    if args.get('normalization','standard')!='standard':raise UnsupportedProblem('This backend uses standard degree normalization')
     mode=args["direction_mode"]
     g=topology(graph,direction="undirected" if mode=="undirected_projection" else "preserve")
     solver=(nx.in_degree_centrality if mode=="incoming" else nx.out_degree_centrality if mode=="outgoing" else nx.degree_centrality) if g.is_directed() else nx.degree_centrality
@@ -232,3 +233,52 @@ def degree_centrality(graph,args,work,backend):
 
 
 shared("degree-centrality","networkx-degree-centrality",degree_centrality)
+
+
+def subset_betweenness(graph,args,work,backend):
+    import networkx as nx
+    if args['sources'] is None or args['targets'] is None or args['sample_size'] is not None:raise UnsupportedProblem('Subset betweenness requires explicit sources and targets, without sampling')
+    sources=list(dict.fromkeys(graph.index(v) for v in args['sources']));targets=list(dict.fromkeys(graph.index(v) for v in args['targets']))
+    weighted=args['weight_mode']=='edge_weight';g=topology(graph,direction='preserve',weighted=weighted,aggregation='min',positive=weighted)
+    return node_scores(graph,nx.betweenness_centrality_subset(g,sources,targets,normalized=args['normalized'],weight='weight' if weighted else None),
+        diagnostics={'solver':'networkx.betweenness_centrality_subset','undirected_pair_weight':'upstream half-path convention when source/target sets differ'})
+
+
+shared('betweenness-centrality','networkx-subset-betweenness-chosen',subset_betweenness)
+
+
+def bipartite_degree(graph,args,work,backend):
+    import networkx as nx
+    from .bipartite import _partitions,_graph
+    if args['normalization']!='bipartite' or not args['normalized']:raise UnsupportedProblem('Bipartite degree requires explicit normalization=bipartite and normalized=true')
+    left,right=_partitions(graph);g=_graph(graph,left,loop_policy='drop')
+    if not left or not right:raise GraphMineError('Bipartite normalization requires two nonempty declared sides')
+    return node_scores(graph,nx.bipartite.degree_centrality(g,left),diagnostics={'normalization':'degree divided by size of opposite declared side','solver':'networkx.bipartite.degree_centrality'})
+
+
+shared('degree-centrality','networkx-bipartite-normalized-degree',bipartite_degree,restrictions={
+    'normalization':P('string','bipartite',choices=('bipartite',)),'normalized':P('boolean',True,choices=(True,))})
+
+
+def birank(graph,args,work,backend):
+    import networkx as nx
+    import numpy as np
+    from .bipartite import _partitions
+    if args['ranking_model']!='birank':raise UnsupportedProblem('BiRank requires explicit ranking_model=birank')
+    alpha,tolerance=args['alpha'],args['tolerance']
+    if not 0<alpha<1 or tolerance<=0:raise GraphMineError('BiRank requires 0<alpha<1 and positive tolerance')
+    left,right=_partitions(graph)
+    if not left or not right:raise GraphMineError('BiRank requires two nonempty declared sides')
+    weighted=args['weight_mode']=='edge_weight';g=topology(graph,weighted=weighted,aggregation='sum' if weighted else 'collapse')
+    if any((u in left)==(v in left) or d['weight']<0 for u,v,d in g.edges(data=True)):raise GraphMineError('BiRank requires bipartite nonnegative strengths')
+    priors={v:1/len(left) if v in left else 1/len(right) for v in g}
+    values=nx.bipartite.birank(g,sorted(left),alpha=alpha,beta=alpha,
+        top_personalization={v:priors[v] for v in left},bottom_personalization={v:priors[v] for v in right},
+        max_iter=args['max_iterations'],tol=tolerance*(1-alpha)/(10*len(g)),weight='weight')
+    degrees=dict(g.degree(weight='weight'))
+    residual=max(abs(values[v]-(1-alpha)*priors[v]-alpha*sum(d['weight']*values[u]/math.sqrt(degrees[v]*degrees[u]) for u,d in g[v].items() if d['weight']>0)) for v in g)
+    if residual>tolerance:raise ConvergenceError('BiRank independently checked residual exceeds tolerance')
+    return node_scores(graph,values,quality='approximate',diagnostics={'solver':'networkx.bipartite.birank','residual_max':residual,'personalization':'uniform separately on each declared side','normalization':'coupled BiRank vectors; not global PageRank probabilities'})
+
+
+shared('pagerank','networkx-birank-bipartite-ranking',birank,quality='approximate',restrictions={'ranking_model':P('string','birank',choices=('birank',))})

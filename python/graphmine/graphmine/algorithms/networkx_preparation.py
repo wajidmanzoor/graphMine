@@ -50,15 +50,15 @@ def line_projection(graph,args,work,backend):
 
 
 @new("negative-edge-sampling","preparation","Negative edge sampling",
-     "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
-     {"count":P("integer",required=True,minimum=0),"seed":P("integer",0,minimum=0)},{"pairs":"table","count":"scalar"})
+     "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
+     {"count":P("integer",required=True,minimum=0),"seed":P("integer",0,minimum=0),"distribution":P("string","uniform",choices=("uniform","upstream"))},{"pairs":"table","count":"scalar"})
 def negative_sampling(graph,args,work,backend):
     import networkx as nx
     g=topology(graph,direction="preserve");pairs=[]
     for pair in nx.non_edges(g):work.tick();pairs.append(pair)
     if args["count"]>len(pairs):raise GraphMineError("Requested sample exceeds the number of eligible nonedges")
     chosen=random.Random(args["seed"]).sample(pairs,args["count"])
-    return output({"pairs":[{"source":graph.vertex_id(u),"target":graph.vertex_id(v)} for u,v in chosen],"count":len(chosen)},{"pairs":"table","count":"scalar"})
+    return output({"pairs":[{"source":graph.vertex_id(u),"target":graph.vertex_id(v)} for u,v in chosen],"count":len(chosen)},{"pairs":"table","count":"scalar"},diagnostics={"solver":"networkx.non_edges + random.Random.sample","distribution":"uniform_without_replacement"})
 
 
 @new("graph-summarization","preparation","SNAP aggregation and dedensification",
@@ -126,3 +126,45 @@ def upstream_walks(graph,args,work,backend):
 
 
 shared("random-walks","networkx",upstream_walks,restrictions={"walk_model":P("string","uniform",choices=("uniform","weighted"))})
+
+
+def quotient(graph,args,work,backend):
+    import networkx as nx
+    from collections import defaultdict
+    import math
+    from ..contracts import AlgorithmOutput
+    from ..exceptions import UnsupportedProblem
+    from ._common import vertex_values
+    from ._networkx import port
+    if args['cluster_assignment'] is None:raise UnsupportedProblem('NetworkX quotient_graph requires a supplied cluster_assignment')
+    assignment=vertex_values(graph,args['cluster_assignment'],'cluster_assignment')
+    if any(type(v) is not int for v in assignment.values()):raise GraphMineError('Cluster identifiers must be integers')
+    g=graph.to_networkx(direction='require_undirected',parallel_edges='sum',self_loops='reject',weighted=True,nonnegative=True)
+    groups=defaultdict(set)
+    for v,c in assignment.items():groups[c].add(v)
+    blocks=[frozenset(groups[c]) for c in sorted(groups)];cluster={block:assignment[next(iter(block))] for block in blocks}
+    result=nx.quotient_graph(g,blocks,relabel=False)
+    if args['self_loop_policy']=='keep':
+        for block in blocks:
+            inside=g.subgraph(block)
+            if inside.number_of_edges():result.add_edge(block,block,weight=inside.size(weight='weight'))
+    features=[r.get('attributes',{}).get('features') for r in graph.to_canonical()['vertices']]
+    if any(v is not None for v in features):
+        if any(not isinstance(v,list) or not v for v in features) or len({len(v) for v in features})!=1 or any(type(x) not in (int,float) or not math.isfinite(x) for v in features for x in v):
+            raise GraphMineError('Vertex features must be complete, finite equal-width arrays')
+    vertices=[]
+    for block in blocks:
+        row={'id':cluster[block],'attributes':{'cluster_size':len(block)}}
+        if features and features[0] is not None:
+            values=[sum(features[v][i] for v in block) for i in range(len(features[0]))]
+            row['attributes']['features']=[v/len(block) for v in values] if args['feature_reduction']=='mean' else values
+        vertices.append(row)
+    pairs=sorted((min(cluster[u],cluster[v]),max(cluster[u],cluster[v]),d['weight']) for u,v,d in result.edges(data=True))
+    canonical={'graph':{'id':graph.to_canonical()['graph']['id']+':quotient','directed':False,'allows_self_loops':args['self_loop_policy']=='keep','allows_parallel_edges':False},
+        'vertices':vertices,'edges':[{'id':i,'source':u,'target':v,'weight':w} for i,(u,v,w) in enumerate(pairs)]}
+    rows=[{'vertex':graph.vertex_id(v),'cluster':assignment[v]} for v in g]
+    return AlgorithmOutput({'fine_to_coarse':rows,'coarse_graph':canonical,'cluster_sizes':[{'cluster':c,'size':len(groups[c])} for c in sorted(groups)]},
+        {'graph':port('graph',canonical),'mapping':port('vertex_coarsening',rows)},diagnostics={'solver':'networkx.quotient_graph','edge_aggregation':'sum_once_per_original_undirected_edge'})
+
+
+shared('graph-coarsening','networkx-quotient-graph-supplied-partition',quotient)

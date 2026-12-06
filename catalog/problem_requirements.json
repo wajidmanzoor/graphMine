@@ -929,14 +929,14 @@
     },
     "group-centrality": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "optional",
       "unit_weight_mode": true,
       "needs": []
     },
     "other-centralities": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
@@ -978,7 +978,7 @@
     },
     "graph-voronoi-cells": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
@@ -999,21 +999,21 @@
     },
     "line-graph-projection": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
     },
     "negative-edge-sampling": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []
     },
     "graph-summarization": {
       "input_kind": "graph",
-      "direction": "undirected",
+      "direction": "either",
       "weights": "ignored",
       "unit_weight_mode": false,
       "needs": []

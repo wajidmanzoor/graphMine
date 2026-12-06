@@ -636,7 +636,7 @@ passed on commit `2434ff9964bc77c06a6cf2d9b6bbbcc2a59ac39f`; PR #11 merged into
 
 ## NetworkX extension batch (2026-12-06)
 
-107 CSV candidates have passed focused public API fixtures: 22 previously source-present rows and 85 newly registered backends. This batch adds 51 Python-only problem contracts, each with catalog metadata, documentation and three routing examples. All ten High NetworkX rows are included. No candidate is marked done yet: installed consumer checks, final-head CI and the shared broad regression gate remain pending.
+138 CSV candidates have passed focused public API fixtures: 22 previously source-present rows and 116 newly registered backends. This batch adds 51 Python-only problem contracts, each with catalog metadata, documentation and three routing examples. All ten High NetworkX rows are included. No candidate is marked done yet: installed consumer checks, final-head CI and the shared broad regression gate remain pending.
 
 Evidence: `validation/extension/networkx/focused.xml`, its source-bound metadata and `networkx_checks.json`. The pinned source is verified at runtime and the core package still imports without optional libraries. Approximation labels and unsupported literature variants are recorded per row. Several CSV algorithm attributions were corrected without altering upstream code.
 

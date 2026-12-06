@@ -162,7 +162,8 @@ void validate(double alpha, double tolerance, std::uint64_t iterations) {
 
 json::object pagerank(const Graph& graph, const json::object& args, const std::string& backend,
                       int device, Work& work) {
-  fields(args, {"alpha", "tolerance", "max_iterations", "weight_mode"});
+  fields(args, {"alpha", "tolerance", "max_iterations", "weight_mode", "ranking_model"});
+  require(!args.contains("ranking_model") || string(args.at("ranking_model"), "ranking_model") == "pagerank", "BiRank requires its explicitly selected Python backend");
   const auto alpha = args.contains("alpha") ? number(args.at("alpha"), "alpha") : 0.85;
   const auto tolerance =
       args.contains("tolerance") ? number(args.at("tolerance"), "tolerance") : 1e-9;

@@ -1659,7 +1659,7 @@
       "problem_ref": "#/problems/123"
     },
     "graph_isomorphism_canonical_labeling": {
-      "name": "Tree isomorphism",
+      "name": "Graph isomorphism and canonical labeling",
       "category": "similarity",
       "library_status": "no_validated_backend",
       "problem_ids": [],
@@ -2213,6 +2213,25 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "A valid known lower bound on the optimal clique size."
+          },
+          {
+            "name": "objective",
+            "type": "enum",
+            "required": false,
+            "default": "cardinality",
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "allowed_values": [
+              "cardinality",
+              "vertex_weight"
+            ]
+          },
+          {
+            "name": "vertex_weights",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -2248,7 +2267,8 @@
         "validation_rules": [
           "Every returned set is a clique.",
           "Every returned clique has maximum_size vertices.",
-          "optimal=true is valid only when no larger clique exists."
+          "optimal=true is valid only when no larger clique exists.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "An empty graph has maximum_size 0 and one empty solution conventionally represented by an empty clique list.",
@@ -2267,6 +2287,9 @@
             "end-to-end time",
             "peak memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default objective=cardinality is unchanged. Explicit vertex_weight requires one {vertex,value} integer-weight row per vertex, allows signed weights, and maximizes their sum. The empty clique is permitted when no positive choice exists. NetworkX returns one optimum only. maximum_weight is the optimized sum; maximum_size is the selected witness cardinality, not a claim of maximum cardinality under the weighted objective."
         }
       }
     },
@@ -3832,9 +3855,22 @@
             "default": null,
             "constraints": "null or value >= 0",
             "description": "Optionally materialize the vertices and edges of one k-core in addition to the full decomposition."
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "core",
+            "description": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port.",
+            "allowed_values": [
+              "core",
+              "onion",
+              "corona"
+            ]
           }
         ],
-        "required_outputs": [
+        "required_outputs": [],
+        "optional_outputs": [
           {
             "name": "core_number_by_vertex",
             "type": "map<vertex_id,integer>",
@@ -3844,9 +3880,7 @@
             "name": "degeneracy",
             "type": "integer",
             "description": "Maximum core number in the graph."
-          }
-        ],
-        "optional_outputs": [
+          },
           {
             "name": "requested_core_vertices",
             "type": "array<vertex_id>",
@@ -3872,7 +3906,8 @@
         "validation_rules": [
           "Every vertex assigned core c belongs to the c-core.",
           "No vertex belongs to a core with order greater than its reported core number.",
-          "The requested k-core equals vertices with core number at least k."
+          "The requested k-core equals vertices with core number at least k.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Isolated vertices have core number zero.",
@@ -3891,6 +3926,9 @@
             "peak memory",
             "edges processed per second"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default mode=core returns core numbers. Explicit onion returns upstream onion peeling layers, starting with isolated vertices at layer1; requested_k must be null. Explicit corona requires requested_k and returns vertices whose degree in that k-core equals k. Onion scores use the layer field and corona emits the vertices port."
         }
       }
     },
@@ -6210,9 +6248,11 @@
               "louvain",
               "leiden",
               "ecg",
-              "infomap"
+              "infomap",
+              "asynchronous_fluid",
+              "girvan_newman"
             ],
-            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only."
+            "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain, leiden and ecg call the pinned cuGraph methods with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
           },
           {
             "name": "label_propagation_iterations",
@@ -6229,6 +6269,14 @@
             "default": 0,
             "constraints": ">=0; Infomap requires an explicit value in1..UINT32_MAX",
             "description": "Seed passed unchanged to the selected upstream algorithm. Infomap requires a positive seed."
+          },
+          {
+            "name": "num_communities",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -6277,7 +6325,10 @@
           "ordering": "No ordering is required.",
           "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
           "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
-          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1."
+          "cugraph_methods": "Explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
+          "executable_profiles": {
+            "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+          }
         },
         "validation_rules": [
           "Every vertex belongs to exactly one nonempty community.",
@@ -6707,6 +6758,44 @@
               "approximate"
             ],
             "description": "Whether approximation or sampling is permitted for expensive measures."
+          },
+          {
+            "name": "ranking_model",
+            "type": "enum",
+            "required": false,
+            "default": "pagerank",
+            "description": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "allowed_values": [
+              "pagerank",
+              "birank"
+            ]
+          },
+          {
+            "name": "normalization",
+            "type": "enum",
+            "required": false,
+            "default": "standard",
+            "description": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "allowed_values": [
+              "standard",
+              "bipartite"
+            ]
+          },
+          {
+            "name": "sources",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
+          },
+          {
+            "name": "targets",
+            "type": "array",
+            "required": false,
+            "default": null,
+            "description": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged.",
+            "nullable": true
           }
         ],
         "required_outputs": [
@@ -6748,7 +6837,10 @@
             "katz-centrality": "Solve z=alpha A^T z+beta*1, with alpha in [0,1] and alpha*rho(A)<1, uniform beta>0; output x=z/||z||2. Same direction and normalization as eigenvector-centrality. Verify x-alpha A^T x is a positive constant vector within L1 tolerance max(tolerance,1e-12). baseline_mode=uniform remains the default. Explicit baseline_mode=neighbor_offset instead solves z=alpha*A^T*z + alpha*A^T*1 + beta*1, as implemented by the pinned NetworKit routine; alpha must be strictly positive for that backend. Verify the normalized residual against its nonuniform positive baseline, without changing the upstream iteration. NetworKit likewise requires explicit max_iterations=null and honors the job deadline; the default capped uniform-beta profile is unchanged.",
             "sampled-betweenness": "sample_size=null retains all-source semantics. An explicit sample_size uses upstream uniform sampling without replacement and discloses the typed source IDs. For vertex v, rescale its ordered source dependency sum by (n-1)/(k-I[v is sampled]), then apply the existing all-source normalization. No adaptive KADABRA or confidence guarantee. Pinned cuGraph requires 2<=k<=n and excludes k=n-1 due inconsistent upstream rescaling. k=n reproduces all-source scores to numerical tolerance.",
             "closeness-centrality": "For the chosen incoming/outgoing/undirected-projection distances, let r(v) count reachable vertices including v and S(v) sum their positive distances. wasserman_faust (default) gives (r-1)^2/((n-1)*S), or zero when S=0. standard gives (n-1)/S and requires connected/strongly connected input; singleton scores zero. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. Return complete float64 scores and typed IDs.",
-            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively."
+            "harmonic-centrality": "Sum 1/d(v,u) over reachable u!=v; unreachable vertices contribute zero. Incoming is the default direction; outgoing and undirected_projection are explicit. Drop loops, take minimum parallel length, ignore weights or require strictly positive normalized edge lengths. normalized=true divides by n-1 for n>1; default false. Empty and singleton results are empty and zero, respectively.",
+            "pagerank/networkx": "Default ranking_model=pagerank is unchanged. Explicit birank computes coupled bipartite degree-normalized fixed points with alpha=beta, independently uniform priors on each declared side, and an independently checked residual. The vectors are not global PageRank probabilities. Require nonempty declared bipartite sides and 0<alpha<1; quality is approximate.",
+            "degree-centrality/networkx": "Default normalization=standard is unchanged. Explicit bipartite requires normalized=true and declared nonempty bipartite sides; divide each degree by the opposite side size. This backend provides degree centrality only, not bipartite closeness or betweenness.",
+            "betweenness-centrality/networkx": "Both sources and targets must be supplied for the NetworkX subset profile, with sample_size=null. Sum shortest-path fractions between those sets and preserve upstream half-path weighting for undirected graphs when the sets differ. Existing all-source defaults remain unchanged."
           }
         },
         "validation_rules": [
@@ -6830,7 +6922,7 @@
           {
             "name": "scoring_measure",
             "type": "enum",
-            "required": true,
+            "required": false,
             "allowed_values": [
               "common_neighbors",
               "jaccard",
@@ -6839,9 +6931,13 @@
               "preferential_attachment",
               "sorensen",
               "overlap",
-              "cosine"
+              "cosine",
+              "community_common_neighbors",
+              "community_resource_allocation",
+              "within_inter_cluster"
             ],
-            "description": "Structural definition used to assign pair scores."
+            "description": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics.",
+            "default": "jaccard"
           },
           {
             "name": "candidate_pairs",
@@ -6919,6 +7015,9 @@
             "cosine": "|N(u) intersection N(v)| / sqrt(|N(u)| * |N(v)|)",
             "zero_denominator": "Return zero for each of these three measures when the denominator is zero.",
             "weighting": "These definitions use unweighted neighborhoods under graph_input normalization; do not silently substitute weighted similarity."
+          },
+          "executable_profiles": {
+            "link-prediction/networkx": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics."
           }
         },
         "validation_rules": [
@@ -8909,7 +9008,10 @@
           "objective": "Choose seed_set of size seed_set_size maximizing expected_spread under diffusion_model, where expected_spread is the expectation over the model's randomness of the number of eventually-activated vertices.",
           "exactness": "Exact computation of expected_spread is #P-hard in general; guarantee_met=true requires the disclosed approximation_guarantee and failure_probability to hold under the estimation_method's established theoretical bounds.",
           "duplicate_policy": "seed_set contains each vertex at most once.",
-          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence."
+          "ordering": "seed_set has no required output ordering unless marginal_gains is returned, in which case order reflects the greedy selection sequence.",
+          "executable_profiles": {
+            "influence-maximization/networkx": "NetworkX VoteRank is a heuristic seed selector for explicit independent-cascade probabilities restricted to zero or one. Drop zero-probability arcs, require exactly the requested seed count from upstream, and certify deterministic spread by reachability. No fractional-probability influence approximation ratio is claimed."
+          }
         },
         "validation_rules": [
           "seed_set has exactly seed_set_size distinct vertices that exist in the graph.",
@@ -9073,6 +9175,31 @@
             "default": 0.0001,
             "constraints": "value > 0",
             "description": "Maximum per-pair residual for declaring convergence in exact mode."
+          },
+          {
+            "name": "similarity_measure",
+            "type": "enum",
+            "required": false,
+            "default": "simrank",
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate.",
+            "allowed_values": [
+              "simrank",
+              "panther"
+            ]
+          },
+          {
+            "name": "path_length",
+            "type": "integer",
+            "required": false,
+            "default": 5,
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
+          },
+          {
+            "name": "random_seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "description": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
           }
         ],
         "required_outputs": [
@@ -9108,7 +9235,10 @@
           "objective": "Compute the SimRank fixed point sim(a,b) = (decay_factor / (|In(a)||In(b)|)) * sum over in-neighbor pairs of sim(i,j), with sim(a,a) = 1 for every vertex a, under direction_mode.",
           "exactness": "Exact mode requires every reported score within convergence_tolerance of the fixed point; approximate mode must disclose error_bound.",
           "duplicate_policy": "Each unordered vertex pair is scored once; sim(a,b) == sim(b,a).",
-          "ordering": "single_source_all and top_k_pairs are ordered by descending score with a stable vertex-ID tie break; single_pair returns one score."
+          "ordering": "single_source_all and top_k_pairs are ordered by descending score with a stable vertex-ID tie break; single_pair returns one score.",
+          "executable_profiles": {
+            "simrank/networkx": "Default similarity_measure=simrank retains the recursive incoming-neighbor definition. The NetworkX iterative SimRank profile verifies an independent fixed-point residual and error bound. Explicit panther instead estimates random-path cooccurrence, requires approximate single_source_all, a nonisolated source and undirected topology or explicit projection. path_length and random_seed control unchanged upstream sampling; isolates score zero. Panther does not report SimRank convergence or an analytic error certificate."
+          }
         },
         "validation_rules": [
           "Every similarity score is in [0,1].",
@@ -9347,7 +9477,10 @@
           "objective": "Minimize objective_value over partition_assignment subject to every part's balance_mode size being within imbalance_tolerance of the ideal average size (total size divided by num_parts).",
           "exactness": "Exact mode requires optimal=true and is only expected to terminate on small graphs; approximate mode must disclose imbalance_ratio and, when known, approximation_bound.",
           "duplicate_policy": "Each vertex is assigned to exactly one part.",
-          "ordering": "Part indices are an arbitrary stable labeling, not a ranking."
+          "ordering": "Part indices are an arbitrary stable labeling, not a ranking.",
+          "executable_profiles": {
+            "balanced-partitioning/networkx": "NetworkX Lukes supports nonempty trees, nonnegative weights and vertex-count balance. It returns a certified optimum only when the unchanged size-bounded optimum also meets the requested part count and both balance bounds; otherwise it reports unsupported. Spectral modularity bipartition supports regular unweighted even-order graphs with two parts, and only accepts equal-size upstream halves; on this domain maximizing modularity is equivalent to minimizing cut. It remains approximate and does not claim greedy swap refinement."
+          }
         },
         "validation_rules": [
           "Every vertex appears in partition_assignment with exactly one part index in [0, num_parts).",
@@ -10424,12 +10557,14 @@
           {
             "name": "force_model",
             "type": "enum",
-            "required": true,
+            "required": false,
             "allowed_values": [
               "force_atlas2",
-              "fruchterman_reingold"
+              "fruchterman_reingold",
+              "kamada_kawai"
             ],
-            "description": "Exact force law defining attractive and repulsive potentials; layout quality is only well-defined relative to a declared model."
+            "description": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential.",
+            "default": "fruchterman_reingold"
           },
           {
             "name": "weight_mode",
@@ -10508,7 +10643,8 @@
           "Every vertex has a position vector of exactly dimensions real-valued coordinates.",
           "final_energy recomputes from vertex_positions and the normalized graph under the declared force_model within numeric tolerance.",
           "Given the same random_seed, parameters, and graph, two runs of the same implementation reproduce final_energy within tolerance.",
-          "Coincident vertex positions are permitted and are not treated as invalid."
+          "Coincident vertex positions are permitted and are not treated as invalid.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "A single isolated vertex may be placed at an arbitrary position; it contributes no attractive force.",
@@ -10529,6 +10665,9 @@
             "iterations to convergence",
             "vertices updated per second"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Explicit force_model=kamada_kawai uses the unchanged NetworkX shortest-path-stress optimizer. It returns finite2D/3D positions after upstream centering/scaling; weights are positive path lengths, projected parallel lengths sum, loops drop. This profile accepts approximate quality only, retains default values for unsupported iteration/seed/force controls, and reports iterations_run/max_force_norm=null and converged=false because upstream exposes no convergence certificate. final_energy is reachable-pair normalized shortest-path stress after rescaling, not the Fruchterman-Reingold potential."
         }
       }
     },
@@ -11024,6 +11163,17 @@
               "unweighted",
               "edge_weight"
             ]
+          },
+          {
+            "name": "weight_policy",
+            "type": "enum",
+            "required": false,
+            "default": "nonnegative",
+            "description": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null.",
+            "allowed_values": [
+              "nonnegative",
+              "allow_negative"
+            ]
           }
         ],
         "required_outputs": [
@@ -11047,7 +11197,8 @@
         },
         "validation_rules": [
           "Compare against repeated CPU Dijkstra or Floyd-Warshall.",
-          "Diagonal entries for identical origin and destination are zero."
+          "Diagonal entries for identical origin and destination are zero.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Empty origin/destination sets produce an empty matrix.",
@@ -11064,6 +11215,9 @@
             "peak host memory",
             "peak device memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "The default weight_policy=nonnegative is unchanged. Explicit allow_negative selects a capable backend such as NetworkX Johnson, preserves minimum parallel edge lengths, and rejects any negative cycle in the normalized graph. Unreachable pair distances are null."
         }
       }
     },
@@ -11117,11 +11271,13 @@
             "name": "objective",
             "type": "enum",
             "required": false,
-            "description": "Optimization direction.",
+            "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality.",
             "default": "minimum",
             "allowed_values": [
               "minimum",
-              "maximum"
+              "maximum",
+              "random_uniform",
+              "random_product"
             ]
           },
           {
@@ -11130,6 +11286,13 @@
             "required": false,
             "description": "Reject disconnected graphs when true.",
             "default": false
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
           }
         ],
         "required_outputs": [
@@ -11159,7 +11322,8 @@
         "validation_rules": [
           "Selected edges are acyclic and preserve each input connected component.",
           "Edge count equals vertex count minus component count.",
-          "Compare objective with a Kruskal oracle."
+          "Compare objective with a Kruskal oracle.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Negative weights are valid.",
@@ -11178,6 +11342,9 @@
             "peak host memory",
             "peak device memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
         }
       }
     },
@@ -14254,7 +14421,7 @@
             "name": "mode",
             "type": "enum",
             "required": false,
-            "description": "Exact optimization or an explicitly heuristic feasible solution.",
+            "description": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged.",
             "default": "exact",
             "allowed_values": [
               "exact",
@@ -14298,7 +14465,10 @@
           "objective": "Find an independent vertex set of maximum cardinality in a simple undirected graph.",
           "exactness": "Exact mathematical objective; implementations must declare approximation and termination status.",
           "duplicate_policy": "Each external vertex ID occurs once; output multiplicities follow the declared task.",
-          "ordering": "No ordering among equally valid solutions is required."
+          "ordering": "No ordering among equally valid solutions is required.",
+          "executable_profiles": {
+            "maximum-independent-set/networkx": "Explicit mode=heuristic selects the unchanged NetworkX Ramsey approximation, verifies independence, and reports maximum_certified=false. This profile requires default seed and time_limit_seconds because upstream exposes neither control. Default exact semantics remain unchanged."
+          }
         },
         "validation_rules": [
           "Check every returned ID and every edge for independent-set feasibility.",
@@ -14653,12 +14823,13 @@
             "name": "mode",
             "type": "enum",
             "required": false,
-            "description": "Optimization, parameterized decision, or heuristic feasible cover.",
+            "description": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged.",
             "default": "exact",
             "allowed_values": [
               "exact",
               "decision",
-              "heuristic"
+              "heuristic",
+              "approximate"
             ]
           },
           {
@@ -14715,7 +14886,8 @@
           "Validate optimum sizes and bounded decisions by exhaustive search on small graphs.",
           "Timeout without a witness is unknown, not proof that no cover exists.",
           "A size-only solver must declare that it did not return a witness.",
-          "The complement of a cover is independent, but maximality alone does not establish minimum cover size."
+          "The complement of a cover is independent, but maximality alone does not establish minimum cover size.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Edgeless graphs have an empty optimum cover.",
@@ -14743,7 +14915,10 @@
           "parameterized vertex cover",
           "k vertex cover"
         ],
-        "research_only": true
+        "research_only": true,
+        "extension_profiles": {
+          "networkx": "Explicit mode=approximate selects the NetworkX unweighted local-ratio2-approximation, requires k=null, returns a checked feasible cover and minimum_certified=false. Existing exact and decision defaults and outputs are unchanged."
+        }
       }
     },
     {
@@ -15188,9 +15363,22 @@
               "unweighted"
             ],
             "description": "Ignore edge weights; this profile counts unweighted adjacency."
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "default": "triangle",
+            "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection.",
+            "allowed_values": [
+              "triangle",
+              "square",
+              "generalized_degree"
+            ]
           }
         ],
-        "required_outputs": [
+        "required_outputs": [],
+        "optional_outputs": [
           {
             "name": "vertices",
             "type": "array<object>",
@@ -15210,9 +15398,13 @@
             "name": "complete",
             "type": "boolean",
             "description": "True only when every vertex was scored."
+          },
+          {
+            "name": "generalized_degree",
+            "type": "table",
+            "description": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
           }
         ],
-        "optional_outputs": [],
         "solution_semantics": {
           "objective": "For the simple undirected projection, c(v)=2*t(v)/(deg(v)*(deg(v)-1)) for deg(v)>=2 and zero otherwise. Transitivity=sum_v 2*t(v)/sum_v deg(v)*(deg(v)-1).",
           "exactness": "Exact combinatorial coefficients represented as float64; no triangle sampling.",
@@ -15223,7 +15415,8 @@
         "validation_rules": [
           "Return each original vertex exactly once in vertex outputs.",
           "Compare all statistics against an independent small-graph oracle.",
-          "Reject unsupported modes rather than substituting another algorithm."
+          "Reject unsupported modes rather than substituting another algorithm.",
+          "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
         ],
         "edge_cases": [
           "Empty graph: empty score vector and zero aggregate coefficients.",
@@ -15239,6 +15432,9 @@
             "elapsed wall time",
             "peak memory"
           ]
+        },
+        "extension_profiles": {
+          "networkx": "Default mode=triangle retains the original scores, average and transitivity. Explicit square returns square-clustering scores and their vertex average, with isolates zero; it does not emit triangle transitivity. Explicit generalized_degree emits rows {vertex,triangle_participation,incident_edges}, counting incident edges by the number of triangles containing that edge. Both modes use the unweighted undirected simple projection."
         }
       }
     },
@@ -18620,7 +18816,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "optional",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -18745,7 +18941,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -19187,7 +19383,7 @@
         "topic_id": "community_quality_metrics",
         "name": "Community quality metrics",
         "category": "communities",
-        "problem_statement": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+        "problem_statement": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
@@ -19200,7 +19396,7 @@
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+            "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
             "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
           ]
         },
@@ -19234,7 +19430,7 @@
             "name": "resolution",
             "type": "number",
             "required": false,
-            "default": 1,
+            "default": 1.0,
             "description": "resolution"
           },
           {
@@ -19258,9 +19454,9 @@
           }
         ],
         "solution_semantics": {
-          "objective": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+          "objective": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
           "exactness": "exact",
-          "normalization": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. These measure supplied groups and do not optimize a partition.",
+          "normalization": "Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.",
           "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
         },
         "validation_rules": [
@@ -19311,7 +19507,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -19663,7 +19859,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -19755,20 +19951,20 @@
         "topic_id": "negative_edge_sampling",
         "name": "Negative edge sampling",
         "category": "preparation",
-        "problem_statement": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+        "problem_statement": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+            "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
             "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
           ]
         },
@@ -19785,6 +19981,17 @@
             "required": false,
             "default": 0,
             "description": "seed"
+          },
+          {
+            "name": "distribution",
+            "type": "enum",
+            "required": false,
+            "default": "uniform",
+            "allowed_values": [
+              "uniform",
+              "upstream"
+            ],
+            "description": "distribution"
           }
         ],
         "required_outputs": [],
@@ -19801,9 +20008,9 @@
           }
         ],
         "solution_semantics": {
-          "objective": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+          "objective": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
           "exactness": "exact",
-          "normalization": "Uniform sampling without replacement from NetworkX non_edges on simple directed or undirected topology. Drop loops, collapse parallel edges and ignore weights. Enumerate all eligible nonedges, then use the seeded Python standard-library sampler unchanged. Samples exclude self-pairs and existing edges; directed pairs retain orientation. Restore typed IDs.",
+          "normalization": "Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.",
           "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
         },
         "validation_rules": [
@@ -19854,7 +20061,7 @@
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "directed_or_undirected",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
@@ -20150,23 +20357,24 @@
       "spec": {
         "schema_version": "1.0.0",
         "topic_id": "graph_isomorphism_canonical_labeling",
-        "name": "Tree isomorphism",
+        "name": "Graph isomorphism and canonical labeling",
         "category": "similarity",
-        "problem_statement": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+        "problem_statement": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
         "graph_input": {
           "format": "canonical_edge_list_v1",
           "schema_ref": "../graph_input.schema.json",
           "cardinality": "single_graph",
           "requirements": {
-            "direction": "undirected",
+            "direction": "mode_dependent",
             "weights": "ignored",
             "timestamps": "ignored",
             "vertex_attributes": "as_declared",
             "edge_attributes": "as_declared"
           },
           "normalization": [
-            "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-            "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+            "Drop loops, collapse parallel edges, ignore weights and edge labels.",
+            "Preserve directedness in general modes; tree modes require nonempty undirected connected acyclic inputs.",
+            "Ignore vertex attributes unless label_semantics=vertex_type, which compares type strings and missing values exactly."
           ]
         },
         "problem_inputs": [
@@ -20220,25 +20428,42 @@
         "optional_outputs": [
           {
             "name": "isomorphic",
-            "type": "scalar",
-            "description": "Typed scalar port for the selected mode."
+            "type": "boolean",
+            "description": "Present for comparison modes; exact graph equality up to the declared vertex relabeling."
           },
           {
             "name": "mapping",
             "type": "cross_graph_mapping",
-            "description": "Typed cross graph mapping port for the selected mode."
+            "description": "Source-to-target typed ID bijection when isomorphic, empty otherwise."
+          },
+          {
+            "name": "canonical_graph",
+            "type": "graph",
+            "description": "Native canonical graph with synthetic integer vertex IDs 0..n-1."
+          },
+          {
+            "name": "canonical_mapping",
+            "type": "cross_graph_mapping",
+            "description": "Original typed source IDs to canonical integer targets."
+          },
+          {
+            "name": "canonical_id",
+            "type": "string",
+            "description": "Versioned backend namespace plus canonical serialization fingerprint; not a cross-backend canonical key."
           }
         ],
         "solution_semantics": {
-          "objective": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
+          "objective": "Explicit tree/rooted_tree modes compare nonempty undirected trees; isomorphism compares general directed or undirected graphs; canonical_labeling returns one graph canonical form. Default mode is tree. Drop self-loops, collapse parallel edges, ignore weights and edge labels. Optional vertex_type labels must match exactly. Canonical forms are comparable only within the same backend/version/options; isomorphism mappings retain typed external IDs.",
           "exactness": "exact",
-          "normalization": "Exact AHU rooted or unrooted isomorphism between two nonempty simple undirected trees. Drop loops, collapse parallel edges, and ignore weights and labels. Return a typed source-to-target mapping when isomorphic. General graph canonical labeling is not claimed.",
-          "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+          "canonical_namespace": "Backend/version/options-specific; matching namespace and full canonical form establishes isomorphism. Hashes are identifiers, not standalone proof.",
+          "automorphisms": "Multiple valid source-to-target mappings may exist; no specific mapping is required.",
+          "empty_graph": "General modes permit empty and disconnected graphs. Two empty graphs with equal direction and semantics are isomorphic; tree modes reject empty graphs."
         },
         "validation_rules": [
-          "Reject unsupported direction and parameter modes.",
-          "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
-          "Report approximation status and pinned upstream source provenance."
+          "Validate canonical relabeling against original normalized adjacency and labels.",
+          "Compare small fixtures with an independent isomorphism oracle; verify canonical invariance under all tiny relabelings.",
+          "Check every returned source-to-target mapping is a bijection preserving normalized adjacency, labels and selected roots.",
+          "Only native nauty supports general modes at this checkpoint; NetworkX AHU rejects general modes and vertex_type labels."
         ],
         "edge_cases": [
           "Undefined mathematical quantities follow the null or error policy stated above.",
