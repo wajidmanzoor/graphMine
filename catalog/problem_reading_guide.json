@@ -276,7 +276,8 @@
   "general_graph_weighted_matching": {
     "formula": "\\max_{M\\subseteq E}\\sum_{e\\in M}w(e),\\qquad \\deg_M(v)\\le1",
     "notation": "No bipartite partition is assumed. A heuristic profile need not attain the maximum.",
-    "question": "Choose disjoint pairs with the highest total weight."
+    "question": "Choose disjoint pairs with the highest total weight.",
+    "backend_notes": "DGL provides the unchanged CPU greedy neighbor matcher in explicit approximate mode; it returns a feasible maximal witness without an optimum or approximation-ratio certificate. The cited 2012 CUDA implementation is outside this CPU profile."
   },
   "maximal_independent_set": {
     "formula": "E(G[S])=\\varnothing,\\quad\\forall v\\notin S:\\ N(v)\\cap S\\ne\\varnothing",

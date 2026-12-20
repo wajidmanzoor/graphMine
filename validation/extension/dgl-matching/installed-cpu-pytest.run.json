@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "/dev/null",
+    "--rootdir",
+    "/tmp/graphmine-ext7-dgl-installed/tests",
+    "--confcutdir",
+    "/tmp/graphmine-ext7-dgl-installed/tests",
+    "-p",
+    "cpu_installed_plugin",
+    "-p",
+    "no:cacheprovider",
+    "--import-mode=importlib",
+    "-q",
+    "/tmp/graphmine-ext7-dgl-installed/tests/cpu/test_dgl_extension.py",
+    "/tmp/graphmine-ext7-dgl-installed/tests/cpu/test_dgl_matching_extension.py",
+    "--junitxml",
+    "/tmp/graphmine-ext7-dgl-installed/cpu.xml"
+  ],
+  "seconds": 6.469421562040225,
+  "exit_code": 0,
+  "log": "/tmp/graphmine-ext7-dgl-installed/cpu-pytest.log"
+}

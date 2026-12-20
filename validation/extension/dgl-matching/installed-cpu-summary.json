@@ -1,0 +1,42 @@
+{
+  "source_commit": "7f178c8c79e45714284b7f4b08b841e2ecab5bac",
+  "interpreter": "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+  "test_counts": {
+    "tests": 82,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime": "/tmp/graphmine-ext7-dgl-runtime/libgraphmine_runtime.so.2.0.0",
+  "runtime_sha256": "b2af0ecd1f53501851e5d1ee9f422f70b782884b4147dfe0bd44d17019b9f478",
+  "runtime_unchanged": true,
+  "installed_package_unchanged": true,
+  "loaded_modules_file": "/tmp/graphmine-ext7-dgl-installed/cpu-loaded-modules.json",
+  "junit": "/tmp/graphmine-ext7-dgl-installed/cpu.xml",
+  "execution": {
+    "command": [
+      "/tmp/graphmine-extension-checkpoint-venv/bin/python",
+      "-m",
+      "pytest",
+      "-c",
+      "/dev/null",
+      "--rootdir",
+      "/tmp/graphmine-ext7-dgl-installed/tests",
+      "--confcutdir",
+      "/tmp/graphmine-ext7-dgl-installed/tests",
+      "-p",
+      "cpu_installed_plugin",
+      "-p",
+      "no:cacheprovider",
+      "--import-mode=importlib",
+      "-q",
+      "/tmp/graphmine-ext7-dgl-installed/tests/cpu/test_dgl_extension.py",
+      "/tmp/graphmine-ext7-dgl-installed/tests/cpu/test_dgl_matching_extension.py",
+      "--junitxml",
+      "/tmp/graphmine-ext7-dgl-installed/cpu.xml"
+    ],
+    "seconds": 6.469421562040225,
+    "exit_code": 0,
+    "log": "/tmp/graphmine-ext7-dgl-installed/cpu-pytest.log"
+  }
+}

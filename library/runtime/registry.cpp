@@ -1250,8 +1250,10 @@ const std::vector<Problem>& definitions() {
          max_flow},
         {card("weighted-matching", "general_graph_weighted_matching",
               "Find the highest-value non-conflicting pairs",
-              "Exact maximum-weight matching on an undirected graph, with no cardinality "
-              "constraint. Require nonnegative weights; discard loops and keep the largest "
+              "Maximum-weight matching objective on an undirected graph, with no cardinality "
+              "constraint. Exact mode requires an optimum; explicit approximate mode permits a "
+              "feasible heuristic witness without an optimality claim. Require nonnegative weights; "
+              "discard loops and keep the largest "
               "parallel weight. Preserve selected original edge IDs and return exact rational "
               "totals over admitted binary64 weights. Zero-weight edges may be omitted.",
               {{"solution_quality", choice("exact", {"exact", "approximate"})}},

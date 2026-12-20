@@ -1,0 +1,4 @@
+WARNING: The directory '/home/wajid/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./wheels/graphmine-2.0.0.dev0-py3-none-any.whl
+Installing collected packages: graphmine
+Successfully installed graphmine-2.0.0.dev0

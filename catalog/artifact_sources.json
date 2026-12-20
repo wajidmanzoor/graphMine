@@ -633,7 +633,8 @@
       "research_collection_only": true,
       "title": "A GPU Algorithm for Greedy Graph Matching",
       "collection_metadata": "problems/44_general_graph_weighted_matching/papers/2012_dgl_greedy_matching/metadata.json",
-      "collection_code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026"
+      "collection_code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "execution_scope_note": "An original CPU neighbor-matching variant is integrated separately; the cited CUDA implementation remains collection-only and unvalidated."
     },
     {
       "topic_id": "general_graph_weighted_matching",
@@ -7375,6 +7376,28 @@
       "license": "BSD-3-Clause",
       "backend_id": "sklearn",
       "execution_validation": "docs-internal/extension/sklearn_checks.json"
+    },
+    {
+      "topic_id": "general_graph_weighted_matching",
+      "paper_id": "2026_dgl_cpu_neighbor_matching",
+      "year": 2026,
+      "venue": "DGL pinned CPU implementation",
+      "publication_url": "https://github.com/dmlc/dgl",
+      "code_url": "https://github.com/dmlc/dgl",
+      "code_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+      "license_file": "python/graphmine/graphmine/upstream/dgl/LICENSE",
+      "license_note": "Unchanged Apache-2.0 DGL source; verified original CPU native build receipt.",
+      "research_collection_only": false,
+      "title": "Original DGL CPU weighted neighbor matching",
+      "vendored_code_root": "python/graphmine/graphmine/upstream/dgl",
+      "license": "Apache-2.0",
+      "backend_id": "dgl",
+      "execution_validation": "docs-internal/extension/dgl_matching_checks.json",
+      "source_entrypoints": [
+        "python/dgl/geometry/edge_coarsening.py",
+        "src/geometry/cpu/geometry_op_impl.cc:WeightedNeighborMatching"
+      ],
+      "scope": "CPU variant; no execution claim for the 2012 GPU implementation"
     }
   ],
   "research_inventory": "problems/_collection/research_inventory_2026_10_09.json"

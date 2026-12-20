@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "5c4a2f2dadbd61ec006a57c37e2da377c415d365c9afb4589756c9d54f6693f6"
+SOURCE_SHA256 = "7a14555ee36a6c6d082171edd9ff572acdaa27645aaa0f16e2e1909f90725293"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -990,12 +990,15 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                      'port.',
                                       'topic': 'bipartite_matching_assignment'},
                'weighted-matching': {'title': 'Find the highest-value non-conflicting pairs',
-                                     'description': 'Exact maximum-weight matching on an undirected graph, '
-                                                    'with no cardinality constraint. Require nonnegative '
-                                                    'weights; discard loops and keep the largest parallel '
-                                                    'weight. Preserve selected original edge IDs and return '
-                                                    'exact rational totals over admitted binary64 weights. '
-                                                    'Zero-weight edges may be omitted.',
+                                     'description': 'Maximum-weight matching objective on an undirected '
+                                                    'graph, with no cardinality constraint. Exact mode '
+                                                    'requires an optimum; explicit approximate mode permits '
+                                                    'a feasible heuristic witness without an optimality '
+                                                    'claim. Require nonnegative weights; discard loops and '
+                                                    'keep the largest parallel weight. Preserve selected '
+                                                    'original edge IDs and return exact rational totals over '
+                                                    'admitted binary64 weights. Zero-weight edges may be '
+                                                    'omitted.',
                                      'topic': 'general_graph_weighted_matching'},
                'maximal-independent-set': {'title': 'Find a non-conflicting group that cannot be extended',
                                            'description': 'Greedy maximal independent set with verified '
