@@ -534,6 +534,7 @@
         "max_layers": 16,
         "max_hidden_channels": 256,
         "max_epochs": 10000,
+        "license_file": "graphmine/upstream/pyg/LICENSE",
         "contract_adapter": "legacy-reference-v1"
       }
     },
@@ -564,6 +565,7 @@
         "max_layers": 16,
         "max_hidden_channels": 256,
         "max_epochs": 10000,
+        "license_file": "graphmine/upstream/pyg/LICENSE",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -571,7 +573,7 @@
   "graph-learning": {
     "cpp": {
       "title": "Train a permutation-invariant graph predictor — cpp",
-      "description": "Native independent per-graph mean message passing, sum/mean pooling, and trained linear softmax or scalar regression readout. Structural [one,in-degree,out-degree] or declared attribute features; empty graphs pool to zeros. graph_labels uses typed {graph,value} rows. Train-only fitted preprocessing and supervised loss, disjoint graph splits and saved model state. Weights ignored; no cross-graph edges.",
+      "description": "Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
       "backend_id": "cpp",
       "device": "cpu",
       "runtime": "native",
@@ -584,6 +586,180 @@
       "limits": {
         "profile_quality": "learned_estimate",
         "evidence_status": "requires_matching_validation_report"
+      }
+    },
+    "pytorch-geometric-hierarchical-representation-learning": {
+      "title": "Train a permutation-invariant graph predictor — pytorch-geometric-hierarchical-representation-learning",
+      "description": "Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
+      "backend_id": "pytorch-geometric-hierarchical-representation-learning",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "task": {
+            "choices": [
+              "classification"
+            ]
+          },
+          "model_definition": {
+            "architecture": {
+              "choices": [
+                "pyg_diffpool"
+              ]
+            },
+            "layers": {
+              "minimum": 4,
+              "maximum": 8
+            },
+            "readout": {
+              "choices": [
+                "mean"
+              ]
+            }
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "max_graphs": 64,
+        "min_vertices_per_graph": 1,
+        "max_vertices_per_graph": 128,
+        "max_features": 256,
+        "max_hidden_channels": 128,
+        "max_epochs": 1000,
+        "min_training_classes": 2,
+        "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+        "readout": "unchanged original benchmark model; classification only",
+        "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+        "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+        "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+        "license_file": "graphmine/upstream/pyg/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pytorch-geometric-how-powerful-are": {
+      "title": "Train a permutation-invariant graph predictor — pytorch-geometric-how-powerful-are",
+      "description": "Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
+      "backend_id": "pytorch-geometric-how-powerful-are",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "task": {
+            "choices": [
+              "classification"
+            ]
+          },
+          "model_definition": {
+            "architecture": {
+              "choices": [
+                "pyg_gin"
+              ]
+            },
+            "layers": {
+              "minimum": 1,
+              "maximum": 8
+            },
+            "readout": {
+              "choices": [
+                "mean"
+              ]
+            }
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "max_graphs": 64,
+        "min_vertices_per_graph": 1,
+        "max_vertices_per_graph": 512,
+        "max_features": 256,
+        "max_hidden_channels": 128,
+        "max_epochs": 1000,
+        "min_training_classes": 2,
+        "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+        "readout": "unchanged original benchmark model; classification only",
+        "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+        "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+        "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+        "license_file": "graphmine/upstream/pyg/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pytorch-geometric-self-attention-pooling": {
+      "title": "Train a permutation-invariant graph predictor — pytorch-geometric-self-attention-pooling",
+      "description": "Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.",
+      "backend_id": "pytorch-geometric-self-attention-pooling",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "approximate",
+      "limits": {
+        "profile_quality": "approximate",
+        "parameters": {
+          "task": {
+            "choices": [
+              "classification"
+            ]
+          },
+          "model_definition": {
+            "architecture": {
+              "choices": [
+                "pyg_sagpool"
+              ]
+            },
+            "layers": {
+              "minimum": 3,
+              "maximum": 8
+            },
+            "readout": {
+              "choices": [
+                "mean"
+              ]
+            }
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "max_graphs": 64,
+        "min_vertices_per_graph": 1,
+        "max_vertices_per_graph": 512,
+        "max_features": 256,
+        "max_hidden_channels": 128,
+        "max_epochs": 1000,
+        "min_training_classes": 2,
+        "training": "full training-graph batch; torch.optim.SGD; original dropout; fixed epochs",
+        "readout": "unchanged original benchmark model; classification only",
+        "sagpool_ties": "reject exact score ties crossing a top-k cutoff",
+        "diffpool_padding": "fixed explicit max_nodes (default128); original benchmark readout counts padding",
+        "diffpool_auxiliary_losses": "discarded by the unchanged original benchmark model",
+        "license_file": "graphmine/upstream/pyg/LICENSE",
+        "contract_adapter": "legacy-reference-v1"
       }
     }
   },
@@ -933,6 +1109,47 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "installed Python source hashes verified against pinned upstream archive before execution",
         "license_file": "graphmine/upstream/networkx/LICENSE.txt",
+        "contract_adapter": "legacy-reference-v1"
+      }
+    },
+    "pytorch-geometric": {
+      "title": "Aggregate vertices and edges into a weighted quotient graph — pytorch-geometric",
+      "description": "Supplied integer partition or native greedy maximal matching; all vertices remain represented. Undirected nonnegative input, reject loops. Sum original parallel edge weights once, retain or drop intra-cluster edges, sum or mean feature vectors. Exact rational aggregates are reported separately from rounded binary64 graph values. Greedy partition has no optimality claim.",
+      "backend_id": "pytorch-geometric",
+      "device": "cpu",
+      "runtime": "python",
+      "language": "Python",
+      "library": "torch-geometric",
+      "license": "MIT",
+      "source": "https://github.com/pyg-team/pytorch_geometric",
+      "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "quality": "exact",
+      "limits": {
+        "profile_quality": "numerical",
+        "parameters": {
+          "cluster_assignment": {
+            "nullable": false
+          },
+          "feature_reduction": {
+            "choices": [
+              "mean"
+            ]
+          },
+          "self_loop_policy": {
+            "choices": [
+              "drop"
+            ]
+          }
+        },
+        "dependency_extra": "pyg",
+        "evidence_status": "requires_matching_validation_report",
+        "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
+        "max_vertices": 10000,
+        "max_edges": 100000,
+        "max_features": 256,
+        "partition_generation": "unsupported; caller supplies every integer cluster ID",
+        "arithmetic": "upstream float64 aggregation; exact rational diagnostics provided",
+        "license_file": "graphmine/upstream/pyg/LICENSE",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -7067,6 +7284,7 @@
         "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
         "max_vertices": 10000,
         "max_edges": 100000,
+        "license_file": "graphmine/upstream/pyg/LICENSE",
         "contract_adapter": "legacy-reference-v1"
       }
     }
@@ -9878,7 +10096,8 @@
         "evidence_status": "requires_matching_validation_report",
         "source_pin_status": "656 unchanged upstream Python files and PyTorch revision verified",
         "max_vertices": 4000,
-        "max_edges": 100000
+        "max_edges": 100000,
+        "license_file": "graphmine/upstream/pyg/LICENSE"
       }
     }
   },

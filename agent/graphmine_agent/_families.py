@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "5c4a2f2dadbd61ec006a57c37e2da377c415d365c9afb4589756c9d54f6693f6"
+SOURCE_SHA256 = "99fced0788738d8fe9296263a2d5dea0013b323bcf775ef6f06643378a99d826"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -1251,14 +1251,16 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                'collapsed parallels, weights ignored.',
                                 'topic': 'node_classification_regression'},
               'graph-learning': {'title': 'Train a permutation-invariant graph predictor',
-                                 'description': 'Native independent per-graph mean message passing, sum/mean '
-                                                'pooling, and trained linear softmax or scalar regression '
-                                                'readout. Structural [one,in-degree,out-degree] or declared '
-                                                'attribute features; empty graphs pool to zeros. '
-                                                'graph_labels uses typed {graph,value} rows. Train-only '
-                                                'fitted preprocessing and supervised loss, disjoint graph '
-                                                'splits and saved model state. Weights ignored; no '
-                                                'cross-graph edges.',
+                                 'description': 'Independent graph predictors with explicit architecture: '
+                                                'native mean_graph_convolution preserves mean message '
+                                                'passing, sum/mean pooling and linear '
+                                                'classification/regression. Optional original PyG DiffPool, '
+                                                'GIN and SAGPool classifiers require explicit named '
+                                                'architectures and nonempty graphs. Structural '
+                                                '[one,in-degree,out-degree] or attribute features; disjoint '
+                                                'graph splits, train-only fitted preprocessing and '
+                                                'supervised loss, saved model state and held-out metrics. '
+                                                'Weights ignored; no cross-graph edges.',
                                  'topic': 'graph_classification_regression'},
               'hypergraph-node-learning': {'title': 'Learn vertex targets through the original hyperedge '
                                                     'incidence',

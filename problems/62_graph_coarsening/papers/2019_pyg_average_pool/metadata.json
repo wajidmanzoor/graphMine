@@ -23,8 +23,8 @@
   "documentation_urls": [],
   "counts_toward_three": true,
   "has_upstream_code_and_verified_paper_reference": true,
-  "collection_only": true,
-  "canonical_adapter_available": false,
+  "collection_only": false,
+  "canonical_adapter_available": true,
   "supplementary_papers": [],
   "sweep_managed": true,
   "implementation_family": "pyg",
@@ -33,5 +33,9 @@
     "self_loop_policy=drop"
   ],
   "redistribution_status": "upstream_license_present",
-  "paper_version_commit_verified": false
+  "paper_version_commit_verified": false,
+  "backend_id": "pytorch-geometric",
+  "source_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+  "execution_validation": "docs-internal/extension/pyg_remaining_checks.json",
+  "integration_scope": "supplied partition with mean feature pooling and dropped internal loops"
 }

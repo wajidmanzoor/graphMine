@@ -310,7 +310,8 @@
   "graph_coarsening": {
     "formula": "\\pi:V\\twoheadrightarrow V',\\quad w'_{ab}=\\sum_{\\pi(u)=a,\\pi(v)=b}w_{uv}",
     "notation": "This shows sum aggregation; the declared profile controls aggregation, loops, and feature handling.",
-    "question": "Collapse these groups into a smaller graph."
+    "question": "Collapse these groups into a smaller graph.",
+    "backend_notes": "PyG avg_pool accepts supplied integer clusters only, mean features, dropped internal edges; no cluster generation. Float64 upstream values have exact rational diagnostics."
   },
   "induced_subgraph_ego_extraction": {
     "formula": "G[S]=(S,\\{(u,v)\\in E:u,v\\in S\\})",
@@ -379,7 +380,8 @@
   "graph_classification_regression": {
     "formula": "\\hat y_i=f_\\theta(G_i,X_i)",
     "notation": "Each graph receives a categorical or numerical prediction.",
-    "question": "Predict a label for each graph in this collection."
+    "question": "Predict a label for each graph in this collection.",
+    "backend_notes": "Explicit PyG DiffPool, GIN and SAGPool use unchanged original classifiers: classification only, nonempty graphs and original mean readouts; DiffPool>=4 layers, SAGPool>=3 layers without ambiguous cutoff ties. Full saved state supports original-model inference; train-only graphs and labels fit the model."
   },
   "hypergraph_node_learning": {
     "formula": "\\hat y_v=f_\\theta(H,X)_v",

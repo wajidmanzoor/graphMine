@@ -93,7 +93,8 @@
     "Every fine vertex occurs in exactly one nonempty cluster, including isolated vertices.",
     "For each coarse edge, recompute the sum of corresponding original edge weights.",
     "Undirected input edges are counted once, even if a GPU adapter stores symmetric arcs.",
-    "Recompute cluster sizes and requested feature reductions from the assignment."
+    "Recompute cluster sizes and requested feature reductions from the assignment.",
+    "The optional PyG avg_pool backend requires a supplied integer partition, feature_reduction=mean and self_loop_policy=drop; cluster generation is unsupported. Original upstream float64 aggregates are returned with separate exact rational diagnostics and numerical quality when rounding occurs."
   ],
   "edge_cases": [
     "Identity coarsening is valid.",
