@@ -213,7 +213,8 @@
         "graph-signal-denoising",
         "persistent-homology",
         "resistance-distance",
-        "spectral-embedding"
+        "spectral-embedding",
+        "graph-wavelets"
       ]
     },
     {
@@ -907,6 +908,11 @@
       "id": "graph_reordering",
       "title": "Graph reordering",
       "description": "Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee uses the simple undirected projection, dropping loops and collapsing reciprocal or parallel edges; weights are ignored. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs."
+    },
+    {
+      "id": "graph_wavelets",
+      "title": "Spectral graph wavelets",
+      "description": "Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim."
     }
   ],
   "problems": [
@@ -18351,6 +18357,164 @@
       ]
     },
     {
+      "id": "graph-wavelets",
+      "problem_id": "graph-wavelets",
+      "topic_id": "graph_wavelets",
+      "family": "spectral",
+      "title": "Analyze a graph signal at wavelet scales",
+      "description": "Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.",
+      "parameters": {
+        "signal": {
+          "kind": "array",
+          "required": true,
+          "description": "One {vertex,value} finite scalar row per vertex.",
+          "nullable": false,
+          "json_schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "vertex",
+                "value"
+              ],
+              "properties": {
+                "vertex": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "minLength": 1
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "wavelet": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "mexican_hat",
+          "choices": [
+            "mexican_hat"
+          ],
+          "nullable": false
+        },
+        "method": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "exact",
+          "choices": [
+            "exact"
+          ],
+          "nullable": false
+        },
+        "laplacian": {
+          "kind": "string",
+          "required": false,
+          "description": "",
+          "default": "combinatorial",
+          "choices": [
+            "combinatorial",
+            "symmetric_normalized"
+          ],
+          "nullable": false
+        },
+        "num_scales": {
+          "kind": "integer",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 4,
+          "nullable": false
+        },
+        "scales": {
+          "kind": "array",
+          "required": false,
+          "description": "Positive scales in output order; length must equal num_scales. Null selects upstream logarithmic scales.",
+          "default": null,
+          "nullable": true
+        },
+        "lowpass_factor": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 1,
+          "maximum": 1000000.0,
+          "default": 20.0,
+          "nullable": false
+        },
+        "normalize_wavelets": {
+          "kind": "boolean",
+          "required": false,
+          "description": "",
+          "default": false,
+          "nullable": false
+        },
+        "tolerance": {
+          "kind": "number",
+          "required": false,
+          "description": "",
+          "minimum": 1e-14,
+          "maximum": 0.001,
+          "default": 1e-09,
+          "nullable": false
+        }
+      },
+      "library": "pygsp",
+      "backend_id": "pygsp",
+      "quality": "exact",
+      "references": [],
+      "input_kind": "graph",
+      "output_ports": {
+        "coefficients": {
+          "type": "table",
+          "availability": "runtime_checked"
+        },
+        "filters": {
+          "type": "table",
+          "availability": "runtime_checked"
+        }
+      },
+      "backends": [
+        {
+          "id": "pygsp",
+          "device": "cpu",
+          "runtime": "python",
+          "language": "Python",
+          "library": "pygsp",
+          "license": "BSD-3-Clause",
+          "source": "https://github.com/epfl-lts2/pygsp",
+          "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d",
+          "quality": "exact",
+          "limits": {
+            "profile_quality": "exact",
+            "parameters": {},
+            "dependency_extra": "pygsp",
+            "evidence_status": "requires_matching_validation_report",
+            "source_pin_status": "67 original PyGSP Python files and tested NumPy/SciPy versions verified",
+            "license_file": "graphmine/upstream/pygsp/LICENSE.txt",
+            "min_vertices": 2,
+            "max_vertices": 256,
+            "max_edges": 100000,
+            "max_scales": 32,
+            "automatic": {
+              "vertices": 64,
+              "edges": 2048
+            },
+            "method": "full spectral only; Chebyshev unsupported",
+            "zero_laplacian": "unsupported: Mexican-hat lowpass requires a positive maximum eigenvalue",
+            "arithmetic": "float64 with explicit relative basis residual and absolute orthogonality tolerance"
+          }
+        }
+      ]
+    },
+    {
       "id": "resistance-distance",
       "problem_id": "resistance-distance",
       "topic_id": "resistance_distance",
@@ -18802,11 +18966,11 @@
       ]
     }
   ],
-  "native_implementation_sha256": "c9a1b185d669feed557e656ec6d480f749b27bc6133bc5627572efced7c232a8",
+  "native_implementation_sha256": "c9daaf6dbaa338fb1becf5dbb7a07c2099a09b78bc49704ea1ef1b929c9bd43c",
   "native_source_sha256": {
     "catalog/family.json": "2021497a09f4b54dc84cd0ed5a928f6d83579235ce81203d1196332a87bd84f9",
-    "catalog/problems.json": "94dca405aa089f4eabc0fb6a00494d8eb4e438dace7b373f2ed15dbf39020aff",
-    "catalog/topics.json": "b509e5c992822f7a2fcfc58d4ad1c86a4dcd734022659374f2c4cd54fcc9398f",
+    "catalog/problems.json": "90ebe8a19e7ab5b7cf8301cbbb0bd83db3c75d73935eeed92b4ae1dcf2f9d619",
+    "catalog/topics.json": "06f213388504a24aaf0af268292d1777408a6c053bf538e1254726677634fc7f",
     "library/CMakeLists.txt": "7d458815a009aadf81676ff9c63bd550772d9bdaa21e621945128b537867694d",
     "library/cmake/BoostGraph.cmake": "04f98e468974f5e9f443addff7e210c0d4450066b6c72866d6b4d55c7afa0994",
     "library/cmake/CuGraphGThinker.cmake": "96eed3c74300d0013ffc7d27bfabd556e469be5d108c3e3d6adf528907afa47d",

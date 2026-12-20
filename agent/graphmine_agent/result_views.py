@@ -19,6 +19,7 @@ from .database import RecordNotFound
 # Every public problem has an intentional presentation contract. Adding an
 # algorithm requires adding a contract (the catalog coverage test enforces it).
 _PROFILES = [
+    ("table", "Graph-wavelet coefficients", ["table"], "graph-wavelets", ["coefficients", "filters"]),
     (
         "path",
         "Path witness",

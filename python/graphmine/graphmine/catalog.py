@@ -155,6 +155,7 @@ def parameter_schemas(document):
 
 
 _PYTHON_SOURCES = {
+    "pygsp": ("BSD-3-Clause", "https://github.com/epfl-lts2/pygsp"),
     "scikit-learn": ("BSD-3-Clause", "https://github.com/scikit-learn/scikit-learn"),
     "cupy": ("MIT", "https://github.com/cupy/cupy"),
     "dgl": ("Apache-2.0", "https://github.com/dmlc/dgl"),
@@ -240,6 +241,8 @@ def python_catalog(contracts=None):
         if bid == "nx-cugraph":
             from .algorithms.nx_cugraph_extension import PROFILE_LIMITS
             limits["parameters"].update(PROFILE_LIMITS.get(identifier, {}))
+        if provider == "pygsp":
+            limits.update(dependency_extra="pygsp", source_pin_status="67 original PyGSP Python files and tested NumPy/SciPy versions verified", license_file="graphmine/upstream/pygsp/LICENSE.txt", min_vertices=2, max_vertices=256, max_edges=100000, max_scales=32, automatic={"vertices":64,"edges":2048}, method="full spectral only; Chebyshev unsupported", zero_laplacian="unsupported: Mexican-hat lowpass requires a positive maximum eigenvalue", arithmetic="float64 with explicit relative basis residual and absolute orthogonality tolerance")
         if provider == "scikit-learn":
             limits.update(dependency_extra="sklearn", source_pin_status="353 unchanged original Python files and tested wheel binaries verified", max_vertices=1000, min_vertices=3, max_edges=50000, connectivity="connected positive-strength support")
             if identifier == "community-detection": limits["parameters"].update(method={"choices":["spectral"]},solution_quality={"choices":["heuristic"]},quality_function={"choices":["modularity"]},resolution={"const":1},num_communities={"required":True,"minimum":2})
@@ -269,7 +272,7 @@ def python_catalog(contracts=None):
             "id": bid, "device": "gpu" if gpu else "cpu",
             "runtime": "python", "language": "Python/CUDA" if gpu else "Python",
             "library": provider, "license": license_id, "source": source,
-            "source_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "dc1552a32f5489bdf6a5a721dfd952a92d47d934" if provider == "cupy" else "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
+            "source_commit": "4716b12c470c579e3f477f2d1c1d99752c73252d" if provider == "pygsp" else "866c0f51e7560ef0303cbcc5f159df5382ea9e3f" if provider == "scikit-learn" else "dc1552a32f5489bdf6a5a721dfd952a92d47d934" if provider == "cupy" else "e4e854eaa8f18d807cd3496028e257e36caa93cc" if scipy_extension else "3d16000b4170fa741ed9e9667f22ba84d3493026" if provider == "dgl" else "79d33965a40b7fa83616a9f598a0f8619f25d939" if provider == "torch-geometric" else "b09a78d3536eb08b0874abe621c22eb7771a5c7c" if provider == "networkx" else "1785947964424a0de187362af1a2c9b51a170c90" if gpu and identifier != "spanning-tree-forest" else None, "quality": quality(identifier, reference["quality"], bid),
             "limits": limits,
         }]
         cards.append(card)

@@ -704,5 +704,10 @@
     "boost_profiles": {
       "boost": "Reverse Cuthill-McKee only, using upstream pseudoperipheral starting vertices and reverse output iteration. Simple undirected projection; report a typed-ID permutation, inverse mapping and exact bandwidth diagnostic, without optimality/improvement claim. No Gorder or Rabbit Order."
     }
+  },
+  "graph_wavelets": {
+    "formula": "For L=U diag(lambda) U^T and signal x, output h(L)x and g(t_j L)x. g(z)=z exp(-z); h(lambda)=1.2/e exp(-(lambda/(0.4*lmax/lowpass_factor))^4).",
+    "notation": "L is the declared combinatorial or symmetric-normalized Laplacian, with zero rows for isolates. t_j are explicit positive scales or the original upstream logarithmic scales. Coefficient vectors start with lowpass and follow the returned filter order. Full spectral float64 computation is checked against the requested basis tolerance.",
+    "question": "How does this vertex signal vary across graph-wavelet scales?"
   }
 }

@@ -1,6 +1,6 @@
 """Generated runnable problems and documentation topics; do not edit."""
 
-SOURCE_SHA256 = "5c4a2f2dadbd61ec006a57c37e2da377c415d365c9afb4589756c9d54f6693f6"
+SOURCE_SHA256 = "443898533db74f7012610c4b2829ff87f7e438eec4408dc8803a25ffbf35db96"
 FAMILIES = [{'id': 'records',
   'title': 'Look up records',
   'description': 'Which stored records or connections match my request? Look up, filter and summarize stored '
@@ -197,7 +197,8 @@ FAMILIES = [{'id': 'records',
                'graph-signal-denoising',
                'persistent-homology',
                'resistance-distance',
-               'spectral-embedding']},
+               'spectral-embedding',
+               'graph-wavelets']},
  {'id': 'statistics',
   'title': 'Statistics & anomalies',
   'description': 'Is this unusual compared with a baseline or a random graph? Detect graph anomalies under '
@@ -1217,7 +1218,20 @@ PROBLEMS = {'records': {'node-lookup': {'title': 'Look up entity records',
                                                     'by NetworkX to the requested scale. Repeated '
                                                     'eigenvalues permit nonunique rotations/signs; '
                                                     'dimensions must be smaller than vertex count.',
-                                     'topic': 'spectral_embedding'}},
+                                     'topic': 'spectral_embedding'},
+              'graph-wavelets': {'title': 'Analyze a graph signal at wavelet scales',
+                                 'description': 'Spectral Mexican-hat graph-wavelet analysis of a finite '
+                                                'scalar signal on an undirected nonnegative-strength graph. '
+                                                'Reject loops, sum parallel strengths, use unit strength '
+                                                'when absent and retain isolates. Use a full float64 '
+                                                'Laplacian eigenbasis with explicit residual and '
+                                                'orthogonality checks; combinatorial or symmetric-normalized '
+                                                'Laplacian with zero isolated rows. Return each original '
+                                                'typed vertex with low-pass and ordered wavelet '
+                                                'coefficients, plus filter scales. At least one positive '
+                                                'edge is required. Exact spectral method; no Chebyshev '
+                                                'approximation or exact-arithmetic claim.',
+                                 'topic': 'graph_wavelets'}},
  'statistics': {'graph-anomalies': {'title': 'Rank graph entities against a declared reference',
                                     'description': 'Native structural and numeric features for vertices, '
                                                    'original edge instances or supplied induced subgraphs. '
@@ -2093,4 +2107,14 @@ TOPICS = {'graph_record_queries': {'title': 'Canonical graph record queries',
                                      'undirected projection, dropping loops and collapsing reciprocal or '
                                      'parallel edges; weights are ignored. Report before/after adjacency '
                                      'bandwidth without claiming minimum bandwidth or guaranteed '
-                                     'improvement. Preserve typed original IDs.'}}
+                                     'improvement. Preserve typed original IDs.'},
+ 'graph_wavelets': {'title': 'Spectral graph wavelets',
+                    'description': 'Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on '
+                                   'an undirected nonnegative-strength graph. Reject loops, sum parallel '
+                                   'strengths, use unit strength when absent and retain isolates. Use a full '
+                                   'float64 Laplacian eigenbasis with explicit residual and orthogonality '
+                                   'checks; combinatorial or symmetric-normalized Laplacian with zero '
+                                   'isolated rows. Return each original typed vertex with low-pass and '
+                                   'ordered wavelet coefficients, plus filter scales. At least one positive '
+                                   'edge is required. Exact spectral method; no Chebyshev approximation or '
+                                   'exact-arithmetic claim.'}}

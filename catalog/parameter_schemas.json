@@ -6030,6 +6030,103 @@
     "required": [],
     "additionalProperties": false
   },
+  "graph-wavelets": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "signal": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vertex",
+            "value"
+          ],
+          "properties": {
+            "vertex": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "minLength": 1
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        "description": "One {vertex,value} finite scalar row per vertex."
+      },
+      "wavelet": {
+        "type": "string",
+        "description": "",
+        "default": "mexican_hat",
+        "enum": [
+          "mexican_hat"
+        ]
+      },
+      "method": {
+        "type": "string",
+        "description": "",
+        "default": "exact",
+        "enum": [
+          "exact"
+        ]
+      },
+      "laplacian": {
+        "type": "string",
+        "description": "",
+        "default": "combinatorial",
+        "enum": [
+          "combinatorial",
+          "symmetric_normalized"
+        ]
+      },
+      "num_scales": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+        "description": "",
+        "default": 4
+      },
+      "scales": {
+        "anyOf": [
+          {
+            "type": "array",
+            "description": "Positive scales in output order; length must equal num_scales. Null selects upstream logarithmic scales.",
+            "default": null
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "lowpass_factor": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1000000.0,
+        "description": "",
+        "default": 20.0
+      },
+      "normalize_wavelets": {
+        "type": "boolean",
+        "description": "",
+        "default": false
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 1e-14,
+        "maximum": 0.001,
+        "description": "",
+        "default": 1e-09
+      }
+    },
+    "required": [
+      "signal"
+    ],
+    "additionalProperties": false
+  },
   "resistance-distance": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
