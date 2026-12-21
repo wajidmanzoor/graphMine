@@ -24,14 +24,14 @@ The [catalog JSON](../catalog.json) keeps its original field names for compatibi
 
 ## Browse the families
 
-The catalog lists **16 families**, **155 problems** and [**667 implementations**](../library/backends.md). The problem count includes 7 graph-record utilities. The guides also include 139 formal definitions. Several problems can share a definition.
+The catalog lists **16 families**, **155 problems** and [**666 implementations**](../library/backends.md). The problem count includes 7 graph-record utilities. The guides also include 139 formal definitions. Several problems can share a definition.
 
 | Family | Problems | Implementations | What do you want to know? |
 | --- | ---: | ---: | --- |
 | [Look up records](families/records.md) | 7 | 19 | Which stored records or connections match my request? |
 | [Paths & reachability](families/paths.md) | 21 | 81 | How do I get from A to B, what can reach what, or in what order? |
 | [Connectivity, cuts & trees](families/connectivity.md) | 16 | 71 | Is it connected, where does it break, or what is the cheapest way to connect it? |
-| [Cliques & dense subgraphs](families/dense.md) | 13 | 57 | Which tightly connected groups exist? |
+| [Cliques & dense subgraphs](families/dense.md) | 13 | 56 | Which tightly connected groups exist? |
 | [Communities & partitions](families/communities.md) | 11 | 68 | How should vertices be grouped or partitioned? |
 | [Importance & influence](families/importance.md) | 18 | 80 | Which vertices matter most, or which seeds spread furthest? |
 | [Similarity & comparison](families/similarity.md) | 7 | 31 | How alike are two vertices or two graphs, or which link is missing? |

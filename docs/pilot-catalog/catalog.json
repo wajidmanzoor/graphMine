@@ -155,9 +155,9 @@
     "formal_problems": 139,
     "utility_problems": 1,
     "operations": 155,
-    "backend_profiles": 667,
+    "backend_profiles": 666,
     "native_cpu": 214,
-    "native_gpu": 176,
+    "native_gpu": 175,
     "python_cpu": 247,
     "python_gpu": 30,
     "research_algorithms": 537
@@ -38331,23 +38331,6 @@
           }
         },
         {
-          "id": "cumbe",
-          "device": "gpu",
-          "compiled": false,
-          "execution": "original native CUDA adapter; runtime profile and output checks",
-          "runtime": "native",
-          "language": "CUDA/C++",
-          "library": "cumbe",
-          "quality": "exact",
-          "license": "NOASSERTION",
-          "source": "https://github.com/NTUDDSNLab/cuMBE",
-          "source_commit": "2fff8005b2f74e5683d915f9cd817409f6499bcf",
-          "limits": {
-            "profile_quality": "exact",
-            "evidence_status": "requires_matching_validation_report"
-          }
-        },
-        {
           "id": "networkx",
           "device": "cpu",
           "runtime": "python",
@@ -38378,7 +38361,6 @@
       "implementation_language": "c++/cuda",
       "evidence_status": "requires_matching_validation_report",
       "gpu_limitations": [
-        "cuMBE: uncapped materialization; GPU memberships checked by bounded CPU enumeration",
         "MBE-GPU bitmap search requires at most 16 by 128 non-isolated vertices in either orientation"
       ]
     },

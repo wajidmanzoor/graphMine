@@ -1,6 +1,6 @@
 # Cliques & dense subgraphs
 
-**13 problems · 57 implementations**
+**13 problems · 56 implementations**
 
 Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. A nucleus groups r-cliques that maintain support from s-cliques. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.
 
@@ -15,7 +15,7 @@ Select a problem to see its implementations and parameters. Counts include optio
 | [`maximal-cliques`](../explorer.md#problem/maximal-cliques) | 6 | [Maximal Clique Enumeration](#maximal_clique_enumeration) |
 | [`maximum-clique`](../explorer.md#problem/maximum-clique) | 7 | [Maximum Clique](#maximum_clique) |
 | [`k-cliques`](../explorer.md#problem/k-cliques) | 5 | [k-Clique Counting and Enumeration](#k_clique_counting_enumeration) |
-| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 4 | [Maximal Biclique Enumeration](#maximal_biclique_enumeration) |
+| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 3 | [Maximal Biclique Enumeration](#maximal_biclique_enumeration) |
 | [`maximal-biclique-counting`](../explorer.md#problem/maximal-biclique-counting) | 2 | [Maximal Biclique Enumeration](#maximal_biclique_enumeration) |
 | [`quasi-cliques`](../explorer.md#problem/quasi-cliques) | 5 | [Quasi-Clique Mining](#quasi_clique_mining) |
 | [`densest-subgraph`](../explorer.md#problem/densest-subgraph) | 5 | [Densest Subgraph](#densest_subgraph) |
@@ -198,7 +198,7 @@ A and B form a complete two-sided group and neither side can be enlarged while p
 | Problem | Implementations | CPU | GPU | Quality |
 | --- | ---: | --- | --- | --- |
 | [`maximal-biclique-counting`](../explorer.md#problem/maximal-biclique-counting) | 2 | `cpp` | `mbe-gpu` | Exact |
-| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 4 | `cpp`, `networkx` (optional Python) | `mbe-gpu-bitset`, `cumbe` (disabled in this build) | Exact |
+| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 3 | `cpp`, `networkx` (optional Python) | `mbe-gpu-bitset` | Exact |
 
 **`maximal-biclique-counting`** — Count nonempty maximal bicliques with attributes.side=left|right on every vertex. Undirected simple projection. MBE-GPU count is checked against bounded native enumeration; no size filtering.
 
