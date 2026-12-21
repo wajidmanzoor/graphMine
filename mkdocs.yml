@@ -113,6 +113,8 @@ nav:
           - "Spectral & topology": problem/families/spectral.md
           - "Statistics & anomalies": problem/families/statistics.md
           - "Learning & embeddings": problem/families/learning.md
+          - "Structural properties": problem/families/structure.md
+          - "Whole-graph measures": problem/families/measures.md
   - Use the app:
       - Get started: guide/getting-started.md
       - Asking questions: guide/asking-questions.md

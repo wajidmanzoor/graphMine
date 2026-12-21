@@ -17,6 +17,7 @@
 .catalog-explorer button:hover, .catalog-explorer button[aria-pressed="true"] { border-color: #16734b; background: #01411c; color: white; }
 .catalog-explorer :focus-visible { outline: 3px solid #ee7b2d; outline-offset: 3px; }
 .filter-group { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0; }
+#operations { scroll-margin-top: 5rem; }
 #catalog-breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; }
 .family-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
 .family-card { display: flex; flex-direction: column; padding: 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-left: 3px solid #16734b; color: var(--md-default-fg-color)!important; border-radius: .2rem; }

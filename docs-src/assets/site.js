@@ -27,12 +27,6 @@
   });
   const oldSections = {'#quickstart':'library/install/','#graph-format':'library/graph-format/','#cpp-api':'library/cpp-api/','#result-envelope':'library/outputs/'};
   if (location.pathname === base.pathname && oldSections[location.hash]) location.replace(new URL(oldSections[location.hash], base));
-  const stats = document.querySelectorAll('[data-stat]');
-  if (stats.length) fetch(new URL('catalog.json', base)).then(r => {
-    if (!r.ok) throw new Error('Catalog unavailable');
-    return r.json();
-  }).then(c => stats.forEach(el => { el.textContent = c.counts[el.dataset.stat]; }))
-    .catch(() => { stats.forEach(el => { el.textContent = 'See catalog'; }); });
   if (window.renderMathInElement) renderMathInElement(document.body, {
     delimiters: [{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
     throwOnError: false

@@ -35,8 +35,8 @@ const humanize = (value) =>
     .replace(/\b\w/g, (c) => c.toUpperCase());
 const displayValue = (value) =>
   typeof value === "object" ? JSON.stringify(value) : String(value);
-const sourceLink = (path) =>
-  `https://github.com/wajidmanzoor/graphMine/blob/main/${path}`;
+const contractLink = (topic) =>
+  new URL(`problem/contracts/${topic.id}.json`, siteBase).href;
 const familyTitle = (family) => family.title;
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 const qualityTitle = (value) =>
@@ -55,12 +55,33 @@ function externalLink(url, label) {
   }
 }
 
+function matchingBackends(operation) {
+  return operation.backends.filter(
+    (b) => state.filter === "all" || b.device === state.filter,
+  );
+}
+
+function profileStatus(backend) {
+  if (backend.runtime === "python") return "Optional Python";
+  return backend.compiled ? "Compiled native" : "Disabled in this build";
+}
+
+function exampleCommand(operation) {
+  const available = matchingBackends(operation).filter(
+    (b) => b.compiled || b.runtime === "python",
+  );
+  const backend = available.find((b) => b.compiled && b.device === "cpu")
+    || available.find((b) => b.compiled) || available[0];
+  if (!backend) return null;
+  const cli = backend.runtime === "python" ? "graphmine-python" : "graphmine-native";
+  return `${cli} run ${operation.id} INPUT.json --parameters PARAMETERS.json --device ${backend.device} --backend ${backend.id}`;
+}
+
 function problemOperations(problem) {
   return state.operations.filter(
     (op) =>
       op.problem_id === problem.id &&
-      (state.filter === "all" ||
-        op.backends.some((b) => b.device === state.filter && b.compiled)),
+      matchingBackends(op).length,
   );
 }
 
@@ -96,17 +117,16 @@ function familyCard(family, problems) {
 }
 
 function operationCard(operation) {
+  const profiles = matchingBackends(operation);
   const devices = [
     ...new Set(
-      operation.backends
-        .filter((b) => b.compiled)
-        .map((b) => b.device.toUpperCase()),
+      profiles.map((b) => b.device.toUpperCase()),
     ),
   ];
   return `<article class="operation-card" data-algorithm="${operation.id}">
     <div class="operation-meta"><span class="category-pill">${escapeHtml(qualityTitle(operation.quality))}</span><span class="backend-count">${devices.join(" / ")}</span></div>
     <h4>${escapeHtml(humanize(operation.id))}</h4><p class="operation-description">${escapeHtml(operation.title)}</p>
-    <div class="backend-list" aria-label="Implementation choices">${operation.backends.map((b) => `<span class="backend-chip">${escapeHtml(b.id)}${b.compiled ? "" : " · not compiled"}</span>`).join("")}</div>
+    <div class="backend-list" aria-label="Implementation choices">${profiles.map((b) => `<span class="backend-chip">${escapeHtml(b.id)}${b.compiled ? "" : " · " + profileStatus(b)}</span>`).join("")}</div>
     <button class="operation-action" type="button" data-operation="${operation.id}">Algorithm details <span aria-hidden="true">→</span></button>
   </article>`;
 }
@@ -121,7 +141,7 @@ function problemCard(problem, index) {
   return `<details class="problem-card" id="problem-${problem.id}" ${open ? "open" : ""}>
     <summary><span><span class="problem-kind">${problem.contract ? "Problem" : "Workflow utility"}</span><strong>${escapeHtml(problem.name)}</strong></span><span class="problem-count">${plural(operations.length, "operation")}<span class="disclosure-arrow" aria-hidden="true">⌄</span></span></summary>
     <div class="problem-body"><p class="problem-statement">${escapeHtml(problem.spec.problem_statement)}</p>
-      <div class="problem-links"><a href="#problem/${problem.id}">Link to this problem</a><a href="${new URL(`problem/families/${problem.family}/#${problem.id}`, siteBase)}">Definition and examples</a>${problem.contract ? externalLink(sourceLink(problem.contract), "Formal contract") : ""}</div>
+      <div class="problem-links"><a href="#problem/${problem.id}">Link to this problem</a><a href="${new URL(`problem/families/${problem.family}/#${problem.id}`, siteBase)}">Definition and examples</a>${problem.contract ? externalLink(contractLink(problem), "Formal contract") : ""}</div>
       <h4 class="algorithm-heading">Algorithms and implementations</h4>
       <div class="operation-grid">${operations.map(operationCard).join("") || '<p class="catalog-empty">No implementation matches this filter.</p>'}</div>
       ${research.length ? `<details class="research-references"><summary>${plural(research.length, "research algorithm reference")}</summary><p>Collected papers and source implementations. A research reference does not establish runtime availability; use the implementation profiles above.</p><ul>${research.map((a) => `<li><strong>${escapeHtml(a.title || a.paper_id)}</strong><span>${escapeHtml([a.year, a.venue].filter(Boolean).join(" · "))}</span><div>${externalLink(a.publication_url, "Paper")} ${externalLink(a.code_url, "Source code")}</div></li>`).join("")}</ul></details>` : ""}
@@ -140,15 +160,31 @@ function renderOperations() {
     }))
     .filter((g) => g.problems.length);
   const problems = groups.flatMap((g) => g.problems);
-  const count = problems.reduce(
-    (sum, p) => sum + problemOperations(p).length,
-    0,
-  );
+  const operations = problems.flatMap(problemOperations);
+  const profiles = operations.flatMap(matchingBackends);
   const family = state.families.find((f) => f.id === state.family);
   document.querySelector("#catalog-breadcrumb").innerHTML =
     `<a href="#operations">All families</a>${family ? `<span aria-hidden="true">/</span><span>${escapeHtml(familyTitle(family))}</span>` : ""}`;
   familySelect.value = state.family;
-  catalogSummary.textContent = `${plural(groups.length, "family").replace("familys", "families")} · ${plural(problems.filter((p) => p.contract).length, "formal problem")}${problems.some((p) => !p.contract) ? " + graph-record query utilities" : ""} · ${plural(count, "algorithm operation")}`;
+  const utilities = problems.filter((p) => !p.contract).flatMap(problemOperations).length;
+  const formal = problems.filter((p) => p.contract).length;
+  const counts = [
+    groups.length === 1 ? "1 family" : `${groups.length} families`,
+    plural(formal, "formal problem") + (utilities ? ` + ${utilities} graph-record ${utilities === 1 ? "utility" : "utilities"}` : ""),
+    plural(operations.length, "algorithm operation"),
+  ];
+  const breakdown = [plural(profiles.length, "backend profile")];
+  for (const device of ["cpu", "gpu"]) {
+    const native = profiles.filter((b) => b.runtime === "native" && b.device === device);
+    const disabled = native.filter((b) => !b.compiled).length;
+    if (native.length) breakdown.push(`${native.length} native ${device.toUpperCase()}${disabled ? ` (${disabled} disabled)` : ""}`);
+  }
+  const python = profiles.filter((b) => b.runtime === "python");
+  if (python.length) {
+    const cpu = python.filter((b) => b.device === "cpu").length;
+    breakdown.push(`${python.length} Python (${cpu} CPU, ${python.length - cpu} GPU)`);
+  }
+  catalogSummary.replaceChildren(counts.join(" · "), document.createElement("br"), breakdown.join(" · "));
   if (!groups.length) {
     operationGrid.innerHTML =
       '<div class="catalog-empty"><strong>No matching problems or algorithms.</strong><p>Try another family, algorithm name, implementation or output.</p><button type="button" class="button button-secondary" data-clear-catalog>Clear filters</button></div>';
@@ -208,16 +244,17 @@ function openOperationDialog(operationId) {
   if (!operation) return;
   const problem = state.problems.find((p) => p.id === operation.problem_id);
   const family = state.families.find((f) => f.id === problem.family);
+  const command = exampleCommand(operation);
   dialogContent.innerHTML = `<p class="dialog-kicker">${escapeHtml(familyTitle(family))} / ${escapeHtml(problem.name)}</p>
     <h2 class="dialog-title" id="algorithm-dialog-title">${escapeHtml(humanize(operation.id))}</h2>
     <p>${escapeHtml(operation.description)}</p>
     <p class="dialog-class">Input: ${escapeHtml(humanize(operation.input_kind))} · ${escapeHtml(qualityTitle(operation.quality))}</p>
     ${problem.contract ? problemContextMarkup(problem.spec, problem) : ""}
-    <div class="dialog-section"><h3>Implementation profiles</h3><div class="dialog-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="dialog-table"><thead><tr><th>Implementation</th><th>Device</th><th>Documentation build</th></tr></thead><tbody>${operation.backends.map((b) => `<tr><th>${escapeHtml(b.id)}</th><td>${escapeHtml(b.device.toUpperCase())}</td><td>${b.compiled ? "Compiled" : "Not compiled"}${b.execution ? `<br>${escapeHtml(b.execution)}` : ""}</td></tr>`).join("")}</tbody></table></div>
+    <div class="dialog-section"><h3>Implementation profiles</h3><div class="dialog-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="dialog-table"><thead><tr><th>Implementation</th><th>Device</th><th>Documentation build</th></tr></thead><tbody>${matchingBackends(operation).map((b) => `<tr><th>${escapeHtml(b.id)}</th><td>${escapeHtml(b.device.toUpperCase())}</td><td>${profileStatus(b)}${b.execution ? `<br>${escapeHtml(b.execution)}` : ""}</td></tr>`).join("")}</tbody></table></div>
       <p class="profile-note">Availability depends on your build, inputs and hardware. Application execution also requires a matching validation report; a compiled backend alone does not establish admission.</p>
       ${operation.gpu_limitations?.length ? `<h4>GPU profile limits</h4>${listMarkup(operation.gpu_limitations)}` : ""}
     </div>
-    <div class="dialog-section"><h3>Native CLI</h3><p>Save the required parameters below in <code>PARAMETERS.json</code>; use <code>{}</code> when no parameters are needed.</p><div class="dialog-command">${escapeHtml(operation.command)}<button class="text-copy" type="button" data-copy-command="${operation.id}">Copy</button></div></div>
+    ${command ? `<div class="dialog-section"><h3>Command example</h3><p>Install the selected backend and save its parameters in <code>PARAMETERS.json</code>. Use <code>{}</code> when none are needed.</p><div class="dialog-command">${escapeHtml(command)}<button class="text-copy" type="button" data-copy-command="${operation.id}">Copy</button></div></div>` : ""}
     <div class="dialog-section"><h3>Parameters</h3>${Object.keys(operation.parameters).length ? parameterMarkup(operation.parameters) : "<p>No operation-specific parameters.</p>"}</div>
     <div class="dialog-section"><h3>Outputs</h3><table class="dialog-table"><thead><tr><th>Port</th><th>Type</th></tr></thead><tbody>${Object.entries(
       operation.output_ports,
@@ -296,10 +333,7 @@ async function initializeManifest() {
     state.manifest = manifest;
     state.families = manifest.families;
     state.problems = manifest.problems;
-    state.operations = manifest.operations.map((op) => ({
-      ...op,
-      command: `graphmine-native run ${op.id} INPUT.json --parameters PARAMETERS.json --device cpu`,
-    }));
+    state.operations = manifest.operations;
     familySelect.innerHTML =
       '<option value="">All families</option>' +
       state.families
@@ -318,6 +352,7 @@ async function initializeManifest() {
     document.documentElement.dataset.catalogReady = "true";
   } catch (error) {
     console.error("GraphMine catalog loading failed", error);
+    document.querySelectorAll("[data-stat]").forEach((el) => { el.textContent = "See catalog"; });
     catalogSummary.textContent = "The family catalog is unavailable.";
     operationGrid.innerHTML = "";
     catalogError.hidden = false;
@@ -356,9 +391,7 @@ function problemInputMarkup(inputs) {
 function problemContextMarkup(spec, problemRecord) {
   const requirements = Object.entries(spec.graph_input?.requirements || {});
   const semantics = Object.entries(spec.solution_semantics || {});
-  const sourceUrl = problemRecord.contract
-    ? `https://github.com/wajidmanzoor/graphMine/blob/main/${problemRecord.contract}`
-    : "https://github.com/wajidmanzoor/graphMine/blob/main/catalog/problems.json";
+  const sourceUrl = contractLink(problemRecord);
   return `
     <div class="dialog-problem-summary">
       <p>${escapeHtml(spec.problem_statement || "")}</p>
@@ -457,7 +490,8 @@ function initializeCopyActions() {
       const operation = state.operations.find(
         (item) => item.id === commandButton.dataset.copyCommand,
       );
-      if (operation) copyText(operation.command);
+      const command = operation && exampleCommand(operation);
+      if (command) copyText(command);
     }
   });
 }

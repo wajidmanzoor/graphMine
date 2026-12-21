@@ -2,6 +2,11 @@
 
 See the recent milestones that affect using GraphMine or calling the library. These are dated implementation milestones, not promises of semantic version compatibility.
 
+## December 2026
+
+- The [catalog explorer](problem/explorer.md) now covers structural properties and whole-graph measures. It counts formal problems, graph-record utilities and callable operations separately.
+- The [backend table](library/backends.md) distinguishes native CPU, native GPU and optional Python implementations. The catalog includes disabled profiles so you can see their status.
+
 ## November 2026
 
 - Normal and Expert are the two analysis modes.

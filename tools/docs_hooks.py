@@ -1,6 +1,30 @@
 """Include generated API pages in the site's ordinary navigation and search."""
 import json
 from pathlib import Path
+from mkdocs.structure.files import File
+
+
+def on_files(files, config):
+    """Keep contract links on the same release as the catalog, even when main changes."""
+    # The pilot catalog can be newer than the public native API. Keep the
+    # source checkout's own generated catalog intact for its ordinary checks.
+    release = Path(config.docs_dir).parent / "docs/pilot-catalog"
+    catalog = json.loads((release / "catalog.json").read_text())
+    pages = ["catalog.json", "library/backends.md", "problem/explorer.md", "problem/taxonomy.md"]
+    pages.extend(f"problem/families/{f['id']}.md" for f in catalog["families"])
+    for path in pages:
+        original = files.get_file_from_path(path)
+        if original is not None:
+            files.remove(original)
+        files.append(File.generated(config, path, content=(release / path).read_bytes()))
+
+    for topic in catalog["problems"]:
+        if topic.get("contract"):
+            files.append(File.generated(
+                config, f"problem/contracts/{topic['id']}.json",
+                content=json.dumps(topic["spec"], indent=2, ensure_ascii=False) + "\n",
+            ))
+    return files
 
 
 def on_config(config):

@@ -1109,7 +1109,8 @@ code {
   min-height: 24px;
   margin: 0 0 18px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .operation-grid {

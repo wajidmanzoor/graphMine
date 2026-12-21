@@ -1,6 +1,6 @@
 # C++ and CUDA code reference
 
-Find a function, understand its contract, and read the implementation behind the compiled GraphMine runtime.
+Find a function, understand its contract, and read the implementation in the public C++ and CUDA source. The [pilot catalog](../problem/explorer.md) also lists newer operations and optional Python providers. Their profiles can appear before the corresponding source is public.
 
 [Find a function](api/index.md){ .md-button .md-button--primary }
 [Browse source files](api/files.md){ .md-button }
