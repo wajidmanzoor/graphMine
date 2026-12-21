@@ -1,20 +1,28 @@
 # Look up records
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**7 problems · 19 implementations**
 
 Which stored records or connections match my request? Look up, filter and summarize stored vertex and edge records, including bounded connection queries and extraction by record selectors. Path queries overlap with paths, and graph extraction overlaps with preparation; choose this family when the goal is retrieving records satisfying a request.
 
-**Start with this question:** Which stored records or connections match my request?
-
 [Explore these problems](../explorer.md#family/records) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`node-lookup`](../explorer.md#problem/node-lookup) | 2 | [Canonical graph record queries](#graph_record_queries) |
+| [`neighbors`](../explorer.md#problem/neighbors) | 4 | [Canonical graph record queries](#graph_record_queries) |
+| [`common-neighbors`](../explorer.md#problem/common-neighbors) | 3 | [Canonical graph record queries](#graph_record_queries) |
+| [`edge-filter`](../explorer.md#problem/edge-filter) | 2 | [Canonical graph record queries](#graph_record_queries) |
+| [`graph-aggregate`](../explorer.md#problem/graph-aggregate) | 2 | [Canonical graph record queries](#graph_record_queries) |
+| [`query-paths`](../explorer.md#problem/query-paths) | 3 | [Canonical graph record queries](#graph_record_queries) |
+| [`query-subgraph`](../explorer.md#problem/query-subgraph) | 3 | [Canonical graph record queries](#graph_record_queries) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Canonical graph record queries](#graph_record_queries)
 
 ## Canonical graph record queries {#graph_record_queries}
 
@@ -28,17 +36,17 @@ R is a collection of original records; each P is a declared predicate.
 
 **Example question:** “Which records have at least ten connections?”
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`common-neighbors`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
-| [`edge-filter`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (optional Python) | — | Exact |
-| [`graph-aggregate`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (optional Python) | — | Exact |
-| [`neighbors`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (optional Python), `python` (optional Python) | `libcugraph-k-hop` | Exact |
-| [`node-lookup`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (optional Python) | — | Exact |
-| [`query-paths`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
-| [`query-subgraph`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`common-neighbors`](../explorer.md#problem/common-neighbors) | 3 | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
+| [`edge-filter`](../explorer.md#problem/edge-filter) | 2 | `cpp`, `python` (optional Python) | — | Exact |
+| [`graph-aggregate`](../explorer.md#problem/graph-aggregate) | 2 | `cpp`, `python` (optional Python) | — | Exact |
+| [`neighbors`](../explorer.md#problem/neighbors) | 4 | `cpp`, `networkx` (optional Python), `python` (optional Python) | `libcugraph-k-hop` | Exact |
+| [`node-lookup`](../explorer.md#problem/node-lookup) | 2 | `cpp`, `python` (optional Python) | — | Exact |
+| [`query-paths`](../explorer.md#problem/query-paths) | 3 | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
+| [`query-subgraph`](../explorer.md#problem/query-subgraph) | 3 | `cpp`, `networkx` (optional Python), `python` (optional Python) | — | Exact |
 
 **`common-neighbors`** — Native intersection of direct filtered neighbor sets, preserving the declared direction and self-loop adjacency meaning. Typed entity IDs; stable original vertex order. Complete count with explicitly capped collections.
 
@@ -63,7 +71,7 @@ graphmine-native run common-neighbors INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_record_queries) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/common-neighbors) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 ### Research references
 

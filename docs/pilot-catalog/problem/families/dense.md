@@ -1,31 +1,34 @@
 # Cliques & dense subgraphs
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**13 problems · 57 implementations**
 
 Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. A nucleus groups r-cliques that maintain support from s-cliques. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.
 
-**Start with this question:** Which tightly connected groups exist?
-
 [Explore these problems](../explorer.md#family/dense) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`maximal-cliques`](../explorer.md#problem/maximal-cliques) | 6 | [Maximal Clique Enumeration](#maximal_clique_enumeration) |
+| [`maximum-clique`](../explorer.md#problem/maximum-clique) | 7 | [Maximum Clique](#maximum_clique) |
+| [`k-cliques`](../explorer.md#problem/k-cliques) | 5 | [k-Clique Counting and Enumeration](#k_clique_counting_enumeration) |
+| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 4 | [Maximal Biclique Enumeration](#maximal_biclique_enumeration) |
+| [`maximal-biclique-counting`](../explorer.md#problem/maximal-biclique-counting) | 2 | [Maximal Biclique Enumeration](#maximal_biclique_enumeration) |
+| [`quasi-cliques`](../explorer.md#problem/quasi-cliques) | 5 | [Quasi-Clique Mining](#quasi_clique_mining) |
+| [`densest-subgraph`](../explorer.md#problem/densest-subgraph) | 5 | [Densest Subgraph](#densest_subgraph) |
+| [`densest-k-subgraph`](../explorer.md#problem/densest-k-subgraph) | 2 | [Densest k-Subgraph](#densest_k_subgraph) |
+| [`k-core`](../explorer.md#problem/k-core) | 10 | [k-Core Decomposition](#k_core_decomposition) |
+| [`k-truss`](../explorer.md#problem/k-truss) | 8 | [k-Truss Decomposition](#k_truss_decomposition) |
+| [`k-plex`](../explorer.md#problem/k-plex) | 1 | [Maximal k-plex counting](#maximal_k_plex_counting) |
+| [`degeneracy-ordering`](../explorer.md#problem/degeneracy-ordering) | 1 | [Degeneracy ordering](#degeneracy_ordering) |
+| [`nucleus-decomposition`](../explorer.md#problem/nucleus-decomposition) | 1 | [Find dense groups by peeling cliques](#nucleus_decomposition) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Maximal Clique Enumeration](#maximal_clique_enumeration)
-- [Maximum Clique](#maximum_clique)
-- [k-Clique Counting and Enumeration](#k_clique_counting_enumeration)
-- [Maximal Biclique Enumeration](#maximal_biclique_enumeration)
-- [Quasi-Clique Mining](#quasi_clique_mining)
-- [Densest Subgraph](#densest_subgraph)
-- [Densest k-Subgraph](#densest_k_subgraph)
-- [k-Core Decomposition](#k_core_decomposition)
-- [k-Truss Decomposition](#k_truss_decomposition)
-- [Maximal k-plex counting](#maximal_k_plex_counting)
-- [Degeneracy ordering](#degeneracy_ordering)
-- [Find dense groups by peeling cliques](#nucleus_decomposition)
 
 ## Maximal Clique Enumeration {#maximal_clique_enumeration}
 
@@ -45,11 +48,11 @@ Maximal means that no vertex can be added; it does not mean largest.
 
 **Required outputs:** `cliques`, `returned_count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximal-cliques`](../explorer.md#problem/maximal_clique_enumeration) | `cpp`, `networkx` (optional Python) | `rdmce`, `mce-gpu`, `g2-aimd`, `gthinker-mce` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximal-cliques`](../explorer.md#problem/maximal-cliques) | 6 | `cpp`, `networkx` (optional Python) | `rdmce`, `mce-gpu`, `g2-aimd`, `gthinker-mce` | Exact |
 
 **`maximal-cliques`** — Exact maximal cliques in an undirected simple projection. Drop loops and duplicate edges and ignore weights. The optional hybrid G-ThinkerCG backend returns checked memberships. Count-based GPU backends use bounded native materialization. Capped collections indicate completeness.
 
@@ -62,7 +65,7 @@ graphmine-native run maximal-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/maximal_clique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal-cliques) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximal_clique_enumeration.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -93,11 +96,11 @@ Every pair of selected vertices must be adjacent; the objective is group size.
 
 **Required outputs:** `maximum_size`, `cliques`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximum-clique`](../explorer.md#problem/maximum_clique) | `cpp`, `networkx` (optional Python), `networkx-max-weight-clique` (optional Python), `networkx-maximum-weight-clique` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximum-clique`](../explorer.md#problem/maximum-clique) | 7 | `cpp`, `networkx` (optional Python), `networkx-max-weight-clique` (optional Python), `networkx-maximum-weight-clique` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu` | Exact |
 
 **`maximum-clique`** — Exact maximum clique, optionally all tied optima. Undirected simple projection; loops, duplicate edges and weights ignored. Original GPU witnesses are checked by native coloring or exact search; ties use native materialization. Explicit vertex_weight uses supplied integer vertex_weights with the Python NetworkX optimizer; return_all_ties must be false and edge weights remain ignored.
 
@@ -110,7 +113,7 @@ graphmine-native run maximum-clique INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/maximum_clique) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximum-clique) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximum_clique.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -142,11 +145,11 @@ k is the exact number of vertices in each clique.
 
 **Required outputs:** `count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`k-cliques`](../explorer.md#problem/k_clique_counting_enumeration) | `cpp`, `networkx` (optional Python) | `graphset`, `gamma`, `kcgpu` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`k-cliques`](../explorer.md#problem/k-cliques) | 5 | `cpp`, `networkx` (optional Python) | `graphset`, `gamma`, `kcgpu` | Exact |
 
 **`k-cliques`** — Exact count for k>=2 with no upper k bound on CPU. Undirected simple projection; loops, duplicate edges and weights ignored. GPU counts require supported k and a uint64 count bound. Counts remain complete when memberships are capped.
 
@@ -159,7 +162,7 @@ graphmine-native run k-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/k_clique_counting_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k-cliques) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/k_clique_counting_enumeration.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -190,12 +193,12 @@ A and B form a complete two-sided group and neither side can be enlarged while p
 
 **Required outputs:** `bicliques`, `returned_count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximal-biclique-counting`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp` | `mbe-gpu` | Exact |
-| [`maximal-bicliques`](../explorer.md#problem/maximal_biclique_enumeration) | `cpp`, `networkx` (optional Python) | `mbe-gpu-bitset`, `cumbe` (disabled in this build) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximal-biclique-counting`](../explorer.md#problem/maximal-biclique-counting) | 2 | `cpp` | `mbe-gpu` | Exact |
+| [`maximal-bicliques`](../explorer.md#problem/maximal-bicliques) | 4 | `cpp`, `networkx` (optional Python) | `mbe-gpu-bitset`, `cumbe` (disabled in this build) | Exact |
 
 **`maximal-biclique-counting`** — Count nonempty maximal bicliques with attributes.side=left|right on every vertex. Undirected simple projection. MBE-GPU count is checked against bounded native enumeration; no size filtering.
 
@@ -210,7 +213,7 @@ graphmine-native run maximal-biclique-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/maximal_biclique_enumeration) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal-biclique-counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximal_biclique_enumeration.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -240,11 +243,11 @@ gamma is the required fraction of possible neighbors inside a group; the contrac
 
 **Required outputs:** `quasi_cliques`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`quasi-cliques`](../explorer.md#problem/quasi_clique_mining) | `cpp`, `scipy` (optional Python) | `fastqc`, `quickplus`, `cuqc` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`quasi-cliques`](../explorer.md#problem/quasi-cliques) | 5 | `cpp`, `scipy` (optional Python) | `fastqc`, `quickplus`, `cuqc` | Exact |
 
 **`quasi-cliques`** — Exact gamma quasi-cliques on an undirected simple projection. Thresholds use decimal-rational gamma; maximality is relative to all qualifying sets within the size bounds. Search is bounded by work and output budgets.
 
@@ -257,7 +260,7 @@ graphmine-native run quasi-cliques INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/quasi_clique_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/quasi-cliques) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/quasi_clique_mining.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -285,11 +288,11 @@ C_k counts k-cliques. k=2 gives edges per vertex; weighted k=2 uses the sum of e
 
 **Required outputs:** `vertices`, `density`, `clique_order`, `clique_count`, `induced_edge_value`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`densest-subgraph`](../explorer.md#problem/densest_subgraph) | `cpp`, `gbbs`, `networkx` (optional Python), `networkx-greedy-iterative-peeling` (optional Python) | `cds` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`densest-subgraph`](../explorer.md#problem/densest-subgraph) | 5 | `cpp`, `gbbs`, `networkx` (optional Python), `networkx-greedy-iterative-peeling` (optional Python) | `cds` | Exact |
 
 **`densest-subgraph`** — Exact induced k-clique count divided by vertex count. Weighted density is defined for clique_order=2, summing parallel weights. Undirected input; loops discarded. Native rational maximum-weight closure for minimum_vertices=1; bounded exhaustive cardinality search otherwise.
 
@@ -302,7 +305,7 @@ graphmine-native run densest-subgraph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/densest_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/densest-subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/densest_subgraph.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -332,11 +335,11 @@ Here k fixes the number of selected vertices; unweighted edges have unit value.
 
 **Required outputs:** `vertices`, `induced_edge_value`, `density`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`densest-k-subgraph`](../explorer.md#problem/densest_k_subgraph) | `cpp`, `scipy` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`densest-k-subgraph`](../explorer.md#problem/densest-k-subgraph) | 2 | `cpp`, `scipy` (optional Python) | — | Exact |
 
 **`densest-k-subgraph`** — Exact bounded cardinality search. Sum parallel nonnegative weights, discard loops, require undirected input. An approximate request receives the stronger exact result when search completes.
 
@@ -349,7 +352,7 @@ graphmine-native run densest-k-subgraph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/densest_k_subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/densest-k-subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/densest_k_subgraph.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -375,11 +378,11 @@ The k-core is the maximal induced subgraph meeting the internal-degree threshold
 
 **Guarantee.** Core numbers and degeneracy are exact.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`k-core`](../explorer.md#problem/k_core_decomposition) | `cpp`, `gbbs`, `networkit`, `networkx` (optional Python), `networkx-onion-layers-k` (optional Python) | `libcugraph`, `kcore-gpu`, `hornet`, `gunrock`, `cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`k-core`](../explorer.md#problem/k-core) | 10 | `cpp`, `gbbs`, `networkit`, `networkx` (optional Python), `networkx-onion-layers-k` (optional Python) | `libcugraph`, `kcore-gpu`, `hornet`, `gunrock`, `cugraph` (optional Python) | Exact |
 
 **`k-core`** — Exact core numbers and optional selected vertices. Undirected simple projection; loops, duplicate edges and weights ignored. Isolates have core number zero. Explicit onion mode returns peeling layers; corona mode selects degree-k vertices in the k-core. The Python NetworkX profile supplies these distinct modes.
 
@@ -392,7 +395,7 @@ graphmine-native run k-core INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/k_core_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k-core) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/k_core_decomposition.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -427,11 +430,11 @@ Support counts triangles containing an edge within H; a k-truss is maximal under
 
 **Required outputs:** `truss_number_by_edge`, `maximum_truss_number`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`k-truss`](../explorer.md#problem/k_truss_decomposition) | `cpp`, `gbbs`, `lagraph`, `networkx` (optional Python) | `libcugraph`, `hornet-ktruss`, `acctd`, `cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`k-truss`](../explorer.md#problem/k-truss) | 8 | `cpp`, `gbbs`, `lagraph`, `networkx` (optional Python) | `libcugraph`, `hornet-ktruss`, `acctd`, `cugraph` (optional Python) | Exact |
 
 **`k-truss`** — Complete edge truss numbers using the k-2 support convention, plus optional k-truss selection. Undirected simple projection, weights ignored. First original edge IDs represent collapsed edges; source IDs are retained.
 
@@ -444,7 +447,7 @@ graphmine-native run k-truss INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/k_truss_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k-truss) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/k_truss_decomposition.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -477,11 +480,11 @@ S is a vertex subset with at least minimum_size vertices. k counts the vertex it
 
 **Required outputs:** `count`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`k-plex`](../explorer.md#problem/maximal_k_plex_counting) | — | `cuplex` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`k-plex`](../explorer.md#problem/k-plex) | 1 | — | `cuplex` | Exact |
 
 **`k-plex`** — Count inclusion-maximal sets S with internal degree at least |S|-k at every vertex. Undirected simple projection, loops dropped, parallel edges collapsed and weights ignored. Count only; 2<=k<=8 and minimum_size>=2*k-1. Upstream GPU search includes exact CPU fallback. A maximal-set antichain bound must fit the upstream 64-bit counter.
 
@@ -494,7 +497,7 @@ graphmine-native run k-plex INPUT.json \
   --parameters PARAMETERS.json --device gpu --backend cuplex
 ```
 
-The [problem details](../explorer.md#problem/maximal_k_plex_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/k-plex) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximal_k_plex_counting.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -520,11 +523,11 @@ The original Julienne bucket-peeling API returns a valid degeneracy order; d is 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`degeneracy-ordering`](../explorer.md#problem/degeneracy_ordering) | `gbbs` | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`degeneracy-ordering`](../explorer.md#problem/degeneracy-ordering) | 1 | `gbbs` | — | Exact |
 
 **`degeneracy-ordering`** — Return a complete degeneracy-bounded peeling order and its maximum number of later neighbors on a simple undirected graph. Drop loops, collapse parallel edges, ignore weights, and preserve isolated vertices and typed IDs. GBBS uses original Julienne bucket peeling; it is not the CSV-named sequential Matula-Beck implementation. Tied vertices may be emitted in any valid order.
 
@@ -537,7 +540,7 @@ graphmine-native run degeneracy-ordering INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs
 ```
 
-The [problem details](../explorer.md#problem/degeneracy_ordering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/degeneracy-ordering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/degeneracy_ordering.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -565,11 +568,11 @@ C is an r-clique. Hₖ is the greatest fixed point of support pruning at k, star
 
 **Required outputs:** `cliques`, `s_clique_count`, `maximum_nucleus_number`, `selected_k`, `nuclei`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`nucleus-decomposition`](../explorer.md#problem/nucleus_decomposition) | `arb-nucleus` | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`nucleus-decomposition`](../explorer.md#problem/nucleus-decomposition) | 1 | `arb-nucleus` | — | Exact |
 
 **`nucleus-decomposition`** — Assign a nucleus number to every r-clique using support from s-cliques, with 2 ≤ r < s ≤ 5. Use an undirected graph, drop loops, collapse parallel edges and ignore weights. Return initial supports, exact nucleus numbers and connected nuclei at the requested positive threshold or the highest positive level. Preserve typed vertex IDs.
 
@@ -582,7 +585,7 @@ graphmine-native run nucleus-decomposition INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend arb-nucleus
 ```
 
-The [problem details](../explorer.md#problem/nucleus_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/nucleus-decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/nucleus_decomposition.json) · [Native API and implementation](../../library/code-reference.md)
 

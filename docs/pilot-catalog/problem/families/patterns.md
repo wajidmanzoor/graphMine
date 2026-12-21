@@ -1,22 +1,24 @@
 # Pattern matching & mining
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**3 problems · 15 implementations**
 
 Where does a given pattern occur, or which patterns are frequent? Match a supplied pattern or mine frequent subgraphs in one graph or a graph collection, using the problem's declared matching and support semantics.
 
-**Start with this question:** Where does a given pattern occur, or which patterns are frequent?
-
 [Explore these problems](../explorer.md#family/patterns) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`subgraph-isomorphism`](../explorer.md#problem/subgraph-isomorphism) | 8 | [Subgraph Isomorphism and Pattern Matching](#subgraph_isomorphism) |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent-subgraphs) | 3 | [Frequent Subgraph Mining](#frequent_subgraph_mining) |
+| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single-graph-frequent-subgraphs) | 4 | [Frequent Subgraphs in One Labeled Graph](#single_graph_frequent_subgraph_mining) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Subgraph Isomorphism and Pattern Matching](#subgraph_isomorphism)
-- [Frequent Subgraph Mining](#frequent_subgraph_mining)
-- [Frequent Subgraphs in One Labeled Graph](#single_graph_frequent_subgraph_mining)
 
 ## Subgraph Isomorphism and Pattern Matching {#subgraph_isomorphism}
 
@@ -36,11 +38,11 @@ f is injective; induced mode also preserves nonedges, and declared label predica
 
 **Required outputs:** `matches`, `returned_count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp`, `boost`, `networkx` (optional Python), `networkx-ismags-symmetry-aware` (optional Python), `networkx-vf2pp` (optional Python) | `sgmgpu`, `egsm`, `gmatch` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`subgraph-isomorphism`](../explorer.md#problem/subgraph-isomorphism) | 8 | `cpp`, `boost`, `networkx` (optional Python), `networkx-ismags-symmetry-aware` (optional Python), `networkx-vf2pp` (optional Python) | `sgmgpu`, `egsm`, `gmatch` | Exact |
 
 **`subgraph-isomorphism`** — Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.
 
@@ -53,7 +55,7 @@ graphmine-native run subgraph-isomorphism INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/subgraph_isomorphism) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/subgraph-isomorphism) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/subgraph_isomorphism.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -87,11 +89,11 @@ A pattern is frequent when its graph-collection support reaches the declared thr
 
 **Required outputs:** `patterns`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `gbolt`, `igraph` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent-subgraphs) | 3 | `cpp`, `gbolt`, `igraph` (optional Python) | — | Exact |
 
 **`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
 
@@ -104,7 +106,7 @@ graphmine-native run frequent-subgraphs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/frequent_subgraph_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/frequent-subgraphs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/frequent_subgraph_mining.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -132,11 +134,11 @@ Support uses the declared single-host measure and embedding rules, not automatic
 
 **Required outputs:** `frequent_pattern_count`, `patterns`, `completed`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single_graph_frequent_subgraph_mining) | `cpp`, `igraph` (optional Python) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single-graph-frequent-subgraphs) | 4 | `cpp`, `igraph` (optional Python) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
 
 **`single-graph-frequent-subgraphs`** — Exact connected undirected patterns including single vertices. Minimum-image support is the smallest host image-set size over all injective embeddings. Every vertex needs the selected label or type. Reject loops; explicit parallel collapse. Native canonical IDs, bounded enumeration and complete counts; count mode does not materialize patterns.
 
@@ -149,7 +151,7 @@ graphmine-native run single-graph-frequent-subgraphs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/single_graph_frequent_subgraph_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/single-graph-frequent-subgraphs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/single_graph_frequent_subgraph_mining.json) · [Native API and implementation](../../library/code-reference.md)
 

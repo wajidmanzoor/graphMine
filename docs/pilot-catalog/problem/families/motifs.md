@@ -1,24 +1,27 @@
 # Counting motifs
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**6 problems · 39 implementations**
 
 How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? Count or list the supported shapes, including updates to triangle counts and ordered temporal events. Bipartite and temporal input requirements determine eligibility, not separate families.
 
-**Start with this question:** How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there?
-
 [Explore these problems](../explorer.md#family/motifs) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`triangle-counting`](../explorer.md#problem/triangle-counting) | 14 | [Triangle Counting and Listing](#triangle_counting_listing) |
+| [`dynamic-triangle-counting`](../explorer.md#problem/dynamic-triangle-counting) | 2 | [Triangle Counting and Listing](#triangle_counting_listing) |
+| [`butterfly-counting`](../explorer.md#problem/butterfly-counting) | 5 | [Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs](#butterfly_counting_bipartite) |
+| [`graphlet-counting`](../explorer.md#problem/graphlet-counting) | 5 | [Graphlet Counting](#graphlet_counting) |
+| [`motif-counting`](../explorer.md#problem/motif-counting) | 9 | [Graph Motif Counting](#graph_motif_counting) |
+| [`temporal-motifs`](../explorer.md#problem/temporal-motifs) | 4 | [Temporal Motif Mining](#temporal_motif_mining) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Triangle Counting and Listing](#triangle_counting_listing)
-- [Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs](#butterfly_counting_bipartite)
-- [Graphlet Counting](#graphlet_counting)
-- [Graph Motif Counting](#graph_motif_counting)
-- [Temporal Motif Mining](#temporal_motif_mining)
 
 ## Triangle Counting and Listing {#triangle_counting_listing}
 
@@ -38,12 +41,12 @@ Each unordered triple is counted once after the contract's normalization.
 
 **Required outputs:** `global_triangle_count`, `instances_complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `gapbs`, `gbbs`, `lagraph`, `ligra`, `networkx` (optional Python) | `libcugraph-vertex-triangle-counting`, `tot`, `wetric`, `libcugraph-per-edge-triangle`, `hornet`, `graphblast`, `gunrock`, `cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`dynamic-triangle-counting`](../explorer.md#problem/dynamic-triangle-counting) | 2 | `cpp` | `edtc` | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle-counting) | 14 | `cpp`, `gapbs`, `gbbs`, `lagraph`, `ligra`, `networkx` (optional Python) | `libcugraph-vertex-triangle-counting`, `tot`, `wetric`, `libcugraph-per-edge-triangle`, `hornet`, `graphblast`, `gunrock`, `cugraph` (optional Python) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
@@ -58,7 +61,7 @@ graphmine-native run dynamic-triangle-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/triangle_counting_listing) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/dynamic-triangle-counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/triangle_counting_listing.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -100,11 +103,11 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 **Required outputs:** `butterfly_count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (optional Python), `networkx-bipartite-butterflies` (optional Python) | `graphminer`, `gamma-butterfly` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`butterfly-counting`](../explorer.md#problem/butterfly-counting) | 5 | `cpp`, `networkx` (optional Python), `networkx-bipartite-butterflies` (optional Python) | `graphminer`, `gamma-butterfly` | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
@@ -117,7 +120,7 @@ graphmine-native run butterfly-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/butterfly_counting_bipartite) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/butterfly-counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/butterfly_counting_bipartite.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -149,11 +152,11 @@ H is a connected induced graphlet; each vertex subset is counted once by its iso
 
 **Required outputs:** `count_by_graphlet`, `graphlet_dictionary`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp`, `orca`, `networkx` (optional Python) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graphlet-counting`](../explorer.md#problem/graphlet-counting) | 5 | `cpp`, `orca`, `networkx` (optional Python) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
 
 **`graphlet-counting`** — Native isomorphism classification against the complete connected undirected graph atlas for sizes two through seven. Static atlas IDs and exact automorphism orbits are embedded; Python is not required. Discard loops and duplicate edges, ignore weights. Counts and optional orbit participation stay complete when memberships are capped.
 
@@ -166,7 +169,7 @@ graphmine-native run graphlet-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graphlet_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graphlet-counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graphlet_counting.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -197,11 +200,11 @@ The declared motif, inducedness, and symmetry rules define an occurrence. Use al
 
 **Required outputs:** `count_by_motif`, `instances_complete_by_motif`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `igraph`, `peregrine`, `networkx` (optional Python), `networkx-4-5-cycle` (optional Python), `networkx-triadic-census-16` (optional Python) | `graphminer`, `graphset`, `dumato` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`motif-counting`](../explorer.md#problem/motif-counting) | 9 | `cpp`, `igraph`, `peregrine`, `networkx` (optional Python), `networkx-4-5-cycle` (optional Python), `networkx-triadic-census-16` (optional Python) | `graphminer`, `graphset`, `dumato` | Exact |
 
 **`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped. Connected patterns are the default. The igraph and NetworkX census profiles accept all 16 induced directed triads with allow_disconnected_triads=true.
 
@@ -214,7 +217,7 @@ graphmine-native run motif-counting INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_motif_counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/motif-counting) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_motif_counting.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -246,11 +249,11 @@ An occurrence must match the declared event pattern and its time window; profile
 
 **Required outputs:** `occurrence_count`, `instances_complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp`, `networkx` (optional Python) | `everest`, `mayura` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`temporal-motifs`](../explorer.md#problem/temporal-motifs) | 4 | `cpp`, `networkx` (optional Python) | `everest`, `mayura` | Exact |
 
 **`temporal-motifs`** — Exact native structural matching and injective event assignments. Rational UTC timestamps, acyclic partial order, inclusive duration limit, optional temporal inducedness and typed predicates. Event tuples in query-edge input order identify occurrences. Counts and vertex participation remain complete when instance lists are capped.
 
@@ -263,7 +266,7 @@ graphmine-native run temporal-motifs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/temporal_motif_mining) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/temporal-motifs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/temporal_motif_mining.json) · [Native API and implementation](../../library/code-reference.md)
 

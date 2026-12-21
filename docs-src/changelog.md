@@ -4,7 +4,7 @@ See the recent milestones that affect using GraphMine or calling the library. Th
 
 ## December 2026
 
-- The [catalog explorer](problem/explorer.md) now covers structural properties and whole-graph measures. It counts formal problems, graph-record utilities and callable operations separately.
+- The [catalog explorer](problem/explorer.md) now covers structural properties and whole-graph measures. Each family lists its runnable problems, including graph-record utilities where applicable. Each problem shows its implementation count and a breakdown by device and runtime.
 - The [backend table](library/backends.md) distinguishes native CPU, native GPU and optional Python implementations. The catalog includes disabled profiles so you can see their status.
 
 ## November 2026

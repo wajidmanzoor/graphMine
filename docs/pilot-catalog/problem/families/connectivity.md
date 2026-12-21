@@ -1,35 +1,37 @@
 # Connectivity, cuts & trees
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**16 problems · 71 implementations**
 
 Is it connected, where does it break, or what is the cheapest way to connect it? Find components and biconnected blocks, identify capacity bottlenecks with flow and cuts, or connect vertices and required groups with trees.
 
-**Start with this question:** Is it connected, where does it break, or what is the cheapest way to connect it?
-
 [Explore these problems](../explorer.md#family/connectivity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`connected-components`](../explorer.md#problem/connected-components) | 16 | [Connected Components (Weakly and Strongly Connected)](#connected_components) |
+| [`biconnected-components`](../explorer.md#problem/biconnected-components) | 3 | [Biconnected Components, Articulation Points and Bridges](#biconnected_components) |
+| [`max-flow-min-cut`](../explorer.md#problem/max-flow-min-cut) | 12 | [Maximum Flow and Minimum s-t Cut](#max_flow_min_cut) |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning-tree-forest) | 10 | [Minimum and Maximum Spanning Trees and Forests](#spanning_tree_forest) |
+| [`group-steiner-tree`](../explorer.md#problem/group-steiner-tree) | 7 | [Group Steiner Tree](#group_steiner_tree) |
+| [`disjoint-paths`](../explorer.md#problem/disjoint-paths) | 2 | [Disjoint paths](#disjoint_paths) |
+| [`global-min-cut`](../explorer.md#problem/global-min-cut) | 4 | [Global minimum cuts](#global_min_cut) |
+| [`gomory-hu-tree`](../explorer.md#problem/gomory-hu-tree) | 2 | [Gomory-Hu cut tree](#gomory_hu_tree) |
+| [`k-edge-vertex-connected-components`](../explorer.md#problem/k-edge-vertex-connected-components) | 2 | [Higher-order connected components](#k_edge_vertex_connected_components) |
+| [`edge-augmentation`](../explorer.md#problem/edge-augmentation) | 1 | [Edge-connectivity augmentation](#edge_augmentation) |
+| [`graph-spanners`](../explorer.md#problem/graph-spanners) | 2 | [Graph spanner](#graph_spanners) |
+| [`min-spanning-arborescence`](../explorer.md#problem/min-spanning-arborescence) | 2 | [Minimum spanning arborescence](#min_spanning_arborescence) |
+| [`spanning-tree-count`](../explorer.md#problem/spanning-tree-count) | 1 | [Spanning tree count](#spanning_tree_count) |
+| [`min-cost-flow`](../explorer.md#problem/min-cost-flow) | 5 | [Minimum-cost flow](#min_cost_flow) |
+| [`low-diameter-decomposition`](../explorer.md#problem/low-diameter-decomposition) | 1 | [Low-diameter decomposition](#low_diameter_decomposition) |
+| [`dynamic-graph-updates`](../explorer.md#problem/dynamic-graph-updates) | 1 | [Incrementally update connectivity or centrality](#dynamic_graph_updates) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Connected Components (Weakly and Strongly Connected)](#connected_components)
-- [Biconnected Components, Articulation Points and Bridges](#biconnected_components)
-- [Maximum Flow and Minimum s-t Cut](#max_flow_min_cut)
-- [Minimum and Maximum Spanning Trees and Forests](#spanning_tree_forest)
-- [Group Steiner Tree](#group_steiner_tree)
-- [Disjoint paths](#disjoint_paths)
-- [Global minimum cuts](#global_min_cut)
-- [Gomory-Hu cut tree](#gomory_hu_tree)
-- [Higher-order connected components](#k_edge_vertex_connected_components)
-- [Edge-connectivity augmentation](#edge_augmentation)
-- [Graph spanner](#graph_spanners)
-- [Minimum spanning arborescence](#min_spanning_arborescence)
-- [Spanning tree count](#spanning_tree_count)
-- [Minimum-cost flow](#min_cost_flow)
-- [Low-diameter decomposition](#low_diameter_decomposition)
-- [Incrementally update connectivity or centrality](#dynamic_graph_updates)
 
 ## Connected Components (Weakly and Strongly Connected) {#connected_components}
 
@@ -49,11 +51,11 @@ This defines strong components. Weak components ignore direction before testing 
 
 **Required outputs:** `component_assignment`, `component_count`, `component_sizes`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`connected-components`](../explorer.md#problem/connected_components) | `cpp`, `gapbs`, `gapbs-shiloach-vishkin`, `lagraph`, `ligra-bfs-cc`, `ligra-label-propagation`, `ligra-shortcut`, `networkx` (optional Python) | `libcugraph`, `ecl-cc`, `hornet`, `graphblast`, `gunrock-legacy`, `ecl-scc`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`connected-components`](../explorer.md#problem/connected-components) | 16 | `cpp`, `gapbs`, `gapbs-shiloach-vishkin`, `lagraph`, `ligra-bfs-cc`, `ligra-label-propagation`, `ligra-shortcut`, `networkx` (optional Python) | `libcugraph`, `ecl-cc`, `hornet`, `graphblast`, `gunrock-legacy`, `ecl-scc`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Exact |
 
 **`connected-components`** — Weak or strong connectivity. Weak mode uses an undirected projection; strong mode preserves direction. Loops, duplicate edges and weights do not affect membership.
 
@@ -66,7 +68,7 @@ graphmine-native run connected-components INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/connected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/connected-components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/connected_components.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -105,11 +107,11 @@ Blocks are maximal sets under this condition; bridges and isolated cases follow 
 
 **Required outputs:** `blocks`, `articulation_vertices`, `bridges`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`biconnected-components`](../explorer.md#problem/biconnected_components) | `cpp`, `networkx` (optional Python) | `fast-bcc-on-gpus` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`biconnected-components`](../explorer.md#problem/biconnected-components) | 3 | `cpp`, `networkx` (optional Python) | `fast-bcc-on-gpus` | Exact |
 
 **`biconnected-components`** — Exact vertex-biconnected edge blocks, bridges and articulation vertices. Undirected input; loops discarded and parallel edges collapsed. Every normalized edge keeps its first original ID and all source edge IDs.
 
@@ -122,7 +124,7 @@ graphmine-native run biconnected-components INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/biconnected_components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/biconnected-components) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/biconnected_components.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -153,11 +155,11 @@ Flow respects capacities and conservation. S contains the source and T the sink;
 
 **Required outputs:** `max_flow_value`, `min_cut_value`, `min_cut_edges`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`max-flow-min-cut`](../explorer.md#problem/max_flow_min_cut) | `cpp`, `boost-boykov-kolmogorov`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `lemon-dinic-edmonds-karp`, `lemon-push-relabel`, `networkx` (optional Python), `networkx-boykov-kolmogorov` (optional Python), `networkx-dinic` (optional Python), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (optional Python) | `ecl-maxflow`, `wbpr` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`max-flow-min-cut`](../explorer.md#problem/max-flow-min-cut) | 12 | `cpp`, `boost-boykov-kolmogorov`, `boost-dinic-edmonds-karp`, `boost-push-relabel`, `lemon-dinic-edmonds-karp`, `lemon-push-relabel`, `networkx` (optional Python), `networkx-boykov-kolmogorov` (optional Python), `networkx-dinic` (optional Python), `networkx-dinic-edmonds-karp-boykov-kolmogorov` (optional Python) | `ecl-maxflow`, `wbpr` | Exact |
 
 **`max-flow-min-cut`** — Exact rational flow and cut certificate. Sum parallel capacities, discard loops and treat undirected edges as two directed arcs. Optional vertex capacities use typed {vertex,capacity} records and include explicitly limited terminals. Mixed cuts return original edge IDs plus cut vertices.
 
@@ -170,7 +172,7 @@ graphmine-native run max-flow-min-cut INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/max_flow_min_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/max-flow-min-cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/max_flow_min_cut.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -207,11 +209,11 @@ F spans each connected component without cycles. Maximum mode replaces the minim
 
 **Required outputs:** `forest_edges`, `total_weight`, `component_count`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`spanning-tree-forest`](../explorer.md#problem/spanning_tree_forest) | `cpp`, `networkx` (optional Python), `networkx-boruvka` (optional Python), `networkx-prim` (optional Python), `networkx-random-spanning-tree` (optional Python) | `libcugraph`, `galois-mst`, `gardenia`, `gunrock`, `cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`spanning-tree-forest`](../explorer.md#problem/spanning-tree-forest) | 10 | `cpp`, `networkx` (optional Python), `networkx-boruvka` (optional Python), `networkx-prim` (optional Python), `networkx-random-spanning-tree` (optional Python) | `libcugraph`, `galois-mst`, `gardenia`, `gunrock`, `cugraph` (optional Python) | Exact |
 
 **`spanning-tree-forest`** — Undirected weighted forests with isolates retained. Negative lengths are allowed. Keep minimum or maximum parallel weights according to the objective; discard loops. Explicit random_uniform or random_product samples a connected spanning tree through NetworkX; seed controls replay and no optimization is claimed.
 
@@ -224,7 +226,7 @@ graphmine-native run spanning-tree-forest INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/spanning_tree_forest) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/spanning-tree-forest) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/spanning_tree_forest.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -258,11 +260,11 @@ T is a connected tree and each G_i is a required group.
 
 **Required outputs:** `tree_edges`, `tree_weight`, `selected_vertices`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`group-steiner-tree`](../explorer.md#problem/group_steiner_tree) | `cpp`, `networkx` (optional Python), `networkx-kou` (optional Python), `scipy` (optional Python) | `vlsi-steiner`, `gpusteiner`, `gpu4gst` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`group-steiner-tree`](../explorer.md#problem/group-steiner-tree) | 7 | `cpp`, `networkx` (optional Python), `networkx-kou` (optional Python), `scipy` (optional Python) | `vlsi-steiner`, `gpusteiner`, `gpu4gst` | Exact |
 
 **`group-steiner-tree`** — Exact bounded vertex-subset optimization with a minimum spanning tree for each feasible induced subgraph. Covers every group and required vertex, allowing overlapping representatives. Undirected nonnegative weighted input, loops removed, cheapest original parallel edge retained. Reports exact rational cost or certified infeasibility.
 
@@ -275,7 +277,7 @@ graphmine-native run group-steiner-tree INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/group_steiner_tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/group-steiner-tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/group_steiner_tree.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -305,11 +307,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`disjoint-paths`](../explorer.md#problem/disjoint_paths) | `lemon`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`disjoint-paths`](../explorer.md#problem/disjoint-paths) | 2 | `lemon`, `networkx` (optional Python) | — | Exact |
 
 **`disjoint-paths`** — Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.
 
@@ -322,7 +324,7 @@ graphmine-native run disjoint-paths INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend lemon
 ```
 
-The [problem details](../explorer.md#problem/disjoint_paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/disjoint-paths) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/disjoint_paths.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -349,11 +351,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`global-min-cut`](../explorer.md#problem/global_min_cut) | `boost`, `lemon`, `networkx-all-minimum-vertex` (optional Python), `networkx-stoer-wagner-nagamochi` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`global-min-cut`](../explorer.md#problem/global-min-cut) | 4 | `boost`, `lemon`, `networkx-all-minimum-vertex` (optional Python), `networkx-stoer-wagner-nagamochi` (optional Python) | — | Exact |
 
 **`global-min-cut`** — Exact Stoer-Wagner global minimum weighted edge cut, or all minimum-cardinality vertex cuts. Requires connected simple undirected input with at least two vertices. Drop loops; sum nonnegative parallel capacities for edge cuts. Vertex cuts ignore weights; complete graphs have connectivity n-1 and no separating sets. Return typed vertex groups; these are distinct explicit objectives.
 
@@ -366,7 +368,7 @@ graphmine-native run global-min-cut INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/global_min_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/global-min-cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/global_min_cut.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -395,11 +397,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`gomory-hu-tree`](../explorer.md#problem/gomory_hu_tree) | `lemon`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`gomory-hu-tree`](../explorer.md#problem/gomory-hu-tree) | 2 | `lemon`, `networkx` (optional Python) | — | Exact |
 
 **`gomory-hu-tree`** — Exact Gomory-Hu tree encoding pairwise minimum cuts in an undirected nonnegative-capacity graph. Drop loops and sum parallel edge weights, using unit capacity when absent. Preserve all typed IDs; empty input is unsupported. Tree edge weights are pairwise cut values.
 
@@ -412,7 +414,7 @@ graphmine-native run gomory-hu-tree INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend lemon
 ```
 
-The [problem details](../explorer.md#problem/gomory_hu_tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/gomory-hu-tree) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/gomory_hu_tree.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -439,11 +441,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`k-edge-vertex-connected-components`](../explorer.md#problem/k_edge_vertex_connected_components) | `networkx-k-edge-k` (optional Python), `networkx-kl-connected-subgraph` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`k-edge-vertex-connected-components`](../explorer.md#problem/k-edge-vertex-connected-components) | 2 | `networkx-k-edge-k` (optional Python), `networkx-kl-connected-subgraph` (optional Python) | — | Exact |
 
 **`k-edge-vertex-connected-components`** — Exact k-edge components or a Moody-White hierarchy of k-vertex components on simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex groups can overlap. The hierarchy returns all levels. Explicit local_kl mode returns the maximum spanning subgraph in which every edge has two edge-disjoint endpoint paths of length at most k. This mode checks all retained edges and rejects unverified cutoffs.
 
@@ -456,7 +458,7 @@ graphmine-python run k-edge-vertex-connected-components INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx-k-edge-k
 ```
 
-The [problem details](../explorer.md#problem/k_edge_vertex_connected_components) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/k-edge-vertex-connected-components) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/k_edge_vertex_connected_components.json)
 
@@ -482,11 +484,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`edge-augmentation`](../explorer.md#problem/edge_augmentation) | `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`edge-augmentation`](../explorer.md#problem/edge-augmentation) | 1 | `networkx` (optional Python) | — | Approximate |
 
 **`edge-augmentation`** — Find an unweighted augmentation to reach k-edge connectivity on simple undirected topology. Drop loops and collapse parallel edges. NetworkX is optimal for k=1 or k=2 and approximate for larger k; returned added pairs use existing typed IDs and are independently checked for k-edge connectivity.
 
@@ -499,7 +501,7 @@ graphmine-python run edge-augmentation INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/edge_augmentation) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/edge-augmentation) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/edge_augmentation.json)
 
@@ -525,11 +527,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-spanners`](../explorer.md#problem/graph_spanners) | `gbbs`, `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-spanners`](../explorer.md#problem/graph-spanners) | 2 | `gbbs`, `networkx` (optional Python) | — | Approximate |
 
 **`graph-spanners`** — Return a spanner on the original vertices of an undirected graph. Drop loops and collapse parallel edges. NetworkX uses seeded Baswana-Sen with minimum nonnegative parallel lengths. Explicit GBBS MPXV15 uses unit lengths and checks each edge against the requested stretch. Neither minimizes the number of edges.
 
@@ -542,7 +544,7 @@ graphmine-native run graph-spanners INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs
 ```
 
-The [problem details](../explorer.md#problem/graph_spanners) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-spanners) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_spanners.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -568,11 +570,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`min-spanning-arborescence`](../explorer.md#problem/min_spanning_arborescence) | `lemon`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`min-spanning-arborescence`](../explorer.md#problem/min-spanning-arborescence) | 2 | `lemon`, `networkx` (optional Python) | — | Exact |
 
 **`min-spanning-arborescence`** — Exact Edmonds minimum or maximum spanning arborescence of a directed weighted graph. Drop loops, keep minimum or maximum parallel edge weight for the selected objective, and allow negative weights. The root is selected by the solver; no fixed-root claim. Reject infeasible inputs; preserve typed IDs.
 
@@ -585,7 +587,7 @@ graphmine-native run min-spanning-arborescence INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend lemon
 ```
 
-The [problem details](../explorer.md#problem/min_spanning_arborescence) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/min-spanning-arborescence) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/min_spanning_arborescence.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -612,11 +614,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`spanning-tree-count`](../explorer.md#problem/spanning_tree_count) | `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`spanning-tree-count`](../explorer.md#problem/spanning-tree-count) | 1 | `networkx` (optional Python) | — | Approximate |
 
 **`spanning-tree-count`** — Matrix-tree theorem count on simple unweighted undirected topology, or rooted out-arborescences of directed topology. Drop loops and collapse parallel edges; directed input requires a root. The determinant is numerical, returned as a finite float without rounding or an arbitrary-precision count claim.
 
@@ -629,7 +631,7 @@ graphmine-python run spanning-tree-count INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/spanning_tree_count) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/spanning-tree-count) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/spanning_tree_count.json)
 
@@ -655,11 +657,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`min-cost-flow`](../explorer.md#problem/min_cost_flow) | `lemon`, `lemon-cost-scaling`, `ortools`, `networkx` (optional Python), `networkx-capacity-scaling` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`min-cost-flow`](../explorer.md#problem/min-cost-flow) | 5 | `lemon`, `lemon-cost-scaling`, `ortools`, `networkx` (optional Python), `networkx-capacity-scaling` (optional Python) | — | Exact |
 
 **`min-cost-flow`** — Exact integer minimum-cost flow by network simplex or cost scaling on directed simple topology. Canonical edge weight is integral cost; attributes.capacity is a nonnegative integer (default one). Vertex demand rows cover all vertices and sum to zero. Drop loops, reject parallel arcs, preserve typed IDs, and report infeasibility explicitly.
 
@@ -672,7 +674,7 @@ graphmine-native run min-cost-flow INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/min_cost_flow) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/min-cost-flow) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/min_cost_flow.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -701,11 +703,11 @@ These are randomized asymptotic source bounds, not per-instance certificates. Th
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`low-diameter-decomposition`](../explorer.md#problem/low_diameter_decomposition) | `gbbs` | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`low-diameter-decomposition`](../explorer.md#problem/low-diameter-decomposition) | 1 | `gbbs` | — | Approximate |
 
 **`low-diameter-decomposition`** — Random-shift MPX low-diameter decomposition on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return a complete vertex partition and upstream cluster roots with typed IDs. beta trades cluster diameter against boundary edges; asymptotic randomized bounds are not a certified per-instance diameter or cut guarantee. Upstream fixed default random stream has no public seed control.
 
@@ -718,7 +720,7 @@ graphmine-native run low-diameter-decomposition INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs
 ```
 
-The [problem details](../explorer.md#problem/low_diameter_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/low-diameter-decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/low_diameter_decomposition.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -744,11 +746,11 @@ Apply an ordered batch of edge insertions/deletions to a simple graph and return
 
 **Guarantee.** parameter_dependent
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`dynamic-graph-updates`](../explorer.md#problem/dynamic_graph_updates) | `networkit` | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`dynamic-graph-updates`](../explorer.md#problem/dynamic-graph-updates) | 1 | `networkit` | — | Exact |
 
 **`dynamic-graph-updates`** — Apply an ordered batch of edge insertions/deletions to a simple graph and return the initial state plus every incremental state. Preserve all typed IDs. Connectivity uses original dynamic weak/undirected components; undirected unweighted betweenness supports insertions only and returns unnormalized unordered-pair scores. Drop initial loops and collapse parallel edges; reject ineffective updates and update loops. No dynamic PageRank implementation is claimed.
 
@@ -761,7 +763,7 @@ graphmine-native run dynamic-graph-updates INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkit
 ```
 
-The [problem details](../explorer.md#problem/dynamic_graph_updates) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/dynamic-graph-updates) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/dynamic_graph_updates.json) · [Native API and implementation](../../library/code-reference.md)
 

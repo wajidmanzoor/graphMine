@@ -31,15 +31,15 @@
           <dl class="hero-stats" aria-label="GraphMine library statistics">
             <div>
               <dt data-stat="families">—</dt>
-              <dd>problem families</dd>
-            </div>
-            <div>
-              <dt data-stat="formal_problems">—</dt>
-              <dd>formal problems</dd>
+              <dd>families</dd>
             </div>
             <div>
               <dt data-stat="operations">—</dt>
-              <dd>algorithm operations</dd>
+              <dd>problems</dd>
+            </div>
+            <div>
+              <dt data-stat="backend_profiles">—</dt>
+              <dd>implementations</dd>
             </div>
           </dl>
         </div>
@@ -94,7 +94,7 @@
   <div class="original-entry-grid">
 <article class="pipeline-card"><span class="step-number">01</span><h3><a href="problem/">The problem</a></h3><p>Why ordinary questions are ambiguous, and how formal contracts make their meaning precise.</p><a class="reading-link" href="problem/">Read the guide <span aria-hidden="true">→</span></a></article>
 <article class="pipeline-card"><span class="step-number">02</span><h3><a href="guide/getting-started/">Use the app</a></h3><p>Choose data, ask a question in Normal or Expert mode, and explore the answer.</p><a class="reading-link" href="guide/getting-started/">Read the guide <span aria-hidden="true">→</span></a></article>
-<article class="pipeline-card"><span class="step-number">03</span><h3><a href="library/install/">Use the library</a></h3><p>Build the C++/CUDA runtime and call its compiled operations from C++, Python, or the command line.</p><a class="reading-link" href="library/install/">Read the guide <span aria-hidden="true">→</span></a></article>
+<article class="pipeline-card"><span class="step-number">03</span><h3><a href="library/install/">Use the library</a></h3><p>Build the C++/CUDA runtime and run graph problems from C++, Python, or the command line.</p><a class="reading-link" href="library/install/">Read the guide <span aria-hidden="true">→</span></a></article>
 <article class="pipeline-card"><span class="step-number">04</span><h3><a href="how-it-works/">How it works</a></h3><p>Follow interpretation, input checks, computation, result checks, and explanation.</p><a class="reading-link" href="how-it-works/">Read the guide <span aria-hidden="true">→</span></a></article>
 </div></section>
       <section
@@ -133,14 +133,13 @@
       <section id="operations" class="content-section section-shell">
         <div class="section-heading section-heading-row reveal">
           <div>
-            <p class="section-kicker">Families, problems and operations</p>
+            <p class="section-kicker">Families, problems and implementations</p>
             <h2>Choose a family. Find your problem.</h2>
             <p>
-              A formal problem can have several operations. Each operation lists its
-              <a href="library/backends/">native and Python backend profiles</a>,
-              including optional and disabled implementations. The
-              <a href="problem/taxonomy/">family guides</a> explain the operations
-              and link to <span data-stat="research_algorithms">the</span> research references.
+              Open a problem to see its <a href="library/backends/">implementations</a>
+              grouped by runtime and device. Counts include optional Python providers
+              and disabled backends. The <a href="problem/taxonomy/">family guides</a>
+              explain each problem and link to <span data-stat="research_algorithms">the</span> research references.
             </p>
           </div>
           <a
@@ -164,12 +163,12 @@
               <path d="m13 13 4 4" />
             </svg>
             <span class="sr-only"
-              >Search families, problems and algorithms</span
+              >Search families, problems and implementations</span
             >
             <input
               id="operation-search"
               type="search"
-              placeholder="Search families, problems, algorithms…"
+              placeholder="Search problems or implementations…"
               autocomplete="off"
             />
           </label>
@@ -219,7 +218,7 @@
           <a href="#operations">All families</a>
         </nav>
         <p id="catalog-summary" class="catalog-summary" aria-live="polite">
-          Loading families, problems and algorithms…
+          Loading the catalog…
         </p>
         <div id="operation-grid" class="family-grid"></div>
         <noscript
@@ -248,13 +247,13 @@
  <div class="section-shell">
   <div class="section-heading"><p class="section-kicker">Two levels of documentation</p><h2>Understand the problem. Then inspect the code.</h2></div>
   <div class="code-reference-grid">
-   <article class="code-reference-card"><div class="code-reference-meta"><span>Definitions and practical use</span><strong>Families · Problems · Operations</strong></div><h3>The readable catalog</h3><p>Learn what each family covers, which formal problem answers your question, and how to run a compatible compiled operation. Definitions, examples, parameters, and quality stay together.</p><a href="problem/taxonomy/">Read the family guides <span aria-hidden="true">→</span></a></article>
+   <article class="code-reference-card"><div class="code-reference-meta"><span>Definitions and practical use</span><strong>Families · Problems · Implementations</strong></div><h3>The readable catalog</h3><p>Find the problem that answers your question. Compare its implementations, check the parameters and try a command example.</p><a href="problem/taxonomy/">Read the family guides <span aria-hidden="true">→</span></a></article>
    <article class="code-reference-card code-reference-card-research"><div class="code-reference-meta"><span>Current native source</span><strong>C++ · CUDA</strong></div><h3>The code reference</h3><p>Inspect function signatures, types, dispatch, graph views, and runtime implementations. The generated reference is rebuilt from current source; research-paper links remain a separate reading collection.</p><a href="library/code-reference/">Open code documentation <span aria-hidden="true">→</span></a></article>
   </div>
  </div>
 </section>
 <section class="content-section final-cta section-shell">
- <div><p class="section-kicker">Research behind the system</p><h2>Read the contracts and the evidence.</h2><p>The catalog links <span data-stat="research_algorithms">the collected</span> research references. They describe algorithms; the operation profiles identify executable support.</p></div>
+ <div><p class="section-kicker">Research behind the system</p><h2>Read the contracts and the evidence.</h2><p>The catalog links <span data-stat="research_algorithms">the collected</span> research references. Each problem lists its implementations separately from the papers that describe the algorithms.</p></div>
  <div class="final-actions"><a class="button button-primary" href="problem/research/">Research and technical note</a><a class="button button-secondary" href="library/install/">Install the library</a></div>
 </section>
     <dialog id="operation-dialog" class="operation-dialog">

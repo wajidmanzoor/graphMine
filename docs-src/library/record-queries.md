@@ -2,7 +2,7 @@
 
 Look up, filter, and summarize original graph records before or after a mining calculation.
 
-| Operation | Use |
+| Problem | Use |
 | --- | --- |
 | `node-lookup` | Select vertices by typed IDs and field predicates. |
 | `edge-filter` | Select relationships, with source and target predicates. |

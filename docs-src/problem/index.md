@@ -21,10 +21,10 @@ flowchart TB
   K --> E[Model explains computed facts]
 ```
 
-GraphMine uses a problem-first taxonomy, constrained operation choices, explicit input checks, and recorded outputs. When the question has several plausible meanings, it asks for a choice. When a calculation cannot satisfy its contract, it reports the limitation instead of replacing it with a plausible number.
+GraphMine uses a problem-first taxonomy, a choice of compatible implementations, explicit input checks, and recorded outputs. When the question has several plausible meanings, it asks for a choice. When a calculation cannot satisfy its contract, it reports the limitation instead of replacing it with a plausible number.
 
 This does not remove every error. A user can choose the wrong interpretation, a model can misunderstand intent, and algorithms have input and resource limits. [Guarantees](guarantees.md) explains what each result actually promises.
 
 ## Two ways to read the catalog
 
-Start with the [family guides](taxonomy.md#browse-the-families) to learn what the problems mean and how to run their compiled operations. Use the [code reference](../library/code-reference.md) for function signatures, types, source files, and implementation details. A research paper is a third kind of evidence: it describes an algorithm, but does not establish that its code is part of your build.
+Start with the [family guides](taxonomy.md#browse-the-families) to learn what the problems mean and how to run a compatible implementation. Use the [code reference](../library/code-reference.md) for function signatures, types, source files, and implementation details. A research paper is a third kind of evidence: it describes an algorithm, but does not establish that its code is part of your build.

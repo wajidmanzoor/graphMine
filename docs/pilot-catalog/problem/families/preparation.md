@@ -1,32 +1,34 @@
 # Prepare, sample & draw
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**13 problems · 61 implementations**
 
 Build, clean, shrink, sample, extract or draw a graph before analysis. Resolve entities, construct or reduce graphs, sample neighborhoods or walks, and compute layouts. Graph extraction overlaps with records; choose this family when the goal is preparing a graph for subsequent analysis.
 
-**Start with this question:** Build, clean, shrink, sample, extract or draw a graph before analysis.
-
 [Explore these problems](../explorer.md#family/preparation) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`entity-resolution`](../explorer.md#problem/entity-resolution) | 3 | [Graph-Based Entity Resolution and Rule-Based Blocking](#entity_resolution_blocking) |
+| [`graph-coarsening`](../explorer.md#problem/graph-coarsening) | 6 | [Graph Coarsening and Quotient Construction](#graph_coarsening) |
+| [`induced-subgraph`](../explorer.md#problem/induced-subgraph) | 8 | [Induced Subgraph and Ego-Network Extraction](#induced_subgraph_ego_extraction) |
+| [`knn-graph`](../explorer.md#problem/knn-graph) | 10 | [k-Nearest-Neighbor Graph Construction](#knn_graph_construction) |
+| [`spectral-sparsification`](../explorer.md#problem/spectral-sparsification) | 3 | [Spectral Graph Sparsification](#spectral_graph_sparsification) |
+| [`neighborhood-sampling`](../explorer.md#problem/neighborhood-sampling) | 6 | [Neighborhood Sampling](#neighborhood_sampling) |
+| [`random-walks`](../explorer.md#problem/random-walks) | 7 | [Graph Random-Walk Generation](#random_walk_generation) |
+| [`force-directed-layout`](../explorer.md#problem/force-directed-layout) | 6 | [Force-Directed Graph Layout](#graph_layout_force_directed) |
+| [`negative-edge-sampling`](../explorer.md#problem/negative-edge-sampling) | 3 | [Negative edge sampling](#negative_edge_sampling) |
+| [`graph-generators`](../explorer.md#problem/graph-generators) | 5 | [Random graph generators](#graph_generators) |
+| [`line-graph-projection`](../explorer.md#problem/line-graph-projection) | 1 | [Line graph and bipartite projection](#line_graph_projection) |
+| [`graph-summarization`](../explorer.md#problem/graph-summarization) | 1 | [SNAP aggregation and dedensification](#graph_summarization) |
+| [`graph-reordering`](../explorer.md#problem/graph-reordering) | 2 | [Graph reordering](#graph_reordering) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Graph-Based Entity Resolution and Rule-Based Blocking](#entity_resolution_blocking)
-- [Graph Coarsening and Quotient Construction](#graph_coarsening)
-- [Induced Subgraph and Ego-Network Extraction](#induced_subgraph_ego_extraction)
-- [k-Nearest-Neighbor Graph Construction](#knn_graph_construction)
-- [Spectral Graph Sparsification](#spectral_graph_sparsification)
-- [Neighborhood Sampling](#neighborhood_sampling)
-- [Graph Random-Walk Generation](#random_walk_generation)
-- [Force-Directed Graph Layout](#graph_layout_force_directed)
-- [Random graph generators](#graph_generators)
-- [Line graph and bipartite projection](#line_graph_projection)
-- [Negative edge sampling](#negative_edge_sampling)
-- [SNAP aggregation and dedensification](#graph_summarization)
-- [Graph reordering](#graph_reordering)
 
 ## Graph-Based Entity Resolution and Rule-Based Blocking {#entity_resolution_blocking}
 
@@ -46,11 +48,11 @@ Blocking keys b generate candidate pairs; optional confirmation rules determine 
 
 **Required outputs:** `candidate_pairs`, `reduction_ratio`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`entity-resolution`](../explorer.md#problem/entity_resolution_blocking) | `cpp`, `rapidfuzz` (optional Python) | `hyperblocker` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`entity-resolution`](../explorer.md#problem/entity-resolution) | 3 | `cpp`, `rapidfuzz` (optional Python) | `hyperblocker` | Exact |
 
 **`entity-resolution`** — Complete native disjunctive blocking rules with equality, Unicode tokens, codepoint Levenshtein or exact numeric difference. ICU NFKC and full case folding; optional missing fields fail the predicate. Input edges are unused hints. Connected-components resolution or exact bounded minimum candidate-pair disagreement partitions; neutral noncandidates and no cross-component clusters.
 
@@ -63,7 +65,7 @@ graphmine-native run entity-resolution INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/entity_resolution_blocking) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/entity-resolution) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/entity_resolution_blocking.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -91,11 +93,11 @@ This shows sum aggregation; the declared profile controls aggregation, loops, an
 
 **Required outputs:** `fine_to_coarse`, `coarse_graph`, `cluster_sizes`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-coarsening`](../explorer.md#problem/graph_coarsening) | `cpp`, `networkx` (optional Python), `networkx-quotient-graph-supplied-partition` (optional Python), `pytorch-geometric` (optional Python) | `libcugraph`, `nvgraph` | Parameter dependent |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-coarsening`](../explorer.md#problem/graph-coarsening) | 6 | `cpp`, `networkx` (optional Python), `networkx-quotient-graph-supplied-partition` (optional Python), `pytorch-geometric` (optional Python) | `libcugraph`, `nvgraph` | Parameter dependent |
 
 **`graph-coarsening`** — Supplied integer partition or native greedy maximal matching; all vertices remain represented. Undirected nonnegative input, reject loops. Sum original parallel edge weights once, retain or drop intra-cluster edges, sum or mean feature vectors. Exact rational aggregates are reported separately from rounded binary64 graph values. Greedy partition has no optimality claim.
 
@@ -108,7 +110,7 @@ graphmine-native run graph-coarsening INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_coarsening) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-coarsening) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_coarsening.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -139,11 +141,11 @@ S is explicit or discovered within the requested hop radius around seeds.
 
 **Required outputs:** `subgraph`, `vertex_mapping`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`induced-subgraph`](../explorer.md#problem/induced_subgraph_ego_extraction) | `cpp`, `dgl` (optional Python), `networkx` (optional Python), `networkx-subgraph-ego-graph` (optional Python), `pyg` (optional Python) | `libcugraph`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`induced-subgraph`](../explorer.md#problem/induced-subgraph) | 8 | `cpp`, `dgl` (optional Python), `networkx` (optional Python), `networkx-subgraph-ego-graph` (optional Python), `pyg` (optional Python) | `libcugraph`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Exact |
 
 **`induced-subgraph`** — Exact induced or ego subgraph, preserving typed IDs, edge instances and properties. Ego radius includes all vertices within that distance. Direction affects discovery only; output retains original edge direction. GPU ego discovery uses libcugraph BFS with native materialization.
 
@@ -156,7 +158,7 @@ graphmine-native run induced-subgraph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/induced_subgraph_ego_extraction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/induced-subgraph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/induced_subgraph_ego_extraction.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -192,11 +194,11 @@ The metric, tie handling, and symmetrization are declared parameters.
 
 **Required outputs:** `neighbor_lists`, `graph`, `search_metadata`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`knn-graph`](../explorer.md#problem/knn_graph_construction) | `cpp`, `faiss`, `scipy` (optional Python) | `cuvs`, `cuvs-cagra`, `cuvs-hnsw`, `faiss-gpu-ivf-flat`, `faiss-gpu-cagra`, `cuvs-nn-descent`, `pytorch-cluster` (optional Python) | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`knn-graph`](../explorer.md#problem/knn-graph) | 10 | `cpp`, `faiss`, `scipy` (optional Python) | `cuvs`, `cuvs-cagra`, `cuvs-hnsw`, `faiss-gpu-ivf-flat`, `faiss-gpu-cagra`, `cuvs-nn-descent`, `pytorch-cluster` (optional Python) | Numerical |
 
 **`knn-graph`** — Euclidean, squared Euclidean or cosine k-nearest-neighbor graphs with self-exclusion and typed vector IDs. Exact exhaustive search is the default. Approximate search must be requested explicitly. FAISS offers CPU HNSW, GPU IVF-Flat and GPU CAGRA. cuVS offers GPU IVF-Flat, CAGRA, NN-Descent graph construction and GPU-built HNSW with CPU queries. Directed, union or mutual symmetrization. Cosine rejects zero vectors. Distances are recomputed from original features.
 
@@ -209,7 +211,7 @@ graphmine-native run knn-graph INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/knn_graph_construction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/knn-graph) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/knn_graph_construction.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -245,11 +247,11 @@ This is the target quadratic-form guarantee for all x. The result must disclose 
 
 **Required outputs:** `sparsifier`, `quality_summary`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`spectral-sparsification`](../explorer.md#problem/spectral_graph_sparsification) | `cpp`, `scipy` (optional Python) | `dygrass` | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`spectral-sparsification`](../explorer.md#problem/spectral-sparsification) | 3 | `cpp`, `scipy` (optional Python) | `dygrass` | Heuristic |
 
 **`spectral-sparsification`** — Static sampling uses effective resistance with replacement and importance reweighting. Explicit dyGRASS updates a supplied sparsifier using ordered insertions and deletions on GPU. Both modes measure all generalized eigenvalues on grounded Laplacians and enforce the requested edge budget and optional epsilon. Inputs are simple undirected weighted graphs. No probabilistic approximation guarantee.
 
@@ -262,7 +264,7 @@ graphmine-native run spectral-sparsification INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/spectral_graph_sparsification) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/spectral-sparsification) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/spectral_graph_sparsification.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -292,11 +294,11 @@ f is the fanout per hop; replacement, weights, types, and temporal rules determi
 
 **Required outputs:** `sampled_edges`, `sampled_vertices`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`neighborhood-sampling`](../explorer.md#problem/neighborhood_sampling) | `cpp`, `numpy` (optional Python) | `libcugraph-temporal`, `skywalker`, `c-saw`, `nextdoor` | Stochastic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`neighborhood-sampling`](../explorer.md#problem/neighborhood-sampling) | 6 | `cpp`, `numpy` (optional Python) | `libcugraph-temporal`, `skywalker`, `c-saw`, `nextdoor` | Stochastic |
 
 **`neighborhood-sampling`** — Outgoing edge-instance sampling with hop and seed-batch provenance. Support uniform or exact weighted draws, replacement, typed fanouts and inclusive time cutoff. Fanout -1 includes every eligible edge, including zero-weight edges; loops and parallel identities are retained.
 
@@ -309,7 +311,7 @@ graphmine-native run neighborhood-sampling INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/neighborhood_sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/neighborhood-sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/neighborhood_sampling.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -341,11 +343,11 @@ P follows the declared walk rule; biased walks may also depend on the previous v
 
 **Required outputs:** `walks`, `lengths`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`random-walks`](../explorer.md#problem/random_walk_generation) | `cpp`, `networkx` (optional Python), `numpy` (optional Python) | `libcugraph`, `skywalker`, `c-saw`, `nextdoor` | Stochastic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`random-walks`](../explorer.md#problem/random-walks) | 7 | `cpp`, `networkx` (optional Python), `numpy` (optional Python) | `libcugraph`, `skywalker`, `c-saw`, `nextdoor` | Stochastic |
 
 **`random-walks`** — Uniform, weighted or node2vec walks with length measured in transitions. Preserve direction and loops. Uniform walks collapse parallel neighbors; weighted walks sum parallel weights. CPU probabilities use exact rational arithmetic. Repeated starts produce separate walks.
 
@@ -358,7 +360,7 @@ graphmine-native run random-walks INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/random_walk_generation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/random-walks) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/random_walk_generation.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -390,11 +392,11 @@ The declared force model updates these positions; a useful drawing is not a stru
 
 **Required outputs:** `vertex_positions`, `final_energy`, `converged`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`force-directed-layout`](../explorer.md#problem/graph_layout_force_directed) | `cpp`, `boost`, `networkx` (optional Python), `networkx-kamada-kawai` (optional Python) | `gpugraphlayout`, `libcugraph-forceatlas2` | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`force-directed-layout`](../explorer.md#problem/force-directed-layout) | 6 | `cpp`, `boost`, `networkx` (optional Python), `networkx-kamada-kawai` (optional Python) | `gpugraphlayout`, `libcugraph-forceatlas2` | Heuristic |
 
 **`force-directed-layout`** — Native Fruchterman-Reingold iterations in two or three dimensions. Explicit 0.01 distance regularization, linear cooling from one tenth of the maximum coordinate span, no final rescaling. Recompute matching potential and uncooled force residual; no drawing optimality claim. Project direction, drop loops, collapse unweighted or sum weighted parallels.
 
@@ -407,7 +409,7 @@ graphmine-native run force-directed-layout INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_layout_force_directed) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/force-directed-layout) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_layout_force_directed.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -438,11 +440,11 @@ Use model=erdos_renyi for independent trials or model=erdos_renyi_gnm and gnm_ed
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-generators`](../explorer.md#problem/graph_generators) | `networkit`, `gapbs`, `networkx` (optional Python) | `libcugraph`, `libcugraph-erdos-renyi` | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-generators`](../explorer.md#problem/graph-generators) | 5 | `networkit`, `gapbs`, `networkx` (optional Python) | `libcugraph`, `libcugraph-erdos-renyi` | Approximate |
 
 **`graph-generators`** — Seeded graph generation ignores input topology and creates integer IDs 0..n-1. The default erdos_renyi uses independent probability trials. Explicit erdos_renyi_gnm requests exactly gnm_edges distinct nonloop edges, directed or undirected. Use 2..4096 vertices and 0..8192 edges within the simple graph capacity. NetworkX calls gnm_random_graph. GAPBS retains the first distinct nonloop pairs from its bounded uniform stream on power-of-two orders with seed 27491095. Barabasi-Albert and LFR retain their controls. R-MAT draws n*rmat_edge_factor edges on power-of-two orders using four quadrant probabilities. Simple removes loops and duplicates, preserve retains every R-MAT draw. No cross-backend graph identity guarantee.
 
@@ -455,7 +457,7 @@ graphmine-native run graph-generators INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_generators) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-generators) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_generators.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -484,11 +486,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`line-graph-projection`](../explorer.md#problem/line_graph_projection) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`line-graph-projection`](../explorer.md#problem/line-graph-projection) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`line-graph-projection`** — Exact line graph of simple directed or undirected topology, or weighted shared-neighbor projection of a declared side of an undirected bipartite graph. Drop loops and collapse parallel input edges. Line vertices use synthetic edge:<index> IDs with original endpoint mappings; bipartite projection restores original typed vertex IDs and uses common-neighbor counts as weights.
 
@@ -501,7 +503,7 @@ graphmine-python run line-graph-projection INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/line_graph_projection) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/line-graph-projection) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/line_graph_projection.json)
 
@@ -527,11 +529,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`negative-edge-sampling`](../explorer.md#problem/negative_edge_sampling) | `networkx` (optional Python), `pyg` (optional Python) | `libcugraph` | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`negative-edge-sampling`](../explorer.md#problem/negative-edge-sampling) | 3 | `networkx` (optional Python), `pyg` (optional Python) | `libcugraph` | Approximate |
 
 **`negative-edge-sampling`** — Sampling without replacement from missing nonloop pairs on simple directed or undirected topology. The default distribution=uniform is uniform; explicit upstream uses the selected backend's distribution without a uniformity guarantee. Drop loops, collapse parallel edges and ignore weights. Return exactly count pairs with original typed IDs; directed pairs retain orientation. Reject count above the available nonedge count.
 
@@ -544,7 +546,7 @@ graphmine-native run negative-edge-sampling INPUT.json \
   --parameters PARAMETERS.json --device gpu --backend libcugraph
 ```
 
-The [problem details](../explorer.md#problem/negative_edge_sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/negative-edge-sampling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/negative_edge_sampling.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -572,11 +574,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-summarization`](../explorer.md#problem/graph_summarization) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-summarization`](../explorer.md#problem/graph-summarization) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`graph-summarization`** — NetworkX SNAP aggregation by declared node/edge attributes, or dedensification at a degree threshold. Preserve direction, drop loops, collapse parallel edges and ignore weights. SNAP emits synthetic supernodes plus original-member groups. Dedensification preserves original typed vertices and adds identified compressor nodes. No k-SNAP or learned compression is claimed.
 
@@ -589,7 +591,7 @@ graphmine-python run graph-summarization INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/graph_summarization) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-summarization) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_summarization.json)
 
@@ -617,11 +619,11 @@ pi is the returned one-to-one mapping from original vertex IDs to positions0..n-
 
 **Required outputs:** `ordering`, `mapping`, `bandwidth`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-reordering`](../explorer.md#problem/graph_reordering) | `boost`, `gorder` | — | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-reordering`](../explorer.md#problem/graph-reordering) | 2 | `boost`, `gorder` | — | Heuristic |
 
 **`graph-reordering`** — Return a complete vertex permutation and inverse position mapping for a declared reordering heuristic. Reverse Cuthill-McKee and explicit Gorder use the simple undirected projection. Drop loops, collapse reciprocal and parallel edges and ignore weights. Gorder refines an RCM initialization with a sliding window of five by default. Report before/after adjacency bandwidth without claiming minimum bandwidth or guaranteed improvement. Preserve typed original IDs.
 
@@ -634,7 +636,7 @@ graphmine-native run graph-reordering INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_reordering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-reordering) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_reordering.json) · [Native API and implementation](../../library/code-reference.md)
 

@@ -50,8 +50,25 @@ def check_catalog():
         if catalog['counts'].get(name) != value:
             errors.append(f'Incorrect public catalog count for {name}, expected {value}')
     explorer = pages[ROOT / 'problem/explorer/index.html']
+    # In the v1 download each operation is a runnable problem. Topics are
+    # reference definitions and can be shared by more than one problem.
+    problem_ids = [op['id'] for op in operations]
+    members = [pid for family in families for pid in family['operations']]
+    if sorted(members) != sorted(problem_ids) or len(set(members)) != len(operations):
+        errors.append('Each problem must appear in exactly one family.')
+    for problem in operations:
+        pid, family = problem['id'], problem['family']
+        fragment = f'problem/{pid}'
+        if fragment not in explorer.ids:
+            errors.append(f'Missing problem in published explorer: {pid}')
+        for reference in (f'problem/families/{family}', 'library/backends'):
+            page = pages.get(ROOT / reference / 'index.html')
+            if not page or not any(link.endswith(f'explorer/#{fragment}') for link in page.links):
+                errors.append(f'Missing problem link in {reference}: {pid}')
     for family in families:
         key = family['id']
+        if set(family['operations']) != {p['id'] for p in operations if p['family'] == key}:
+            errors.append(f'Problem list does not match family: {key}')
         if f'family/{key}' not in explorer.ids or ROOT / f'problem/families/{key}/index.html' not in pages:
             errors.append(f'Missing family in published documentation: {key}')
     for topic in topics:
@@ -78,8 +95,7 @@ for path,page in pages.items():
         links+=1
         if url.fragment and target in pages:
             fragment=unquote(url.fragment)
-            dynamic=(target==ROOT/'problem/explorer/index.html' and re.fullmatch(r'(family|problem)/[a-z0-9_-]+',fragment))
-            if not dynamic and fragment not in pages[target].ids:
+            if fragment not in pages[target].ids:
                 errors.append(f'{path.relative_to(ROOT)}: missing anchor {link}')
 # Word boundaries distinguish an environment-variable implementation from an
 # environment file, and a paper title from account-management instructions.

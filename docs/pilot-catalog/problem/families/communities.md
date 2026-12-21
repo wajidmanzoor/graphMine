@@ -1,30 +1,32 @@
 # Communities & partitions
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**11 problems · 68 implementations**
 
 How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Graph HAC returns a binary hierarchy of groups. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.
 
-**Start with this question:** How should vertices be grouped or partitioned?
-
 [Explore these problems](../explorer.md#family/communities) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`community-detection`](../explorer.md#problem/community-detection) | 27 | [Disjoint Community Detection](#community_detection) |
+| [`seeded-local-community`](../explorer.md#problem/seeded-local-community) | 5 | [Seeded Local Community Detection](#seeded_local_community_detection) |
+| [`overlapping-communities`](../explorer.md#problem/overlapping-communities) | 3 | [Overlapping community detection](#overlapping_community_detection) |
+| [`balanced-partitioning`](../explorer.md#problem/balanced-partitioning) | 9 | [Balanced k-Way Graph Partitioning](#balanced_graph_partitioning) |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph-partitioning) | 9 | [Balanced Hypergraph Partitioning](#hypergraph_partitioning) |
+| [`signed-balance`](../explorer.md#problem/signed-balance) | 4 | [Signed Network Structural Balance and Frustration Minimization](#signed_network_structural_balance) |
+| [`community-quality-metrics`](../explorer.md#problem/community-quality-metrics) | 4 | [Community quality metrics](#community_quality_metrics) |
+| [`graph-voronoi-cells`](../explorer.md#problem/graph-voronoi-cells) | 1 | [Graph Voronoi cells](#graph_voronoi_cells) |
+| [`maximum-cut`](../explorer.md#problem/maximum-cut) | 2 | [Approximate maximum cut](#maximum_cut) |
+| [`structural-clustering-scan`](../explorer.md#problem/structural-clustering-scan) | 2 | [Structural similarity clustering](#structural_clustering_scan) |
+| [`graph-hac`](../explorer.md#problem/graph-hac) | 2 | [Cluster vertices by average-linkage graph HAC](#graph_hac) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Disjoint Community Detection](#community_detection)
-- [Seeded Local Community Detection](#seeded_local_community_detection)
-- [Overlapping community detection](#overlapping_community_detection)
-- [Balanced k-Way Graph Partitioning](#balanced_graph_partitioning)
-- [Balanced Hypergraph Partitioning](#hypergraph_partitioning)
-- [Signed Network Structural Balance and Frustration Minimization](#signed_network_structural_balance)
-- [Community quality metrics](#community_quality_metrics)
-- [Graph Voronoi cells](#graph_voronoi_cells)
-- [Approximate maximum cut](#maximum_cut)
-- [Structural similarity clustering](#structural_clustering_scan)
-- [Cluster vertices by average-linkage graph HAC](#graph_hac)
 
 ## Disjoint Community Detection {#community_detection}
 
@@ -44,11 +46,11 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 **Required outputs:** `community_by_vertex`, `community_count`, `quality_score`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa`, `lagraph`, `infomap`, `igraph-greedy-modularity-clauset`, `igraph-girvan-newman-edge`, `igraph-walktrap`, `networkit-louvain-leiden-networkit`, `graph-tool` (optional Python), `networkx` (optional Python), `networkx-asynchronous-fluid-communities` (optional Python), `networkx-girvan-newman-edge` (optional Python), `networkx-greedy-modularity-clauset` (optional Python), `networkx-label-propagation-lpa` (optional Python), `networkx-label-propagation-traag` (optional Python), `networkx-louvain-communities-leiden` (optional Python), `sklearn` (optional Python) | `libcugraph-ensemble-clustering-ecg`, `libcugraph-leiden-community-detection`, `libcugraph-louvain-modularity-optimization`, `libcugraph-spectral-modularity`, `libcugraph-spectral-balanced-cut`, `gleiden`, `parallel-louvain`, `parallel-leiden`, `parallel-leiden-plus`, `nx-cugraph` (optional Python) | Parameter dependent |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`community-detection`](../explorer.md#problem/community-detection) | 27 | `cpp`, `networkit-label-propagation-lpa`, `lagraph`, `infomap`, `igraph-greedy-modularity-clauset`, `igraph-girvan-newman-edge`, `igraph-walktrap`, `networkit-louvain-leiden-networkit`, `graph-tool` (optional Python), `networkx` (optional Python), `networkx-asynchronous-fluid-communities` (optional Python), `networkx-girvan-newman-edge` (optional Python), `networkx-greedy-modularity-clauset` (optional Python), `networkx-label-propagation-lpa` (optional Python), `networkx-label-propagation-traag` (optional Python), `networkx-louvain-communities-leiden` (optional Python), `sklearn` (optional Python) | `libcugraph-ensemble-clustering-ecg`, `libcugraph-leiden-community-detection`, `libcugraph-louvain-modularity-optimization`, `libcugraph-spectral-modularity`, `libcugraph-spectral-balanced-cut`, `gleiden`, `parallel-louvain`, `parallel-leiden`, `parallel-leiden-plus`, `nx-cugraph` (optional Python) | Parameter dependent |
 
 **`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain and leiden use NetworKit or cuGraph. Explicit ecg uses cuGraph in heuristic modularity mode; explicit walktrap uses the pinned igraph random-walk hierarchy. ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee. Explicit degree_corrected_sbm infers a degree-corrected stochastic block model using graph-tool. It reports the description length in nats and diagnostic modularity.
 
@@ -61,7 +63,7 @@ graphmine-native run community-detection INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/community-detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/community_detection.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -110,11 +112,11 @@ S_0 is the seed set; a nontrivial feasible set is required and volume follows th
 
 **Required outputs:** `vertices`, `conductance`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp`, `networkit`, `networkx` (optional Python) | `graphblast`, `gunrock` | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`seeded-local-community`](../explorer.md#problem/seeded-local-community) | 5 | `cpp`, `networkit`, `networkx` (optional Python) | `graphblast`, `gunrock` | Heuristic |
 
 **`seeded-local-community`** — Heuristic personalized-PageRank degree-normalized sweep with required seeds first. Returns the lowest defined weighted conductance among feasible prefixes. Exact cut/volume recomputation, no global-optimum claim. Undirected input; reject loops, sum nonnegative parallel weights. If all conductance denominators vanish, return the seeds. Explicit method_parameters.method=networkit_pagerank_nibble selects upstream push/sweep, with no maximum_volume and a postcondition requiring every seed.
 
@@ -127,7 +129,7 @@ graphmine-native run seeded-local-community INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/seeded_local_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/seeded-local-community) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/seeded_local_community_detection.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -157,11 +159,11 @@ Clique percolation joins k-cliques by overlap. BigCLAM fits nonnegative strength
 
 **Required outputs:** `communities`, `community_ids_by_vertex`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp`, `snap`, `networkx` (optional Python) | — | Parameter dependent |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`overlapping-communities`](../explorer.md#problem/overlapping-communities) | 3 | `cpp`, `snap`, `networkx` (optional Python) | — | Parameter dependent |
 
 **`overlapping-communities`** — Find overlapping groups by exact k-clique percolation or explicit SNAP BigCLAM affiliation learning. Use an undirected simple projection, discarding loops, duplicates and weights. Unassigned vertices are outside all extracted groups before display filtering.
 
@@ -174,7 +176,7 @@ graphmine-native run overlapping-communities INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/overlapping_community_detection) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/overlapping-communities) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/overlapping_community_detection.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -203,11 +205,11 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 **Required outputs:** `partition_assignment`, `objective_value`, `part_sizes`, `balanced`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `kahip`, `kaminpar`, `networkx-greedy-node-swap` (optional Python), `networkx-kernighan-lin-bisection` (optional Python), `networkx-lukes-tree-partitioning` (optional Python), `networkx-spectral-modularity-bipartition` (optional Python), `scipy` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`balanced-partitioning`](../explorer.md#problem/balanced-partitioning) | 9 | `cpp`, `metis`, `kahip`, `kaminpar`, `networkx-greedy-node-swap` (optional Python), `networkx-kernighan-lin-bisection` (optional Python), `networkx-lukes-tree-partitioning` (optional Python), `networkx-spectral-modularity-bipartition` (optional Python), `scipy` (optional Python) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -220,7 +222,7 @@ graphmine-native run balanced-partitioning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/balanced_graph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/balanced-partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/balanced_graph_partitioning.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -257,11 +259,11 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 **Required outputs:** `partition`, `objective_value`, `part_weights`, `feasible`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `mt-kahypar`, `kahypar`, `hgnn-part` (optional Python), `scipy` (optional Python) | `axoncuda`, `ghypart`, `fastpartitioner`, `hyspecpro` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph-partitioning) | 9 | `cpp`, `mt-kahypar`, `kahypar`, `hgnn-part` (optional Python), `scipy` (optional Python) | `axoncuda`, `ghypart`, `fastpartitioner`, `hyspecpro` (optional Python) | Exact |
 
 **`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets. Explicit FastPartitioner refines a round-robin partition with one GPU cut-net pass on unit weights. Explicit gHyPart runs UVM bipartitioning on even unit inputs without isolates. Explicit AxonCUDA optimizes connectivity minus one on larger unit inputs using Mt-KaHyPar initialization and CUDA refinement. All GPU methods require nonempty parts satisfying the exact balance bound.
 
@@ -274,7 +276,7 @@ graphmine-native run hypergraph-partitioning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/hypergraph_partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/hypergraph-partitioning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/hypergraph_partitioning.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -308,11 +310,11 @@ s is the edge sign. Zero disagreement certifies two-faction balance.
 
 **Required outputs:** `balanced`, `faction_assignment`, `frustrated_weight`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp`, `networkx` (optional Python) | `graphbplus`, `ecl-sgb` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`signed-balance`](../explorer.md#problem/signed-balance) | 4 | `cpp`, `networkx` (optional Python) | `graphbplus`, `ecl-sgb` | Exact |
 
 **`signed-balance`** — Exact signed parity balance test and bounded rational frustration minimization. Every edge type is positive or negative. Undirected input; drop loops, reject contradictory parallel signs and collapse unweighted or sum weighted parallels. Zero-cost violations still make the network structurally unbalanced.
 
@@ -325,7 +327,7 @@ graphmine-native run signed-balance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/signed_network_structural_balance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/signed-balance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/signed_network_structural_balance.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -352,11 +354,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`community-quality-metrics`](../explorer.md#problem/community_quality_metrics) | `networkit`, `networkx` (optional Python) | `libcugraph-cut-statistics`, `libcugraph` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`community-quality-metrics`](../explorer.md#problem/community-quality-metrics) | 4 | `networkit`, `networkx` (optional Python) | `libcugraph-cut-statistics`, `libcugraph` | Exact |
 
 **`community-quality-metrics`** — Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition. Explicit modularity, edge_cut and ratio_cut modes return only the named original upstream partition metric; they require a complete partition. Backend-specific supported metrics are declared.
 
@@ -369,7 +371,7 @@ graphmine-native run community-quality-metrics INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkit
 ```
 
-The [problem details](../explorer.md#problem/community_quality_metrics) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/community-quality-metrics) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/community_quality_metrics.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -396,11 +398,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-voronoi-cells`](../explorer.md#problem/graph_voronoi_cells) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-voronoi-cells`](../explorer.md#problem/graph-voronoi-cells) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`graph-voronoi-cells`** — Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
 
@@ -413,7 +415,7 @@ graphmine-python run graph-voronoi-cells INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/graph_voronoi_cells) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-voronoi-cells) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_voronoi_cells.json)
 
@@ -439,11 +441,11 @@ Choose two disjoint sides covering every vertex. Maximize the crossing weight. L
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximum-cut`](../explorer.md#problem/maximum_cut) | `mqlib`, `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximum-cut`](../explorer.md#problem/maximum-cut) | 2 | `mqlib`, `networkx` (optional Python) | — | Approximate |
 
 **`maximum-cut`** — Approximate a maximum-weight cut of an undirected graph. Drop loops, treat missing weights as one and sum parallel edges. Keep signed weights and isolates. Return both vertex sides with original typed IDs and the recomputed crossing weight. The seeded one_exchange method uses the selected library’s single-vertex local search. NetworkX also supports randomized partitioning and MQLib supports Burer2002 rank-two search. No optimality certificate or approximation ratio is supplied.
 
@@ -456,7 +458,7 @@ graphmine-native run maximum-cut INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend mqlib
 ```
 
-The [problem details](../explorer.md#problem/maximum_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximum-cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximum_cut.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -483,11 +485,11 @@ Original GBBS naive SCAN evaluates sigma and epsilon in float32. Core components
 
 **Guarantee.** numerical
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`structural-clustering-scan`](../explorer.md#problem/structural_clustering_scan) | `gbbs`, `ppscan` | — | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`structural-clustering-scan`](../explorer.md#problem/structural-clustering-scan) | 2 | `gbbs`, `ppscan` | — | Numerical |
 
 **`structural-clustering-scan`** — SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.
 
@@ -500,7 +502,7 @@ graphmine-native run structural-clustering-scan INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/structural_clustering_scan) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/structural-clustering-scan) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/structural_clustering_scan.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -529,11 +531,11 @@ A and B are the two merged clusters. C and D range over current clusters before 
 
 **Required outputs:** `leaves`, `merges`, `root`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-hac`](../explorer.md#problem/graph_hac) | `gbbs-parhac`, `parhac` | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-hac`](../explorer.md#problem/graph-hac) | 2 | `gbbs-parhac`, `parhac` | — | Approximate |
 
 **`graph-hac`** — Build a binary hierarchy by approximate average-linkage clustering on a connected undirected graph. Use unit ties or edge weights as similarities. Drop loops and keep the strongest parallel edge. Missing pairs have similarity zero. Return typed leaves and merges in upstream order, with realized and best available average similarities. Each merge must achieve at least 10/11 of the best available average.
 
@@ -546,7 +548,7 @@ graphmine-native run graph-hac INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs-parhac
 ```
 
-The [problem details](../explorer.md#problem/graph_hac) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-hac) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_hac.json) · [Native API and implementation](../../library/code-reference.md)
 

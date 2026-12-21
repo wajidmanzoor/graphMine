@@ -13,15 +13,15 @@ Both modes use the same formal contracts and native library. Expert mode exposes
 
 ## Read a choice card
 
-**Family** gives the broad topic. **Problem** gives the formal question. **Operation** identifies the callable calculation. The **Exact**, **Heuristic**, or other quality badge tells you what the selected profile promises.
+**Family** groups related questions. **Problem** identifies the calculation. An **implementation** is a backend that can run that problem. The quality badge tells you what the selected calculation promises.
 
 Read the interpretation and the difference between alternatives. **Use this option** confirms your choice. **Edit parameters** lets you inspect values such as a seed vertex, hop bound, group size, or requested number of results. A missing required value leads to a clarification or validation message.
 
-Two settings of one operation can represent different computations. For densest subgraph, however, clique order changes what density counts; it does not fix the selected group's size. “Exactly ten vertices” is a different problem. See [densest subgraph](../problem/families/dense.md#densest_subgraph) and [densest k-subgraph](../problem/families/dense.md#densest_k_subgraph).
+Two settings of one problem can represent different computations. For densest subgraph, however, clique order changes what density counts; it does not fix the selected group's size. “Exactly ten vertices” is a different problem. See [densest subgraph](../problem/families/dense.md#densest_subgraph) and [densest k-subgraph](../problem/families/dense.md#densest_k_subgraph).
 
 ## Clarifications and follow-ups
 
-If “important” is ambiguous, specify whether you mean many direct connections, high PageRank, or bridging shortest paths. If an operation needs a direction, weight meaning, or two-sided partition, provide it explicitly.
+If “important” is ambiguous, specify whether you mean many direct connections, high PageRank, or bridging shortest paths. If a problem requires a direction, weight meaning, or two-sided partition, provide it explicitly.
 
 A follow-up can refer to the last answer or a selected result. Say whether you want to reuse the same input, analyze a returned subset, change a parameter, or compare a different question. Check the selected input and proposed operation again; a follow-up is still a new computation when it changes the calculation.
 

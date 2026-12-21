@@ -28,7 +28,7 @@ This edition replaces an older implementation snapshot on the public site. It ma
 
 ## Algorithm references
 
-The [catalog](explorer.md) contains research references grouped by formal problem. Each [family page](taxonomy.md#browse-the-families) links the corresponding papers and available author repositories. Those references provide definitions, algorithms, proofs, and comparisons. The executable operation table separately records what the native build provides.
+The [catalog](explorer.md) contains research references grouped by formal problem. Each [family page](taxonomy.md#browse-the-families) links the corresponding papers and available author repositories. Those references provide definitions, algorithms, proofs, and comparisons. The [implementation table](../library/backends.md) lists native and optional Python backends for each problem.
 
 ## Related work
 

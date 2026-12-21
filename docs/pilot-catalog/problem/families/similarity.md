@@ -1,25 +1,28 @@
 # Similarity & comparison
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**7 problems · 31 implementations**
 
 How alike are two vertices or two graphs, or which link is missing? Compare network neighborhoods, score possible missing links, or compare and align graphs through edit distance, common subgraphs or vertex correspondences.
 
-**Start with this question:** How alike are two vertices or two graphs, or which link is missing?
-
 [Explore these problems](../explorer.md#family/similarity) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`simrank`](../explorer.md#problem/simrank) | 4 | [SimRank and General Vertex-to-Vertex Structural Similarity](#simrank_vertex_similarity) |
+| [`link-prediction`](../explorer.md#problem/link-prediction) | 10 | [Link Prediction](#link_prediction) |
+| [`graph-edit-distance`](../explorer.md#problem/graph-edit-distance) | 3 | [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs) |
+| [`maximum-common-subgraph`](../explorer.md#problem/maximum-common-subgraph) | 3 | [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs) |
+| [`network-alignment`](../explorer.md#problem/network-alignment) | 5 | [Pairwise Network Alignment](#network_alignment) |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph-isomorphism-canonical-labeling) | 4 | [Compare graphs and compute canonical labels](#graph_isomorphism_canonical_labeling) |
+| [`graph-kernels`](../explorer.md#problem/graph-kernels) | 2 | [Weisfeiler-Lehman Graph Kernels](#graph_kernels) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [SimRank and General Vertex-to-Vertex Structural Similarity](#simrank_vertex_similarity)
-- [Link Prediction](#link_prediction)
-- [Graph Edit Distance and Maximum Common Subgraph](#graph_edit_distance_mcs)
-- [Pairwise Network Alignment](#network_alignment)
-- [Compare graphs and compute canonical labels](#graph_isomorphism_canonical_labeling)
-- [Weisfeiler-Lehman Graph Kernels](#graph_kernels)
 
 ## SimRank and General Vertex-to-Vertex Structural Similarity {#simrank_vertex_similarity}
 
@@ -39,11 +42,11 @@ Distinct vertices use the recursive neighbor similarity; self-similarity and emp
 
 **Required outputs:** `similarity_scores`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`simrank`](../explorer.md#problem/simrank_vertex_similarity) | `cpp`, `networkx-panther-random-path` (optional Python), `networkx-simrank-similarity` (optional Python), `scipy` (optional Python) | — | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`simrank`](../explorer.md#problem/simrank) | 4 | `cpp`, `networkx-panther-random-path` (optional Python), `networkx-simrank-similarity` (optional Python), `scipy` (optional Python) | — | Numerical |
 
 **`simrank`** — Native float64 SimRank fixed-point iteration with a recomputed contraction error bound. Incoming or undirected-projection neighborhoods; drop loops and duplicates, ignore weights. Single-source output excludes itself. Top-k ports explicitly disclose omitted pairs.
 
@@ -56,7 +59,7 @@ graphmine-native run simrank INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/simrank_vertex_similarity) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/simrank) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/simrank_vertex_similarity.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -86,11 +89,11 @@ s is the declared structural score, such as common-neighbor count or Jaccard sim
 
 **Required outputs:** `ranked_predictions`, `evaluated_candidate_count`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`link-prediction`](../explorer.md#problem/link_prediction) | `cpp`, `networkit`, `networkx` (optional Python), `networkx-community-aware-scores` (optional Python) | `libcugraph`, `libcugraph-overlap-coefficient-link`, `libcugraph-sorensen-dice-link`, `libcugraph-cosine-neighborhood-link`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`link-prediction`](../explorer.md#problem/link-prediction) | 10 | `cpp`, `networkit`, `networkx` (optional Python), `networkx-community-aware-scores` (optional Python) | `libcugraph`, `libcugraph-overlap-coefficient-link`, `libcugraph-sorensen-dice-link`, `libcugraph-cosine-neighborhood-link`, `cugraph` (optional Python), `nx-cugraph` (optional Python) | Numerical |
 
 **`link-prediction`** — Undirected topology with loops, duplicate arcs and weights ignored. Use local CPU scores, cuGraph neighborhood similarity or explicit NetworKit truncated Katz and rooted PageRank. Candidate limits apply before top_k. Capped output is incomplete.
 
@@ -103,7 +106,7 @@ graphmine-native run link-prediction INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/link_prediction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/link-prediction) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/link_prediction.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -139,12 +142,12 @@ tau is a sequence of edits. Maximum-common-subgraph mode instead maximizes the s
 
 **Required outputs:** `task_result`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-edit-distance`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (optional Python), `networkx-graph-edit-distance-optimize-graph-edit-distance` (optional Python) | — | Exact |
-| [`maximum-common-subgraph`](../explorer.md#problem/graph_edit_distance_mcs) | `cpp`, `networkx` (optional Python), `networkx-ismags-largest-common-subgraph` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-edit-distance`](../explorer.md#problem/graph-edit-distance) | 3 | `cpp`, `networkx` (optional Python), `networkx-graph-edit-distance-optimize-graph-edit-distance` (optional Python) | — | Exact |
+| [`maximum-common-subgraph`](../explorer.md#problem/maximum-common-subgraph) | 3 | `cpp`, `networkx` (optional Python), `networkx-ismags-largest-common-subgraph` (optional Python) | — | Exact |
 
 **`graph-edit-distance`** — Compute the exact edit cost on normalized directed or undirected graphs with categorical labels and rational costs. Each result includes a checked edit script with stable handles. Weights and timestamps are ignored.
 
@@ -159,7 +162,7 @@ graphmine-native run graph-edit-distance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_edit_distance_mcs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-edit-distance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_edit_distance_mcs.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -190,11 +193,11 @@ M is an admissible vertex mapping; its cardinality, injectivity, weights, and ob
 
 **Required outputs:** `vertex_mapping`, `objective_value`, `complete`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`network-alignment`](../explorer.md#problem/network_alignment) | `cpp`, `pygmtools` (optional Python), `pygmtools-rrwm` (optional Python), `pygmtools-sm` (optional Python), `scipy` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`network-alignment`](../explorer.md#problem/network-alignment) | 5 | `cpp`, `pygmtools` (optional Python), `pygmtools-rrwm` (optional Python), `pygmtools-sm` (optional Python), `scipy` (optional Python) | — | Exact |
 
 **`network-alignment`** — Exact bounded global injective assignment covering every vertex of the smaller graph. Maximize topology_weight times conserved edge value plus pair priors. Direction must match. Drop loops and collapse unweighted or sum nonnegative weighted parallel edges. Weighted conservation is the minimum of paired normalized edge weights.
 
@@ -207,7 +210,7 @@ graphmine-native run network-alignment INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/network_alignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/network-alignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/network_alignment.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -241,11 +244,11 @@ G and H are normalized simple graphs. Source and target mappings retain typed ex
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph_isomorphism_canonical_labeling) | `nauty`, `igraph`, `nauty-traces`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-isomorphism-canonical-labeling`](../explorer.md#problem/graph-isomorphism-canonical-labeling) | 4 | `nauty`, `igraph`, `nauty-traces`, `networkx` (optional Python) | — | Exact |
 
 **`graph-isomorphism-canonical-labeling`** — Exact tree or rooted-tree comparison and explicit general isomorphism or canonical_labeling through pinned nauty, Traces (undirected only) or igraph BLISS. Default tree mode requires nonempty undirected trees. Drop loops, collapse parallel edges, ignore weights and edge labels; optionally preserve vertex type labels. Canonical IDs use a backend/version namespace; mappings retain typed IDs.
 
@@ -258,7 +261,7 @@ graphmine-native run graph-isomorphism-canonical-labeling INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_isomorphism_canonical_labeling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-isomorphism-canonical-labeling) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_isomorphism_canonical_labeling.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -289,11 +292,11 @@ phi_t counts vertices with each common Weisfeiler-Lehman label after t refinemen
 
 **Required outputs:** `gram`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-kernels`](../explorer.md#problem/graph_kernels) | `grakel` (optional Python), `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-kernels`](../explorer.md#problem/graph-kernels) | 2 | `grakel` (optional Python), `networkx` (optional Python) | — | Exact |
 
 **`graph-kernels`** — Weisfeiler-Lehman subtree kernel on a collection of nonempty undirected graphs. Count matching refined vertex labels at the initial labeling and each requested round, then sum their histogram inner products. Use one common initial label or explicit vertex types. Drop loops, collapse parallel edges, ignore weights and retain isolates. Return the complete Gram matrix in original graph order. Optional normalization divides each entry by the square root of its two diagonal entries; no learned model or WL-hash approximation.
 
@@ -306,7 +309,7 @@ graphmine-python run graph-kernels INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend grakel
 ```
 
-The [problem details](../explorer.md#problem/graph_kernels) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-kernels) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_kernels.json)
 

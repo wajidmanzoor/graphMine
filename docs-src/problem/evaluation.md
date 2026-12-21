@@ -4,7 +4,7 @@ Distinguish choosing the right calculation, computing it correctly, and completi
 
 ## Routing accuracy
 
-A routing evaluation checks whether a question selects the intended family, formal problem, operation, and semantic parameters. Ambiguous questions should produce a useful clarification rather than an arbitrary choice. Fixtures also check that equivalent choices are deduplicated and quality badges match the actual operation.
+A routing evaluation checks whether a question selects the intended family, problem and semantic parameters. Ambiguous questions should produce a useful clarification rather than an arbitrary choice. Fixtures also check that equivalent choices are deduplicated and quality badges match the chosen calculation.
 
 The repository contains authored routing and clarification cases. A current, independently held-out end-to-end routing accuracy figure is not established by the native validation reports below, so this page does not present one. A score from an older model or test protocol should not be described as the current app’s accuracy.
 

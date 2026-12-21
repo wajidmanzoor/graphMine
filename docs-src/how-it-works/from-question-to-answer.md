@@ -10,7 +10,7 @@ sequenceDiagram
   participant L as Graph library
   U->>A: Question and selected input
   A->>M: Question with bounded data context
-  M-->>A: Family, formal problem, calculation
+  M-->>A: Family, problem and parameters
   opt Meaning or parameters are unclear
     A-->>U: Clarification or choice cards
     U->>A: Confirm the intended question
@@ -29,7 +29,7 @@ sequenceDiagram
   A-->>U: Answer, evidence, and result views
 ```
 
-The model proposes an interpretation within the known catalog. It cannot create a new executable algorithm to fill a gap. The runtime checks actual inputs and parameters, including derived inputs in multi-step work. A proposed plan is not proof that an operation can run.
+The model proposes an interpretation within the known catalog. It cannot create a new executable algorithm to fill a gap. The runtime checks actual inputs and parameters, including derived inputs in multi-step work. The runtime also checks whether an implementation can run the proposed problem.
 
 Normal mode proceeds after the necessary user choices. Expert mode exposes the plan for review and approval. Both use the same native contracts and result checks.
 

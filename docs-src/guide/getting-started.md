@@ -19,7 +19,7 @@ The sidebar holds saved conversations. **Chat** is where you ask questions, **Da
 3. Confirm which input is selected. Check the vertex and relationship counts, direction, and record types.
 4. Return to **Chat** and choose **Normal** mode.
 5. For Yelp, ask: “Find maximal groups of users and businesses where every selected user is connected to every selected business.” This asks for **maximal bicliques**. For the team example, try “How many triangles are in this graph?”
-6. Read the proposed **Family**, **Problem**, **Operation**, and quality. Answer a clarification or select **Use this option** when prompted.
+6. Review the proposed **Family**, **Problem**, parameters and quality guarantee. Answer a clarification or select **Use this option** when prompted.
 7. Wait for the calculation. Read the answer, then open **Results** to inspect the returned items.
 8. Open **Download** if you want an image, table, full report, or raw result.
 

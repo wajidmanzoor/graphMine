@@ -14,7 +14,7 @@ Resolve common problems and learn the terms used in the app and catalog.
 
 **I cannot sign in.** Check the account details you were given and contact the person who provided access. The app does not offer public self-registration.
 
-**Two choices sound similar.** Compare their formal problem, operation, parameters, and guarantee. “Maximal” means unextendable; “maximum” means largest. An exact operation is not a different approximate method merely because it is given a different label.
+**Two choices sound similar.** Compare the problems, parameters and guarantees. “Maximal” means you cannot extend a result. “Maximum” means the result is the largest possible.
 
 **The answer and graph show different counts.** The graph may be a preview, a selected item, or a filtered view. Read the input scope, total count, materialized count, and display limit in the result context.
 
@@ -23,9 +23,9 @@ Resolve common problems and learn the terms used in the app and catalog.
 | Term | Meaning |
 | --- | --- |
 | Family | A broad group of related graph questions. |
-| Formal problem | A precise input, objective, output, and guarantee contract. |
-| Operation | A callable calculation implementing a supported problem profile. |
-| Backend | A compiled implementation used by an operation. |
+| Problem | A calculation you can run with specified inputs, parameters and outputs. |
+| Implementation (backend) | A native or Python implementation of a problem for CPU or GPU. |
+| Formal definition | The input, objective, outputs and guarantees that related problems can share. |
 | Exact | A completed result satisfies the selected exact contract. |
 | Heuristic | A method supplies a candidate without an automatic global-optimum promise. |
 | Learned | A prediction or representation produced by a model. |

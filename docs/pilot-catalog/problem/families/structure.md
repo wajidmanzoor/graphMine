@@ -1,25 +1,27 @@
 # Structural properties
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**6 problems · 9 implementations**
 
 What structural class or property does this graph have? Test structural properties and produce certificates such as embeddings, decompositions or cycle bases.
 
-**Start with this question:** What structural class or property does this graph have?
-
 [Explore these problems](../explorer.md#family/structure) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`planarity`](../explorer.md#problem/planarity) | 3 | [Planarity and planar embedding](#planarity) |
+| [`treewidth-tree-decomposition`](../explorer.md#problem/treewidth-tree-decomposition) | 2 | [Tree decomposition and chordality](#treewidth_tree_decomposition) |
+| [`cycle-basis-girth`](../explorer.md#problem/cycle-basis-girth) | 1 | [Cycle basis and girth](#cycle_basis_girth) |
+| [`degree-sequence-realizability`](../explorer.md#problem/degree-sequence-realizability) | 1 | [Degree sequence realizability](#degree_sequence_realizability) |
+| [`graph-class-recognition`](../explorer.md#problem/graph-class-recognition) | 1 | [Graph class recognition](#graph_class_recognition) |
+| [`graph-polynomials`](../explorer.md#problem/graph-polynomials) | 1 | [Chromatic and Tutte polynomials](#graph_polynomials) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Planarity and planar embedding](#planarity)
-- [Tree decomposition and chordality](#treewidth_tree_decomposition)
-- [Cycle basis and girth](#cycle_basis_girth)
-- [Degree sequence realizability](#degree_sequence_realizability)
-- [Graph class recognition](#graph_class_recognition)
-- [Chromatic and Tutte polynomials](#graph_polynomials)
 
 ## Planarity and planar embedding {#planarity}
 
@@ -37,11 +39,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`planarity`](../explorer.md#problem/planarity) | `boost`, `planarity-suite`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`planarity`](../explorer.md#problem/planarity) | 3 | `boost`, `planarity-suite`, `networkx` (optional Python) | — | Exact |
 
 **`planarity`** — Exact planarity testing on the simple undirected projection. Drop loops, collapse reciprocal/parallel edges and ignore weights. Return a clockwise neighbor embedding when planar or a Kuratowski counterexample when requested. Preserve typed vertex IDs.
 
@@ -82,11 +84,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`treewidth-tree-decomposition`](../explorer.md#problem/treewidth_tree_decomposition) | `flowcutter`, `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`treewidth-tree-decomposition`](../explorer.md#problem/treewidth-tree-decomposition) | 2 | `flowcutter`, `networkx` (optional Python) | — | Approximate |
 
 **`treewidth-tree-decomposition`** — Compute a tree decomposition of a simple undirected graph or test chordality. NetworkX supports minimum fill, minimum degree and exact chordal recognition. FlowCutter supports one partition round, minimum degree or minimum shortcut. Drop loops, collapse parallel edges and ignore weights. Width is an upper bound. Bags restore typed IDs and tree edges address bag indices.
 
@@ -99,7 +101,7 @@ graphmine-native run treewidth-tree-decomposition INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend flowcutter
 ```
 
-The [problem details](../explorer.md#problem/treewidth_tree_decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/treewidth-tree-decomposition) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/treewidth_tree_decomposition.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -126,11 +128,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`cycle-basis-girth`](../explorer.md#problem/cycle_basis_girth) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`cycle-basis-girth`](../explorer.md#problem/cycle-basis-girth) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`cycle-basis-girth`** — Exact cycle basis, minimum unweighted cycle basis, girth, or chordless cycles of a simple undirected graph. Drop loops, collapse parallel edges and ignore weights. Basis rows are vertex sets; chordless rows preserve cyclic order. Acyclic girth is null. Restore typed IDs.
 
@@ -143,7 +145,7 @@ graphmine-python run cycle-basis-girth INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/cycle_basis_girth) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/cycle-basis-girth) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/cycle_basis_girth.json)
 
@@ -169,11 +171,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`degree-sequence-realizability`](../explorer.md#problem/degree_sequence_realizability) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`degree-sequence-realizability`](../explorer.md#problem/degree-sequence-realizability) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`degree-sequence-realizability`** — Exact graphical-sequence recognition by Erdos-Gallai or Havel-Hakimi. The degrees parameter is the requested nonnegative integer sequence; canonical graph topology is unused. Empty sequence is graphical. No graph realization is constructed.
 
@@ -186,7 +188,7 @@ graphmine-python run degree-sequence-realizability INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/degree_sequence_realizability) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/degree-sequence-realizability) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/degree_sequence_realizability.json)
 
@@ -212,11 +214,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-class-recognition`](../explorer.md#problem/graph_class_recognition) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-class-recognition`](../explorer.md#problem/graph-class-recognition) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`graph-class-recognition`** — Recognize regular, strongly regular, distance regular, threshold, asteroidal-triple-free or perfect graphs, or test whether a spanning k-regular subgraph exists. Drop loops, merge parallel edges and ignore weights. Perfect graph recognition can take exponential time. A successful k-factor test returns original edge IDs.
 
@@ -229,7 +231,7 @@ graphmine-python run graph-class-recognition INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/graph_class_recognition) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-class-recognition) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_class_recognition.json)
 
@@ -255,11 +257,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-polynomials`](../explorer.md#problem/graph_polynomials) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-polynomials`](../explorer.md#problem/graph-polynomials) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`graph-polynomials`** — Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.
 
@@ -272,7 +274,7 @@ graphmine-python run graph-polynomials INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/graph_polynomials) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-polynomials) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_polynomials.json)
 

@@ -1,29 +1,31 @@
 # Assignment & selection
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**10 problems · 62 implementations**
 
 Pick non-conflicting pairs or items, cover every edge, or colour without conflicts. Match pairs or assign workers to tasks, select independent vertices, cover connections with vertices, cover elements with sets, or assign colours under the declared conflict rules.
 
-**Start with this question:** Pick non-conflicting pairs or items, cover every edge, or colour without conflicts.
-
 [Explore these problems](../explorer.md#family/selection) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`bipartite-matching`](../explorer.md#problem/bipartite-matching) | 10 | [Bipartite Matching and Linear Assignment](#bipartite_matching_assignment) |
+| [`weighted-matching`](../explorer.md#problem/weighted-matching) | 9 | [General-Graph Weighted Matching](#general_graph_weighted_matching) |
+| [`maximal-independent-set`](../explorer.md#problem/maximal-independent-set) | 10 | [Maximal Independent Set](#maximal_independent_set) |
+| [`maximum-independent-set`](../explorer.md#problem/maximum-independent-set) | 11 | [Maximum Independent Set](#maximum_independent_set) |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum-vertex-cover) | 9 | [Minimum Vertex Cover](#minimum_vertex_cover) |
+| [`vertex-coloring`](../explorer.md#problem/vertex-coloring) | 8 | [Vertex Coloring](#vertex_coloring) |
+| [`maximal-matching`](../explorer.md#problem/maximal-matching) | 2 | [Maximal matching](#maximal_matching) |
+| [`minimum-dominating-set`](../explorer.md#problem/minimum-dominating-set) | 1 | [Approximate minimum dominating set](#minimum_dominating_set) |
+| [`minimum-edge-cover`](../explorer.md#problem/minimum-edge-cover) | 1 | [Minimum edge cover](#minimum_edge_cover) |
+| [`set-cover`](../explorer.md#problem/set-cover) | 1 | [Choose sets that cover every element](#set_cover) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Bipartite Matching and Linear Assignment](#bipartite_matching_assignment)
-- [General-Graph Weighted Matching](#general_graph_weighted_matching)
-- [Maximal Independent Set](#maximal_independent_set)
-- [Maximum Independent Set](#maximum_independent_set)
-- [Minimum Vertex Cover](#minimum_vertex_cover)
-- [Vertex Coloring](#vertex_coloring)
-- [Maximal matching](#maximal_matching)
-- [Approximate minimum dominating set](#minimum_dominating_set)
-- [Minimum edge cover](#minimum_edge_cover)
-- [Choose sets that cover every element](#set_cover)
 
 ## Bipartite Matching and Linear Assignment {#bipartite_matching_assignment}
 
@@ -43,11 +45,11 @@ M is a matching across declared sides; cardinality and minimum-cost modes have d
 
 **Required outputs:** `matching_edges`, `matching_size`, `objective_value`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`bipartite-matching`](../explorer.md#problem/bipartite_matching_assignment) | `cpp`, `ortools`, `boost`, `networkx` (optional Python), `networkx-assignment-problem-hungarian` (optional Python), `networkx-hopcroft-karp-max` (optional Python), `scipy` (optional Python) | `hungarian-cuda`, `matchmaker2`, `libcugraph-hungarian` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`bipartite-matching`](../explorer.md#problem/bipartite-matching) | 10 | `cpp`, `ortools`, `boost`, `networkx` (optional Python), `networkx-assignment-problem-hungarian` (optional Python), `networkx-hopcroft-karp-max` (optional Python), `scipy` (optional Python) | `hungarian-cuda`, `matchmaker2`, `libcugraph-hungarian` | Exact |
 
 **`bipartite-matching`** — Exact cardinality, weight or cost matching with attributes.side=left|right on every vertex. Reject same-side edges and loops; keep the best parallel edge. Weighted objectives require explicit weights. Without required smaller-side coverage, empty matching may be optimal. Infeasible coverage has no witness port.
 
@@ -60,7 +62,7 @@ graphmine-native run bipartite-matching INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/bipartite_matching_assignment) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/bipartite-matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/bipartite_matching_assignment.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -96,11 +98,11 @@ No bipartite partition is assumed. A heuristic profile need not attain the maxim
 
 **Required outputs:** `matching_edges`, `total_weight`, `optimal`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`weighted-matching`](../explorer.md#problem/general_graph_weighted_matching) | `cpp`, `suitor`, `matchbox-suitor`, `dgl` (optional Python), `networkx` (optional Python) | `libcugraph`, `bootcmatchg`, `dgl-cuda-matching` (optional Python), `pytorch-cluster` (optional Python) | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`weighted-matching`](../explorer.md#problem/weighted-matching) | 9 | `cpp`, `suitor`, `matchbox-suitor`, `dgl` (optional Python), `networkx` (optional Python) | `libcugraph`, `bootcmatchg`, `dgl-cuda-matching` (optional Python), `pytorch-cluster` (optional Python) | Exact |
 
 **`weighted-matching`** — Maximum-weight matching objective on an undirected graph, with no cardinality constraint. Exact mode requires an optimum; explicit approximate mode permits a feasible heuristic witness without an optimality claim. Require nonnegative weights; discard loops and keep the largest parallel weight. Preserve selected original edge IDs and return exact rational totals over admitted binary64 weights. Zero-weight edges may be omitted.
 
@@ -113,7 +115,7 @@ graphmine-native run weighted-matching INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/general_graph_weighted_matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/weighted-matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/general_graph_weighted_matching.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -148,11 +150,11 @@ S is independent and cannot be enlarged by one vertex; it need not be largest.
 
 **Required outputs:** `vertices`, `size`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximal-independent-set`](../explorer.md#problem/maximal_independent_set) | `cpp`, `gbbs`, `lagraph`, `ligra-luby`, `networkx` (optional Python) | `libcugraph`, `galois-mis`, `mg-mis`, `ecl-mis`, `graphblast` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximal-independent-set`](../explorer.md#problem/maximal-independent-set) | 10 | `cpp`, `gbbs`, `lagraph`, `ligra-luby`, `networkx` (optional Python) | `libcugraph`, `galois-mis`, `mg-mis`, `ecl-mis`, `graphblast` | Exact |
 
 **`maximal-independent-set`** — Find a maximal independent set and verify independence and maximality. Use undirected simple projection, drop loops, collapse duplicates, ignore weights and preserve isolates. The default is greedy. Explicit ligra-luby uses randomized priorities. No maximum-size claim.
 
@@ -165,7 +167,7 @@ graphmine-native run maximal-independent-set INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/maximal_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal-independent-set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximal_independent_set.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -201,11 +203,11 @@ The selected vertices have no edges between them and maximum cardinality is the 
 
 **Required outputs:** `vertices`, `size`, `maximum_certified`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximum-independent-set`](../explorer.md#problem/maximum_independent_set) | `cpp`, `kamis`, `difusco-categorical` (optional Python), `difusco-gaussian` (optional Python), `dynamic-mis` (optional Python), `networkx` (optional Python), `networkx-ramsey-approximation` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu`, `pcqo-mis` (optional Python) | Backend dependent |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximum-independent-set`](../explorer.md#problem/maximum-independent-set) | 11 | `cpp`, `kamis`, `difusco-categorical` (optional Python), `difusco-gaussian` (optional Python), `dynamic-mis` (optional Python), `networkx` (optional Python), `networkx-ramsey-approximation` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu`, `pcqo-mis` (optional Python) | Backend dependent |
 
 **`maximum-independent-set`** — Maximum independent set with exact default or explicit heuristic mode. Undirected simple projection; loops, duplicate edges and weights ignored. Exact complement search is bounded; heuristic output never certifies optimality.
 
@@ -218,7 +220,7 @@ graphmine-native run maximum-independent-set INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/maximum_independent_set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximum-independent-set) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximum_independent_set.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -250,11 +252,11 @@ Every edge must touch a selected vertex.
 
 **Required outputs:** `cover`, `cover_size`, `decision`, `optimality_proven`, `termination_reason`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`minimum-vertex-cover`](../explorer.md#problem/minimum_vertex_cover) | `cpp`, `dynamic-mis` (optional Python), `networkx` (optional Python), `networkx-2-approximation-matching-local-ratio` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu`, `component-mvc`, `parallel-mvc` | Backend dependent |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`minimum-vertex-cover`](../explorer.md#problem/minimum-vertex-cover) | 9 | `cpp`, `dynamic-mis` (optional Python), `networkx` (optional Python), `networkx-2-approximation-matching-local-ratio` (optional Python) | `cuda-ms`, `gpu-maximum-clique`, `maximum-clique-on-gpu`, `component-mvc`, `parallel-mvc` | Backend dependent |
 
 **`minimum-vertex-cover`** — Exact minimum vertex cover or decision against k by default. NetworkX provides an explicit local-ratio 2-approximation. Dynamic-MIS provides an explicit learned heuristic with a checked cover and no optimality guarantee. Undirected input with parallel edges collapsed and weights ignored. Dynamic-MIS rejects self-loops. Native complement construction and search are bounded.
 
@@ -267,7 +269,7 @@ graphmine-native run minimum-vertex-cover INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/minimum_vertex_cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/minimum-vertex-cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/minimum_vertex_cover.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -298,11 +300,11 @@ r is the declared conflict distance. A valid coloring need not use the fewest po
 
 **Required outputs:** `colors`, `color_count`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`vertex-coloring`](../explorer.md#problem/vertex_coloring) | `cpp`, `networkx` (optional Python), `networkx-dsatur` (optional Python), `networkx-equitable-coloring` (optional Python) | `libcugraph`, `gardenia`, `graphblast`, `gunrock` | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`vertex-coloring`](../explorer.md#problem/vertex-coloring) | 8 | `cpp`, `networkx` (optional Python), `networkx-dsatur` (optional Python), `networkx-equitable-coloring` (optional Python) | `libcugraph`, `gardenia`, `graphblast`, `gunrock` | Heuristic |
 
 **`vertex-coloring`** — Proper greedy distance-1 or distance-2 coloring; no minimum-color claim. Undirected simple projection with isolates preserved. GPU colors the native C++ constructed distance conflict graph.
 
@@ -315,7 +317,7 @@ graphmine-native run vertex-coloring INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/vertex_coloring) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/vertex-coloring) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/vertex_coloring.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -347,11 +349,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`maximal-matching`](../explorer.md#problem/maximal_matching) | `gbbs`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`maximal-matching`](../explorer.md#problem/maximal-matching) | 2 | `gbbs`, `networkx` (optional Python) | — | Exact |
 
 **`maximal-matching`** — Greedy inclusion-maximal matching on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return disjoint endpoint pairs and verify no edge can be added. This is maximal, not maximum-cardinality; typed endpoint IDs are preserved.
 
@@ -364,7 +366,7 @@ graphmine-native run maximal-matching INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs
 ```
 
-The [problem details](../explorer.md#problem/maximal_matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/maximal-matching) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/maximal_matching.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -391,11 +393,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** approximate
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`minimum-dominating-set`](../explorer.md#problem/minimum_dominating_set) | `networkx` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`minimum-dominating-set`](../explorer.md#problem/minimum-dominating-set) | 1 | `networkx` (optional Python) | — | Approximate |
 
 **`minimum-dominating-set`** — NetworkX greedy weighted dominating-set approximation on simple undirected topology. Drop loops, collapse parallel edges and ignore edge weights. Optional positive vertex weights use complete vertex/value rows. Return a checked dominating set with its cost; no minimum or connected-dominating-set certificate is claimed.
 
@@ -408,7 +410,7 @@ graphmine-python run minimum-dominating-set INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/minimum_dominating_set) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/minimum-dominating-set) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/minimum_dominating_set.json)
 
@@ -434,11 +436,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`minimum-edge-cover`](../explorer.md#problem/minimum_edge_cover) | `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`minimum-edge-cover`](../explorer.md#problem/minimum-edge-cover) | 1 | `networkx` (optional Python) | — | Exact |
 
 **`minimum-edge-cover`** — Exact minimum-cardinality edge cover of simple undirected topology. Drop loops, collapse parallel edges and ignore weights. Reject isolated vertices; empty input has an empty cover. Return original typed endpoint IDs.
 
@@ -451,7 +453,7 @@ graphmine-python run minimum-edge-cover INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/minimum_edge_cover) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/minimum-edge-cover) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/minimum_edge_cover.json)
 
@@ -479,11 +481,11 @@ U contains the right-side elements. Each left-side vertex represents its neighbo
 
 **Required outputs:** `selected_sets`, `cover_size`, `covered_count`, `optimal`, `approximation_bound`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`set-cover`](../explorer.md#problem/set_cover) | `gbbs` | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`set-cover`](../explorer.md#problem/set-cover) | 1 | `gbbs` | — | Approximate |
 
 **`set-cover`** — Select a small collection of sets covering a nonempty universe. Supply an undirected bipartite membership graph with attributes.side equal to left for sets and right for elements. Every element needs an incident set. Ignore weights, drop loops and collapse duplicate memberships. Return selected set IDs, cardinality and a certified multiplicative bound.
 
@@ -496,7 +498,7 @@ graphmine-native run set-cover INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend gbbs
 ```
 
-The [problem details](../explorer.md#problem/set_cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/set-cover) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/set_cover.json) · [Native API and implementation](../../library/code-reference.md)
 

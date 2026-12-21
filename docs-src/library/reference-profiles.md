@@ -1,8 +1,8 @@
 # Reference and completion profiles
 
-Understand the scope of a native operation before comparing implementations or claiming coverage.
+Check which inputs and parameters a native implementation supports before comparing it with another backend.
 
-A formal contract describes a problem. A native profile describes the supported parameters, input assumptions, quality, and output behavior of a particular operation. The profile may be narrower than the full research problem. The [backend table](backends.md) is generated from the recorded compiled catalog, while each [family page](../problem/taxonomy.md#browse-the-families) links the corresponding contract.
+A problem defines a calculation. Its implementations can support different parameters, input types, guarantees and outputs. The [backend table](backends.md) shows the number of implementations and their limits for each problem. The [family guides](../problem/taxonomy.md#browse-the-families) link to the formal definitions.
 
 ## CPU references
 
@@ -12,10 +12,10 @@ The Python reference modules are independent test oracles. They do not replace t
 
 ## GPU profiles
 
-GPU support is specific to an operation, implementation, and parameter combination. Examples include integral-capacity restrictions for a flow kernel, a particular motif shape, or an uncapped enumeration profile. A GPU kernel can return a count while native code constructs or checks witnesses separately.
+GPU support depends on the problem, implementation and parameters. A flow kernel may require integral capacities, for example, or a motif counter may support only certain shapes. A GPU kernel can return a count while native code constructs or checks witnesses separately.
 
 Treat “compiled”, “compatible”, and “validated” as separate facts. A compiled backend still needs the right input assumptions and matching evidence. Compare CPU and GPU results using the contract's semantics: ordering can differ, multiple optimal witnesses can be valid, and floating-point results may require explicit tolerances.
 
 ## Completion
 
-An operation being present in the catalog does not make every theoretical variant available. Inspect required parameters, supported objectives, output limits, and the actual response. [Output completeness](outputs.md) and [quality guarantees](../problem/guarantees.md) explain what to preserve in downstream workflows.
+An implementation may support only certain variants of a problem. Inspect required parameters, supported objectives, output limits, and the actual response. [Output completeness](outputs.md) and [quality guarantees](../problem/guarantees.md) explain what to preserve in downstream workflows.

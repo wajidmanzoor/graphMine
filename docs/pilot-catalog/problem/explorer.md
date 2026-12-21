@@ -1,16 +1,16 @@
 # Catalog explorer
 
-Choose a family and a formal problem to see its operations. Each operation can have several [backend profiles](../library/backends.md). Counts include optional Python providers and disabled native profiles. The [family guides](taxonomy.md#browse-the-families) explain each problem with examples.
+Choose a family, then open a problem to see its [implementations](../library/backends.md). Counts include optional Python providers and disabled backends. Select CPU or GPU to count only implementations for that device. The [family guides](taxonomy.md#browse-the-families) give definitions and examples.
 
 ## Browse the catalog
 
 <div id="operations" class="catalog-explorer">
   <div class="catalog-controls">
     <label for="operation-search">Search the catalog</label>
-    <input id="operation-search" type="search" placeholder="Problem, operation, or implementation" autocomplete="off">
+    <input id="operation-search" type="search" placeholder="Family, problem or implementation" autocomplete="off">
     <label for="family-select">Family</label>
     <select id="family-select"><option value="">All families</option></select>
-    <div class="filter-group" role="group" aria-label="Filter profiles by device">
+    <div class="filter-group" role="group" aria-label="Filter implementations by device">
       <button type="button" data-filter="all" aria-pressed="true">All devices</button>
       <button type="button" data-filter="cpu" aria-pressed="false">CPU</button>
       <button type="button" data-filter="gpu" aria-pressed="false">GPU</button>
@@ -46,6 +46,161 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="family/learning"></span>
 <span id="family/structure"></span>
 <span id="family/measures"></span>
+<span id="problem/average-path-length-efficiency"></span>
+<span id="problem/balanced-partitioning"></span>
+<span id="problem/betweenness-centrality"></span>
+<span id="problem/biconnected-components"></span>
+<span id="problem/bipartite-matching"></span>
+<span id="problem/bipartite-measures"></span>
+<span id="problem/bounded-paths-cycles"></span>
+<span id="problem/breadth-first-search"></span>
+<span id="problem/butterfly-counting"></span>
+<span id="problem/causal-dag-queries"></span>
+<span id="problem/citation-disruption-index"></span>
+<span id="problem/closeness-centrality"></span>
+<span id="problem/common-neighbors"></span>
+<span id="problem/community-detection"></span>
+<span id="problem/community-quality-metrics"></span>
+<span id="problem/connected-components"></span>
+<span id="problem/current-flow-centrality"></span>
+<span id="problem/cycle-basis-girth"></span>
+<span id="problem/dag-layering"></span>
+<span id="problem/degeneracy-ordering"></span>
+<span id="problem/degree-assortativity-distribution"></span>
+<span id="problem/degree-centrality"></span>
+<span id="problem/degree-sequence-realizability"></span>
+<span id="problem/densest-k-subgraph"></span>
+<span id="problem/densest-subgraph"></span>
+<span id="problem/disjoint-paths"></span>
+<span id="problem/distance-oracle"></span>
+<span id="problem/dominator-tree"></span>
+<span id="problem/dynamic-graph-updates"></span>
+<span id="problem/dynamic-triangle-counting"></span>
+<span id="problem/eccentricity-diameter-radius"></span>
+<span id="problem/edge-augmentation"></span>
+<span id="problem/edge-betweenness-centrality"></span>
+<span id="problem/edge-filter"></span>
+<span id="problem/effective-diameter"></span>
+<span id="problem/eigenvector-centrality"></span>
+<span id="problem/entity-resolution"></span>
+<span id="problem/eulerian-path"></span>
+<span id="problem/force-directed-layout"></span>
+<span id="problem/frequent-subgraphs"></span>
+<span id="problem/global-min-cut"></span>
+<span id="problem/gnn-link-prediction"></span>
+<span id="problem/gomory-hu-tree"></span>
+<span id="problem/graph-aggregate"></span>
+<span id="problem/graph-anomalies"></span>
+<span id="problem/graph-class-recognition"></span>
+<span id="problem/graph-coarsening"></span>
+<span id="problem/graph-condensation"></span>
+<span id="problem/graph-edit-distance"></span>
+<span id="problem/graph-generators"></span>
+<span id="problem/graph-geolocation"></span>
+<span id="problem/graph-hac"></span>
+<span id="problem/graph-isomorphism-canonical-labeling"></span>
+<span id="problem/graph-kernels"></span>
+<span id="problem/graph-learning"></span>
+<span id="problem/graph-polynomials"></span>
+<span id="problem/graph-reordering"></span>
+<span id="problem/graph-signal-denoising"></span>
+<span id="problem/graph-spanners"></span>
+<span id="problem/graph-summarization"></span>
+<span id="problem/graph-voronoi-cells"></span>
+<span id="problem/graph-wavelets"></span>
+<span id="problem/graphlet-counting"></span>
+<span id="problem/group-centrality"></span>
+<span id="problem/group-steiner-tree"></span>
+<span id="problem/hamiltonian-path"></span>
+<span id="problem/harmonic-centrality"></span>
+<span id="problem/hits"></span>
+<span id="problem/hypergraph-node-learning"></span>
+<span id="problem/hypergraph-partitioning"></span>
+<span id="problem/induced-subgraph"></span>
+<span id="problem/influence-maximization"></span>
+<span id="problem/k-cliques"></span>
+<span id="problem/k-core"></span>
+<span id="problem/k-edge-vertex-connected-components"></span>
+<span id="problem/k-plex"></span>
+<span id="problem/k-truss"></span>
+<span id="problem/katz-centrality"></span>
+<span id="problem/knn-graph"></span>
+<span id="problem/knowledge-graph-embedding"></span>
+<span id="problem/laplacian-eigenpairs"></span>
+<span id="problem/line-graph-projection"></span>
+<span id="problem/link-prediction"></span>
+<span id="problem/local-clustering-coefficient"></span>
+<span id="problem/low-diameter-decomposition"></span>
+<span id="problem/lowest-common-ancestor"></span>
+<span id="problem/many-source-shortest-paths"></span>
+<span id="problem/max-flow-min-cut"></span>
+<span id="problem/maximal-biclique-counting"></span>
+<span id="problem/maximal-bicliques"></span>
+<span id="problem/maximal-cliques"></span>
+<span id="problem/maximal-independent-set"></span>
+<span id="problem/maximal-matching"></span>
+<span id="problem/maximum-clique"></span>
+<span id="problem/maximum-common-subgraph"></span>
+<span id="problem/maximum-cut"></span>
+<span id="problem/maximum-independent-set"></span>
+<span id="problem/min-cost-flow"></span>
+<span id="problem/min-spanning-arborescence"></span>
+<span id="problem/minimum-dominating-set"></span>
+<span id="problem/minimum-edge-cover"></span>
+<span id="problem/minimum-vertex-cover"></span>
+<span id="problem/motif-counting"></span>
+<span id="problem/negative-cycles-min-mean-cycle"></span>
+<span id="problem/negative-edge-sampling"></span>
+<span id="problem/neighborhood-sampling"></span>
+<span id="problem/neighbors"></span>
+<span id="problem/network-alignment"></span>
+<span id="problem/node-embedding"></span>
+<span id="problem/node-learning"></span>
+<span id="problem/node-lookup"></span>
+<span id="problem/nucleus-decomposition"></span>
+<span id="problem/null-model-significance"></span>
+<span id="problem/other-centralities"></span>
+<span id="problem/overlapping-communities"></span>
+<span id="problem/pagerank"></span>
+<span id="problem/persistent-homology"></span>
+<span id="problem/personalized-pagerank"></span>
+<span id="problem/planarity"></span>
+<span id="problem/quasi-cliques"></span>
+<span id="problem/query-paths"></span>
+<span id="problem/query-subgraph"></span>
+<span id="problem/random-walks"></span>
+<span id="problem/reciprocity"></span>
+<span id="problem/resistance-distance"></span>
+<span id="problem/rich-club-coefficient"></span>
+<span id="problem/salsa"></span>
+<span id="problem/seeded-local-community"></span>
+<span id="problem/set-cover"></span>
+<span id="problem/signed-balance"></span>
+<span id="problem/simrank"></span>
+<span id="problem/single-graph-frequent-subgraphs"></span>
+<span id="problem/single-source-shortest-paths"></span>
+<span id="problem/small-world-coefficients"></span>
+<span id="problem/spanning-tree-count"></span>
+<span id="problem/spanning-tree-forest"></span>
+<span id="problem/spectral-embedding"></span>
+<span id="problem/spectral-sparsification"></span>
+<span id="problem/structural-clustering-scan"></span>
+<span id="problem/structural-holes"></span>
+<span id="problem/subgraph-centrality"></span>
+<span id="problem/subgraph-isomorphism"></span>
+<span id="problem/temporal-motifs"></span>
+<span id="problem/temporal-paths"></span>
+<span id="problem/top-k-critical-paths"></span>
+<span id="problem/topological-sort"></span>
+<span id="problem/transitive-closure"></span>
+<span id="problem/transitive-reduction-condensation"></span>
+<span id="problem/traveling-salesperson"></span>
+<span id="problem/tree-broadcast"></span>
+<span id="problem/treewidth-tree-decomposition"></span>
+<span id="problem/triangle-counting"></span>
+<span id="problem/vertex-coloring"></span>
+<span id="problem/weighted-matching"></span>
+<span id="problem/widest-paths"></span>
 <span id="problem/graph_record_queries"></span>
 <span id="problem/breadth_first_search"></span>
 <span id="problem/single_source_shortest_paths"></span>
@@ -127,11 +282,9 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/subgraph_centrality"></span>
 <span id="problem/average_path_length_efficiency"></span>
 <span id="problem/degree_assortativity_distribution"></span>
-<span id="problem/reciprocity"></span>
 <span id="problem/rich_club_coefficient"></span>
 <span id="problem/small_world_coefficients"></span>
 <span id="problem/bipartite_measures"></span>
-<span id="problem/planarity"></span>
 <span id="problem/treewidth_tree_decomposition"></span>
 <span id="problem/cycle_basis_girth"></span>
 <span id="problem/degree_sequence_realizability"></span>
@@ -181,7 +334,6 @@ A compiled backend still needs compatible inputs and hardware. The application a
 <span id="problem/effective_diameter"></span>
 <span id="problem/graph_kernels"></span>
 <span id="problem/distance_oracle"></span>
-<span id="problem/salsa"></span>
 <span id="problem/set_cover"></span>
 <span id="problem/gnn_link_prediction"></span>
 <span id="problem/nucleus_decomposition"></span>

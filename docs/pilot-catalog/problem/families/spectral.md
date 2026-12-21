@@ -1,25 +1,27 @@
 # Spectral & topology
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**6 problems · 21 implementations**
 
 Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute Laplacian eigenpairs, denoise graph signals, or track topological features through a filtration.
 
-**Start with this question:** Eigenvectors, smoothing signals over the graph, or shape across thresholds.
-
 [Explore these problems](../explorer.md#family/spectral) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`laplacian-eigenpairs`](../explorer.md#problem/laplacian-eigenpairs) | 8 | [Graph Laplacian Eigenpairs](#graph_laplacian_eigenpairs) |
+| [`graph-signal-denoising`](../explorer.md#problem/graph-signal-denoising) | 3 | [Graph Signal Denoising and Trend Filtering](#graph_signal_denoising) |
+| [`persistent-homology`](../explorer.md#problem/persistent-homology) | 4 | [Flag-Complex Persistent Homology](#persistent_homology) |
+| [`resistance-distance`](../explorer.md#problem/resistance-distance) | 3 | [Resistance distance and Kemeny constant](#resistance_distance) |
+| [`spectral-embedding`](../explorer.md#problem/spectral-embedding) | 2 | [Laplacian spectral embedding](#spectral_embedding) |
+| [`graph-wavelets`](../explorer.md#problem/graph-wavelets) | 1 | [Spectral graph wavelets](#graph_wavelets) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Graph Laplacian Eigenpairs](#graph_laplacian_eigenpairs)
-- [Graph Signal Denoising and Trend Filtering](#graph_signal_denoising)
-- [Flag-Complex Persistent Homology](#persistent_homology)
-- [Resistance distance and Kemeny constant](#resistance_distance)
-- [Laplacian spectral embedding](#spectral_embedding)
-- [Spectral graph wavelets](#graph_wavelets)
 
 ## Graph Laplacian Eigenpairs {#graph_laplacian_eigenpairs}
 
@@ -39,11 +41,11 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 **Required outputs:** `eigenvalues`, `eigenvectors`, `vertex_order`, `residual_norms`, `converged`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp`, `networkx` (optional Python), `scipy` (optional Python), `scipy-lanczos-lobpcg-sparse-eigensolvers` (optional Python), `scipy-lobpcg` (optional Python) | `cupy-cupy-numpy-compatible` (optional Python), `cupy-lanczos-lobpcg-sparse` (optional Python), `cupy-lobpcg` (optional Python) | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`laplacian-eigenpairs`](../explorer.md#problem/laplacian-eigenpairs) | 8 | `cpp`, `networkx` (optional Python), `scipy` (optional Python), `scipy-lanczos-lobpcg-sparse-eigensolvers` (optional Python), `scipy-lobpcg` (optional Python) | `cupy-cupy-numpy-compatible` (optional Python), `cupy-lanczos-lobpcg-sparse` (optional Python), `cupy-lobpcg` (optional Python) | Numerical |
 
 **`laplacian-eigenpairs`** — Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.
 
@@ -56,7 +58,7 @@ graphmine-native run laplacian-eigenpairs INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_laplacian_eigenpairs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/laplacian-eigenpairs) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_laplacian_eigenpairs.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -92,11 +94,11 @@ y is the observed signal; R is the declared graph-difference regularizer.
 
 **Required outputs:** `estimated_signal`, `objective_value`, `converged`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp`, `cvxpy` (optional Python) | `gunrock-gtf` | Numerical |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-signal-denoising`](../explorer.md#problem/graph-signal-denoising) | 3 | `cpp`, `cvxpy` (optional Python) | `gunrock-gtf` | Numerical |
 
 **`graph-signal-denoising`** — Minimize half squared signal error plus Laplacian quadratic, weighted total variation, or explicit graph-trend penalty. CPU solvers cover all regularizers. Gunrock supports scalar order-zero penalties on GPU. Tolerance bounds the objective gap with a separate L2 solution-error bound. Undirected input, no loops, nonnegative summed parallel weights.
 
@@ -109,7 +111,7 @@ graphmine-native run graph-signal-denoising INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_signal_denoising) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-signal-denoising) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_signal_denoising.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -139,11 +141,11 @@ The flag-complex filtration yields birth/death intervals over the declared prime
 
 **Required outputs:** `intervals`, `essential_interval_convention`, `coefficient_field`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp`, `ripser`, `gudhi` (optional Python) | `ripserpp` | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`persistent-homology`](../explorer.md#problem/persistent-homology) | 4 | `cpp`, `ripser`, `gudhi` (optional Python) | `ripserpp` | Exact |
 
 **`persistent-homology`** — Exact persistence of a flag complex over a declared prime field. Vertices start at zero; include cofaces needed to compute deaths in requested dimensions. Undirected input; reject loops, require nonnegative weights, keep minimum parallel filtration. Optional cutoff marks unpaired intervals right-censored.
 
@@ -156,7 +158,7 @@ graphmine-native run persistent-homology INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/persistent_homology) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/persistent-homology) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/persistent_homology.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -184,11 +186,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`resistance-distance`](../explorer.md#problem/resistance_distance) | `networkit`, `networkit-kemeny`, `networkx` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`resistance-distance`](../explorer.md#problem/resistance-distance) | 3 | `networkit`, `networkit-kemeny`, `networkx` (optional Python) | — | Exact |
 
 **`resistance-distance`** — Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance is defined by the Laplacian pseudoinverse. Compute Kemeny from the transition spectrum or explicitly select networkit-kemeny for checked stationary weighting of pairwise commute times. Restore typed endpoint IDs.
 
@@ -201,7 +203,7 @@ graphmine-native run resistance-distance INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/resistance_distance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/resistance-distance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/resistance_distance.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -227,11 +229,11 @@ G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. 
 
 **Guarantee.** exact
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`spectral-embedding`](../explorer.md#problem/spectral_embedding) | `networkx` (optional Python), `sklearn` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`spectral-embedding`](../explorer.md#problem/spectral-embedding) | 2 | `networkx` (optional Python), `sklearn` (optional Python) | — | Exact |
 
 **`spectral-embedding`** — NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
 
@@ -244,7 +246,7 @@ graphmine-python run spectral-embedding INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend networkx
 ```
 
-The [problem details](../explorer.md#problem/spectral_embedding) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/spectral-embedding) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/spectral_embedding.json)
 
@@ -273,11 +275,11 @@ L is the declared combinatorial or symmetric-normalized Laplacian, with zero row
 
 **Required outputs:** `coefficients`, `filters`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-wavelets`](../explorer.md#problem/graph_wavelets) | `pygsp` (optional Python) | — | Exact |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-wavelets`](../explorer.md#problem/graph-wavelets) | 1 | `pygsp` (optional Python) | — | Exact |
 
 **`graph-wavelets`** — Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.
 
@@ -290,7 +292,7 @@ graphmine-python run graph-wavelets INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend pygsp
 ```
 
-The [problem details](../explorer.md#problem/graph_wavelets) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/graph-wavelets) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/graph_wavelets.json)
 

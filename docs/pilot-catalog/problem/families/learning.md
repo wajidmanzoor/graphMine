@@ -1,27 +1,29 @@
 # Learning & embeddings
 
-Find the right topic in this family, understand its contract, and choose a registered backend to run.
+**8 problems · 30 implementations**
 
 Learn from features and labels, or learn vectors for vertices or triples. Train vertex, link, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.
 
-**Start with this question:** Learn from features and labels, or learn vectors for vertices or triples.
-
 [Explore these problems](../explorer.md#family/learning) · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)
 
-The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.
+## Problems in this family
+
+Select a problem to see its implementations and parameters. Counts include optional Python providers and any disabled backends, which are marked in the details.
+
+| Problem | Implementations | Definition |
+| --- | ---: | --- |
+| [`node-learning`](../explorer.md#problem/node-learning) | 5 | [Node Classification and Regression](#node_classification_regression) |
+| [`graph-learning`](../explorer.md#problem/graph-learning) | 5 | [Graph Classification and Regression](#graph_classification_regression) |
+| [`hypergraph-node-learning`](../explorer.md#problem/hypergraph-node-learning) | 4 | [Hypergraph Node Classification and Regression](#hypergraph_node_learning) |
+| [`graph-condensation`](../explorer.md#problem/graph-condensation) | 2 | [Learned Graph Condensation](#graph_condensation) |
+| [`graph-geolocation`](../explorer.md#problem/graph-geolocation) | 4 | [Graph-Based Geolocation](#graph_based_geolocation) |
+| [`node-embedding`](../explorer.md#problem/node-embedding) | 4 | [Node Embedding](#node_embedding) |
+| [`knowledge-graph-embedding`](../explorer.md#problem/knowledge-graph-embedding) | 4 | [Knowledge-Graph Embedding](#knowledge_graph_embedding) |
+| [`gnn-link-prediction`](../explorer.md#problem/gnn-link-prediction) | 2 | [Predict missing links with a trained graph neural network](#gnn_link_prediction) |
+
+The definitions below can apply to several problems. Research references are separate from the implementation counts.
 
 Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.
-
-## Topics in this family
-
-- [Node Classification and Regression](#node_classification_regression)
-- [Graph Classification and Regression](#graph_classification_regression)
-- [Hypergraph Node Classification and Regression](#hypergraph_node_learning)
-- [Learned Graph Condensation](#graph_condensation)
-- [Graph-Based Geolocation](#graph_based_geolocation)
-- [Node Embedding](#node_embedding)
-- [Knowledge-Graph Embedding](#knowledge_graph_embedding)
-- [Predict missing links with a trained graph neural network](#gnn_link_prediction)
 
 ## Node Classification and Regression {#node_classification_regression}
 
@@ -41,11 +43,11 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 **Required outputs:** `predictions`, `metrics`, `model_state`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp`, `dgl-gcn-graphsage-gat` (optional Python), `networkx` (optional Python), `pyg-gcn-graphsage-gat` (optional Python), `pyg-sgconv` (optional Python) | — | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`node-learning`](../explorer.md#problem/node-learning) | 5 | `cpp`, `dgl-gcn-graphsage-gat` (optional Python), `networkx` (optional Python), `pyg-gcn-graphsage-gat` (optional Python), `pyg-sgconv` (optional Python) | — | Learned estimate |
 
 **`node-learning`** — Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.
 
@@ -58,7 +60,7 @@ graphmine-native run node-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/node_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/node-learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/node_classification_regression.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -92,11 +94,11 @@ Each graph receives a categorical or numerical prediction.
 
 **Required outputs:** `predictions`, `metrics`, `model_state`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-learning`](../explorer.md#problem/graph_classification_regression) | `cpp`, `pyg` (optional Python), `pytorch-geometric-hierarchical-representation-learning` (optional Python), `pytorch-geometric-how-powerful-are` (optional Python), `pytorch-geometric-self-attention-pooling` (optional Python) | — | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-learning`](../explorer.md#problem/graph-learning) | 5 | `cpp`, `pyg` (optional Python), `pytorch-geometric-hierarchical-representation-learning` (optional Python), `pytorch-geometric-how-powerful-are` (optional Python), `pytorch-geometric-self-attention-pooling` (optional Python) | — | Learned estimate |
 
 **`graph-learning`** — Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG mean GraphConv, DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.
 
@@ -109,7 +111,7 @@ graphmine-native run graph-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_classification_regression) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_classification_regression.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -139,11 +141,11 @@ H preserves hyperedge incidence; predictions follow the declared hypergraph mode
 
 **Required outputs:** `predictions`, `model_artifact`, `split_metrics`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`hypergraph-node-learning`](../explorer.md#problem/hypergraph_node_learning) | `cpp`, `deephypergraph-hnhn-hypergraph-networks` (optional Python), `deephypergraph-hypergcn-new-method` (optional Python), `deephypergraph-hypergraph-neural-networks` (optional Python) | — | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`hypergraph-node-learning`](../explorer.md#problem/hypergraph-node-learning) | 4 | `cpp`, `deephypergraph-hnhn-hypergraph-networks` (optional Python), `deephypergraph-hypergcn-new-method` (optional Python), `deephypergraph-hypergraph-neural-networks` (optional Python) | — | Learned estimate |
 
 **`hypergraph-node-learning`** — Native hgnn-linear-v1: weighted hyperedge feature means followed by normalized vertex incidence means and a trained linear softmax/regression layer. No pairwise projection. Isolates retain features, singleton edges remain. Feature, target and split attributes are explicit; only train labels fit parameters or preprocessing. Record model state, finite predictions and metrics with split denominators. Optional model_parameters declare layers and optimizer settings.
 
@@ -156,7 +158,7 @@ graphmine-native run hypergraph-node-learning INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/hypergraph_node_learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/hypergraph-node-learning) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/hypergraph_node_learning.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -189,11 +191,11 @@ The smaller synthetic graph targets supervised utility; it is not an exact topol
 
 **Required outputs:** `synthetic_graph`, `training_metadata`, `utility_metrics`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-condensation`](../explorer.md#problem/graph_condensation) | `cpp`, `graphslim` (optional Python) | — | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-condensation`](../explorer.md#problem/graph-condensation) | 2 | `cpp`, `graphslim` (optional Python) | — | Learned estimate |
 
 **`graph-condensation`** — Learn features for a budgeted synthetic graph and measure held-out classification utility against training on the original graph. Use undirected nonnegative weights, sum parallel edges and reject loops. Only training labels enter fitting. Synthetic vertices have fresh IDs and fixed class labels. Native gradient_matching_linear_sgc_v1 matches softmax gradients at zero parameters on edgeless synthetic data using transductive SGC features. The explicit GraphSlim CPU backend fits on the training subgraph. GCond and DosCond learn weighted adjacency. GCDM uses identity propagation.
 
@@ -206,7 +208,7 @@ graphmine-native run graph-condensation INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_condensation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-condensation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_condensation.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -236,11 +238,11 @@ Coordinates are inferred from the declared graph model and known locations; they
 
 **Required outputs:** `locations`, `confidence`, `converged`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`graph-geolocation`](../explorer.md#problem/graph_based_geolocation) | `cpp`, `gt-geo` (optional Python), `hb-geo` (optional Python) | `gunrock` | Heuristic |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`graph-geolocation`](../explorer.md#problem/graph-geolocation) | 4 | `cpp`, `gt-geo` (optional Python), `hb-geo` (optional Python) | `gunrock` | Heuristic |
 
 **`graph-geolocation`** — Native geodesic median propagation minimizes weighted spherical distance over seed locations in each component. Use undirected nonnegative input, reject loops and sum parallel weights. Seedless components remain unresolved. Explicit gunrock_spatial_median estimates from adjacent fixed seeds at unit strengths with no adjacent unknowns and no convergence claim. Explicit hb-geo and gt-geo fit a CPU model on one simple connected unit graph using degree features and training-only normalization. Report neighbor dispersion and optional held-out haversine errors. Estimates have no accuracy or calibration guarantee.
 
@@ -253,7 +255,7 @@ graphmine-native run graph-geolocation INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/graph_based_geolocation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/graph-geolocation) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/graph_based_geolocation.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -283,11 +285,11 @@ Each row is a learned vertex representation under the declared embedding objecti
 
 **Required outputs:** `embeddings`, `training_summary`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`node-embedding`](../explorer.md#problem/node_embedding) | `cpp`, `pyg` (optional Python), `pyg-biased-node2vec` (optional Python) | `graphvite` | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`node-embedding`](../explorer.md#problem/node-embedding) | 4 | `cpp`, `pyg` (optional Python), `pyg-biased-node2vec` (optional Python) | `graphvite` | Learned estimate |
 
 **`node-embedding`** — Learn vertex vectors under an explicit graph-context objective. Existing native LINE, DeepWalk and node2vec modes use fixed contexts, full-softmax cross entropy and L2 regularization with declared weighted projection. Explicit pyg_sgns_tied uses original PyG Node2Vec with sampled negatives, SparseAdam and a tied table. The pyg backend uses uniform walks. The pyg-biased-node2vec backend accepts bounded return and outward biases on undirected topology. Explicit graphvite_sgns selects GraphVite CUDA LINE, DeepWalk or biased node2vec with separate source and context tables and sampled logistic loss. Preserve typed vertices and declare context, loop, parallel and dead-end semantics. Report the attained objective or its labeled diagnostic sample; no global optimum or unique embedding claim.
 
@@ -300,7 +302,7 @@ graphmine-native run node-embedding INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/node_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/node-embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/node_embedding.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -331,11 +333,11 @@ The declared embedding model scores typed directed triples; a score is not a ver
 
 **Required outputs:** `entity_embeddings`, `relation_embeddings`, `training_summary`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`knowledge-graph-embedding`](../explorer.md#problem/knowledge_graph_embedding) | `cpp`, `dgl-ke` (optional Python), `pykeen-distmult` (optional Python), `pykeen-transe-rotate-complex` (optional Python) | — | Learned estimate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`knowledge-graph-embedding`](../explorer.md#problem/knowledge-graph-embedding) | 4 | `cpp`, `dgl-ke` (optional Python), `pykeen-distmult` (optional Python), `pykeen-transe-rotate-complex` (optional Python) | — | Learned estimate |
 
 **`knowledge-graph-embedding`** — Train on declared directed triples. Preserve relation identities, self triples and isolated entities. Collapse duplicate triples. Validation uses known relations and never affects fitting. Native DistMult uses logistic loss on fixed corruptions plus L2. Explicit PyKEEN and DGL-KE backends offer TransE, RotatE, ComplEx and DistMult. DGL-KE uses alternating head and tail corruptions with row-wise AdaGrad. Report filtered validation ranks with pessimistic ties for DGL-KE and average ties otherwise.
 
@@ -348,7 +350,7 @@ graphmine-native run knowledge-graph-embedding INPUT.json \
   --parameters PARAMETERS.json --device cpu
 ```
 
-The [problem details](../explorer.md#problem/knowledge_graph_embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+The [problem details](../explorer.md#problem/knowledge-graph-embedding) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
 
 [Full formal contract](../contracts/knowledge_graph_embedding.json) · [Native API and implementation](../../library/code-reference.md)
 
@@ -380,11 +382,11 @@ u and v identify a candidate pair. z is the learned vertex representation, using
 
 **Required outputs:** `pairs`, `training_summary`, `training_pairs`.
 
-### Operations and backend profiles
+### Problems and implementations
 
-| Operation | CPU | GPU | Quality |
-| --- | --- | --- | --- |
-| [`gnn-link-prediction`](../explorer.md#problem/gnn_link_prediction) | `dgl` (optional Python), `pyg` (optional Python) | — | Approximate |
+| Problem | Implementations | CPU | GPU | Quality |
+| --- | ---: | --- | --- | --- |
+| [`gnn-link-prediction`](../explorer.md#problem/gnn-link-prediction) | 2 | `dgl` (optional Python), `pyg` (optional Python) | — | Approximate |
 
 **`gnn-link-prediction`** — Train on an undirected graph of positive links and explicit negative pairs. Reject loops and nonunit weights, collapse parallel edges and retain isolates. Score disjoint candidate nonedges in caller order with typed vertex IDs. Scores are learned estimates with no accuracy or convergence guarantee.
 
@@ -397,7 +399,7 @@ graphmine-python run gnn-link-prediction INPUT.json \
   --parameters PARAMETERS.json --device cpu --backend dgl
 ```
 
-The [problem details](../explorer.md#problem/gnn_link_prediction) list required parameters, defaults and output ports.
+The [problem details](../explorer.md#problem/gnn-link-prediction) list required parameters, defaults and output ports.
 
 [Full formal contract](../contracts/gnn_link_prediction.json)
 

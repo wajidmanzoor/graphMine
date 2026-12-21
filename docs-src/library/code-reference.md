@@ -1,6 +1,6 @@
 # C++ and CUDA code reference
 
-Find a function, understand its contract, and read the implementation in the public C++ and CUDA source. The [pilot catalog](../problem/explorer.md) also lists newer operations and optional Python providers. Their profiles can appear before the corresponding source is public.
+Find a function, understand its contract, and read the implementation in the public C++ and CUDA source. The [pilot catalog](../problem/explorer.md) also lists newer problems and optional Python providers. Their profiles can appear before the corresponding source is public.
 
 [Find a function](api/index.md){ .md-button .md-button--primary }
 [Browse source files](api/files.md){ .md-button }
@@ -13,4 +13,4 @@ Declarations are extracted from the current source, including CUDA files and con
 
 For a conceptual explanation and runnable command templates, start with the [family guides](../problem/taxonomy.md#browse-the-families). For a particular signature, type, or source file, use the generated reference. Research-paper repositories remain linked as [research references](../problem/research.md), separately from the current implementation.
 
-The [C++ guide](cpp-api.md), [Python guide](python.md), and [CLI guide](cli.md) show the supported entry points. Generated symbol documentation does not replace the operation's formal input and output contract.
+The [C++ guide](cpp-api.md), [Python guide](python.md), and [CLI guide](cli.md) show the supported entry points. Generated symbol documentation does not replace the problem's formal input and output contract.
