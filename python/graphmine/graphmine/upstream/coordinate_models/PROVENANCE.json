@@ -1,0 +1,48 @@
+{
+  "providers": {
+    "hb-geo": {
+      "source": "https://github.com/LuckyBoy0517/HB-Geo",
+      "source_commit": "3c2d65ce19199ed963e16d0617003a478b05fa23",
+      "archive_url": "https://codeload.github.com/LuckyBoy0517/HB-Geo/tar.gz/3c2d65ce19199ed963e16d0617003a478b05fa23",
+      "archive_sha256": "af99d87f3173b0457437a67c8ec65710523f3e7b79c7b8cdfb92b1633657e660",
+      "license": "NOASSERTION",
+      "source_changes": false,
+      "scope": "Original gated GAT",
+      "models": {
+        "hb_geo_gat": {
+          "HB-Geo_Osaka/lib/model.py": "8725a7c5791691c69bc084bb21828b0c0091e2d05a46550a059ff0ebfe84aaca"
+        }
+      }
+    },
+    "gt-geo": {
+      "source": "https://github.com/LuckyBoy0517/GT-Geo",
+      "source_commit": "11afee62e645d74fb1dc5b9c2b23fd66175de8f7",
+      "archive_url": "https://codeload.github.com/LuckyBoy0517/GT-Geo/tar.gz/11afee62e645d74fb1dc5b9c2b23fd66175de8f7",
+      "archive_sha256": "72cb1d017efe0e7a4302a8d55796249c73dc4fe3b8234666d7e2d232d806a682",
+      "license": "NOASSERTION",
+      "source_changes": false,
+      "scope": "Original SGFormer1 with MPNN from each of the three model directories",
+      "models": {
+        "gt_geo_1gt": {
+          "1GT/models.py": "9ad0ce17a79ecf615d8cac86ed82cf71018b50a1fab8e7c906af8057b2554ec8",
+          "1GT/ours.py": "b393b3f72b1555a8bee9278b780b5a080c18e308ff977595ccbc1a6388ca127a",
+          "1GT/parse.py": "1be93224a17a381e3d3fae83280dc60b23acd52dc0801d7dd65deaa736717a78"
+        },
+        "gt_geo_2gt": {
+          "2GT/models.py": "8767af4b962c32cf3a5c85e658534cebeaf067aed6af75cd3b0a3d57ad67f190",
+          "2GT/ours.py": "ee00c5ca8da880dfc153f1e4ee19628d59c2dfffaacc3a4cf3a7a2a1360ec885",
+          "2GT/parse.py": "84b8e96e1db14d5d29cb88713e4e1e5a8ae0ef5c0d120ebda4fcc032720c5cea"
+        },
+        "gt_geo_3gt": {
+          "3GT/models.py": "8dba65827e79f01b628134f96f6409871a13a05f894c3f9318798455c421c33f",
+          "3GT/ours.py": "aa1b759650219ef24cc767a6ff5d8c239012b9116ea77c8aa620ccb59402f019",
+          "3GT/parse.py": "84b8e96e1db14d5d29cb88713e4e1e5a8ae0ef5c0d120ebda4fcc032720c5cea"
+        }
+      }
+    }
+  },
+  "torch_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "dgl_core": "Use the DGL CPU build recipe, source and receipt checks from ../dgl/PROVENANCE.json. GraphBolt is excluded.",
+  "adapter": "One supplied anonymous graph. Structural features, training-only scaling, Adam MSE, inverse scaling, fixed seeds and held-out evaluation are GraphMine code. No dataset, original preprocessing pipeline, service or pretrained weights.",
+  "redistribution": "External model files only. No license grant identified in either pinned checkout."
+}

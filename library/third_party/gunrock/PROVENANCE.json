@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/gunrock/gunrock",
+  "commit": "748f79e66cc26762cd3f99422b028e742a737bde",
+  "snapshot": "problems/_sources/gunrock-748f79e66cc2",
+  "archive": "https://codeload.github.com/gunrock/gunrock/tar.gz/748f79e66cc26762cd3f99422b028e742a737bde",
+  "archive_sha256": "1a813964943f02098a40ac79606aa91e58593b2fdd2faaaf433788b78e5f09d8",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/gunrock-748f79e66cc2/LICENSE",
+  "patches": [],
+  "entrypoints": [
+    "bfs::run",
+    "sssp::run",
+    "mst::enactor_t",
+    "kcore::run",
+    "bc::run",
+    "pr::enactor_t",
+    "ppr::enactor_t",
+    "tc::enactor_t",
+    "color::run",
+    "geo::run"
+  ],
+  "namespace": "gunrock",
+  "build": "Original NVIDIA header path with CUDA Toolkit Thrust and CUB. No example CLI, external dependency fetch or modified source. This revision postdates the 2017 framework paper."
+}

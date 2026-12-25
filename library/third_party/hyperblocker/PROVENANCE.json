@@ -1,0 +1,25 @@
+{
+  "source_url": "https://github.com/hsiaoko/HyperBlocker-VLDB2025",
+  "commit": "8f50c31e0a5b796624b9c709e623e503c8aee968",
+  "tag": "vldb2025-paper",
+  "archive_url": "https://codeload.github.com/hsiaoko/HyperBlocker-VLDB2025/tar.gz/8f50c31e0a5b796624b9c709e623e503c8aee968",
+  "archive_sha256": "741eb7086558323afd5c5ab269b19862f78ec8e9c398da9964cfd41085c45a1b",
+  "external_source": "GRAPHMINE_HYPERBLOCKER_SOURCE",
+  "license": "LicenseRef-No-Redistribution-Grant",
+  "license_file": null,
+  "license_note": "The paper release includes no license file. Use separately supplied sources only in a private local evaluation. Do not redistribute the HyperBlocker sources or compiled worker. Retain the MIT notice for yaml-cpp.",
+  "scope": "Explicit exact task=blocking on 1..256 records. Up to 16 rules of 1..16 eq predicates each. Scalar fields with at most 512 encoded bytes. Unicode normalization and missing optional fields use the native contract. Input edges are ignored. No resolution or clustering.",
+  "entrypoint": "ExecutionPlanGenerator::GetExecutionPlan and core/gpu/global_func.cuh::blocking_kernel using equalities_kernel",
+  "patches": [],
+  "build": "Single GPU direct launch of the unmodified rectangular join kernel on the same table twice. One generated YAML equality rule and one original execution plan per launch. No caller strings in YAML. The 256 record cap bounds the ordered self join by MAX_CANDIDATE_COUNT, including self matches.",
+  "yaml_cpp": {
+    "path": "third_party/yaml-cpp",
+    "source_url": "https://github.com/jbeder/yaml-cpp",
+    "commit": "db03655d58c66f31952c772718d0394eac2e5481",
+    "archive_sha256": "26d9f522a4c090042fe05a0ccccb047f17c757a89171b2862a65127127518e97",
+    "external_source": "GRAPHMINE_HYPERBLOCKER_YAML",
+    "license": "MIT",
+    "license_file": "LICENSE"
+  },
+  "verification": "Check plan dimensions, offsets and equality tags. Require exactly one self pair per row, unique symmetric ordered pairs, and valid field comparisons for each returned membership. Restore canonical vertex and rule IDs."
+}

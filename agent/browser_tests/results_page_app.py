@@ -74,7 +74,7 @@ async def seeded_lifespan(application):
                     "mode": "expert", "inputs": {"main": {"kind": "graph", "file_id": uploaded.id}},
                     "plan": {"version": 1, "device": "cpu", "steps": [{
                         "id": "analysis", "problem": result["problem"],
-                        "input": {"input": "main"}, "parameters": parameters,
+                        "input": {"input": "main"}, "parameters": parameters, "bindings": {},
                     }]},
                 })
                 record = await runtime.analytics.create(session.id, body)

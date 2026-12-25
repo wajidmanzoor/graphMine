@@ -1,0 +1,19 @@
+{
+  "source_url": "https://github.com/govertb/GPUGraphLayout",
+  "commit": "9da3af0b7ae72dbfb04b2a7b6eaf28f4d9c13344",
+  "archive_url": "https://codeload.github.com/govertb/GPUGraphLayout/tar.gz/9da3af0b7ae72dbfb04b2a7b6eaf28f4d9c13344",
+  "archive_sha256": "eb5a41318ce3ac27280b4dda32b034f7de59d870bf752eae5ece96933896b76b",
+  "snapshot": "problems/_sources/gpu_layout-9da3af0b7ae7",
+  "license": "AGPL-3.0-only AND LicenseRef-Texas-State-Barnes-Hut",
+  "license_file": "library/third_party/gpugraphlayout/LICENSE",
+  "additional_notice": "library/third_party/gpugraphlayout/BARNES-HUT-NOTICE.txt",
+  "license_note": "The CUDA Barnes-Hut files retain the Texas State notice for academic, research, experimental or personal use. Other uses require contacting the office named in that notice. Local optional integration only.",
+  "entrypoint": "RPGraph::CUDAForceAtlas2::doStep and sync_layout",
+  "scope": "Original Barnes-Hut CUDAForceAtlas2. Two dimensions, unweighted, 2..1024 vertices, 1..65536 simple edges and 1..1000 steps. Explicit forceatlas2. Per-step numeric and tree separation checks. Research use only.",
+  "patches": [
+    {
+      "file": "headless.patch",
+      "purpose": "Build tree only. Exclude the PNG writer include and unused PNG export function because the upstream archive omits the PNGWriter submodule. All layout logic and kernels are unchanged."
+    }
+  ]
+}

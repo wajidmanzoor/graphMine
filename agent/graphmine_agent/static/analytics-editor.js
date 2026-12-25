@@ -33,7 +33,7 @@ window.GraphMineEditor = ({state, W, node, card, refs, runAction, notice, parame
         const current = W.stringify(step.input); if (![...source.options].some(option => option.value === current)) source.append(node("option", {value: current}, "Existing reference or selector (checked on validation)")); source.value = current;
         section.append(node("legend", {}, `${index + 1}. ${c.title}`), source);
         for (const [key, spec] of Object.entries(c.parameters)) if (!(key in (step.bindings || {}))) {
-          const field = parameterControl(key, spec, step.parameters?.[key] ?? spec.default, `visual-${step.id}`); field.querySelectorAll("[data-binding-parameter]").forEach(el => el.remove()); section.append(field);
+          const field = parameterControl(key, spec, step.parameters?.[key] ?? spec.default, `visual-${step.id}`); field.querySelectorAll("[data-binding-parameter]").forEach(el => el.remove()); field.querySelector("[data-parameter]").disabled = false; section.append(field);
         }
         const remove = node("button", {type: "button", class: "quiet danger"}, "Remove step"); remove.onclick = () => {
           try { collect(step.id); if (plan.steps.some(s => s.input.step === step.id || Object.values(s.bindings || {}).some(ref => ref.step === step.id))) throw new Error("Change the dependent steps' inputs before removing this step."); plan.steps.splice(index, 1); render(); } catch (error) { notice(error.message, true); }

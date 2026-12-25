@@ -16,8 +16,10 @@ def main():
     )
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("list")
-    listing.add_argument("--family", help="Select a family from the native catalog")
+    listing.add_argument("--family", help="Select a family from the unified catalog")
     commands.add_parser("families")
+    metadata = commands.add_parser("catalog", help="Print metadata-only Python registrations")
+    metadata.add_argument("--contracts", type=Path, help="Shared native contracts during generation")
     execute = commands.add_parser("run")
     execute.add_argument("problem")
     execute.add_argument("graph", type=Path)
@@ -31,7 +33,11 @@ def main():
     execute.add_argument("--gpu-device", type=int, default=0)
     args = parser.parse_args()
     try:
-        if args.command == "list":
+        if args.command == "catalog":
+            from .catalog import python_catalog
+            contracts = json.loads(args.contracts.read_text())["problems"] if args.contracts else None
+            result = python_catalog(contracts)
+        elif args.command == "list":
             result = list_algorithms(family=args.family)
         elif args.command == "families":
             result = list_families()

@@ -1,8 +1,8 @@
 # Communities & partitions
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
-How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.
+How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Graph HAC returns a binary hierarchy of groups. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.
 
 **Start with this question:** How should vertices be grouped or partitioned?
 
@@ -16,14 +16,19 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 
 - [Disjoint Community Detection](#community_detection)
 - [Seeded Local Community Detection](#seeded_local_community_detection)
-- [Overlapping Community Detection by k-Clique Percolation](#overlapping_community_detection)
+- [Overlapping community detection](#overlapping_community_detection)
 - [Balanced k-Way Graph Partitioning](#balanced_graph_partitioning)
 - [Balanced Hypergraph Partitioning](#hypergraph_partitioning)
 - [Signed Network Structural Balance and Frustration Minimization](#signed_network_structural_balance)
+- [Community quality metrics](#community_quality_metrics)
+- [Graph Voronoi cells](#graph_voronoi_cells)
+- [Approximate maximum cut](#maximum_cut)
+- [Structural similarity clustering](#structural_clustering_scan)
+- [Cluster vertices by average-linkage graph HAC](#graph_hac)
 
 ## Disjoint Community Detection {#community_detection}
 
-Partition all graph vertices into nonoverlapping communities that maximize a declared within-community quality function.
+Partition all graph vertices into nonoverlapping communities using a declared objective or an explicit inference method.
 
 $$
 \mathcal P^*\in\arg\max_{\mathcal P}Q(\mathcal P;G)
@@ -43,9 +48,9 @@ P is a partition and Q is the declared community objective. Heuristic profiles d
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`community-detection`](../explorer.md#problem/community_detection) | `cpp` | — | Parameter dependent |
+| [`community-detection`](../explorer.md#problem/community_detection) | `cpp`, `networkit-label-propagation-lpa`, `lagraph`, `infomap`, `igraph-greedy-modularity-clauset`, `igraph-girvan-newman-edge`, `igraph-walktrap`, `networkit-louvain-leiden-networkit`, `graph-tool` (python; optional), `networkx` (python; optional), `networkx-asynchronous-fluid-communities` (python; optional), `networkx-girvan-newman-edge` (python; optional), `networkx-greedy-modularity-clauset` (python; optional), `networkx-label-propagation-lpa` (python; optional), `networkx-label-propagation-traag` (python; optional), `networkx-louvain-communities-leiden` (python; optional), `sklearn` (python; optional) | `libcugraph-ensemble-clustering-ecg`, `libcugraph-leiden-community-detection`, `libcugraph-louvain-modularity-optimization`, `libcugraph-spectral-modularity`, `libcugraph-spectral-balanced-cut`, `gleiden`, `parallel-louvain`, `parallel-leiden`, `parallel-leiden-plus`, `nx-cugraph` (python; optional) | Parameter dependent |
 
-**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs.
+**`community-detection`** — Undirected modularity or constant Potts objective. Exact mode enumerates partitions with rational objectives; heuristic mode uses seeded positive-gain vertex moves and makes no global-optimum claim. Drop loops and collapse unweighted or sum weighted parallel edges. CPM is internal edge weight minus resolution times within-part vertex pairs. Explicit label_propagation instead calls an upstream label-propagation method and reports modularity as a diagnostic, without a modularity-optimization claim. Explicit louvain and leiden use NetworKit or cuGraph. Explicit ecg uses cuGraph in heuristic modularity mode; explicit walktrap uses the pinned igraph random-walk hierarchy. ECG reports diagnostic modularity on original weights. Explicit infomap uses the two-level map equation and returns independently checked codelength_bits. Explicit spectral uses a normalized-cut spectral relaxation and kmeans; modularity is diagnostic only, with no balance or global-optimum guarantee. Explicit degree_corrected_sbm infers a degree-corrected stochastic block model using graph-tool. It reports the description length in nats and diagnostic modularity.
 
 ### Run it
 
@@ -69,10 +74,27 @@ These papers study this topic. A paper or linked repository does not by itself e
 - cuGraph Louvain modularity optimization — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [gLeiden: Accelerated Community Detection Algorithms Using Directed and Undirected Graphs on GPUs](https://pmc.ncbi.nlm.nih.gov/articles/PMC12987761/). Bioinformatics Advances, 2026 · [Author code](https://github.com/Beenishgul/Leiden).
 - [GPU-Accelerated Multilevel Graph Clustering: A Parallel Perspective on Louvain and Leiden](https://arxiv.org/abs/2608.01503). IEEE IPDPS 2026, 2026 · [Author code](https://github.com/euphoricpoptarts/PennsylvaniaGPUGraphClustering).
+- NetworKit community-detection — unchanged upstream API. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/networkit/networkit).
+- LAGraph CDLP — unchanged upstream API. Pinned LAGraph 1.2.2 source, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
+- [Infomap map equation community detection](https://doi.org/10.1073/pnas.0706851105). PNAS, 2008 · [Author code](https://github.com/mapequation/infomap).
+- [Pinned nx-cugraph community-detection](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- [Label propagation (LPA / CDLP) — NetworkX](https://doi.org/10.1103/PhysRevE.76.036106). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Greedy modularity (Clauset–Newman–Moore) — NetworkX](https://doi.org/10.1103/PhysRevE.70.066111). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Asynchronous fluid communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Fast label propagation (Traag 2023) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Girvan–Newman (edge betweenness) — NetworkX](https://doi.org/10.1073/pnas.122653799). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- louvain_communities / leiden_communities — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_ecg. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_leiden. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Pinned cuGraph cugraph_louvain. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- [Pinned scikit-learn community-detection](https://github.com/scikit-learn/scikit-learn). scikit-learn1.9.1, 2026 · [Author code](https://github.com/scikit-learn/scikit-learn).
+- Legacy original spectral modularity. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- Legacy original balanced-cut spectral clustering. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- graph-tool 2.59 degree-corrected stochastic block model inference. graph-tool 2.59+ds (Ubuntu Noble), 2024 · [Author code](https://graph-tool.skewed.de).
 
 ## Seeded Local Community Detection {#seeded_local_community_detection}
 
-Find a nontrivial low-conductance vertex subset containing a specified seed set.
+Find a nontrivial low-conductance vertex subset containing a specified seed set. Explicit method_parameters.method=networkit_pagerank_nibble selects the unchanged upstream push/sweep with alpha as restart probability and epsilon as local residual threshold. It accepts only simple unit-weight input without isolates and no maximum_volume; results missing a required seed are rejected rather than replaced. This explicit mode does not promise the default seed-first sweep order.
 
 $$
 \min_{S\supseteq S_0}\phi(S),\qquad\phi(S)=\frac{w(S,V\setminus S)}{\min(\operatorname{vol}(S),\operatorname{vol}(V\setminus S))}
@@ -92,9 +114,9 @@ S_0 is the seed set; a nontrivial feasible set is required and volume follows th
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp` | — | Heuristic |
+| [`seeded-local-community`](../explorer.md#problem/seeded_local_community_detection) | `cpp`, `networkit`, `networkx` (python; optional) | `graphblast`, `gunrock` | Heuristic |
 
-**`seeded-local-community`** — Heuristic personalized-PageRank degree-normalized sweep with required seeds first. Returns the lowest defined weighted conductance among feasible prefixes. Exact cut/volume recomputation, no global-optimum claim. Undirected input; reject loops, sum nonnegative parallel weights. If all conductance denominators vanish, return the seeds.
+**`seeded-local-community`** — Heuristic personalized-PageRank degree-normalized sweep with required seeds first. Returns the lowest defined weighted conductance among feasible prefixes. Exact cut/volume recomputation, no global-optimum claim. Undirected input; reject loops, sum nonnegative parallel weights. If all conductance denominators vanish, return the seeds. Explicit method_parameters.method=networkit_pagerank_nibble selects upstream push/sweep, with no maximum_volume and a postcondition requiring every seed.
 
 ### Run it
 
@@ -117,21 +139,21 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Gunrock: GPU Graph Analytics](https://arxiv.org/abs/1701.01170). ACM Transactions on Parallel Computing, 2017 · [Author code](https://github.com/gunrock/gunrock).
 - [GraphBLAST: A High-Performance Linear Algebra-based Graph Framework on the GPU](https://arxiv.org/abs/1908.01407). arXiv; later published in ACM TOPC, 2019 · [Author code](https://github.com/gunrock/graphblast).
 
-## Overlapping Community Detection by k-Clique Percolation {#overlapping_community_detection}
+## Overlapping community detection {#overlapping_community_detection}
 
-Find overlapping communities formed by connected components of the clique-adjacency graph, where two k-cliques are adjacent when they share k-1 vertices.
+Find overlapping groups by exact k-clique percolation or explicit SNAP BigCLAM affiliation learning. Use an undirected simple projection, discarding loops, duplicates and weights. Unassigned vertices are outside all extracted groups before display filtering.
 
 $$
-C_i\sim C_j\iff |C_i\cap C_j|=k-1
+C_i\sim C_j\iff |C_i\cap C_j|=k-1 \quad\text{or}\quad u\in A_c\iff F_{uc}\geq\sqrt{2m}/n
 $$
 
-Each C_i is a k-clique; connected components of this clique-adjacency graph induce overlapping communities.
+Clique percolation joins k-cliques by overlap. BigCLAM fits nonnegative strengths F on n vertices and m simple edges. Each displayed factor must contain at least three members.
 
-**Example question:** “Find overlapping communities joined through shared cliques.”
+**Example question:** “Which groups overlap under a clique rule or a learned affiliation model?”
 
 **Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
 
-**Guarantee.** All qualifying k-cliques and their components are computed exactly.
+**Guarantee.** Exact for clique percolation. BigCLAM is a learned estimate without optimality or convergence guarantees.
 
 **Required outputs:** `communities`, `community_ids_by_vertex`.
 
@@ -139,9 +161,9 @@ Each C_i is a k-clique; connected components of this clique-adjacency graph indu
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp` | — | Exact |
+| [`overlapping-communities`](../explorer.md#problem/overlapping_community_detection) | `cpp`, `snap`, `networkx` (python; optional) | — | Parameter dependent |
 
-**`overlapping-communities`** — Exact k-clique percolation. Undirected simple projection; discard loops and duplicates. Communities can overlap. Unassigned vertices are outside all percolation communities before minimum-size display filtering.
+**`overlapping-communities`** — Find overlapping groups by exact k-clique percolation or explicit SNAP BigCLAM affiliation learning. Use an undirected simple projection, discarding loops, duplicates and weights. Unassigned vertices are outside all extracted groups before display filtering.
 
 ### Run it
 
@@ -160,7 +182,8 @@ The [problem details](../explorer.md#problem/overlapping_community_detection) li
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- k-clique percolation (CPM) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- SNAP BigCLAM overlapping communities. Research reference, date not recorded · [Author code](https://github.com/snap-stanford/snap).
 
 ## Balanced k-Way Graph Partitioning {#balanced_graph_partitioning}
 
@@ -184,7 +207,7 @@ The partition has a declared number of nonempty parts and balance bounds. Other 
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp` | — | Exact |
+| [`balanced-partitioning`](../explorer.md#problem/balanced_graph_partitioning) | `cpp`, `metis`, `kahip`, `kaminpar`, `networkx-greedy-node-swap` (python; optional), `networkx-kernighan-lin-bisection` (python; optional), `networkx-lukes-tree-partitioning` (python; optional), `networkx-spectral-modularity-bipartition` (python; optional), `scipy` (python; optional) | — | Exact |
 
 **`balanced-partitioning`** — Exact bounded partition search with nonempty parts and both lower and upper balance limits. Undirected input, nonnegative edge weights, loop removal and duplicate collapse or weighted sum. Normalized cut sums each part boundary divided by its declared balance size. Decimal-rational imbalance tolerance; exact objective and infeasibility certificates.
 
@@ -208,6 +231,13 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [G-kway: Multilevel GPU-Accelerated k-way Graph Partitioner using Task Graph Parallelism](https://doi.org/10.1145/3649329.3656238). ACM/IEEE DAC 2024 (journal version: ACM TODAES 2025), 2024.
 - [HyperG: Multilevel GPU-Accelerated k-way Hypergraph Partitioner](https://doi.org/10.1145/3658617.3697551). ACM/IEEE ICCAD 2024, 2024.
 - [iG-kway: Incremental k-way Graph Partitioning on GPU](https://www.researchgate.net/publication/395608469_iG-kway_Incremental_k-way_Graph_Partitioning_on_GPU). ACM/IEEE DAC 2025, 2025.
+- METIS multilevel k-way partitioning — unchanged upstream API. Pinned METIS source, 2026 · [Author code](https://github.com/KarypisLab/METIS).
+- [Kernighan–Lin bisection — NetworkX](https://doi.org/10.1002/j.1538-7305.1970.tb01770.x). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Lukes tree partitioning — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Spectral modularity bipartition / greedy node swap — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- KaHIP multilevel partitioning. Research reference, date not recorded · [Author code](https://github.com/KaHIP/KaHIP).
+- KaMinPar multilevel partitioning. Research reference, date not recorded · [Author code](https://github.com/KaHIP/KaMinPar).
+- NetworkX greedy node-swap bipartition. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Balanced Hypergraph Partitioning {#hypergraph_partitioning}
 
@@ -231,9 +261,9 @@ lambda_e counts parts touched by hyperedge e. Connectivity mode uses lambda_e mi
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp` | — | Exact |
+| [`hypergraph-partitioning`](../explorer.md#problem/hypergraph_partitioning) | `cpp`, `mt-kahypar`, `kahypar`, `hgnn-part` (python; optional), `scipy` (python; optional) | `axoncuda`, `ghypart`, `fastpartitioner`, `hyspecpro` (python; optional) | Exact |
 
-**`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets.
+**`hypergraph-partitioning`** — Exact native enumeration of nonempty parts, optimizing weighted cut-net or connectivity-minus-one without graph projection. Exact rational vertex and hyperedge weights, decimal imbalance tolerance and upper part-weight bound. Certified infeasibility when no partition qualifies; exponential search obeys work budgets. Explicit FastPartitioner refines a round-robin partition with one GPU cut-net pass on unit weights. Explicit gHyPart runs UVM bipartitioning on even unit inputs without isolates. Explicit AxonCUDA optimizes connectivity minus one on larger unit inputs using Mt-KaHyPar initialization and CUDA refinement. All GPU methods require nonempty parts satisfying the exact balance bound.
 
 ### Run it
 
@@ -257,6 +287,8 @@ These papers study this topic. A paper or linked repository does not by itself e
 - FastPartitioner GPU hypergraph refinement — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/sparcityeu/FastPartitioner).
 - [HGNN-Part: A High-Quality Hypergraph Partitioner Based on Hypergraph Generative Model](https://doi.org/10.23919/DATE69613.2026.11539511). DATE 2026, 2026 · [Author code](https://github.com/THU-numbda/HGNN-Part).
 - [HySpecPro: Scalable Hypergraph Partitioning via Spectral Projection Optimization](https://arxiv.org/abs/2607.00055). Research preprint, 2026 · [Author code](https://github.com/NVlabs/HySpecPro).
+- [Mt-KaHyPar deterministic multilevel hypergraph partitioning](https://arxiv.org/abs/2106.08696). Pinned Mt-KaHyPar 1.7.1 source, 2026 · [Author code](https://github.com/kahypar/mt-kahypar).
+- [KaHyPar multilevel hypergraph partitioning](https://doi.org/10.1145/3529090). Pinned KaHyPar source, 2026 · [Author code](https://github.com/kahypar/kahypar).
 
 ## Signed Network Structural Balance and Frustration Minimization {#signed_network_structural_balance}
 
@@ -280,7 +312,7 @@ s is the edge sign. Zero disagreement certifies two-faction balance.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp` | — | Exact |
+| [`signed-balance`](../explorer.md#problem/signed_network_structural_balance) | `cpp`, `networkx` (python; optional) | `graphbplus`, `ecl-sgb` | Exact |
 
 **`signed-balance`** — Exact signed parity balance test and bounded rational frustration minimization. Every edge type is positive or negative. Undirected input; drop loops, reject contradictory parallel signs and collapse unweighted or sum weighted parallels. Zero-cost violations still make the network structurally unbalanced.
 
@@ -303,3 +335,224 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Discovering and Balancing Fundamental Cycles in Large Signed Graphs](https://doi.org/10.1145/3458817.3476153). ACM/IEEE SC 2021, 2021 · [Author code](https://github.com/burtscher/graphBplus).
 - [Signed Graph Balancing in Linear Time](https://doi.org/10.1145/3818671.3818675). ACM GPGPU 2026 (18th Workshop on General Purpose Processing Using GPU), 2026 · [Author code](https://github.com/burtscher/ECL-SGB).
+
+## Community quality metrics {#community_quality_metrics}
+
+Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.
+
+$$
+Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition.
+
+**Example question:** “Compute community quality metrics.”
+
+**Input assumptions.** direction: undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`community-quality-metrics`](../explorer.md#problem/community_quality_metrics) | `networkit`, `networkx` (python; optional) | `libcugraph-cut-statistics`, `libcugraph` | Exact |
+
+**`community-quality-metrics`** — Modularity, unweighted coverage/performance, or subset conductance and cut size on simple undirected topology. Drop loops; collapse unit edges or sum nonnegative weighted strengths. Partition mode requires disjoint groups covering all vertices; cut mode requires a nonempty proper subset. Edgeless modularity is zero and coverage is null; performance for fewer than two vertices is one. These measure supplied groups and do not optimize a partition. Explicit modularity, edge_cut and ratio_cut modes return only the named original upstream partition metric; they require a complete partition. Backend-specific supported metrics are declared.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run community-quality-metrics INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend networkit
+```
+
+The [problem details](../explorer.md#problem/community_quality_metrics) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/116_community_quality_metrics/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Modularity, conductance, coverage, cut ratios — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Modularity, edge cut and ratio cut at resolution1. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+
+## Graph Voronoi cells {#graph_voronoi_cells}
+
+Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+$$
+Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+**Example question:** “Compute graph voronoi cells.”
+
+**Input assumptions.** direction: directed or undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-voronoi-cells`](../explorer.md#problem/graph_voronoi_cells) | `networkx` (python; optional) | — | Exact |
+
+**`graph-voronoi-cells`** — Exact nearest-center Voronoi cells by multi-source Dijkstra on directed or undirected nonnegative weighted topology. Drop loops, retain minimum parallel length, require at least one center, and separate unreachable vertices. Ties may choose any closest center; restore original typed IDs.
+
+### Run it
+
+Install the selected Python backend and its dependencies. Supply the graph or other input in `INPUT.json` and the problem parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-python run graph-voronoi-cells INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend networkx
+```
+
+The [problem details](../explorer.md#problem/graph_voronoi_cells) list required parameters, defaults and output ports.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/117_graph_voronoi_cells/problem.json)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Graph Voronoi cells (multi-source Dijkstra) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Approximate maximum cut {#maximum_cut}
+
+Approximate a maximum-weight cut of an undirected graph. Drop loops, treat missing weights as one and sum parallel edges. Keep signed weights and isolates. Return both vertex sides with original typed IDs and the recomputed crossing weight. The seeded one_exchange method uses the selected library’s single-vertex local search. NetworkX also supports randomized partitioning and MQLib supports Burer2002 rank-two search. No optimality certificate or approximation ratio is supplied.
+
+$$
+cut(S) = sum of weights with exactly one endpoint in S
+$$
+
+Choose two disjoint sides covering every vertex. Maximize the crossing weight. Local search and rank-two optimization provide feasible estimates without a guarantee.
+
+**Example question:** “Compute approximate maximum cut.”
+
+**Input assumptions.** direction: undirected; weights: optional; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** approximate
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`maximum-cut`](../explorer.md#problem/maximum_cut) | `mqlib`, `networkx` (python; optional) | — | Approximate |
+
+**`maximum-cut`** — Approximate a maximum-weight cut of an undirected graph. Drop loops, treat missing weights as one and sum parallel edges. Keep signed weights and isolates. Return both vertex sides with original typed IDs and the recomputed crossing weight. The seeded one_exchange method uses the selected library’s single-vertex local search. NetworkX also supports randomized partitioning and MQLib supports Burer2002 rank-two search. No optimality certificate or approximation ratio is supplied.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run maximum-cut INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend mqlib
+```
+
+The [problem details](../explorer.md#problem/maximum_cut) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/118_maximum_cut/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Goemans–Williamson, local search heuristics — NetworkX](https://doi.org/10.1145/227683.227684). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- MQLib maximum cut with Baseline and Burer2002. Research reference, date not recorded · [Author code](https://github.com/MQLib/MQLib).
+
+## Structural similarity clustering {#structural_clustering_scan}
+
+SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.
+
+$$
+sigma(u,v)=|N[u] intersection N[v]| / sqrt(|N[u]| |N[v]|). A core vertex has at least mu vertices in its closed epsilon-neighborhood.
+$$
+
+Original GBBS naive SCAN evaluates sigma and epsilon in float32. Core components form clusters; border vertices retain every adjacent qualifying cluster. Vertices without memberships are unassigned.
+
+**Example question:** “Which vertices form groups with similar local neighborhoods, including overlapping border members?”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** numerical
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`structural-clustering-scan`](../explorer.md#problem/structural_clustering_scan) | `gbbs`, `ppscan` | — | Numerical |
+
+**`structural-clustering-scan`** — SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run structural-clustering-scan INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/structural_clustering_scan) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/128_structural_clustering_scan/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- GBBS / Structural similarity clustering. Research reference, date not recorded · [Author code](https://github.com/ParAlg/gbbs).
+- ppSCAN structural clustering. Research reference, date not recorded · [Author code](https://github.com/RapidsAtHKUST/ppSCAN).
+
+## Cluster vertices by average-linkage graph HAC {#graph_hac}
+
+Build a binary hierarchy by approximate average-linkage clustering on a connected undirected graph. Use unit ties or edge weights as similarities. Drop loops and keep the strongest parallel edge. Missing pairs have similarity zero. Return typed leaves and merges in upstream order, with realized and best available average similarities. Each merge must achieve at least 10/11 of the best available average.
+
+$$
+s(A,B)=\frac{\sum_{u\in A,v\in B}w_{uv}}{|A||B|},\quad 11s(A,B)\ge 10\max_{C\ne D}s(C,D)
+$$
+
+A and B are the two merged clusters. C and D range over current clusters before that merge. Missing ties contribute zero.
+
+**Example question:** “Which pairs of groups merge at each level under average linkage?”
+
+**Input assumptions.** direction: undirected; weights: optional nonnegative; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Approximate. Replay every merge with exact binary64 inputs to verify this local quality bound. No global optimum or monotone ordering guarantee.
+
+**Required outputs:** `leaves`, `merges`, `root`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-hac`](../explorer.md#problem/graph_hac) | `gbbs-parhac`, `parhac` | — | Approximate |
+
+**`graph-hac`** — Build a binary hierarchy by approximate average-linkage clustering on a connected undirected graph. Use unit ties or edge weights as similarities. Drop loops and keep the strongest parallel edge. Missing pairs have similarity zero. Return typed leaves and merges in upstream order, with realized and best available average similarities. Each merge must achieve at least 10/11 of the best available average.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run graph-hac INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend gbbs-parhac
+```
+
+The [problem details](../explorer.md#problem/graph_hac) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/139_graph_hac/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [GBBS parallel average-linkage clustering](https://github.com/ParAlg/gbbs). ParAlg, 2021 · [Author code](https://github.com/ParAlg/gbbs).
+- [ParHAC on Aspen and CPAM](https://github.com/ParAlg/ParHAC). ParAlg, 2023 · [Author code](https://github.com/ParAlg/ParHAC).

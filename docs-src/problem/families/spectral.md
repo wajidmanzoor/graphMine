@@ -1,6 +1,6 @@
 # Spectral & topology
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Eigenvectors, smoothing signals over the graph, or shape across thresholds. Compute Laplacian eigenpairs, denoise graph signals, or track topological features through a filtration.
 
@@ -17,6 +17,9 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Graph Laplacian Eigenpairs](#graph_laplacian_eigenpairs)
 - [Graph Signal Denoising and Trend Filtering](#graph_signal_denoising)
 - [Flag-Complex Persistent Homology](#persistent_homology)
+- [Resistance distance and Kemeny constant](#resistance_distance)
+- [Laplacian spectral embedding](#spectral_embedding)
+- [Spectral graph wavelets](#graph_wavelets)
 
 ## Graph Laplacian Eigenpairs {#graph_laplacian_eigenpairs}
 
@@ -40,7 +43,7 @@ L is the combinatorial or symmetric normalized Laplacian specified by the contra
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp` | — | Numerical |
+| [`laplacian-eigenpairs`](../explorer.md#problem/graph_laplacian_eigenpairs) | `cpp`, `networkx` (python; optional), `scipy` (python; optional), `scipy-lanczos-lobpcg-sparse-eigensolvers` (python; optional), `scipy-lobpcg` (python; optional) | `cupy-cupy-numpy-compatible` (python; optional), `cupy-lanczos-lobpcg-sparse` (python; optional), `cupy-lobpcg` (python; optional) | Numerical |
 
 **`laplacian-eigenpairs`** — Native LAPACK symmetric eigensolver with independently recomputed absolute residual and orthogonality checks. Combinatorial or symmetric-normalized Laplacian, including isolates. Undirected input; reject loops and negative weights, sum parallel weights. Dense solver uses work budgets; no iteration parameter.
 
@@ -64,6 +67,12 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
 - [CuPy: A NumPy-Compatible Library for NVIDIA GPU Calculations](https://learningsys.github.io/nips17/schedule.html). LearningSys workshop at NIPS 2017, 2017 · [Author code](https://github.com/cupy/cupy).
+- [Pinned SciPy laplacian-eigenpairs scipy-lanczos-lobpcg-sparse-eigensolvers](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
+- [Pinned SciPy laplacian-eigenpairs scipy-lobpcg](https://github.com/scipy/scipy). SciPy1.18.1, 2026 · [Author code](https://github.com/scipy/scipy).
+- [Pinned CuPy Laplacian eigenpairs cupy-lanczos-lobpcg-sparse](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- [Pinned CuPy Laplacian eigenpairs cupy-lobpcg](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- [Pinned CuPy Laplacian eigenpairs cupy-cupy-numpy-compatible](https://github.com/cupy/cupy). CuPy14.2.0, 2026 · [Author code](https://github.com/cupy/cupy).
+- laplacian_spectrum / laplacian_matrix + eigh — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Signal Denoising and Trend Filtering {#graph_signal_denoising}
 
@@ -87,9 +96,9 @@ y is the observed signal; R is the declared graph-difference regularizer.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp` | — | Numerical |
+| [`graph-signal-denoising`](../explorer.md#problem/graph_signal_denoising) | `cpp`, `cvxpy` (python; optional) | `gunrock-gtf` | Numerical |
 
-**`graph-signal-denoising`** — Minimize half squared signal error plus Laplacian quadratic, weighted total variation, or explicit graph-trend penalty. Native positive-definite solve or accelerated feasible-dual optimization; tolerance bounds objective gap, with a separate L2 solution-error bound. Undirected input, no loops, nonnegative summed parallel weights.
+**`graph-signal-denoising`** — Minimize half squared signal error plus Laplacian quadratic, weighted total variation, or explicit graph-trend penalty. CPU solvers cover all regularizers. Gunrock supports scalar order-zero penalties on GPU. Tolerance bounds the objective gap with a separate L2 solution-error bound. Undirected input, no loops, nonnegative summed parallel weights.
 
 ### Run it
 
@@ -134,9 +143,9 @@ The flag-complex filtration yields birth/death intervals over the declared prime
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp` | — | Exact |
+| [`persistent-homology`](../explorer.md#problem/persistent_homology) | `cpp`, `ripser`, `gudhi` (python; optional) | `ripserpp` | Exact |
 
-**`persistent-homology`** — Exact sparse boundary reduction of a flag complex over a declared prime field. Vertices start at zero; include cofaces needed to compute deaths in requested dimensions. Undirected input; reject loops, require nonnegative weights, keep minimum parallel filtration. Optional cutoff marks unpaired intervals right-censored.
+**`persistent-homology`** — Exact persistence of a flag complex over a declared prime field. Vertices start at zero; include cofaces needed to compute deaths in requested dimensions. Undirected input; reject loops, require nonnegative weights, keep minimum parallel filtration. Optional cutoff marks unpaired intervals right-censored.
 
 ### Run it
 
@@ -156,3 +165,137 @@ The [problem details](../explorer.md#problem/persistent_homology) list required 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [GPU-Accelerated Computation of Vietoris-Rips Persistence Barcodes](https://arxiv.org/abs/2003.07989). arXiv, revised 2026, 2020 · [Author code](https://github.com/simonzhang00/ripser-plusplus).
+- Original ripser persistent cohomology CLI. Research reference, date not recorded · [Author code](https://github.com/Ripser/ripser).
+- Original ripserpp persistent cohomology CLI. Research reference, date not recorded · [Author code](https://github.com/simonzhang00/ripser-plusplus).
+
+## Resistance distance and Kemeny constant {#resistance_distance}
+
+Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance is defined by the Laplacian pseudoinverse. Compute Kemeny from the transition spectrum or explicitly select networkit-kemeny for checked stationary weighting of pairwise commute times. Restore typed endpoint IDs.
+
+$$
+Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance uses the Laplacian pseudoinverse; Kemeny uses the weighted random-walk transition spectrum. Restore typed endpoint IDs.
+
+**Example question:** “Compute resistance distance and kemeny constant.”
+
+**Input assumptions.** direction: undirected; weights: optional nonnegative; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`resistance-distance`](../explorer.md#problem/resistance_distance) | `networkit`, `networkit-kemeny`, `networkx` (python; optional) | — | Exact |
+
+**`resistance-distance`** — Numerical effective resistance pairs or Kemeny constant of a connected undirected conductance graph. Drop loops and sum positive parallel conductances, using unit conductance when absent. Resistance is defined by the Laplacian pseudoinverse. Compute Kemeny from the transition spectrum or explicitly select networkit-kemeny for checked stationary weighting of pairwise commute times. Restore typed endpoint IDs.
+
+### Run it
+
+After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-native run resistance-distance INPUT.json \
+  --parameters PARAMETERS.json --device cpu
+```
+
+The [problem details](../explorer.md#problem/resistance_distance) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/123_resistance_distance/problem.json) · [Native API and implementation](../../library/code-reference.md)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- Resistance distance, Kemeny constant — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+
+## Laplacian spectral embedding {#spectral_embedding}
+
+NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
+
+$$
+NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
+$$
+
+G=(V,E) is the normalized graph; vertex identifiers are the original typed IDs. NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
+
+**Example question:** “Compute laplacian spectral embedding.”
+
+**Input assumptions.** direction: undirected; weights: ignored; timestamps: ignored; vertex attributes: as declared; edge attributes: as declared.
+
+**Guarantee.** exact
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`spectral-embedding`](../explorer.md#problem/spectral_embedding) | `networkx` (python; optional), `sklearn` (python; optional) | — | Exact |
+
+**`spectral-embedding`** — NetworkX unnormalized-Laplacian spectral layout of an undirected nonnegative-strength graph. Drop loops and sum parallel strengths; retain isolates. Return the smallest nonconstant eigenvectors centered and rescaled by NetworkX to the requested scale. Repeated eigenvalues permit nonunique rotations/signs; dimensions must be smaller than vertex count.
+
+### Run it
+
+Install the selected Python backend and its dependencies. Supply the graph or other input in `INPUT.json` and the problem parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-python run spectral-embedding INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend networkx
+```
+
+The [problem details](../explorer.md#problem/spectral_embedding) list required parameters, defaults and output ports.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/124_spectral_embedding/problem.json)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Laplacian eigenmaps — NetworkX](https://doi.org/10.1162/089976603321780317). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [Pinned scikit-learn spectral-embedding](https://github.com/scikit-learn/scikit-learn). scikit-learn1.9.1, 2026 · [Author code](https://github.com/scikit-learn/scikit-learn).
+
+## Spectral graph wavelets {#graph_wavelets}
+
+Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.
+
+$$
+For L=U diag(lambda) U^T and signal x, output h(L)x and g(t_j L)x. g(z)=z exp(-z); h(lambda)=1.2/e exp(-(lambda/(0.4*lmax/lowpass_factor))^4).
+$$
+
+L is the declared combinatorial or symmetric-normalized Laplacian, with zero rows for isolates. t_j are explicit positive scales or the original upstream logarithmic scales. Coefficient vectors start with lowpass and follow the returned filter order. Full spectral float64 computation is checked against the requested basis tolerance.
+
+**Example question:** “How does this vertex signal vary across graph-wavelet scales?”
+
+**Input assumptions.** direction: undirected; weights: nonnegative strength optional unit default; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Exact mathematical spectral method through the full eigenbasis; numerical float64 result, not exact arithmetic. Chebyshev approximation is unsupported.
+
+**Required outputs:** `coefficients`, `filters`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`graph-wavelets`](../explorer.md#problem/graph_wavelets) | `pygsp` (python; optional) | — | Exact |
+
+**`graph-wavelets`** — Spectral Mexican-hat graph-wavelet analysis of a finite scalar signal on an undirected nonnegative-strength graph. Reject loops, sum parallel strengths, use unit strength when absent and retain isolates. Use a full float64 Laplacian eigenbasis with explicit residual and orthogonality checks; combinatorial or symmetric-normalized Laplacian with zero isolated rows. Return each original typed vertex with low-pass and ordered wavelet coefficients, plus filter scales. At least one positive edge is required. Exact spectral method; no Chebyshev approximation or exact-arithmetic claim.
+
+### Run it
+
+Install the selected Python backend and its dependencies. Supply the graph or other input in `INPUT.json` and the problem parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-python run graph-wavelets INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend pygsp
+```
+
+The [problem details](../explorer.md#problem/graph_wavelets) list required parameters, defaults and output ports.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/127_graph_wavelets/problem.json)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Spectral graph wavelets through the original PyGSP MexicanHat filter bank](https://doi.org/10.1016/j.acha.2010.04.005). Applied and Computational Harmonic Analysis, 2011 · [Author code](https://github.com/epfl-lts2/pygsp).

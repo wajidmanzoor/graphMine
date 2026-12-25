@@ -1,0 +1,12 @@
+set(_orca_root "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/orca")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+    "${_orca_root}/PROVENANCE.json" "${_orca_root}/SOURCE_LOCK.json")
+if(GRAPHMINE_WITH_ORCA)
+  file(GLOB _orca_inputs CONFIGURE_DEPENDS "${_orca_root}/upstream/*")
+  list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS ${_orca_inputs})
+  add_executable(graphmine_orca_worker "${_orca_root}/upstream/orca.cpp")
+  set_target_properties(graphmine_orca_worker PROPERTIES OUTPUT_NAME graphmine-worker-orca)
+  target_compile_features(graphmine_orca_worker PRIVATE cxx_std_17)
+  install(TARGETS graphmine_orca_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_orca_root}/upstream/LICENSE.txt" DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/orca")
+endif()

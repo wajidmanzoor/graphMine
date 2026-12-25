@@ -1,0 +1,10 @@
+{
+  "commit": "db7fb2355ac68c3cf96dd2b672ead516c33bf50f",
+  "archive_sha256": "005c508e406a45d35d50a9586aa4cc44ec88df55200cab11666f5b0efdad1a04",
+  "files": {
+    "ECLgraph.h": "b0ad232ad5a06253b6cbea4e803c740342f0d0e8ba268cdc502f134f0485ec47",
+    "LICENSE": "d17a054e8d10a352cda7224c0668dfcc031cceebdd47dcd14beeeae65121d490",
+    "MG-MIS_10.cu": "c7fcdd3cd1b549e7d8aad5fac213b2be186798076480627714dc00a24750075f",
+    "README.md": "3172ce1ca4794fc33f27db4692784a4ccd35bd834a4ff77238caa244b8b66fca"
+  }
+}

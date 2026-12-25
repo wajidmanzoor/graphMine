@@ -1,0 +1,19 @@
+{
+  "source_url": "https://github.com/tanjary21/APSP_GPU",
+  "commit": "92935ab3a16c59dccb948da8f198381881793e19",
+  "archive": "https://codeload.github.com/tanjary21/APSP_GPU/tar.gz/92935ab3a16c59dccb948da8f198381881793e19",
+  "archive_sha256": "0f0aec5424e78f1fdc799a193b9f0034b4343c4fcb9c769da67bc09764aa53d9",
+  "source_files": {
+    "apsp.py": "7d39ed076f845fe794e7dee526eee94f1b3981490babcb6e62b464f193dd3eda"
+  },
+  "entrypoint": "apsp.FW_GPU",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "delivery": "External verified source, no solver bytes in the wheel. Set GRAPHMINE_APSP_GPU_SOURCE to the original file.",
+  "dependencies": {
+    "torch": "2.8.0",
+    "tested_cuda": "12.6",
+    "networkx": "3.7"
+  },
+  "scope": "Explicit GPU. Integer tensor closure on 1..256 vertices, at most 262144 stored edges. Nonnegative integer lengths with n*max_cost<2^53 or unit mode. Minimum parallel weights, no loops, zero diagonal, unreachable null."
+}

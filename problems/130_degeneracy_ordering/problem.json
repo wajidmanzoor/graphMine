@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "degeneracy_ordering",
+  "name": "Degeneracy ordering",
+  "category": "dense",
+  "problem_statement": "Return a complete degeneracy-bounded peeling order and its maximum number of later neighbors on a simple undirected graph. Drop loops, collapse parallel edges, ignore weights, and preserve isolated vertices and typed IDs. GBBS uses original Julienne bucket peeling; it is not the CSV-named sequential Matula-Beck implementation. Tied vertices may be emitted in any valid order.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Return a complete degeneracy-bounded peeling order and its maximum number of later neighbors on a simple undirected graph. Drop loops, collapse parallel edges, ignore weights, and preserve isolated vertices and typed IDs. GBBS uses original Julienne bucket peeling; it is not the CSV-named sequential Matula-Beck implementation. Tied vertices may be emitted in any valid order."
+    ]
+  },
+  "problem_inputs": [],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "ordering",
+      "type": "table",
+      "description": "Typed table output."
+    },
+    {
+      "name": "degeneracy",
+      "type": "scalar",
+      "description": "Typed scalar output."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Return a complete degeneracy-bounded peeling order and its maximum number of later neighbors on a simple undirected graph. Drop loops, collapse parallel edges, ignore weights, and preserve isolated vertices and typed IDs. GBBS uses original Julienne bucket peeling; it is not the CSV-named sequential Matula-Beck implementation. Tied vertices may be emitted in any valid order.",
+    "exactness": "exact",
+    "normalization": "Return a complete degeneracy-bounded peeling order and its maximum number of later neighbors on a simple undirected graph. Drop loops, collapse parallel edges, ignore weights, and preserve isolated vertices and typed IDs. GBBS uses original Julienne bucket peeling; it is not the CSV-named sequential Matula-Beck implementation. Tied vertices may be emitted in any valid order.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

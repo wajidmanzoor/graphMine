@@ -89,12 +89,12 @@ def candidate_menu(cards, profiles, question, entities=(), *, selected=(), suppl
         for key, profile in profiles.items():
             if alias is not None and key != alias:
                 continue
-            if not eligible(card, profile, requested)[0]:
-                continue
             stated = explicit_parameters(card, question, entities, key)
             if selected and card["id"] == selected[0]:
                 selected_values = (supplied or {}).get(selected[0])
                 stated.update(selected_values if isinstance(selected_values, dict) else supplied or {})
+            if not eligible(card, profile, {**requested, "parameters": stated})[0]:
+                continue
             values = defaults(card, stated)
             variants = [values]
             for name, spec in card["parameters"].items():

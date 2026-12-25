@@ -1,0 +1,21 @@
+{
+  "upstream": "https://github.com/Jokeren/gBolt",
+  "commit": "83774d171c99fc22756d790c39d0158ec613e786",
+  "source_form": "unchanged pinned public git submodule",
+  "license": "BSD-2-Clause",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "d3d5a59aa8b207aa861e8348a149223b85e8815ed29b3edb31a82676e2fe2708",
+  "dependencies": {
+    "cxxopts": {
+      "commit": "a0de9f3ba1035a3c4f5ffcd960cb94e4e12d40c5",
+      "license": "MIT",
+      "license_path": "upstream/extern/cxxopts/LICENSE"
+    }
+  },
+  "patches": [],
+  "build_notes": [
+    "Unchanged upstream CMake builds serial executable. Jemalloc is optional and not linked.",
+    "CMake policy floor 3.5 permits legacy minimum declaration; compiler -include limits supplies omitted standard header in pinned cxxopts without source changes.",
+    "Upstream configure_file rewrites its tracked config.h to identical bytes; all tracked upstream and cxxopts bytes verified before/after build."
+  ]
+}

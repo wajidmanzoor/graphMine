@@ -68,6 +68,10 @@ TYPE_ROLES = {
 # Field meanings for open table outputs are problem-specific, not inferred
 # from a numeric value or an arbitrary uploaded column name.
 TABLE_ROLES = {
+    "distance-oracle": {"source": ENTITY, "target": ENTITY, "distance": role("order", unit="hops")},
+    "gnn-link-prediction": {"source": ENTITY, "target": ENTITY, "score": role("score", signed=False, higher_is_better=True)},
+    "graph-hac": {"vertex": ENTITY, "cluster": GROUP, "left": GROUP, "right": GROUP, "size": METRIC},
+    "nucleus-decomposition": {"vertices[]": ENTITY, "nucleus_number": METRIC, "initial_support": METRIC},
     "node-lookup": {"id": ENTITY},
     "neighbors": {"vertex": ENTITY, "id": ENTITY, "distance": role("order", unit="hops")},
     "common-neighbors": {"vertex": ENTITY, "id": ENTITY},

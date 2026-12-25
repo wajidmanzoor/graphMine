@@ -1,0 +1,76 @@
+{
+  "upstream": "https://github.com/pnnl/ripples",
+  "source_commit": "82b20dc261ea8d097ecd31c2d2ad07c218abc488",
+  "license": "LicenseRef-Ripples",
+  "license_file": "upstream/LICENSE.rst",
+  "source_form": "Unchanged original include tree plus upstream license and README. SOURCE_LOCK.json binds each vendored byte.",
+  "dependencies": [
+    {
+      "name": "trng4",
+      "repository": "rabauke/trng4",
+      "commit": "16a7aa2f5b8e404fcf77da2fcab0b652678a43b5",
+      "archive_url": "https://codeload.github.com/rabauke/trng4/tar.gz/16a7aa2f5b8e404fcf77da2fcab0b652678a43b5",
+      "archive_sha256": "57782b305ee53cf9939195d7462e2dabd14ff36e398c4d3a5329373f419f7588",
+      "source": "/tmp/graphmine-ripples-preflight/trng4-16a7aa2f5b8e404fcf77da2fcab0b652678a43b5"
+    },
+    {
+      "name": "spdlog",
+      "repository": "gabime/spdlog",
+      "commit": "ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36",
+      "archive_url": "https://codeload.github.com/gabime/spdlog/tar.gz/ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36",
+      "archive_sha256": "3430bf46c205be0022e5f66c578b91c7f274ca9ce171256494223cca9102e22a",
+      "source": "/tmp/graphmine-ripples-preflight/spdlog-ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36"
+    },
+    {
+      "name": "json",
+      "repository": "nlohmann/json",
+      "commit": "db78ac1d7716f56fc9f1b030b715f872f93964e4",
+      "archive_url": "https://codeload.github.com/nlohmann/json/tar.gz/db78ac1d7716f56fc9f1b030b715f872f93964e4",
+      "archive_sha256": "048aa963b1d551b99c8a4c05d8e666d50c282ba745623ac1c98c6c3300af38cf",
+      "source": "/tmp/graphmine-ripples-preflight/json-db78ac1d7716f56fc9f1b030b715f872f93964e4"
+    },
+    {
+      "name": "CLI11",
+      "repository": "CLIUtils/CLI11",
+      "commit": "5ce8958c7e3d2c871d1ba3180a4e4f1543eece4a",
+      "archive_url": "https://codeload.github.com/CLIUtils/CLI11/tar.gz/5ce8958c7e3d2c871d1ba3180a4e4f1543eece4a",
+      "archive_sha256": "ccff8c6578cbe4d88464e9ae68c18cdfed26b8972149d3137b937f38e5a23a32",
+      "source": "/tmp/graphmine-ripples-preflight/CLI11-5ce8958c7e3d2c871d1ba3180a4e4f1543eece4a"
+    },
+    {
+      "name": "fmt",
+      "repository": "fmtlib/fmt",
+      "commit": "a33701196adfad74917046096bf5a2aa0ab0bb50",
+      "archive_url": "https://codeload.github.com/fmtlib/fmt/tar.gz/a33701196adfad74917046096bf5a2aa0ab0bb50",
+      "archive_sha256": "e166f622392d1a739121e450f3bbbcda3ec94ee67fcb042b660e7926af89590a",
+      "source": "/tmp/graphmine-ripples-preflight/fmt-a33701196adfad74917046096bf5a2aa0ab0bb50"
+    }
+  ],
+  "prepared_static_libraries": {
+    "trng4": {
+      "path": "/tmp/graphmine-ripples-preflight/build/trng-build/trng/libtrng4.a",
+      "sha256": "585e7af8d57c71616c569ce64a605647b02dcf23d7cc59ead5ed12eef0420cd7"
+    },
+    "spdlog": {
+      "path": "/tmp/graphmine-ripples-preflight/build/spdlog-build/libspdlog.a",
+      "sha256": "b99734f2f1d891b2970307e0003eea9e2d4449f5fc7d37dfef29096e52d3ffd8"
+    },
+    "fmt": {
+      "path": "/tmp/graphmine-ripples-preflight/build/fmt-build/libfmt.a",
+      "sha256": "ddd67de423ed8bb41f7201163b56873a3d658aba9ceabf1b8932f02354025896"
+    }
+  },
+  "prepared_build": "/tmp/graphmine-ripples-preflight/build",
+  "entrypoints": [
+    "ripples::IMM (sequential_tag, independent_cascade_tag or linear_threshold_tag)",
+    "ripples::simulate",
+    "ripples::TIM (TIM+, sequential_tag, independent_cascade_tag or linear_threshold_tag)"
+  ],
+  "patches": [],
+  "scope": "Original CPU IMM and TIM+ with independent holdout simulation. CUDA IMM is documented separately in ../curipples/PROVENANCE.json. No approximation guarantee.",
+  "source_screen": "/tmp/graphmine-ripples-preflight/source82-screen.json",
+  "license_note": "Original Ripples and CUB notices in LICENSE.rst including the Battelle name-use clause.",
+  "compatibility_header": "library/runtime/thirdparty/ripples_tim_compat.hpp",
+  "compatibility": "Two overloads supply the execution records and iterator ranges required by the pinned GenerateRRRSets and FindMostInfluentialSet. No change to tim.h or any upstream algorithm.",
+  "tim_plus_scope": "Explicit solution_quality=heuristic. Original sequential TIM+ with independent cascade or random linear thresholds. Directed graphs with 2..128 vertices, 1..8 seeds and k<n, nonempty normalized arcs. Separate 1..4096-simulation holdout with uint32 random seed. An early full-coverage result with fewer than k seeds is rejected. No approximation guarantee."
+}

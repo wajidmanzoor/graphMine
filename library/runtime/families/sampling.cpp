@@ -8,6 +8,7 @@
 #include "native_time.hpp"
 #include "walk_input.hpp"
 #include "sampling_input.hpp"
+#include "thirdparty/gpu_sampling.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -43,6 +44,20 @@ std::int64_t fanout(const json::value& value) {
   const auto count = value.to_number<std::int64_t>();
   require(count >= -1, "Fanouts must be -1 or nonnegative");
   return count;
+}
+const char* draw_generator(const std::string& backend) {
+  if (backend == "skywalker") return "Skywalker cuRAND per-thread streams, MT19937-64 selects offset modulo 4096";
+  if (backend == "c-saw") return "C-SAW cuRAND per-batch seed with per-transition offsets";
+  if (backend == "nextdoor") return "NextDoor cuRAND per-thread streams, MT19937-64 selects offset modulo 65536";
+  if (backend == "cpp") return "mt19937_64 with integer rejection sampling";
+  return "native libcugraph RNG";
+}
+const char* draw_precision(const std::string& backend) {
+  if (backend == "skywalker") return "verified exact alias masses, float32 draws";
+  if (backend == "c-saw") return "verified cache boundaries and float32 draws";
+  if (backend == "nextdoor") return "float32 draws with original NextDoor selection";
+  if (backend == "cpp") return "exact rational weights";
+  return "float64";
 }
 using Neighbor = SamplingNeighbor;
 }  // namespace
@@ -108,7 +123,7 @@ json::object random_walks(const Graph& graph, const json::object& args, const st
   require(model == "node2vec" || (p == 1 && q == 1), "p and q apply only to node2vec");
   NativeRandom rng(args);
   WalkAdjacency adj;
-  if (backend == "cpp") adj = walk_adjacency(graph,model == "uniform",work);
+  if (backend == "cpp" || gpu_sampling_backend(backend)) adj = walk_adjacency(graph,model == "uniform",work);
   else {
     // The cuGraph path retains its input preparation until Step 4.
     work.tick(graph.vertex_count());
@@ -127,7 +142,10 @@ json::object random_walks(const Graph& graph, const json::object& args, const st
     }
   }
   std::vector<std::vector<VertexIndex>> paths;
-  if (backend == "cpp") {
+  if (gpu_sampling_backend(backend)) {
+    if (model == "node2vec") throw Failure("unsupported_input", backend + " supports uniform and weighted walks");
+    paths = gpu_walks(backend, adj, starts, length, rng.seed, device, work);
+  } else if (backend == "cpp") {
     std::size_t used = 0;
     for (const auto source : starts) {
       std::vector<VertexIndex> path{source};
@@ -216,15 +234,15 @@ json::object random_walks(const Graph& graph, const json::object& args, const st
           {"quality", "stochastic"},
           {"diagnostics",
            {{"random_seed", rng.seed},
-            {"generator", backend == "cpp" ? "mt19937_64 with integer rejection sampling"
-                                           : "native libcugraph RNG"},
-            {"probability_arithmetic", backend == "cpp" ? "exact rational weights" : "float64"},
+            {"generator", draw_generator(backend)},
+            {"probability_arithmetic", draw_precision(backend)},
             {"node2vec_adjacency", "previous_to_candidate_arc"},
             {"parallel_edges", model == "uniform" ? "collapse neighbors" : "sum weights exactly"},
             {"self_loops", "retained"}}}};
 }
 json::object neighborhood_sampling(const Graph& graph, const json::object& args,
                                    const std::string& backend, int device, Work& work) {
+  if(backend=="libcugraph-temporal")return cugraph_temporal_sampling(graph,args,device,work);
   fields(args,
          {"seeds", "fanouts", "replacement", "sampling_model", "edge_type_fanouts", "time_cutoff",
           "random_seed"},
@@ -262,7 +280,14 @@ json::object neighborhood_sampling(const Graph& graph, const json::object& args,
   NativeRandom rng(args);
   const auto prepared = sampling_input(graph,weighted,typed,cutoff,work);
   const auto& adj = prepared.adjacency;
-  require(backend == "cpp", "GPU neighborhood sampling adapter is not available");
+  GpuSamplingResult sampled;
+  if (gpu_sampling_backend(backend)) {
+    if (typed || !replacement || fanouts.size() != 1 || fanouts[0] < 1)
+      throw Failure("unsupported_input", backend + " requires one positive untyped fanout with replacement");
+    if (backend == "nextdoor" && weighted)
+      throw Failure("unsupported_input", "NextDoor K-hop supports uniform neighbor sampling");
+    sampled = gpu_sample(backend, prepared, seeds, fanouts[0], rng.seed, device, work);
+  } else require(backend == "cpp", "GPU neighborhood sampling adapter is not available");
   std::vector<bool> selected(graph.vertex_count(), false);
   for (const auto v : seeds) selected[v] = true;
   json::array rows;
@@ -279,7 +304,10 @@ json::object neighborhood_sampling(const Graph& graph, const json::object& args,
         for (const auto& [kind, candidates] : grouped) {
           const auto count = overrides.count(kind) ? overrides.at(kind)[hop] : fanouts[hop];
           std::vector<std::size_t> chosen;
-          if (count == -1) {
+          if (gpu_sampling_backend(backend)) {
+            const auto& draws = sampled.at(batch);
+            chosen.assign(draws.begin(), draws.end());
+          } else if (count == -1) {
             chosen.resize(candidates.size());
             std::iota(chosen.begin(), chosen.end(), 0);
           } else {
@@ -353,8 +381,8 @@ json::object neighborhood_sampling(const Graph& graph, const json::object& args,
           {"quality", "stochastic"},
           {"diagnostics",
            {{"random_seed", rng.seed},
-            {"generator", "mt19937_64 with integer rejection sampling"},
-            {"probability_arithmetic", "exact rational weights"},
+            {"generator", draw_generator(backend)},
+            {"probability_arithmetic", draw_precision(backend)},
             {"sample_unit", "edge_instance"},
             {"frontier_multiplicity", "distinct vertices per hop and seed batch"},
             {"all_neighbors_includes_zero_weight_edges", true},

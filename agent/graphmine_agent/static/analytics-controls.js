@@ -28,11 +28,18 @@ window.GraphMineControls = ({state, W, node, refs, title, choiceNames}) => {
     }
     if (spec.required) input.setAttribute("aria-required", "true");
     label.append(input);
-    if (["query_graph", "other_graph"].includes(key)) {
+    if (["query_graph", "other_graph", "motifs", "temporal_motif"].includes(key)) {
       const binding = node("select", {"data-binding-parameter": key, "aria-label": `${title(key)} input source`});
+      binding.multiple = key === "motifs";
       binding.append(node("option", {value: ""}, "Enter canonical graph JSON above"));
-      for (const [alias, source] of Object.entries(refs())) if (source.kind === "graph") binding.append(node("option", {value: alias}, `Use uploaded graph: ${alias}`));
-      binding.addEventListener("change", () => input.disabled = Boolean(binding.value));
+      const sources = Object.entries(refs()).filter(([alias, source]) => alias !== "main" && source.kind === "graph" && ["query_graph", "motif"].includes(source.role));
+      for (const [alias, source] of sources) {
+        const file = state.files.find(file => file.id === source.file_id);
+        binding.append(node("option", {value: alias}, `Use uploaded graph: ${file?.original_name || alias}`));
+      }
+      const update = () => input.disabled = [...binding.selectedOptions].some(option => option.value);
+      if ((value === undefined || value === null) && sources.length === 1) binding.value = sources[0][0];
+      binding.addEventListener("change", update); update();
       label.append(binding);
     }
     if (spec.description || spec.required) label.append(node("span", {class: "parameter-hint"}, `${spec.required ? "Required. " : ""}${spec.description || ""}`));
@@ -58,7 +65,8 @@ window.GraphMineControls = ({state, W, node, refs, title, choiceNames}) => {
     const bindings = {...defaults};
     for (const input of container.querySelectorAll("[data-binding-parameter]")) {
       const key = input.dataset.bindingParameter;
-      if (input.value) bindings[key] = {input: input.value}; else delete bindings[key];
+      const selected = [...input.selectedOptions].map(option => option.value).filter(Boolean);
+      if (selected.length) bindings[key] = key === "motifs" ? {inputs: selected} : {input: selected[0]}; else delete bindings[key];
     }
     return bindings;
   }

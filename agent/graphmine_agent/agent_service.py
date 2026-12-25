@@ -941,8 +941,10 @@ class AgentService(AgentInterpretation):
             "left_partition": "Which records belong on each side of the relationship (for example customers and products)? Add a type to those records or upload their membership list.",
             "k": "How many members or partners should each requested group have?",
             "max_time_span": "How much time may pass between the first and last event, and what units do the timestamps use?",
-            "query_graph": "Please provide an example of the relationship pattern you want to find.",
-            "motifs": "Please provide the relationship patterns you want to count.",
+            "query_graph": "Upload or select a Secondary graph as the pattern you want to find.",
+            "motifs": "Upload or select one or more Secondary graphs as the motifs you want to count.",
+            "temporal_motif": "Upload or select a Secondary graph as the temporal pattern you want to find.",
+            "other_graph": "Upload or select a Secondary graph to compare with your Primary graph.",
             "updates": "Please provide the connections that were added or removed.",
         }
         return " ".join(

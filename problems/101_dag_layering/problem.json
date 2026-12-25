@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "dag_layering",
+  "name": "DAG generations and antichains",
+  "category": "paths",
+  "problem_statement": "Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "generations",
+      "allowed_values": [
+        "generations",
+        "antichains"
+      ],
+      "description": "mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "layer(v)=0 for sources, else 1+max_{u->v}layer(u).",
+    "exactness": "exact",
+    "normalization": "Exact topological generations or all antichains of a directed acyclic graph. Drop loops, collapse parallel arcs and ignore weights. Generations partition vertices by earliest admissible layer; antichains include the empty set and can be exponentially numerous. Restore typed IDs.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

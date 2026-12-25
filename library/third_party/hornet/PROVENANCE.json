@@ -1,0 +1,33 @@
+{
+  "upstream": "https://github.com/hornet-gt/hornet",
+  "commit": "2441ccabd44a09dbf16f521dbd0bc856ab5001f8",
+  "snapshot": "problems/_sources/hornet-2441ccabd44a",
+  "license": "BSD-3-Clause",
+  "license_file": "problems/_sources/hornet-2441ccabd44a/LICENSE",
+  "notices": {
+    "LICENSE": "LICENSE",
+    "xlib-LICENSE": "xlib/LICENSE",
+    "CUB-LICENSE.txt": "externals/cub-1.8.0/LICENSE.TXT",
+    "btree-COPYING": "externals/cpp-btree-master/COPYING",
+    "Hornet-notice.cuh": "hornetsnest/include/Static/ConnectedComponents/CC.cuh"
+  },
+  "build": "Original solver sources and bundled CUB. CUDA 10.2 compute_60 PTX, g++ 7. CUB_WRAPPER enabled. Optional RMM and NVTX are not used. Split translation units for conflicting weighted and unweighted aliases.",
+  "entrypoints": {
+    "breadth-first-search": "hornetsnest/src/Static/BreadthFirstSearch/TopDown2.cu::BfsTopDown2::run",
+    "single-source-shortest-paths": "hornetsnest/src/Static/ShortestPath/SSSP.cu::SSSP::run",
+    "connected-components": "hornetsnest/src/Static/ConnectedComponents/CC.cu::CC::run",
+    "betweenness-centrality": "hornetsnest/src/Static/BetweennessCentrality/bc.cu::BCCentrality::run",
+    "triangle-counting": "hornetsnest/src/Static/TriangleCounting/triangle2.cu::TriangleCounting2::run",
+    "k-core": "hornetsnest/src/Static/KCore/KCore.cu::kcores_new"
+  },
+  "limits": {
+    "breadth-first-search": "Atomic top-down BFS with one source. Edge inequalities and tight predecessors checked.",
+    "single-source-shortest-paths": "Positive integral weights with n*n*max_cost <= 262144. Isolated worklist padding. Edge bounds and tight predecessors checked.",
+    "connected-components": "Weak connectivity only. At most 30 vertices. Isolated worklist padding, labels checked for connected groups and edge coverage.",
+    "betweenness-centrality": "Unweighted, all sources, at most 64 vertices. Sum double-precision upstream dependencies from one-way entry vertices. No sampling.",
+    "triangle-counting": "Undirected count mode. Sum intersection bins and divide by six. No per-vertex attribution.",
+    "k-core": "Explicit GPU selection. Undirected core mode with 2..256 vertices and at least one nonloop edge. Collapse parallel edges, ignore weights, retain isolates. Supports requested_k. Verify every core number with the GPU removal order and neighbor counts."
+  },
+  "layout": "Prepend a separate degree-one pair to initialize block bin zero before sinks or worklist padding. Remove auxiliary IDs on output. A one-way entry per BC source shifts the first scored layer. Sum the original per-source delta arrays.",
+  "core_adapter": "Call the original kcores_new peel on the full graph. Use a non-template overload for PeelVertices to invoke the original forAllVertices template and observe the resulting device markers without writing them. Return the first peel level and the order of removal. Degree-zero vertices never enter the active queue. The unused NVTX profiling header is supplied as an empty include during the offline build. No upstream changes."
+}

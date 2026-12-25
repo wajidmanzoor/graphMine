@@ -3,9 +3,6 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-import networkx as nx
-import numpy as np
-from scipy.spatial.distance import cdist
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -35,12 +32,16 @@ from ._numeric import float64
         ),
     },
     library="scipy",
+    backend="scipy",
     quality="numerical",
     references=(
         "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cdist.html",
     ),
 )
 def knn_graph(vectors, args, work, backend="networkx"):
+    import numpy as np
+    from scipy.spatial.distance import cdist
+
     n, k = vectors.vertex_count, args["k"]
     if not 0 <= k < n:
         raise GraphMineError("k must be smaller than the number of feature vectors")
@@ -66,6 +67,12 @@ def knn_graph(vectors, args, work, backend="networkx"):
     for i in range(n):
         candidates = [j for j in range(n) if j != i]
         chosen.append(sorted(candidates, key=lambda j: (distances[i, j], j))[:k])
+    return knn_output(vectors, args, work, chosen, distances, "scipy.spatial.distance.cdist/exhaustive")
+
+
+def knn_output(vectors, args, work, chosen, distances, algorithm):
+    """Build the graph and directed neighbor lists from checked original search results."""
+    n, k = vectors.vertex_count, args["k"]
     arcs = {(i, j) for i, neighbors in enumerate(chosen) for j in neighbors}
     if args["symmetrization"] == "directed":
         pairs = sorted(arcs)
@@ -94,7 +101,7 @@ def knn_graph(vectors, args, work, backend="networkx"):
         "neighbor_lists": rows,
         "graph": graph.to_canonical(),
         "search_metadata": {
-            "algorithm": "scipy.spatial.distance.cdist/exhaustive",
+            "algorithm": algorithm,
             "requested_search_mode": args["search_mode"],
             "actual_search_mode": "exact",
             "distance": args["distance"],
@@ -130,6 +137,8 @@ def knn_graph(vectors, args, work, backend="networkx"):
     },
 )
 def coarsening(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = graph.to_networkx(
         direction="require_undirected",
         parallel_edges="sum",

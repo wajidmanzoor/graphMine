@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/chenxuhao/gardenia",
+  "commit": "5894df11cf47f8839945edadff43dc79e260216d",
+  "snapshot": "problems/_sources/gardenia-5894df11cf47",
+  "license": "MIT",
+  "license_file": "problems/_sources/gardenia-5894df11cf47/LICENSE",
+  "notices": [
+    "Copyright (c) 2022 Xuhao Chen",
+    "BFS and coloring worklists and timer, Copyright 2020 MIT",
+    "SSSP topology solver, Copyright 2016 National University of Defense Technology",
+    "include/cuda_launch_config.hpp, Copyright 2008-2012 NVIDIA Corporation. Apache-2.0, see Apache-2.0.txt.",
+    "Topology-driven MST, Copyright 2020 MIT, and graph_io.h, Copyright 2016 National University of Defense Technology."
+  ],
+  "entrypoints": {
+    "breadth-first-search": "src/bfs/linear_base.cu::BFSSolver",
+    "single-source-shortest-paths": "src/sssp/topo_base.cu::SSSPSolver",
+    "vertex-coloring": "src/vc/linear_base.cu::VCSolver",
+    "spanning-tree-forest": "src/mst/main.cu::dinit, dfindelemin, dfindelemin2, verify_min_elem and dfindcompmintwo"
+  },
+  "build": "Unchanged solver sources. patches/diagnostic-return.patch changes only the return type of the empty diagnostic CudaTest in a build-directory header. Calling the original non-void function without a return value is undefined and broke optimized GCC builds. Compile with assertions enabled because BFS enqueues inside assert. Rename the header-defined getSPcores helper separately per translation unit to prevent duplicate symbols. No submodules used.",
+  "normalization": "Original Graph binary CSR for BFS and coloring. Integer CSR for SSSP and ranked integer CSR for MST. Ignore loops, collapse parallel arcs to an objective-best cost, mirror undirected edges. Restore typed IDs. Historical collection names do not identify the selected variants.",
+  "mst_scope": "Explicit GPU selection. Minimum or maximum spanning forest on 2..256 undirected vertices with at least one nonloop edge. Preserve finite binary64 priorities and break ties by endpoint indices. Retain isolates, drop loops, collapse parallel edges to objective-best cost. One CUDA block. Verify every selected and omitted edge.",
+  "mst_adapter": "Include CUB first, rename benchmark main at compile time, and stage unchanged gbar.h with the existing diagnostic compatibility header. Launch the five original kernels on one 256-thread block. A read-only observer captures each rank cleared after successful unify and checks the component count, edge count and aggregate rank before restoring original edges."
+}

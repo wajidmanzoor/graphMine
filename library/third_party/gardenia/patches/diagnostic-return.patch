@@ -1,0 +1,5 @@
+--- a/include/cutil_subset.h
++++ b/include/cutil_subset.h
+@@ -29 +29 @@
+-static unsigned CudaTest(const char *msg) {
++static void CudaTest(const char *msg) {

@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "74fe65429eadc47857f8b2ac6a5e5bc178c7ea7463e816cb7df0875de2481c0e",
+    "README.md": "15df5a7216fe59da55e4b2c1f00086cec42d412c2ea41f30b22f5fcbe3f85d34",
+    "include/heuristics/base_solution.h": "de3d3b8ac18ac142e1847c62013f43e0f278ba6c2db456c272e0442c88e1e8d1",
+    "include/heuristics/extended_solution.h": "7004b669dca003c660cd626203e23add22a47df0cbf16950eba17f1200dabe38",
+    "include/heuristics/maxcut/baseline.h": "3c136962fc1dfdd570814c91cb7de845263055d5bc33f5caf9053bbb618fa7d7",
+    "include/heuristics/maxcut/burer2002.h": "228bb7072557155cca3c2269c42d24e15b73643bba3fb6852261340e6873daa7",
+    "include/heuristics/maxcut/max_cut_partial_solution.h": "e74615a36e8c4db26d307c5e7348eb878e100df7998c027619c764c5f89abe36",
+    "include/heuristics/maxcut/max_cut_simple_solution.h": "24b4a8da29c421b95f14cbea2342d0c1d8b5be06c6f949621230cda626305dbe",
+    "include/heuristics/maxcut/max_cut_solution.h": "c1b191759dfaaed78459e26b7a06771372950bd0f20cd5f1bcb928591d48a7e9",
+    "include/heuristics/qubo/qubo_simple_solution.h": "12e28be487d8863766f39895f904fe48bcf6eac79f45a708a028be1dba0d3717",
+    "include/problem/heuristic.h": "9a13e42488de4ba9e64ea74f0d32441e781a733a9eb837ef389695fded8c3122",
+    "include/problem/instance.h": "691c7e56fbaf8de87b78fa79d2ba127e57f5c2bbf31553b96e9577105bf475cf",
+    "include/problem/max_cut_heuristic.h": "94b6bf7e8fca5e19e55b6a7db71629aacafef5c4e1b1304347c99bf58ee9f7a6",
+    "include/problem/max_cut_instance.h": "6d7e356ba92e3ce73b80e9a3a14845953b2e577c5c6088b02ec4a2de5293eac5",
+    "include/problem/qubo_heuristic.h": "7706e93eaa131a574feaa760b54c7d6cad88b0e52ca6192a28e76954ff4ca5df",
+    "include/problem/qubo_instance.h": "5fbed04d35b9afdf67aa714ac23ffdaa27f6346009260792f283a10ac5714b82",
+    "include/util/random.h": "9bdf9a98d90350beffa956fec4da98b8f94bfadf61e6d8e84aa5c267dfedc235",
+    "src/heuristics/base_solution.cpp": "938aac63f91e4a9b2f73864d404b88fb4fa0de50b851982c7af658d15d592519",
+    "src/heuristics/extended_solution.cpp": "49892d233a919236136884324c9c31827b530f63c3d61bed2c792b051095b34c",
+    "src/heuristics/maxcut/baseline.cpp": "6474435964a859226a8b749d6f52a1562626dcd3ce24b10de7b57f2e32a6770e",
+    "src/heuristics/maxcut/burer2002.cpp": "82441af8b6b224214cf0ef753aa3f1f03bd4ee6aa69c512e1d7a5a3c3a9cc37e",
+    "src/heuristics/maxcut/max_cut_partial_solution.cpp": "37d3dc3148b0664a796c5c4e6a9ab5d2be620eb90992636c301e9a47c4de4c6f",
+    "src/heuristics/maxcut/max_cut_simple_solution.cpp": "08a928c5b2422b2a0bce5b0689a0109dde3e6c3f74092ee1b167fef4b337784a",
+    "src/heuristics/maxcut/max_cut_solution.cpp": "57381a5bcb29345e9d38163195336d4dd8f17a27f99e0b303520a251d5bc6ebc",
+    "src/problem/heuristic.cpp": "17f4d04654cbb6fe10332948f37eb41210fae8fc421412174bac3fb909fab3ba",
+    "src/problem/instance.cpp": "1863c1c668885f5450b4eda328b28921dec678553655974551219273c3d4f756",
+    "src/problem/max_cut_heuristic.cpp": "7460c8dee8459656fdf62e9ca767446cab0bfdf9ad3e9fad4cc00af69bcff7cb",
+    "src/problem/max_cut_instance.cpp": "6542bb72dd33ac9370250636df43e9652bb3dadfacc37b832979d0f38f0d5d40",
+    "src/util/random.cpp": "520453e7adfde7a893cb2b663ecefb6901cdc9a40ccba9e40e0887a0a603fcd4"
+  }
+}

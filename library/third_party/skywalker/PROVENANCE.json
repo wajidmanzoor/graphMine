@@ -1,0 +1,25 @@
+{
+  "source_url": "https://github.com/sjtu-SAIL-lab/Skywalker",
+  "commit": "b12bb95d01c5feabb69699985b85a6ea3cbdc944",
+  "snapshot": "problems/_sources/skywalker-b12bb95d01c5",
+  "archive_url": "https://codeload.github.com/sjtu-SAIL-lab/Skywalker/tar.gz/b12bb95d01c5feabb69699985b85a6ea3cbdc944",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "The reviewed archive contains no license file. S3-approved local research only. Obtain clearance before redistribution.",
+  "scope": {
+    "neighborhood-sampling": "Explicit Skywalker offline alias sampling. One fanout 1..64, replacement=true, uniform or weighted. Optional time cutoff. Every seed needs positive eligible mass. No per-type fanouts. Retain loops and parallel edge IDs. At most 4096 vertices, 4096 starts and 32 positive choices per row. Require degree times each probability to be a multiple of 1/65536 with at most one value below one and one above. Check exact table mass before finite-precision CUDA draws. Seed selects one of 4096 thread offsets. Reject upper-endpoint draws.",
+    "random-walks": "Explicit Skywalker offline alias walks. Uniform or weighted, 1..64 transitions. Preserve repeats, loops, directed sinks and exact parallel-weight sums. Uniform collapses parallel neighbors. At most 4096 vertices, 4096 starts and 32 positive choices per row. Require degree times each probability to be a multiple of 1/65536 with at most one value below one and one above. Check exact table mass before finite-precision CUDA draws. Seed selects one of 4096 thread offsets. Reject upper-endpoint draws."
+  },
+  "entrypoints": {
+    "neighborhood-sampling": "src/offline_sample.cu::sample_kernel_first",
+    "random-walks": "src/offline_walk.cu::sample_kernel_static"
+  },
+  "shared": [
+    "include/alias_table_new.cuh::alias_table_constructor_shmem (warp SHMEM loadFromGraph, construct, SaveAliasTable)",
+    "src/api/bias_static.cu::gpu_graph::getBias"
+  ],
+  "patches": [],
+  "build": "Include the original headers and static bias, import both complete original draw kernels verbatim by function boundary. Header declarations cover unused CLI flags. No gflags CLI, C-SAW or data loader is linked.",
+  "adapter": "One fresh warp table per row. Encode each outgoing arc as a distinct destination for static bias lookup. For walks restore vertex destinations after alias construction. For sampling restore edge instances after each draw. Compare every implied alias mass to the target using exact fixed-point units. Reject a possible curand_uniform endpoint of one before running either kernel.",
+  "concurrency": "Probing the upstream reusable table showed races in shared cleanup and speculative many-to-one pairing. Let shared storage expire with each block and restrict nonuniform tables to a single light and heavy pair. Retain the original table and draw implementations."
+}

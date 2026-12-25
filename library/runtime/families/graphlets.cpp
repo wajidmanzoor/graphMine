@@ -1,13 +1,15 @@
+#include "thirdparty/graphminer.hpp"
 #include "catalog_data.hpp"
 #include "pattern_match.hpp"
+#include "orca_orbits.hpp"
 
 namespace graphmine::runtime {
 namespace {
 const ViewProfile graphlet_profile{"graphlet-counting:cpp:default", {"graphlet-counting"},
   R"({"kind":"csr","direction":"keep","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 }
-json::object graphlet_counting(const Graph& graph, const json::object& args, const std::string&,
-                               int, Work& work) {
+json::object graphlet_counting(const Graph& graph, const json::object& args, const std::string& backend,
+                               int device, Work& work) {
   using namespace family_util;
   fields(args,
          {"graphlet_sizes", "include_orbit_counts", "list_instances", "result_limit_per_graphlet"},
@@ -25,6 +27,12 @@ json::object graphlet_counting(const Graph& graph, const json::object& args, con
              listing = boolean(args, "list_instances", false);
   const auto cap = limit(args, "result_limit_per_graphlet");
   require(!cap || listing, "result_limit_per_graphlet applies only when listing instances");
+  const bool gpu_motifs = graphmine_graphminer::supported(backend);
+  if (gpu_motifs && (orbit_counts || listing || *sizes.begin() < 3 || *sizes.rbegin() > 4))
+    throw Failure("unsupported_input", "GraphMiner supports global counts for sizes three and four");
+  const bool original_orca = backend == "orca";
+  if (original_orca && (*sizes.rbegin() > 5 || listing || graph.vertex_count() > 512))
+    throw Failure("unsupported_input", "ORCA supports sizes two through five, at most 512 vertices, and no instance listing");
   struct Pattern {
     std::string id;
     MiningGraph adj;
@@ -87,6 +95,41 @@ json::object graphlet_counting(const Graph& graph, const json::object& args, con
   const auto input = consume_view(graph, graphlet_profile, work, ViewBudget::original_edges);
   const auto adj = adjacency_layout(std::get<CsrView>(input->view));
   std::vector<std::map<std::string, std::uint64_t>> roles(graph.vertex_count());
+  if (gpu_motifs) {
+    const auto bins = graphminer_counts(adj, sizes, backend, device, work);
+    require(bins.size() == patterns.size(), "GraphMiner atlas size mismatch");
+    for (auto& pattern : patterns) {
+      const auto key = signature(pattern.adj);
+      require(lookup.at(key).size() == 1 && bins.count(key), "GraphMiner atlas signature mismatch");
+      pattern.count = bins.at(key);
+    }
+  } else if (original_orca) {
+    const auto matrix = orca_call(adj, *sizes.rbegin() <= 4 ? 4 : 5, work);
+    const auto columns = json::parse(orca_orbit_mapping_json).as_object();
+    for (auto& pattern : patterns) {
+      const auto& mapping = columns.at(pattern.id).as_array();
+      std::vector<std::uint64_t> totals(mapping.size(), 0), multiplicities(mapping.size(), 0);
+      for (auto orbit : pattern.orbits) ++multiplicities.at(orbit);
+      for (std::size_t i = 0; i < mapping.size(); ++i) {
+        const auto column = uint(mapping[i], "ORCA orbit column");
+        for (VertexIndex v = 0; v < graph.vertex_count(); ++v) {
+          work.tick(); const auto count = matrix.at(v).at(column);
+          require(count <= UINT64_MAX - totals[i], "ORCA count sum overflow");
+          totals[i] += count;
+          if (orbit_counts && count) {
+            roles[v][pattern.id + ":orbit-" + std::to_string(i)] = count;
+            ++output_items;
+          }
+        }
+      }
+      require(!mapping.empty() && multiplicities[0] && totals[0] % multiplicities[0] == 0,
+              "ORCA orbit total is not a whole graphlet count");
+      pattern.count = totals[0] / multiplicities[0];
+      for (std::size_t i = 0; i < totals.size(); ++i)
+        require(multiplicities[i] && totals[i] % multiplicities[i] == 0 &&
+                totals[i] / multiplicities[i] == pattern.count, "ORCA orbit totals disagree");
+    }
+  } else {
   for (const auto size : sizes)
     combinations(graph.vertex_count(), size, work, [&](const Vertices& selected) {
       MiningGraph subgraph(size);
@@ -137,6 +180,7 @@ json::object graphlet_counting(const Graph& graph, const json::object& args, con
       require(classified, "Connected graphlet is absent from the complete embedded atlas");
       return true;
     });
+  }
   json::object counts, instances, completeness;
   json::array count_rows, role_rows;
   bool complete = true;
@@ -178,6 +222,15 @@ json::object graphlet_counting(const Graph& graph, const json::object& args, con
       {"atlas_source", atlas.at("source")},
       {"atlas_networkx_version", atlas.at("networkx_version")},
       {"atlas_role", "static graph and automorphism-orbit dictionary; no Python runtime"}};
+  if (original_orca) {
+    result["diagnostics"].as_object()["classification"] = "unchanged ORCA count4/count5; static orbit-label conversion";
+    result["diagnostics"].as_object()["source_archive_sha256"] = "ddad4dda1724a8b14a02176774cc8b5f277e68179b3806c755c10078d59988fc";
+  }
+  if (gpu_motifs) {
+    auto& diag = result["diagnostics"].as_object();
+    diag["classification"] = backend == graphmine_graphminer::scalable ? "graphminer_warp" : "pangolin_embedding";
+    diag["source_commit"] = graphmine_graphminer::pin;
+  }
   return result;
 }
 }  // namespace graphmine::runtime

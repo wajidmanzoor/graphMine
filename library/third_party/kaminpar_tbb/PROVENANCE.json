@@ -1,0 +1,10 @@
+{
+  "commit": "06ce6212da6710f4bb2d20a1904b018aa44069bf",
+  "source_url": "https://github.com/uxlfoundation/oneTBB",
+  "archive_url": "https://codeload.github.com/uxlfoundation/oneTBB/tar.gz/06ce6212da6710f4bb2d20a1904b018aa44069bf",
+  "archive_sha256": "f588cbd1635ebe2dbc1ac4a82e7bcf9aa90be40c98259b237bb7ae288fac269e",
+  "license": "Apache-2.0",
+  "license_file": "upstream/LICENSE.txt",
+  "source_form": "unchanged pinned upstream snapshot",
+  "patches": []
+}

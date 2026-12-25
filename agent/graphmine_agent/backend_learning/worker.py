@@ -144,29 +144,42 @@ def _run_attempt(run, problem, graph, *, context, step_id, emit, started, **kwar
         output_estimate = max(100000, features.get("n") or 0, features.get("m") or 0)
     caps, preparation_error, warnings, decision = {}, None, [], {}
     try:
-        # The worker's logical device 0 must map to the physical GPU 1 lease.
+        # Logical device 0 must map to the leased physical device.
         # Without that mapping an automatic request may still use CPU, but must
         # not initialize CUDA while asking the native API about candidates.
-        gpu_allowed = (hardware.get("leased_gpu_index") == 1
-                       and os.environ.get("CUDA_VISIBLE_DEVICES") in {context.get("leased_gpu_uuid"), "1"}
+        allowed_index = context.get("benchmark_gpu_index", 1) if context.get("source") == "benchmark" else 1
+        gpu_allowed = (allowed_index is not None and hardware.get("leased_gpu_index") == allowed_index
+                       and os.environ.get("CUDA_VISIBLE_DEVICES") in {context.get("leased_gpu_uuid"), str(allowed_index)}
                        and kwargs.get("gpu_device", 0) == 0)
         execution_device = kwargs.get("device", "auto")
         if not gpu_allowed and execution_device == "gpu":
-            raise GraphMineError("A verified lease on physical GPU 1 is required")
-        if not gpu_allowed and backend not in {"auto", "cpp"}:
-            raise GraphMineError("The requested backend requires a verified lease on physical GPU 1")
-        if not gpu_allowed or backend == "cpp":
+            raise GraphMineError(f"A verified lease on physical GPU {allowed_index} is required")
+        from graphmine.catalog import packaged_catalog
+        declared = next((c for c in packaged_catalog()["problems"] if c["id"] == problem), None)
+        selected = next((b for b in declared["backends"] if b["id"] == backend), None) if declared else None
+        if not gpu_allowed and selected and selected["device"] == "gpu":
+            raise GraphMineError(f"The requested backend requires a verified lease on physical GPU {allowed_index}")
+        if not gpu_allowed or selected and selected["device"] == "cpu":
             execution_device = "cpu" if execution_device == "auto" else execution_device
         query = dict(command="backend_capabilities", problem=problem, graph=data,
                      parameters=kwargs.get("parameters") or {}, device=execution_device,
                      backend=backend, gpu_device=kwargs.get("gpu_device", 0), budget=budget)
         if kwargs.get("allowed_backends") is not None:
             query["allowed_backends"] = kwargs["allowed_backends"]
-        caps = native_request(query)
+        if context.get("source") == "benchmark" and context.get("runtime_evidence"):
+            from .offline_runtime import capabilities, request_capabilities
+            from pathlib import Path
+            root = Path(os.environ["GRAPHMINE_REPOSITORY_ROOT"])
+            offline_card = next(c for c in capabilities(root, context["runtime_evidence"])["problems"] if c["id"] == problem)
+            caps = request_capabilities(query, offline_card)
+        else:
+            caps = native_request(query)
         # Support checks can take time and initialize a CUDA context. Admission
         # uses a fresh snapshot after them, immediately before choosing a backend.
         hardware = hardware_snapshot(leased_gpu_uuid=context.get("leased_gpu_uuid"))
         hardware["backend_memory_safety"] = context.get("backend_memory_safety", 0.8)
+        if context.get("source") == "benchmark":
+            hardware["benchmark_gpu_index"] = allowed_index
         caps["candidates"] = filter_candidates(problem, caps["candidates"], features, parameters, hardware,
             output_estimate=output_estimate, implementation=caps["implementation_sha256"], data_dir=data_dir)
         for candidate in caps["candidates"]:

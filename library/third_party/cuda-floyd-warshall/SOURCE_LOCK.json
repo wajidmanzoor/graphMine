@@ -1,0 +1,10 @@
+{
+  "archive": "https://codeload.github.com/MTB90/cuda-floyd_warshall/tar.gz/c21f114eb4da7d4900a6017e293fdb0f43d94141",
+  "archive_sha256": "b63c44cad5b6812e7424c895e835b9b0a1b1ba5e3e2a476b665de9629ed40cd6",
+  "files": {
+    "LICENSE": "c36ff840693553fd02e1af4ebee5cbbf2688fb071b5adf9ec847e1ec82cd8d84",
+    "lib/apsp.h": "bd53d4ca934dbef5826bc0569bd3937db59c3cf834e6e0bbd328cb2ecd0ffd92",
+    "lib/cuda/cuda_apsp.cu": "b335d6145f5c5131a8fa7b632fa359df9b12b77981b35d74daa7dbf10777b4bb",
+    "lib/cuda/cuda_apsp.cuh": "6947a39681efeeff262cb9f1cbf5f6bc72a64ab13d2e38678c4e1db4045fcb27"
+  }
+}

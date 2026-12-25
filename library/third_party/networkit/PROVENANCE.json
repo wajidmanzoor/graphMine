@@ -1,0 +1,94 @@
+{
+  "upstream": "https://github.com/networkit/networkit",
+  "commit": "81664f058c5fab70683cd76e61202e76db0acf91",
+  "tree": "587eb6789db90e0debf2ca5a9738820fb17920bd",
+  "source_form": "unchanged public git submodule",
+  "git_archive_tar_sha256": "1e3d743463c5630f0873f56cd11fdad3865f5bdd79ece5f6f69f48e77e0488e0",
+  "archive_scope": "Top-level git archive; nested submodules are pinned separately below.",
+  "license": "MIT",
+  "license_path": "upstream/License.txt",
+  "license_sha256": "e48ef94dfed41c3fd5c74e4a0a2d39def5541803e899a378a0fd9c7b9f6e9f4b",
+  "dependencies": {
+    "extlibs/tlx": {
+      "commit": "2dd63ab839909f0b43cd02108a1869c4670b2c8e",
+      "license": "BSL-1.0",
+      "license_path": "LICENSE",
+      "license_sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "extlibs/ttmath": {
+      "commit": "5f90e8fadc0aeca6b2fb9ae8c75614887e952b93",
+      "license": "BSD-3-Clause",
+      "license_path": "COPYRIGHT",
+      "license_sha256": "654bab1a0d6f5bdf3de36f83c45198657e56921682c90ce7c683fa77fe1c32c9"
+    },
+    "extlibs/dhb": {
+      "commit": "fb413abb5936ccf30d47e30a448cb8799c63b127",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_sha256": "007337a0923566c994710df73ba09b1081e191346720aa775a19ac7cfb26776e"
+    }
+  },
+  "patches": [],
+  "build": "C++20 static upstream library and its pinned dependencies, linked into a native GraphMine worker; main GraphMine ABI stays C++17. Tests, architecture-specific optimization, and upstream Python bindings are disabled. Initial profiles use one OpenMP thread.",
+  "entrypoints": [
+    "NetworKit::ApproxGroupBetweenness::run",
+    "NetworKit::ApproxGroupBetweenness::scoreOfGroup",
+    "NetworKit::Assortativity",
+    "NetworKit::BFS::run",
+    "NetworKit::BarabasiAlbertGenerator",
+    "NetworKit::Betweenness::run",
+    "NetworKit::CSRMatrix::incidenceMatrix",
+    "NetworKit::CSRMatrix::mTvMultiply",
+    "NetworKit::CSRMatrix::operator*",
+    "NetworKit::Closeness",
+    "NetworKit::ClusteringCoefficient::exactGlobal",
+    "NetworKit::Coverage",
+    "NetworKit::DegreeCentrality",
+    "NetworKit::Diameter",
+    "NetworKit::Eccentricity::getValue",
+    "NetworKit::EdgeCut",
+    "NetworKit::EigenvectorCentrality",
+    "NetworKit::ErdosRenyiGenerator",
+    "NetworKit::GraphTools::randomNodes",
+    "NetworKit::GroupCloseness::scoreOfGroup",
+    "NetworKit::GroupDegree::scoreOfGroup",
+    "NetworKit::HarmonicCloseness",
+    "NetworKit::KadabraBetweenness::run",
+    "NetworKit::KatzCentrality",
+    "NetworKit::LFRGenerator",
+    "NetworKit::Lamg<CSRMatrix>::solve",
+    "NetworKit::LocalClusteringCoefficient",
+    "NetworKit::Modularity",
+    "NetworKit::PLM",
+    "NetworKit::PLP",
+    "NetworKit::ParallelLeiden",
+    "NetworKit::ParallelPartitionCoarsening",
+    "NetworKit::Partition::subsetSizeMap",
+    "NetworKit::RmatGenerator",
+    "NetworKit::SetConductance",
+    "NetworKit::Vector::apply"
+  ],
+  "validation": "Source provenance alone grants no execution admission. Matching build, worker, dependency, fixture and installed-consumer reports are required; see catalog/native_execution_evidence.json and docs-internal/extension/STATUS.md.",
+  "kadabra_sources": {
+    "include/networkit/centrality/KadabraBetweenness.hpp": "50f58f13bfafe8020ffd9632837ce59a245b517546eec1ed3f26770dc34b1d2b",
+    "networkit/cpp/centrality/KadabraBetweenness.cpp": "20a478040622888661d64cbdb1083b221e96e2c4af6bfa2f697097eb2a78c81f",
+    "include/networkit/distance/BFS.hpp": "59847a430147cffdb6cadf75d83e38c01927200ecd9ca372314ed63f7cdcb553",
+    "networkit/cpp/centrality/Betweenness.cpp": "34b13a62adb7d8a30b2f6a4d041efb86a6a8f49a74e78da4f7a984cee87c7507"
+  },
+  "sampled_brandes_sources": {
+    "include/networkit/centrality/Betweenness.hpp": "7b0fe266a4c4eaecfeef85b4cdca33dfb2091ba78df0c4d174c356ac9d5fe35d",
+    "networkit/cpp/centrality/Betweenness.cpp": "34b13a62adb7d8a30b2f6a4d041efb86a6a8f49a74e78da4f7a984cee87c7507",
+    "include/networkit/graph/GraphTools.hpp": "561b753b7129463960cb7026edbc00b0294ce8896baa98fb66b74b1fe15f61d2",
+    "networkit/cpp/graph/GraphTools.cpp": "d230dfa8270453778e1096ff5c8ea2a8f5d0fcf2ae9fd04d6bd9f258fcf106ec",
+    "include/networkit/graph/AdjListGraph.hpp": "1f53e1f97a4add692400e60b8761214ca616d15a907b93566bf6cc1f69465d4b",
+    "networkit/cpp/auxiliary/Random.cpp": "2b6713e3a8ae6d9a7e7b57c24ef65c34a420b0d150fef5cc493ed55da62f6cf1"
+  },
+  "current_flow_sources": {
+    "include/networkit/algebraic/CSRGeneralMatrix.hpp": "7a7bb3f19b4ffdef1db74a20a8e980dc7e242d5bf08a4dedfdffb55b935f4ce8",
+    "include/networkit/algebraic/CSRMatrix.hpp": "aa56f2ed5f186602ebe274be4987fd614239afdf273dd6e7eb4795cb5e87a44a",
+    "include/networkit/algebraic/Vector.hpp": "57619e39866eb892d66f16e84ed5ad2c663c0bd6ffbb63e89d5baef785969bd1",
+    "include/networkit/numerics/LAMG/Lamg.hpp": "ae87f91c1201b183323259292e874e36c6b401b8ca1a9561da22efd6a152c273",
+    "include/networkit/numerics/LAMG/SolverLamg.hpp": "d9f064c3e96c581ae59c93e85873445ea5ab32864bf9eb02258698531961d254",
+    "networkit/cpp/algebraic/Vector.cpp": "c52fe1c598356278407814155520f666d25d1c0116d64fd05ba171c3cbf4bae6"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "low_diameter_decomposition",
+  "name": "Low-diameter decomposition",
+  "category": "connectivity",
+  "problem_statement": "Random-shift MPX low-diameter decomposition on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return a complete vertex partition and upstream cluster roots with typed IDs. beta trades cluster diameter against boundary edges; asymptotic randomized bounds are not a certified per-instance diameter or cut guarantee. Upstream fixed default random stream has no public seed control.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Random-shift MPX low-diameter decomposition on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return a complete vertex partition and upstream cluster roots with typed IDs. beta trades cluster diameter against boundary edges; asymptotic randomized bounds are not a certified per-instance diameter or cut guarantee. Upstream fixed default random stream has no public seed control."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "beta",
+      "type": "number",
+      "required": false,
+      "default": 0.2,
+      "description": "Original random-shift parameter, .01..1."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex_groups output."
+    },
+    {
+      "name": "membership",
+      "type": "table",
+      "description": "Typed table output."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Random-shift MPX low-diameter decomposition on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return a complete vertex partition and upstream cluster roots with typed IDs. beta trades cluster diameter against boundary edges; asymptotic randomized bounds are not a certified per-instance diameter or cut guarantee. Upstream fixed default random stream has no public seed control.",
+    "exactness": "approximate",
+    "normalization": "Random-shift MPX low-diameter decomposition on simple undirected unweighted topology. Drop loops and collapse parallel edges. Return a complete vertex partition and upstream cluster roots with typed IDs. beta trades cluster diameter against boundary edges; asymptotic randomized bounds are not a certified per-instance diameter or cut guarantee. Upstream fixed default random stream has no public seed control.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

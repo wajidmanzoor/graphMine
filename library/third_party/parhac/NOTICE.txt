@@ -1,0 +1,2 @@
+ParAlg/ParHAC at feb0f7246c28dd8e771662bb64e2c7b405d6a05a
+The authors publish the ParHAC code without a repository-wide license. Use a separately supplied source tree for private local evaluation only. Do not redistribute the sources or worker. The bundled ParlayLib MIT notice applies to that dependency.

@@ -90,6 +90,10 @@ def authored_model_transport():
             payload = json.loads(body["messages"][1 if is_writer else -1]["content"])
             question = payload.get("question", "").lower()
             problem = ("maximal-biclique-counting" if question.startswith("count") else "maximal-bicliques") if "biclique" in question else "triangle-counting"
+            if question == "how many times does this triangle pattern appear in my graph?":
+                problem = "motif-counting"
+            elif question == "find every match of this pattern":
+                problem = "subgraph-isomorphism"
             if "k-cliques" in payload.get("question", ""):
                 problem = "k-cliques"
             elif "subgraph-isomorphism" in payload.get("question", ""):
@@ -111,6 +115,8 @@ def authored_model_transport():
                 result = {"family_id": PROBLEM_FAMILY[problem], "reason": "Authored family selection."}
             elif payload["stage"] == "clarify":
                 result = {"message": payload["prompt"]} if payload["task"] == "word_question" else {"choice_id": None}
+            elif payload["stage"] == "inspect":
+                result = {"intent": "continue", "reason": "new_calculation"}
             elif payload["stage"] == "candidates":
                 if "k-cliques" in payload["question"]:
                     problem = "k-cliques"
@@ -359,24 +365,30 @@ def choose_device(browser, value):
     browser.find_element(By.CSS_SELECTOR, "#compute-settings > summary").click()
 
 
-def upload(browser, tmp_path, graph=None, kind="graph"):
+def upload(browser, tmp_path, graph=None, kind="graph", *, role="graph"):
     chat(browser)
     data_files(browser)
     before = browser.execute_script(
         "return window.GraphMineWorkspace.state.files.length"
     )
+    active = browser.execute_script("return window.GraphMineWorkspace.state.active")
+    notice = "Secondary graph ready" if role == "query_graph" else "Your data is ready"
     path = tmp_path / "typed-graph.json"
     path.write_text(json.dumps(graph or typed_graph()))
     browser.execute_script("document.getElementById('upload-settings').open = true")
     Select(browser.find_element(By.ID, "upload-kind")).select_by_value(kind)
+    if kind == "graph":
+        Select(browser.find_element(By.ID, "upload-role")).select_by_value(role)
     browser.find_element(By.ID, "source-file-upload").send_keys(str(path))
     WebDriverWait(browser, 30).until(
         lambda d: (
             d.execute_script("return window.GraphMineWorkspace.state.files.length")
             == before + 1
-            and "Your data is ready" in d.find_element(By.ID, "notice").text
+            and notice in d.find_element(By.ID, "notice").text
         )
     )
+    if role == "query_graph":
+        assert browser.execute_script("return window.GraphMineWorkspace.state.active") == active
     if kind == "graph":
         WebDriverWait(browser, 10).until(
             lambda d: d.execute_script(
@@ -572,9 +584,9 @@ def test_new_query_input_can_be_confirmed_with_free_text(browser, tmp_path, auth
     WebDriverWait(browser, 45).until(lambda d: d.find_element(By.ID, 'clarification-panel').is_displayed())
     query = {"graph": {"id": "query", "directed": False, "allows_self_loops": False, "allows_parallel_edges": False},
              "vertices": [{"id": "query-vertex"}], "edges": []}
-    upload(browser, tmp_path, query)
+    upload(browser, tmp_path, query, role="query_graph")
     chat(browser)
-    browser.find_element(By.ID, "question").send_keys("Use the newly selected input.", Keys.ENTER)
+    browser.find_element(By.ID, "question").send_keys("Use the newly uploaded Secondary graph.", Keys.ENTER)
     WebDriverWait(browser, 45).until(lambda d: 1 <= len(d.find_elements(By.CSS_SELECTOR, '[data-pick-option]')) <= 2)
     saved = browser.execute_script("return window.GraphMineWorkspace.state.events.filter(e=>e.type==='workflow.chat' && e.payload.role==='assistant').at(-1).payload")
     assert saved["inputs"]["main"]["file_id"] == original
@@ -788,6 +800,7 @@ def test_expert_dependent_plan_and_incomplete_output(browser, tmp_path):
                 "problem": "k-core",
                 "input": {"input": "main"},
                 "parameters": {"requested_k": 2},
+                "bindings": {},
             },
             {
                 "id": "sub",
@@ -800,6 +813,8 @@ def test_expert_dependent_plan_and_incomplete_output(browser, tmp_path):
                 "id": "rank",
                 "problem": "pagerank",
                 "input": {"step": "sub", "port": "graph"},
+                "parameters": {},
+                "bindings": {},
             },
         ],
     }
@@ -828,6 +843,7 @@ def test_expert_dependent_plan_and_incomplete_output(browser, tmp_path):
             "problem": "k-cliques",
             "input": {"input": "main"},
             "parameters": {"k": 2, "mode": "enumerate", "result_limit": 1},
+            "bindings": {},
         }
     ]
     chat(browser)
@@ -918,7 +934,7 @@ def test_pattern_input_can_bind_another_uploaded_graph(browser, tmp_path):
         "vertices": [{"id": "u"}, {"id": "v"}],
         "edges": [{"id": "uv", "source": "u", "target": "v"}],
     }
-    upload(browser, tmp_path, query)
+    upload(browser, tmp_path, query, role="query_graph")
     data_files(browser)
     Select(browser.find_element(By.ID, "active-input")).select_by_value(data_id)
     manual(browser)
@@ -998,7 +1014,7 @@ def test_collection_patterns_have_independent_graph_views_and_can_feed_workflow(
     chat(browser)
     browser.find_element(By.CSS_SELECTOR, '[data-mode="expert"]').click()
     plan = browser.execute_script(
-        "return window.GraphMineWorkspace.state.record.validation.plan"
+        "return window.GraphMineWorkspace.state.record.validation.workflow_plan"
     )
     selected_index = next(i for i, row in enumerate(rows) if row[:2] == [3, 2])
     plan["steps"].append(
@@ -1010,6 +1026,8 @@ def test_collection_patterns_have_independent_graph_views_and_can_feed_workflow(
                 "port": "patterns",
                 "select": {"kind": "pattern_graph", "index": selected_index},
             },
+            "parameters": {},
+            "bindings": {},
         }
     )
     editor = browser.find_element(By.ID, "plan-editor")
@@ -1043,6 +1061,7 @@ def test_mni_pattern_images_and_count_only_output(browser, tmp_path):
                 "id": "mni",
                 "problem": "single-graph-frequent-subgraphs",
                 "input": {"input": "main"},
+                "bindings": {},
                 "parameters": {
                     "minimum_image_support": 3,
                     "max_pattern_edges": 3,
@@ -1171,11 +1190,14 @@ def test_graph_comparison_exact_cost_and_edit_script_views(browser, tmp_path):
             "problem": "maximum-common-subgraph",
             "input": {"input": "main"},
             "bindings": {"other_graph": {"input": "data_2"}},
+            "parameters": {},
         },
         {
             "id": "degree",
             "problem": "degree-centrality",
             "input": {"step": "common", "port": "graph"},
+            "parameters": {},
+            "bindings": {},
         },
     ]
     chat(browser)
@@ -1226,6 +1248,7 @@ def test_force_layout_displays_computed_coordinates_with_explicit_projection(
                 "id": "drawing",
                 "problem": "force-directed-layout",
                 "input": {"input": "main"},
+                "bindings": {},
                 "parameters": {
                     "iterations": 0,
                     "dimensions": 3,
@@ -1289,7 +1312,13 @@ def test_reply_without_input_and_description_need_no_workflow(browser, tmp_path,
     assert authored_model_transport[1][start:] == ["family", "route", "family", "route"]
     browser.find_element(By.ID, "toggle-activity").click()
     assert not browser.find_elements(By.CSS_SELECTOR, "#activity-list .reasoning-record")
-    assert browser.find_element(By.ID, "reasoning-count").text == "4"
+    # The documentation reply invokes a writer in addition to the four
+    # routing calls. The input count comes directly from recorded facts.
+    assert browser.execute_script(
+        "return GraphMineWorkspace.state.events.filter(e => e.type === 'workflow.model_call')"
+        ".map(e => e.payload.stage)"
+    ) == ["family", "route", "answer", "family", "route"]
+    assert browser.find_element(By.ID, "reasoning-count").text == "5"
     assert browser.find_elements(By.CSS_SELECTOR, '#activity-list [data-stage="grounding"][data-state="done"]')
     capture(browser, "phase2-code-facts.png")
 
@@ -1370,8 +1399,14 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
     status(browser, "completed")
     browser.find_element(By.ID, "toggle-activity").click()
     WebDriverWait(browser, 15).until(
-        lambda d: d.find_element(By.ID, "reasoning-count").text == "2"
+        lambda d: d.find_element(By.ID, "reasoning-count").text == "3"
     )
+    calls = (
+        "return GraphMineWorkspace.state.events.filter(e => e.type === 'workflow.model_call')"
+        ".map(e => [e.payload.stage, e.payload.call_id])"
+    )
+    recorded = browser.execute_script(calls)
+    assert [stage for stage, _ in recorded] == ["family", "route", "answer"]
     assert browser.find_element(By.ID, "workspace-view").is_displayed()
     assert not browser.find_element(By.ID, "results-view").is_displayed()
     assert question in browser.find_element(By.ID, "messages").text
@@ -1412,6 +1447,7 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
         )
     )
     assert browser.current_url == url
+    assert browser.find_element(By.ID, "result-port").get_attribute("value") == "count"
     assert "1" in browser.find_element(By.ID, "answer-metrics").text
     browser.find_element(By.ID, "back-to-chat").click()
     WebDriverWait(browser, 10).until(
@@ -1419,7 +1455,8 @@ def test_domain_chat_reasoning_persists_and_results_have_their_own_page(
     )
     assert question in browser.find_element(By.ID, "messages").text
     browser.find_element(By.ID, "toggle-activity").click()
-    assert browser.find_element(By.ID, "reasoning-count").text == "2"
+    assert browser.find_element(By.ID, "reasoning-count").text == "3"
+    assert browser.execute_script(calls) == recorded
     browser.find_element(By.CSS_SELECTOR, "#activity-sidebar [data-close-panel]").click()
     assert (
         browser.execute_script(
@@ -1484,6 +1521,7 @@ def test_native_csv_projection_preserves_ids_and_computes_in_browser(browser, tm
                 "id": "flow",
                 "problem": "max-flow-min-cut",
                 "input": {"input": "main"},
+                "bindings": {},
                 "parameters": {
                     "source": "001",
                     "sink": "003",

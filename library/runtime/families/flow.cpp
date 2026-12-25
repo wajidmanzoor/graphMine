@@ -1,3 +1,4 @@
+#include "thirdparty/wbpr.hpp"
 #include <algorithm>
 #include <map>
 #include <set>
@@ -145,8 +146,37 @@ json::object max_flow(const Graph& graph, const json::object& args, const std::s
         network.add(2 * std::size_t(ends.first) + 1, 2 * std::size_t(ends.second), arc.capacity);
   }
   Exact value = 0;
+  WBPRStats wbpr;
   if (backend == "cpp")
     value = network.solve(2 * std::size_t(source), 2 * std::size_t(sink) + 1, work);
+  else if (backend == "wbpr" || backend == "boost-boykov-kolmogorov" || backend == "boost-dinic-edmonds-karp" || backend == "boost-push-relabel" ||
+           backend == "lemon-dinic-edmonds-karp" || backend == "lemon-push-relabel") {
+    const auto integer_capacity = [&](const Exact& c) {
+      if (backend == "wbpr" && (denominator(c) != 1 || c < 0 || c > 1000000001))
+        throw Failure("unsupported_input", "WBPR requires bounded nonnegative integer capacities");
+      if (denominator(c) != 1 || c < 0 || c >= Exact(std::int64_t(1) << 50))
+        throw Failure("unsupported_input", "Boost/LEMON flow requires nonnegative integral capacities and total capacity below 2^50");
+      return c.convert_to<std::int64_t>();
+    };
+    if (backend == "wbpr")
+      for (const auto& c : vertex_capacities)
+        if (c && *c > 1000000000)
+          throw Failure("unsupported_input", "WBPR supports vertex capacities up to 1e9");
+    const auto supply = integer_capacity(capacity_sum + 1);
+    std::vector<IntegerFlowArc> input;
+    for (VertexIndex v=0;v<n;++v) input.push_back({VertexIndex(2*v),VertexIndex(2*v+1),integer_capacity(vertex_capacities[v].value_or(capacity_sum+1))});
+    for (const auto& [ends,arc] : arcs) input.push_back({VertexIndex(2*ends.first+1),VertexIndex(2*ends.second),integer_capacity(arc.capacity)});
+    const auto solved = backend == "wbpr"
+        ? wbpr_flow(2*n, input, VertexIndex(2*source), VertexIndex(2*sink+1), supply, device, wbpr, work)
+        : (backend.rfind("lemon-",0)==0 ? lemon_flow : boost_flow)(
+              2*n, input, VertexIndex(2*source), VertexIndex(2*sink+1), backend, work);
+    for (VertexIndex v=0;v<n;++v) network.set_flow(2*std::size_t(v),internal[v],Exact(solved.at(v)));
+    std::size_t i=n;
+    for (const auto& [ends,arc] : arcs) network.set_flow(2*std::size_t(ends.first)+1,arc.position,Exact(solved.at(i++)));
+    value=Exact(solved.at(sink));
+    if (backend == "wbpr" && value != wbpr.sink_excess)
+      throw Failure("correctness_mismatch", "WBPR path decomposition changed terminal value");
+  }
   else {
     std::vector<IntegerFlowArc> input;
     for (const auto& [ends, arc] : arcs)
@@ -263,16 +293,28 @@ json::object max_flow(const Graph& graph, const json::object& args, const std::s
       {"vertex_capacities",
        resolved_capacities.empty() ? json::value(nullptr) : json::value(resolved_capacities)},
       {"solution_quality", quality}};
-  return {
+  json::object response{
       {"parameters", parameters},
       {"result", result},
       {"ports", ports},
       {"complete", true},
       {"quality", "exact"},
       {"diagnostics",
-       {{"arithmetic", "exact rational capacities; sums do not overflow binary64"},
+       {{"solver", backend == "boost-boykov-kolmogorov" ? "boost::boykov_kolmogorov_max_flow" :
+                   backend == "lemon-push-relabel" ? "lemon::Preflow::run" : backend == "lemon-dinic-edmonds-karp" ? "lemon::EdmondsKarp::run" : backend == "boost-push-relabel" ? "boost::push_relabel_max_flow" : backend == "boost-dinic-edmonds-karp" ? "boost::edmonds_karp_max_flow" : "existing_native_flow"},
+        {"arithmetic", "exact rational capacities; Boost/LEMON profiles require bounded integers"},
         {"cut_convention",
          "edge capacities plus explicitly limited split vertices; terminal limits are respected"},
         {"undirected_flow_convention", "two directed assignments per non-loop input edge"}}}};
+  if (backend == "wbpr") {
+    auto& diagnostics = response.at("diagnostics").as_object();
+    diagnostics["solver"] = "WBPR RCSR coop_push_relabel_kernel";
+    diagnostics["arithmetic"] = "int32 maximum preflow with exact flow and cut verification";
+    diagnostics["warp_size"] = 32;
+    diagnostics["kernel_launches"] = wbpr.launches;
+    diagnostics["sink_excess"] = wbpr.sink_excess;
+    diagnostics["discarded_supply"] = wbpr.discarded_supply;
+  }
+  return response;
 }
 }  // namespace graphmine::runtime

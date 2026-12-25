@@ -3,7 +3,6 @@ from __future__ import annotations
 import heapq
 from itertools import pairwise, product
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -45,6 +44,8 @@ from ._events import timestamp
     ),
 )
 def bounded_paths(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not graph.directed:
         raise GraphMineError("Bounded paths and cycles require directed input")
     task = args["task"]
@@ -87,6 +88,8 @@ def bounded_paths(graph, args, work, backend="networkx"):
             times[i] = timestamp(edge.get("timestamp"))
 
     def candidates():
+        import networkx as nx
+
         if task == "s_t_path":
             for edges in nx.all_simple_edge_paths(
                 g, source, target, cutoff=args["max_hops"], backend="networkx"

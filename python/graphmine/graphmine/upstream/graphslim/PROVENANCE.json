@@ -1,0 +1,101 @@
+{
+  "source_url": "https://github.com/Emory-Melody/GraphSlim",
+  "archive_sha256": "fe9423ad3544889a8c5899a24c68687e8786e4b0d48c0c3667ce5581b0b964d6",
+  "commit": "2a120ed49e501a39a7c94bdabfc4c33c8c032235",
+  "license": "MIT",
+  "source_files": {
+    "utils.py.source": "c02edcf4683c0a6bad3959b9cefb4c599df1a890c0166cb69ceb530710a5ead7",
+    "evaluation/utils.py.source": "b3eeb206f5b5ff05c5223b6cca16f7e1bbcc83440f6f64754a39a5fa1c726846",
+    "dataset/convertor.py.source": "2ae43806775e4286fddf0b03884a5f51879263e5f989ad44cfff2f37a66d87ea",
+    "dataset/utils.py.source": "62eabb8dadcdea7bf9571ded2f0e8cc24d076c60c611692cdca6778123ca944f",
+    "dataset/loader.py.source": "204dbac2351217aabebe93cebbfbb9e3755cf4e009e4fdeb2db06e40fc026ec0",
+    "models/layers.py.source": "6df27af73359b91b9ef7bd99f8b25b511fd514703f0bf983f6a198f794452ba8",
+    "models/base.py.source": "5aeec294ab00c0df328dba84572723f32447e0dd72b98b0c7d64eceeeb5831ab",
+    "models/gcn.py.source": "ade6fe11ae5b70e1d86a581e211ac7f002f4bedcec5452352517b797fafb2a44",
+    "models/parametrized_adj.py.source": "040bab22b4dbf4c1dc20be1f7abef72f9fba0ca641f8a0d999ec3c0647aa085e",
+    "sparsification/coreset_base.py.source": "e6fe839ba50a280526895e04bc584b6fbdec9b76b4db6c156c90aafaa3547066",
+    "sparsification/model_free_coreset_base.py.source": "83b48fc8cd3973b430a8a63debbccfe17a275601e723ebefc602b6a0dd417dcb",
+    "sparsification/random.py.source": "df28fc1350978cf0b988f61795c0a097ee76078fb2f1a8e4de067bb5a8252f56",
+    "condensation/utils.py.source": "5b31b35c33f701d82e1577792bb7946b12450d2dd30c51aa19b63a68c5d0afd8",
+    "condensation/gcond_base.py.source": "af1ca71f90e2310d4a4e18f289cb706ae07e7e740e215eed61496f7e1c6370d3",
+    "condensation/gcond.py.source": "5f0cc49a8e7edc267603292e9bb0720e39a149dee01f23b223d805bd00f7f0f7",
+    "condensation/gcdm.py.source": "4642ba7aff2e2df423f3e71f968b8d430746ecf0933929cdeaaf3082dfe16ab0",
+    "condensation/doscond.py.source": "cde6c18a031e0201f3195d045556ed87643b811ed224fd7fc9c0fbabde9abbbe",
+    "reduction/registry.py.source": "7470dabd4dedd83ae8761d26971de6e95703ca344eca65f67521e24ba4ea6e88",
+    "LICENSE": "c1c70c9c8b2584a360f4a405020ab3cc3086d44a36de27550c047467e0e632b1",
+    "pyproject.toml": "96844cf398266b07c6ca9cf36f65b5496152626b6172c48841ab9bb32ae85a7f",
+    "requirements.lock": "6fa3b9b99ba5b61f562d9913484cd98eb236bd5819b56eb7523407ec9623274e"
+  },
+  "definitions": {
+    "utils": [
+      "to_tensor",
+      "check_type",
+      "normalize_adj_tensor",
+      "dense_gcn_norm",
+      "gcn_normalize_adj",
+      "sparse_gcn_norm",
+      "accuracy",
+      "sparse_mx_to_torch_sparse_tensor",
+      "to_scipy",
+      "is_sparse_tensor"
+    ],
+    "evaluation/utils": [
+      "verbose_time_memory",
+      "getsize_mb"
+    ],
+    "dataset/convertor": [
+      "csr2ei"
+    ],
+    "dataset/utils": [
+      "save_reduced"
+    ],
+    "dataset/loader": [
+      "TransAndInd"
+    ],
+    "models/layers": [
+      "GraphConvolution"
+    ],
+    "models/base": [
+      "BaseGNN"
+    ],
+    "models/gcn": [
+      "GCN"
+    ],
+    "models/parametrized_adj": [
+      "PGE"
+    ],
+    "sparsification/coreset_base": [
+      "CoreSet"
+    ],
+    "sparsification/model_free_coreset_base": [
+      "MFCoreSet"
+    ],
+    "sparsification/random": [
+      "Random"
+    ],
+    "condensation/utils": [
+      "match_loss",
+      "distance_wb"
+    ],
+    "condensation/gcond_base": [
+      "GCondBase"
+    ],
+    "condensation/gcond": [
+      "GCond"
+    ],
+    "condensation/gcdm": [
+      "GCDM",
+      "dist"
+    ],
+    "condensation/doscond": [
+      "DosCond"
+    ]
+  },
+  "loader": "Isolated CPU worker imports complete named definitions and the original registry. Only Random is reachable through initializer dispatch. Benchmark downloads, attacks and unrelated reducers are never imported.",
+  "extra_notice": {
+    "file": "LICENSE.DeepRobust",
+    "sha256": "7f21314eed72b65b5409dfd87026a0217ecadc345a3a227955a3112adee340cd",
+    "source": "deeprobust 0.2.11 PyPI distribution, deeprobust-0.2.11.dist-info/LICENSE",
+    "scope": "GraphSlim utils.py credits copied deeprobust.graph.utils functions."
+  }
+}

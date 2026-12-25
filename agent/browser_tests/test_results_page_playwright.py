@@ -196,7 +196,10 @@ def test_06_expand_pins_existing_geometry_and_updates_counts(page):
     assert state['pins'] == 0
     for key, point in before.items():
         assert state['positions'][key] == pytest.approx(point)
-    assert page.locator('#preview-scope').inner_text() == f"{state['nodes']} vertices · {state['edges']} connections ({state['nodes']-10} added by expanding)"
+    assert page.locator('#preview-scope').inner_text() == (
+        f"{state['nodes']} vertices · {state['edges']} connections "
+        f"({state['nodes']-10} added by expanding). Layout positions are for display only."
+    )
 
 
 def test_07_entities_actions_and_switch_clear_selection(page):

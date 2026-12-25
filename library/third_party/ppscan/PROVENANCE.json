@@ -1,0 +1,20 @@
+{
+  "name": "ppSCAN",
+  "source_url": "https://github.com/RapidsAtHKUST/ppSCAN",
+  "commit": "691b39309da1c6b5df46b264b5a300a35d644f70",
+  "archive_url": "https://github.com/RapidsAtHKUST/ppSCAN/archive/691b39309da1c6b5df46b264b5a300a35d644f70.tar.gz",
+  "archive_sha256": "629348a6fbd95fd8f174d8b35ff3e0baf4e4610034c8d39043008e49a0b59ac6",
+  "source_lock_sha256": "f5d832328bc7ccd8425c4978c3038b3285716b30e56ee7bc991cf51f942422ee",
+  "license": "MIT AND Zlib AND BSL-1.0",
+  "license_path": "upstream/LICENSE",
+  "license_note": "ppSCAN MIT, original rxi logging notice MIT, adapted ThreadPool and DisjointSets from progschj/ThreadPool and wjakob/dset under Zlib, and pretty_print.h under BSL-1.0. The pinned ppSCAN copies are upstream adaptations of those two Zlib projects. Preserve accompanying notices.",
+  "scope": "Explicit ppscan backend, 1..4096 undirected vertices and at most 131072 normalized edges. Epsilon must map to a hundredth in (0,1] with the same float32 cutoff on every endpoint degree pair. Use closed mu minus one for ppSCAN. All border memberships and isolates retained. Single-thread pool.",
+  "entrypoints": [
+    "Graph::pSCAN",
+    "Graph::Output"
+  ],
+  "changes": "Unchanged scalar algorithm. Allocate one pool thread via a link-local hardware concurrency wrapper. Supply a typed release overload for the original disjoint-set atomic array allocated by new[].",
+  "csv_rows": [
+    182
+  ]
+}

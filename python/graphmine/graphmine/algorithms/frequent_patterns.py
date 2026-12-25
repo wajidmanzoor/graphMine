@@ -12,8 +12,6 @@ import json
 from fractions import Fraction
 from itertools import combinations
 
-import igraph as ig
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -27,6 +25,8 @@ _REFERENCES = (
 
 
 def _normalize(graph, *, vertex_field, edge_field, loops, parallel, work):
+    import networkx as nx
+
     data = graph.to_canonical()
     result = (
         nx.DiGraph(backend="networkx")
@@ -62,6 +62,9 @@ def _canonical(graph, vertex_field, edge_field, work):
     directed two-arc paths. The full canonical key (not a hash) deduplicates
     patterns, and retains label values as well as local color partitions.
     """
+    import igraph as ig
+    import networkx as nx
+
     work.tick()
     vertices, edges = list(graph), list(graph.edges)
     index = {v: i for i, v in enumerate(vertices)}
@@ -137,6 +140,8 @@ def _canonical(graph, vertex_field, edge_field, work):
 
 
 def _subgraph(host, vertices, edges):
+    import networkx as nx
+
     graph = (
         nx.DiGraph(backend="networkx")
         if host.is_directed()
@@ -179,6 +184,7 @@ def _transaction_candidates(host, args, work):
         "BLISS canonicalization; exponential enumeration uses explicit work/output budgets."
     ),
     library="igraph",
+    backend="igraph",
     input_kind="graph_collection",
     references=_REFERENCES,
     parameters={
@@ -207,6 +213,7 @@ def _transaction_candidates(host, args, work):
             description="Collapse requires identical selected edge types.",
         ),
         "include_supporting_graph_ids": P("boolean", default=False),
+        "connected_only": P("boolean", default=False),
     },
 )
 def frequent_subgraphs(collection, args, work, backend):
@@ -238,6 +245,10 @@ def frequent_subgraphs(collection, args, work, backend):
         transaction_id = graph.to_canonical()["graph"]["id"]
         seen = set()
         for candidate in _transaction_candidates(host, args, work):
+            if args.get("connected_only", False):
+                import networkx as nx
+                if not nx.is_connected(candidate.to_undirected(), backend="networkx"):
+                    continue
             key, pattern, _ = _canonical(candidate, vertex_field, edge_field, work)
             if key in seen:
                 continue
@@ -293,6 +304,8 @@ def frequent_subgraphs(collection, args, work, backend):
 
 
 def _connected_candidates(host, maximum_edges, induced, work):
+    import networkx as nx
+
     for vertex in host:
         work.tick()
         yield host.subgraph([vertex])
@@ -323,6 +336,7 @@ def _connected_candidates(host, maximum_edges, induced, work):
         "are ignored. Count mode does not provide a pattern collection. Exponential work is budgeted."
     ),
     library="igraph",
+    backend="igraph",
     references=_REFERENCES,
     parameters={
         "minimum_image_support": P("integer", required=True, minimum=1),
@@ -341,6 +355,8 @@ def _connected_candidates(host, maximum_edges, induced, work):
     },
 )
 def single_graph_frequent_subgraphs(graph, args, work, backend):
+    import networkx as nx
+
     if graph.directed:
         raise GraphMineError("Single-graph MNI mining requires an undirected graph")
     field = args["vertex_label_field"]

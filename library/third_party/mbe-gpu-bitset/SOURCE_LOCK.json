@@ -1,0 +1,10 @@
+{
+  "commit": "4ef91a0c8fd9f756d5bb086fd11ce3e4bfff9942",
+  "archive_sha256": "a6337847e53d087d10670c77c6318c38e37604673cb278b43f3fd53477604743",
+  "files": {
+    "README.md": "c2348c2a78ed0e6251a6e9276a369020c4d439de3ff80826c88262cf7b3cafd0",
+    "src/GpuUtil.cuh": "bcc47bb4db749decec6151760744a1826017b1734f5684f1b3921639ff90d9d4",
+    "src/IterFinderGpu.cu": "ccf7c43198aa127ca2ef7a9fb04ecea0e2df2a89fa3e60e1a1b7ac991d7f79ea",
+    "src/IterFinderGpu.h": "b34ba53d993c45ffc9dcf67553bede0ffa08dfc8c74e9d29b52954e619f2eaeb"
+  }
+}

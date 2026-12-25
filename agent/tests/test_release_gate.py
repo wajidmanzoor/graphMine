@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -45,6 +46,17 @@ def test_new_database_regressions_are_discovered(tmp_path):
     assert gate.discover(tmp_path, ("test_database*.py",)) == {"test_database_new_contract"}
 
 
+def test_gpu_gate_accepts_one_analytics_uuid_and_requires_explicit_configuration(monkeypatch):
+    monkeypatch.delenv("GRAPHMINE_ANALYTICS_TEST_GPUS", raising=False)
+    assert any("GRAPHMINE_ANALYTICS_TEST_GPUS" in problem for problem in gate.prerequisites(gpus=True))
+    monkeypatch.setenv("GRAPHMINE_ANALYTICS_TEST_GPUS", "GPU-analytics")
+    assert all("GRAPHMINE_ANALYTICS_TEST_GPUS" not in problem for problem in gate.prerequisites(gpus=True))
+    assert gate.suite_plan(gpus=True)["gpu"] == [
+        "agent/tests/test_analytics_projection.py::test_native_table_join_builds_a_scoped_reusable_input[1]",
+        "agent/tests/test_analytics_workflows.py::test_live_configured_gpu_workflow",
+    ]
+
+
 def test_integrations_are_explicit_and_shell_flags_do_not_enable_them(tmp_path):
     original = {
         "GRAPHMINE_TEST_DATABASE_INTEGRATION": "1",
@@ -52,17 +64,26 @@ def test_integrations_are_explicit_and_shell_flags_do_not_enable_them(tmp_path):
         "GRAPHMINE_TEST_SYNC_NEO4J": "1",
         "GRAPHMINE_TEST_SYNC_NEO4J_URI": "bolt://127.0.0.1:1234",
         "GRAPHMINE_TEST_SYNC_NEO4J_PASSWORD": "unused-test-value",
+        "GRAPHMINE_DEMO_NEO4J_PASSWORD": "demo-test-value",
+        "GRAPHMINE_DATABASE_SOURCES_FILE": "private-sources.json",
+        "GRAPHMINE_DATABASE_CREDENTIALS_FILE": "private-secrets.json",
+        "GRAPHMINE_NEO4J_DATASETS_REGISTRY": "private-registry.json",
+        "GRAPHMINE_NEO4J_DATASETS_PASSWORD_FILE": "private.env",
+        "GRAPHMINE_NEO4J_INSTANCES_ROOT": "private-instances",
         "GRAPHMINE_ANALYTICS_TEST_GPUS": "GPU-a,GPU-b",
         "GRAPHMINE_TEST_GRAPH_GPU_UUID": "GPU-a",
         "PATH": "/usr/bin",
     }
     env = gate.local_environment(tmp_path, original)
+    assert str(ROOT / "agent/tests") in env["PYTHONPATH"].split(os.pathsep)
     assert all(key not in env for key in original if key != "PATH")
     assert original["GRAPHMINE_TEST_DATABASE_INTEGRATION"] == "1"
     plan = gate.suite_plan(databases=True, benchmarks=True, gpus=True)
-    assert plan["database_backend"] == ["agent/tests/test_database_integration.py", "agent/tests/test_database_pool_integration.py", "agent/tests/test_database_sync_integration.py"]
+    assert plan["database_backend"] == ["agent/tests/test_database_integration.py", "agent/tests/test_database_pool_integration.py", "agent/tests/test_database_sync_integration.py", "agent/tests/test_benchmark_instances_integration.py"]
+    assert "agent/tests/test_benchmark_instances_integration.py" not in plan["backend"]
+    assert "agent/tests/test_benchmark_instances_integration.py" not in gate.suite_plan(databases=True)["database_backend"]
     assert "agent/browser_tests/test_data_source_workspace.py" in plan["database_browser"]
-    assert plan["benchmark_checks"] and len(plan["gpu"]) == 1
+    assert plan["benchmark_checks"] and len(plan["gpu"]) == 2
 
 
 def test_prerequisite_failure_writes_an_honest_release_report(tmp_path, monkeypatch):

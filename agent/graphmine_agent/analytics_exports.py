@@ -255,7 +255,7 @@ def report_bundle(service, workflow_id, *, expected_revision=None, default_image
         "csv_text_formula_escaped": True,
         "csv_note": "JSON artifacts preserve exact identifier types, nested data and precision. CSV is a spreadsheet-safe view.", "outputs": {},
     }
-    from .result_views import input_graph, profile, default_index, focus_graph, view_items, _bipartite_sides
+    from .result_views import input_graph, profile, default_report_port, default_index, focus_graph, view_items, _bipartite_sides
     from .view_data import enrich_view
     from .result_summary import summary
     completed = [(name, item["result"]) for name, item in saved.get("steps", {}).items() if item.get("status", record.get("steps", {}).get(name, {}).get("status")) == "completed" and item.get("result", {}).get("ports")]
@@ -266,8 +266,7 @@ def report_bundle(service, workflow_id, *, expected_revision=None, default_image
     if step is not None and step not in dict(completed):
         raise AnalyticsError("The report step has no completed result", "invalid_view")
     main_step, main_result = (step, dict(completed)[step]) if step is not None else completed[-1]
-    preferred = profile(main_result.get("problem")).get("preferred_ports", [])
-    main_port = port or next((name for name in preferred if name in main_result["ports"]), next(iter(main_result["ports"])))
+    main_port = port or default_report_port(main_result)
     if main_port not in main_result["ports"]:
         raise AnalyticsError("The report output is unavailable", "invalid_view")
     manifest["primary_output"] = {"step": main_step, "port": main_port}
@@ -277,7 +276,7 @@ def report_bundle(service, workflow_id, *, expected_revision=None, default_image
     focused, note, selected, selected_edges = focus_graph(main_graph, main_result, main_port, index)
     graph = focused or {"vertices": [], "edges": []}
     view = {"workflow_id": workflow_id, "revision": record["revision"], "step": main_step, "port": main_port,
-            "profile": profile(main_result.get("problem")), "index": index, "context": False,
+            "profile": profile(main_result.get("problem"), main_port), "index": index, "context": False,
             "complete": selected_port.get("complete", True), "graph_available": focused is not None,
             "vertices": graph["vertices"][:2000], "edges": graph["edges"][:5000], "graph": graph.get("graph", {}),
             "vertex_count": len(graph["vertices"]), "edge_count": len(graph["edges"]),

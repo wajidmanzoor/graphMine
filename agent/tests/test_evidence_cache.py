@@ -10,6 +10,8 @@ from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from graphmine_agent.analytics import AnalyticsService
 from graphmine_agent.evidence_cache import install
 from graphmine_agent.jobs import EventBus
@@ -108,6 +110,30 @@ def test_replacing_a_file_invalidates_its_remembered_hash(tmp_path):
     second, hashed, _ = worker(tmp_path / "hashes.json")
     assert second._FileHashes()(report) == hashlib.sha256(b"failed").hexdigest()
     assert hashed == [report]
+
+
+def test_shared_inventory_rechecks_content_and_path_on_every_report(tmp_path):
+    from graphmine.evidence import _FileHashes
+
+    adapter = SimpleNamespace(_FileHashes=_FileHashes)
+    hasher, _ = install(adapter, tmp_path / "cache.json")
+    hashes = hasher()
+    root = tmp_path / "repo"
+    root.mkdir()
+    source = root / "source"
+    source.write_text("first")
+    original = hashes.repository_path(root, "source")
+    digest = hashes(original)
+    assert hashes.repository_path(root, "source") == original
+    assert hashes(original) == digest
+    source.write_text("other")
+    assert hashes(hashes.repository_path(root, "source")) != digest
+    outside = tmp_path / "outside"
+    outside.write_text("first")
+    source.unlink()
+    source.symlink_to(outside)
+    with pytest.raises(ValueError, match="outside"):
+        hashes.repository_path(root, "source")
 
 
 async def test_native_workers_reuse_hashes_but_reject_changed_sources(

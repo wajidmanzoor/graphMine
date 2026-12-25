@@ -1,6 +1,7 @@
 #include "family_util.hpp"
 #include "native_time.hpp"
 #include "enumeration_input.hpp"
+#include "cugraph_cpp_extension.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -12,6 +13,70 @@ const ViewProfile enumeration_first{"bounded-paths-cycles:cpp:collapse_first", {
 const ViewProfile enumeration_parallel{"bounded-paths-cycles:cpp:preserve", {"bounded-paths-cycles"},
   R"({"kind":"coo","direction":"keep","self_loops":"drop","parallel_edges":"keep",
        "weights":"none","edge_ids":true,"sorted_neighbors":false})"};
+
+// The CUDA routine returns vertex cycles. Expand the canonical edge records
+// on each of those arcs before applying the common ordering and cap.
+template<class Emit>
+std::size_t emit_cugraph_cycles(const EnumerationInput& input, std::optional<VertexIndex> source,
+                                std::size_t hops, int ordinal, Work& work, Emit emit) {
+  using Records = std::vector<std::size_t>;
+  const auto n = input.adjacency.size();
+  std::vector<std::map<VertexIndex, Records>> arcs(n);
+  MiningGraph neighbors(n);
+  std::size_t max_degree = 0;
+  for (VertexIndex u = 0; u < n; ++u) {
+    for (auto e : input.adjacency[u]) arcs[u][input.ends[e]].push_back(e);
+    for (const auto& arc : arcs[u]) neighbors[u].push_back(arc.first);
+    max_degree = std::max(max_degree, arcs[u].size());
+  }
+  // Bound the simple prefixes before allocating any GPU frontier. Each step
+  // has at most max_degree choices, and no more than the unused vertices.
+  // At bound 2 upstream exits after extracting the two-vertex SCCs.
+  // Request one additional level to include reciprocal arcs in larger SCCs.
+  const std::size_t bound = hops == 2 ? 3 : hops;
+  std::size_t frontier = n, prefixes = n;
+  for (std::size_t depth = 1; depth < std::min(bound, n); ++depth) {
+    frontier *= std::min(max_degree, n - depth);
+    prefixes += frontier;
+    if (prefixes > 500000)
+      throw Failure("unsupported_input", "cuGraph simple-path prefix bound exceeds 500000");
+  }
+  auto cycles = cugraph_cycles(neighbors, source, static_cast<std::int32_t>(bound), ordinal, work);
+  std::set<std::vector<VertexIndex>> seen;
+  std::size_t expanded = 0;
+  for (auto& vertices : cycles) {
+    if (vertices.size() > hops) continue;
+    const auto first = source ? std::find(vertices.begin(), vertices.end(), *source)
+                              : std::min_element(vertices.begin(), vertices.end());
+    std::rotate(vertices.begin(), first, vertices.end());
+    if (!seen.insert(vertices).second)
+      throw Failure("correctness_mismatch", "Duplicate cuGraph vertex cycle");
+    std::vector<const Records*> choices;
+    std::size_t count = 1;
+    for (std::size_t j = 0; j < vertices.size(); ++j) {
+      const auto& outgoing = arcs[vertices[j]];
+      auto it = outgoing.find(vertices[(j + 1) % vertices.size()]);
+      if (it == outgoing.end())
+        throw Failure("correctness_mismatch", "cuGraph returned a missing arc");
+      if (count > (200000 - expanded) / it->second.size())
+        throw Failure("unsupported_input", "cuGraph edge-cycle expansion exceeds 200000");
+      count *= it->second.size();
+      choices.push_back(&it->second);
+    }
+    expanded += count;
+    for (std::size_t index = 0; index < count; ++index) {
+      auto key = index;
+      Records sequence;
+      sequence.reserve(choices.size());
+      for (const auto* options : choices) {
+        sequence.push_back(options->at(key % options->size()));
+        key /= options->size();
+      }
+      emit(std::move(sequence));
+    }
+  }
+  return cycles.size();
+}
 }
 EnumerationInput enumeration_input(const Graph& graph, bool preserve_parallel, bool chronological,
                                    std::optional<std::size_t> anchor, Work& work) {
@@ -42,8 +107,9 @@ EnumerationInput enumeration_input(const Graph& graph, bool preserve_parallel, b
   }
   return result;
 }
-json::object bounded_paths_cycles(const Graph& graph, const json::object& args, const std::string&,
-                                  int, Work& work) {
+json::object bounded_paths_cycles(const Graph& graph, const json::object& args, const std::string& backend,
+                                  int ordinal, Work& work) {
+  if (backend == "boost") return boost_extension("bounded-paths-cycles",graph,args,backend,work);
   using namespace family_util;
   fields(args,
          {"task", "source", "target", "anchor_edge", "max_hops", "result_limit",
@@ -56,6 +122,11 @@ json::object bounded_paths_cycles(const Graph& graph, const json::object& args, 
   const auto parallel =
       choice(args, "parallel_edge_policy", "collapse_first", {"collapse_first", "preserve"});
   const auto hops = natural(args, "max_hops", 1, 1);
+  const bool gpu_cycles = backend == "libcugraph-simple-cycles";
+  if (gpu_cycles && (task == "s_t_path" || hops > 10 || graph.vertex_count() < 2 ||
+                     graph.vertex_count() > 64 || graph.edge_count() > 65536))
+    throw Failure("unsupported_input",
+                  "cuGraph handles cycles only, 2..64 vertices, up to 65536 edges and 1..10 hops");
   const auto cap = limit(args);
   const bool chronological = boolean(args, "chronological_order_required", false);
   auto present = [&](const char* name) { return args.contains(name) && !args.at(name).is_null(); };
@@ -111,45 +182,50 @@ json::object bounded_paths_cycles(const Graph& graph, const json::object& args, 
     }
     work.output(output_items);
   };
-  Vertices starts = source ? Vertices{*source} : all_vertices(graph);
-  for (const auto start : starts) {
-    struct Frame {
-      VertexIndex vertex;
-      std::size_t next;
-    };
-    work.tick(n);
-    std::vector<bool> visited(n, false);
-    std::vector<Frame> stack{{start, 0}};
-    Sequence path;
-    visited[start] = true;
-    while (!stack.empty()) {
-      work.tick();
-      auto& frame = stack.back();
-      if (frame.next == adj[frame.vertex].size() || path.size() == hops) {
-        visited[frame.vertex] = false;
-        stack.pop_back();
-        if (!path.empty()) path.pop_back();
-        continue;
+  std::size_t upstream_cycles = 0;
+  if (gpu_cycles) {
+    upstream_cycles = emit_cugraph_cycles(input, source, hops, ordinal, work, emit);
+  } else {
+    Vertices starts = source ? Vertices{*source} : all_vertices(graph);
+    for (const auto start : starts) {
+      struct Frame {
+        VertexIndex vertex;
+        std::size_t next;
+      };
+      work.tick(n);
+      std::vector<bool> visited(n, false);
+      std::vector<Frame> stack{{start, 0}};
+      Sequence path;
+      visited[start] = true;
+      while (!stack.empty()) {
+        work.tick();
+        auto& frame = stack.back();
+        if (frame.next == adj[frame.vertex].size() || path.size() == hops) {
+          visited[frame.vertex] = false;
+          stack.pop_back();
+          if (!path.empty()) path.pop_back();
+          continue;
+        }
+        const auto e = adj[frame.vertex][frame.next++];
+        const auto v = ends[e];
+        if (task != "s_t_path" && v == start && !path.empty()) {
+          auto candidate = path;
+          candidate.push_back(e);
+          emit(std::move(candidate));
+          continue;
+        }
+        if (visited[v] || (!source && v < start)) continue;
+        if (target && v == *target) {
+          auto candidate = path;
+          candidate.push_back(e);
+          emit(std::move(candidate));
+          continue;
+        }
+        if (path.size() + 1 == hops) continue;
+        visited[v] = true;
+        path.push_back(e);
+        stack.push_back({v, 0});
       }
-      const auto e = adj[frame.vertex][frame.next++];
-      const auto v = ends[e];
-      if (task != "s_t_path" && v == start && !path.empty()) {
-        auto candidate = path;
-        candidate.push_back(e);
-        emit(std::move(candidate));
-        continue;
-      }
-      if (visited[v] || (!source && v < start)) continue;
-      if (target && v == *target) {
-        auto candidate = path;
-        candidate.push_back(e);
-        emit(std::move(candidate));
-        continue;
-      }
-      if (path.size() + 1 == hops) continue;
-      visited[v] = true;
-      path.push_back(e);
-      stack.push_back({v, 0});
     }
   }
   json::array sequences, vertex_sequences;
@@ -183,6 +259,13 @@ json::object bounded_paths_cycles(const Graph& graph, const json::object& args, 
       {"count_complete", true},
       {"parallel_edge_policy", parallel},
       {"cycle_start", "source_for_vertex_task_otherwise_earliest_event_or_first_input_edge"}};
+  if (gpu_cycles) {
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["entrypoint"] = "cugraph::simple_cycles";
+    diagnostics["upstream_length_bound"] = hops == 2 ? 3 : hops;
+    diagnostics["upstream_vertex_cycles"] = upstream_cycles;
+    diagnostics["sdk_commit"] = "8ff922fabf4521cf540a7ac3cfae857f7edc6f10";
+  }
   return result;
 }
 }  // namespace graphmine::runtime

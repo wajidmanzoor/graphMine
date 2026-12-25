@@ -103,7 +103,8 @@ json::object compare_graphs(const Graph& graph, const json::object& args, bool e
          edit
              ? std::initializer_list<std::string_view>{"other_graph", "label_match_policy",
                                                        "vertex_label_fields", "edge_label_fields",
-                                                       "self_loops", "parallel_edges", "edit_costs"}
+                                                       "self_loops", "parallel_edges", "edit_costs",
+                                                       "solution_quality"}
              : std::initializer_list<std::string_view>{"other_graph", "label_match_policy",
                                                        "vertex_label_fields", "edge_label_fields",
                                                        "self_loops", "parallel_edges", "induced"},
@@ -215,6 +216,7 @@ json::object compare_graphs(const Graph& graph, const json::object& args, bool e
       declared[name] = raw;
     }
     parameters["edit_costs"] = declared;
+    parameters["solution_quality"] = choice(args, "solution_quality", "exact", {"exact"});
     auto vertex_cost = [&](VertexIndex u, VertexIndex v) -> Exact {
       return a.labels[u] == b.labels[v]
                  ? Exact(0)

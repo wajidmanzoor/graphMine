@@ -1,0 +1,25 @@
+{
+  "source_url": "https://github.com/plasma-umass/NextDoor",
+  "commit": "dcbc46d60bb9623616a10f5e7518fe5214575226",
+  "snapshot": "problems/_sources/nextdoor-dcbc46d60bb9",
+  "archive_url": "https://codeload.github.com/plasma-umass/NextDoor/tar.gz/dcbc46d60bb9623616a10f5e7518fe5214575226",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "The reviewed archive contains no license file. S3-approved local research only. Obtain clearance before redistribution.",
+  "scope": {
+    "neighborhood-sampling": "Explicit NextDoor K-hop. Uniform first hop with replacement, return a prefix of 1..25 of the 25 draws per seed. Optional inclusive time cutoff. Require an eligible outgoing edge at every seed. No per-type fanouts. Preserve loops and parallel edge identities. At most 4096 vertices, 4096 starts and 128 eligible choices per active row. At least one eligible arc. Seed selects one of 65536 original CUDA stream offsets. Finite-precision draws.",
+    "random-walks": "Explicit NextDoor DeepWalk. Uniform or weighted walks of 1..100 transitions. Collapse parallel neighbors for uniform walks or sum weights for weighted walks. Positive sums must be representable in float32 between 1/65536 and 65536. Preserve repeats and sinks. At most 4096 vertices, 4096 starts and 128 eligible choices per active row. At least one eligible arc. Seed selects one of 65536 original CUDA stream offsets. Finite-precision draws."
+  },
+  "entrypoints": {
+    "neighborhood-sampling": "src/apps/khop/khop.cu::KHopApp::next",
+    "random-walks": "src/apps/randomwalks/randomWalks.cu::DeepWalkApp::next"
+  },
+  "shared": [
+    "src/nextdoor.cu::samplingKernel (NextFuncExecution)",
+    "src/nextdoor.cu::init_curand_states",
+    "src/rand_num_gen.cuh::RandNumGen::rand_int"
+  ],
+  "patches": [],
+  "build": "Import the original direct transit-parallel sampling kernel with declarations and original state initializer by function boundary. Include both full app files. No CLI, Python wrapper, AnyOption or multi-GPU scheduling.",
+  "adapter": "One warp-aligned batch per launch with invalid transit padding. Use the app first-step size for K-hop, compare all 25 stored draws to the next-transit map and retain the requested prefix. Encode adjacency positions as destinations to preserve parallel instances. Use original DeepWalk rejection draws. Recover unmatched odd walk steps from the transit map, and independently verify starts, all transitions and dead ends."
+}

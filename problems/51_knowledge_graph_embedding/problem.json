@@ -57,7 +57,7 @@
       "name": "training_parameters",
       "type": "object",
       "required": true,
-      "description": "Loss, negatives, optimizer and budget."
+      "description": "Loss, negatives, optimizer and budget. Optional PyKEEN requires explicit loss=pykeen_slcwa_softplus; original sLCWA with per-epoch filtered head/tail corruptions, mean SoftplusLoss, SGD and no regularization. Defaults: epochs100, learning_rate0.01, l2=0, negative_samples1, random_seed0, batch_size128. Fixed epochs; tolerance stopping unsupported. Native defaults remain unchanged. DGL-KE requires explicit loss=dglke_logsigmoid with AdaGrad and no regularization. Defaults are epochs 5, learning rate 0.01, seed 0, batch size 1 and one negative per update."
     }
   ],
   "required_outputs": [
@@ -77,17 +77,31 @@
       "description": "Model configuration, losses and split-aware ranking metrics."
     }
   ],
-  "optional_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "model_state",
+      "type": "object",
+      "description": "PyKEEN JSON tensor state with exact typed entity order, relation identities and training-index map for original-model inference replay."
+    }
+  ],
   "solution_semantics": {
     "objective": "Optimize the declared triple-scoring loss.",
     "exactness": "Approximate learned model; held-out ranking quality is evaluated separately from training loss.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-    "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+    "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+    "backend_domains": {
+      "native": "Existing DistMult with logistic_negative_sampling and fixed corruptions unchanged.",
+      "pykeen": "Original TransE/RotatE/ComplEx/DistMult classes, CPU float32/complex64, explicit pykeen_slcwa_softplus training mode. Isolated entities retained; duplicate training triples collapse. Complex embedding vectors are interleaved real/imaginary coordinates, length2*dimensions. Original initializers/constrainers retained; explicit NoRegularizer. Filtered validation uses training plus all validation positives and realistic average-tie ranks.",
+      "dgl-ke": "Original CPU DGL-KE TransE with L2 distance, RotatE, ComplEx and DistMult. Alternating tail and head corruptions with no positive filtering during training. Known training and validation triples are excluded from all-entity validation ranks. Ties count pessimistically. Complex coordinates are stored real half first. RotatE phases are pi times the relation value divided by the embedding range."
+    }
   },
   "validation_rules": [
     "Training uses only declared training triples.",
     "Relation identity is preserved.",
-    "Filtered ranking evaluation declares which known positives are excluded."
+    "Filtered ranking evaluation declares which known positives are excluded.",
+    "Verify original named scoring functions from returned entity/relation representations, including complex arithmetic and explicit layout.",
+    "PyKEEN uses only training positives to sample/filter negatives; validation triples cannot change fitted model state.",
+    "For DGL-KE, check that every entity is considered exactly once per side for validation and that every filtered positive matches its relation. Validation is introduced after checkpoint reload."
   ],
   "edge_cases": [
     "Multiple relation types can connect the same entity pair.",

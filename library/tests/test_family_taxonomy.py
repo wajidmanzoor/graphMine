@@ -13,19 +13,34 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 VALIDATOR = runpy.run_path(str(ROOT / "tools/validate_families.py"))
+CATALOG = runpy.run_path(str(ROOT / "tools/family_catalog.py"))
 
 
 @pytest.fixture
 def taxonomy():
-    return runpy.run_path(str(ROOT / "tools/family_catalog.py"))["taxonomy"](ROOT)
+    return CATALOG["taxonomy"](ROOT)
+
+
+def registry():
+    return json.loads((ROOT / "catalog/algo.json").read_text())
 
 
 def errors(document):
-    return VALIDATOR["validate_taxonomy"](document, VALIDATOR["registry_problems"](ROOT))
+    return VALIDATOR["validate_taxonomy"](document, list(registry()))
 
 
 def test_every_registry_problem_belongs_to_exactly_one_valid_family(taxonomy):
     assert errors(taxonomy) == []
+
+
+def test_native_card_topics_match_every_native_problem_in_the_shared_catalog():
+    native = {name for name, backends in registry().items()
+              if any(spec["runtime"] == "native" for spec in backends.values())}
+    _, problems = CATALOG["read_catalog"](ROOT)
+    expected = [(name, spec["topic"]) for group in problems.values()
+                for name, spec in group.items() if name in native]
+    assert sorted(VALIDATOR["registry_cards"](ROOT)) == sorted(expected)
+
 
 def test_generated_family_metadata_and_problem_categories_match_the_authoritative_source():
     subprocess.run(
@@ -40,11 +55,14 @@ def test_every_problem_category_matches_its_registered_problems(taxonomy):
         for family in taxonomy["families"]
         for problem in family["problems"]
     }
-    cards = VALIDATOR["registry_cards"](ROOT)
+    _, problems = CATALOG["read_catalog"](ROOT)
+    cards = [(name, spec["topic"]) for group in problems.values() for name, spec in group.items()]
     specifications = [
         json.loads(path.read_text()) for path in (ROOT / "problems").glob("*/problem.json")
     ]
-    assert len(specifications) == len({spec["topic_id"] for spec in specifications}) == 70
+    assert specifications and len(specifications) == len({spec["topic_id"] for spec in specifications})
+    declared_topics = json.loads((ROOT / "catalog/topics.json").read_text())
+    assert {spec["topic_id"] for spec in specifications} == set(declared_topics) - {"graph_record_queries"}
     for specification in specifications:
         assigned = {
             families[problem]
@@ -56,9 +74,8 @@ def test_every_problem_category_matches_its_registered_problems(taxonomy):
 
 def test_topic_hints_do_not_impose_an_executable_group(taxonomy, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "tools"))
-    generator = runpy.run_path(str(ROOT / "tools/generate_families.py"))
-    membership = generator["problem_family_ids"](taxonomy)
-    assert set(membership) == set(VALIDATOR["registry_problems"](ROOT))
+    membership = runpy.run_path(str(ROOT / "python/graphmine/graphmine/_families.py"))["PROBLEM_FAMILY"]
+    assert set(membership) == set(registry())
     assert membership["triangle-counting"] == "motifs"
 
 
@@ -89,6 +106,7 @@ def test_category_sync_preserves_embedded_parameters_and_names(tmp_path, taxonom
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({
+            "problems": [{"topic_id": "example"}],
             collection: [{"source": "problems/example/problem.json", "spec": embedded}],
             "topic_index": {"example": {"name": embedded["name"], "category": previous}},
         }))
@@ -118,11 +136,11 @@ def test_missing_and_unknown_problem_ids_are_rejected(taxonomy):
     assert any("Unknown problem IDs" in error for error in failures)
 
 
-@pytest.mark.parametrize("size", [1, 11])
-def test_family_size_bounds_are_enforced(taxonomy, size):
-    family = taxonomy["families"][0]
-    family["problems"] = (family["problems"] * 2)[:size]
-    assert any("between 2 and 10" in error for error in errors(taxonomy))
+@pytest.mark.parametrize("size", [0, 1, 11])
+def test_family_membership_can_grow_without_arbitrary_size_bounds(taxonomy, size):
+    members = [f"fixture-{i}" for i in range(size)]
+    document = {"schema_version": 1, "families": [{**taxonomy["families"][0], "problems": members}]}
+    assert VALIDATOR["validate_taxonomy"](document, members) == []
 
 
 def test_duplicate_family_ids_are_rejected(taxonomy):
@@ -204,10 +222,13 @@ def test_reference_scan_allows_dataset_families_and_stage_names(tmp_path, taxono
     assert VALIDATOR["invalid_family_references"](tmp_path, valid) == []
 
 
-def test_reference_scan_ignores_vendor_families_but_checks_application_callers(tmp_path, taxonomy):
-    vendor = tmp_path / "third_party/dependency/compiler.hpp"
+@pytest.mark.parametrize("relative", ["third_party/dependency/compiler.hpp",
+                                     "library/third_party/lemon/upstream/lemon/bellman_ford.h",
+                                     "library/third_party/kahypar/program_options/example/options_description.cpp"])
+def test_reference_scan_ignores_vendor_families_but_checks_application_callers(tmp_path, taxonomy, relative):
+    vendor = tmp_path / relative
     vendor.parent.mkdir(parents=True)
-    vendor.write_text('{"family", "clang"}\n')
+    vendor.write_bytes(b'// Legacy upstream encoding: \xfc\n{"family", "clang"}\n')
     unknown = "obsolete_" + "family"
     (tmp_path / "caller.py").write_text(f"library.family({unknown!r})\n")
     valid = {row["id"] for row in taxonomy["families"]}

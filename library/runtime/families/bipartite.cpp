@@ -1,3 +1,4 @@
+#include "thirdparty/mbe_gpu.hpp"
 #include <array>
 
 #include "family_util.hpp"
@@ -11,6 +12,8 @@ const ViewProfile biclique_profile{"maximal-bicliques:cpp:sides", {"maximal-bicl
        "self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})",true};
 const ViewProfile butterfly_profile{"butterfly-counting:cpp:sides", {"butterfly-counting"},
   R"({"kind":"bipartite","bipartite_sides":"attribute:side","self_loops":"keep","parallel_edges":"collapse:first","weights":"none"})"};
+const ViewProfile set_cover_profile{"set-cover:gbbs:sides", {"set-cover"},
+  R"({"kind":"bipartite","bipartite_sides":"attribute:side","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 const ViewProfile count_profile{"maximal-biclique-counting:cpp:sides", {"maximal-biclique-counting"},
   R"({"kind":"bipartite","bipartite_sides":"attribute:side","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 std::vector<bool> partition(const Graph& graph, const json::object& args, bool explicit_sides) {
@@ -56,14 +59,16 @@ json::object resolve_biclique_parameters(const Graph& graph, const json::object&
 }
 BipartiteInput bipartite_input(const Graph& graph, const json::object& args, BipartiteTopology kind, Work& work) {
   const bool butterfly=kind==BipartiteTopology::butterflies;
-  const auto validated=partition(graph,args,!butterfly);
+  const bool cover=kind==BipartiteTopology::set_cover;
+  const auto validated=partition(graph,args,!butterfly && !cover);
   for (const auto& edge : graph.canonical().edges) {
     work.tick();
     const auto u=graph.dense_index(edge.source), v=graph.dense_index(edge.target);
     if (u==v && !butterfly) continue;
     require(validated[u]!=validated[v],"Edge joins vertices on the same bipartite side");
   }
-  const auto& profile=butterfly ? butterfly_profile : kind==BipartiteTopology::count ? count_profile : biclique_profile;
+  const auto& profile=cover ? set_cover_profile : butterfly ? butterfly_profile :
+                      kind==BipartiteTopology::count ? count_profile : biclique_profile;
   const auto built=consume_view(graph,profile,work,ViewBudget::original_edges,args);
   const auto& view=std::get<BipartiteView>(built->view);
   BipartiteInput input{std::vector<bool>(graph.vertex_count()),MiningGraph(graph.vertex_count())};
@@ -78,7 +83,7 @@ BipartiteInput bipartite_input(const Graph& graph, const json::object& args, Bip
   return input;
 }
 namespace {
-json::object maximal_bicliques_impl(const Graph& graph, const json::object& args, bool counting, Work& work) {
+json::object maximal_bicliques_impl(const Graph& graph, const json::object& args, bool counting, Work& work, int bitmap_device = -1) {
   using namespace family_util;
   fields(args,
          {"left_partition", "right_partition", "minimum_left_size", "minimum_right_size",
@@ -86,34 +91,38 @@ json::object maximal_bicliques_impl(const Graph& graph, const json::object& args
          {"left_partition", "right_partition"});
   auto input=bipartite_input(graph,args,counting ? BipartiteTopology::count : BipartiteTopology::bicliques,work);
   const auto& left=input.left;
-  auto adj=std::move(input.adjacency);
   const auto minimum_left = natural(args, "minimum_left_size", 1, 1),
              minimum_right = natural(args, "minimum_right_size", 1, 1);
   const auto cap = limit(args);
-  const auto n = graph.vertex_count();
-  // Completing the two sides preserves maximal bicliques as maximal cliques.
-  work.tick(n * (n ? n - 1 : 0) / 2);
-  for (VertexIndex u = 0; u < n; ++u) {
-    for (VertexIndex v = 0; v < n; ++v)
-      if (u != v && left[u] == left[v]) adj[u].push_back(v);
-    std::sort(adj[u].begin(), adj[u].end());
-  }
   json::array rows;
   std::uint64_t output_items = 0;
-  const auto complete = enumerate_maximal_cliques(
-      adj,
-      [&](const Vertices& clique) {
-        Vertices l, r;
-        for (auto v : clique) (left[v] ? l : r).push_back(v);
-        if (l.size() < minimum_left || r.size() < minimum_right) return true;
-        if (cap && rows.size() == *cap) return false;
-        output_items += 1 + clique.size();
-        work.output(output_items);
-        rows.push_back(
-            json::object{{"left_vertices", ids(graph, l)}, {"right_vertices", ids(graph, r)}});
-        return true;
-      },
-      work);
+  const auto emit = [&](const Vertices& l, const Vertices& r) {
+    if (l.size() < minimum_left || r.size() < minimum_right) return true;
+    if (cap && rows.size() == *cap) return false;
+    output_items += 1 + l.size() + r.size();
+    work.output(output_items);
+    rows.push_back(json::object{{"left_vertices", ids(graph, l)}, {"right_vertices", ids(graph, r)}});
+    return true;
+  };
+  bool complete;
+  if (bitmap_device >= 0) {
+    complete = mbe_gpu_memberships(input, bitmap_device, work, emit);
+  } else {
+    auto adj = std::move(input.adjacency);
+    const auto n = graph.vertex_count();
+    // Completing the two sides preserves maximal bicliques as maximal cliques.
+    work.tick(n * (n ? n - 1 : 0) / 2);
+    for (VertexIndex u = 0; u < n; ++u) {
+      for (VertexIndex v = 0; v < n; ++v)
+        if (u != v && left[u] == left[v]) adj[u].push_back(v);
+      std::sort(adj[u].begin(), adj[u].end());
+    }
+    complete = enumerate_maximal_cliques(adj, [&](const Vertices& clique) {
+      Vertices l, r;
+      for (auto v : clique) (left[v] ? l : r).push_back(v);
+      return emit(l, r);
+    }, work);
+  }
   json::object data{{"bicliques", rows}, {"returned_count", rows.size()}, {"complete", complete}};
   if (complete) data["total_count"] = rows.size();
   return output({{"left_partition", args.at("left_partition")},
@@ -124,8 +133,8 @@ json::object maximal_bicliques_impl(const Graph& graph, const json::object& args
                 data, {{"bicliques", result_port("bipartite_groups", rows, complete)}}, complete);
 }
 }  // namespace
-json::object maximal_bicliques(const Graph& graph, const json::object& args, const std::string&, int, Work& work) {
-  return maximal_bicliques_impl(graph,args,false,work);
+json::object maximal_bicliques(const Graph& graph, const json::object& args, const std::string& backend, int device, Work& work) {
+  return maximal_bicliques_impl(graph, args, false, work, backend == "mbe-gpu-bitset" ? device : -1);
 }
 json::object maximal_bicliques_for_count(const Graph& graph, const json::object& args, Work& work) {
   return maximal_bicliques_impl(graph,args,true,work);

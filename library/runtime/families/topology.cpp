@@ -1,4 +1,5 @@
 #include "family_util.hpp"
+#include "thirdparty/ripser.hpp"
 #include "filtration_input.hpp"
 
 namespace graphmine::runtime {
@@ -24,8 +25,8 @@ FiltrationWeights filtration_input(const Graph& graph, Work& work) {
   }
   return result;
 }
-json::object persistent_homology(const Graph& graph, const json::object& args, const std::string&,
-                                 int, Work& work) {
+json::object persistent_homology(const Graph& graph, const json::object& args, const std::string& backend,
+                                 int device, Work& work) {
   using namespace family_util;
   fields(args, {"max_homology_dimension", "max_filtration", "field_prime"});
   require(!graph.directed(), "Flag persistence requires undirected input");
@@ -41,6 +42,7 @@ json::object persistent_homology(const Graph& graph, const json::object& args, c
   }
   const auto n = graph.vertex_count();
   const auto weights = filtration_input(graph,work);
+  if(backend=="ripser" || backend=="ripserpp")return ripser_persistence(n,weights,maximum,prime,cutoff,backend,device,work);
   MiningGraph adj(n);
   for (const auto& [ends, weight] : weights)
     if (!cutoff || weight <= *cutoff) {

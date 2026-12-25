@@ -1,0 +1,22 @@
+--- a/core/solver.h
++++ b/core/solver.h
+@@ -34 +34 @@
+-#include <pybind11/numpy.h>
++// Standalone training worker has no NumPy dependency.
+@@ -46 +46 @@
+-namespace py = pybind11;
++
+@@ -127 +126,0 @@
+-    const py::array_t<Index> *array;
+@@ -728,0 +728 @@
++#if 0  // NumPy-only prediction API
+@@ -802,0 +803 @@
++#endif
+@@ -1069,0 +1071 @@
++#if 0  // NumPy-only prediction API
+@@ -1080,0 +1083 @@
++#endif
+@@ -1109,0 +1113 @@
++#if 0  // NumPy-only prediction API
+@@ -1138,0 +1143 @@
++#endif

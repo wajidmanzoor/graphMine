@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Makefile": "0900f818fb8d494ad3f75bb8d070ce21b8e438a4d39da366cd085852e7ea4cd2",
+    "README.md": "a0653385893aeeb0669db34366881b7fb8c86969c1d6b9ec1bb40fac6536d27b",
+    "samples/benchmark_main.cc": "fe4cbc38061aa76376898ed961861197330cfd976dac555b9d931c3cdc292b14",
+    "samples/construct_index_main.cc": "2e1b73593135745f33c3a8ae37e53767b15a3e669ffce3d1dc313520bc88524c",
+    "samples/graph_example.tsv": "8c4bc4beb0598dcfeae2a41f9ec79418b897cc8117d4b16cc351ee422c52d6f3",
+    "samples/query_distance_main.cc": "10b1c69934f3e6b53736072e54bb63ed67e8292d102c1e6a67baae7694a2baa6",
+    "src/pruned_landmark_labeling.h": "89dc36b36c432aedbdb46ee785eb6d253f69ffde7d923c6070e65e98cbe09aea",
+    "src/pruned_landmark_labeling_test.cc": "5b0b5d604efc4096554b86d3c9f3ae2f1ca4470b9b54b55df9a4dc1951244662"
+  }
+}

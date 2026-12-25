@@ -56,6 +56,8 @@ def display_snapshot(answer, plan=None):
             sentence = re.sub(r"^returned (.+) bicliques\.$", r"Found \1 maximal bicliques.", fragment)
         elif "maximal-biclique-counting" in problems and re.match(r"^count is .+\.$", fragment):
             sentence = re.sub(r"^count is (.+)\.$", r"Found \1 maximal bicliques.", fragment)
+        elif "motif-counting" in problems and fact.get("kind") == "value":
+            sentence = fragment
         else:
             sentence = fragment[:1].upper() + fragment[1:]
         text = text.replace(fact.get("statement") or fragment, sentence).replace(fragment, sentence)

@@ -6,6 +6,7 @@ when pytest fails. No production configuration, GPU or remote database is used.
 """
 
 import argparse
+import json
 import os
 import shutil
 from pathlib import Path
@@ -31,7 +32,7 @@ def main():
            "GRAPHMINE_ANALYTICS_PYTHON": sys.executable, "GRAPHMINE_NATIVE_CPU_BUILD": str(build),
            "GRAPHMINE_NATIVE_LIBRARY": str(build / "libgraphmine_runtime.so"),
            "GRAPHMINE_NATIVE_BINARY": str(build / "graphmine-native"),
-           "PYTHONPATH": os.pathsep.join(map(str, [ROOT / "agent", ROOT / "agent/tests", ROOT]))}
+           "PYTHONPATH": os.pathsep.join(map(str, [ROOT / "python/graphmine", ROOT / "agent", ROOT / "agent/tests", ROOT]))}
     for name in list(env):
         if name.startswith(("GRAPHMINE_TEST_DATABASE", "GRAPHMINE_TEST_BENCHMARK", "GRAPHMINE_TEST_SYNC_NEO4J")) or name in {"GRAPHMINE_ANALYTICS_TEST_GPUS", "GRAPHMINE_TEST_GRAPH_GPU_UUID", "GRAPHMINE_RUNTIME_REPOSITORY_ROOT"}:
             env.pop(name)
@@ -59,7 +60,26 @@ def main():
         run("oracles", [sys.executable, "-c",
             "from pathlib import Path; from tools.validate_native_runtime import validate; "
             "import sys; validate(Path(sys.argv[1]), 'cpu', 0, Path(sys.argv[2]))", build, reports])
-        run("completion", [sys.executable, "-m", "pytest", "-q", *[f"library/tests/{name}.py" for name in COMPLETION],
+        completion = list(COMPLETION)
+        native_catalog = json.loads(subprocess.check_output([build / "graphmine-native", "catalog"], env=env))
+        compiled = {backend["id"] for problem in native_catalog["problems"]
+                    for backend in problem["backends"] if backend["compiled"]}
+        if "gapbs" in compiled:
+            completion.extend(["test_native_gapbs_extension", "test_native_gapbs_generator"])
+        if "ligra" in compiled:
+            completion.append("test_native_ligra_extension")
+        if "boost-ranked-closeness" in compiled:
+            completion.append("test_native_boost_ranked_closeness")
+        if any(backend["id"] == "lemon" and backend["compiled"]
+               for problem in native_catalog["problems"] for backend in problem["backends"]):
+            completion.extend(path.stem for path in sorted((ROOT / "library/tests").glob("test_native_lemon*extension.py")))
+        if any(backend["id"] == "boost-bellman-ford-negative" and backend["compiled"]
+               for problem in native_catalog["problems"] for backend in problem["backends"]):
+            completion.extend(path.stem for path in sorted((ROOT / "library/tests").glob("test_native_boost*extension.py")))
+        if any(backend["id"] == "lagraph" and backend["compiled"]
+               for problem in native_catalog["problems"] for backend in problem["backends"]):
+            completion.append("test_native_lagraph_extension")
+        run("completion", [sys.executable, "-m", "pytest", "-q", *[f"library/tests/{name}.py" for name in completion],
                            "--junitxml", reports / "completion.xml"])
         # The evidence verifier deliberately accepts only checkout-relative
         # reports. Keep a disposable, ignored copy here, with CI artifacts in

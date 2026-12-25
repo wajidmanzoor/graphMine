@@ -98,7 +98,7 @@ def test_commands_without_data_or_planner_survive_reload(
         command = body["message"].strip().split()[0][1:]
         response = {
             "message": "Saved locally <script>unsafe()</script>",
-            "turn_id": "command-1",
+            "turn_id": f"command-{command}",
             "command": command,
         }
         for role, data in [("user", body), ("assistant", response)]:
@@ -121,20 +121,27 @@ def test_commands_without_data_or_planner_survive_reload(
     )
     question = browser.find_element(By.ID, "question")
     question.send_keys("/help ", Keys.ENTER)
-    wait_for(
-        browser, "document.querySelectorAll('#messages .local-command').length === 2"
-    )
+    def assert_saved_command():
+        # Keep old command requests in history, but only render the reply.
+        wait_for(browser, "document.querySelectorAll('#messages .local-command').length === 1")
+        assert browser.execute_script(
+            "return GraphMineWorkspace.state.legacyMessages"
+            ".filter(row => row.kind === 'feedback_command.request').map(row => row.message)"
+        ) == ["/help"]
+        assert len(browser.find_elements(By.CSS_SELECTOR, "#messages .chat-message")) == 2
+        assert "/help" not in browser.find_element(By.ID, "messages").text
+        assert not browser.find_elements(By.CSS_SELECTOR, "#messages script")
+        assert "<script>unsafe()</script>" in browser.find_element(By.ID, "messages").text
+
+    assert_saved_command()
     assert server.requests == [
         ("POST", "/api/sessions/saved-session/chat", {"message": "/help"})
     ]
-    assert len(browser.find_elements(By.CSS_SELECTOR, "#messages .chat-message")) == 3
-    assert not browser.find_elements(By.CSS_SELECTOR, "#messages script")
-    assert "<script>unsafe()</script>" in browser.find_element(By.ID, "messages").text
     browser.refresh()
     wait_for(
         browser, "GraphMineWorkspace.state.session && !GraphMineWorkspace.state.busy"
     )
-    assert len(browser.find_elements(By.CSS_SELECTOR, "#messages .chat-message")) == 3
+    assert_saved_command()
     assert (
         browser.find_elements(By.CSS_SELECTOR, "#messages .chat-message")[-1]
         .get_attribute("class")

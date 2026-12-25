@@ -16,12 +16,12 @@
   },
   "dense": {
     "title": "Cliques & dense subgraphs",
-    "description": "Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.",
+    "description": "Which tightly connected groups exist? Clique: every pair connected. Biclique: every cross pair connected. k-core: at least k neighbours each. k-truss: each edge in at least k−2 triangles. A nucleus groups r-cliques that maintain support from s-cliques. Densest: most edges per vertex, or the declared weighted or higher-order clique density. Quasi-clique: a minimum internal-degree fraction. These problems select subgraphs satisfying a structural definition; they do not require a partition of all vertices.",
     "deciding_question": "Which tightly connected groups exist?"
   },
   "communities": {
     "title": "Communities & partitions",
-    "description": "How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.",
+    "description": "How should vertices be grouped or partitioned? Find communities, balanced partitions or signed-network group structure. Graph HAC returns a binary hierarchy of groups. Full partitions assign vertices to groups; local and overlapping communities may cover only part of the graph. Unlike dense, the organizing question is group membership or partition structure, rather than selecting a subgraph by a clique, core, truss or density definition.",
     "deciding_question": "How should vertices be grouped or partitioned?"
   },
   "importance": {
@@ -46,7 +46,7 @@
   },
   "selection": {
     "title": "Assignment & selection",
-    "description": "Pick non-conflicting pairs or items, cover every edge, or colour without conflicts. Match pairs or assign workers to tasks, select independent vertices, cover connections with vertices, or assign colours under the declared conflict rules.",
+    "description": "Pick non-conflicting pairs or items, cover every edge, or colour without conflicts. Match pairs or assign workers to tasks, select independent vertices, cover connections with vertices, cover elements with sets, or assign colours under the declared conflict rules.",
     "deciding_question": "Pick non-conflicting pairs or items, cover every edge, or colour without conflicts."
   },
   "preparation": {
@@ -66,7 +66,17 @@
   },
   "learning": {
     "title": "Learning & embeddings",
-    "description": "Learn from features and labels, or learn vectors for vertices or triples. Train vertex, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.",
+    "description": "Learn from features and labels, or learn vectors for vertices or triples. Train vertex, link, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.",
     "deciding_question": "Learn from features and labels, or learn vectors for vertices or triples."
+  },
+  "structure": {
+    "title": "Structural properties",
+    "description": "What structural class or property does this graph have? Test structural properties and produce certificates such as embeddings, decompositions or cycle bases.",
+    "deciding_question": "What structural class or property does this graph have?"
+  },
+  "measures": {
+    "title": "Whole-graph measures",
+    "description": "What does this graph look like overall? Summarize connectivity, distances, mixing, clustering and degree patterns with explicit normalization and disconnected-graph conventions.",
+    "deciding_question": "What does this graph look like overall?"
   }
 }

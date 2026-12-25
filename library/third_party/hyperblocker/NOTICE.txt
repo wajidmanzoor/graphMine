@@ -1,0 +1,3 @@
+HyperBlocker, VLDB 2025 paper release at 8f50c31e0a5b796624b9c709e623e503c8aee968
+https://github.com/hsiaoko/HyperBlocker-VLDB2025
+The paper release includes no license file. Use separately supplied sources only in a private local evaluation. Do not redistribute the HyperBlocker sources or compiled worker. Retain the MIT notice for yaml-cpp.

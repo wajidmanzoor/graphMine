@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/gunrock/graphblast",
+  "commit": "f56f9677276c574c6fe4f1cc104d51f13717e165",
+  "snapshot": "problems/_sources/graphblast-f56f9677276c",
+  "archive": "https://codeload.github.com/gunrock/graphblast/tar.gz/f56f9677276c574c6fe4f1cc104d51f13717e165",
+  "archive_sha256": "d29d71e8d72f5c0468b9042daef4ba6ebe95ac36a517b4f09dc1bfb85827aaa9",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/graphblast-f56f9677276c/LICENSE",
+  "patches": [],
+  "entrypoints": ["bfs", "sssp", "cc", "lgc", "tc", "mis", "gcJP"],
+  "namespace": "graphblas::algorithm",
+  "dependencies": [
+    {"name":"CUB","gitlink":"ext/cub","commit":"d622848f9fb62f13e5e064e1deb43b6bcbb12bad","license":"BSD-3-Clause"},
+    {"name":"ModernGPU","gitlink":"ext/moderngpu","commit":"9e491c383e935c2cbc0279350640dad3febb8b9d","license":"BSD-3-Clause per source header"},
+    {"name":"Boost.Program_options","version":"1.65.1","license":"BSL-1.0"},
+    {"name":"NVIDIA CUDA","version":"10.2.89","license":"NVIDIA CUDA Toolkit EULA"},
+    {"name":"GCC","version":"7.3.0","role":"host compiler for isolated CUDA worker only"}
+  ],
+  "build": "Original graphblas headers, pinned submodule archives and extracted toolchain files. Offline SHA-256 lock. A separate process keeps CUDA 10.2 PTX and its static runtime outside the host library. Unused API sections are discarded at link time.",
+  "archive_origins": {
+    "ubuntu": "Ubuntu bionic main amd64 signed InRelease, Packages.xz SHA-256 695c0eea6c76328592315343dc03cc2b063dfba15fcf145234dfd5ede50a48d3",
+    "nvidia": "CUDA ubuntu1804 x86_64 signed InRelease, Packages.gz SHA-256 73ea4bb02e5cd9f92c69b6264f2df8449c581c506c4d9ef9e3202e646dde1717"
+  }
+}

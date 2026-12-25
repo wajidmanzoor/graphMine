@@ -1,0 +1,11 @@
+{
+  "commit": "ddad4dda1724a8b14a02176774cc8b5f277e68179b3806c755c10078d59988fc",
+  "source_url": "https://file.biolab.si/biolab/supp/orca/",
+  "archive_url": "https://file.biolab.si/biolab/supp/orca/_downloads/orca.zip",
+  "archive_sha256": "ddad4dda1724a8b14a02176774cc8b5f277e68179b3806c755c10078d59988fc",
+  "license": "GPL-3.0-or-later",
+  "source_form": "unchanged source files from original author archive; bundled Windows executable omitted",
+  "patches": [],
+  "license_file": "upstream/LICENSE.txt",
+  "commit_kind": "sha256 of original author source archive"
+}

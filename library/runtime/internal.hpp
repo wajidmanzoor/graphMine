@@ -78,7 +78,89 @@ std::vector<std::vector<VertexIndex>> adjacency(const Graph& graph, Work& work);
 Search cpu_bfs(const std::vector<std::vector<VertexIndex>>& adjacency, VertexIndex source,
                std::optional<std::uint64_t> depth, Work& work);
 
+json::object cugraph_temporal_sampling(const Graph&,const json::object&,int,Work&);
+json::object cugraph_next_extension(const std::string&,const Graph&,const json::object&,const std::string&,int,Work&);
 bool cugraph_compiled() noexcept;
+bool ligra_compiled() noexcept;
+std::uint64_t ligra_triangle_count(const Graph&, Work&);
+bool gapbs_compiled() noexcept;
+json::object gapbs_call(const WeightedGraph&, const std::string&, const json::object&, Work&);
+json::object gapbs_extension(const std::string&, const Graph&, const json::object&, const std::string&, Work&);
+bool networkit_compiled() noexcept;
+json::object networkit_remaining(const std::string&, const Graph&, const json::object&, const std::string&, Work&);
+json::object networkit_extension(const std::string&, const Graph&, const json::object&, Work&);
+bool cugraph_gthinker_compiled() noexcept;
+json::object cugraph_gthinker_call(const WeightedGraph&, const std::string&, const json::object&, int, Work&);
+json::object kplex_count(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object private_fastqc(const Graph&, const json::object&, int, Work&);
+bool faiss_compiled() noexcept;
+bool faiss_gpu_compiled() noexcept;
+json::object faiss_call(const json::array&,std::size_t,std::size_t,const std::string&,int,Work&);
+json::object faiss_knn_graph(const json::value&,const json::object&,const std::string&,int,Work&);
+bool gbbs_compiled() noexcept;
+json::object gbbs_set_cover(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object gbbs_call(std::size_t,const json::array&,bool,bool,const std::string&,const json::object&,Work&);
+json::object gbbs_extension(const std::string&,const Graph&,const json::object&,Work&);
+bool ripples_compiled() noexcept;
+json::object ripples_call(std::size_t,const json::array&,bool,bool,const std::string&,const json::object&,Work&);
+json::object ripples_influence(const Graph&,const json::object&,Work&);
+bool igraph_compiled() noexcept;
+json::object igraph_call(std::size_t,const json::array&,bool,bool,const std::string&,const json::object&,Work&);
+json::object igraph_extension(const std::string&,const Graph&,const json::object&,Work&);
+std::vector<std::size_t> igraph_communities(const Graph&,const json::object&,const std::string&,Work&);
+bool nauty_compiled() noexcept;
+json::object nauty_call(std::size_t,const json::array&,const json::array&,bool,bool,Work&);
+json::object nauty_similarity(const Graph&,const json::object&,const std::string&,int,Work&);
+bool gbolt_compiled() noexcept;
+std::string gbolt_call(const std::string&, double, Work&);
+json::object gbolt_frequent_subgraphs(const json::value&, const json::object&, Work&);
+bool cuvs_compiled() noexcept;
+json::object cuvs_call(const json::array&, std::size_t, std::size_t, const std::string&, int, Work&);
+json::object cuvs_knn_graph(const json::value&, const json::object&, const std::string&, int, Work&);
+bool kahypar_compiled() noexcept;
+json::object kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
+bool kamis_compiled() noexcept;
+std::vector<VertexIndex> kamis_call(const std::vector<std::vector<VertexIndex>>&, double, std::uint64_t, Work&);
+bool mt_kahypar_compiled() noexcept;
+json::object mt_kahypar_call(std::size_t, const json::array&, const json::object&, Work&);
+json::object hypergraph_partitioning_backend(const json::value&, const json::object&, const std::string&, Work&, int device = 0);
+bool flowcutter_compiled() noexcept;
+json::object flowcutter_decomposition(const Graph&,const json::object&,Work&);
+bool planarity_suite_compiled() noexcept;
+json::object edge_addition_planarity(const Graph&,const json::object&,Work&);
+bool mqlib_compiled() noexcept;
+json::object mqlib_max_cut(const Graph&, const json::object&, Work&);
+bool pll_compiled() noexcept;
+json::object pll_call(std::size_t, const json::array&, const json::object&, Work&);
+json::object pll_extension(const Graph&, const json::object&, Work&);
+bool orca_compiled() noexcept;
+std::vector<std::vector<std::uint64_t>> orca_call(const std::vector<std::vector<VertexIndex>>&, unsigned, Work&);
+bool kahip_compiled() noexcept;
+json::object kahip_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
+bool kaminpar_compiled() noexcept;
+json::object kaminpar_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
+bool metis_compiled() noexcept;
+json::object metis_call(std::size_t n, const json::array& edges, const json::object& parameters, Work& work);
+bool infomap_compiled() noexcept;
+json::object infomap_call(const WeightedGraph&, bool, const std::string&, const json::object&, Work&);
+bool lagraph_compiled() noexcept;
+json::object lagraph_call(const WeightedGraph& graph, bool weighted, const std::string& operation,
+                         const json::object& parameters, Work& work);
+bool lemon_compiled() noexcept;
+json::object lemon_shortest_paths(const Graph&, const json::object&, Work&);
+json::object lemon_extension(const std::string&, const Graph&, const json::object&, const std::string&, Work&);
+bool boost_graph_compiled() noexcept;
+std::vector<VertexIndex> boost_cardinality_matching(std::size_t,const std::vector<std::pair<VertexIndex,VertexIndex>>&,Work&);
+json::object boost_extension(const std::string&, const Graph&, const json::object&, const std::string&, Work&);
+json::object boost_bellman_ford(const Graph&, const json::object&, Work&);
+json::object boost_closeness(const Graph&, const json::object&, Work&);
+json::object networkit_call(const WeightedGraph&, bool weighted, const std::string& operation,
+                            const json::object& parameters, Work&);
+json::object closeness_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object harmonic_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object local_clustering_coefficient(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object eccentricity_diameter_radius(const Graph&, const json::object&, const std::string&, int, Work&);
+bool cugraph_extension_compiled() noexcept;
 bool gpu_available(int device) noexcept;
 std::string cugraph_version();
 json::object gpu_description(int device);
@@ -110,7 +192,27 @@ std::vector<std::vector<VertexIndex>> cugraph_walks(const WeightedGraph&,
                                                     const std::vector<VertexIndex>&, std::uint64_t,
                                                     const std::string&, double, double,
                                                     std::uint64_t, int, Work&);
+std::vector<double> cugraph_similarity(const WeightedGraph&,
+    const std::vector<std::pair<VertexIndex, VertexIndex>>&, const std::string&, int, Work&);
+std::vector<std::uint64_t> cugraph_degrees(const WeightedGraph&, bool, int, Work&);
+std::vector<std::uint64_t> cugraph_vertex_triangles(const WeightedGraph&, int, Work&);
+std::vector<std::size_t> cugraph_communities(const WeightedGraph&, const std::string&,
+    double, std::uint64_t, int, Work&);
 std::vector<double> cugraph_betweenness(const WeightedGraph&, int, Work&);
+struct SampledBetweenness {
+  std::vector<double> values;
+  std::vector<VertexIndex> sources;
+};
+SampledBetweenness cugraph_sampled_betweenness(const WeightedGraph&, std::uint64_t,
+                                             std::uint64_t, bool, int, Work&);
+std::vector<double> cugraph_spectral_centrality(const WeightedGraph&, bool, double, double,
+                                               double, std::uint64_t, int, Work&);
+struct HitsScores {
+  std::vector<double> hubs, authorities;
+  double hub_difference = 0;
+  std::uint64_t iterations = 0;
+};
+HitsScores cugraph_hits_scores(const WeightedGraph&, double, std::uint64_t, int, Work&);
 std::vector<std::uint32_t> cugraph_truss_numbers(
     const WeightedGraph&, const std::vector<std::pair<VertexIndex, VertexIndex>>&, int, Work&);
 std::vector<std::uint32_t> cugraph_core_numbers(const WeightedGraph&, int, Work&);
@@ -121,6 +223,8 @@ struct IntegerFlowArc {
   VertexIndex source, target;
   std::int64_t capacity;
 };
+std::vector<std::int64_t> boost_flow(std::size_t, const std::vector<IntegerFlowArc>&, VertexIndex, VertexIndex, const std::string&, Work&);
+std::vector<std::int64_t> lemon_flow(std::size_t, const std::vector<IntegerFlowArc>&, VertexIndex, VertexIndex, const std::string&, Work&);
 json::array original_optimization_backends(const std::string& problem);
 std::vector<std::int64_t> original_flow(std::size_t, const std::vector<IntegerFlowArc>&,
                                         VertexIndex, VertexIndex, int, Work&);
@@ -173,6 +277,9 @@ json::object topological(const Graph&, const json::object&, const std::string&, 
 json::object pagerank(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object betweenness(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object degree_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object eigenvector_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object katz_centrality(const Graph&, const json::object&, const std::string&, int, Work&);
+json::object hits(const Graph&, const json::object&, const std::string&, int, Work&);
 json::object personalized_pagerank(const Graph&, const json::object&, const std::string&, int,
                                    Work&);
 json::object link_prediction(const Graph&, const json::object&, const std::string&, int, Work&);

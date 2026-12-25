@@ -16,9 +16,20 @@ from starlette.concurrency import run_in_threadpool
 from .analytics import AnalyticsError, _key
 from .database import RecordNotFound
 
-# Every native problem has an intentional presentation contract. Adding an
+# Every public problem has an intentional presentation contract. Adding an
 # algorithm requires adding a contract (the catalog coverage test enforces it).
 _PROFILES = [
+    ("table", "Incremental graph states", ["table"], "dynamic-graph-updates", ["states"]),
+    ("pairs", "Indexed hop distances", ["pair_table", "pair_matrix", "table"], "distance-oracle", ["distances"]),
+    ("pairs", "Predicted links", ["pair_table", "pair_matrix", "table"], "gnn-link-prediction", ["pairs"]),
+    ("table", "Cluster merge history", ["table", "metric"], "graph-hac", ["merges", "leaves", "root"]),
+    ("groups", "Clique nuclei", ["group", "group_sizes", "membership", "table"],
+     "nucleus-decomposition", ["nuclei", "cliques", "maximum"]),
+    ("vertices", "Selected cover", ["selected_vertices", "membership", "table"], "set-cover", ["vertices"]),
+    ("scalar", "Effective hop radius", ["metric", "table"], "effective-diameter", ["value"]),
+    ("table", "Degeneracy order", ["table"], "degeneracy-ordering", ["ordering", "degeneracy"]),
+    ("table", "Graph-wavelet coefficients", ["table"], "graph-wavelets", ["coefficients", "filters"]),
+    ("table", "Graph-kernel matrix", ["table"], "graph-kernels", ["gram"]),
     (
         "path",
         "Path witness",
@@ -44,14 +55,21 @@ _PROFILES = [
         "groups",
         "One returned group",
         ["group", "group_sizes", "membership", "table"],
-        "maximal-cliques maximum-clique k-cliques quasi-cliques overlapping-communities connected-components biconnected-components triangle-counting dynamic-triangle-counting",
+        "maximal-cliques maximum-clique k-cliques quasi-cliques overlapping-communities connected-components biconnected-components dynamic-triangle-counting structural-clustering-scan",
         ["groups", "inserted", "deleted", "vertices"],
+    ),
+    (
+        "groups",
+        "Returned triangles",
+        ["group", "group_sizes", "membership", "metric", "table"],
+        "triangle-counting",
+        ["groups", "count", "scores", "edge_scores"],
     ),
     (
         "partition",
         "Partition overview",
         ["partition", "group_sizes", "membership", "table"],
-        "community-detection balanced-partitioning signed-balance hypergraph-partitioning",
+        "community-detection balanced-partitioning signed-balance hypergraph-partitioning low-diameter-decomposition",
         ["partition", "groups"],
     ),
     (
@@ -79,8 +97,22 @@ _PROFILES = [
         "scores",
         "Scores on the input graph",
         ["scores", "ranked_bars", "table"],
-        "pagerank degree-centrality betweenness-centrality personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
+        "pagerank degree-centrality betweenness-centrality eigenvector-centrality katz-centrality closeness-centrality harmonic-centrality local-clustering-coefficient personalized-pagerank graph-aggregate butterfly-counting graph-signal-denoising graph-anomalies",
         ["scores", "signal", "ranking"],
+    ),
+    (
+        "scores",
+        "Finite eccentricities and distance extrema",
+        ["scores", "ranked_bars", "table"],
+        "eccentricity-diameter-radius",
+        ["eccentricities", "centers", "periphery", "diameter", "radius"],
+    ),
+    (
+        "scores",
+        "Hub and authority scores",
+        ["scores", "ranked_bars", "table"],
+        "hits salsa",
+        ["hubs", "authorities"],
     ),
     (
         "graph",
@@ -187,7 +219,45 @@ _PROFILES = [
         "laplacian-eigenpairs",
         ["eigenpairs"],
     ),
-    ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting", ["count"]),
+    ("graph", "Canonical graph or correspondence", ["graph", "mapping_table", "table"],
+     "graph-isomorphism-canonical-labeling", ["mapping", "canonical_graph", "canonical_mapping", "isomorphic"]),
+    ("scalar", "Count", ["metric", "table"], "maximal-biclique-counting k-plex", ["count"]),
+    ("scores", "Recorded centrality scores", ["scores", "ranked_bars", "table"],
+     "edge-betweenness-centrality citation-disruption-index current-flow-centrality other-centralities structural-holes subgraph-centrality bipartite-measures reciprocity", ["scores", "value", "pairs"]),
+    ("scalar", "Recorded graph measure", ["metric", "table"],
+     "average-path-length-efficiency small-world-coefficients degree-assortativity-distribution", ["value", "rows"]),
+    ("scalar", "Spanning tree count", ["metric", "table"], "spanning-tree-count", ["count"]),
+    ("scalar", "Realizability decision", ["metric", "table"], "degree-sequence-realizability", ["realizable"]),
+    ("scalar", "Graph class decision", ["metric", "table"], "graph-class-recognition", ["recognized"]),
+    ("scalar", "Recorded polynomial", ["metric", "table"], "graph-polynomials", ["expression", "terms"]),
+    ("scalar", "Community quality measures", ["table"], "community-quality-metrics", ["metrics"]),
+    ("scores", "Rich club coefficients", ["table"], "rich-club-coefficient", ["rows"]),
+    ("vertices", "Selected group", ["membership", "table"], "group-centrality", ["vertices", "value"]),
+    ("vertices", "Dominating set", ["membership", "table"], "minimum-dominating-set", ["vertices", "cost"]),
+    ("vertices", "Broadcast centers", ["membership", "table"], "tree-broadcast", ["centers", "time"]),
+    ("groups", "Returned groups", ["group", "group_sizes", "membership", "table"],
+     "global-min-cut maximum-cut k-edge-vertex-connected-components dag-layering", ["groups", "value"]),
+    ("groups", "Voronoi cells", ["group", "membership", "table"], "graph-voronoi-cells", ["cells", "unreachable"]),
+    ("groups", "Tree decomposition bags", ["group", "membership", "table"], "treewidth-tree-decomposition", ["bags", "tree_edges", "width", "chordal"]),
+    ("graph", "Returned graph", ["graph", "table"],
+     "transitive-reduction-condensation graph-spanners min-spanning-arborescence graph-generators graph-summarization line-graph-projection", ["graph", "mapping", "groups", "weight"]),
+    ("graph", "Cut tree", ["graph", "table"], "gomory-hu-tree", ["tree"]),
+    ("edges", "Returned edges", ["edge_table", "table"], "edge-augmentation maximal-matching minimum-edge-cover", ["edges", "size"]),
+    ("path", "Disjoint path witnesses", ["path", "path_steps", "table"], "disjoint-paths", ["paths", "count"]),
+    ("path", "Eulerian traversal", ["path_steps", "table"], "eulerian-path", ["edges", "graph"]),
+    ("ordered", "Hamiltonian vertex order", ["ordered_list", "table"], "hamiltonian-path", ["vertices"]),
+    ("ordered", "Traveling salesperson route", ["ordered_list", "table"], "traveling-salesperson", ["route", "weight"]),
+    ("path", "Recorded cycle witnesses", ["path_steps", "table"], "cycle-basis-girth", ["cycles", "girth"]),
+    ("path", "Negative cycle witness", ["path_steps", "table"], "negative-cycles-min-mean-cycle", ["cycle", "detected"]),
+    ("mapping", "Immediate dominators", ["mapping_table", "table"], "dominator-tree", ["dominators"]),
+    ("pairs", "Ancestor pairs", ["pair_table", "table"], "lowest-common-ancestor", ["rows"]),
+    ("pairs", "Sampled nonedges", ["pair_table", "table"], "negative-edge-sampling", ["pairs", "count"]),
+    ("pairs", "Resistance distances", ["pair_table", "table"], "resistance-distance", ["pairs", "value"]),
+    ("flow", "Recorded minimum-cost flow", ["table", "metric"], "min-cost-flow", ["flows", "cost"]),
+    ("graph", "Planarity certificate", ["table", "graph"], "planarity", ["planar", "embedding", "counterexample"]),
+    ("graph", "Causal query evidence", ["table", "graph"], "causal-dag-queries", ["separated", "triples", "graph"]),
+    ("positions", "Spectral coordinates", ["coordinates", "table"], "spectral-embedding", ["positions"]),
+    ("ordered", "Graph vertex reordering", ["ordered_list", "mapping_table", "table"], "graph-reordering", ["ordering", "mapping", "bandwidth"]),
 ]
 PROFILES = {
     problem: {
@@ -201,8 +271,8 @@ PROFILES = {
 }
 
 
-def profile(problem):
-    return copy.deepcopy(
+def profile(problem, port=None):
+    spec = copy.deepcopy(
         PROFILES.get(
             problem,
             {
@@ -213,6 +283,21 @@ def profile(problem):
             },
         )
     )
+    if problem == "triangle-counting" and port in {"scores", "edge_scores"}:
+        spec.update(kind="scores", title="Triangles per vertex" if port == "scores" else "Triangles per edge",
+                    blocks=["scores", "ranked_bars", "table"])
+    return spec
+
+
+def default_report_port(result):
+    """Match the browser's preference for materialized outputs over omitted lists."""
+    ports = result["ports"]
+    available = [
+        name for name, port in ports.items()
+        if port.get("complete") or not isinstance(port.get("value"), list) or port["value"]
+    ] or list(ports)
+    preferred = profile(result.get("problem"))["preferred_ports"]
+    return next((name for name in preferred if name in available), available[0])
 
 
 def input_graph(service, record, step_id, seen=None):
@@ -381,7 +466,7 @@ def focus_graph(graph, result, port_name, index=None):
     """Return a full witness graph and presentation note before UI truncation."""
     from .clique_projection import project
     graph = project(graph, result.get("problem"))
-    spec = profile(result.get("problem"))
+    spec = profile(result.get("problem"), port_name)
     kind = spec["kind"]
     ports = result.get("ports", {})
     port = ports.get(port_name, {})
@@ -702,7 +787,7 @@ def result_view(
         return response
     graph = original if context else focused
     metadata = {
-        "profile": profile(saved.get("problem")),
+        "profile": profile(saved.get("problem"), port),
         "note": note,
         "workflow_id": workflow_id,
         "revision": record["revision"],

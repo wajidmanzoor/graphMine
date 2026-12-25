@@ -1,0 +1,167 @@
+{
+  "commit": "984be6b7920fe2c5e228488ac08c1d166885e468",
+  "archive_sha256": "983b4c3f15bdae6a0f7c55e5af30bffdfea5acab462bc52f04fef663fd61247b",
+  "files": {
+    ".gitmodules": "4beb3bbe225b4980c178fa1f77b953f745267e85b515647884bc2768c8c0c281",
+    "LICENSE": "f2cbd4ac54ebffb92eedd42a8e60c6c0988feb619fb8eb0fdf925732960d8dca",
+    "README.md": "aa2a7fa864fa9190712e17e0ac655823d541a312f66ed0f23d90a45b028c120d",
+    "src/Meta.h": "df522b65ff568664a4fc257293366878cde278f4d2213248ff680ea7ab08f7a9",
+    "src/gpu/Makefile": "653db04297e9e9c62f449a6d2773f10a2588733604fede871130ed405946e42b",
+    "src/gpu/README.md": "d38c04cff3cf34088e881429577d354d1d29e52372484d0374483454a5ffc6f0",
+    "src/gpu/graph/DevGraphPartition.cuh": "8c860456b172701dc6b777fd9271af21b7b953622ce8746e2eef7371fa697d68",
+    "src/gpu/graph/GraphDevTracker.cuh": "0af4bf81cda1b4e41c765bada0e83c91cf3487bc872c69d3bd7d4834de8a4198",
+    "src/gpu/impl/common/BatchData.h": "e6b2427fd2d8ffd8e0ad5fcfe6f1a832efe466e9805dc2ff94df25c1e9786828",
+    "src/gpu/impl/common/CheckConstraintsCommon.cuh": "e3e46d6108c1e9f6ff874c059cdc18b19d3032c678ec60d0ceba43b9225ca6b2",
+    "src/gpu/impl/common/WorkContext.cuh": "b192e5fd1578c032c3f86c4eab9a0e971c2132c9922e5e57f88ea1f20a01cc5a",
+    "src/gpu/impl/gpsm/GPSMCheckConstraints.cuh": "5ec37c323c406607f8f16d76fca0fff9a5b161f5288217936de6530701ce6121",
+    "src/gpu/impl/gpsm/GPSMCommon.cuh": "4901f9cf88541236402625dffaa4b5a6377cb225f9de236d77a66839665e1770",
+    "src/gpu/impl/gpsm/HybridGPSMGPUComp.cuh": "63cc652b6ab4247ef0a3ad723039c83fb002538d10b1c59d2718383173f64293",
+    "src/gpu/impl/gpsm/HybridGPSMGPUProcessor.cuh": "c71a9cf5128756988e144492676a8f04bac5c831349dd4252583279a50ecab92",
+    "src/gpu/plan/DevPlan.cuh": "e0378fb82ee22ce8525954d1586501383b320e9c56ff524327f338947dab34d7",
+    "src/gpu/plan/DevTraversalPlan.cuh": "0ae551716e87a0977c6f3c9276a99cf12943c0dfca262725e1d70ff250de6b49",
+    "src/gpu/task/Task.h": "4f27728f4f0e2c3ce1ca12c4145ccb518a1626b623ce099619509651077849e7",
+    "src/gpu/utils/DeviceArray.cuh": "011cc3582639404956e6f328ff209b62c181a8e4f833640cc2f965782aec5ea5",
+    "src/gpu/utils/GPUProfiler.cuh": "c2558ed8b20ca421b6504a7bf5c82a55fd6acb7a876b7757cf7cc4e97980477c",
+    "src/gpu/utils/GPUTimer.cuh": "36351ac8dc0e04a2fc8a031543f3716648d1f2909154c79c97df2a143882a6d2",
+    "src/gpu/utils/GPUUtil.cuh": "ab0ce8e381ada72139c25e214bcf09320c753479adf55b6c58943cccad648765",
+    "src/gpu/utils/batch/BatchManager.cuh": "34ee7e14e1bdbb86cd0b0f4b3e5a023bb21133a5da2962e07cf0a8e43d3ebcdb",
+    "src/gpu/utils/batch/SplitBatch.cuh": "d4eed92a7cec59e2c9f796e3cb9018d922ea35325fa901d88cc957c342d9c06e",
+    "src/gpu/utils/context/CudaContext.cuh": "b23d31f3149021b74d03b06ad7ec05f0d49cd5eadc2e022e5aae56d0ae169dba",
+    "src/gpu/utils/context/CudaContextUtils.h": "8e0ec3bb2b04f4b72c2ee95ca7bb194d367ad0b74e7dd2d1c786ea47530e842a",
+    "src/gpu/utils/context/MGPUContext.cuh": "82719d00000a8be6b5f4e5c1767dafebbe26e27f50b3c519e1f9da0bd7ab0362",
+    "src/gpu/utils/context/ThrustContext.cuh": "5118337bfcb37f11345551acf991756da7531b266020dd0def988c950bebb93b",
+    "src/gpu/utils/ops/Copy.cuh": "553f91f4f146d1852c7703e440308e01812192f3c2d19a374288680258dd4d25",
+    "src/gpu/utils/ops/GPUBinSearch.cuh": "31b7f7d1a5b29c3c448e6ba8ddb7674020d20e7eaaa8a4734b8c4491e5f69177",
+    "src/gpu/utils/ops/GPUFilter.cuh": "666bc53a206a6d7dbf30d6efecae228a730e60959bfb5eb207d35f934b7dbd59",
+    "src/gpu/utils/ops/Intersect.cuh": "7fe7b792db586bb39fba3604455a9f3236e8425c92c76325695689b0a1a1240c",
+    "src/gpu/utils/ops/LoadBalance.cuh": "0c5cfda0ae8c0a5ec022ffbed62e9051e3bf5399f75578aa973e6f87bb14b3e7",
+    "src/gpu/utils/ops/Reduce.cuh": "09f00e5e64336b8e3a123156c220d69f72011fc7bb39d3c490494efc7f4de925",
+    "src/gpu/utils/ops/Scan.cuh": "ef1044e8a56e7a82083e935e4fd0a07675888b69647bf37a2b7dc7ee77a40d8c",
+    "src/gpu/utils/ops/Transform.cuh": "98843e175efb23795805cb0c0c1247b8bc643a97957a54c31eab63fab66522bc",
+    "src/gpu/utils/ops/intersect/GPSMBinSearch.cuh": "78a6cb8cad8fa7615c265ba649b95471b0c246e3ec18e132c45a35921405ed3f",
+    "src/gpu/utils/ops/intersect/GPSMBinSearchCount.cuh": "ae0f2a5ee7af210c2e51708ae4d02e015d6230d3a180ef5609c8a3b080fe4dda",
+    "src/graph/AbstractGraph.h": "ade69091969111f5a19da34d4098ed342a4d5384f84b19b0a0a1414755bcb445",
+    "src/graph/CPUGraph.h": "1649cc3e915ba759fd26df4e594660c0f8db12adbff4ceec3bdcc4671c08a9a2",
+    "src/graph/GraphIO.h": "195d53879449cd32fb018699e2f4828d74b834414467ddfa16e4b473e466830b",
+    "src/graph/GraphPartition.h": "a080ff21254353dae1c58313a1142bcca8ff2a67c98285b5fa56ba865b2ccda9",
+    "src/query/TraversalPlan.h": "1ad6623af76a06ccf25ef56d416311b79a24ec31c4832e92b91ed8d5e640a8a0",
+    "src/query/common/Plan.h": "fe64c684797cecfa9ff49ab72bf1f07c0b622c6452fda8cb858846178b6b58b7",
+    "src/query/common/Query.h": "1f2fc3a79aff6ca179458d328134c574cde05ccae8ee066da98e3cbd11217171",
+    "src/query/common/QueryCommon.h": "0dc28294e5b216f1b6283b6b40220eaee78dda7dc5d49b2f56a6201ab506f00a",
+    "src/query/optimizer/MultiTraversalPlanGenerator.h": "0941c5cf6bf8b0050897cc92af678ea37c9cd079027290e3d9bb12a980ec474b",
+    "src/query/optimizer/Optimizer.h": "b66fc6cf83a46dd9981ac2b36e185848b9e608b3d01bd16ef318d9d1156d47fd",
+    "src/query/optimizer/TraversalOptimizer.h": "fd049dfc477846eaa93cb05c0e99c5973ec2d611a162a84fe44e1461dc5741ae",
+    "src/query/optimizer/TraversalPlanGenerator.h": "c6bbce32beece0e61f4f56e068b969cfc533edea59780231259e0991df2d9061",
+    "src/utils/BitSet.h": "8d34cc69fd478bedb84da92b7f964f056ebf0d03432f53259afd9a73839e449f",
+    "src/utils/CountProfiler.h": "8558efa5f02ae9636808a41957d6b746888da5671b91be6c783e661f699aeb0f",
+    "src/utils/ParallelUtils.h": "aa21b450d28028ed7f0c1315766e30cb057884c043f1014d420a10aa1b071526",
+    "src/utils/TimeMeasurer.h": "0ce3758e5b6f222652491433c8e315a39f074838c47268271d158b65e84c5cc5"
+  },
+  "submodules": {
+    "cnmem": "37896cc9bfc6536a8c878a1e675835c22d827821",
+    "cub": "c3cceac115c072fb63df1836ff46d8c60d9eb304",
+    "moderngpu": "7a3182237186f718037053a5ff000b087f8915e0"
+  },
+  "archives": {
+    "cuda-cudart-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-cudart-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "5ffe104f2ff54a809133a6189a72a9fcc68d63cd851f882de45856bf17e62198",
+      "size": 490524
+    },
+    "cuda-driver-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-driver-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "282c90c8f0b0aa1f47d41087ba8f64b0192ce1d53df8a187bf7a43d5f3c55d1a",
+      "size": 11774
+    },
+    "cuda-license-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-license-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "b28acaa46bd9a9b384cb898e2c3a64272970ec0eb10fc558cf20c663a0f6a494",
+      "size": 16376
+    },
+    "cuda-misc-headers-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-misc-headers-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "3464c1e96a918b9421f476c67d7f76f6f943468d7379acd493d8355905562bcf",
+      "size": 1111476
+    },
+    "cuda-nvcc-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-nvcc-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "15889be8f16e85eb57133b901c56f55714ddb6124091b0636d866dea741104b7",
+      "size": 37443924
+    },
+    "cpp-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/cpp-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "bcb2e518cabc0cc35c609055480a7244cd3f7b481202eb9c6532c499c4991904",
+      "size": 6734128
+    },
+    "g++-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/g++-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "4d86e1a5fd43fa358ca031c270b5f1cca30cd454aaf39de7d5dda4a6651d53ad",
+      "size": 7565960
+    },
+    "gcc-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/gcc-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e8d83c288e08da39c5ccd289b550e2097f562bf848480f71f94cebbd187e60da",
+      "size": 7444532
+    },
+    "libc6-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6-dev_2.27-3ubuntu1_amd64.deb",
+      "version": "2.27-3ubuntu1",
+      "sha256": "e426c70a940a7d0c5c95823a5fd01f26bd8bcb08d109df2f8c96c439da8dc440",
+      "size": 2586592
+    },
+    "libgcc-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libgcc-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "becbeba33d3824aa3c0d1b1e62653fcee776eb7cad631df0748fa77032e293c6",
+      "size": 2377856
+    },
+    "libisl19.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/isl/libisl19_0.19-1_amd64.deb",
+      "version": "0.19-1",
+      "sha256": "07a0827aba14140b1833ca19ced3f939b2d075646094926d43678a0d19cc942f",
+      "size": 551452
+    },
+    "libstdc++-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libstdc++-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e47fe34c143dd0461050eb8e6bcecc250d54951917f5a07ee72d568271d223fe",
+      "size": 1460828
+    },
+    "linux-libc-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-libc-dev_4.15.0-20.21_amd64.deb",
+      "version": "4.15.0-20.21",
+      "sha256": "4a73fc5ea2d0284e9c9c84cba68cbe5880505afbae0a3201c65c336daf8f8239",
+      "size": 1015656
+    },
+    "cnmem.tar.gz": {
+      "url": "https://codeload.github.com/guowentian/cnmem/tar.gz/37896cc9bfc6536a8c878a1e675835c22d827821",
+      "sha256": "4fd6c113ca2d03988b2343cc0fbdf3b3cd4ca8a792f2de66ff040e0d03968b58",
+      "size": 18590
+    },
+    "moderngpu.tar.gz": {
+      "url": "https://codeload.github.com/guowentian/moderngpu/tar.gz/7a3182237186f718037053a5ff000b087f8915e0",
+      "sha256": "53f928fdd2f081300ee169e4e281bbd375c1cec58f196439b2c4004b930f3251",
+      "size": 693781
+    },
+    "cub.tar.gz": {
+      "url": "https://codeload.github.com/guowentian/cub/tar.gz/c3cceac115c072fb63df1836ff46d8c60d9eb304",
+      "sha256": "ecb8b5b7c2e9493b1661cf023b29edcf5cdb80de7033e90f286501251e293b97",
+      "size": 385598
+    }
+  },
+  "notices": {
+    "LICENSE": "LICENSE",
+    "Ligra-ParallelUtils.h": "src/utils/ParallelUtils.h",
+    "cnmem-LICENSE": "deps/cnmem/LICENSE",
+    "moderngpu-LICENSE.md": "deps/moderngpu/LICENSE.md",
+    "cub-LICENSE.TXT": "deps/cub/LICENSE.TXT"
+  }
+}

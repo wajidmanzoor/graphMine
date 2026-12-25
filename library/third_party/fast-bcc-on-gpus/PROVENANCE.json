@@ -1,0 +1,21 @@
+{
+  "source_url": "https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs",
+  "commit": "147db596535064ee6ea43efbcab315d5b224a1a6",
+  "archive_url": "https://codeload.github.com/Abhijeetkumar96/FAST-BCC-on-GPUs/tar.gz/147db596535064ee6ea43efbcab315d5b224a1a6",
+  "recorded_archive_sha256": "6e26a89b756dabf96268e866493515f568306a9c1638e6982d4542bef8c5ec10",
+  "snapshot": "problems/_sources/fast_bcc-147db5965350",
+  "license": "LicenseRef-No-Redistribution-Grant",
+  "license_file": null,
+  "license_note": "No upstream license file was found. Use the existing research snapshot only in an explicitly enabled private local build. No redistribution permission is assumed.",
+  "collection_record": "problems/56_biconnected_components/papers/2026_fast_bcc_filter/artifact_status.json",
+  "entrypoint_sha256": {
+    "gpu/with_filter/main.cu": "aa16db9b67cef3e8b783bf4062963835702bf806e8d2af8d0cc0d6854010a4d7",
+    "gpu/with_filter/euler.cu": "cdb734b94b197e25f9bfe39811d2a3b27c9cde71f97b8d23135dc61c6a5ce3a1",
+    "gpu/with_filter/tags.cu": "7f93550489130f28b6b9e2cd84bb54441d43c13cfcdb08a0dc8343a3cf4d3dbe"
+  },
+  "collection_commit": "9955949c1657458bd1bb162fad379f1dff94706a",
+  "source_check": "The recorded public archive, Git tree and raw entrypoint were unavailable (HTTP 404 on 2026-12-20). The collection manifest pins the commit and original archive digest. The three entrypoint hashes match the earlier collection record. All locked files agree with the original local collection commit.",
+  "entrypoint": "gpu/with_filter/{rst.hxx, tags.cu, cc.hxx} via construct_st, assign_tags and CC",
+  "scope": "Fast-BCC-Filter on undirected graphs with 1..65536 vertices and 1..524288 normalized edges. Synthetic bridges join components for the single-root Euler tour. Original block labels and heads checked against native Tarjan. Local research only.",
+  "patches": []
+}

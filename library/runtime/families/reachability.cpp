@@ -1,3 +1,4 @@
+#include "thirdparty/snap.hpp"
 #include "family_util.hpp"
 #include "view_profiles.hpp"
 
@@ -66,9 +67,13 @@ json::object transitive_closure(const Graph& graph, const json::object& args, co
        {"pairs", result_port("table", rows, pairs_complete)}});
 }
 json::object overlapping_communities(const Graph& graph, const json::object& args,
-                                     const std::string&, int, Work& work) {
+                                     const std::string& backend, int, Work& work) {
   using namespace family_util;
-  fields(args, {"k", "minimum_community_size", "include_unassigned_vertices"}, {"k"});
+  if (backend == "snap") return snap_bigclam(graph, args, work);
+  fields(args, {"method", "community_count", "k", "minimum_community_size", "include_unassigned_vertices"}, {"k"});
+  require(choice(args, "method", "clique_percolation", {"clique_percolation", "bigclam"}) == "clique_percolation" &&
+          (!args.contains("community_count") || args.at("community_count").is_null()),
+          "Clique percolation requires k. Select SNAP for BigCLAM.");
   require(!graph.directed(), "Clique percolation requires undirected input");
   const auto k = natural(args, "k", 2, 2), minimum = natural(args, "minimum_community_size", 1, 1);
   const bool unassigned = boolean(args, "include_unassigned_vertices", true);

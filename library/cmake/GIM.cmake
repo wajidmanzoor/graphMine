@@ -1,0 +1,58 @@
+set(_gim_dir "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/gim")
+set(_gim_src "${CMAKE_CURRENT_SOURCE_DIR}/../../problems/_sources/gim-d84b81a47606")
+set(GRAPHMINE_GIM_ARCHITECTURE "89" CACHE STRING "CUDA architecture for gIM")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_gim_dir}/cuda12.patch" "${_gim_dir}/PROVENANCE.json" "${_gim_dir}/SOURCE_LOCK.json" "${_gim_src}/LICENSE"
+     "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gim_worker.cu")
+if(GRAPHMINE_WITH_GIM)
+  enable_language(CUDA)
+  file(READ "${_gim_dir}/SOURCE_LOCK.json" _gim_lock)
+  string(JSON _gim_count LENGTH "${_gim_lock}" files)
+  math(EXPR _gim_last "${_gim_count} - 1")
+  foreach(i RANGE ${_gim_last})
+    string(JSON _name MEMBER "${_gim_lock}" files ${i})
+    string(JSON _expected GET "${_gim_lock}" files "${_name}")
+    file(SHA256 "${_gim_src}/${_name}" _actual)
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "gIM source verification failed for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_gim_src}/${_name}")
+  endforeach()
+  string(JSON _expected GET "${_gim_lock}" patch_sha256)
+  file(SHA256 "${_gim_dir}/cuda12.patch" _actual)
+  if(NOT _expected STREQUAL _actual)
+    message(FATAL_ERROR "gIM CUDA patch verification failed")
+  endif()
+  set(_gim_stage "${CMAKE_CURRENT_BINARY_DIR}/gim-${_actual}")
+  set(_gim_sources IM.h IM.cu kernels.h kernels.cu)
+  if(NOT EXISTS "${_gim_stage}/ready")
+    find_program(_gim_patch patch REQUIRED)
+    file(MAKE_DIRECTORY "${_gim_stage}")
+    foreach(name IN LISTS _gim_sources)
+      configure_file("${_gim_src}/${name}" "${_gim_stage}/${name}" COPYONLY)
+    endforeach()
+    execute_process(COMMAND "${_gim_patch}" -p1 --batch --fuzz=0 -i "${_gim_dir}/cuda12.patch"
+                    WORKING_DIRECTORY "${_gim_stage}" COMMAND_ERROR_IS_FATAL ANY)
+    file(TOUCH "${_gim_stage}/ready")
+  endif()
+  foreach(name IN LISTS _gim_sources)
+    file(SHA256 "${_gim_stage}/${name}" _actual)
+    string(JSON _expected GET "${_gim_lock}" staged "${name}")
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "gIM staged source verification failed for ${name}")
+    endif()
+  endforeach()
+  add_executable(graphmine_gim_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gim_worker.cu"
+                 "${_gim_stage}/IM.cu" "${_gim_stage}/kernels.cu")
+  target_include_directories(graphmine_gim_worker PRIVATE "${_gim_stage}")
+  set_target_properties(graphmine_gim_worker PROPERTIES
+      OUTPUT_NAME graphmine-worker-gim CUDA_ARCHITECTURES "${GRAPHMINE_GIM_ARCHITECTURE}"
+      CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  install(TARGETS graphmine_gim_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_gim_dir}/cuda12.patch" "${_gim_dir}/PROVENANCE.json" "${_gim_dir}/SOURCE_LOCK.json" "${_gim_src}/LICENSE"
+          DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/gim")
+  install(FILES "${_gim_src}/IM.cu" "${_gim_src}/IM.h" "${_gim_src}/kernels.cu" "${_gim_src}/kernels.h"
+                "${_gim_src}/testgraph.cu" "${_gim_src}/README.md" "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gim_worker.cu"
+                "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gim_protocol.hpp" "${CMAKE_CURRENT_LIST_FILE}"
+          DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/gim/source")
+endif()

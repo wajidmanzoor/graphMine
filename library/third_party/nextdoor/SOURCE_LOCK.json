@@ -1,0 +1,18 @@
+{
+  "commit": "dcbc46d60bb9623616a10f5e7518fe5214575226",
+  "archive_sha256": "3882f5f405e305348ad014113314462b0aca9c95beca037d206c3511bb4b4adf",
+  "files": {
+    ".gitmodules": "56a97ef0b870114c1a45206dc57327b8853266edb1714c1012c5230288fcec20",
+    "README.md": "92d2ba6aa9eb227d35980f0a7853378e461a0120676bf9f43eea7d7d08bfe362",
+    "src/apps/khop/khop.cu": "eccc17e2c257c8c23c18b67a00039577f47fc265dae96501ca4c21eb382038b0",
+    "src/apps/randomwalks/randomWalks.cu": "2ed38219645a6aea76db839f3c9f772e9458d54237b61c9aba6c2f0e30759338",
+    "src/csr.hpp": "6e831ddb3e4f417d03a89d2770bcca10269845ad9696df7e122d6f652e376b43",
+    "src/graph.hpp": "924c2a73a03f7ed311c13ef8197e839026b0682269a935995a551d29d981b128",
+    "src/libNextDoor.hpp": "ce5bdff5a3fc02d1cb1c8678f65f5d921f46bcbb408ae2f4ebb0be1cc8ba31b6",
+    "src/nextdoor.cu": "a055e5f365ff1ab7249775126349d9cbc67b590e93198a0283ef5f30abbc5055",
+    "src/rand_num_gen.cuh": "538e80d85bc224eac31f7988758e6902ca8b7ac8b19720e1abf034ba2c2ad189",
+    "src/sample.hpp": "83557016104a521dd4ec4bdbf671ddef245e6a63ba80be9ef9fa1c896d38e57e",
+    "src/sampler.cuh": "b8fa50eb1daf4ebf8d89abb61fea592bd8bc1af6db5feb1599efae67cd3d570e",
+    "src/utils.hpp": "5403120390a57a272f76fe99c995e479ec7dca3d6d3eb67404d5e7945f42529c"
+  }
+}

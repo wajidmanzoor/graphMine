@@ -8,7 +8,8 @@ const ViewProfile local_profile{"seeded-local-community:cpp:default", {"seeded-l
        "weights":"rational_exact","nonnegative_weights":true,"edge_ids":true})"};
 }
 json::object seeded_local_community(const Graph& graph, const json::object& args,
-                                    const std::string&, int, Work& work) {
+                                    const std::string& backend, int device, Work& work) {
+  if(backend=="networkit")return networkit_remaining("seeded-local-community",graph,args,backend,work);
   using namespace family_util;
   fields(args, {"seeds", "maximum_volume", "method_parameters", "solution_quality"}, {"seeds"});
   require(!graph.directed(), "Local community requires undirected input");
@@ -27,6 +28,20 @@ json::object seeded_local_community(const Graph& graph, const json::object& args
     require(edge.source != edge.target, "Local community rejects self-loops");
   const auto normalized = edges(graph, local_profile, work);
   const auto n = graph.vertex_count();
+  const bool gpu = backend == "graphblast" || backend == "gunrock";
+  if (gpu) {
+    if (seeds.size() != 1 || n < 2 || n > 2048 || normalized.empty() ||
+        normalized.size() != graph.edge_count() || normalized.size() > 65536 ||
+        std::any_of(normalized.begin(), normalized.end(), [](const auto& e) { return e.weight != 1; }))
+      throw Failure("unsupported_input",
+                    "GPU diffusion needs one seed, 2..2048 vertices and 1..65536 simple unit edges");
+    if (alpha <= 0 || iterations > 100000)
+      throw Failure("unsupported_input", "GPU diffusion needs positive damping and at most 100000 iterations");
+    if (backend == "graphblast" && tol < 1e-6)
+      throw Failure("unsupported_input", "GraphBLAST needs explicit method_parameters.tolerance >= 1e-6");
+    if (backend == "gunrock" && tol < 1e-12)
+      throw Failure("unsupported_input", "Gunrock needs method_parameters.tolerance >= 1e-12");
+  }
   std::vector<Exact> degree(n, 0);
   Exact total = 0;
   for (const auto& edge : normalized) {
@@ -34,6 +49,8 @@ json::object seeded_local_community(const Graph& graph, const json::object& args
     degree[edge.v] += edge.weight;
     total += 2 * edge.weight;
   }
+  if (gpu && std::find(degree.begin(), degree.end(), 0) != degree.end())
+    throw Failure("unsupported_input", "GPU diffusion requires positive degree at every vertex");
   Exact bound = total;
   if (args.contains("maximum_volume") && !args.at("maximum_volume").is_null()) {
     bound = exact_number(args.at("maximum_volume"), "maximum_volume");
@@ -49,10 +66,10 @@ json::object seeded_local_community(const Graph& graph, const json::object& args
   const auto scores = personalized_pagerank(graph,
                                             {{"seed_vertices", args.at("seeds")},
                                              {"restart_probability", 1 - alpha},
-                                             {"weight_mode", "edge_weight"},
+                                             {"weight_mode", gpu ? "unweighted" : "edge_weight"},
                                              {"convergence_tolerance", tol},
                                              {"max_iterations", iterations}},
-                                            "cpp", 0, work);
+                                            gpu ? backend : "cpp", device, work);
   std::vector<Exact> ranking(n, 0);
   for (const auto& row :
        scores.at("ports").as_object().at("scores").as_object().at("value").as_array()) {
@@ -134,6 +151,12 @@ json::object seeded_local_community(const Graph& graph, const json::object& args
              data, {{"vertices", result_port("vertex_set", external)}}, true, "heuristic");
   auto diagnostics = scores.at("diagnostics").as_object();
   diagnostics["method"] = "personalized_pagerank_degree_normalized_seed_first_sweep";
+  if (gpu) {
+    diagnostics["upstream_scope"] = "diffusion_only";
+    diagnostics["community_selection"] = "GraphMine CPU seed-first conductance sweep";
+    diagnostics["maximum_volume_enforced"] = args.contains("maximum_volume") &&
+                                              !args.at("maximum_volume").is_null();
+  }
   diagnostics["sweep_order"] = ids(graph, order);
   diagnostics["undefined_conductance_policy"] =
       "return_seeds_if_no_feasible_prefix_has_positive_denominator";

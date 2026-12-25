@@ -1,4 +1,8 @@
+#include "thirdparty/gpu_cover.hpp"
+#include "thirdparty/gunrock.hpp"
+#include "thirdparty/hornet.hpp"
 #include <algorithm>
+#include <cmath>
 #include <functional>
 #include <numeric>
 #include <queue>
@@ -203,6 +207,52 @@ json::object maximal_cliques(const Graph& graph, const json::object& args,
   require(minimum > 0, "minimum_clique_size must be positive");
   const auto limit = result_limit(args);
   const auto adj = clique_input(graph, maximal_profile, backend, work);
+  if (backend == "gthinker-mce") {
+    if (adj.size() > 24 || minimum > INT32_MAX)
+      throw Failure("unsupported_input", "G-ThinkerCG MCE requires at most 24 vertices and a signed 32-bit minimum");
+    WeightedGraph projected;
+    projected.rows.resize(adj.size());
+    for (VertexIndex u = 0; u < adj.size(); ++u)
+      for (auto v : adj[u]) projected.rows[u].push_back({v, 1.0});
+    const auto response = cugraph_gthinker_call(projected, backend, {{"minimum_size", minimum}}, device, work);
+    if (!response.at("maximality_complete").as_bool())
+      throw Failure("correctness_mismatch", "Incomplete G-ThinkerCG enumeration");
+    std::set<Vertices> actual, expected;
+    for (const auto& row : response.at("groups").as_array()) {
+      Vertices clique;
+      for (const auto& item : row.as_array()) {
+        work.tick();
+        const auto v = uint(item, "clique vertex");
+        if (v >= adj.size()) throw Failure("correctness_mismatch", "Unknown G-ThinkerCG clique vertex");
+        clique.push_back(v);
+      }
+      std::sort(clique.begin(), clique.end());
+      if (clique.size() < minimum || std::adjacent_find(clique.begin(), clique.end()) != clique.end() ||
+          !actual.insert(std::move(clique)).second)
+        throw Failure("correctness_mismatch", "Malformed or repeated G-ThinkerCG clique");
+    }
+    maximal(adj, [&](const Vertices& clique) {
+      if (clique.size() >= minimum) {
+        auto members = clique;
+        std::sort(members.begin(), members.end());
+        expected.insert(std::move(members));
+      }
+      return true;
+    }, [] { return 0; }, work);
+    if (actual != expected)
+      throw Failure("correctness_mismatch", "G-ThinkerCG MCE differs from exact maximal clique enumeration");
+    Groups checked(actual.begin(), actual.end());
+    const bool complete = !limit || checked.size() <= *limit;
+    if (!complete) checked.resize(*limit);
+    work.output(checked.size());
+    auto out = group_output(graph, std::move(checked), {{"minimum_clique_size", minimum},
+        {"result_limit", limit ? json::value(*limit) : json::value(nullptr)}}, complete);
+    out.at("result").as_object()["count_is_exhaustive"] = complete;
+    out["diagnostics"] = json::object{{"solver", "G-ThinkerCG hybrid maximal clique enumeration"},
+        {"gpu_results", response.at("gpu_results")}, {"cpu_results", response.at("cpu_results")},
+        {"memberships_verified", true}, {"enumerated_count", actual.size()}};
+    return out;
+  }
   Groups values;
   std::uint64_t unfiltered = 0;
   std::optional<std::uint64_t> gpu_count;
@@ -236,7 +286,9 @@ json::object maximal_cliques(const Graph& graph, const json::object& args,
 
 json::object maximum_clique(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
-  fields(args, {"return_all_ties"});
+  fields(args, {"return_all_ties", "objective", "vertex_weights"});
+  require(!args.contains("objective") || string(args.at("objective"), "objective") == "cardinality", "This native backend supports only cardinality clique objective");
+  require(!args.contains("vertex_weights") || args.at("vertex_weights").is_null(), "vertex_weights require the NetworkX weighted-clique backend");
   require(!graph.directed(), "Maximum clique requires an undirected graph");
   const auto ties = boolean(args, "return_all_ties", false);
   const auto adj = clique_input(graph, maximum_profile, backend, work);
@@ -329,7 +381,9 @@ json::object k_cliques(const Graph& graph, const json::object& args, const std::
 
 json::object core_numbers(const Graph& graph, const json::object& args, const std::string& backend,
                           int device, Work& work) {
-  fields(args, {"requested_k"});
+  if(backend=="gbbs")return gbbs_extension("k-core",graph,args,work);
+  fields(args, {"requested_k", "mode"});
+  require(!args.contains("mode") || string(args.at("mode"), "mode") == "core", "This native backend supports only core mode");
   require(!graph.directed(), "k-core requires an undirected graph");
   std::optional<std::uint64_t> k;
   if (args.contains("requested_k") && !args.at("requested_k").is_null())
@@ -359,6 +413,46 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
         }
       }
     }
+  } else if (backend == "hornet") {
+    WeightedGraph input;
+    input.rows.resize(adj.size());
+    for (VertexIndex v = 0; v < adj.size(); ++v)
+      for (auto u : adj[v]) input.rows[v].push_back({u, 1});
+    std::vector<VertexIndex> order, rank(values.size());
+    const auto raw = hornet_call(input, "core", 0, device, work, &order);
+    for (VertexIndex i = 0; i < order.size(); ++i) {
+      rank[order[i]] = i;
+      values[i] = static_cast<std::uint32_t>(raw[i]);
+    }
+    // The nested degree lower bounds witness membership. In the returned
+    // nondecreasing peel order no vertex could survive at a higher level.
+    for (VertexIndex v = 0; v < values.size(); ++v) {
+      work.tick(adj[v].size());
+      std::size_t support = 0, later = 0;
+      for (auto u : adj[v]) {
+        support += values[u] >= values[v];
+        later += rank[u] > rank[v];
+      }
+      if (support < values[v] || later > values[v])
+        throw Failure("correctness_mismatch", "Invalid Hornet core certificate");
+    }
+  } else if (backend == "gunrock") {
+    const auto input = weighted_graph(graph, false, true, "min", "outgoing", work);
+    const auto raw = gunrock_call(input, "kcore", device, work).values;
+    for (VertexIndex v = 0; v < raw.size(); ++v) {
+      if (raw[v] < 0 || raw[v] > adj[v].size())
+        throw Failure("correctness_mismatch", "Invalid Gunrock core number");
+      values[v] = static_cast<std::uint32_t>(raw[v]);
+    }
+    for (VertexIndex v = 0; v < values.size(); ++v) {
+      std::size_t support = 0;
+      for (const auto u : adj[v]) support += values[u] >= values[v];
+      if (support < values[v]) throw Failure("correctness_mismatch", "Unsupported Gunrock core membership");
+    }
+  } else if (backend == "networkit") {
+    const auto response=networkit_call(weighted_graph(graph,false,true,"min","outgoing",work),false,"core",{},work);
+    const auto& raw=response.at("scores").as_array(); require(raw.size()==values.size(),"Incomplete core vector");
+    for(VertexIndex v=0;v<values.size();++v) { const auto x=number(raw[v],"core"); require(x>=0 && x<=adj[v].size() && x==std::floor(x),"Invalid core number"); values[v]=x; }
   } else if (backend == "libcugraph")
     values = cugraph_core_numbers(weighted_graph(graph, false, false, "collapse", "outgoing", work),
                                   device, work);
@@ -379,6 +473,9 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
                       {"ports", {{"scores", port}}},
                       {"complete", true},
                       {"quality", "exact"}};
+  if (backend == "hornet")
+    output["diagnostics"] = json::object{{"solver", "Hornet kcores_new"},
+        {"removal_order_verified", true}, {"support_verified", true}};
   if (k) {
     output.at("result").as_object()["selected_vertices"] = selected;
     output.at("ports").as_object()["vertices"] = result_port("vertex_set", selected);
@@ -388,10 +485,32 @@ json::object core_numbers(const Graph& graph, const json::object& args, const st
 
 json::object maximum_independent_set(const Graph& graph, const json::object& args,
                                      const std::string& backend, int device, Work& work) {
-  fields(args, {"mode"});
+  fields(args, {"mode", "time_limit_seconds", "seed"});
   require(!graph.directed(), "Maximum independent set requires an undirected graph");
-  require(!args.contains("mode") || args.at("mode") == "exact", "Only exact mode is supported");
+  const auto mode = args.contains("mode") ? string(args.at("mode"), "mode") : "exact";
   const auto adj = clique_input(graph, independent_profile, backend, work);
+  if (backend == "kamis") {
+    if (mode != "heuristic")
+      throw Failure("unsupported_input", "KaMIS requires explicit mode=heuristic; it does not certify a maximum");
+    const auto seconds = args.contains("time_limit_seconds") ? number(args.at("time_limit_seconds"), "time_limit_seconds") : 60.0;
+    require(seconds > 0, "time_limit_seconds must be positive");
+    const auto seed = args.contains("seed") ? uint(args.at("seed"), "seed") : 0;
+    const auto selected = kamis_call(adj, seconds, seed, work);
+    const auto vertices = external(graph, selected);
+    work.output(vertices.size());
+    return {{"parameters", {{"mode", mode}, {"time_limit_seconds", seconds}, {"seed", seed}}},
+        {"result", {{"vertices", vertices}, {"size", vertices.size()}, {"maximum_certified", false}}},
+        {"ports", {{"vertices", result_port("vertex_set", vertices)}}},
+        {"complete", true}, {"quality", "approximate"},
+        {"diagnostics", {{"algorithm", "upstream ReduMIS; full kernelization and evolutionary search"},
+                         {"optimality", "not certified"}, {"termination", "upstream returned a feasible heuristic solution"},
+                         {"time_limit_semantics", "upstream search limit; job deadline cancels the entire worker"}}}};
+  }
+  require(!args.contains("time_limit_seconds") || number(args.at("time_limit_seconds"), "time_limit_seconds") == 60.0, "This exact backend uses the public work budget, not heuristic time_limit_seconds");
+  require(!args.contains("seed") || uint(args.at("seed"), "seed") == 0, "seed applies only to heuristic independent-set backends");
+  if (mode != "exact") throw Failure("unsupported_input", "This backend supports only mode=exact");
+  if (args.contains("time_limit_seconds") || args.contains("seed"))
+    throw Failure("unsupported_input", "time_limit_seconds and seed require a heuristic backend");
   const auto sets = maximum(complement(adj, work), false, backend, device, work);
   const auto vertices = sets.empty() ? json::array{} : external(graph, sets.front());
   work.output(vertices.size());
@@ -413,6 +532,27 @@ json::object minimum_vertex_cover(const Graph& graph, const json::object& args,
   if (args.contains("k") && !args.at("k").is_null()) k = uint(args.at("k"), "k");
   require(mode != "decision" || k, "Decision mode requires k");
   const auto adj = clique_input(graph, cover_profile, backend, work);
+  if (gpu_cover_backend(backend)) {
+    for (const auto& edge : graph.canonical().edges)
+      if (edge.source == edge.target)
+        throw Failure("unsupported_input", "GPU vertex cover rejects self-loops");
+    const auto chosen = gpu_cover(adj, backend, device, work);
+    // Verify the returned GPU witness, including its cardinality. Never use
+    // the independent CPU search to fill or repair a worker response.
+    const auto proof = maximum(complement(adj, work), false, "cpp", 0, work);
+    if (proof.empty() || proof.front().size() + chosen.size() != adj.size())
+      throw Failure("correctness_mismatch", "GPU cover disagrees with the independent optimum");
+    work.output(chosen.size());
+    const auto vertices = external(graph, chosen);
+    json::object result{{"vertices", vertices}, {"size", chosen.size()}, {"minimum_certified", true}};
+    if (mode == "decision") result["exists"] = chosen.size() <= *k;
+    return {{"parameters", {{"mode", mode}, {"k", k ? json::value(*k) : json::value(nullptr)}}},
+            {"result", result}, {"ports", {{"vertices", result_port("vertex_set", vertices)}}},
+            {"complete", true}, {"quality", "exact"},
+            {"diagnostics", {{"solver", backend}, {"gpu_size_calls", chosen.size() + 1},
+                             {"initial_branch_depth", 1}, {"component_branching", backend == "component-mvc"},
+                             {"proof", "independent native maximum clique on the complement"}}}};
+  }
   const auto sets = maximum(complement(adj, work), false, backend, device, work);
   Vertices independent = sets.empty() ? Vertices{} : sets.front();
   std::sort(independent.begin(), independent.end());

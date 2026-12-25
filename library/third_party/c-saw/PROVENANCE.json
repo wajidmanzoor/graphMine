@@ -1,0 +1,30 @@
+{
+  "source_url": "https://github.com/concept-inversion/C-SAW",
+  "commit": "d91ff3ac896a90a3ea7b71e9251d5e79f67f8c6c",
+  "snapshot": "problems/_sources/csaw-d91ff3ac896a",
+  "archive_url": "https://codeload.github.com/concept-inversion/C-SAW/tar.gz/d91ff3ac896a90a3ea7b71e9251d5e79f67f8c6c",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "The reviewed archive contains no license file. S3-approved local research only. Obtain clearance before redistribution.",
+  "scope": {
+    "neighborhood-sampling": "Explicit C-SAW one-hop sampling with replacement and one fanout of 1..64. Uniform or weighted with optional inclusive time cutoff. Each seed needs at least one eligible choice. Preserve edge IDs and loops. No per-type fanouts. Up to 4096 vertices, 2000 starts and 16 positive choices per active row. Require one eligible arc overall. Each row is uniform or has probabilities in units of 1/65536. Check the original cache lookup at every cumulative boundary before float32 CUDA draws.",
+    "random-walks": "Explicit C-SAW single-frontier random walks. Uniform or weighted, 1..64 transitions. Retain loops, collapse parallel neighbors for uniform or sum parallel weights for weighted. Preserve repeated starts and stop at sinks. Up to 4096 vertices, 2000 starts and 16 positive choices per active row. Require one eligible arc overall. Each row is uniform or has probabilities in units of 1/65536. Check the original cache lookup at every cumulative boundary before float32 CUDA draws."
+  },
+  "entrypoints": {
+    "neighborhood-sampling": "non-stream/functions.cuh::heur_normalize and frontier (repeated depth-one samples)",
+    "random-walks": "non-stream/functions.cuh::heur_normalize and frontier (one child per level)"
+  },
+  "shared": [
+    "non-stream/api.cuh::Update",
+    "non-stream/functions.cuh::read_prob, binary_search, bitmap_search"
+  ],
+  "patches": [
+    {
+      "file": "descriptors.patch",
+      "sha256": "d1c3f3a14fdb2c2bddbce891b4b700cf886cc65435bcdc41c06c1b3685213dd3",
+      "reason": "Add only default constructors to build copies of gpu_graph and Sampling for non-owning descriptors. The original owning constructors require the file loader and fixed application allocations. All device methods and routines are unchanged."
+    }
+  ],
+  "build": "Original headers from the non-stream implementation. No MPI benchmark, streaming, multilayer BFS or multidimensional walks.",
+  "adapter": "Feed the original cached-probability path a balanced search layout. The original binary_search returns its last compared position. Store split keys at odd slots, leaves at even slots, and map each equality key to the preceding outcome. Validate every split, both adjacent float values and the upper endpoint against a direct inclusive scan before sampling. Use one probability scratch row per lane. Run the original cached heuristic selector for one draw with a fresh bitmap. The original frontier records each edge and queues each subsequent walk transition. Canonical edge-instance positions distinguish parallel edges. Uniform or fixed-point probabilities only."
+}

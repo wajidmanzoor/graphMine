@@ -1,0 +1,39 @@
+{
+  "source_url": "https://graph-tool.skewed.de",
+  "source_form": "Signed Ubuntu Noble source package and separately supplied Ubuntu x86-64 binary package. Source revision is the SHA-256 of the upstream +ds archive.",
+  "version": "2.59",
+  "ubuntu_version": "2.59+ds-4ubuntu3",
+  "archive_url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/graph-tool/graph-tool_2.59+ds.orig.tar.xz",
+  "archive_sha256": "94ab909942a815ef8d6820627c46abed26e93934790dc12ac07ceb1eaef675e9",
+  "source_index": {
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble/universe/source/Sources.xz",
+    "sha256": "796c4253df46fe9d0b468c5b18259f8d5172bf6c8b3b17451ba98ffc1781f682",
+    "release_key": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+    "dsc_sha256": "338a929ddd1d044207617bc3414086853f59feb1b580e568c2538fecb7e577d5",
+    "packaging_sha256": "aa05c46fab752a54aee943a5645f1e73d0d6e921b9fddb31ec9e37a32aada92c"
+  },
+  "license": "LGPL-3.0-or-later AND GPL-3.0-or-later",
+  "license_file": "COPYRIGHT",
+  "license_note": "The Ubuntu package lists LGPL 3+ and GPL 3+ plus component notices. The Python minimizer has an LGPL 3+ header. The original binaries and their dependencies remain external.",
+  "entrypoint": "graph_tool.inference.minimize_blockmodel_dl with BlockState(deg_corr=True) and multilevel_mcmc_sweep",
+  "source_files": {
+    "src/graph_tool/inference/minimize.py": "c2f34730b4b31a9e4655017af112290495686ad5a78d2629350de6238641574d",
+    "src/graph_tool/inference/blockmodel.py": "0008e18cc3b31e9fc7af281747b00fbbf7ab6a4d009d39be09903855cc8f8d68",
+    "src/graph_tool/inference/mcmc.py": "e77f33661cb10f783c3cd80f7919b99475364601807ff9b6d2bce0e001cf1866",
+    "src/graph/inference/blockmodel/graph_blockmodel.hh": "9086ccd21ea1ca5438561b004707f2fe06b79d969b813fc4f851979d4b83d086",
+    "src/graph/inference/blockmodel/graph_blockmodel_multilevel_mcmc.cc": "989940764791245ea8149ae4723673475a64a5e0a7872835e52415bd7b1f8353",
+    "src/graph/inference/blockmodel/graph_blockmodel_multilevel_mcmc.hh": "b43c452ce641566e5236adc891a46eb532a547b6eea77b77a840046da9a0417c"
+  },
+  "unchanged_python_files": 44,
+  "package_patches": [
+    "upstream-workaround-int128-arch-32bits.patch",
+    "upstream-fix-autotools-update.patch",
+    "upstream-sanitise-autotools-git_data-discard.patch",
+    "debianization-documentation.patch",
+    "debianization-documentation-adhoc.patch"
+  ],
+  "patch_scope": "Ubuntu packaging applies build, documentation and a 32-bit random-number fallback patch. All 44 installed Python files match the source release. No GraphMine changes to upstream code.",
+  "lock_sha256": "b23cefb10e3577008922f89f4038a558a5e054d377a2805d951ca81e2bfffa50",
+  "scope": "Explicit degree_corrected_sbm method on simple undirected unweighted topology with 3..512 vertices, at most 50000 input edges and at least one nonloop edge. Infer the group count. Report description length in nats and diagnostic modularity at resolution one. No guarantee of a global minimum.",
+  "runtime": "External Python 3.12 on Ubuntu 24.04 with NumPy 1.26.4, SciPy 1.11.4, and pinned graph-tool Python and C++ binaries. Distribution modules and shared objects are checked before use."
+}

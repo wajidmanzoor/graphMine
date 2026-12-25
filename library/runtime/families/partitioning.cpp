@@ -3,6 +3,7 @@
 #include "family_util.hpp"
 #include "native_random.hpp"
 #include "signed_input.hpp"
+#include "thirdparty/signed_gpu.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -77,8 +78,11 @@ SignedInput signed_input(const Graph& graph, bool weighted, Work& work) {
 }
 json::object community_detection(const Graph& graph, const json::object& args, const std::string& backend,
                                  int device, Work& work) {
+  if(backend.rfind("libcugraph-spectral-",0)==0)return cugraph_next_extension("community-detection",graph,args,backend,device,work);
   using namespace family_util;
-  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed"});
+  fields(args, {"quality_function", "resolution", "weight_mode", "solution_quality", "seed", "method", "label_propagation_iterations", "num_communities"});
+  const bool igraph_profile=backend.rfind("igraph-",0)==0;
+  require(igraph_profile || !args.contains("num_communities") || args.at("num_communities").is_null(), "num_communities requires a supporting community method");
   require(!graph.directed(), "Community detection requires undirected input");
   const auto objective =
       choice(args, "quality_function", "modularity", {"modularity", "constant_potts_model"});
@@ -101,7 +105,93 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   }
   std::vector<std::size_t> selected(n);
   std::iota(selected.begin(), selected.end(), 0);
-  if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
+  const bool nk_modularity = backend == "networkit-louvain-leiden-networkit";
+  const bool leiden = nk_modularity && args.contains("method") && args.at("method") == "leiden";
+  if (nk_modularity) {
+    require(leiden || !args.contains("method") || args.at("method") == "objective_optimization" ||
+            args.at("method") == "louvain", "NetworKit requires objective_optimization, louvain or leiden");
+    require(objective == "modularity" && requested == "heuristic", "NetworKit supports heuristic modularity only");
+    if (leiden) {
+      const auto volume = 2 * total.convert_to<double>();
+      const auto gamma = resolution.convert_to<double>();
+      require(n <= 1000000 && volume > 0 && std::isfinite(volume) &&
+              gamma > 0 && std::isfinite(gamma * volume * volume) && std::isfinite(1. / volume),
+              "ParallelLeiden requires positive finite volume and resolution, and at most one million vertices");
+      for (const auto& edge : normalized)
+        require(edge.weight.convert_to<double>() > 0, "ParallelLeiden requires positive normalized edge weights");
+    }
+    require(!args.contains("label_propagation_iterations"),"Label iteration limit requires label propagation");
+  }
+  const bool labels = backend == "networkit-label-propagation-lpa" || backend == "lagraph";
+  const auto label_limit = natural(args, "label_propagation_iterations", 1000, 1);
+  std::optional<std::uint64_t> label_iterations;
+  std::optional<double> map_codelength;
+  if(igraph_profile) {
+    selected=igraph_communities(graph,args,backend,work);
+  } else if (backend == "infomap") {
+    const auto flow_total = total.convert_to<long double>();
+    if (!std::isfinite(flow_total) || flow_total > std::numeric_limits<double>::max()/2)
+      throw Failure("unsupported_input", "Infomap degree sum exceeds float64 range");
+    for (const auto& edge : normalized)
+      if (edge.weight <= 0 || edge.weight.convert_to<double>() <= 0)
+        throw Failure("unsupported_input", "Infomap requires positive representable normalized edge weights");
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+                                     weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    const auto response = infomap_call(input, weight_mode == "edge_weight", "infomap", {{"seed", seed}}, work);
+    const auto& assignment = response.at("assignment").as_array();
+    if (assignment.size() != n) throw Failure("backend_failure", "Infomap omitted vertices");
+    std::map<std::uint64_t, std::size_t> canonical;
+    for (VertexIndex v = 0; v < n; ++v) {
+      work.tick();const auto raw = uint(assignment[v], "Infomap module");
+      if (raw > n) throw Failure("backend_failure", "Invalid Infomap module label");
+      selected[v] = canonical.emplace(raw, canonical.size()).first->second;
+    }
+    // Independent two-level map-equation check on the original normalized
+    // undirected graph. This evaluates a returned partition; it never searches.
+    long double checked = 0;
+    if (total > 0) {
+      std::vector<long double> mass(canonical.size(), 0), boundary(canonical.size(), 0);
+      const auto xlogx = [](long double x) { return x > 0 ? x*std::log2(x) : 0.L; };
+      for (VertexIndex v = 0; v < n; ++v) {
+        const long double probability = degrees[v].convert_to<long double>()/(2*flow_total);
+        mass[selected[v]] += probability;checked -= xlogx(probability);
+      }
+      for (const auto& edge : normalized) {
+        work.tick();if (selected[edge.u] == selected[edge.v]) continue;
+        const long double q = edge.weight.convert_to<long double>()/(2*flow_total);
+        boundary[selected[edge.u]] += q;boundary[selected[edge.v]] += q;
+      }
+      long double exits = 0;
+      for (std::size_t i=0;i<mass.size();++i) {
+        exits += boundary[i];checked += xlogx(mass[i]+boundary[i])-2*xlogx(boundary[i]);
+      }
+      checked += xlogx(exits);
+    }
+    const auto reported = number(response.at("codelength_bits"), "Infomap codelength");
+    if (!std::isfinite(reported) || std::fabs(checked-reported) > 1e-8L*(1+std::fabs(checked)))
+      throw Failure("backend_failure", "Infomap codelength differs from independent map-equation evaluation");
+    map_codelength = reported;
+  } else if (labels || nk_modularity) {
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+                                     weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    const auto response = (backend == "lagraph" ? lagraph_call : networkit_call)(input, weight_mode == "edge_weight", leiden ? "leiden" : nk_modularity ? "plm" : "label_propagation",
+                                        {{"max_iterations", label_limit}, {"seed", seed}, {"resolution", display_number(resolution)}}, work);
+    const auto& assignment = response.at("assignment").as_array();
+    if (assignment.size() != n) throw Failure("correctness_mismatch", "Incomplete community partition");
+    for (VertexIndex v = 0; v < n; ++v) {
+      selected[v] = uint(assignment[v], "community label");
+      if (selected[v] >= n) throw Failure("correctness_mismatch", "Invalid upstream community label");
+    }
+    if (!response.at("iterations").is_null())
+      label_iterations = uint(response.at("iterations"), "label iterations");
+  } else if (backend == "libcugraph-ensemble-clustering-ecg" ||
+             backend == "libcugraph-leiden-community-detection" ||
+             backend == "libcugraph-louvain-modularity-optimization") {
+    const auto method = string(args.at("method"), "method");
+    const auto input = weighted_graph(graph, weight_mode == "edge_weight", true,
+        weight_mode == "edge_weight" ? "sum" : "min", "outgoing", work);
+    selected = cugraph_communities(input, method, resolution.convert_to<double>(), seed, device, work);
+  } else if (backend != "cpp") selected = original_communities(graph, args, backend, device, work);
   Exact best = 0;
   bool optimal = n == 0 || total == 0;
   if (total > 0 && backend != "cpp") {
@@ -191,10 +281,12 @@ json::object community_detection(const Graph& graph, const json::object& args, c
         throw Failure("correctness_mismatch", "Community objective failed recomputation");
     }
   }
+  if (backend == "infomap" || igraph_profile) optimal = false;
   json::object data{
       {"community_count", std::set<std::size_t>(selected.begin(), selected.end()).size()},
       {"quality_function", objective},
       {"optimal", optimal}};
+  if (map_codelength) data["codelength_bits"] = *map_codelength;
   exact_field(data, "quality_score", best);
   auto result = assignment_output(graph, selected,
                                   {{"quality_function", objective},
@@ -202,7 +294,7 @@ json::object community_detection(const Graph& graph, const json::object& args, c
                                    {"weight_mode", weight_mode},
                                    {"solution_quality", requested},
                                    {"seed", seed}},
-                                  data, work, optimal ? "exact" : "heuristic");
+                                  data, work, backend == "infomap" || igraph_profile ? "approximate" : optimal ? "exact" : "heuristic");
   json::array communities;
   for (const auto& row : result.at("result").as_object().at("partition_assignment").as_array())
     communities.push_back(json::object{{"vertex", row.as_object().at("vertex")},
@@ -211,11 +303,66 @@ json::object community_detection(const Graph& graph, const json::object& args, c
   result["diagnostics"] = json::object{
       {"solver", backend != "cpp" ? backend : optimal ? "native_exact_partition_search" : "native_positive_gain_vertex_moves"},
       {"arithmetic", "exact rational"}};
+  if (backend == "libcugraph-ensemble-clustering-ecg" ||
+      backend == "libcugraph-leiden-community-detection" ||
+      backend == "libcugraph-louvain-modularity-optimization") {
+    const auto method = string(args.at("method"), "method");
+    result.at("parameters").as_object()["method"] = method;
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["arithmetic"] = "float64 upstream optimization; exact rational recomputed modularity";
+    diagnostics["upstream_max_level"] = 100;
+    diagnostics["upstream_threshold"] = method == "leiden" ? json::value(nullptr) : json::value(1e-7);
+    if (method == "leiden") diagnostics["upstream_theta"] = 1.0;
+    if (method == "ecg") {
+      diagnostics["upstream_ensemble_size"] = 16;
+      diagnostics["upstream_min_weight"] = 0.05;
+      diagnostics["quality_score_role"] = "diagnostic modularity on original normalized weights; ECG optimizes ensemble reweighted edges";
+    }
+  }
+  if(igraph_profile) {
+    auto& parameters=result.at("parameters").as_object();
+    parameters["method"]=args.contains("method")?args.at("method"):json::value("objective_optimization");
+    parameters["num_communities"]=args.contains("num_communities")?args.at("num_communities"):json::value(nullptr);
+    auto& diagnostics=result.at("diagnostics").as_object();
+    diagnostics["arithmetic"]="unchanged float64 igraph hierarchy; exact rational modularity recomputation";
+    diagnostics["quality_score_role"]=backend=="igraph-greedy-modularity-clauset"?"hierarchy selection objective; no global optimum":"diagnostic modularity; no global optimum";
+    if(backend=="igraph-walktrap")diagnostics["walk_length"]=4;
+    if(backend=="igraph-girvan-newman-edge")diagnostics["default_hierarchy_cut"]="first split into two groups on connected input";
+  }
+  if (map_codelength) {
+    result.at("parameters").as_object()["method"] = "infomap";
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["solver"] = "unchanged InfomapWrapper::run; two-level map equation";
+    diagnostics["arithmetic"] = "float64 upstream flow; long-double map-equation verification; exact rational modularity";
+    diagnostics["quality_score_role"] = "diagnostic modularity; Infomap minimizes codelength_bits";
+    diagnostics["upstream_threads"] = 1;diagnostics["num_trials"] = 1;
+  }
+  if (nk_modularity) {
+    result.at("parameters").as_object()["method"] = args.contains("method") ? args.at("method") : json::value("objective_optimization");
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["solver"] = leiden ? "NetworKit::ParallelLeiden" : "NetworKit::PLM";
+    diagnostics["arithmetic"] = "float64 solver with exact rational modularity verification";
+    diagnostics["upstream_threads"] = 1;
+    if (leiden) diagnostics["upstream_iteration_limit"] = 3;
+  }
+  if (labels) {
+    result.at("parameters").as_object()["method"] = "label_propagation";
+    result.at("parameters").as_object()["label_propagation_iterations"] = label_limit;
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["arithmetic"] = backend == "lagraph" ? "unweighted integer label counts; exact rational diagnostic modularity"
+                                                    : "float64 label weights; exact rational diagnostic modularity";
+    diagnostics["quality_score_role"] = "diagnostic; not the label-propagation objective";
+    diagnostics["upstream_threads"] = 1;
+    diagnostics["label_iterations"] = label_iterations ? json::value(*label_iterations) : json::value(nullptr);
+    diagnostics["label_stability"] = !label_iterations ? "not reported by upstream"
+        : *label_iterations < label_limit ? "upstream stopped before cap" : "not certified at cap";
+  }
   return result;
 }
 json::object balanced_partitioning(const Graph& graph, const json::object& args, const std::string& backend,
                                    int, Work& work) {
   using namespace family_util;
+  const bool upstream = backend == "metis" || backend == "kahip" || backend == "kaminpar";
   fields(args,
          {"num_parts", "balance_mode", "vertex_weights", "imbalance_tolerance", "edge_weight_mode",
           "objective", "solution_quality"},
@@ -257,7 +404,7 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
   std::vector<std::size_t> selected;
   std::vector<Exact> best_sizes;
   Exact best_cut = 0;
-  partitions(n, k, k, work, [&](const auto& parts) {
+  const auto evaluate = [&](const auto& parts) {
     work.tick(n);
     std::vector<Exact> sizes(k, 0), boundary(k, 0);
     for (VertexIndex v = 0; v < n; ++v) sizes[parts[v]] += weights[v];
@@ -282,7 +429,55 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
       best_sizes = sizes;
       best_cut = cut;
     }
-  });
+  };
+  if (upstream) {
+    if (quality != "approximate" || objective != "edge_cut")
+      throw Failure("unsupported_input", "Partitioner requires approximate edge_cut partitioning");
+    constexpr std::int64_t limit = (std::int64_t{1} << 29) - 1;
+    if (n > static_cast<std::size_t>(limit) || normalized.size() > static_cast<std::size_t>(limit))
+      throw Failure("unsupported_input", "Partitioner vertex/edge count exceeds 2^29-1");
+    const auto integral = [&](const Exact& value) {
+      if (value <= 0 || value > limit)
+        throw Failure("unsupported_input", "Partitioner weights must be positive integers with totals <= 2^29-1");
+      const auto integer = value.convert_to<std::int64_t>();
+      if (value != integer) throw Failure("unsupported_input", "Partitioner requires integral weights");
+      return integer;
+    };
+    json::array vertex_weights, input_edges;
+    if (total > limit) throw Failure("unsupported_input", "Partitioner vertex-weight total exceeds 2^29-1");
+    for (const auto& weight : weights) { work.tick(); vertex_weights.push_back(integral(weight)); }
+    Exact edge_total = 0;
+    for (const auto& edge : normalized) {
+      work.tick(); edge_total += edge.weight;
+      if (edge_total > limit) throw Failure("unsupported_input", "Partitioner edge-weight total exceeds 2^29-1");
+      input_edges.push_back(json::array{edge.u, edge.v, integral(edge.weight)});
+    }
+    // Upstream balances only an upper floating-point target. Validate the
+    // original exact lower AND upper bounds independently before returning.
+    const double upper_ratio = std::min(Exact(1 + tolerance), Exact(n)).convert_to<double>();
+    const auto solver_call = backend == "kahip" ? kahip_call : backend == "kaminpar" ? kaminpar_call : metis_call;
+    const auto response = solver_call(n, input_edges,
+        {{"num_parts", k}, {"vertex_weights", vertex_weights}, {"upper_ratio", upper_ratio}}, work);
+    const auto& labels = response.at("assignment").as_array();
+    if (labels.size() != n) throw Failure("backend_failure", "Partitioner assignment omitted vertices");
+    std::vector<std::size_t> parts;
+    std::map<std::uint64_t, std::size_t> canonical;
+    for (const auto& label : labels) {
+      work.tick(); const auto id = uint(label, "Partitioner partition label");
+      if (id >= k) throw Failure("backend_failure", "Partitioner returned an invalid part label");
+      auto [it, inserted] = canonical.emplace(id, canonical.size());
+      parts.push_back(it->second);
+    }
+    if (canonical.size() != k)
+      throw Failure("backend_failure", "Partitioner did not produce the requested nonempty parts; infeasibility is not certified");
+    evaluate(parts);
+    if (!best)
+      throw Failure("backend_failure", "Partitioner output violates GraphMine's exact lower or upper balance bound; infeasibility is not certified");
+    if (best_cut != exact_number(response.at("edge_cut"), "Partitioner cut"))
+      throw Failure("backend_failure", "Partitioner edge cut disagrees with the independently recomputed objective");
+  } else {
+    partitions(n, k, k, work, evaluate);
+  }
   json::object resolved{
       {"num_parts", k},
       {"balance_mode", balance_mode},
@@ -314,14 +509,20 @@ json::object balanced_partitioning(const Graph& graph, const json::object& args,
                     {"balanced", true},
                     {"part_sizes", sizes},
                     {"part_sizes_exact", sizes_exact},
-                    {"optimal", true}};
+                    {"optimal", !upstream}};
   exact_field(data, "objective_value", *best);
   exact_field(data, "edge_cut", best_cut);
   exact_field(data, "imbalance_ratio", deviation);
-  return assignment_output(graph, selected, resolved, data, work);
+  auto result = assignment_output(graph, selected, resolved, data, work,
+                                  upstream ? "approximate" : "exact");
+  if (upstream) result["diagnostics"] = json::object{
+      {"solver", backend == "kahip" ? "unchanged kaffpa FAST" : backend == "kaminpar" ? "unchanged KaMinPar::compute_partition default context" : "unchanged METIS_PartGraphKway"}, {"seed", 0},
+      {"independent_check", "partition coverage, nonempty parts, exact balance bounds and edge cut"},
+      {"optimality", "not certified"}};
+  return result;
 }
-json::object signed_balance(const Graph& graph, const json::object& args, const std::string&, int,
-                            Work& work) {
+json::object signed_balance(const Graph& graph, const json::object& args,
+                            const std::string& backend, int device, Work& work) {
   using namespace family_util;
   fields(args, {"task", "weight_mode", "solution_quality"}, {"task"});
   require(!graph.directed(), "Signed balance requires undirected input");
@@ -331,31 +532,39 @@ json::object signed_balance(const Graph& graph, const json::object& args, const 
   const auto quality = choice(args, "solution_quality", "exact", {"exact", "approximate"});
   const auto edges = signed_input(graph,weight_mode == "edge_weight",work);
   const auto n = graph.vertex_count();
-  std::vector<std::vector<std::pair<VertexIndex, bool>>> adj(n);
-  for (const auto& [_, edge] : edges) {
-    adj[edge.u].emplace_back(edge.v, edge.negative);
-    adj[edge.v].emplace_back(edge.u, edge.negative);
-  }
+  const bool sampled = backend == "graphbplus" || backend == "ecl-sgb";
+  const bool minimize = task == "frustration_minimization";
   std::vector<int> parity(n, -1);
   Vertices roots;
-  for (VertexIndex start = 0; start < n; ++start)
-    if (parity[start] == -1) {
-      roots.push_back(start);
-      parity[start] = 0;
-      std::queue<VertexIndex> queue;
-      queue.push(start);
-      while (!queue.empty()) {
-        auto u = queue.front();
-        queue.pop();
-        for (const auto& [v, negative] : adj[u]) {
-          work.tick();
-          if (parity[v] < 0) {
-            parity[v] = parity[u] ^ negative;
-            queue.push(v);
+  if (sampled) {
+    if (minimize && quality != "approximate")
+      throw Failure("unsupported_input", "Signed GPU frustration minimization needs approximate quality");
+    parity = signed_gpu_partition(edges, n, backend, device, work);
+  } else {
+    std::vector<std::vector<std::pair<VertexIndex, bool>>> adj(n);
+    for (const auto& [_, edge] : edges) {
+      adj[edge.u].emplace_back(edge.v, edge.negative);
+      adj[edge.v].emplace_back(edge.u, edge.negative);
+    }
+    for (VertexIndex start = 0; start < n; ++start)
+      if (parity[start] == -1) {
+        roots.push_back(start);
+        parity[start] = 0;
+        std::queue<VertexIndex> queue;
+        queue.push(start);
+        while (!queue.empty()) {
+          auto u = queue.front();
+          queue.pop();
+          for (const auto& [v, negative] : adj[u]) {
+            work.tick();
+            if (parity[v] < 0) {
+              parity[v] = parity[u] ^ negative;
+              queue.push(v);
+            }
           }
         }
       }
-    }
+  }
   auto score = [&](const auto& values) {
     Exact value = 0;
     for (const auto& [_, edge] : edges) {
@@ -368,7 +577,7 @@ json::object signed_balance(const Graph& graph, const json::object& args, const 
   for (const auto& [_, edge] : edges)
     if ((parity[edge.u] != parity[edge.v]) != edge.negative) balanced = false;
   Exact best = score(parity);
-  if (!balanced && task == "frustration_minimization") {
+  if (!sampled && !balanced && minimize) {
     Vertices free;
     for (VertexIndex v = 0; v < n; ++v)
       if (!std::binary_search(roots.begin(), roots.end(), v)) free.push_back(v);
@@ -409,13 +618,32 @@ json::object signed_balance(const Graph& graph, const json::object& args, const 
       frustrated.push_back(row);
     }
   work.output(rows.size() + frustrated.size());
+  // If the tree forces a violated edge, every partition violates at least
+  // one edge. This gives an additive bound even with zero frustration costs.
+  Exact lower = 0;
+  if (sampled && !balanced) {
+    lower = best;
+    for (const auto& entry : edges) lower = std::min(lower, entry.second.weight);
+  }
+  const bool certified = sampled ? best == lower : balanced || minimize;
   json::object data{{"balanced", balanced},
                     {"faction_assignment", rows},
                     {"frustrated_edges", frustrated},
-                    {"optimal", true},
-                    {"frustration_optimal", balanced || task == "frustration_minimization"}};
+                    {"optimal", !minimize || certified},
+                    {"frustration_optimal", certified}};
   exact_field(data, "frustrated_weight", best);
-  return output({{"task", task}, {"weight_mode", weight_mode}, {"solution_quality", quality}}, data,
-                {{"partition", result_port("vertex_partition", partition_rows)}});
+  if (sampled && minimize) exact_field(data, "approximation_bound", best - lower);
+  auto result = output({{"task", task}, {"weight_mode", weight_mode}, {"solution_quality", quality}},
+                       data, {{"partition", result_port("vertex_partition", partition_rows)}},
+                       true, sampled && minimize && !certified ? "approximate" : "exact");
+  if (sampled) {
+    json::object diagnostics{{"trees", 1}, {"balance_certificate", "sign-preserving tree and all edge signs checked"}};
+    if (minimize) {
+      exact_field(diagnostics, "frustration_lower_bound", lower);
+      diagnostics["bound_kind"] = "additive_gap_upper_bound";
+    }
+    result["diagnostics"] = diagnostics;
+  }
+  return result;
 }
 }  // namespace graphmine::runtime

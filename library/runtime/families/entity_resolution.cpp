@@ -1,3 +1,4 @@
+#include "thirdparty/hyperblocker.hpp"
 #include <unicode/normalizer2.h>
 #include <unicode/uchar.h>
 #include <unicode/unistr.h>
@@ -157,6 +158,39 @@ struct Rule {
     return true;
   }
 };
+// Prefixes separate missing fields, integer and binary64 values. JSON escaping
+// preserves embedded delimiters and zero bytes for the C string comparisons.
+std::string equality_cell(const std::optional<json::value>& field, VertexIndex i) {
+  if (!field) return "M" + std::to_string(i);
+  const auto& value = *field;
+  require(!value.is_array() && !value.is_object(), "HyperBlocker requires scalar fields");
+  if (value.is_double()) return value.as_double() == 0 ? "D0" : "D" + json::serialize(value);
+  return "J" + json::serialize(value);
+}
+
+std::vector<HyperBlockerPairs> gpu_candidates(const std::vector<Rule>& rules,
+                                               VertexIndex n, int device, Work& work) {
+  std::vector<HyperBlockerTable> tables;
+  for (const auto& rule : rules) {
+    auto& rows = tables.emplace_back(n);
+    for (const auto& p : rule.predicates) {
+      require(p.op == "eq", "HyperBlocker requires eq predicates");
+      for (VertexIndex i = 0; i < n; ++i) {
+        work.tick();
+        rows[i].push_back(equality_cell(p.values[i], i));
+        require(rows[i].back().size() <= graphmine_hyperblocker::bytes,
+                "HyperBlocker requires at most 512 encoded bytes per field");
+      }
+    }
+  }
+  auto result = hyperblocker_join(tables, device, work);
+  for (std::size_t r = 0; r < result.size(); ++r)
+    for (const auto& [u, v] : result[r])
+      if (!rules[r].match(u, v, work))
+        throw Failure("backend_failure", "HyperBlocker returned a false equality");
+  return result;
+}
+
 std::vector<Vertices> components(const MiningGraph& adj, Work& work) {
   std::vector<Vertices> result;
   std::vector<bool> seen(adj.size(), false);
@@ -178,8 +212,8 @@ std::vector<Vertices> components(const MiningGraph& adj, Work& work) {
   return result;
 }
 }  // namespace
-json::object entity_resolution(const Graph& graph, const json::object& args, const std::string&,
-                               int, Work& work) {
+json::object entity_resolution(const Graph& graph, const json::object& args, const std::string& backend,
+                               int device, Work& work) {
   using namespace family_util;
   fields(args,
          {"task", "blocking_rules", "match_decision_rule", "clustering_policy", "solution_quality"},
@@ -191,6 +225,11 @@ json::object entity_resolution(const Graph& graph, const json::object& args, con
   require(args.at("blocking_rules").is_array() && !args.at("blocking_rules").as_array().empty(),
           "blocking_rules must be nonempty");
   const auto n = graph.vertex_count();
+  const bool hyperblocker = backend == "hyperblocker";
+  if (hyperblocker)
+    require(n && n <= graphmine_hyperblocker::records && task == "blocking" && quality == "exact" &&
+                args.at("blocking_rules").as_array().size() <= graphmine_hyperblocker::rules,
+            "HyperBlocker requires exact blocking on 1..256 records with 1..16 rules");
   const auto records = vertex_records_input(graph,entity_profile,work);
   std::vector<Rule> rules;
   std::vector<ExternalId> rule_ids;
@@ -198,6 +237,9 @@ json::object entity_resolution(const Graph& graph, const json::object& args, con
   for (const auto& raw : args.at("blocking_rules").as_array()) {
     const auto spec = object(raw, "blocking rule");
     fields(spec, {"id", "all"}, {"id", "all"});
+    if (hyperblocker)
+      require(spec.at("all").is_array() && spec.at("all").as_array().size() <= graphmine_hyperblocker::predicates,
+              "HyperBlocker allows at most 16 equalities per rule");
     const auto id = external_id(spec.at("id"));
     require(seen.insert(id).second, "Blocking rule IDs must be unique");
     rule_ids.push_back(id);
@@ -212,6 +254,8 @@ json::object entity_resolution(const Graph& graph, const json::object& args, con
   } else
     require(raw_decision.is_null() && policy == "connected_components",
             "Match decisions and clustering apply only to resolution");
+  std::vector<HyperBlockerPairs> pairs;
+  if (hyperblocker) pairs = gpu_candidates(rules, n, device, work);
   json::array candidates, matches;
   std::map<std::pair<VertexIndex, VertexIndex>, bool> decisions;
   MiningGraph candidate_graph(n), match_graph(n);
@@ -221,7 +265,8 @@ json::object entity_resolution(const Graph& graph, const json::object& args, con
       work.tick();
       json::array satisfied;
       for (std::size_t r = 0; r < rules.size(); ++r)
-        if (rules[r].match(u, v, work)) satisfied.push_back(id_json(rule_ids[r]));
+        if (hyperblocker ? pairs[r].count({u, v}) != 0 : rules[r].match(u, v, work))
+          satisfied.push_back(id_json(rule_ids[r]));
       if (satisfied.empty()) continue;
       candidates.push_back(json::object{{"source", id_json(graph.external_id(u))},
                                         {"target", id_json(graph.external_id(v))},
@@ -306,6 +351,12 @@ json::object entity_resolution(const Graph& graph, const json::object& args, con
                    {"unicode_library_version", U_ICU_VERSION},
                    {"edit_distance", "unit codepoint Levenshtein"},
                    {"tokenization", "Unicode whitespace split including U+001C..U+001F"}};
+  if (hyperblocker) {
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["kernel"] = "HyperBlocker blocking_kernel";
+    diagnostics["execution_plans"] = pairs.size();
+    diagnostics["pairs_verified"] = true;
+  }
   return result;
 }
 }  // namespace graphmine::runtime

@@ -1,0 +1,56 @@
+{
+  "source_url": "https://github.com/pyg-team/pyg-lib",
+  "commit": "32709998013d479af8c2f7b786c906e090993079",
+  "source_commit": "32709998013d479af8c2f7b786c906e090993079",
+  "version": "0.11.0",
+  "license": "MIT AND BSD-3-Clause AND Apache-2.0",
+  "torch_commit": "5c4886908584029761b579af026dcfb627c84070",
+  "torch_version": "2.14.1+cpu",
+  "recipe_sha256": "a87f41e6194c87426ff2fd983f4a9c39f064d5829b675eb68a1fcc7f70b712d7",
+  "archives": [
+    {
+      "filename": "pyg-lib.tar.gz",
+      "url": "https://codeload.github.com/pyg-team/pyg-lib/tar.gz/32709998013d479af8c2f7b786c906e090993079",
+      "commit": "32709998013d479af8c2f7b786c906e090993079",
+      "sha256": "6a1685f8ea348c5d4d3424c2444f75b6ca0a401489cf13eae6995c6b236583fd",
+      "destination": "",
+      "sentinel": "setup.py"
+    },
+    {
+      "filename": "metis.tar.gz",
+      "url": "https://codeload.github.com/KarypisLab/METIS/tar.gz/22008804e8c9b78893ae10a94c0d8b4b592438b4",
+      "commit": "22008804e8c9b78893ae10a94c0d8b4b592438b4",
+      "sha256": "437fc187540bd468cbbbebb034875b601c1160294bae58e0f01730da8f2ee071",
+      "destination": "third_party/METIS",
+      "sentinel": "include/metis.h"
+    },
+    {
+      "filename": "phmap.tar.gz",
+      "url": "https://codeload.github.com/greg7mdp/parallel-hashmap/tar.gz/2ec799017610ef831f4dc29c21fb3cce7e4a19b9",
+      "commit": "2ec799017610ef831f4dc29c21fb3cce7e4a19b9",
+      "sha256": "11f42dd45abe08ad0c93d5509bfb24bc3877efdd11ce678e07b71b7d7fd74921",
+      "destination": "third_party/parallel-hashmap",
+      "sentinel": "parallel_hashmap/phmap.h"
+    },
+    {
+      "filename": "gklib.tar.gz",
+      "url": "https://codeload.github.com/KarypisLab/GKlib/tar.gz/3eabb216ac97e11ce7e7a9b90f4c90778d9e7c18",
+      "commit": "3eabb216ac97e11ce7e7a9b90f4c90778d9e7c18",
+      "sha256": "ef4f0a28c1fadf9475b344af6feec3cd886b2f9cafa165faf4e87d264177896a",
+      "destination": "third_party/METIS/GKlib",
+      "sentinel": "GKlibSystem.cmake"
+    }
+  ],
+  "source_files": {
+    "__init__.py": "4319b2e539a2add37ebf27b15933effa8b6469904ed05e1a6933666d8edd20c0",
+    "_triton.py": "6c89598ecf9562771a19a2fc6f64db52de224f13d86841e71f2c83689a58ba91",
+    "home.py": "9e4d41b616c014a937ca43570354259b0e5044cc52c5eaa94124472e7d7a6f35",
+    "ops/__init__.py": "50fde0925df573cdf32cea6a9b160276e4073536f60cd63e1d6b05fb3adb5e2d",
+    "ops/scatter_reduce.py": "d88e1a7daadf7e3a8ee9701bcb89e6510c2c885d491fb4c97ddc5c40c04c2e0d",
+    "partition/__init__.py": "9c04ec23f8f716e6c823c4f2b94ef90127c9ef46995725d2608cb0b1f853963a",
+    "sampler/__init__.py": "2dcd419f1454bab2686ae66f368c2df061f6bfd9833e40d353fb98843fbecca4",
+    "testing.py": "2931668dbb53421fffe1e1b60b1a4764be9a02fca6cc5c99fd1e4d3f788b0dac"
+  },
+  "cpu_only": true,
+  "source_algorithm_changes": false
+}

@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-import networkx as nx
-import numpy as np
-from scipy import stats
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -127,6 +124,9 @@ def _select(population, selection, name):
 
 
 def _features(graph, target, population, ids, definitions, work):
+    import networkx as nx
+    import numpy as np
+
     work.tick(len(ids) * len(definitions) + graph.edge_count)
     g = graph.to_networkx(
         direction="preserve", parallel_edges="collapse", self_loops="keep"
@@ -222,6 +222,7 @@ def _features(graph, target, population, ids, definitions, work):
     title="Rank graph entities against an explicit normality reference",
     description="NetworkX structural features and SciPy population statistics with declared standardized L1/L2/max scores. Supports vertices, original edge instances and explicitly supplied induced subgraphs. Reference populations are selected independently from candidates; no learned ground-truth anomaly claim is made.",
     library="scipy",
+    backend="scipy",
     quality="numerical",
     parameters={
         "anomaly_target": P(
@@ -260,6 +261,9 @@ def _features(graph, target, population, ids, definitions, work):
     ),
 )
 def anomalies(graph, args, work, backend="networkx"):
+    import numpy as np
+    from scipy import stats
+
     target, definitions = args["anomaly_target"], args["feature_definitions"]
     _definitions(definitions, target, graph.directed)
     dimension = len(definitions)

@@ -1,6 +1,6 @@
 # Pattern matching & mining
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Where does a given pattern occur, or which patterns are frequent? Match a supplied pattern or mine frequent subgraphs in one graph or a graph collection, using the problem's declared matching and support semantics.
 
@@ -40,7 +40,7 @@ f is injective; induced mode also preserves nonedges, and declared label predica
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp` | — | Exact |
+| [`subgraph-isomorphism`](../explorer.md#problem/subgraph_isomorphism) | `cpp`, `boost`, `networkx` (python; optional), `networkx-ismags-symmetry-aware` (python; optional), `networkx-vf2pp` (python; optional) | `sgmgpu`, `egsm`, `gmatch` | Exact |
 
 **`subgraph-isomorphism`** — Exact native induced or non-induced injective matching, preserving direction, loops and parallel multiplicities. Declarative typed vertex and edge predicates; distinct query edges must match distinct data edges. Capped mapping collections are explicitly incomplete.
 
@@ -62,6 +62,12 @@ The [problem details](../explorer.md#problem/subgraph_isomorphism) list required
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [gMatch: A Fast GPU-Based Subgraph Matching System](https://arxiv.org/abs/2604.10601). PVLDB 2026, 2026 · [Author code](https://github.com/SJTU-Liquid/gMatch).
+- [VF2 / VF2++ / VF3 and GPU matchers — NetworkX](https://doi.org/10.1109/TPAMI.2004.75). Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- ISMAGS (symmetry-aware matching) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- [VF2 induced/noninduced matching — Boost Graph](https://doi.org/10.1109/TPAMI.2004.75). Pinned Boost.Graph source, 2026 · [Author code](https://github.com/boostorg/graph).
+- Efficient GPU-Accelerated Subgraph Matching. SIGMOD, 2023 · [Author code](https://github.com/RapidsAtHKUST/EGSM).
+- GPU-Accelerated Subgraph Enumeration on Partitioned Graphs. SIGMOD, 2020 · [Author code](https://github.com/guowentian/SubgraphMatchGPU).
+- NetworkX VF2++ subgraph isomorphisms and monomorphisms. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Frequent Subgraph Mining {#frequent_subgraph_mining}
 
@@ -85,9 +91,9 @@ A pattern is frequent when its graph-collection support reaches the declared thr
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp` | — | Exact |
+| [`frequent-subgraphs`](../explorer.md#problem/frequent_subgraph_mining) | `cpp`, `gbolt`, `igraph` (python; optional) | — | Exact |
 
-**`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
+**`frequent-subgraphs`** — Exact bounded native enumeration of simple labeled directed or undirected patterns, including disconnected and isolated vertices by default; connected_only restricts patterns. gBolt requires connected_only=true and induced=false on undirected transactions. Support counts transactions once. Native lexicographic canonicalization has its own stable pattern IDs. Positive support fraction uses exact decimal comparison. Explicit loop and parallel policies; no Python runtime.
 
 ### Run it
 
@@ -106,7 +112,7 @@ The [problem details](../explorer.md#problem/frequent_subgraph_mining) list requ
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- gBolt gSpan native CPU integration. Research reference, date not recorded · [Author code](https://github.com/Jokeren/gBolt).
 
 ## Frequent Subgraphs in One Labeled Graph {#single_graph_frequent_subgraph_mining}
 
@@ -130,7 +136,7 @@ Support uses the declared single-host measure and embedding rules, not automatic
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single_graph_frequent_subgraph_mining) | `cpp` | — | Exact |
+| [`single-graph-frequent-subgraphs`](../explorer.md#problem/single_graph_frequent_subgraph_mining) | `cpp`, `igraph` (python; optional) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
 
 **`single-graph-frequent-subgraphs`** — Exact connected undirected patterns including single vertices. Minimum-image support is the smallest host image-set size over all injective embeddings. Every vertex needs the selected label or type. Reject loops; explicit parallel collapse. Native canonical IDs, bounded enumeration and complete counts; count mode does not materialize patterns.
 

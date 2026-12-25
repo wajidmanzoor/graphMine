@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/facebookresearch/faiss",
+  "commit": "07979b10e64d39a611196483f103b2d7b349b5f7",
+  "source_form": "unchanged pinned public git submodule",
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+  "entrypoints": [
+    "faiss::IndexHNSWFlat::add",
+    "faiss::IndexHNSWFlat::search",
+    "faiss::gpu::GpuIndexIVFFlat::train/add/search",
+    "faiss::gpu::GpuIndexCagra::add/search"
+  ],
+  "patches": [
+    "patches/offline-rapids.patch (GPU build only)"
+  ],
+  "scope": "CPU HNSW and independent optional GPU IVF-Flat and CAGRA workers",
+  "build": "Unchanged upstream generic CPU static library; GPU/Python/C API/extras/SVS disabled; BLAS/LAPACK and compiler pinned by actual bytes/version in cache manifest.",
+  "gpu_build": "GPU_LOCK.json records RAPIDS 26.06, required by the upstream GPU package. Apply patches/offline-rapids.patch only to scratch CMake input."
+}

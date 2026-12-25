@@ -1,0 +1,17 @@
+{
+  "source_url": "https://github.com/guowentian/SubgraphMatchGPU",
+  "commit": "984be6b7920fe2c5e228488ac08c1d166885e468",
+  "archive_url": "https://codeload.github.com/guowentian/SubgraphMatchGPU/tar.gz/984be6b7920fe2c5e228488ac08c1d166885e468",
+  "archive_sha256": "983b4c3f15bdae6a0f7c55e5af30bffdfea5acab462bc52f04fef663fd61247b",
+  "snapshot": "library/third_party/sgmgpu/upstream",
+  "license": "MIT",
+  "license_file": "library/third_party/sgmgpu/upstream/LICENSE",
+  "license_note": "Original MIT SubgraphMatchGPU snapshot with the Ligra MIT notice. Original gitlinks pin ModernGPU (BSD-2-Clause), CUB (BSD-3-Clause) and the cnmem header (BSD-3-Clause). The static CUDA 10.2 runtime is subject to NVIDIA terms. Local validation only.",
+  "scope": "Explicit GPU, simple undirected non-induced matching. Connected 2..6 vertex query, up to 64 host vertices and at most 65536 possible injections. No vertex or edge predicates. Full original GPSM device tuples, optional output limit and independent verification of all mappings.",
+  "entrypoint": "src/gpu/impl/gpsm/GPSMCheckConstraints.cuh::Gpsm::InitFirstLevel and Gpsm::JoinPhase, src/gpu/utils/ops/intersect/GPSMBinSearch.cuh::GpsmBinSearch",
+  "patches": [
+    "library/third_party/sgmgpu/build_worker.py"
+  ],
+  "build": "Unmodified upstream snapshot. In a private build copy, use a warp barrier for the per-warp count scratch and synchronize before and after the output cursor update. CUDA 10.2 PTX for compute_70, GCC 7, three original header submodules. No CLI, cnmem allocator, CUDPP, METIS or CPU search. Compatible NVIDIA driver required for PTX JIT.",
+  "normalization": "BFS order for a connected query, required backward edges and all-different conditions. All injective non-induced mappings in one GPU-resident batch. Restore columns by query position. A separate query copy prevents zero-size joins. Independently verify all real and control mappings before returning the requested prefix."
+}

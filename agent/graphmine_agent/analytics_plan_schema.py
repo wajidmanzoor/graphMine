@@ -44,6 +44,11 @@ def parameter_schema(spec):
     return value
 
 
+def motif_reference(reference, alias_schema):
+    return {"oneOf": [*deepcopy(reference["oneOf"]), _object({"inputs": {
+        "type": "array", "items": alias_schema, "minItems": 1, "uniqueItems": True}})]}
+
+
 def _workflow_plan_schema(cards, aliases, device):
     name = {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"}
     ports = sorted({port for card in cards for port in card["output_ports"]})
@@ -92,7 +97,8 @@ def _workflow_plan_schema(cards, aliases, device):
                     "input": reference,
                     "parameters": _object(parameters, []),
                     "bindings": _object(
-                        {key: reference for key in parameters if key != "entity_type"}, []
+                        {key: motif_reference(reference, {"enum": list(aliases)}) if key == "motifs" else reference
+                         for key in parameters if key != "entity_type"}, []
                     ),
                 },
                 ["id", "problem", "input", "parameters", "bindings"],
@@ -139,7 +145,8 @@ def workflow_plan_schema(cards=None, aliases=None, device=None):
         ref["oneOf"][0]["properties"]["input"] = {"type": "string", "minLength": 1}
         ref["oneOf"][1]["properties"]["port"] = {"type": "string", "minLength": 1}
         step["properties"]["parameters"] = {"type": "object"}
-        step["properties"]["bindings"] = {"type": "object", "additionalProperties": deepcopy(ref)}
+        step["properties"]["bindings"] = {"type": "object", "additionalProperties": deepcopy(ref),
+            "properties": {"motifs": motif_reference(deepcopy(ref), {"type": "string", "minLength": 1})}}
         schema["properties"]["device"] = {"enum": ["auto", "cpu", "gpu"]}
     return {"$id": "urn:graphmine:workflow-plan:v1", "title": WORKFLOW_PLAN_NAME, **schema}
 
@@ -154,6 +161,9 @@ def validate_workflow_plan(plan, aliases=None):
             for reference in [step["input"], *step["bindings"].values()]:
                 if "input" in reference and reference["input"] not in aliases:
                     raise ValueError(f"Load the graph this plan was made for: input '{reference['input']}' is missing.")
+                for alias in reference.get("inputs", []):
+                    if alias not in aliases:
+                        raise ValueError(f"Load the graph this plan was made for: input '{alias}' is missing.")
     return plan
 
 

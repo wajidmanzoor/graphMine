@@ -417,6 +417,17 @@ def test_graph_edit_objective_and_executable_script(native):
     _replay_native_edits(result)
 
 
+def test_graph_edit_exact_quality_and_reject_unavailable_mode(native):
+    graph = canonical(3, [(0, 1), (1, 2)])
+    other = canonical(3, [(0, 1)])
+    result = run(native, "graph-edit-distance", graph, other_graph=other, solution_quality="exact")
+    assert result["parameters"]["solution_quality"] == "exact"
+    assert fraction(result["result"]["task_result"], "distance") == 1
+    _replay_native_edits(result["result"])
+    with pytest.raises(BINDING.NativeError):
+        run(native, "graph-edit-distance", graph, other_graph=other, solution_quality="approximate")
+
+
 def test_maximum_common_subgraph_independent_subsets(native):
     rng = random.Random(285)
     for directed in (False, True):

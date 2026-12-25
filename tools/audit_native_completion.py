@@ -68,10 +68,12 @@ def main():
     }
     formal = {
         json.loads(path.read_text())["topic_id"]: path
-        for path in (ROOT / "problems").glob("[0-9][0-9]_*/problem.json")
+        for path in (ROOT / "problems").glob("[0-9]*_*/problem.json")
     }
     represented = {card["topic_id"] for card in cpu} - {"graph_record_queries"}
-    assert len(formal) == 70 and set(formal) == represented
+    assert represented <= set(formal)
+    unified = json.loads((ROOT / "python/graphmine/graphmine/_catalog.json").read_text())
+    topic_families = {card["topic_id"]: card["family"] for card in unified["problems"]}
     inventory = []
     for topic, path in sorted(formal.items()):
         cards = [card for card in gpu if card["topic_id"] == topic]
@@ -80,7 +82,7 @@ def main():
                 "topic_id": topic,
                 "contract": str(path.relative_to(ROOT)),
                 "contract_sha256": sha(path),
-                "family": cards[0]["family"],
+                "family": topic_families.get(topic),
                 "native_cpu_problems": [card["id"] for card in cards],
                 "native_gpu_problems": [
                     card["id"] for card in cards if card["execution"]["gpu"]
@@ -89,8 +91,9 @@ def main():
         )
     report = {
         "schema_version": 2,
-        "scope": "All formal contracts have documented native executable profiles; finite native oracle evidence does not prove every input or every literature variant. The application uses the separately hashed execution gate.",
+        "scope": "Native executable profiles are audited against matching native evidence. Additional Python-only formal topics are listed with empty native backend lists; no native coverage is inferred for them. Finite oracle evidence does not prove every input or literature variant.",
         "native_formal_problem_count": len(represented),
+        "non_native_formal_problem_count": len(set(formal) - represented),
         "formal_problem_count": len(formal),
         "native_problem_count": len(cpu),
         "native_gpu_problem_count": builds["gpu"]["gpu_verified_problems"],

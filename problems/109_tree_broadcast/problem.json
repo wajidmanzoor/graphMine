@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "tree_broadcast",
+  "name": "Tree broadcast time and center",
+  "category": "paths",
+  "problem_statement": "Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "source",
+      "type": "vertex_id",
+      "required": false,
+      "default": null,
+      "description": "source"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "time",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    },
+    {
+      "name": "centers",
+      "type": "vertex_set",
+      "description": "Typed vertex set port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Minimize time until all tree vertices are informed when each informed vertex contacts at most one neighbor per time unit.",
+    "exactness": "exact",
+    "normalization": "Exact telephone-model broadcast time and centers on a nonempty simple undirected tree. Drop loops, collapse parallel edges and ignore weights. Each informed vertex informs one neighbor per time unit. Optional source gives that vertex's time; otherwise report the minimum time and all centers with typed IDs.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

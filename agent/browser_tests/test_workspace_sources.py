@@ -19,6 +19,7 @@ def independent_sources(loading_server):
               'connection': {'sql': None, 'neo4j': {'uri': 'bolt://graph.example.com', 'database': 'neo4j', 'username': 'reader'}},
               'capabilities': {'cypher': True, 'sql': False, 'enrichment': False, 'expansion': False, 'sync': False}}
     state = SimpleNamespace(native=native, created=[], previews=[], unavailable_sql=False, include_connector=True, warnings=[], discovery=None)
+    state.health_requests = []
     def route(handler, method):
         path = urlsplit(handler.path).path
         if method == 'GET' and path == '/api/data-sources':
@@ -32,7 +33,10 @@ def independent_sources(loading_server):
         if method == 'GET' and path.endswith('/datasets') and '/database-sources/' in path:
             handler.respond([{'id': 'default', 'name': 'Neo4j graph', 'status': 'ready', 'tables': [], 'schemas': [], 'default_query': 'MATCH (n) RETURN n LIMIT 10',
                               **({'discovery_warning': 'SQL dataset discovery is unavailable. You can still query Neo4j.'} if state.unavailable_sql else {})}]); return True
-        if path.endswith('/status') and '/database-sources/' in path:
+        if path == '/api/database-progress':
+            handler.respond({'after': 0, 'events': []}); return True
+        if path.endswith(('/status', '/open')) and '/database-sources/' in path:
+            state.health_requests.append(path)
             handler.respond({'connected': not state.unavailable_sql, 'neo4j': {'connected': True}, 'sql': {'configured': bool(native['sql_type']), 'connected': False if state.unavailable_sql else None}}); return True
         if method == 'GET' and path.endswith('/settings'):
             handler.respond(native); return True
@@ -55,6 +59,20 @@ def open_sources(browser, server, width=1440):
     browser.browsing_context.set_viewport(context=browser.current_window_handle, viewport={'width': width, 'height': 950})
     browser.get(server.url + '/#data')
     wait_for(browser, "document.getElementById('preview-cypher')?.disabled === false")
+
+
+def test_opening_a_database_checks_its_connection_once(loading_browser, loading_server, independent_sources):
+    browser = loading_browser
+    open_sources(browser, loading_server)
+    wait_for(browser, "document.querySelector('#database-health [data-state=connected]')")
+    source = Select(browser.find_element(By.ID, "database-source"))
+    source.select_by_value("connector:api")
+    wait_for(browser, "document.getElementById('preview-cypher').textContent === 'Preview source'")
+    source.select_by_value("graph")
+    wait_for(browser, "document.getElementById('database-query-status').textContent === 'Database is ready.'")
+    assert independent_sources.health_requests == [
+        "/api/database-sources/graph/status", "/api/database-sources/graph/open",
+    ]
 
 
 def click(browser, identifier):

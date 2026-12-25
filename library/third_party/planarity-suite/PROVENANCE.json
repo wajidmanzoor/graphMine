@@ -1,0 +1,20 @@
+{
+  "name": "Edge Addition Planarity Suite",
+  "source_url": "https://github.com/graph-algorithms/edge-addition-planarity-suite",
+  "commit": "cca46aad4d41eec5da24e3f0f0bca1126ff4d047",
+  "archive_url": "https://github.com/graph-algorithms/edge-addition-planarity-suite/archive/cca46aad4d41eec5da24e3f0f0bca1126ff4d047.tar.gz",
+  "archive_sha256": "3e588eaa29ef4128f035060bca957b1e1688667a0e0e0d208c773db5aff68700",
+  "source_lock_sha256": "6e8c9e33256cdc0a55ba73182d87a2c7c4e307eb2dfe715addbec28ccf98d3d4",
+  "license": "BSD-3-Clause",
+  "license_path": "upstream/LICENSE.TXT",
+  "scope": "All original graphLib C files and headers. Application and test drivers omitted.",
+  "entrypoints": [
+    "gp_Embed(EMBEDFLAGS_PLANAR)",
+    "gp_TestEmbedResultIntegrity",
+    "gp_SortVertices"
+  ],
+  "changes": "None. An isolated process supplies the simplified graph and recovers adjacency after original numbering is restored. A single internal isolate represents an empty input.",
+  "csv_rows": [
+    424
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_url": "https://github.com/ledenmat/pCQO-mis-benchmark",
+  "commit": "3e0956723db1bcbd5d9f34a5c097cccbbe332894",
+  "archive_url": "https://codeload.github.com/ledenmat/pCQO-mis-benchmark/tar.gz/3e0956723db1bcbd5d9f34a5c097cccbbe332894",
+  "archive_sha256": "0ec05329cdc77bc65426658f88071a9da587f3c359599501af55366c1f726635",
+  "source_files": {
+    "README.md": "5e18d7ad487921f646d549a186949e39f1cba5874ff1506bcab78064fb28196c",
+    "cpp_impl/CMakeLists.txt": "c575a4b8ecfc0466e023d13f00fbf59a6c40f5ad64a0b1b04e92710b83243555",
+    "cpp_impl/pcqo_mis.cpp": "ef6de1a70e446f6b1056f5e786777673c0c50b6d75922e1c00ef84a1958ca5b4",
+    "lib/Solver.py": "8924fd008c63e15bc09c5306a69c2cbc66e6f789a9e5c20b2b8e8fa5adab2beb",
+    "solvers/pCQO_MIS.py": "dab5a54fdd7fe0d26e14aab4ce7381f4546ab2a566c09fe8840fd889610f4885"
+  },
+  "entrypoint": "solvers/pCQO_MIS.py::pCQOMIS_MGD.solve with lib/Solver.py calls the compiled cpp_impl/pcqo_mis.cpp CUDA LibTorch solver",
+  "runtime": {
+    "torch": "2.8.0+cu126",
+    "networkx": "3.7",
+    "numpy": "2.5.5"
+  },
+  "torch_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "source_env": "GRAPHMINE_PCQO_SOURCE",
+  "build_env": "GRAPHMINE_PCQO_BUILD",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "No license file found. Approved local research scope only. The source, compiled solver and weights are excluded from the package. Use the separately verified public v1 repository snapshot. The refactor branch cited by the historical record was unavailable.",
+  "patches": [],
+  "scope": "Explicit pCQO-MIS v1 heuristic on CUDA for undirected graphs with 2..64 vertices and 1..4096 input edges. Ignore weights, loops and duplicates. Require at least one remaining edge for degree initialization. Use the original fixed seed 113, 120 steps in four batches of 30 and 64 samples per batch. Check a nonempty independent set against the returned size. No maximum-size guarantee or paper-version equivalence.",
+  "parameters": {
+    "learning_rate": 0.0003,
+    "momentum": 0.875,
+    "number_of_total_steps": 120,
+    "number_of_steps_per_batch": 30,
+    "gamma": 900,
+    "gamma_prime": 1,
+    "batch_size": 64,
+    "sampling_stddev": 2.25,
+    "output_interval": 1
+  }
+}

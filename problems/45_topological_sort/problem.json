@@ -45,7 +45,10 @@
     "objective": "Produce a linear extension of the graph dependency relation.",
     "exactness": "Exact acyclicity and ordering; algorithms may reject cyclic input with an explicit diagnostic.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-    "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+    "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+    "executable_profiles": {
+      "topological-sort/topogpu": "Explicit TopoGPU 2D topological ordering. Directed acyclic input with 1..1089 vertices and up to 8192 edge records. In canonical vertex order, each edge must be a horizontal or vertical step for one common row-major width and height of at most 33 each. Trailing cells are isolated padding. Drop duplicate arcs and ignore weights. Reject cycles before launch. The unchanged CUDA kernel runs in one lane. Verify the permutation, inverse and every arc. Order only."
+    }
   },
   "validation_rules": [
     "For a DAG, order is a permutation of all vertices.",

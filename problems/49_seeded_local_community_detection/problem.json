@@ -3,7 +3,7 @@
   "topic_id": "seeded_local_community_detection",
   "name": "Seeded Local Community Detection",
   "category": "communities",
-  "problem_statement": "Find a nontrivial low-conductance vertex subset containing a specified seed set.",
+  "problem_statement": "Find a nontrivial low-conductance vertex subset containing a specified seed set. Explicit method_parameters.method=networkit_pagerank_nibble selects the unchanged upstream push/sweep with alpha as restart probability and epsilon as local residual threshold. It accepts only simple unit-weight input without isolates and no maximum_volume; results missing a required seed are rejected rather than replaced. This explicit mode does not promise the default seed-first sweep order.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
@@ -76,7 +76,8 @@
     "objective": "Find a seed-containing community of low conductance under the volume constraint.",
     "exactness": "Typical diffusion-and-sweep methods are heuristic; diffusion scores alone are an incomplete implementation of this contract.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
-    "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
+    "ordering": "No output order or choice among equally valid optima is required unless specified by an input.",
+    "normalization": " Explicit method_parameters.method=networkit_pagerank_nibble selects the unchanged upstream push/sweep with alpha as restart probability and epsilon as local residual threshold. It accepts only simple unit-weight input without isolates and no maximum_volume; results missing a required seed are rejected rather than replaced. This explicit mode does not promise the default seed-first sweep order."
   },
   "validation_rules": [
     "All seeds are included.",

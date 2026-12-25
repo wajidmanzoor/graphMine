@@ -1,0 +1,19 @@
+{
+  "name": "Gorder",
+  "source_url": "https://github.com/datourat/Gorder",
+  "commit": "7ccdfe9315641525dd3e4c445b208ad010260dd6",
+  "archive_url": "https://github.com/datourat/Gorder/archive/7ccdfe9315641525dd3e4c445b208ad010260dd6.tar.gz",
+  "archive_sha256": "9cb4f0ed4a0411968ab21c87c9907c9760b085a32a688c90dedee0cefc891f02",
+  "source_lock_sha256": "a4b8849b04168e3b9cbe81c7a7bdad2416139f68b79e827923fc6df406f86b88",
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "scope": "Explicit CPU backend gorder and method=gorder, window 1..4096 (default 5). Simple undirected projection, 2..4096 vertices and at most 131072 simple edges. Original reverse Cuthill-McKee initialization then GorderGreedy. No improvement guarantee.",
+  "entrypoints": [
+    "Graph::RCMOrder",
+    "Graph::GorderGreedy"
+  ],
+  "changes": "No changes to the solver files. Supply contiguous IDs and both adjacency lists in memory. Repack by RCM and compose both permutations. In the driver translation unit a storage-only subclass supplies the UnitHeap end sentinel and preallocates header capacity. All heap operations and both ordering routines are upstream.",
+  "csv_rows": [
+    350
+  ]
+}

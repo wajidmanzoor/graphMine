@@ -1,0 +1,22 @@
+{
+  "name": "SNAP BigCLAM",
+  "source_url": "https://github.com/snap-stanford/snap",
+  "commit": "6924a035aabd1ce0a547b94e995e142f29eb5040",
+  "archive_url": "https://github.com/snap-stanford/snap/archive/6924a035aabd1ce0a547b94e995e142f29eb5040.tar.gz",
+  "archive_sha256": "b5c4af8ad405e734035045eff7acea690c55a84d407aef85e1f37c043b8d7d1e",
+  "source_lock_sha256": "a52aeb63955ce143754542218c809aa6bb4098ffe5ef606202d17fead66e26d5",
+  "license": "BSD-3-Clause",
+  "license_path": "upstream/License.txt",
+  "scope": "Unchanged BigCLAM CPU driver, build references and complete Linux compilation dependencies, including snap-core and glib-core. Compile the original modules into an isolated worker.",
+  "entrypoints": [
+    "TAGMFast::NeighborComInit",
+    "TAGMFast::MLEGradAscent",
+    "TAGMFast::GetCmtyVV",
+    "TAGMFast::GetCom",
+    "TAGMFast::Likelihood"
+  ],
+  "changes": "None. Supply graph in memory, skip automatic cross-validation, CLI and file exports. Single thread and original example seed, stopping and threshold settings.",
+  "csv_rows": [
+    175
+  ]
+}

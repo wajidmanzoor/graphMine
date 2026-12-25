@@ -110,6 +110,10 @@ window.GraphMineResultContext = ({state, W, node, qualityDescriptions, title, pa
     if (result.complete === false) line(calculation, "Calculation", "Some outputs from this step are incomplete.");
     if (state.result.partial_workflow || record.status !== "completed") line(calculation, "Workflow", `${title(record.status)}. This panel describes a retained completed step.`);
     if (result.backend?.device) line(calculation, "Computed on", result.backend.device.toUpperCase());
+    if (result.backend?.id) line(calculation, "Backend", result.backend.id);
+    if (result.backend?.runtime) line(calculation, "Execution runtime", result.backend.runtime);
+    if (result.backend?.library) line(calculation, "Library", result.backend.library);
+    if (result.backend?.source_commit) line(calculation, "Source revision", result.backend.source_commit);
     if (result.backend?.selection_reason) line(calculation, "Device selection", result.backend.selection_reason);
     if (result.diagnostics?.solver) line(calculation, "Method", {native_positive_gain_vertex_moves: "Local vertex moves (native CPU heuristic)", gleiden: "GPU Leiden"}[result.diagnostics.solver] || title(result.diagnostics.solver));
     if (result.diagnostics?.narrowing_hint && port.complete === false) line(calculation, "Next step", result.diagnostics.narrowing_hint);

@@ -1,0 +1,36 @@
+{
+  "source_url": "https://github.com/THU-numbda/HGNN-Part",
+  "commit": "0a70e44f3bccbb06c386edaf84927433c9441cb7",
+  "archive_url": "https://codeload.github.com/THU-numbda/HGNN-Part/tar.gz/0a70e44f3bccbb06c386edaf84927433c9441cb7",
+  "archive_sha256": "77720bba3eb9372a3434489c094535380ca871f486a5d61081ff4d20f28d046f",
+  "snapshot": "problems/_sources/hgnn_part-0a70e44f3bcc",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "The README carries an MIT badge but this commit has no license file. No upstream code or pre-trained weights in the wheel. Supply the verified source externally. Local research scope pending license clarification.",
+  "entrypoint": "models.py GraphPartitionModel and HyperData, utils.py preprocessing and evaluate_partition, train.py original argument defaults, optimizer, loss loop and early stopping",
+  "scope": "Explicit HGNN-Part CPU transductive two-way cut_net on 6..256 unit vertices, 3..1024 unit nets of size 2..32, no isolates, at most 8192 pins. Supply attributes.initial_part as a two-block 0/1 feature. One upstream training run on this input and twelve model samples. Retain a feasible incumbent unless a sample strictly improves it. No bundled hMETIS, EasyPart, KaHyPar refinement or pre-trained model.",
+  "source_files": {
+    "README.md": "a4a0d43604be5bdff6df87a40b1a080e1372d66713f4a332ee75a949ac31f8d3",
+    "models.py": "6b73785c65a679aabeacc6ae80100ffb3775e3dd37d6d89db84799bf0225119b",
+    "requirements.txt": "bb5e8aff9c3581c2fd4ef724832042a86ef11efced6bc1e37177066937f83446",
+    "test.py": "ae890d4ff4881229a16009398abde1c51d1a5fe318e2b83323aecd025a0d4052",
+    "train.py": "46e99c01ff4b52634ce295f8875549825d996d60729aaaa064194f66689e1b45",
+    "utils.py": "f94bcd62421b2b494ee3c222e94792944a6cebac34c927a6c32b3184510dba24"
+  },
+  "executed_files": [
+    "models.py",
+    "utils.py",
+    "train.py"
+  ],
+  "training_lines": [
+    [
+      28,
+      38
+    ],
+    [
+      42,
+      97
+    ]
+  ],
+  "patches": []
+}

@@ -1,0 +1,23 @@
+{
+  "commit": "8dc64bbc69a739c55a2fa40a2ec5c18345acee7b",
+  "files": {
+    "LICENSE": "5dc80eb1dfbfac9e00facc2df15a6a0a9cb01210afb172b1d7a61a0264c3cea2",
+    "Version.txt": "c32acaff97a1a68ab8b84ef01877e4955346f5dd409953b35dd917f62b8697c2",
+    "CMakeLists.txt": "9e787cd5b02f193e981e2ddbfc5ae2478caecf505aa6401ed7b620ac8921e69b",
+    "ortools/algorithms/hungarian.h": "36159b4ed788bb3e906d5a6dc211d77beb4854d07b16e557c27b1dfa1970f1cf",
+    "ortools/algorithms/hungarian.cc": "529cee267afc07517d707ebd58787776c05aac220bf904bff7045feeb3f1fcef",
+    "ortools/graph/christofides.h": "fcabd9874469cd410dffc49e0bf5eae4776e5225d5a188e33b6da2d124b0d14e",
+    "ortools/graph/shortest_paths.h": "10c13a81c4cfa15969509d670d2f90a607a971daf0c2886d08bc7555ab8e36cc",
+    "ortools/graph/perfect_matching.cc": "236fa85d8ce0e0d6ecbb173a7c93b3ca22561fc3face972084c3977a696aa156",
+    "ortools/graph/perfect_matching.h": "a505e41d514542cf94377c652366bec06f02e861d5966e9a6c954ddebcfb0446",
+    "ortools/graph/min_cost_flow.cc": "61b30ea18e677ebb73b894bedcbda78a99b79e71a37b88e4ccdd543dc0968538",
+    "ortools/graph/min_cost_flow.h": "79e11e0a68b4d68ca4b7b07f48f46f759a5a95b09539f060805f89fc3bfc9a2a",
+    "ortools/routing/routing.cc": "97e04e30b773110a52a4864bd05cd4d586348024db60d0194eb14077b548b9af",
+    "ortools/routing/routing.h": "e93342fa58db059f998850169a5b7254f69ec0b582ede1e2ae8ecdc55ede280e",
+    "ortools/routing/parameters.cc": "bc4dbbb96f11dcb1d8cff3183e1df45065aaa429fea233cd8c1097cf7b76f0dc",
+    "ortools/routing/parameters.proto": "e438acaddd1c77fe68c563c02d0d9e82fccb3331bb85af74aa4258d01761ef85",
+    "ortools/routing/search.cc": "c24161af69cb60e5673c0070650135f7861f7469c85389d6ace40e9b6dfdae5f",
+    "ortools/constraint_solver/local_search.cc": "880ae2da64fa8f4d249ae4159006e2fd94f88bb2c907da4350f561429cf8624d",
+    "ortools/constraint_solver/search.cc": "ff9e5788c742a25045f4f76380f10f09a7cab313b5fbe50313ddf253c39eb4d5"
+  }
+}

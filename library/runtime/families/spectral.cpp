@@ -1,4 +1,5 @@
 #include "numeric.hpp"
+#include "thirdparty/gunrock_gtf.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -75,8 +76,8 @@ json::object laplacian_eigenpairs(const Graph& graph, const json::object& args, 
   return result;
 }
 
-json::object signal_denoising(const Graph& graph, const json::object& args, const std::string&, int,
-                              Work& work) {
+json::object signal_denoising(const Graph& graph, const json::object& args, const std::string& backend,
+                              int device, Work& work) {
   using namespace family_util;
   using namespace numeric;
   fields(args,
@@ -112,7 +113,18 @@ json::object signal_denoising(const Graph& graph, const json::object& args, cons
   double objective = 0, gap = 0, dual_objective = 0;
   std::string solver = "native_identity";
   std::uint64_t used_iterations = 0;
-  if (n && strength > 0 && regularizer == "laplacian_quadratic") {
+  if (backend == "gunrock-gtf") {
+    if (!scalar || order || regularizer == "laplacian_quadratic")
+      throw Failure("unsupported_input", "Gunrock GTF needs a scalar signal and an order-zero penalty");
+    auto fit = gunrock_gtf(y.values, edges(graph, denoising_profile, work),
+                           regularizer == "trend_filtering", strength, tol, iterations, device, work);
+    x.values = std::move(fit.signal);
+    objective = fit.primal;
+    dual_objective = fit.dual;
+    gap = fit.gap;
+    used_iterations = fit.iterations;
+    solver = "gunrock_gtf";
+  } else if (n && strength > 0 && regularizer == "laplacian_quadratic") {
     auto system = matrix;
     for (auto& value : system.values) value = finite(static_cast<long double>(strength) * value);
     for (std::size_t v = 0; v < n; ++v)

@@ -1,0 +1,11 @@
+{
+  "upstream": "https://github.com/MTB90/cuda-floyd_warshall",
+  "commit": "c21f114eb4da7d4900a6017e293fdb0f43d94141",
+  "snapshot": "problems/_sources/apsp_blocked_lic-c21f114eb4da",
+  "license": "MIT",
+  "license_file": "problems/_sources/apsp_blocked_lic-c21f114eb4da/LICENSE",
+  "build": "Unchanged CUDA source. Preinclude cstdio and cstdlib for fprintf, stderr and exit. The native runtime and GPU executable are separate.",
+  "entrypoint": "lib/cuda/cuda_apsp.cu::cudaBlockedFW",
+  "scope": "Explicit GPU selection. Blocked matrix with 1..512 vertices. Unit or nonnegative integer costs with n*max_cost < 2^29. Requested rows certified before destination filtering.",
+  "normalization": "Minimum cost per arc, no loops, mirror undirected edges. Pad with isolates to a multiple of 16 to keep every tile in bounds. Use the original MAX_DISTANCE expression value of 2^29. Verify each reported origin by edge inequalities and reachability along tight arcs."
+}

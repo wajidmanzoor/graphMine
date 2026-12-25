@@ -1,3 +1,4 @@
+#include "thirdparty/nvgraph.hpp"
 #include <queue>
 
 #include "family_util.hpp"
@@ -90,7 +91,7 @@ CriticalPathInput critical_path_input(const Graph& graph, Work& work) {
   }
   return result;
 }
-json::object widest_paths(const Graph& graph, const json::object& args, const std::string&, int,
+json::object widest_paths(const Graph& graph, const json::object& args, const std::string& backend, int device,
                           Work& work) {
   using namespace family_util;
   fields(args, {"source_vertex"}, {"source_vertex"});
@@ -99,21 +100,25 @@ json::object widest_paths(const Graph& graph, const json::object& args, const st
   const auto adj = widest_path_input(graph,work);
   std::vector<std::optional<double>> capacity(n);
   std::vector<std::optional<VertexIndex>> parent(n);
-  capacity[source] = std::numeric_limits<double>::infinity();
-  std::priority_queue<std::pair<double, VertexIndex>> queue;
-  queue.emplace(*capacity[source], source);
-  while (!queue.empty()) {
-    work.tick();
-    const auto [value, u] = queue.top();
-    queue.pop();
-    if (value != *capacity[u]) continue;
-    for (const auto& [v, weight] : adj[u]) {
+  if (backend == "nvgraph") {
+    nvgraph_widest(adj, source, device, work, capacity, parent);
+  } else {
+    capacity[source] = std::numeric_limits<double>::infinity();
+    std::priority_queue<std::pair<double, VertexIndex>> queue;
+    queue.emplace(*capacity[source], source);
+    while (!queue.empty()) {
       work.tick();
-      const auto candidate = std::min(value, weight);
-      if (!capacity[v] || candidate > *capacity[v]) {
-        capacity[v] = candidate;
-        parent[v] = u;
-        queue.emplace(candidate, v);
+      const auto [value, u] = queue.top();
+      queue.pop();
+      if (value != *capacity[u]) continue;
+      for (const auto& [v, weight] : adj[u]) {
+        work.tick();
+        const auto candidate = std::min(value, weight);
+        if (!capacity[v] || candidate > *capacity[v]) {
+          capacity[v] = candidate;
+          parent[v] = u;
+          queue.emplace(candidate, v);
+        }
       }
     }
   }

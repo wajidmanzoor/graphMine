@@ -1,0 +1,28 @@
+{
+  "source_url": "https://github.com/IntelligentSoftwareSystems/Galois",
+  "commit": "b67f94206a8c47fd414446621f6633a31c49fd98",
+  "snapshot": "problems/_sources/galois-b67f94206a8c",
+  "archive_url": "https://codeload.github.com/IntelligentSoftwareSystems/Galois/tar.gz/b67f94206a8c47fd414446621f6633a31c49fd98",
+  "license": "BSD-3-Clause",
+  "license_file": "problems/_sources/galois-b67f94206a8c/LICENSE.txt",
+  "license_note": "Galois root BSD-3-Clause, GGC and third-party file notices, Apache-2.0 cuda_launch_config.hpp and BSD-2-Clause ModernGPU. Open license TODOs in cutil_subset.h, component.h and gg.h. Keep local pending review before redistribution.",
+  "profiles": {
+    "galois-mis": {
+      "row": 305,
+      "problem": "maximal-independent-set",
+      "scope": "Explicit single-lane CUDA research run. Undirected input with 1..4096 vertices and up to 65536 normalized arcs. Drop loops and collapse duplicate edges. Ignore weights and use fixed upstream xorshift priorities. Verify maximality including isolates. No maximum-cardinality claim.",
+      "entrypoint": "lonestar/analytics/gpu/independentset/mis.cu::gg_main"
+    },
+    "galois-mst": {
+      "row": 109,
+      "problem": "spanning-tree-forest",
+      "scope": "Explicit single-lane CUDA research run. Undirected input with 1..4096 vertices and up to 65536 normalized arcs. Drop loops and collapse duplicate edges. Require a non-loop edge. Rank finite binary64 weights with endpoint tie breaking for minimum or maximum, retaining the better parallel edge. Check all selected original edges and the cycle property.",
+      "entrypoint": "lonestar/analytics/gpu/spanningtree/mst.cu::gg_main"
+    }
+  },
+  "build": "One translation unit and one process per invocation, with the exact ModernGPU gitlink headers, toolkit CUB, CUDA 12.8 and assertions enabled. The original GGC lock initialization is inside assert.",
+  "patches": [
+    "library/third_party/galois/launch.cmake"
+  ],
+  "adapter": "Implement the external kernel_sizing hook with one block of one thread. Size the MST reduction to match, avoiding ticket spinning, contended local flag updates and interblock barriers. Keep GGC worklists, priority generation, component choices, convergence and membership lists. Bound graph size for this correctness-only configuration. Preserve the original one-shot process lifetime of scratch allocations. Read MIS node_data or the MST el append-only list, never diagnostic output."
+}

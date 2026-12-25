@@ -6,3 +6,66 @@ validation/algorithm_repairs/**/fixtures/** -text -whitespace
 validation/repaired_library/results/** -text -whitespace
 # Preserve pytest's original diagnostics and the hashes of recorded reports.
 validation/python_analytics/*.xml -text -whitespace
+# Preserve the pinned upstream archive bytes, including its original whitespace.
+/library/third_party/lemon/upstream/** -text -whitespace
+/library/third_party/boost_graph/upstream/** -text -whitespace
+/library/third_party/ripser/upstream/** -text -whitespace
+/library/third_party/ripser-plusplus/upstream/** -text -whitespace
+/library/third_party/ripser-plusplus/licenses/NOTICE.txt -text -whitespace
+/library/third_party/orca/upstream/** -text -whitespace
+/library/third_party/pll/upstream/** -text -whitespace
+/python/graphmine/graphmine/upstream/pyg_lib/LICENSE_* -text -whitespace
+/library/third_party/mqlib/upstream/** -text -whitespace
+
+# Preserve unified diff context lines in the FAISS build compatibility patch.
+library/third_party/faiss/patches/*.patch -text -whitespace
+
+# Keep the original CRLF line endings in HySpecPro source and notices.
+/python/graphmine/graphmine/upstream/hyspecpro/*.source -text -whitespace
+/python/graphmine/graphmine/upstream/hyspecpro/LICENSE* -text -whitespace
+
+# Preserve the exact Dynamic-MIS source bytes.
+/python/graphmine/graphmine/upstream/dynamic_mis/**/*.source -text -whitespace
+/python/graphmine/graphmine/upstream/dynamic_mis/README.md -text -whitespace
+
+# Preserve original DIFUSCO code, including trailing spaces.
+/python/graphmine/graphmine/upstream/difusco/**/*.source -text -whitespace
+
+
+# Preserve verbatim CUDA diagnostics, including the upstream stream banner.
+/validation/extension/dygrass/regression/*check.log -text -whitespace
+
+# Preserve the original graph-tool and Ubuntu license notices.
+/python/graphmine/graphmine/upstream/graph-tool/COPY* -text -whitespace
+
+# Preserve verbatim historical Hornet, cuStinger and CUB inputs.
+/library/third_party/hornet-ktruss/upstream/** -text -whitespace
+/library/third_party/hornet-ktruss/patches/*.patch -text -whitespace
+/library/third_party/suitor/upstream/** -text -whitespace
+/library/third_party/suitor/*.patch -text -whitespace
+/library/third_party/matchmaker2/upstream/** -text -whitespace
+/library/third_party/matchmaker2/GPL-3 -text -whitespace
+/library/third_party/ligra-luby/upstream/** -text -whitespace
+/library/third_party/ligra-luby/NOTICE -text -whitespace
+
+# Preserve GBBS, PAM and ParlayLib snapshots and patch hunks.
+/library/third_party/gbbs-parhac/upstream/** -text -whitespace
+/library/third_party/gbbs-parhac/PAM/** -text -whitespace
+/library/third_party/gbbs-parhac/parlaylib/** -text -whitespace
+/library/third_party/gbbs-parhac/*.patch -text -whitespace
+
+# Preserve original MatchboxMT CRLF source and GNU license text.
+/library/third_party/matchbox-suitor/upstream/** -text -whitespace
+/library/third_party/matchbox-suitor/GPL-2 -text -whitespace
+
+# Preserve original CRLF bytes in pinned third-party files.
+/library/third_party/gorder/upstream/** -text
+/library/third_party/kahip/upstream/** -text
+/library/third_party/kaminpar/upstream/** -text
+/library/third_party/ppscan/upstream/** -text
+/library/third_party/snap/upstream/** -text
+
+# Raw extension reports are matched to SHA-256 digests across worktrees.
+/validation/extension/**/*.xml -text
+/validation/extension/**/*.json -text
+/validation/extension/**/*-execve.log -text

@@ -21,10 +21,11 @@ from .analytics_bipartite import CONVERT_CHOICE, KEEP_CHOICE
 from .analytics_context import matched_entities
 from .graph_context import display_name, fields, identity, infer_bipartition
 from .models import FileRole
+from .analytics_graph_roles import GRAPH_ARGUMENTS, graph_binding, primary_inputs, secondary_inputs
 
 
-VERTEX_ARRAYS = {"vertices", "sources", "seeds", "start_vertices", "seed_vertices", "required_vertices", "origins", "destinations"}
-GRAPH_ARGUMENTS = {"query_graph", "other_graph"}
+VERTEX_ARRAYS = {"vertices", "sources", "sinks", "seeds", "start_vertices", "seed_vertices",
+                "vertices_or_seeds", "required_vertices", "origins", "destinations", "left_partition", "right_partition"}
 
 
 def normalized(text):
@@ -66,14 +67,23 @@ def parameter_gap(card, name, inputs, aliases, values, *, error=None):
             peer = "source" if name == "sink" else "sink"
             choices = [row for row in choices if peer not in values or identity(row["value"]) != identity(values[peer])]
     if name in GRAPH_ARGUMENTS:
-        choices = [{"label": f"Use {alias} as the {name.replace('_', ' ')}.", "alias": alias, "action": "binding"}
-                   for alias, row in inputs.items() if row["kind"] == "graph" and alias not in aliases]
-        choices.append({"label": "Use the newly selected input.", "action": "current_input"})
+        candidates = [alias for alias in secondary_inputs(inputs, aliases[0] if len(aliases) == 1 else None)
+                      if alias not in aliases]
+        filenames = [inputs[alias].get("filename", alias) for alias in candidates]
+        choices = [{"label": f"Use {inputs[alias].get('filename', alias)}"
+                            + (f" ({alias})" if filenames.count(inputs[alias].get("filename", alias)) > 1 else "")
+                            + f" as the {name.replace('_', ' ')}.",
+                    "filename": inputs[alias].get("filename", alias), "alias": alias, "action": "binding"}
+                   for alias in candidates]
+        choices.append({"label": "Use the newly uploaded Secondary graph.", "action": "current_input"})
     message = f"What value should I use for {name.replace('_', ' ')}?"
     if name in GRAPH_ARGUMENTS:
-        message = f"Which separate input should supply the {name.replace('_', ' ')}?"
+        message = f"Upload or select a Secondary graph for {name.replace('_', ' ')}."
+        if name == "motifs":
+            message += " You can select more than one motif."
     return gap("parameter", message, choices, parameter=name, spec=spec,
-               key=f"parameter:{card['id']}:{name}", **({"validation_error": error} if error else {}))
+               key=f"parameter:{card['id']}:{name}", multi_select=name == "motifs",
+               **({"validation_error": error} if error else {}))
 
 
 def ambiguous_entities(entities, answered=()):
@@ -109,7 +119,10 @@ def endpoint_scope(card, question):
 
 def detect_gap(card, inputs, values, alias, entities, answered=(), bindings=None, *, question=""):
     """Return the first answer-changing gap in the specified priority order."""
-    aliases = [alias] if alias else [key for key, row in inputs.items() if row["kind"] == card["input_kind"]]
+    candidates = primary_inputs(inputs)
+    aliases = [alias] if alias in candidates else [key for key, row in candidates.items() if row["kind"] == card["input_kind"]]
+    if alias not in candidates:
+        alias = None
     bindings = bindings or {}
     scoped = endpoint_scope(card, question)
     # Required arguments take priority. Input-dependent values wait for an
@@ -119,7 +132,7 @@ def detect_gap(card, inputs, values, alias, entities, answered=(), bindings=None
         required = required or name in scoped and not values.get(name)
         if not required or name in bindings:
             continue
-        if name in GRAPH_ARGUMENTS and alias and len([key for key, row in inputs.items() if row["kind"] == "graph" and key != alias]) == 1:
+        if name in GRAPH_ARGUMENTS and alias and len(secondary_inputs(inputs, alias)) == 1:
             continue
         if aliases or spec["kind"] not in {"vertex_id", "array"}:
             return parameter_gap(card, name, inputs, aliases, values)
@@ -207,6 +220,10 @@ class Clarifications:
             if error:
                 missing = validator_gap(error, card, inputs, alias, step["parameters"])
             else:
+                others = secondary_inputs(inputs, alias)
+                for name in GRAPH_ARGUMENTS & card["parameters"].keys():
+                    if name not in step["parameters"] and name not in step["bindings"] and len(others) == 1:
+                        step["bindings"][name] = graph_binding(name, others)
                 answered = [key.removeprefix(step["id"] + ":") for key in (context or {}).get("answered", [])
                             if key.startswith(step["id"] + ":")]
                 missing = detect_gap(card, inputs, step["parameters"], alias, entities,
@@ -280,13 +297,18 @@ class Clarifications:
 
     async def _answer_choice(self, body, pending, inputs):
         choices, text = pending["choices"], body.message.strip()
+        if body.clarification_choices:
+            selected = [row for row in choices if row["id"] in body.clarification_choices and row["action"] == "binding"]
+            if (pending.get("parameter") != "motifs" or len(selected) != len(body.clarification_choices)):
+                raise ValueError("Choose the offered Secondary graphs for motifs.")
+            return {"action": "binding", "aliases": [row["alias"] for row in selected]}
         if body.clarification_choice:
             choice = next((row for row in choices if row["id"] == body.clarification_choice), None)
             if choice is None:
                 raise ValueError("Choose one of the offered options or type your answer.")
             return choice
         exact = [row for row in choices if normalized(text) in {
-            normalized(row["label"]), normalized(row.get("alias", "")), normalized(row.get("value", ""))}]
+            normalized(row["label"]), normalized(row.get("alias", "")), normalized(row.get("filename", "")), normalized(row.get("value", ""))}]
         if len(exact) == 1:
             return exact[0]
         if pending["kind"] == "objective":
@@ -295,6 +317,19 @@ class Clarifications:
             if len(named) == 1:
                 return named[0]
         spec, parameter = pending.get("spec"), pending.get("parameter")
+        if spec and parameter in GRAPH_ARGUMENTS:
+            try:
+                value = json.loads(text)
+            except ValueError:
+                value = None
+            if value is not None:
+                return {"action": "parameter", "value": checked_value(spec, value)}
+            if parameter == "motifs":
+                names = [normalized(name) for name in text.split(",")]
+                selected = [row for row in choices if row["action"] == "binding" and
+                            normalized(row.get("filename", row["alias"])) in names]
+                if len(selected) == len(names):
+                    return {"action": "binding", "aliases": [row["alias"] for row in selected]}
         if spec and parameter not in GRAPH_ARGUMENTS:
             if spec["kind"] == "vertex_id" or parameter in VERTEX_ARRAYS:
                 aliases = {row["alias"] for row in choices if row["action"] == "vertex"}
@@ -443,18 +478,21 @@ class Clarifications:
                 wanted = "graph" if pending.get("parameter") in GRAPH_ARGUMENTS else next(card for card in cards if card["id"] == context["problems"][0])["input_kind"]
                 if inputs[key]["kind"] != wanted:
                     raise ValueError(f"Select a {wanted.replace('_', ' ')} input.")
+                if pending.get("parameter") in GRAPH_ARGUMENTS and inputs[key].get("role") == "graph":
+                    raise ValueError("Upload or select a Secondary graph for this pattern.")
                 key = "added_input"
                 while key in saved_refs:
                     key += "_new"
                 saved_refs[key] = ref
                 if pending.get("parameter") in GRAPH_ARGUMENTS:
-                    context.setdefault("bindings", {})[pending["parameter"]] = {"input": key}
+                    context.setdefault("bindings", {})[pending["parameter"]] = graph_binding(pending["parameter"], [key])
                 else:
                     alias = key
             elif action == "input":
                 alias = choice["alias"]
             elif action == "binding":
-                context.setdefault("bindings", {})[pending["parameter"]] = {"input": choice["alias"]}
+                context.setdefault("bindings", {})[pending["parameter"]] = graph_binding(
+                    pending["parameter"], choice.get("aliases") or [choice["alias"]])
             elif action == "problem":
                 context["problems"] = [choice["problem"]]
             elif action in {"parameter", "vertex"}:

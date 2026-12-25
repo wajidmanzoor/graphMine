@@ -5,6 +5,7 @@ import json
 import re
 
 from .graph_context import fields
+from .analytics_graph_roles import primary_inputs
 
 
 def describes(profiles):
@@ -74,7 +75,7 @@ def lookup_choices(inputs, cards, entities, question, device):
         choices.append({"id": f"lookup_{len(choices)}", "problem": problem,
                         "description": description, "plan": one_step(problem, alias, parameters, device)})
 
-    for alias, descriptor in inputs.items():
+    for alias, descriptor in primary_inputs(inputs).items():
         if descriptor["kind"] != "graph":
             continue
         graph = descriptor["data"]

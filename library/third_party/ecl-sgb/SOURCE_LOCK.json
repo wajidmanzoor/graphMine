@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/burtscher/ECL-SGB",
+  "commit": "230b2e8b7e82a39e7e627424a77ae724f7f8a92c",
+  "snapshot": "ecl_sgb-230b2e8b7e82",
+  "entry": "src/ECL-SGB.cu",
+  "files": {
+    "src/ECL-SGB.cu": "e80adc9bbf99e68391f63c717e6e2dd3a9a5faca264098ac8945d9484283dd7f",
+    "LICENSE": "a2f1653495059525b7b586261f1ab50044983c502e8d2ac1cbad5ef87c422e85"
+  }
+}

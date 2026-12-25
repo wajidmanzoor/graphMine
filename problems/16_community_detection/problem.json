@@ -3,32 +3,205 @@
   "topic_id": "community_detection",
   "name": "Disjoint Community Detection",
   "category": "communities",
-  "problem_statement": "Partition all graph vertices into nonoverlapping communities that maximize a declared within-community quality function.",
+  "problem_statement": "Partition all graph vertices into nonoverlapping communities using a declared objective or an explicit inference method.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph",
-    "requirements": {"direction": "undirected", "weights": "optional_nonnegative", "timestamps": "ignored", "vertex_attributes": "ignored", "edge_attributes": "ignored"},
-    "normalization": ["Reject directed input unless an explicit undirected projection is requested.", "Remove self-loops unless the selected quality definition explicitly retains them.", "Collapse parallel edges by summing weights; use unit weights in unweighted mode."]
+    "requirements": {
+      "direction": "undirected",
+      "weights": "optional_nonnegative",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Reject directed input unless an explicit undirected projection is requested.",
+      "Remove self-loops unless the selected quality definition explicitly retains them.",
+      "Collapse parallel edges by summing weights; use unit weights in unweighted mode."
+    ]
   },
   "problem_inputs": [
-    {"name": "quality_function", "type": "enum", "required": false, "default": "modularity", "allowed_values": ["modularity", "constant_potts_model"], "description": "Mathematical quality objective optimized by the partition."},
-    {"name": "resolution", "type": "number", "required": false, "default": 1.0, "constraints": "value > 0", "description": "Resolution parameter controlling the preferred community scale."},
-    {"name": "weight_mode", "type": "enum", "required": false, "default": "unweighted", "allowed_values": ["unweighted", "edge_weight"], "description": "Use unit edge values or nonnegative input weights."},
-    {"name": "solution_quality", "type": "enum", "required": false, "default": "heuristic", "allowed_values": ["exact", "heuristic"], "description": "Whether global optimality is required or a locally optimized partition is acceptable."}
+    {
+      "name": "quality_function",
+      "type": "enum",
+      "required": false,
+      "default": "modularity",
+      "allowed_values": [
+        "modularity",
+        "constant_potts_model",
+        "balanced_cut"
+      ],
+      "description": "Partition objective or declared diagnostic for the selected method."
+    },
+    {
+      "name": "resolution",
+      "type": "number",
+      "required": false,
+      "default": 1.0,
+      "constraints": "value > 0",
+      "description": "Resolution parameter controlling the preferred community scale."
+    },
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted",
+        "edge_weight"
+      ],
+      "description": "Use unit edge values or nonnegative input weights."
+    },
+    {
+      "name": "solution_quality",
+      "type": "enum",
+      "required": false,
+      "default": "heuristic",
+      "allowed_values": [
+        "exact",
+        "heuristic"
+      ],
+      "description": "Whether global optimality is required or a locally optimized partition is acceptable."
+    },
+    {
+      "name": "method",
+      "type": "enum",
+      "required": false,
+      "default": "objective_optimization",
+      "allowed_values": [
+        "objective_optimization",
+        "label_propagation",
+        "louvain",
+        "leiden",
+        "ecg",
+        "infomap",
+        "asynchronous_fluid",
+        "girvan_newman",
+        "spectral",
+        "walktrap",
+        "degree_corrected_sbm"
+      ],
+      "description": "Existing objective optimization, or explicit upstream label propagation. Label propagation does not optimize modularity; its reported modularity is diagnostic. Explicit louvain and leiden use NetworKit or cuGraph. Explicit ecg uses cuGraph with heuristic modularity semantics. Explicit infomap minimizes two-level map-equation codelength; modularity is diagnostic only. Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Explicit spectral calls original scikit-learn normalized-cut spectral clustering and kmeans; modularity is diagnostic only. Explicit walktrap uses the unchanged igraph four-step random-walk hierarchy, choosing its maximum-modularity cut when num_communities is null or the requested attainable cut otherwise. No global optimum is certified. Explicit degree_corrected_sbm infers a flat degree-corrected stochastic block model by minimizing description length."
+    },
+    {
+      "name": "label_propagation_iterations",
+      "type": "integer",
+      "required": false,
+      "default": 1000,
+      "constraints": ">=1",
+      "description": "Maximum label-propagation sweeps. A complete heuristic partition does not imply convergence or a global optimum."
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "constraints": "Nonnegative. Infomap requires an explicit value in 1..UINT32_MAX. For degree_corrected_sbm supply 0..2147483647.",
+      "description": "Seed supplied to the upstream solver. Infomap requires a positive seed. The graph-tool worker uses seed plus one to avoid a request for system entropy."
+    },
+    {
+      "name": "num_communities",
+      "type": "integer",
+      "required": false,
+      "default": null,
+      "description": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim. Required2<=k<n for spectral mode. The degree_corrected_sbm method infers the count and requires null.",
+      "nullable": true
+    }
   ],
   "required_outputs": [
-    {"name": "community_by_vertex", "type": "map<vertex_id,community_id>", "description": "Exactly one community assignment for every input vertex."},
-    {"name": "community_count", "type": "integer", "description": "Number of nonempty communities."},
-    {"name": "quality_score", "type": "number", "description": "Recomputed selected objective value."},
-    {"name": "optimal", "type": "boolean", "description": "Whether global optimality was proven."}
+    {
+      "name": "community_by_vertex",
+      "type": "map<vertex_id,community_id>",
+      "description": "Exactly one community assignment for every input vertex."
+    },
+    {
+      "name": "community_count",
+      "type": "integer",
+      "description": "Number of nonempty communities."
+    },
+    {
+      "name": "quality_score",
+      "type": "number",
+      "description": "Recomputed partition score. For degree_corrected_sbm this is unweighted modularity at resolution one."
+    },
+    {
+      "name": "optimal",
+      "type": "boolean",
+      "description": "Whether global optimality was proven."
+    }
   ],
   "optional_outputs": [
-    {"name": "community_statistics", "type": "map<community_id,object>", "description": "Size, internal edge value, boundary edge value, and density."},
-    {"name": "hierarchy", "type": "array<map<vertex_id,community_id>>", "description": "Intermediate or multilevel partitions when meaningful."}
+    {
+      "name": "community_statistics",
+      "type": "map<community_id,object>",
+      "description": "Size, internal edge value, boundary edge value, and density."
+    },
+    {
+      "name": "hierarchy",
+      "type": "array<map<vertex_id,community_id>>",
+      "description": "Intermediate or multilevel partitions when meaningful."
+    },
+    {
+      "name": "codelength_bits",
+      "type": "number",
+      "description": "For method=infomap, the independently verified two-level map-equation codelength in bits per step."
+    },
+    {
+      "name": "description_length_nats",
+      "type": "number",
+      "description": "For degree_corrected_sbm, the description length of the inferred degree-corrected block model in natural logarithm units."
+    },
+    {
+      "name": "degree_corrected",
+      "type": "boolean",
+      "description": "True for degree_corrected_sbm."
+    }
   ],
-  "solution_semantics": {"objective": "Maximize the selected partition quality over disjoint, exhaustive vertex assignments.", "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.", "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.", "ordering": "No ordering is required."},
-  "validation_rules": ["Every vertex belongs to exactly one nonempty community.", "No unknown vertex appears.", "Recomputed quality equals quality_score within declared numeric tolerance."],
-  "edge_cases": ["An empty graph has no communities.", "Isolated vertices must still receive exactly one assignment.", "Multiple partitions may have the same quality score."],
-  "evaluation_metrics": {"correctness": ["partition validity", "recomputed quality", "objective gap when an exact oracle is available"], "performance": ["end-to-end time", "optimization time", "peak memory", "iterations", "quality versus time"]}
+  "solution_semantics": {
+    "objective": "Optimize the selected partition objective or run the specified community inference method. Every partition must be disjoint and exhaustive.",
+    "exactness": "Heuristic mode returns a feasible partition without claiming a global optimum.",
+    "duplicate_policy": "Community identifiers are arbitrary; partitions equal up to identifier permutation are equivalent.",
+    "ordering": "No ordering is required.",
+    "label_propagation": "Explicit method=label_propagation calls the selected pinned upstream algorithm. NetworKit PLP uses one thread and update threshold zero on nonnegative weighted or unweighted undirected simple input. LAGraph CDLP uses synchronous unweighted neighbor-label voting with smallest canonical-label ties, seed=0, and a positive signed-int iteration cap; upstream does not report the executed count or stability. quality_function=modularity and resolution=1 describe the diagnostic score only. solution_quality must be heuristic. Isolates remain singleton communities; IDs are restored. A sweep cap can stop before label stability.",
+    "infomap": "Explicit method=infomap calls unchanged pinned Infomap with two-level undirected flow, one trial and a declared positive uint32 seed. Requires heuristic quality and diagnostic modularity at resolution1. Positive representable normalized edge weights, at least one vertex and finite float64 degree sum are required. All isolated vertices receive assignments. No modularity or global-optimality claim. Codelength is independently evaluated on the returned partition.",
+    "cugraph_methods": "For native libcugraph, explicit method=louvain/leiden/ecg requires the matching pinned cuGraph backend, undirected nonnegative normalized input, modularity and heuristic quality. Fixed native parameters are max_level=100, threshold=1e-7 for Louvain/ECG, Leiden theta=1, ECG min_weight=0.05 and ensemble_size=16. Louvain exposes no RNG seed, so seed=0 is required. Every returned partition has exhaustive typed vertex coverage; original-graph modularity is recomputed exactly. ECG optimizes ensemble-reweighted edges; its original-graph modularity is diagnostic. No global optimality or deterministic tie assignment is claimed. Pinned ECG admits only 0 < resolution <= 1.",
+    "executable_profiles": {
+      "community-detection/networkx-louvain-communities-leiden": "Explicit method=leiden on undirected graphs through 4096 vertices and 32768 records. Heuristic only. Drop loops, collapse unweighted duplicates or sum nonnegative weights, omit zero sums. Positive volume, retained strengths in [1e-6,1e6], resolution in [1e-6,1e4], seed in [0,2147483647], theta=0.01. No requested community count or nondefault label iteration cap. Check disjoint connected groups and recompute the score on the normalized input. Default objective_optimization and explicit louvain select Louvain. NetworkX Leiden supports modularity and constant_potts_model, with the CPM score over distinct unordered pairs. Louvain supports modularity.",
+      "community-detection/nx-cugraph": "Explicit method=leiden on undirected graphs through 4096 vertices and 32768 records. Heuristic only. Drop loops, collapse unweighted duplicates or sum nonnegative weights, omit zero sums. Positive volume, retained strengths in [1e-6,1e6], resolution in [1e-6,1e4], seed in [0,2147483647], theta=0.01. No requested community count or nondefault label iteration cap. Check disjoint connected groups and recompute the score on the normalized input. Default objective_optimization and explicit louvain select Louvain. nx-cugraph direct Leiden accepts modularity only, max_level=500. Louvain requires seed 0. GPU repeatability is not guaranteed.",
+      "community-detection/networkx": "Explicit asynchronous_fluid requires num_communities and uses label_propagation_iterations as the upstream iteration cap. Explicit girvan_newman selects the first split when num_communities is null, or the requested hierarchy level when attainable. Both NetworkX profiles require unweighted input and heuristic quality; quality_score remains a modularity diagnostic, not an optimality claim."
+    },
+    "spectral": "Explicit method=spectral uses unchanged pinned scikit-learn SpectralClustering, precomputed nonnegative symmetric affinity, normalized Laplacian, ARPACK embedding and kmeans(n_init=10). Requires heuristic quality, num_communities and diagnostic modularity at resolution1. No balance/global-optimality certificate. Original normalized-cut value independently recomputed; connected support only.",
+    "degree_corrected_sbm": "Choose the flat undirected degree-corrected stochastic block model in graph-tool. Use unweighted simple topology, retain isolates, and infer the number of blocks. Minimize description length heuristically. Modularity is a diagnostic. The method gives no global optimality claim."
+  },
+  "validation_rules": [
+    "Every vertex belongs to exactly one nonempty community.",
+    "No unknown vertex appears.",
+    "Recomputed quality equals quality_score within declared numeric tolerance.",
+    "For Infomap, two-level undirected map-equation codelength matches codelength_bits within 1e-8*(1+abs(recomputed)).",
+    "For degree_corrected_sbm reconstruct the block state from the partition and compare the description length at relative tolerance 1e-10 and absolute tolerance 1e-9."
+  ],
+  "edge_cases": [
+    "An empty graph has no communities.",
+    "Isolated vertices must still receive exactly one assignment.",
+    "Multiple partitions may have the same quality score."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "partition validity",
+      "recomputed quality",
+      "objective gap when an exact oracle is available"
+    ],
+    "performance": [
+      "end-to-end time",
+      "optimization time",
+      "peak memory",
+      "iterations",
+      "quality versus time"
+    ]
+  },
+  "executable_profiles": [
+    "Explicit balanced_cut with method=spectral selects original cuGraph balanced-cut spectral clustering; fixed tolerances/iterations, requested group count, resolution1 and no optimality certificate. Its reported quality score is the original ratio-cut diagnostic.",
+    "community-detection/graph-tool. Explicit degree_corrected_sbm method on simple undirected unweighted topology with 3..512 vertices, at most 50000 input edges and at least one nonloop edge. Infer the group count. Report description length in nats and diagnostic modularity at resolution one. No guarantee of a global minimum."
+  ]
 }

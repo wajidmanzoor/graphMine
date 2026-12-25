@@ -4,17 +4,72 @@ import math
 import random
 import statistics
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
-from ..exceptions import GraphMineError, ResourceLimit
+from ..exceptions import GraphMineError, ResourceLimit, UnsupportedProblem
 from ..registry import register
 from ._numeric import float64
 from .sampling import random_generator
 
 
+class _SwapRandom(random.Random):
+    """Count both skipped and evaluated proposals in the pinned sampler."""
+
+    # Preserve Random.choice's integer draw path even though random() is
+    # instrumented. Each upstream discrete_sequence(2) uses two floats.
+    getrandbits = random.Random.getrandbits
+
+    def __init__(self, seed, limit, work):
+        super().__init__(seed)
+        self.limit = limit
+        self.work = work
+        self.draws = 0
+
+    def random(self):
+        if self.draws % 2 == 0:
+            if self.draws // 2 >= self.limit:
+                raise ResourceLimit("Degree-preserving swap attempt budget exhausted")
+            self.work.tick()
+        self.draws += 1
+        return super().random()
+
+
+def _spectral_statistic(definition, graph, work):
+    import networkx as nx
+    import numpy as np
+
+    if set(definition) != {"name", "k"} or definition.get("name") != "non_randomness":
+        raise GraphMineError("Use statistic_definition with name=non_randomness and integer k")
+    k = definition["k"]
+    n = graph.vertex_count
+    if type(k) is not int or not 1 <= k < n or n > 128 or graph.directed:
+        raise UnsupportedProblem("Non-randomness requires undirected input with 1 <= k < n <= 128")
+
+    def evaluate(g):
+        work.tick(n ** 3)
+        if not nx.is_connected(g) or not 0 < 2 * k * g.size() < n * (n - k):
+            raise UnsupportedProblem("Every evaluated graph must be connected with 0 < 2km / (n(n-k)) < 1")
+        try:
+            score, relative = nx.non_randomness(g, k=k, weight=None, backend="networkx")
+            # This revision sums the first k general eigenvalues. Their
+            # order is unspecified. Reject any incorrect score rather than
+            # returning a replacement estimate or resampling a null graph.
+            matrix = nx.to_numpy_array(g, weight=None, dtype=float)
+            largest = math.fsum(np.linalg.eigvalsh(matrix)[-k:])
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            raise GraphMineError("Non-randomness eigensolver failed") from exc
+        if (not math.isfinite(relative) or
+                not math.isclose(score, largest, rel_tol=1e-10, abs_tol=1e-10)):
+            raise UnsupportedProblem("Upstream non-randomness failed its largest-eigenvalue certificate")
+        return score
+
+    return evaluate
+
+
 def statistic_function(definition, graph, work):
+    import networkx as nx
+
     name = definition.get("name")
     fields = {
         "triangles": set(),
@@ -62,6 +117,8 @@ def statistic_function(definition, graph, work):
             raise GraphMineError("modularity resolution must be nonnegative")
 
     def evaluate(g):
+        import networkx as nx
+
         work.tick(len(g) + g.number_of_edges())
         if name == "density":
             return nx.density(g)
@@ -93,6 +150,8 @@ def statistic_function(definition, graph, work):
 
 def configuration_sample(base, rng, work, attempts_remaining):
     """Condition uniform stub pairings on simplicity, without repairing samples."""
+    import networkx as nx
+
     for attempt in range(1, attempts_remaining + 1):
         work.tick(max(1, len(base) + base.number_of_edges()))
         if base.is_directed():
@@ -152,15 +211,21 @@ def configuration_sample(base, rng, work, attempts_remaining):
         "https://arxiv.org/abs/1608.00607",
     ),
 )
-def null_significance(graph, args, work, backend="networkx"):
+def null_significance(graph, args, work, backend="networkx", *, spectral=False):
+    import networkx as nx
+
     g = graph.to_networkx(
         direction="preserve", parallel_edges="collapse", self_loops="drop"
     )
-    evaluate = statistic_function(args["statistic_definition"], graph, work)
+    statistic = _spectral_statistic if spectral else statistic_function
+    evaluate = statistic(args["statistic_definition"], graph, work)
     observed = evaluate(g) if args["observed_value"] is None else args["observed_value"]
     observed_float = float64(observed)
     _, seed = random_generator(args["random_seed"])
-    rng = random.Random(seed)
+    swap = args["null_model"] == "double_edge_swap"
+    if swap and (graph.directed or len(g) < 4 or g.size() < 2):
+        raise UnsupportedProblem("Double edge swaps need undirected input with at least four vertices and two edges")
+    rng = _SwapRandom(seed, args["max_randomization_attempts"], work) if swap else random.Random(seed)
     fixed = args["null_model"] == "degree_preserving_configuration"
     if args["max_randomization_attempts"] < args["sample_count"]:
         raise GraphMineError("max_randomization_attempts must be at least sample_count")
@@ -171,13 +236,23 @@ def null_significance(graph, args, work, backend="networkx"):
     values, random_edges, attempts = [], [], 0
     work.output(args["sample_count"] * (1 + m * int(args["return_randomized_edges"])))
     for _ in range(args["sample_count"]):
-        if fixed:
+        if swap:
+            left = args["max_randomization_attempts"] - attempts
+            if left < m:
+                raise ResourceLimit("Insufficient attempts for another degree-preserving sample")
+            work.tick(n + m)
+            sample = nx.double_edge_swap(g.copy(), nswap=m, max_tries=left, seed=rng, backend="networkx")
+            if rng.draws % 2 or rng.draws // 2 - attempts < m:
+                raise GraphMineError("Unexpected NetworkX swap proposal accounting")
+            attempts = rng.draws // 2
+        elif fixed:
             sample, used = configuration_sample(
                 base, rng, work, args["max_randomization_attempts"] - attempts
             )
             attempts += used
             if complement:
                 sample = nx.complement(sample, backend="networkx")
+        if swap or fixed:
             degree_views = (
                 ("in_degree", "out_degree") if graph.directed else ("degree",)
             )
@@ -243,6 +318,13 @@ def null_significance(graph, args, work, backend="networkx"):
         "invariants_checked": True,
         "tail": tail,
     }
+    if swap:
+        diagnostics.update(sampler="networkx.double_edge_swap", swaps_per_sample=m,
+                           successful_swaps=m * len(values), acceptance_rate=m * len(values) / attempts,
+                           restarts_from_observed=True, uniform_mixing_guarantee=False)
+    if spectral:
+        diagnostics.update(statistic="networkx.non_randomness", spectral_k=args["statistic_definition"]["k"],
+                           largest_eigenvalue_sum_verified=True, spectral_tolerance=1e-10)
     data = {
         "observed_value": observed,
         "null_distribution_summary": summary,

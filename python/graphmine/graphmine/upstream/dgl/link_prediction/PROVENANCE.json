@@ -1,0 +1,35 @@
+{
+  "commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+  "source_url": "https://github.com/dmlc/dgl",
+  "archive_sha256": "d97203e711f630e5f98110811907d07411e195121cb4a93473f538e7546e1b38",
+  "license": "Apache-2.0",
+  "license_path": "../LICENSE",
+  "source_files": {
+    "tutorials/blitz/4_link_predict.py": "0301f023accdb96dd222f60d9de83cab74dd8e24273c7bb772d43ad4638a3844",
+    "examples/pytorch/vgae/model.py": "261e4d226ec51eae9eb949c366cc037a93b4c7b89b29a213c51a28a59cb9c8aa",
+    "examples/pytorch/seal/sampler.py": "ff9ade272915cd52166af2a5aa58a66355dbb242d645dbd4c5a379a2e840a48a",
+    "examples/pytorch/seal/model.py": "594b189ff2b36e015dde03d890f9f13e19e7b311996cba237c9fd32a1ccd06e0",
+    "examples/pytorch/seal/utils.py": "7d6a445c0774f4da5e45bf5d036750de6479e2c2d77d909a19c2dabed9390ef6"
+  },
+  "definitions": {
+    "tutorials/blitz/4_link_predict.py": [
+      "GraphSAGE",
+      "DotPredictor",
+      "compute_loss"
+    ],
+    "examples/pytorch/vgae/model.py": [
+      "VGAEModel"
+    ],
+    "examples/pytorch/seal/sampler.py": [
+      "SEALSampler"
+    ],
+    "examples/pytorch/seal/model.py": [
+      "DGCNN"
+    ],
+    "examples/pytorch/seal/utils.py": [
+      "drnl_node_labeling"
+    ]
+  },
+  "execution": "Use only the named original definitions from hash-verified examples. Skip all module-level dataset, CLI, training and evaluation code. The adapter supplies explicit labels and candidate pairs.",
+  "runtime_verification": "../PROVENANCE.json"
+}

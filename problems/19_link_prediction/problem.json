@@ -25,7 +25,7 @@
     {
       "name": "scoring_measure",
       "type": "enum",
-      "required": true,
+      "required": false,
       "allowed_values": [
         "common_neighbors",
         "jaccard",
@@ -34,9 +34,22 @@
         "preferential_attachment",
         "sorensen",
         "overlap",
-        "cosine"
+        "cosine",
+        "community_common_neighbors",
+        "community_resource_allocation",
+        "within_inter_cluster",
+        "katz_index",
+        "rooted_pagerank"
       ],
-      "description": "Structural definition used to assign pair scores."
+      "description": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics. NetworKit supports truncated Katz walk scores and symmetric rooted PageRank under explicit selection.",
+      "default": "jaccard"
+    },
+    {
+      "name": "method_parameters",
+      "type": "object",
+      "required": false,
+      "default": {},
+      "description": "For katz_index choose max_path_length (default 3) and damping (default 0.5). For rooted_pagerank choose restart_probability (default 0.15). Local measures require an empty object."
     },
     {
       "name": "candidate_pairs",
@@ -105,7 +118,7 @@
   ],
   "solution_semantics": {
     "objective": "Rank eligible distinct pairs by the exact selected structural score, not by a claim of guaranteed future connection.",
-    "exactness": "complete=true means all eligible candidates were scored before top-k selection.",
+    "exactness": "Native results are numerical. NetworKit verifies truncated walk sums exactly and permits at most 1e-9 estimated absolute error in rooted scores. A capped pair table is incomplete when top_k omits eligible pairs.",
     "duplicate_policy": "Undirected pairs are canonicalized and appear once; directed ordered pairs remain distinct.",
     "ordering": "Descending score with a stable pair-ID tie break.",
     "additional_score_definitions": {
@@ -113,13 +126,20 @@
       "overlap": "|N(u) intersection N(v)| / min(|N(u)|, |N(v)|)",
       "cosine": "|N(u) intersection N(v)| / sqrt(|N(u)| * |N(v)|)",
       "zero_denominator": "Return zero for each of these three measures when the denominator is zero.",
-      "weighting": "These definitions use unweighted neighborhoods under graph_input normalization; do not silently substitute weighted similarity."
+      "weighting": "These definitions use unweighted neighborhoods under graph_input normalization; do not silently substitute weighted similarity.",
+      "katz_index": "Sum damping^j times the number of walks of length j from u to v, from j=1 through max_path_length. No infinite-series claim.",
+      "rooted_pagerank": "Mean of the stationary probability of v with restart at u and of u with restart at v, using a non-lazy unweighted random walk. Check L1 residual divided by restart probability at every root."
+    },
+    "executable_profiles": {
+      "link-prediction/networkx": "Explicit community_common_neighbors, community_resource_allocation and within_inter_cluster require a typed integer or string community attribute on every vertex. Use unchanged NetworkX community-aware definitions, with WIC delta=0.001; retain candidate filtering, typed IDs and top-k semantics.",
+      "link-prediction/networkit": "Explicit NetworKit on undirected graphs up to 64 vertices. KatzIndex checks every truncated walk score at lengths 1..6 with damping 1/2, 1/4, 1/8 or 1/16. Any lost walk multiplicity rejects the entire request. Rooted PageRank averages both directions with restart 0.1..0.9 and a 1e-9 L1 error check per root. Candidate endpoints must have positive degree for PageRank.",
+      "link-prediction/nx-cugraph": "Explicit nx-cugraph link scores on undirected graphs through 512 vertices, 8192 edge records and 4096 supplied or eligible pairs. Direct GPU Jaccard includes GPU nonedge generation. Hybrid common neighbors, Adamic-Adar, resource allocation and preferential attachment call original NetworkX on nx-cugraph GPU degrees and, where required, GPU neighborhoods with CuPy intersections. NetworkX completes these four scores on CPU. Standalone GPU Adamic-Adar and resource allocation are absent in this pin. Ignore weights, drop loops, collapse parallels and verify every score before top_k."
     }
   },
   "validation_rules": [
     "Every returned endpoint exists and satisfies candidate filters.",
     "Existing edges are absent when exclusion is enabled.",
-    "Scores recompute exactly under the selected measure.",
+    "Scores agree with the stated measure within its declared numerical bound.",
     "Ranks follow score and tie policy."
   ],
   "edge_cases": [

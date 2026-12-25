@@ -1,3 +1,7 @@
+#include "thirdparty/galois.hpp"
+#include "thirdparty/gardenia.hpp"
+#include "thirdparty/cuda_floyd.hpp"
+#include "thirdparty/gunrock.hpp"
 #include <algorithm>
 #include <limits>
 #include <numeric>
@@ -127,13 +131,14 @@ std::vector<ExactSearch> searches(const Graph& graph, const ViewProfile& profile
     const WeightedCsrInput input(std::get<CsrView>(view->view));
     for (const auto source : sources) result.push_back(dijkstra(input, source, work));
   } else {
-    // Retain the cuGraph adapter until its own migration/evidence step.
     auto input = weighted_graph(graph, true, true, "min", "outgoing", work);
     if (profile.spec.weight_source == "unit")
       for (auto& row : input.rows) for (auto& arc : row) arc.weight = 1;
     if (!compute) return result;
     work.tick(static_cast<std::uint64_t>(graph.vertex_count()) * sources.size());
-    for (const auto& computed : cugraph_shortest_paths(input, sources, device, work)) {
+    const auto rows = backend == "cuda-floyd-warshall" ? cuda_floyd_distances(input, sources, device, work)
+                                                      : cugraph_shortest_paths(input, sources, device, work);
+    for (const auto& computed : rows) {
       ExactSearch row{std::vector<std::optional<Exact>>(graph.vertex_count()), computed.predecessors};
       for (std::size_t i = 0; i < graph.vertex_count(); ++i)
         if (computed.distances[i] < std::numeric_limits<double>::max())
@@ -164,7 +169,11 @@ json::object numeric_diagnostics(bool exact) {
 
 json::object shortest_paths(const Graph& graph, const json::object& args,
                             const std::string& backend, int device, Work& work) {
-  fields(args, {"source", "cutoff", "return_predecessors"}, {"source"});
+  if (backend == "networkit-astar" || backend == "networkit-bidirectional-dijkstra") return networkit_remaining("single-source-shortest-paths",graph,args,backend,work);
+  if (backend == "boost-bidirectional-dijkstra-point") return boost_extension("single-source-shortest-paths",graph,args,backend,work);
+  if (backend == "lemon") return lemon_shortest_paths(graph, args, work);
+  if (backend == "boost-bellman-ford-negative") return boost_bellman_ford(graph, args, work);
+  fields(args, {"source", "cutoff", "return_predecessors", "weight_policy"}, {"source"});
   const auto source = graph.dense_index(external_id(args.at("source")));
   std::optional<Exact> cutoff;
   if (args.contains("cutoff") && !args.at("cutoff").is_null()) {
@@ -192,6 +201,7 @@ json::object shortest_paths(const Graph& graph, const json::object& args,
   if (exact) port["exact_score_field"] = "distance_exact";
   return {{"parameters",
            {{"source", args.at("source")},
+            {"weight_policy", "nonnegative"},
             {"cutoff", args.contains("cutoff") ? args.at("cutoff") : json::value(nullptr)},
             {"return_predecessors", predecessors}}},
           {"result", {{"distances", rows}}},
@@ -203,7 +213,9 @@ json::object shortest_paths(const Graph& graph, const json::object& args,
 
 json::object many_shortest_paths(const Graph& graph, const json::object& args,
                                  const std::string& backend, int device, Work& work) {
-  fields(args, {"origins", "destinations", "weight_mode"});
+  if (backend == "boost-johnson-s-all" || backend == "boost-floyd-warshall") return boost_extension("many-source-shortest-paths",graph,args,backend,work);
+  fields(args, {"origins", "destinations", "weight_mode", "weight_policy"});
+  require(!args.contains("weight_policy") || string(args.at("weight_policy"), "weight_policy") == "nonnegative", "This native backend requires weight_policy=nonnegative");
   const auto mode =
       args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "edge_weight";
   require(mode == "edge_weight" || mode == "unweighted", "Unknown weight_mode");
@@ -214,7 +226,8 @@ json::object many_shortest_paths(const Graph& graph, const json::object& args,
   work.output(static_cast<std::uint64_t>(sources.size()) * targets.size());
   // The unit profile retains the legacy stored-length sign validation.
   const auto& profile = mode == "unweighted" ? many_unit_view : many_weighted_view;
-  const bool exact = backend == "cpp";
+  const bool blocked = backend == "cuda-floyd-warshall";
+  const bool exact = backend == "cpp" || blocked;
   const auto computed = searches(graph, profile, sources, !targets.empty(), backend, device, work);
   json::array rows;
   for (std::size_t i = 0; !targets.empty() && i < sources.size(); ++i)
@@ -237,12 +250,15 @@ json::object many_shortest_paths(const Graph& graph, const json::object& args,
           {"ports", {{"distances", result_port("table", rows)}}},
           {"complete", true},
           {"quality", exact ? "exact" : "numerical"},
-          {"diagnostics", numeric_diagnostics(exact)}};
+          {"diagnostics", blocked ? json::object{{"solver", "cudaBlockedFW"}, {"tile_size", 16},
+                                                  {"arithmetic", "bounded_int32"}, {"tight_path_check", !sources.empty() && !targets.empty()}}
+                                  : numeric_diagnostics(exact)}};
 }
 
 json::object spanning_forest(const Graph& graph, const json::object& args,
                              const std::string& backend, int device, Work& work) {
-  fields(args, {"objective", "require_connected"});
+  fields(args, {"objective", "require_connected", "seed"});
+  require(!args.contains("seed") || uint(args.at("seed"), "seed") == 0, "seed applies only to random spanning-tree objectives");
   require(!graph.directed(), "Spanning forests require an undirected graph");
   const auto objective =
       args.contains("objective") ? string(args.at("objective"), "objective") : "minimum";
@@ -299,20 +315,24 @@ json::object spanning_forest(const Graph& graph, const json::object& args,
   } else {
     const auto& input = *gpu_input;
     std::set<std::pair<VertexIndex, VertexIndex>> seen;
-    for (auto [u, v] : cugraph_spanning_forest(input, maximum, device, work)) {
+    const auto selected = backend == "galois-mst" ? galois_forest(input, maximum, device, work)
+                        : backend == "gardenia" ? gardenia_forest(input, maximum, device, work)
+                        : backend == "gunrock" ? gunrock_tree(input, maximum, device, work)
+                        : cugraph_spanning_forest(input, maximum, device, work);
+    for (auto [u, v] : selected) {
       work.tick();
       if (v < u) std::swap(u, v);
       require(u < input.rows.size() && v < input.rows.size() && u != v,
-              "libcugraph forest contains an invalid endpoint");
+              "GPU forest contains an invalid endpoint");
       if (!seen.emplace(u, v).second) continue;
       const auto found = std::find_if(input.rows[u].begin(), input.rows[u].end(),
                                       [v](const Arc& a) { return a.target == v; });
       require(found != input.rows[u].end() && join(u, v),
-              "libcugraph forest contains an unknown edge or cycle");
+              "GPU forest contains an unknown edge or cycle");
       chosen.push_back({u, v, found->weight});
     }
     for (const auto& edge : candidates)
-      require(root(edge.u) == root(edge.v), "libcugraph forest does not span an input component");
+      require(root(edge.u) == root(edge.v), "GPU forest does not span an input component");
   }
   require(!connected || (graph.vertex_count() > 0 && chosen.size() + 1 == graph.vertex_count()),
           "A connected graph is required");

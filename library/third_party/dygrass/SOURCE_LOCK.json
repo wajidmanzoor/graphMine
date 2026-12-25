@@ -1,0 +1,15 @@
+{
+  "commit": "3a69c8b45bf044fbf3b60b47cb5efa8c40576691",
+  "archive_sha256": "62d5cefdbf3b25c1221671a35c72bbf5aeec4f43f373c4f790ad4acafc0cc73a",
+  "files": {
+    "LICENSE": "d29549bef02e2bd0c23d7bc0bc3c25958d1d2f3378005633b9cb79bc7a45493b",
+    "README.md": "867ce8f561cc570dc1a01ab67cf0ead3bab750cde1e0fe985a9e12060d5f5f74",
+    "dynamic_update/README.md": "a81fe24213fb558770918de9e0463ec942f0532019aa1a82d755138484d21d6f",
+    "dynamic_update/functions.cpp": "d7f5f1287cbe8a93f7d0fcd4f1d6e16c0266ea737f895e81b06ae864ea2e1c59",
+    "dynamic_update/functions.h": "cd401d9354eda830e05e9b197424669f069dd2513ac8e32fe20df05939643d29",
+    "dynamic_update/gpu_graph.cuh": "65dbd185393be179bea1d229565be6a4dea8ad0a16d09c06c066b162d325c853",
+    "dynamic_update/header.h": "920b8bb29a1784253fbf720ac9ae15a8060c42ce3d27d96081f85a18667bfe13",
+    "dynamic_update/herror.h": "9fc3000c466dd410233a3b74a792c641a7d6ae7f45d0fe62b96e2458569bdd43",
+    "dynamic_update/main.cu": "5ae7669a80f4a44ad0a2e78c532756c76b02b41d951622c9f0e6708e740edfe3"
+  }
+}

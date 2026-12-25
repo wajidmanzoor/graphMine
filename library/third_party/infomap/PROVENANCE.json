@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/mapequation/infomap",
+  "commit": "6f0dc9547eddc810169c7b13423babbabc5ab31a",
+  "license": "GPL-3.0-or-later",
+  "license_path": "upstream/LICENSE_GPLv3.txt",
+  "notices": [
+    {
+      "path": "LICENSE_GPLv3.txt",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+    },
+    {
+      "path": "vendor/fmt/LICENSE",
+      "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"
+    },
+    {
+      "path": "vendor/nlohmann_json/LICENSE.MIT",
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    }
+  ],
+  "source_form": "unchanged pinned public submodule; bundled fmt/nlohmann notices retained",
+  "patches": [],
+  "s3": "User approved inclusion2026-12-06; optional OFF",
+  "validation": "docs-internal/extension/high_infomap_checks.json"
+}

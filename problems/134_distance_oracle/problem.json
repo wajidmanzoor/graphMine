@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "distance_oracle",
+  "name": "Indexed shortest-path distance queries",
+  "category": "paths",
+  "problem_statement": "Build an original static distance index and answer an ordered batch of unweighted shortest-path queries on undirected topology. Drop loops, collapse parallel edges and ignore weights. Preserve typed source and target IDs; unreachable distance is null and diagonal distance is zero. The index is shared within one request and is not exported. Backend size bounds are explicit.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Reject directed input.",
+      "Drop loops and collapse undirected parallel edges.",
+      "Preserve every supplied vertex, including isolates."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "pairs",
+      "type": "array",
+      "required": true,
+      "description": "Ordered [source,target] pairs of existing typed vertex IDs; duplicates and self-pairs are allowed."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "distances",
+      "type": "table",
+      "description": "One row per input pair in the same order, containing source, target and exact integer hop distance or null if unreachable."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "Preprocess the normalized graph into an original distance index and answer all supplied pairs through its query operation.",
+    "exactness": "Every finite distance is the exact unweighted shortest-path length.",
+    "index_lifetime": "One request; shared across that request's pairs, not persisted or exported.",
+    "ordering": "Preserve pair order and repetitions."
+  },
+  "validation_rules": [
+    "All query endpoints belong to the supplied graph.",
+    "Each self-pair has distance zero.",
+    "Pairs in different components have null distance.",
+    "No approximate distances or replacement search are returned by an explicit backend."
+  ],
+  "edge_cases": [
+    "Empty query batches return an empty table.",
+    "Trailing and edgeless isolates are retained.",
+    "Undirected distances are symmetric."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "Exact hop-distance equality and typed ID preservation"
+    ],
+    "performance": [
+      "Index construction time",
+      "Query-batch time",
+      "Index memory"
+    ]
+  }
+}

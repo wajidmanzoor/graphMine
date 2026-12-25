@@ -1,0 +1,27 @@
+{
+  "commit": "941462c7c42e786e4e006a9211b0576ef78d23f7",
+  "source_url": "https://github.com/sbeamer/gapbs",
+  "archive_url": "https://codeload.github.com/sbeamer/gapbs/tar.gz/941462c7c42e786e4e006a9211b0576ef78d23f7",
+  "archive_sha256": "2a5fc6417768ae488b5b0e36ea5bc00b9c6400fcce8349e7e14acfaeb33dc778",
+  "license": "BSD-3-Clause",
+  "license_file": "upstream/LICENSE",
+  "source_form": "unchanged pinned upstream snapshot",
+  "patches": [],
+  "betweenness": {
+    "entrypoint": "src/bc.cc::Brandes, src/bc.cc::PBFS and src/benchmark.h::SourcePicker",
+    "scope": "Explicit CPU selection. Unweighted all-source Brandes on 1..64 vertices, directed or undirected. Remove loops, collapse parallel arcs, ignore weights and preserve isolates. Original float32 dependencies with float64 aggregation and normalization. No weighted or sampled requests.",
+    "worker": "graphmine-worker-gapbs-bc",
+    "build_flag": "GRAPHMINE_WITH_GAPBS_BC",
+    "adapter": "Use one fixed source per original Brandes call. Undo maximum normalization with the reachable target count from PBFS. Exclude the root, skip sinks and check the sum of dependencies against the number of interior vertices per source. Apply the existing GraphMine ordered-pair normalization."
+  },
+  "generators": {
+    "scope": "Original GAPBS GenerateEL(false) for R-MAT or GenerateEL(true) for fixed-edge Erdos-Renyi with explicit simple normalization. Fixed seed 27491095, power-of-two n. R-MAT allows n<=65536 and at most 1000000 draws, fixed [.57,.19,.19,.05] and scrambling. For erdos_renyi_gnm use 2..4096 vertices and 0..8192 edges. Take the first m distinct nonloop pairs from n*ceil((24*m+64)/n) uniform draws or reject. No independent-probability G(n,p), Barabasi-Albert or LFR in this profile.",
+    "worker": "graphmine-worker-gapbs-generate",
+    "source": "src/generator.h",
+    "entrypoints": [
+      "Generator::GenerateEL(true)",
+      "Generator::GenerateEL(false)"
+    ],
+    "normalization": "Ordered uniform draw stream, collapse repeated pairs and orientations as requested, drop loops and stop after m eligible records for G(n,m). For R-MAT retain either simple or preserve policy. No edits to original generator."
+  }
+}

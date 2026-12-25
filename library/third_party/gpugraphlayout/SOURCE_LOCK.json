@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/govertb/GPUGraphLayout",
+  "commit": "9da3af0b7ae72dbfb04b2a7b6eaf28f4d9c13344",
+  "archive_sha256": "eb5a41318ce3ac27280b4dda32b034f7de59d870bf752eae5ece96933896b76b",
+  "files": {
+    "COPYING": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+    "src/RPBHFA2LaunchParameters.cuh": "0fd5f5143f9242b0824466dc4660960bbd97cb1311b230ea0ba39f357388fba7",
+    "src/RPBHKernels.cu": "b1b4934bd7825c05ac0a5b41972a3524969afcfdba190e898336724d0841e6a5",
+    "src/RPBHKernels.cuh": "7d705fe10676d11e15ef5dfb332fcf2bf37c5563f5ced7840e606c45145f0ee5",
+    "src/RPBarnesHutApproximator.hpp": "cc79368553a027d8edbb0d8aca0cb4baaa98c8e3d37eb46b7828c6199f3dec53",
+    "src/RPCommon.cpp": "3f6235ff0b4b7d03f2c0c641f2caaf2eb1cb32cacf9b3d23d01cf24f983a3716",
+    "src/RPCommon.hpp": "4e7a9242e016fe0496baaa605fcdb7dea21c9e4c7b954d66985a2ded8da8aaa4",
+    "src/RPFA2Kernels.cu": "89ce8600cab1d59123cf646b3a998c3d689335259220b55b96ac210f30f92911",
+    "src/RPFA2Kernels.cuh": "6b779c05ac446b7736d84af18078bfa0a0e30f8fc71b1218aea78e2eddf983fc",
+    "src/RPForceAtlas2.cpp": "4b8b7bc09625a32936c2df835293aea12612296cabe1780730ecf2ebea72b82c",
+    "src/RPForceAtlas2.hpp": "ff7ccf819cec0c0750d9458cc86bbc6075a3d4e9040fdf929accce88e03256f6",
+    "src/RPGPUForceAtlas2.cu": "eb2f6d2fd96a78b34555f18f22f03128106f1ac03a827906d4405ffbe32e5f45",
+    "src/RPGPUForceAtlas2.hpp": "999cc6f3eb3bfb6b79733fa577fc52e18ec76ff72b4dd29ab165663ffd84c7e2",
+    "src/RPGraph.cpp": "91417212899e259ddab01c527e1af09e624eb5c1c14fc8ccaf6c873a51cd1f0c",
+    "src/RPGraph.hpp": "525f1b5bccd76c37c052c06742ec6728f8b24f333c2907cef937a27e08cd4f1b",
+    "src/RPGraphLayout.cpp": "b32442fb75aeaffcb6559e6b757b0185cc8528d178ea41e4c00883bcea869198",
+    "src/RPGraphLayout.hpp": "754778429ff72b18806d581f46ffb0ef2bd4e7cc3bf7ca47f7c24970cac83e70",
+    "src/RPLayoutAlgorithm.cpp": "d144872703efffe51f47b9de2eee9628058913256f8cfae13737b5345c536f33",
+    "src/RPLayoutAlgorithm.hpp": "cdd5b7694c19624e4a4057559eb3629bf98fea19f7b5830daaa5bf0a03f64e97"
+  },
+  "patch_sha256": "b6704a74993e3d110e80f47f6ea47d18f8f2e7f95bb12289bd4d45b056a9e8fa",
+  "patched_source_sha256": "eeb163c2ee18ebbc89f55cb519234535ba18deba8a525e12fb39d024746c84b0"
+}

@@ -1,0 +1,56 @@
+{
+  "source_url": "https://github.com/Edward-Sun/DIFUSCO",
+  "commit": "65eb3b7bde76097c0d3438ce743fa6769baf9ce5",
+  "archive_url": "https://codeload.github.com/Edward-Sun/DIFUSCO/tar.gz/65eb3b7bde76097c0d3438ce743fa6769baf9ce5",
+  "archive_sha256": "d800f8841ef2e6a219a7a9304aac72b3da4fb3ac8e706f3f49707bdc9a0591fd",
+  "snapshot": "problems/_sources/difusco-65eb3b7bde76",
+  "source_files": {
+    "LICENSE": "71c8e5e139aa1f9a3efc41e531f3f4cde526cb94141c5ea1b86bc9ac253e422f",
+    "difusco/co_datasets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "difusco/co_datasets/mis_dataset.py": "7db088412a445ec1ce94325e0fea76bbfb5b12a1a8d168a38e6cd520f5d8c85f",
+    "difusco/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "difusco/models/gnn_encoder.py": "2d78e25f625dcb798e0def733e90e146d86b87a72e34958f2769f0bde6c4a4b9",
+    "difusco/models/nn.py": "d9547fb22b421a16dc079cb82a9d98630100b5e1b2a710d343f4d3f90b8661f3",
+    "difusco/pl_meta_model.py": "86790faf73a19ecb23aa02983d1298ddfbfeccc2c354431f5331c953a19d256a",
+    "difusco/pl_mis_model.py": "1ce4822e8c592c54afa5ba6a232931dfd1f554dff3d95b270e977b8a56efcc86",
+    "difusco/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "difusco/utils/diffusion_schedulers.py": "1f8c79c6425de814f3f9f9ab6760a42d363779f8c05f019f54a8bd807cef0c25",
+    "difusco/utils/lr_schedulers.py": "550e5556ce2c96466a743f481bfaa00ac444742d2cdb9a43debe576b8b888238",
+    "difusco/utils/mis_utils.py": "c823ed0efca759945865060566d1040b28ed40d148cdef17f8de02f287213c24"
+  },
+  "entrypoint": "pl_mis_model.MISModel.test_step, pl_meta_model.COMetaModel, GNNEncoder, InferenceSchedule and mis_utils.mis_decode_np",
+  "checkpoints": {
+    "gaussian": {
+      "name": "mis_er_gaussian.ckpt",
+      "url": "https://drive.google.com/file/d/1lC62bSka7KDKw2vlsLH1VICkcklihuoG/view",
+      "bytes": 63716315,
+      "sha256": "7bdfd7acee593344d323e809a99da1637a1ea2edbe7857f69957c083f21f7e0b"
+    },
+    "categorical": {
+      "name": "mis_sat_categorical.ckpt",
+      "url": "https://drive.google.com/file/d/1zsKEXOTjBGWn3dJxPSG-9QFPtbrrJ5J7/view",
+      "bytes": 63718811,
+      "sha256": "360144ce5de7bc9dc972f0de1dc077f8c9b1abd2a7b800b833dfa32ebc5febd9"
+    }
+  },
+  "checkpoint_folder": "https://drive.google.com/drive/folders/1IjaWtkqTAs7lwtFZ24lTRspE0h1N6sBH?usp=sharing",
+  "settings": "reproducing_scripts.md MIS evaluations and difusco/train.py defaults",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "license_note": "Original MIT sources with LICENSE. Use the separately downloaded author checkpoint from the folder linked in README.md. No weights in the repository or wheel. The checkpoint download has no separate license statement here.",
+  "scope": "Explicit CPU heuristic with an external pretrained DIFUSCO checkpoint. Select difusco-categorical for one SAT sample or difusco-gaussian for four parallel ER samples. Original 50-step cosine inference and greedy decoder. Undirected 2..128 vertices, at most 4096 input edges and 1..512 distinct non-loop edges. Ignore weights, loops and duplicates. Check independence and maximality without claiming maximum cardinality.",
+  "runtime": {
+    "torch": "2.8.0+cpu",
+    "torch-geometric": "2.7.0",
+    "torch-sparse": "0.6.18+pt28cpu",
+    "torch-scatter": "2.1.2+pt28cpu",
+    "networkx": "3.6.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "pytorch-lightning": "2.5.5",
+    "torchmetrics": "1.8.2",
+    "lightning-utilities": "0.15.2"
+  },
+  "patches": [],
+  "adapter": "Supply canonical tensors directly. Bind Python 3.11 stdlib pickle to the upstream pickle5 import. The public path does not load graph files. Verify checkpoint bytes and load tensors only, strict state dict. Record unmodified decoder results and original solved_cost with observers."
+}

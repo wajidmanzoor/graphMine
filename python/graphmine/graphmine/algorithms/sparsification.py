@@ -2,9 +2,6 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-import networkx as nx
-import numpy as np
-from scipy.linalg import LinAlgError, cho_solve, cholesky, eigvalsh
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -38,6 +35,7 @@ from ._numeric import float64
         "random_seed": P("integer", 0, minimum=0),
     },
     library="scipy",
+    backend="scipy",
     quality="heuristic",
     references=(
         "https://arxiv.org/abs/0803.0929",
@@ -45,6 +43,10 @@ from ._numeric import float64
     ),
 )
 def sparsify(graph, args, work, backend="networkx"):
+    import networkx as nx
+    import numpy as np
+    from scipy.linalg import LinAlgError, cho_solve, cholesky, eigvalsh
+
     epsilon, budget = args["epsilon"], args["edge_budget"]
     if epsilon is not None and not 0 < epsilon < 1:
         raise GraphMineError("epsilon must lie strictly between zero and one")

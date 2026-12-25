@@ -1,0 +1,41 @@
+{
+  "upstream": "https://github.com/ParAlg/gbbs",
+  "source_commit": "dbd1dcad582c0a316c5ba0d5524319d596dd82da",
+  "license": "MIT",
+  "source_form": "Unchanged upstream gbbs/ and benchmarks/ trees, README, MODULE.bazel and LICENSE; original bytes bound by SOURCE_LOCK.json.",
+  "dependencies": [
+    {
+      "name": "ParlayLib",
+      "source": "https://github.com/ParAlg/parlaylib",
+      "source_commit": "352f5367a6b3bd2f0c6f05882cdd02e978e349ea",
+      "license": "MIT",
+      "pin_evidence": "upstream/MODULE.bazel",
+      "source_form": "Unchanged include tree and LICENSE"
+    }
+  ],
+  "build": "C++17, original PARLAY_SEQUENTIAL mode, pthread/atomic; isolated CPU process. No Python or CUDA runtime.",
+  "entrypoints": [
+    "gbbs::KCore",
+    "gbbs::Triangle_degree_ordering",
+    "gbbs::MaximalIndependentSet_rootset::MaximalIndependentSet",
+    "gbbs::MaximalMatching",
+    "gbbs::naive_scan::Cluster",
+    "gbbs::LDD",
+    "gbbs::DegeneracyOrder",
+    "gbbs::SetCover",
+    "gbbs::CharikarAppxDensestSubgraph",
+    "gbbs::spanner::Spanner"
+  ],
+  "method_qualifications": {
+    "299": "RandomGreedy root-set MIS, not CSV Luby",
+    "111": "Julienne bucket peeling, not sequential Matula-Beck",
+    "183": "Original naive SCAN, not pSCAN",
+    "320": "MANISBPT11 parallel greedy cover. Two equivalent columns per element avoid unsigned bucket zero. Report a certified per-instance bound, no universal logarithmic claim.",
+    "112": "Capture the original score maximizer and order in the same invocation. The exclusive numerator omits the first vertex. Score the selected suffix on original edges and require a verified factor of two.",
+    "86": "Original GBBS MPXV15 with beta=log(n)/(2*stretch), Parlay seed 0 and unit lengths. Requires 2..512 undirected vertices, up to 8192 records and stretch 1..512. Reject unless all normalized input edges have paths within the stretch bound. Keep the first record ID per retained pair. No minimum-size claim. Additional method only. Baswana-Sen is absent from the GBBS pin."
+  },
+  "not_implemented": {
+    "123": "No KTruss code present in the pinned source archive",
+    "164": "No ParHAC code present in the pinned source archive"
+  }
+}

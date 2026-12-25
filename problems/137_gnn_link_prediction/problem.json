@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "gnn_link_prediction",
+  "name": "Predict missing links with a trained graph neural network",
+  "category": "learning",
+  "problem_statement": "Train on an undirected graph of positive links and explicit negative pairs. Reject loops and nonunit weights, collapse parallel edges and retain isolates. Score disjoint candidate nonedges in caller order with typed vertex IDs. Scores are learned estimates with no accuracy or convergence guarantee.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "optional_unit_only",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Keep all vertices in canonical order. Reject loops and weights other than one. Collapse each unordered edge to one positive label and pass both arcs for messages.",
+      "Treat each negative and candidate pair as unordered when checking disjointness. Retain the query orientation in results."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "model",
+      "type": "enum",
+      "allowed_values": [
+        "gae",
+        "vgae",
+        "gcn",
+        "gat",
+        "graphsage",
+        "seal"
+      ],
+      "required": true,
+      "description": "Choose a graph autoencoder, two-layer dot-product encoder or structural SEAL classifier. GAE requires PyG."
+    },
+    {
+      "name": "negative_edges",
+      "type": "array",
+      "required": true,
+      "description": "Nonempty list of distinct source and target ID pairs absent from the graph. Used only as negative training labels."
+    },
+    {
+      "name": "candidate_pairs",
+      "type": "array",
+      "required": true,
+      "description": "Nonempty list of distinct source and target ID pairs disjoint from all training examples."
+    },
+    {
+      "name": "vertex_features",
+      "type": "object",
+      "required": false,
+      "description": "Rows of vertex IDs and value vectors with one finite fixed-width vector for every vertex. Required for all models except SEAL, which uses structural labels only."
+    },
+    {
+      "name": "hidden_channels",
+      "type": "integer",
+      "required": false,
+      "description": "Embedding or hidden layer width. Default 16."
+    },
+    {
+      "name": "epochs",
+      "type": "integer",
+      "required": false,
+      "description": "Full-batch Adam steps. Default 10."
+    },
+    {
+      "name": "learning_rate",
+      "type": "number",
+      "required": false,
+      "description": "Adam learning rate. Default 0.01."
+    },
+    {
+      "name": "random_seed",
+      "type": "integer",
+      "required": false,
+      "description": "Torch CPU training seed. Default zero."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "pairs",
+      "type": "table",
+      "description": "Ordered query rows with source, target, raw logit and sigmoid score."
+    },
+    {
+      "name": "training_summary",
+      "type": "object",
+      "description": "Model and seed, training counts, loss history, attained evaluation loss and fitted parameter digest."
+    },
+    {
+      "name": "training_pairs",
+      "type": "table",
+      "description": "Positive and negative training scores and labels in evaluation mode."
+    }
+  ],
+  "optional_outputs": [
+    {
+      "name": "embeddings",
+      "type": "array",
+      "description": "Evaluation embedding rows in input order for all dot-product decoders. VGAE returns posterior means and log standard deviations."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Fit a binary link scorer using only designated examples. Minimize binary cross-entropy for dot models and SEAL, or classwise reconstruction loss with a KL penalty for variational models.",
+    "exactness": "Learned estimates. No accuracy, optimality or convergence guarantee.",
+    "ordering": "Exactly one score for each candidate with original source, target and input ordering."
+  },
+  "validation_rules": [
+    "Require positive and negative labels and at least one unseen candidate. Reject unknown vertices, repeated or reversed pairs, self-pairs and overlapping labels.",
+    "Verify finite losses and logits, scores in [0,1], and agreement between scores and sigmoid logits.",
+    "Changing only candidate pairs must leave training data and fitted weights unchanged for a fixed seed. SEAL removes the target in both directions before labeling."
+  ],
+  "edge_cases": [
+    "Isolated vertices remain eligible with a declared feature vector or structural label.",
+    "Reject malformed, missing or extraneous features. Empty and complete graphs cannot supply all three pair sets."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "Disjoint labels",
+      "Reproducible fitting",
+      "Decoder score agreement",
+      "Target removal"
+    ],
+    "performance": [
+      "Wall time",
+      "Peak memory"
+    ]
+  }
+}

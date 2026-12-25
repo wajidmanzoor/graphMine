@@ -1,0 +1,21 @@
+{
+  "upstream": "https://github.com/chenxuhao/GraphMiner",
+  "commit": "2a76e3f612e40e46a821d603ca11d10fcbc63ddd",
+  "snapshot": "problems/_sources/graphminer-2a76e3f612e4",
+  "license": "MIT",
+  "license_file": "problems/_sources/graphminer-2a76e3f612e4/LICENSE",
+  "build": "Original CUDA kernels and Pangolin solver. Include CUB before the upstream WARPS_PER_BLOCK macro. The worker owns the upstream graph and CUDA allocations for one request.",
+  "entrypoints": {
+    "graphminer-scalable-pattern-mining": "src/motif/gpu_kernels/{triangle_warp_edge,wedge_warp_edge,motif4_warp_edge}",
+    "graphminer-pangolin-flexible-pattern": "src/pangolin/motif/base.cu::MotifSolver"
+  },
+  "scope": "Explicit GPU selection. Connected induced graphlet counts on undirected graphs through 256 vertices, sizes three and four. Drop loops and collapse parallel edges. No instances or vertex orbits.",
+  "normalization": "Sorted symmetric CSR and one disconnected path of size k-1 per invocation. Map counters by degree sequences, unique among connected simple graphs through order four.",
+  "patches": [],
+  "fsm_entrypoints": {
+    "graphminer-scalable-pattern-mining": "src/fsm/gpu_base.cu, init_aggregate, init_support_count, extend_alloc, extend_insert, compute_pattern_id, aggregate and support_count",
+    "graphminer-pangolin-flexible-pattern": "src/pangolin/fsm/base.cu, init_aggregate, init_support_count, extend_alloc, extend_insert, aggregate_check, find_candidate_patterns, aggregate and support_count"
+  },
+  "fsm_scope": "Explicit minimum-image GPU mining. 2..64 undirected vertices, 1..256 normalized edges and at most six distinct string labels or types. Include single vertices, edges and non-induced wedges. Use max_pattern_edges 1 or 2. Induced mode requires maximum 1. Reject loops. Optional parallel collapse, canonical patterns and typed host image sets.",
+  "fsm_adapter": "Compile each original CUDA unit in its own executable. Keep all one-edge embeddings for expansion. Use the original label frequencies, bitsets and minimum-image support routines. Copy image bitsets before cleanup. Restore canonical order and typed host IDs. No changes to solver sources."
+}

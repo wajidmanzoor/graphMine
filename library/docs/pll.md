@@ -1,0 +1,7 @@
+# Pruned Landmark Labeling distance oracle
+
+Enable optional `GRAPHMINE_WITH_PLL` (default OFF) and request `distance-oracle` with backend `pll` and `pairs=[[source,target], ...]`. Input is undirected and unweighted: loops are dropped, parallel edges collapsed, and weights ignored. Each output row preserves the typed query IDs and order. Diagonal distance is zero and unreachable distance is null. Duplicate pairs and isolates are supported.
+
+The worker calls unchanged `PrunedLandmarkLabeling<50>::ConstructIndex` and `QueryDistance` from pin `1fd136a12c7a073ac686d197a2397cd36e975973`. All queries in one request share the constructed index; it is not exported or retained between requests. The original x86 SSE implementation stores byte distances with INF8=100 and treats results>=98 as unreachable. To preserve exactness, this profile limits the graph to98 vertices, guaranteeing every finite shortest path is at most97, and accepts at most10000 queries. It rejects larger graphs without using a replacement search.
+
+The original header contains the full BSD-3-Clause license text; the source archive and every file are hash-pinned. No source patch is applied. Worker cancellation inherits the job deadline. Compact acceptance covers typed IDs, isolates, duplicate queries, empty topology, and an analytic97-hop path at the supported boundary, plus an installed C++ consumer. Broader testing remains deferred under the current user direction. See `docs-internal/extension/pll_checks.json`.

@@ -299,7 +299,7 @@ class DatasetLibrary:
             (metadata["dataset_id"], _owner(), metadata["kind"], metadata["version"]),
         )
 
-    def import_into(self, version_id, session_id):
+    def import_into(self, version_id, session_id, role=FileRole.graph):
         from .query_results import is_database_query
 
         self.database.get_session(session_id)
@@ -320,7 +320,7 @@ class DatasetLibrary:
             validate_table(json.loads(raw))
         record = self.runtime.graph_store.ingest(
             session_id=session_id,
-            role=FileRole.graph if metadata["kind"] == "graph" else FileRole.attachment,
+            role=role if metadata["kind"] == "graph" else FileRole.attachment,
             filename=f"{metadata['name']}-v{metadata['version']}.json",
             content=raw,
             media_type="application/json",
@@ -376,20 +376,22 @@ def register_dataset_routes(router):
             return await run_in_threadpool(DatasetLibrary(runtime).save, body)
 
     @router.post("/sessions/{session_id}/datasets/{version_id}/import", status_code=201)
-    def import_dataset(session_id: str, version_id: str, request: Request):
+    def import_dataset(session_id: str, version_id: str, request: Request,
+                       role: Literal["graph", "query_graph", "motif"] = "graph"):
         return DatasetLibrary(request.app.state.runtime).import_into(
-            version_id, session_id
+            version_id, session_id, **({"role": FileRole(role)} if role != "graph" else {})
         )
 
     @router.post("/datasets/{version_id}/chat", status_code=201)
-    def start_conversation(version_id: str, body: SessionCreate, request: Request):
+    def start_conversation(version_id: str, body: SessionCreate, request: Request,
+                           role: Literal["graph", "query_graph", "motif"] = "graph"):
         runtime = request.app.state.runtime
         library = DatasetLibrary(runtime)
         metadata = library.get(version_id)  # Authorize before creating a session.
         runtime.catalog.domain(body.domain_id)
         session = runtime.database.create_session(SessionRecord(**{**body.model_dump(), "title": body.title or metadata["name"]}))
         try:
-            imported = library.import_into(version_id, session.id)
+            imported = library.import_into(version_id, session.id, **({"role": FileRole(role)} if role != "graph" else {}))
         except Exception:
             from .api import remove_session
 

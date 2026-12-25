@@ -1,0 +1,14 @@
+{
+  "source_url": "https://userweb.cs.txstate.edu/~burtscher/research/ECL-CC/",
+  "version": "1.1",
+  "source_sha256": "ee55192dc0245324412b31c3d2697e36145698f4f776d93211736569fa11c9c4",
+  "source_pin_kind": "SHA-256 of upstream CUDA release file, no Git revision",
+  "snapshot": "library/third_party/ecl-cc/upstream",
+  "license": "BSD-3-Clause",
+  "license_file": "library/third_party/ecl-cc/LICENSE",
+  "additional_notice": "library/third_party/ecl-cc/ECLgraph-LICENSE",
+  "entrypoint": "computeCC",
+  "scope": "Explicit weak connectivity on the undirected projection, up to 1000000 vertices and 8000000 normalized arcs. Connected groups and edge coverage checked.",
+  "normalization": "Unweighted symmetric simple CSR. For no arcs, a disjoint edge avoids zero-byte allocation without changing any original isolate.",
+  "patches": []
+}

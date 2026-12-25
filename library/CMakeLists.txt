@@ -1338,8 +1338,9 @@ set_target_properties(graphmine_quasi_cliques PROPERTIES
   POSITION_INDEPENDENT_CODE ON
 )
 
-set(GRAPHMINE_GMATCH_ROOT
+set(GRAPHMINE_GMATCH_UPSTREAM_ROOT
   "${CMAKE_CURRENT_SOURCE_DIR}/../problems/13_subgraph_isomorphism/papers/2026_gmatch/code/bitmap")
+set(GRAPHMINE_GMATCH_ROOT "${GRAPHMINE_GMATCH_UPSTREAM_ROOT}")
 
 if(GRAPHMINE_HAS_GMATCH)
   # The 16-vertex DFS stack exceeds CUDA's default 48 KiB allowance. Opt in

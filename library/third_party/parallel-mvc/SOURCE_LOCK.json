@@ -1,0 +1,14 @@
+{
+  "commit": "075a4dda234f570a0258d8ea68b5586e73343550",
+  "archive_sha256": "60b8c9058e3ccfb133e902628d5ebceafe24f50645b7d769d0716cfc4627fab8",
+  "files": {
+    "README.md": "95250147bfe4fc9309c0bc91b6af9d799647fc43e4d3a13a4ec58433337ca0b8",
+    "src/CSRGraphRep.h": "e06bf66feb11bc9438051ba5ba81a2bad0b0637d7e5d0f24fc1f149050d22afe",
+    "src/Counters.cuh": "4e21b5a6e13cae7e431270648503720a8f07007c79312cb1a7bde0f97dec9b18",
+    "src/LocalStacks.cuh": "1bfb35d7630474348638da1508d626c81bd1cb2e7955cfd42429d7ddb7f435dd",
+    "src/config.h": "a3d97a951140a6063e6952929bf55ce47593d46c9b572aade74e87f78363c868",
+    "src/helperFunctions.cuh": "e188f8d284e90da3d5cc2fa6341c08bc490099a75d43a7fc165659fb42b5e756",
+    "src/stack.cuh": "2e027c518e729a521cbc916bb294333b0946f15cd1a6c18125363e17307b82bb"
+  },
+  "build_header_sha256": "ce35dd255383ff91f7ae8a100a8d335501989894a15b5d3b1c0c97ca5db6d5ab"
+}

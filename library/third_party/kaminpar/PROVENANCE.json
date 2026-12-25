@@ -1,0 +1,11 @@
+{
+  "commit": "387a6d7ab394e2c124abe9b4f326df6a17cb0557",
+  "source_url": "https://github.com/KaHIP/KaMinPar",
+  "archive_url": "https://codeload.github.com/KaHIP/KaMinPar/tar.gz/387a6d7ab394e2c124abe9b4f326df6a17cb0557",
+  "archive_sha256": "79e9679d86dcacaa9e047af6cbfbef3fbe50a1b5924227db8ab18c224f715c14",
+  "license": "MIT",
+  "license_file": "upstream/LICENSE",
+  "source_form": "unchanged pinned upstream snapshot",
+  "patches": [],
+  "build_mode": "Original CMake, isolated worker, static library, original solver, one thread, seed0"
+}

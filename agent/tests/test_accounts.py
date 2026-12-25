@@ -28,6 +28,13 @@ from starlette.websockets import WebSocketDisconnect
 PASSWORD = "long-test-password-42"
 
 
+def triangle_plan():
+    return {"version": 1, "device": "cpu", "steps": [{
+        "id": "answer", "problem": "triangle-counting", "input": {"input": "main"},
+        "parameters": {}, "bindings": {},
+    }]}
+
+
 @pytest.fixture
 def account_settings(settings):
     return replace(settings, accounts_enabled=True, account_cookie_secure=False)
@@ -181,7 +188,7 @@ def test_accounts_own_sessions_files_workflows_and_websockets(
         response = client.post(
             f"/api/sessions/{own}/workflows",
             headers=bob,
-            json={"mode": "expert", "plan": {}, "inputs": {"main": {"file_id": fid}}},
+            json={"mode": "expert", "plan": triangle_plan(), "inputs": {"main": {"file_id": fid}}},
         )
         assert response.status_code == 404
         assert runtime.accounts.adopt_legacy("alice") == 1
@@ -1086,12 +1093,16 @@ def test_expert_workflow_consumes_jobs_without_model_tokens(
                 return {
                     "workflow_hash": "a" * 64,
                     "plan": {
+                        "version": 1,
                         "device": "cpu",
                         "steps": [
                             {
                                 "id": "answer",
                                 "problem": "triangle-counting",
                                 "device": "cpu",
+                                "input": {"input": "main"},
+                                "parameters": {},
+                                "bindings": {},
                             }
                         ],
                     },
@@ -1109,7 +1120,7 @@ def test_expert_workflow_consumes_jobs_without_model_tokens(
         response = client.post(
             f"/api/sessions/{sid}/workflows",
             headers=auth,
-            json={"mode": "expert", "plan": {}, "inputs": {"main": {"file_id": fid}}},
+            json={"mode": "expert", "plan": triangle_plan(), "inputs": {"main": {"file_id": fid}}},
         )
         assert response.status_code == 201, response.text
         wid = response.json()["id"]

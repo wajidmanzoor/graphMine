@@ -1,0 +1,23 @@
+{
+  "commit": "bdefbd0a4aa73c2134f9e5a924fe541a431969b4",
+  "archive_sha256": "a97132be30845ba99554fab22939ab9efb7f15c416b8fe05394581426b201b40",
+  "files": {
+    "main.cpp": "45ec9b90e79271d8c8e5938d30ad6ffd858e4cb878e24d90079f36890baba1dc",
+    "cudaBFS.cu": "40326db1d4e894d5a8c55166db855967dd13e6b6bc5f4780e8e512945de7ec13",
+    "cudaBFS.h": "7b7e389165b9e62c6431d7362d75c7a0b7ef24ba2fc737039e8e56b1eca3c103",
+    "LICENSE.txt": "09a579dea59064fdc9a10a1d1065f5e0739d1d040c3e1d2394c1395de840fa6e",
+    "README.txt": "5ee67f67209383a876246a99ecb5b91f603b109a94f982fc1bec78d724f9bdbd",
+    "MMArguments.h": "0d88a49536a13b192c089d1c883d23b517c8fe8a0d5e48a2c35de2692e0d0001",
+    "matchmaker.h": "8ddac55f26133f914079aa52eae91ed81d5e9abe1b925f8f2a7a2f2234eef8c6"
+  },
+  "git_blobs": {
+    "main.cpp": "0a6675daeef382dce536e015e12f62fb2d480d64",
+    "cudaBFS.cu": "e77efb7fd7c264bdc999e418ca58d23f20f3e94b",
+    "cudaBFS.h": "114696c1dce408c81db90c676f01f1f2c9b64a34",
+    "LICENSE.txt": "ccd431a2044c1e86c5b59e1000ddc7d1a8ec2cc8",
+    "README.txt": "7cbb245b871ccf99e97712d83d5e84c2ea7e6e17",
+    "MMArguments.h": "b7ce627948a52c950c993e6de3dcdb054ed2f67a",
+    "matchmaker.h": "c5e6b385a8cfd292b8a5b4111f3a44295855d347"
+  },
+  "gpl_text": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+}

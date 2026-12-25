@@ -1,0 +1,77 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "Default Config",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "KAMINPAR_64BIT_IDS": "OFF",
+                "KAMINPAR_64BIT_EDGE_IDS": "OFF",
+                "KAMINPAR_64BIT_NODE_IDS": "OFF",
+                "KAMINPAR_64BIT_WEIGHTS": "OFF"
+            }
+        },
+        {
+            "name": "distributed",
+            "displayName": "Default Config for dKaMinPar",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "KAMINPAR_BUILD_DISTRIBUTED": "ON",
+                "KAMINPAR_64BIT_IDS": "OFF",
+                "KAMINPAR_64BIT_EDGE_IDS": "OFF",
+                "KAMINPAR_64BIT_NODE_IDS": "OFF",
+                "KAMINPAR_64BIT_WEIGHTS": "ON"
+            }
+        },
+        {
+            "name": "memory",
+            "displayName": "Default Config for KaMinPar with Memory Optimizations",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "KAMINPAR_64BIT_EDGE_IDS": "ON",
+                "KAMINPAR_64BIT_WEIGHTS": "ON"
+            }
+        },
+        {
+            "name": "distributed-memory",
+            "displayName": "Default Config for dKaMinPar with Memory Optimizations",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "KAMINPAR_BUILD_DISTRIBUTED": "ON",
+                "KAMINPAR_64BIT_IDS": "OFF",
+                "KAMINPAR_64BIT_EDGE_IDS": "ON",
+                "KAMINPAR_64BIT_NODE_IDS": "OFF",
+                "KAMINPAR_64BIT_WEIGHTS": "ON",
+                "KAMINPAR_64BIT_LOCAL_WEIGHTS": "ON"
+            }
+        },
+        {
+            "name": "stats",
+            "displayName": "Default Config for KaMinPar with Statistics",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "KAMINPAR_ENABLE_STATISTICS": "ON",
+                "KAMINPAR_ENABLE_HEAP_PROFILING": "ON"
+            }
+        },
+
+        {
+            "name": "default-stats",
+            "inherits": ["default", "stats"]
+        },
+        {
+            "name": "memory-stats",
+            "inherits": ["memory", "stats"]
+        },
+        {
+            "name": "distributed-stats",
+            "inherits": ["distributed", "stats"]
+        }
+    ]
+}

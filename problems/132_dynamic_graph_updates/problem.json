@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "dynamic_graph_updates",
+  "name": "Incrementally update connectivity or centrality",
+  "category": "connectivity",
+  "problem_statement": "Apply an ordered batch of edge insertions/deletions to a simple graph and return the initial state plus every incremental state. Preserve all typed IDs. Connectivity uses original dynamic weak/undirected components; undirected unweighted betweenness supports insertions only and returns unnormalized unordered-pair scores. Drop initial loops and collapse parallel edges; reject ineffective updates and update loops. No dynamic PageRank implementation is claimed.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "either",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Apply an ordered batch of edge insertions/deletions to a simple graph and return the initial state plus every incremental state. Preserve all typed IDs. Connectivity uses original dynamic weak/undirected components; undirected unweighted betweenness supports insertions only and returns unnormalized unordered-pair scores. Drop initial loops and collapse parallel edges; reject ineffective updates and update loops. No dynamic PageRank implementation is claimed."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "description": "mode",
+      "default": "connected_components",
+      "allowed_values": [
+        "connected_components",
+        "weakly_connected_components",
+        "betweenness"
+      ]
+    },
+    {
+      "name": "updates",
+      "type": "array",
+      "required": true,
+      "description": "updates"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "states",
+      "type": "table",
+      "description": "Initial and incremental states."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Apply an ordered batch of edge insertions/deletions to a simple graph and return the initial state plus every incremental state. Preserve all typed IDs. Connectivity uses original dynamic weak/undirected components; undirected unweighted betweenness supports insertions only and returns unnormalized unordered-pair scores. Drop initial loops and collapse parallel edges; reject ineffective updates and update loops. No dynamic PageRank implementation is claimed.",
+    "exactness": "parameter_dependent",
+    "normalization": "Apply an ordered batch of edge insertions/deletions to a simple graph and return the initial state plus every incremental state. Preserve all typed IDs. Connectivity uses original dynamic weak/undirected components; undirected unweighted betweenness supports insertions only and returns unnormalized unordered-pair scores. Drop initial loops and collapse parallel edges; reject ineffective updates and update loops. No dynamic PageRank implementation is claimed.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import math
 
-import networkx as nx
-import numpy as np
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -23,6 +21,9 @@ def _pagerank(
     dangling=None,
     backend,
 ):
+    import networkx as nx
+    import numpy as np
+
     if not 0 <= alpha < 1 or tolerance <= 0:
         raise GraphMineError("PageRank needs 0<=alpha<1 and positive tolerance")
     try:
@@ -220,6 +221,8 @@ def personalized_pagerank(graph, args, work, backend="networkx"):
     quality="numerical",
 )
 def betweenness(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     weighted = args["weight_mode"] == "edge_weight"
     g = simple(
         graph, directed=True, weighted=weighted, nonnegative=True, aggregation="min"
@@ -307,6 +310,8 @@ def degree(graph, args, work, backend="networkx"):
     },
 )
 def link_prediction(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     g = simple(graph)
     if args["candidate_pairs"] is None:
         pairs = (

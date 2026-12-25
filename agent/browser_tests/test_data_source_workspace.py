@@ -8,6 +8,7 @@ import pytest
 import httpx
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
+from test_connection_setup import connection_menu
 import test_database_roundtrip as fixtures
 
 loading_browser = fixtures.loading_browser
@@ -16,13 +17,20 @@ click, wait, screenshot = fixtures.click, fixtures.wait, fixtures.screenshot
 pytestmark = fixtures.pytestmark
 
 
+def select_demo(browser):
+    # Other verified datasets can appear ahead of the disposable transfer graph.
+    wait(browser, "document.querySelector('#database-source option[value=local-transfers]') && !document.getElementById('database-source').disabled")
+    Select(browser.find_element(By.ID, "database-source")).select_by_value("local-transfers")
+    wait(browser, "document.querySelectorAll('#database-health [data-state=connected]').length===2 && !document.getElementById('preview-cypher').disabled")
+
+
 def open_source(browser, server):
     browser.get(server.url)
     browser.execute_script("localStorage.setItem('graphmine.apiToken', 'test-secret')")
     browser.refresh()
     wait(browser, "GraphMineWorkspace.state.caps && !GraphMineWorkspace.state.busy")
     click(browser, "nav-database")
-    wait(browser, "document.querySelectorAll('#database-health [data-state=connected]').length===2")
+    select_demo(browser)
 
 
 def open_benchmark(browser, server, identifier):
@@ -48,7 +56,7 @@ def test_source_layout_connection_checks_and_upload(loading_browser, database_se
     browser.refresh()
     wait(browser, "GraphMineWorkspace.state.caps && !GraphMineWorkspace.state.busy")
     click(browser, "open-database-workspace")
-    wait(browser, "document.querySelectorAll('#database-health [data-state=connected]').length===2")
+    select_demo(browser)
     assert Select(browser.find_element(By.ID, "database-source")).first_selected_option.get_attribute("value") == "local-transfers"
     assert not browser.find_elements(By.ID, "open-connectors")
     assert browser.execute_script("""
@@ -61,11 +69,10 @@ def test_source_layout_connection_checks_and_upload(loading_browser, database_se
     assert browser.find_element(By.CSS_SELECTOR, ".source-upload-zone").is_displayed()
     assert not browser.find_element(By.ID, "source-database-panel").is_displayed()
     click(browser, "source-database-tab")
-    if width <= 600:
-        browser.find_element(By.CSS_SELECTOR, ".source-connection-details summary").click()
+    connection_menu(browser)
     click(browser, "add-connection")
     assert browser.find_element(By.ID, "connection-neo4j-uri").is_displayed()
-    assert not browser.find_elements(By.ID, "connection-type")
+    assert Select(browser.find_element(By.ID, "connection-type")).first_selected_option.get_attribute("value") == "neo4j"
     screenshot(browser, f"paired-connection-{width}.png")
     assert browser.execute_script("return document.getElementById('database-workspace').scrollWidth <= document.getElementById('database-workspace').clientWidth")
 
@@ -73,6 +80,7 @@ def test_source_layout_connection_checks_and_upload(loading_browser, database_se
 def test_query_reopens_in_current_chat_and_preserves_draft(loading_browser, database_server):
     browser = loading_browser
     open_source(browser, database_server)
+    fixtures.transfers_query(browser)
     click(browser, "preview-cypher")
     wait(browser, "document.getElementById('database-preview-count').textContent.includes('8 nodes')")
     assert browser.find_element(By.ID, "query-domain").is_displayed()
@@ -110,6 +118,8 @@ def test_query_reopens_in_current_chat_and_preserves_draft(loading_browser, data
 def test_connect_and_save_local_database_pair(loading_browser, database_server):
     browser = loading_browser
     open_source(browser, database_server)
+    fixtures.transfers_query(browser)
+    connection_menu(browser)
     click(browser, "add-connection")
     click(browser, "connection-use-sql")
     sql = urlsplit(os.environ["GRAPHMINE_DEMO_SQL_DSN"])
@@ -118,7 +128,7 @@ def test_connect_and_save_local_database_pair(loading_browser, database_server):
         "connection-host": sql.hostname, "connection-port": str(sql.port),
         "connection-database": sql.path.lstrip("/"), "connection-username": unquote(sql.username),
         "connection-password": unquote(sql.password),
-        "connection-neo4j-uri": "bolt://127.0.0.1:17687",
+        "connection-neo4j-uri": f"bolt://127.0.0.1:{os.getenv('GRAPHMINE_DEMO_BOLT_PORT', '17687')}",
         "connection-neo4j-password": os.environ["GRAPHMINE_DEMO_NEO4J_PASSWORD"],
     }
     for identifier, value in values.items():
@@ -126,8 +136,9 @@ def test_connect_and_save_local_database_pair(loading_browser, database_server):
         field.clear(); field.send_keys(value)
     click(browser, "save-connection-settings")
     wait(browser, "document.getElementById('connection-editor')===null")
-    assert Select(browser.find_element(By.ID, "database-source")).first_selected_option.text == "Another local database"
+    assert Select(browser.find_element(By.ID, "database-source")).first_selected_option.text == "Another local database · Neo4j"
     wait(browser, "document.querySelectorAll('#database-health [data-state=connected]').length===2")
+    connection_menu(browser)
     click(browser, "edit-connection")
     wait(browser, "document.getElementById('connection-editor')!==null")
     assert browser.find_element(By.ID, "connection-password").get_attribute("value") == ""
@@ -193,12 +204,13 @@ def test_imported_dataset_preview_and_chat(loading_browser, database_server, dat
     browser = loading_browser
     open_benchmark(browser, database_server, dataset)
     wait(browser, "document.getElementById('preview-cypher').disabled === false")
+    connection_menu(browser)
     wait(browser, "document.getElementById('benchmark-schema-image')?.naturalWidth > 0")
     assert browser.find_element(By.CSS_SELECTOR, "a.benchmark-attribution[href*='/workloads/']").is_displayed()
+    browser.find_element(By.CSS_SELECTOR, ".workspace-connection-menu > summary").click()
     editor = browser.find_element(By.ID, "cypher-editor")
-    query = editor.get_attribute("value").replace("LIMIT 1000", "LIMIT 10")
     editor.clear()
-    editor.send_keys(query)
+    editor.send_keys("MATCH p = (a)-[r]->(b) RETURN p LIMIT 10")
     click(browser, "preview-cypher")
     wait(browser, "document.getElementById('source-continue').hidden === false")
     assert "10 relationships" in browser.find_element(By.ID, "database-preview-count").text
@@ -228,6 +240,7 @@ def test_imported_dataset_preview_and_chat(loading_browser, database_server, dat
 def test_successive_attribute_fetches_save_the_union_in_one_version(loading_browser, database_server):
     browser = loading_browser
     open_source(browser, database_server)
+    fixtures.transfers_query(browser)
     Select(browser.find_element(By.ID, "query-graph-direction")).select_by_value("undirected")
     click(browser, "preview-cypher")
     wait(browser, "document.getElementById('source-continue').hidden === false")
@@ -235,7 +248,7 @@ def test_successive_attribute_fetches_save_the_union_in_one_version(loading_brow
     wait(browser, "GraphMineWorkspace.state.active && !document.getElementById('database-workspace')")
     browser.execute_script("document.getElementById('device').value='cpu'; document.getElementById('device').dispatchEvent(new Event('change', {bubbles:true}))")
     browser.find_element(By.ID, "question").send_keys("Find the densest subgraph.")
-    click(browser, "plan-question")
+    fixtures.open_dense_result(browser)
     wait(browser, "GraphMineWorkspace.state.record?.status==='completed' && GraphMineWorkspace.state.resultView?.graph_available && GraphMineWorkspace.state.cy?.nodes().length")
     click(browser, "enrich-attributes")
     wait(browser, "document.getElementById('enrichment-dialog')?.open")
@@ -280,7 +293,8 @@ def test_published_neo4j_schemas_change_with_dataset(loading_browser, database_s
     assert not browser.find_elements(By.ID, "source-datasets-tab")
     for identifier, title in [("yelp", "Yelp"), ("movielens-32m", "MovieLens 32M"), ("movielens-genome", "MovieLens Tag Genome"), ("ldbc-snb", "LDBC SNB")]:
         Select(browser.find_element(By.ID, "database-source")).select_by_value("benchmark-" + identifier)
-        wait(browser, f"document.getElementById('benchmark-schema-image').alt.startsWith({json.dumps(title)}) && document.getElementById('benchmark-schema-image').naturalWidth>0")
+        connection_menu(browser)
+        wait(browser, f"document.getElementById('benchmark-schema-image')?.alt.startsWith({json.dumps(title)}) && document.getElementById('benchmark-schema-image').naturalWidth>0")
         assert browser.find_elements(By.ID, "download-benchmark-schema") == []
         assert browser.find_elements(By.ID, "zoom-benchmark-schema") == []
         assert browser.find_elements(By.CSS_SELECTOR, ".benchmark-toolbar") == []

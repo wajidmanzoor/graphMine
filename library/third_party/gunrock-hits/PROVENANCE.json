@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/gunrock/gunrock",
+  "commit": "386d04450b9ae11097e9789a648042d4d310f199",
+  "archive": "https://codeload.github.com/gunrock/gunrock/tar.gz/386d04450b9ae11097e9789a648042d4d310f199",
+  "archive_sha256": "4cc16c7a47c6f8b4bb6b747f2438740f4120f1bb62c924043f2049a9d0c6e7d4",
+  "snapshot": "problems/_sources/gunrock_legacy-386d04450b9a",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/gunrock_legacy-386d04450b9a/LICENSE.TXT",
+  "entrypoint": "gunrock/app/hits/hits_app.cu calls hits<int, int, double> with L1 normalization via hits_app.cuh",
+  "scope": "Explicit legacy Gunrock HITS on 2..64 vertices with at least one non-loop arc, tolerance 1e-12..1e-6 and 1..10000 iterations. Outputs require unit L1 masses, a checked two-vector residual and an independent dominant singular-value bound. Oscillating or prematurely stopped scores fail closed.",
+  "normalization": "Use the native HITS topology. Preserve directed arcs, expand undirected pairs, drop loops, collapse duplicates and ignore weights. Uniform initialization of both vectors.",
+  "certificate": "Test the original scores without modification. Require both normalized fixed-point equations within the requested combined L1 residual. Apply Sylvester’s criterion in exact integers to a conservative shift of the adjacency Gram matrix to bound the leading singular value relative to the returned Rayleigh quotient.",
+  "build": "Unmodified snapshot compiled with the same pinned CUDA 10.2 compute_52 PTX toolchain, ModernGPU, RapidJSON and CUB as Gunrock GTF.",
+  "patches": [],
+  "prior_counterexamples": "docs-internal/extension/gunrock_hits_screen.json"
+}

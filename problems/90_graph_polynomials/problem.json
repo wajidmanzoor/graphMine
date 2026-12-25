@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_polynomials",
+  "name": "Chromatic and Tutte polynomials",
+  "category": "structure",
+  "problem_statement": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "chromatic",
+      "allowed_values": [
+        "chromatic",
+        "tutte"
+      ],
+      "description": "mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "expression",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    },
+    {
+      "name": "terms",
+      "type": "table",
+      "description": "Typed table port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Chromatic P_G(q)=number of proper q-colorings.",
+    "exactness": "exact",
+    "normalization": "Exact symbolic chromatic or Tutte polynomial of simple undirected topology. Drop loops and collapse parallel edges before evaluation; weights are ignored. Return a SymPy polynomial expression with integer coefficient terms. Exponential computation; empty graph has polynomial one.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

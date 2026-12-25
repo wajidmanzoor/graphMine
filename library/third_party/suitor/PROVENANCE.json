@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/ECP-ExaGraph/bMatching",
+  "commit": "fee845cf7949a4947197cc93487634276bf69925",
+  "archive": "https://codeload.github.com/ECP-ExaGraph/bMatching/tar.gz/fee845cf7949a4947197cc93487634276bf69925",
+  "archive_sha256": "728f96de1f4e13d81c859789db1006379bea4884c8ed17f4da1bfd5d88392c5d",
+  "license": "BSD-3-Clause",
+  "license_file": "upstream/LICENSE.md",
+  "paper": "https://doi.org/10.1137/15M1026304",
+  "csv_id": 327,
+  "source_basis": "Repository README cites the CSV paper, names the PNNL and Purdue authors and identifies b-Suitor. The PNNL project page for the separate Kepler implementation offers code on request only. No row 332 claim.",
+  "entrypoint": "bSuitorD.cpp bSuitorBPQD, type 1, stepM 3, verbose false, b(v)=1",
+  "scope": "Explicit approximate matching with original bSuitorBPQD on one CPU thread, b=1 at every vertex. Undirected, 2..4096 vertices and 1..65536 simple edges. Drop loops, keep the heaviest parallel weight and omit zero offers. Positive integer ranks preserve comparisons and ties. Verify mutual partners, original weights and a half-approximation certificate on every result.",
+  "patches": [
+    {
+      "path": "release-arrays.patch",
+      "scope": "Correct mismatched scalar deletes and release all queue arrays in the cleanup epilogue. No matching or queue-processing steps changed. Applied only in the build tree."
+    }
+  ],
+  "adapter": "Value-initialized private scratch. One OpenMP thread. Borrowed CSR storage detached before original destructor. Caller-owned single-entry heaps. No use of the example driver, matrix file parser or allocating bSuitor wrapper."
+}

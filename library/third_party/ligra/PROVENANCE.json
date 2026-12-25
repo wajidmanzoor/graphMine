@@ -1,0 +1,30 @@
+{
+  "commit": "8763202ef09ebf8c5f7d7787cf72f3ca55efbe4c",
+  "source_url": "https://github.com/jshun/ligra",
+  "archive_url": "https://codeload.github.com/jshun/ligra/tar.gz/8763202ef09ebf8c5f7d7787cf72f3ca55efbe4c",
+  "archive_sha256": "a7d47ffc1f62dfb4ccca089e318e05af072758c362f478a16f56f3237be6fdaf",
+  "license": "MIT",
+  "license_file": "upstream/LICENSE",
+  "source_form": "unchanged pinned upstream snapshot",
+  "patches": [],
+  "build": "Sequential C++17 with LONG and BYTERLE. Original Triangle.C CLI and original BFS.C::Compute in separate workers. Optional sequential component worker with -fwrapv and -fno-strict-aliasing for packed flags on GCC and Clang.",
+  "build_compatibility": {
+    "file": "library/runtime/thirdparty/ligra_compat.hpp",
+    "purpose": "Compiler pre-include of cstdint/climits supplies standard declarations missing under modern libstdc++; no algorithm source or behavior change."
+  },
+  "bfs": {
+    "entrypoint": "apps/BFS.C::Compute",
+    "scope": "Explicit sequential Ligra direction-optimizing BFS. 1..64 sources, up to 1000000 vertices, 8000000 normalized arcs, 2000000 source-vertex pairs and 16000000 source-arc pairs. Full search per source, then depth projection and optional nearest-source merge.",
+    "result_adapter": "After including Ligra framework headers, the application-only release hook copies Parents then calls std::free. Only this final free call is in scope. Original source, search and direction switching are unchanged."
+  },
+  "components": {
+    "entrypoints": {
+      "ligra-bfs-cc": "apps/BFSCC.C::Compute",
+      "ligra-shortcut": "apps/Components-Shortcut.C::Compute",
+      "ligra-label-propagation": "apps/Components.C::Compute"
+    },
+    "scope": "Explicit CPU weak components on 1..4096 vertices and up to 65536 records. Take the undirected projection, drop loops, collapse parallel edges and ignore weights. Verify each group is connected and each edge stays inside a group.",
+    "worker": "graphmine-worker-ligra-components",
+    "result_adapter": "Observe final IDs or Parents immediately before the original free call. Do not copy prevIDs. The observer is scoped to the three application includes. Header allocations and releases retain their normal ABI."
+  }
+}

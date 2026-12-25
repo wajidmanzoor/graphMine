@@ -1,0 +1,19 @@
+{
+  "commit": "d91ff3ac896a90a3ea7b71e9251d5e79f67f8c6c",
+  "archive_sha256": "e4e2c7e9af66de75e9cab903540bc8e07ca085cfd111487e73e5c38aa165341f",
+  "files": {
+    "README.md": "7deef82140123598d284022d939db4e635248b4746b443595a7b8ce81b49f851",
+    "non-stream/api.cuh": "3e56873e1e2aa1d05d19474de7c85d36d1f3d01c2f08f829a5202472af5e86dc",
+    "non-stream/functions.cuh": "b845cb6cca9bb8448706a59f93bdf6dbb2df6451df1e64b5191cdd8a1d9d1091",
+    "non-stream/gpu_graph.cuh": "f43aff77a1dbfcbf1afeec7f0e8ce8e3be5ed1c5194105e8d360f6829fc2a314",
+    "non-stream/graph.h": "1054545b4cb0007b96a1df7be31d4c66bd65f32fbcb52ff5b412e7aa052fd5d7",
+    "non-stream/graph.hpp": "966294dade245577d4d7ea988db4d0f12d005d7a9b923de4da07da06aa351ccd",
+    "non-stream/header.h": "4f0f03c48bc48c57dc821e404b0753f81e5c3d21fb7024c7e7742a72ee9d5dca",
+    "non-stream/herror.h": "3414efc9ec7d105d7138689ca00404f0345c1b64beec14e65988fc5c440d4cd6",
+    "non-stream/main.cu": "b62d590073212cad2e04be8f7f77a73c4d475997346d43fde51cfde843568ae4",
+    "non-stream/sample_class.cuh": "b982fbe303c231a0fa16fccbe9430998f56fc641e95a469bcc2a4074b087324d",
+    "non-stream/sampler.cuh": "a587e8aec488e7997a5ee2b6375c2c25873d59aeb127f1c6273ef50329f002a5",
+    "non-stream/util.h": "7f8adb05ca58ce20294d329b588613fa66a0a377ad27b6fa58551559552e30c9",
+    "non-stream/wtime.h": "eeba9f468f563dcbcfedf15275fae03eec0b1c968f8637c7d9fbc71b9065b64f"
+  }
+}

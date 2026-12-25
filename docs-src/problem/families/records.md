@@ -1,6 +1,6 @@
 # Look up records
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Which stored records or connections match my request? Look up, filter and summarize stored vertex and edge records, including bounded connection queries and extraction by record selectors. Path queries overlap with paths, and graph extraction overlaps with preparation; choose this family when the goal is retrieving records satisfying a request.
 
@@ -32,13 +32,13 @@ R is a collection of original records; each P is a declared predicate.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`common-neighbors`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`edge-filter`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`graph-aggregate`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`neighbors`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`node-lookup`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`query-paths`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
-| [`query-subgraph`](../explorer.md#problem/graph_record_queries) | `cpp` | — | Exact |
+| [`common-neighbors`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (python; optional), `python` (python; optional) | — | Exact |
+| [`edge-filter`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (python; optional) | — | Exact |
+| [`graph-aggregate`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (python; optional) | — | Exact |
+| [`neighbors`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (python; optional), `python` (python; optional) | `libcugraph-k-hop` | Exact |
+| [`node-lookup`](../explorer.md#problem/graph_record_queries) | `cpp`, `python` (python; optional) | — | Exact |
+| [`query-paths`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (python; optional), `python` (python; optional) | — | Exact |
+| [`query-subgraph`](../explorer.md#problem/graph_record_queries) | `cpp`, `networkx` (python; optional), `python` (python; optional) | — | Exact |
 
 **`common-neighbors`** — Native intersection of direct filtered neighbor sets, preserving the declared direction and self-loop adjacency meaning. Typed entity IDs; stable original vertex order. Complete count with explicitly capped collections.
 
@@ -69,4 +69,8 @@ The [problem details](../explorer.md#problem/graph_record_queries) list required
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- common_neighbors — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- ego_graph / bfs_layers — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- all_simple_paths / all_shortest_paths — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- subgraph / edge_subgraph / ego_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Original one-hop neighbor enumeration after declared record selection. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).

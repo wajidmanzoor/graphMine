@@ -1,0 +1,98 @@
+--- a/IM.h
++++ b/IM.h
+@@ -12,5 +12,5 @@
+ #include "kernels.h"
+-#include "./cub-1.8.0/cub/cub.cuh"
++#include <cub/cub.cuh>
+ 
+-#define MAX_NUMBER_OF_RR_SETS 30000000
++#define MAX_NUMBER_OF_RR_SETS 1048576
+ 
+@@ -84,2 +84,4 @@
+         ~IM();
++        void graphmine_set_seed(uint32_t value) { seed = value; }
++        uint32_t graphmine_samples() { return d_n_rr_sets[0]; }
+         double maximizeInfluence(int budget, std::vector<int>& seed_set, bool IC=true);
+--- a/IM.cu
++++ b/IM.cu
+@@ -5,2 +5,3 @@
+ #include <numeric>
++#include <stdexcept>
+ 
+@@ -65,3 +66,3 @@
+     // allocate 90% of the remaining free memory for random RR sets
+-    d_rr_sets = thrust::device_vector<uint32_t>((l_free/sizeof(uint32_t)/10)*9, 0);
++    d_rr_sets = thrust::device_vector<uint32_t>(40ULL*1024*1024, 0);
+ }
+@@ -105,3 +106,3 @@
+             );
+-            cudaDeviceSynchronize();
++            HANDLE_ERROR(cudaDeviceSynchronize());
+         }
+@@ -113,2 +114,4 @@
+ {
++    if (n_req > MAX_NUMBER_OF_RR_SETS || N_BLOCKS < 1 || N_BLOCKS > 65536)
++        throw std::runtime_error("gIM reverse sample storage limit");
+     seed += 2;
+@@ -154,6 +157,6 @@
+     }
+-    cudaDeviceSynchronize();
++    HANDLE_ERROR(cudaDeviceSynchronize());
+     if(d_rr_atomic_offset[0] > d_rr_sets.size()){
+         std::cout << "Global memory is not large enough to store all required RR sets!" << std::endl;
+-        exit(0);
++        exit(EXIT_FAILURE);
+     }
+@@ -176,3 +179,3 @@
+             std::cout << "Required number of RR sets exceeded MAX_NUMBER_OF_RR_SETS" << std::endl;
+-            exit(0);
++            exit(EXIT_FAILURE);
+         }
+@@ -182,3 +185,3 @@
+             std::cout << "Heap size on GPU is too small!" << std::endl;
+-            exit(0);
++            exit(EXIT_FAILURE);
+         }
+--- a/kernels.cu
++++ b/kernels.cu
+@@ -9,3 +9,3 @@
+ #include <curand_kernel.h>
+-#include "./cub-1.8.0/cub/cub.cuh"
++#include <cub/cub.cuh>
+ 
+@@ -87,3 +87,5 @@
+ 	// todo: determine the exit condition -> is this already done?
++	__syncwarp();
+ 	while(q_tail < n_req_rr_sets){
++		__syncwarp();
+ 		rr_cnt++;
+@@ -146,3 +148,3 @@
+ 					uint32_t dst = dests[offset + i];
+-					if( (visited_flags[dst/32] & (1 << (dst%32))) == 0 ){
++					if( (atomicOr(&visited_flags[dst/32], 0u) & (1 << (dst%32))) == 0 ){
+ 						atomicOr(&visited_flags[dst/32], 1 << (dst%32));
+@@ -240,3 +242,3 @@
+ 				uint32_t temp = local_block_buffer->buffer[i];
+-				visited_flags[temp/32] = 0;
++				atomicExch(&visited_flags[temp/32], 0u);
+ 				rr_sets[offset + j] = temp;
+@@ -367,3 +369,5 @@
+ 	// produce RR set until the total number of RR sets exceeds n_req_rr_sets
++	__syncwarp();
+ 	while( sh_found_edge  < n_req_rr_sets){
++		__syncwarp();
+ 		rr_cnt++;
+@@ -440,3 +444,3 @@
+ 					uint32_t dst = dests[offset + i];
+-					if( (visited_flags[dst/32] & (1 << (dst%32))) == 0 ){
++					if( (atomicOr(&visited_flags[dst/32], 0u) & (1 << (dst%32))) == 0 ){
+ 						atomicOr(&visited_flags[dst/32], 1 << (dst%32));
+@@ -458,2 +462,3 @@
+ 		} // end of producing a single RR set
++		__syncwarp();
+ 
+@@ -480,3 +485,3 @@
+ 				uint32_t temp = local_block_buffer->buffer[i];
+-				visited_flags[temp/32] = 0;
++				atomicExch(&visited_flags[temp/32], 0u);
+ 				rr_sets[offset + j] = temp;

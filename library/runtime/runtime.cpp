@@ -1,3 +1,6 @@
+#include "thirdparty/ligra_components.hpp"
+#include "thirdparty/graphminer.hpp"
+#include "thirdparty/gunrock.hpp"
 #include "graphmine/runtime.hpp"
 
 #include <openssl/sha.h>
@@ -9,11 +12,57 @@
 
 #include "catalog_data.hpp"
 #include "internal.hpp"
+#include "thirdparty/graphblast.hpp"
+#include "thirdparty/gpu_paths.hpp"
 #include "representation_cache.hpp"
 #include "bipartite_input.hpp"
 
 namespace graphmine::runtime {
 namespace {
+// Planning and both dispatch loops must agree on opt-in profiles. In
+// particular, never choose a learned CPU profile as a fallback for an exact one.
+std::string structured_gpu_reason(const std::string& problem, const json::object& parameters,
+                                  const std::string& backend) {
+  if (problem == "hypergraph-partitioning") {
+    if (!parameters.contains("solution_quality") || parameters.at("solution_quality") != "approximate")
+      return "GPU hypergraph partitioning requires solution_quality=approximate";
+    if (backend == "fastpartitioner" && parameters.contains("objective") &&
+        parameters.at("objective") != "cut_net")
+      return "GPU cut-net refinement requires objective=cut_net";
+    if (backend == "axoncuda" && (!parameters.contains("objective") ||
+        parameters.at("objective") != "connectivity_minus_one"))
+      return "AxonCUDA requires objective=connectivity_minus_one";
+    return {};
+  }
+  if (problem == "knn-graph" && parameters.contains("search_mode") &&
+      parameters.at("search_mode") == "approximate") return {};
+  return "Structured GPU execution requires approximate k-NN or approximate hypergraph partitioning";
+}
+
+bool explicit_backend_required(const std::string& problem, const std::string& id) {
+  return id == "lemon-karp-mmc" || id == "lemon-howard-mmc" || id == "boost-boykov-kolmogorov" ||
+         id == "boost-ranked-closeness" ||
+         id == "networkit-sampled-betweenness" || id == "networkit-kadabra" || id == "networkit-kemeny" ||
+         id == "networkit-current-flow" || id == "igraph-effective-size" ||
+         id == "libcugraph-cut-statistics" || id == "libcugraph-hungarian" ||
+         id == "libcugraph-simple-cycles" ||
+         id == "libcugraph-erdos-renyi" || (id == "libcugraph" && problem == "local-clustering-coefficient") ||
+         id == "libcugraph-cosine-neighborhood-link" || id == "libcugraph-multi-source-bfs" ||
+         (id == "libcugraph" && (problem == "topological-sort" || problem == "weighted-matching" ||
+                                  problem == "graph-coarsening")) ||
+         graphmine_ligra_components::accepts(id) ||
+         (id == "ligra" && problem == "breadth-first-search") ||
+         (id == "gbbs" && (problem == "graph-spanners" || problem == "k-truss" || problem == "set-cover" || problem == "densest-subgraph")) ||
+         id == "gbbs-parhac" || id == "parhac" ||
+         id == "ligra-luby" || id == "suitor" || id == "matchbox-suitor" || id == "arb-nucleus" || id == "peregrine" || id == "ppscan" || id == "gorder" || id == "snap" || id == "flowcutter" || id == "planarity-suite" || id == "ortools" ||
+         id == "gthinker-mce" || id == "quickplus" || id == "ripples-tim-plus" || id == "c-saw" || id == "nextdoor" || id == "skywalker" || id == "component-mvc" || id == "parallel-mvc" || id == "galois-mis" || id == "galois-mst" ||
+         id == "gunrock-hits" || id == "gunrock-gtf" || id == "hornet-ktruss" || id == "hyperblocker" || id == "dygrass" || id == "sgmgpu" || id == "egsm" || id == "vlsi-steiner" || id == "matchmaker2" || id == "topogpu" || id == "wbpr" || id == "mg-mis" || id == "curipples" || id == "gim" || id == "mbe-gpu-bitset" || id == "axoncuda" || id == "ghypart" || id == "fastpartitioner" || id == "bootcmatchg" || id == "graphvite" || id == "gpusteiner" || id == "fast-bcc-on-gpus" || id == "nvgraph" ||
+         id == "gpugraphlayout" || id == "graphbplus" || id == "ecl-sgb" ||
+         id == "ecl-cc" || id == "ecl-mis" || graphmine_graphminer::supported(id) ||
+         id == "cuda-floyd-warshall" || id == "hornet" || id == "gardenia" ||
+         id == "graphblast" || id == "gunrock" || id == "gunrock-legacy";
+}
+
 json::value sorted_json(const json::value& value) {
   if (value.is_array()) {
     json::array result;
@@ -86,13 +135,12 @@ json::object backend_capabilities(const json::object& request) {
   work.input_graph = graph.get();
   if (problem == "maximal-bicliques")
     parameters = resolve_biclique_parameters(*graph, parameters);
-  const auto gpu_reason = graph ? gpu_support_reason(problem, *graph, parameters)
-                                : "This structured-input profile has a native CPU implementation";
+  const auto graph_reason = graph ? gpu_support_reason(problem, *graph, parameters) : std::string{};
   // CPU requests do not initialize CUDA, even when gathering telemetry.
   const bool available = policy != "cpu" && gpu_available(static_cast<int>(ordinal));
   json::array candidates;
   std::string selected;
-  bool cpu_feasible = false;
+  std::string cpu_selected;
   for (const auto& row : card.at("backends").as_array()) {
     const auto& backend = row.as_object();
     const auto id = string(backend.at("id"), "backend id");
@@ -107,9 +155,12 @@ json::object backend_capabilities(const json::object& request) {
         id == "ecl-maxflow" ? 1000000ULL : id == "hungarian-cuda" ? 128ULL : INT32_MAX - 1ULL;
     const std::uint64_t max_edges = cpu ? UINT64_MAX :
         id == "ecl-maxflow" ? 5000000ULL : (INT32_MAX - 1ULL) / 2;
+    const auto gpu_reason = graph ? graph_reason : structured_gpu_reason(problem, parameters, id);
     std::string reason;
     if (!compiled) reason = "not_compiled";
     else if (!admitted) reason = "not_admitted";
+    else if (requested == "auto" && explicit_backend_required(problem, id))
+      reason = "explicit_backend_required";
     else if ((policy == "cpu" && !cpu) || (policy == "gpu" && cpu)) reason = "device_policy";
     else if (graph && (graph->vertex_count() > max_vertices || graph->edge_count() > max_edges))
       reason = "size_or_index_limit";
@@ -130,11 +181,11 @@ json::object backend_capabilities(const json::object& request) {
                                       {"compiled", compiled}, {"admitted", admitted},
                                       {"feasible", feasible}, {"infeasible_reason", reason},
                                       {"limits", json::object{{"n", max_vertices}, {"m", max_edges}}}});
-    if (id == "cpp") cpu_feasible = feasible;
+    if (cpu && feasible && cpu_selected.empty()) cpu_selected = id;
     if (feasible && ((requested != "auto" && requested == id) ||
                      (requested == "auto" && !cpu && selected.empty()))) selected = id;
   }
-  if (requested == "auto" && selected.empty() && cpu_feasible) selected = "cpp";
+  if (requested == "auto" && selected.empty()) selected = cpu_selected;
   return {{"problem", problem}, {"topic_id", card.at("topic_id")},
           {"family", card.at("family")}, {"input_kind", card.at("input_kind")},
           {"input_fingerprint", work.input_fingerprint}, {"candidates", candidates},
@@ -183,19 +234,20 @@ json::object execute(const json::object& request) {
   if (problem == "maximal-bicliques")
     parameters = resolve_biclique_parameters(*graph, parameters);
   const auto gpu_reason = graph ? gpu_support_reason(problem, *graph, parameters)
-                                : "This structured-input profile has a native CPU implementation";
+                                : structured_gpu_reason(problem, parameters, backend);
   std::string selection_reason = gpu_reason;
   bool compiled = false;
+  const bool automatic = backend == "auto";
   if (backend == "auto") {
-    backend = "cpp";
+    backend.clear();
     if (policy != "cpu" && gpu_reason.empty()) {
       for (const auto& row : card.at("backends").as_array()) {
         const auto& candidate = row.as_object();
         if (candidate.at("device") == "gpu" && candidate.at("compiled").as_bool() &&
             gpu_available(device)) {
           const auto id = string(candidate.at("id"), "backend id");
-          if (!admitted(id)) continue;
-          const auto reason = backend_support_reason(problem, id, *graph, parameters, work);
+          if (!admitted(id) || explicit_backend_required(problem, id)) continue;
+          const auto reason = graph ? backend_support_reason(problem, id, *graph, parameters, work) : std::string{};
           if (!reason.empty()) {
             selection_reason = reason;
             continue;
@@ -204,40 +256,79 @@ json::object execute(const json::object& request) {
           break;
         }
       }
-      if (policy == "gpu" && backend == "cpp")
+      if (policy == "gpu" && backend.empty())
         throw Failure(selection_reason.empty() ? "backend_unavailable" : "unsupported_input",
                       selection_reason.empty()
                           ? "No compiled GPU backend and usable device for " + problem
                           : selection_reason);
     }
+    if (backend.empty() && policy != "gpu") {
+      for (const auto& row : card.at("backends").as_array()) {
+        const auto& candidate = row.as_object();
+        const auto id = string(candidate.at("id"), "backend id");
+        if (candidate.at("device") != "cpu" || !candidate.at("compiled").as_bool() || !admitted(id) ||
+            explicit_backend_required(problem, id))
+          continue;
+        auto candidate_work = work;
+        const auto reason = graph ? backend_support_reason(problem, id, *graph, parameters, candidate_work)
+                                  : std::string{};
+        if (!reason.empty()) { selection_reason = reason; continue; }
+        backend = id;
+        break;
+      }
+    }
   }
   if (policy == "gpu" && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
   bool known = false;
+  bool cpu = false;
   for (const auto& row : card.at("backends").as_array()) {
     const auto& candidate = row.as_object();
     if (candidate.at("id").as_string() == backend) {
       known = true;
+      cpu = candidate.at("device") == "cpu";
       compiled = candidate.at("compiled").as_bool();
       break;
     }
   }
+  if (automatic && !known)
+    throw Failure("backend_unavailable", "No compiled eligible native backend for " + problem);
   require(known, "Backend is not declared for this native problem");
   require(admitted(backend), "Selected backend has no admitted correctness evidence");
-  require(!((policy == "cpu" && backend != "cpp") || (policy == "gpu" && backend == "cpp")),
+  require(!((policy == "cpu" && !cpu) || (policy == "gpu" && cpu)),
           "Backend conflicts with requested device policy");
   if (!compiled) throw Failure("backend_unavailable", "Selected native backend was not compiled");
-  if (backend != "cpp" && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
+  if (!cpu && !gpu_reason.empty()) throw Failure("unsupported_input", gpu_reason);
   const auto backend_reason =
       graph ? backend_support_reason(problem, backend, *graph, parameters, work) : std::string{};
   if (!backend_reason.empty()) throw Failure("unsupported_input", backend_reason);
-  if (backend != "cpp" && !gpu_available(device))
+  if (!cpu && !gpu_available(device))
     throw Failure("backend_unavailable", "Selected CUDA device is unavailable");
   std::optional<DeviceScope> device_scope;
-  if (backend != "cpp") device_scope.emplace(device);
-  auto result = graph ? (original_extension_backend(problem, backend)
+  if (!cpu) device_scope.emplace(device);
+  auto result = graph ? (((backend == "gapbs" && problem != "betweenness-centrality") || backend == "gapbs-shiloach-vishkin")
+                            ? gapbs_extension(problem, *graph, parameters, backend, work)
+                            : (backend == "hornet" || backend == "gardenia" || backend == "graphblast" || backend == "gunrock") &&
+                              (problem == "breadth-first-search" || problem == "single-source-shortest-paths")
+                            ? gpu_paths(backend, problem == "breadth-first-search", *graph, parameters, device, work)
+                            : backend == "graphblast" && problem != "personalized-pagerank" &&
+                              problem != "seeded-local-community" &&
+                              problem != "maximal-independent-set" && problem != "vertex-coloring"
+                            ? graphblast_extension(problem, *graph, parameters, device, work)
+                            : original_extension_backend(problem, backend)
                             ? original_extension_run(problem, *graph, parameters, backend, device, work)
                             : problem_handler(problem)(*graph, parameters, backend, device, work))
-                      : input_problem_handler(problem)(request.at("graph"), parameters, work);
+                      : (problem == "frequent-subgraphs" && backend == "gbolt"
+                         ? gbolt_frequent_subgraphs(request.at("graph"), parameters, work)
+                         : problem == "knn-graph" &&
+                           (backend == "cuvs" || backend == "cuvs-cagra" || backend == "cuvs-hnsw" ||
+                            backend == "cuvs-nn-descent")
+                             ? cuvs_knn_graph(request.at("graph"), parameters, backend, device, work)
+                             : problem == "knn-graph" &&
+                               (backend == "faiss" || backend == "faiss-gpu-ivf-flat" || backend == "faiss-gpu-cagra")
+                                 ? faiss_knn_graph(request.at("graph"), parameters, backend, device, work)
+                                 : problem == "hypergraph-partitioning"
+                                 ? hypergraph_partitioning_backend(request.at("graph"), parameters, backend, work, device)
+                                 : input_problem_handler(problem)(request.at("graph"), parameters, work));
   work.tick(0);
   const auto& fingerprint = work.input_fingerprint;
   for (auto& port : result.at("ports").as_object()) {
@@ -256,12 +347,19 @@ json::object execute(const json::object& request) {
   result["implementation_sha256"] = implementation_sha256;
   result["requested_device"] = policy;
   json::object provenance{{"id", backend},
-                          {"device", backend == "cpp" ? "cpu" : "gpu"},
+                          {"device", cpu ? "cpu" : "gpu"},
                           {"implementation_language", "c++/cuda"},
                           {"python_runtime_required", false}};
   if (backend == "libcugraph") provenance["version"] = cugraph_version();
-  if (backend != "cpp") provenance["hardware"] = gpu_description(device);
-  if (policy == "auto" && backend == "cpp")
+  for (const auto& row : card.at("backends").as_array()) {
+    const auto& declared = row.as_object();
+    if (string(declared.at("id"), "backend id") != backend) continue;
+    for (const auto key : {"runtime", "language", "library", "source_commit", "quality"})
+      if (declared.contains(key)) provenance[key] = declared.at(key);
+  }
+  if (backend == "libcugraph-sampled-betweenness") provenance["version"] = cugraph_version();
+  if (!cpu) provenance["hardware"] = gpu_description(device);
+  if (policy == "auto" && cpu)
     provenance["selection_reason"] = selection_reason.empty()
                                          ? "Selected the compiled native CPU implementation"
                                          : selection_reason;

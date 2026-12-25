@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import replace
+import os
+from pathlib import Path
 
 import pytest
 from graphmine_agent.analytics_scheduler import (
@@ -12,6 +14,20 @@ from graphmine_agent.analytics_scheduler import (
     AnalyticsScheduler,
     execution_admission,
 )
+
+
+@pytest.fixture(autouse=True)
+def private_gpu_lease_directory(tmp_path, monkeypatch):
+    """Keep real flock behavior while isolating these synthetic GPU devices."""
+    from graphmine_agent.backend_learning import leases
+
+    runtime = tmp_path / "runtime"
+    (runtime / str(os.getuid())).mkdir(parents=True)
+    monkeypatch.setattr(
+        leases,
+        "Path",
+        lambda value: runtime if value == "/run/user" else Path(value),
+    )
 
 
 async def devices():
@@ -177,6 +193,20 @@ def test_workflow_admission_uses_verified_backends_and_explicit_devices():
         plan(("count", "auto"), ("gpu-only", "auto")), cards
     ) == ("gpu", {"GPU-B"})
     assert execution_admission(plan(("lookup", "gpu")), cards) == ("gpu", set())
+
+
+@pytest.mark.parametrize("backend_id", ["cpp", "networkit", "networkit-label-propagation-lpa"])
+@pytest.mark.parametrize("policy", ["auto", "cpu"])
+def test_explicit_native_cpu_backend_does_not_require_a_gpu(backend_id, policy):
+    cards = [{"id": "cpu-or-gpu", "execution": {"cpu": True, "gpu": True}, "backends": [
+        {"id": backend_id, "device": "cpu", "verified": True},
+        {"id": "libcugraph", "device": "gpu", "verified": True, "verified_devices": ["GPU-B"]},
+    ]}]
+    step = {"problem": "cpu-or-gpu", "backend": backend_id, "device": policy}
+    assert execution_admission({"device": "auto", "steps": [step]}, cards) == ("cpu", set())
+    assert execution_admission({"device": "auto", "steps": [{**step, "device": "gpu"}]}, cards) == ("gpu", set())
+    mixed = {"device": "auto", "steps": [step, {"problem": "cpu-or-gpu", "backend": "libcugraph", "device": "gpu"}]}
+    assert execution_admission(mixed, cards) == ("gpu", {"GPU-B"})
 
 
 @pytest.mark.asyncio

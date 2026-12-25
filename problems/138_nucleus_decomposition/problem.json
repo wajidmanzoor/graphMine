@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "nucleus_decomposition",
+  "name": "Find dense groups by peeling cliques",
+  "category": "dense",
+  "problem_statement": "Assign a nucleus number to every r-clique using support from s-cliques, with 2 ≤ r < s ≤ 5. Use an undirected graph, drop loops, collapse parallel edges and ignore weights. Return initial supports, exact nucleus numbers and connected nuclei at the requested positive threshold or the highest positive level. Preserve typed vertex IDs.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Require an undirected graph. Drop self-loops and collapse each unordered pair to a single adjacency.",
+      "Ignore weights, timestamps and attributes. Retain the order and exact types of external vertex IDs."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "r",
+      "type": "integer",
+      "required": false,
+      "default": 3,
+      "constraints": "2 through 4. The size of each clique being scored."
+    },
+    {
+      "name": "s",
+      "type": "integer",
+      "required": false,
+      "default": 4,
+      "constraints": "Greater than r and at most 5. The size of a supporting clique."
+    },
+    {
+      "name": "requested_k",
+      "type": "integer_or_null",
+      "required": false,
+      "default": null,
+      "constraints": "Positive integer or null. Null selects the largest positive nucleus number, if any."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "cliques",
+      "type": "table",
+      "description": "One row per r-clique with vertices, initial_support and nucleus_number."
+    },
+    {
+      "name": "s_clique_count",
+      "type": "integer",
+      "description": "Total number of supporting s-cliques before peeling."
+    },
+    {
+      "name": "maximum_nucleus_number",
+      "type": "integer",
+      "description": "Maximum nucleus number, or zero if no positive support exists."
+    },
+    {
+      "name": "selected_k",
+      "type": "integer_or_null",
+      "description": "Requested threshold, maximum positive number, or null if neither exists."
+    },
+    {
+      "name": "nuclei",
+      "type": "table",
+      "description": "One row per component at selected_k with its vertices, zero-based clique_indices into cliques, and s_clique_count. Components can share vertices."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "An r-clique is supported by each s-clique containing it. A supporting clique survives only while all its r-cliques survive. For threshold k repeatedly remove r-cliques with fewer than k surviving supports until stable. The nucleus number is the largest surviving k, or zero. Group survivors connected by chains of common surviving s-cliques.",
+    "exactness": "Exact integer support and nucleus numbers. For r = 2 and s = 3, add two to a nucleus number to obtain the edge truss number.",
+    "ordering": "Sort each clique by input vertex position, then sort rows lexicographically by these positions. Order components by their smallest row index and members by row index. Group vertex lists follow input order."
+  },
+  "validation_rules": [
+    "Compare every row with the greatest fixed points of support pruning at all positive thresholds.",
+    "Check that the initial supports sum to the s-clique count times the number of r-subsets of an s-clique.",
+    "At the selected threshold each surviving r-clique belongs to exactly one nucleus. Distinct nuclei may overlap in fewer than r vertices or share vertices without sharing a surviving r-clique."
+  ],
+  "edge_cases": [
+    "No r-cliques gives an empty table and maximum zero. A clique in no s-clique has both scores zero.",
+    "A threshold above the maximum returns no groups. A null threshold and zero maximum yield selected_k null.",
+    "Reject directed graphs, invalid orders and nonpositive explicit thresholds."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "per-clique support and nucleus-number equality",
+      "threshold component equality"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

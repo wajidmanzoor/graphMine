@@ -1,0 +1,32 @@
+set(_dy_root "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/dygrass")
+set(_dy_src "${CMAKE_CURRENT_SOURCE_DIR}/../../problems/_sources/dygrass-3a69c8b45bf0")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_dy_root}/PROVENANCE.json" "${_dy_root}/SOURCE_LOCK.json")
+if(GRAPHMINE_WITH_DYGRASS)
+  enable_language(CUDA)
+  find_package(CUDAToolkit REQUIRED)
+  file(READ "${_dy_root}/SOURCE_LOCK.json" _dy_lock)
+  string(JSON _count LENGTH "${_dy_lock}" files)
+  math(EXPR _last "${_count} - 1")
+  foreach(_i RANGE ${_last})
+    string(JSON _name MEMBER "${_dy_lock}" files ${_i})
+    string(JSON _expected GET "${_dy_lock}" files "${_name}")
+    file(SHA256 "${_dy_src}/${_name}" _actual)
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "dyGRASS source mismatch for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_dy_src}/${_name}")
+  endforeach()
+  set(GRAPHMINE_DYGRASS_ARCHITECTURES "89-real;89-virtual" CACHE STRING "GPU architectures for dyGRASS")
+  add_executable(graphmine_dygrass_worker thirdparty/dygrass_worker.cu
+      "${_dy_src}/dynamic_update/functions.cpp")
+  target_include_directories(graphmine_dygrass_worker PRIVATE "${_dy_src}/dynamic_update")
+  target_link_libraries(graphmine_dygrass_worker PRIVATE CUDA::cudart)
+  target_compile_options(graphmine_dygrass_worker PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>")
+  set_target_properties(graphmine_dygrass_worker PROPERTIES OUTPUT_NAME graphmine-worker-dygrass
+      CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON
+      CUDA_ARCHITECTURES "${GRAPHMINE_DYGRASS_ARCHITECTURES}")
+  install(TARGETS graphmine_dygrass_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_dy_root}/PROVENANCE.json" "${_dy_root}/SOURCE_LOCK.json" "${_dy_src}/LICENSE"
+      DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/dygrass")
+endif()

@@ -13,6 +13,7 @@ from .analytics_options import candidate_menu, make_cards, validate_edits
 from .analytics_clarification import Clarifications, detect_gap, gap as clarification_gap, validator_gap
 from .graph_context import fields, identity, infer_bipartition
 from .models import FileRole
+from .analytics_graph_roles import GRAPH_ARGUMENTS, SECONDARY_ROLES, graph_binding, secondary_inputs
 
 
 class AnalyticsLanes(Clarifications):
@@ -90,9 +91,9 @@ class AnalyticsLanes(Clarifications):
     @staticmethod
     def _profiles(inputs):
         profiles = {alias: input_profile(row) for alias, row in inputs.items()}
-        graphs = sum(row["kind"] == "graph" for row in inputs.values())
-        for profile in profiles.values():
-            profile["query_graph_available"] = graphs > 1
+        for alias, profile in profiles.items():
+            profile["query_graph_available"] = bool(secondary_inputs(inputs, alias))
+            profile["secondary_graph_available"] = profile["query_graph_available"]
         return profiles
 
     @staticmethod
@@ -177,10 +178,12 @@ class AnalyticsLanes(Clarifications):
         if not problems or len(problems) != len(set(problems)) or any(op not in by_id for op in problems):
             raise AnalyticsError("Choose problems available on this server and device.")
         primary = by_id[problems[0]]
-        candidates = [key for key, value in inputs.items() if value["kind"] == primary["input_kind"]]
+        candidates = [key for key, value in inputs.items() if value["kind"] == primary["input_kind"]
+                      and value.get("role") not in SECONDARY_ROLES]
         if alias is None:
-            comparison = any(name in primary["parameters"] for name in ("query_graph", "other_graph"))
-            alias = candidates[0] if len(candidates) == 1 else "main" if comparison and "main" in candidates else None
+            main = inputs.get("main", {})
+            use_main = main.get("role") == "graph" or main.get("kind") not in {None, "graph"} or bool(GRAPH_ARGUMENTS & primary["parameters"].keys())
+            alias = "main" if use_main and "main" in candidates else candidates[0] if len(candidates) == 1 else None
         supplied = parameters or {}
         if len(problems) > 1 and isinstance(supplied.get(primary["id"]), dict):
             supplied = supplied[primary["id"]]
@@ -190,19 +193,25 @@ class AnalyticsLanes(Clarifications):
                    "alias": alias, "selected": selected, "entities": list(entities),
                    **(deepcopy(clarification) if clarification else {})}
         context.update(parameters=values, alias=alias, selected=selected)
+        for name in values:
+            context.get("bindings", {}).pop(name, None)
         if ranked_calculations is not None:
             context["ranked_calculations"] = deepcopy(ranked_calculations)
         if candidate_problems is not None:
             context["candidate_problems"] = list(candidate_problems)
         if len(problems) > 1 and any(isinstance((parameters or {}).get(op), dict) for op in problems):
             context["problem_parameters"] = deepcopy(parameters)
+        others = secondary_inputs(inputs, alias)
+        for name in GRAPH_ARGUMENTS & primary["parameters"].keys():
+            if name not in values and name not in context.get("bindings", {}) and len(others) == 1:
+                context.setdefault("bindings", {})[name] = graph_binding(name, others)
         missing = detect_gap(primary, inputs, values, alias, entities,
                              context.get("answered", []), context.get("bindings"), question=body.message)
         if missing:
             return await self._ask_gap(body, context, missing)
         profiles = self._profiles(inputs)
         profile = profiles[alias]
-        requested = requested_preferences(body.message, values)
+        requested = requested_preferences(body.message, {**values, **context.get("bindings", {})})
         ok, reason = eligible(primary, profile, requested)
         if not ok:
             if requested["exact"] and primary["quality"] == "heuristic":
@@ -224,6 +233,11 @@ class AnalyticsLanes(Clarifications):
             return await prepare("input", [{"label": "Use the newly selected input.", "action": "current_input"}],
                 "This calculation requires directed connections. Which directed snapshot should I use?")
         needs_weights = req["weights"] == "required" or (requested["weighted"] and req["weights"] != "ignored")
+        # Optional-weight algorithms retain their native unit-weight default
+        # when no values exist. A selected weighted mode must offer available
+        # attribute fields before silently falling back to those unit weights.
+        if profile.get("weight_candidates") and (values.get("weight_mode") == "edge_weight" or values.get("walk_model") == "weighted"):
+            needs_weights = True
         if primary["id"] == "max-flow-min-cut":
             needs_weights = values.get("capacity_mode", "edge_weight") != "unit_capacity"
         if primary["id"] == "bipartite-matching":
@@ -255,12 +269,12 @@ class AnalyticsLanes(Clarifications):
             return None  # The selected multi-step objective uses constrained DAG planning.
         plan = one_step(primary["id"], alias, values, body.device)
         plan["steps"][0]["bindings"].update(context.get("bindings", {}))
-        for name in ("query_graph", "other_graph"):
+        for name in GRAPH_ARGUMENTS:
             if primary["parameters"].get(name, {}).get("required") and name not in values and name not in plan["steps"][0]["bindings"]:
-                others = [key for key in candidates if key != alias]
+                others = secondary_inputs(inputs, alias)
                 if len(others) != 1:
                     return self._gap("Which separate query or comparison graph should be used?", others[:4])
-                plan["steps"][0]["bindings"][name] = {"input": others[0]}
+                plan["steps"][0]["bindings"][name] = graph_binding(name, others)
         plan, gap, _directed = complete_partitions(plan, inputs)
         if gap:
             return {**gap, "lane": "needs_information"}

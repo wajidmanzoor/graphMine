@@ -121,7 +121,9 @@
         <label class="upload-zone" hidden><span class="upload-symbol" aria-hidden="true">↑</span><strong>Drop or choose files</strong><input id="data-upload" type="file" accept=".json,.csv,.txt"><span>Graph JSON or relationship CSV</span></label>
         <details id="upload-settings"><summary>Upload settings</summary>
           <label>Input kind<select id="upload-kind"><option value="graph">Graph</option><option value="graph_collection">Collection of graphs (JSON)</option><option value="feature_vectors">Feature vectors (JSON)</option><option value="hypergraph">Hypergraph (JSON)</option></select></label>
+          <label>Graph role<select id="upload-role"><option value="graph">Primary</option><option value="query_graph">Secondary</option></select></label>
           <label class="check"><input id="csv-directed" type="checkbox"> Directed connections</label>
+          <label>CSV numeric timestamps<select id="csv-timestamp-unit"><option value="seconds">Seconds</option><option value="milliseconds">Milliseconds</option></select></label>
           <label>CSV from column<input id="csv-source" placeholder="source (automatic)"></label><label>CSV to column<input id="csv-target" placeholder="target (automatic)"></label>
         </details>
         <button id="sample-data" class="secondary full-width">Try example team data</button><button id="open-projection" class="quiet full-width">Build a graph from tables</button>

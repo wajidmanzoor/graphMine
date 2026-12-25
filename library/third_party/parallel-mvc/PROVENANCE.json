@@ -1,0 +1,17 @@
+{
+  "source_url": "https://github.com/pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs",
+  "commit": "075a4dda234f570a0258d8ea68b5586e73343550",
+  "archive_url": "https://codeload.github.com/pky00/Parallel-Vertex-Cover-Algorithms-on-GPUs/tar.gz/075a4dda234f570a0258d8ea68b5586e73343550",
+  "archive_sha256": "60b8c9058e3ccfb133e902628d5ebceafe24f50645b7d769d0716cfc4627fab8",
+  "snapshot": null,
+  "required_source": "GRAPHMINE_PARALLEL_MVC_SOURCE",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "No license file found at this public pin. Local research only under the existing S3 approval. Supply the external source at configure time. No upstream source files included in GraphMine.",
+  "scope": "Explicit single-GPU local-stack branch and bound. Exact optimum and decision against k via the optimum. Undirected 1..32 vertices, no loops, collapse duplicate edges and ignore weights. Two blocks with one lane each at initial depth one. Restore a cover through residual GPU calls and verify its optimality with the bounded native complement search.",
+  "entrypoint": "src/LocalStacks.cuh::LocalStacks_shared_kernel",
+  "patches": [
+    "In the generated build header only, read the global incumbent with atomicOr of zero in place of a plain read. Keep the same branches, reductions, stack and updates."
+  ],
+  "adapter": "Use sorted symmetric CSR with one reserved leading slot, at least eight positions including isolated padding, and an initial upper bound n+1. Execute the original local-stack solver at initial depth one without the benchmark CPU preprocessing. Resolve one endpoint of an uncovered edge per original size call. Reject invalid covers or disagreement with the independent complement search."
+}

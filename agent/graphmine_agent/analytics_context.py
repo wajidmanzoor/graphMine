@@ -138,7 +138,8 @@ def _names(vertex):
 
 
 def matched_entities(question, inputs, limit=ENTITY_LIMIT):
-    """Vertices anywhere in the inputs whose ID or name appears in the question."""
+    """Primary vertices whose ID or name appears in the question."""
+    from .analytics_graph_roles import primary_inputs
     text = question.casefold()
     # Short IDs such as "3" match only when named as one ("vertex 3"), never as
     # an ordinary number in the question.
@@ -149,7 +150,7 @@ def matched_entities(question, inputs, limit=ENTITY_LIMIT):
     # the original token too, since string IDs may themselves contain periods.
     named |= {token.rstrip(".") for token in named}
     found = []
-    for alias, descriptor in inputs.items():
+    for alias, descriptor in primary_inputs(inputs).items():
         data = descriptor.get("data")
         if not isinstance(data, dict) or not isinstance(data.get("vertices"), list):
             continue

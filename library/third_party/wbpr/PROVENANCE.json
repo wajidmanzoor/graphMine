@@ -1,0 +1,15 @@
+{
+  "source_url": "https://github.com/NTUDDSNLab/WBPR",
+  "commit": "6c03c5b950ca689d67a7ec5177f920ce4e43bf0a",
+  "archive_url": "https://codeload.github.com/NTUDDSNLab/WBPR/tar.gz/6c03c5b950ca689d67a7ec5177f920ce4e43bf0a",
+  "archive_sha256": "6a247a3134f18450fe830c522fba3daf7aac7e06a0054925ec291467cd875007",
+  "snapshot": "library/third_party/wbpr/upstream",
+  "license": "GPL-3.0-only",
+  "license_file": "library/third_party/wbpr/upstream/maxflow-cuda/LICENSE",
+  "license_note": "GPL version 3 in maxflow-cuda/LICENSE in the pinned repository. The source lock covers the reversed-CSR package. No reliance on the original missing-license inventory field.",
+  "scope": "Explicit WBPR reversed-CSR warp-based push-relabel. Up to 128 vertices and 4096 directed arcs after parallel aggregation and loop removal. Nonnegative integral capacities, total normalized arc capacity at most 1e9 and each vertex limit at most 1e9. One cooperative warp. Recover only positive preflow paths carrying the reported sink value and certify the mixed cut with exact arithmetic.",
+  "entrypoint": "maxflow-cuda/src/preflow.cu::preflow, push_relabel.cu::push_relabel(1), push_relabel_kernel.cu::coop_push_relabel_kernel, global_relabel.cu::global_relabel",
+  "patches": [],
+  "build": "Unchanged original CUDA sources as a single translation unit. The external launch adapter restricts the cooperative grid to one full 32-thread tile and checks that only the vertex-centric kernel is called. Abort after 1024 launches. Do not enable the optional WORKLOAD instrumentation.",
+  "adapter": "Use the runtime split network, one extra supply arc with capacity one above the total normalized original edge capacity, and forward and reversed CSR vectors with a flow-index map. Run the original preflow, push_relabel and global relabel stages. Check the excess vector against both residual arrays. Retain only positive preflow paths to the sink. No residual augmentation. Reject any value without full capacity, conservation and equal min-cut certificates."
+}

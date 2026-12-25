@@ -1,0 +1,17 @@
+{
+  "commit": "585496274af5abb0849d0d47e135496b4688680b",
+  "source_url": "https://github.com/MQLib/MQLib",
+  "archive_url": "https://codeload.github.com/MQLib/MQLib/tar.gz/585496274af5abb0849d0d47e135496b4688680b",
+  "archive_sha256": "890d9fdeaf6b88d12ef80463113245fc5b85afc27918bb1ae418a606242195f9",
+  "license": "MIT",
+  "license_file": "upstream/LICENSE",
+  "source_form": "Unmodified Baseline and Burer2002 sources plus the original required support files, recursive header closure, LICENSE and README. Omit unrelated solvers, results, data, models and binary assets.",
+  "patches": [],
+  "entrypoints": [
+    "Baseline::Baseline",
+    "Burer2002::Burer2002",
+    "MaxCutHeuristic::get_best_solution"
+  ],
+  "build": "C++14 worker with original std::random_shuffle support. All graph identifier conversion and output checks remain in GraphMine.",
+  "limits": "Baseline uses one positive integer iteration. Burer2002 uses its MaxCutCallback interface and stops at the first report following the rank-two descent and local searches. No Goemans-Williamson guarantee."
+}

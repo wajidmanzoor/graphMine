@@ -1,3 +1,5 @@
+#include "thirdparty/curipples.hpp"
+#include "thirdparty/gim.hpp"
 #include <queue>
 
 #include "family_util.hpp"
@@ -34,7 +36,10 @@ InfluenceInput influence_input(const Graph& graph, bool independent_cascade, Wor
   return result;
 }
 json::object influence_maximization(const Graph& graph, const json::object& args,
-                                    const std::string&, int, Work& work) {
+                                    const std::string& backend, int device, Work& work) {
+  if (backend == "curipples") return curipples_influence(graph, args, device, work);
+  if (backend == "ripples-tim-plus") return ripples_tim_influence(graph, args, work);
+  if(backend=="ripples-imm")return ripples_influence(graph,args,work);
   using namespace family_util;
   fields(args, {"diffusion_model", "seed_set_size", "vertex_thresholds", "solution_quality", "sample_count", "random_seed"},
          {"diffusion_model", "seed_set_size"});
@@ -54,11 +59,22 @@ json::object influence_maximization(const Graph& graph, const json::object& args
       require(sum <= 1, "Linear-threshold incoming weights exceed one");
     }
   std::vector<Vertices> candidates;
-  combinations(n, k, work, [&](const Vertices& set) {
-    work.tick(set.size());
-    candidates.push_back(set);
-    return true;
-  });
+  const bool gpu_selection = backend == "gim";
+  GimSelection gim;
+  std::uint64_t seed = 0;
+  if (gpu_selection) {
+    seed = natural(args, "random_seed", 42);
+    require(seed <= UINT32_MAX, "gIM needs a uint32 seed");
+    gim = gim_influence(input, k, model == "independent_cascade", static_cast<unsigned>(seed), device, work);
+    // Evaluate the GPU selection only. Do not search other seed sets.
+    candidates.push_back(gim.seeds);
+  } else {
+    combinations(n, k, work, [&](const Vertices& set) {
+      work.tick(set.size());
+      candidates.push_back(set);
+      return true;
+    });
+  }
   std::vector<Exact> spreads(candidates.size(), 0);
   std::uint64_t states = 0;
   Exact probability_mass = 0;
@@ -184,6 +200,25 @@ json::object influence_maximization(const Graph& graph, const json::object& args
       {"seed_selection", "exhaustive subsets; input-vertex order resolves ties"},
       {"sampling_used", false},
       {"self_loops", "removed"}};
+  if (gpu_selection) {
+    auto& params = result.at("parameters").as_object();
+    params["random_seed"] = seed;
+    params["solution_quality"] = "heuristic";
+    auto& data = result.at("result").as_object();
+    data["optimal"] = false;
+    data["guarantee_met"] = false;
+    data["approximation_ratio"] = nullptr;
+    data["failure_probability"] = nullptr;
+    data["rr_set_count"] = gim.samples;
+    result["quality"] = "approximate";
+    auto& diagnostics = result.at("diagnostics").as_object();
+    diagnostics["seed_selection"] = "gIM IM::maximizeInfluence";
+    diagnostics["sampling_used"] = true;
+    diagnostics["epsilon"] = graphmine_gim::epsilon;
+    diagnostics["rr_coverage_score"] = gim.score;
+    diagnostics["rr_includes_sampled_root"] = model != "independent_cascade";
+    diagnostics["spread_exact_for_selected_seeds"] = true;
+  }
   return result;
 }
 }  // namespace graphmine::runtime

@@ -1,0 +1,42 @@
+{
+  "upstream": "https://github.com/kahypar/kahypar",
+  "commit": "d207276070d176097273f7d4ee94043067eb97f0",
+  "source_form": "unchanged pinned public submodule with nested pinned dependencies",
+  "license": "GPL-3.0-or-later",
+  "license_path": "upstream/LICENSE.txt",
+  "license_sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+  "s3": "User approved inclusion 2026-12-06; optional OFF",
+  "dependencies": [
+    {
+      "path": "upstream/external_tools/WHFC",
+      "commit": "383b0b9e7b4a2642a0548328fc4be4857e29b729",
+      "license": "MIT",
+      "license_path": "upstream/external_tools/WHFC/LICENSE",
+      "license_sha256": "dde9a06cf3b62982a324aadb821744764eff117ef8a1d0821a6cf7c80aff2e8a"
+    },
+    {
+      "path": "upstream/external_tools/googletest",
+      "commit": "9156d4caac880b513264ecbe0aa4746a3fead3d7",
+      "license": "BSD-3-Clause",
+      "license_path": "upstream/external_tools/googletest/LICENSE",
+      "license_sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+    },
+    {
+      "path": "upstream/external_tools/kahypar-shared-resources",
+      "commit": "6d5c8e2444e4310667ec1925e995f26179d7ee88",
+      "license": "MIT",
+      "license_path": "upstream/external_tools/kahypar-shared-resources/LICENSE",
+      "license_sha256": "997abb8b3e90950224c15df88d21a39e7995d62281617e2fa648d564b7458f13"
+    },
+    {
+      "path": "program_options",
+      "commit": "7bcbb4ea23c958800694436b411669f80c543e18",
+      "license": "BSL-1.0",
+      "license_path": "program_options/../PROGRAM_OPTIONS_LICENSE.txt",
+      "license_sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+    }
+  ],
+  "external_foundation": "Boost 1.83 headers; compiled header hashes retained in verified package manifest",
+  "patches": [],
+  "validation": "See docs-internal/extension/high_kahypar_checks.json."
+}

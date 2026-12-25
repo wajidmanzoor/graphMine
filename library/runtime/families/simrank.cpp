@@ -13,8 +13,11 @@ json::object simrank(const Graph& graph, const json::object& args, const std::st
   using namespace family_util;
   fields(args,
          {"query_mode", "source_vertex", "target_vertex", "decay_factor", "direction_mode", "top_k",
-          "solution_quality", "convergence_tolerance", "max_iterations"},
+          "solution_quality", "convergence_tolerance", "max_iterations", "similarity_measure", "path_length", "random_seed"},
          {"query_mode"});
+  require(!args.contains("similarity_measure") || string(args.at("similarity_measure"), "similarity_measure") == "simrank", "Panther requires its explicitly selected backend");
+  require(!args.contains("path_length") || uint(args.at("path_length"), "path_length") == 5, "path_length applies only to Panther");
+  require(!args.contains("random_seed") || uint(args.at("random_seed"), "random_seed") == 0, "random_seed applies only to Panther");
   const auto mode = choice(args, "query_mode", "single_pair",
                            {"single_pair", "single_source_all", "top_k_pairs"});
   const auto direction =

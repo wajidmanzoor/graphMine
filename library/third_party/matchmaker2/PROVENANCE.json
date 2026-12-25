@@ -1,0 +1,19 @@
+{
+  "upstream": "http://tda.gatech.edu/software/matchmaker2/index.html",
+  "archive": "http://tda.gatech.edu/software/matchmaker2/mmaker-02-14-2013.tar.gz",
+  "archive_sha256": "a97132be30845ba99554fab22939ab9efb7f15c416b8fe05394581426b201b40",
+  "release": "2013-02-14",
+  "mirror": "https://github.com/GregorySchwing/matchmaker2",
+  "commit": "bdefbd0a4aa73c2134f9e5a924fe541a431969b4",
+  "pin_note": "Release obtained over HTTP. Each of seven retained files also matched the Git blob of the independent pinned GitHub mirror using the GitHub connector. The commit identifies that mirror, not the institutional release.",
+  "license": "GPL-3.0-or-later",
+  "license_file": "upstream/LICENSE.txt",
+  "license_text": "GPL-3",
+  "paper": "https://doi.org/10.1007/978-3-642-40047-6_84",
+  "csv_id": 298,
+  "entrypoint": "main.cpp APFB_GPUBFS, MT=8, IMT=4, BD=TD=1. cudaBFS.cu as in the original Makefile.",
+  "scope": "Explicit original Matchmaker2 APFB_GPUBFS with empty initial matching and one CUDA thread. Exact unweighted maximum_cardinality on 1..256 vertices per side and up to 8192 distinct edges. Collapse parallel edges to the first original ID. Require mutual pairs and an equal-size vertex cover before returning a result. Perfect matching covers the smaller side.",
+  "adapter": "Pass cmatch and preced as interior pointers in initialized arrays. The original device code reads cmatch[-2], cmatch[-1] and preced[-1] on unmatched sentinels. All guard cells contain -1. Use a single CUDA thread to serialize conflicting writes. The final BFS state supplies a cover witness.",
+  "build": "Rename the unused example main at compile time and discard unreachable driver and parser sections at link time. No upstream edits.",
+  "patches": []
+}

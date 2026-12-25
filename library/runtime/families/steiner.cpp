@@ -1,3 +1,5 @@
+#include "thirdparty/vlsi_steiner.hpp"
+#include "thirdparty/gpusteiner.hpp"
 #include "family_util.hpp"
 #include "steiner_input.hpp"
 
@@ -28,7 +30,7 @@ std::vector<family_util::Edge> group_steiner_edges(const Graph& graph, Work& wor
   });
   return edges;
 }
-json::object group_steiner(const Graph& graph, const json::object& args, const std::string&, int,
+json::object group_steiner(const Graph& graph, const json::object& args, const std::string& backend, int device,
                            Work& work) {
   using namespace family_util;
   fields(args, {"groups", "required_vertices", "solution_quality"}, {"groups"});
@@ -46,6 +48,9 @@ json::object group_steiner(const Graph& graph, const json::object& args, const s
   if (args.contains("required_vertices") && !args.at("required_vertices").is_null())
     required = vertices(graph, args.at("required_vertices"), "required_vertices", true);
   const auto edges = group_steiner_edges(graph,work);
+  if (backend == "vlsi-steiner")
+    return vlsi_steiner(graph, args, groups, required, edges, device, work);
+  if (backend == "gpusteiner") return gpusteiner(graph, args, groups, required, edges, device, work);
   std::optional<Exact> best;
   Vertices selected;
   std::vector<std::size_t> chosen;

@@ -37,5 +37,12 @@
     "approximate matching"
   ],
   "redistribution_status": "upstream_license_present",
-  "paper_version_commit_verified": false
+  "paper_version_commit_verified": false,
+  "execution_variant": {
+    "backend": "dgl",
+    "device": "cpu",
+    "entrypoint": "src/geometry/cpu/geometry_op_impl.cc:WeightedNeighborMatching",
+    "evidence": "docs-internal/extension/dgl_matching_checks.json",
+    "scope": "Related original CPU neighbor matcher only; cited CUDA implementation remains pending"
+  }
 }

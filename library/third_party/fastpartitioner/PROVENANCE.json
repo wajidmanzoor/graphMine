@@ -1,0 +1,13 @@
+{
+  "source_url": "https://github.com/sparcityeu/FastPartitioner",
+  "commit": "6697fcbe5bd957fbe1aa7f20bee725bdc1dc4dc7",
+  "archive_url": "https://codeload.github.com/sparcityeu/FastPartitioner/tar.gz/6697fcbe5bd957fbe1aa7f20bee725bdc1dc4dc7",
+  "archive_sha256": "939b23b7a68f9a73e2d71697810e5b7dd276ab0e9aa1a389406956cae8cb7fc5",
+  "snapshot": "problems/_sources/fastpartitioner-6697fcbe5bd9",
+  "license": "MIT",
+  "license_file": "problems/_sources/fastpartitioner-6697fcbe5bd9/LICENSE",
+  "license_note": "MIT SparCity notice retained. Invoke the unchanged CN refinement kernel directly with one logical thread. The unused command-line program, partition file writers and benchmarking utilities are excluded.",
+  "entrypoint": "CN/gpu_partition.cu gpu_ref_cn_threads",
+  "scope": "Explicit approximate cut_net refinement with unit weights, 2..32 nonempty parts, at most 4096 vertices, 8192 hyperedges, 32768 pins and 32 members per net. One serial GPU lane avoids conflicting in-place updates. One pass from an index round-robin labeling. Reject empty parts or exact balance violations. No optimality or infeasibility guarantee.",
+  "patches": []
+}

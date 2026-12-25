@@ -1,0 +1,23 @@
+{
+  "name": "Peregrine",
+  "source_url": "https://github.com/pdclab/peregrine",
+  "commit": "0f68f0574280af165951ccda091a33dc6fad1333",
+  "archive_url": "https://codeload.github.com/pdclab/peregrine/tar.gz/0f68f0574280af165951ccda091a33dc6fad1333",
+  "archive_sha256": "67d4e93de449b0064419cfd669afc9726eb7641ba24e32ea98113dfc277ac693",
+  "source_lock_sha256": "5223c12339102d952eb7ecae8d9cc7cd7fe5a291638f21197d17c1be12b88e0b",
+  "csv_rows": [
+    269
+  ],
+  "license": "GPL-3.0-only AND LGPL-3.0-only AND Apache-2.0",
+  "license_path": "upstream/LICENSE",
+  "license_note": "Peregrine GPL-3.0-only with bundled bliss 0.73 LGPL-3.0-only and Apache-2.0 oneTBB declarations. Keep source and notices with this local opt-in worker.",
+  "entrypoints": [
+    "core/Peregrine.hh::Peregrine::match_loop",
+    "core/PatternMatching.hh::Matcher::map_into",
+    "core/Graph.hh::AnalyzedPattern"
+  ],
+  "patches": [],
+  "scope": "Explicit undirected Peregrine with at most 48 non-isolated input vertices. Connected unlabelled motifs with 2..5 vertices. Drop loops and duplicate edges and ignore weights. Induced and non-induced, unique image-edge classes or all embeddings. Count fully, listing at most 65536 mappings per motif.",
+  "build": "Original matching and bliss sources with C++20, pre-included standard declarations and serial libstdc++ execution policy backend. Header declarations only from the locked oneTBB source at 06ce6212da6710f4bb2d20a1904b018aa44069bf. No downloaded binaries or precompiled headers used.",
+  "adapter": "Single synchronous unlabelled match_loop per supplied motif. Use upstream SmallGraph and DataGraph, numbering vertices from one and omitting input isolates because connected patterns have at least two vertices. Induced queries specify all nonedges as anti-edges. Count the CompleteMatch callbacks and retain only the requested prefix. Expand query automorphisms for all_embeddings. Verify every returned mapping against the normalized graphs before typed ID restoration."
+}

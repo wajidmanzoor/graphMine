@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/gunrock/gunrock",
+  "commit": "386d04450b9ae11097e9789a648042d4d310f199",
+  "archive": "https://codeload.github.com/gunrock/gunrock/tar.gz/386d04450b9ae11097e9789a648042d4d310f199",
+  "archive_sha256": "4cc16c7a47c6f8b4bb6b747f2438740f4120f1bb62c924043f2049a9d0c6e7d4",
+  "snapshot": "problems/_sources/gunrock_legacy-386d04450b9a",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/gunrock_legacy-386d04450b9a/LICENSE.TXT",
+  "entrypoint": "gunrock/app/gtf/gtf_enactor.cuh, gunrock::app::gtf::Enactor::Enact with the original nested MF enactor and Problem::Extract",
+  "scope": "Explicit Gunrock CUDA graph trend filtering, order zero or weighted total variation. Scalar signal magnitudes at most 64. Requires 2..64 undirected vertices, no loops, nonnegative summed parallel weights, 1..256 positive effective edge penalties in [0.0001,64], and max_iterations at least the vertex count. Each returned signal must meet the requested primal-dual gap.",
+  "normalization": "Symmetric weighted arcs with centered source/sink capacities. Shift observations by 4 minus the minimum so all unthresholded group values exceed the original final threshold of 3. Remove the net shift on extraction.",
+  "certificate": "Use signed saturated capacities for separated endpoints and clipped antisymmetric residual differences on tied endpoints. Verify the feasible dual bound against the returned signal with rational arithmetic.",
+  "build": "Unmodified sources from the project snapshot. CUDA 10.2 compute_52 PTX selects the original stacked MF kernels and avoids the unused cooperative device-link option. MF repeat count from examples/mf/test_mf.cu. Reserve queue factor 32 and initialize output including unused terminal slots.",
+  "patches": []
+}

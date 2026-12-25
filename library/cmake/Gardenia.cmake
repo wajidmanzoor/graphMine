@@ -1,0 +1,71 @@
+set(_gardenia_root "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/gardenia")
+set(_gardenia_source "${CMAKE_CURRENT_SOURCE_DIR}/../../problems/_sources/gardenia-5894df11cf47")
+set(GRAPHMINE_GARDENIA_ARCHITECTURE "89" CACHE STRING "GARDENIA worker CUDA architecture")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_gardenia_root}/patches/diagnostic-return.patch" "${_gardenia_root}/Apache-2.0.txt"
+     "${_gardenia_root}/PROVENANCE.json" "${_gardenia_root}/SOURCE_LOCK.json"
+     "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gardenia_mst.cu"
+     "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gardenia_worker.cu")
+if(GRAPHMINE_WITH_GARDENIA)
+  enable_language(CUDA)
+  file(READ "${_gardenia_root}/SOURCE_LOCK.json" _gardenia_lock)
+  string(JSON _gardenia_n LENGTH "${_gardenia_lock}" files)
+  math(EXPR _gardenia_last "${_gardenia_n}-1")
+  foreach(i RANGE ${_gardenia_last})
+    string(JSON _name MEMBER "${_gardenia_lock}" files ${i})
+    string(JSON _expected GET "${_gardenia_lock}" files "${_name}")
+    set(_file "${_gardenia_source}/${_name}")
+    file(SHA256 "${_file}" _actual)
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "GARDENIA source verification failed for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_file}")
+  endforeach()
+  file(SHA256 "${_gardenia_root}/Apache-2.0.txt" _actual)
+  string(JSON _expected GET "${_gardenia_lock}" apache_license_sha256)
+  if(NOT _expected STREQUAL _actual)
+    message(FATAL_ERROR "GARDENIA Apache license verification failed")
+  endif()
+  find_program(_gardenia_patch patch REQUIRED)
+  set(_compat "${CMAKE_CURRENT_BINARY_DIR}/gardenia-compat")
+  file(MAKE_DIRECTORY "${_compat}")
+  set(_patch "${_gardenia_root}/patches/diagnostic-return.patch")
+  file(SHA256 "${_patch}" _actual)
+  string(JSON _expected GET "${_gardenia_lock}" patch_sha256)
+  if(NOT _expected STREQUAL _actual)
+    message(FATAL_ERROR "GARDENIA compatibility patch digest mismatch")
+  endif()
+  # worklistc.h uses a quoted include. Keep both headers in the same directory.
+  configure_file("${_gardenia_source}/include/worklistc.h" "${_compat}/worklistc.h" COPYONLY)
+  execute_process(COMMAND "${_gardenia_patch}" --quiet --batch --fuzz=0 -o "${_compat}/cutil_subset.h"
+                  "${_gardenia_source}/include/cutil_subset.h" -i "${_patch}" COMMAND_ERROR_IS_FATAL ANY)
+  file(SHA256 "${_compat}/cutil_subset.h" _actual)
+  string(JSON _expected GET "${_gardenia_lock}" patched_diagnostic_sha256)
+  if(NOT _expected STREQUAL _actual)
+    message(FATAL_ERROR "GARDENIA compatibility header digest mismatch")
+  endif()
+  # Resolve gbar.h's quoted diagnostic include against the same verified compatibility header.
+  configure_file("${_gardenia_source}/include/gbar.h" "${_compat}/gbar.h" COPYONLY)
+  add_executable(graphmine_gardenia_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gardenia_worker.cu"
+                 "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gardenia_mst.cu")
+  foreach(app bfs sssp vc)
+    if(app STREQUAL "sssp")
+      set(_variant topo_base)
+    else()
+      set(_variant linear_base)
+    endif()
+    set(_src "${_gardenia_source}/src/${app}/${_variant}.cu")
+    target_sources(graphmine_gardenia_worker PRIVATE "${_src}")
+    # The common upstream header defines this non-inline host symbol in each unit.
+    set_source_files_properties("${_src}" PROPERTIES COMPILE_DEFINITIONS "getSPcores=gardenia_${app}_getSPcores")
+  endforeach()
+  set_target_properties(graphmine_gardenia_worker PROPERTIES
+      OUTPUT_NAME graphmine-worker-gardenia CUDA_ARCHITECTURES "${GRAPHMINE_GARDENIA_ARCHITECTURE}"
+      CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  target_include_directories(graphmine_gardenia_worker PRIVATE "${_compat}" "${_gardenia_source}/include" "${_gardenia_source}")
+  # In linear BFS, assert(out_queue.push(dst)) performs the enqueue.
+  target_compile_options(graphmine_gardenia_worker PRIVATE -UNDEBUG)
+  install(TARGETS graphmine_gardenia_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_patch}" "${_gardenia_root}/Apache-2.0.txt" "${_gardenia_source}/LICENSE" "${_gardenia_root}/PROVENANCE.json" "${_gardenia_root}/SOURCE_LOCK.json"
+          DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/gardenia")
+endif()

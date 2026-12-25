@@ -1,0 +1,62 @@
+{
+  "source_url": "https://github.com/dmlc/dgl",
+  "commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "archive_url": "https://codeload.github.com/dmlc/dgl/tar.gz/3d16000b4170fa741ed9e9667f22ba84d3493026",
+  "archive_sha256": "d97203e711f630e5f98110811907d07411e195121cb4a93473f538e7546e1b38",
+  "snapshot": "problems/_sources/dgl-3d16000b4170",
+  "csv_ids": [
+    329
+  ],
+  "entrypoints": [
+    "dgl.geometry.neighbor_matching",
+    "dgl::geometry::impl::WeightedNeighborMatching<kDGLCUDA,double,int64_t>"
+  ],
+  "source_files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "python/dgl/geometry/capi.py": "4f3183648a4c8e1ab1125f8ae02d365ef125d3b3be4617626f4106556e47120a",
+    "python/dgl/geometry/edge_coarsening.py": "694713c91c74baaffe7622b7e6ea1e036d9d080f0a627e3e307712c8e24494c1",
+    "src/geometry/geometry.cc": "c42e5644ee3836047b1043d78a09b36c930182430cbd9b5ff3c264c0b10b3ef2",
+    "src/geometry/geometry_op.h": "08af73ccd66ac164ffb0084b207afdb5e0b8ae8093ff24be5e039bff866e72f4",
+    "src/geometry/cuda/edge_coarsening_impl.cu": "b4688996dd2744ad0263cc7c9da46bffabf53a9e715933a0f7b5ab295225d479"
+  },
+  "dgl": {
+    "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+    "submodules": {
+      "third_party/GKlib": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+      "third_party/METIS": "e0f1b88b8efcb24ffa0ec55eabb78fbe61e58ae7",
+      "third_party/cccl": "709ddec37ff87e6087097ed6e49526dac21dcbc9",
+      "third_party/dlpack": "e2bdd3bee8cb6501558042633fa59144cc8b7f5f",
+      "third_party/dmlc-core": "bfad207b448480783a1f428ae3d93d87032d8349",
+      "third_party/nanoflann": "4c47ca200209550c5628c89803591f8a753c8181",
+      "third_party/pcg": "428802d1a5634f96bcd0705fab379ff0113bcf13",
+      "third_party/taskflow": "7d9e85b6b2e9bf501021f857f2f3cbe43bc37c85",
+      "third_party/tsl_robin_map": "1115dad3ffa0994e3f43b693d9b9cc99944c64c1"
+    },
+    "recipe_sha256": "f401d40ba59c257f5f5a0280f0cec35b21b45477ea03644d04cbe7d087e9a1cf",
+    "build_flags": {
+      "BUILD_TYPE": "release",
+      "CMAKE_BUILD_TYPE": "Release",
+      "USE_CUDA": "ON",
+      "USE_LIBXSMM": "OFF",
+      "BUILD_SPARSE": "OFF",
+      "BUILD_TORCH": "OFF",
+      "BUILD_GRAPHBOLT": "OFF",
+      "BUILD_CPP_TEST": "OFF",
+      "CUDA_ARCH_NAME": "Ada"
+    },
+    "python_files": 354,
+    "python_provenance_sha256": "3da8247a3a8a75bb0feb27fa849a22ee2ca4e109e057b4ad50b734fbf171670b"
+  },
+  "torch_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "runtime": {
+    "torch": "2.8.0+cu126",
+    "dgl": "2.5",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "networkx": "3.7"
+  },
+  "patches": []
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from .graph_context import fields, identity, infer_bipartition
+from .analytics_graph_roles import SECONDARY_ROLES
 
 
 def numeric(value):
@@ -40,6 +41,7 @@ def input_profile(descriptor):
     result = {"input_kind": kind, "directed": None, "weighted": False,
               "bipartite": False, "temporal": False,
               "vertices_count": len(vertices), "edges_count": len(edges)}
+    result.update({key: descriptor[key] for key in ("role", "filename") if descriptor.get(key) is not None})
     if kind == "graph_collection":
         graphs = data.get("graphs", [])
         result.update(graphs_count=len(graphs),
@@ -104,16 +106,21 @@ def attach_requirements(cards, repository_root):
 
 def requested_preferences(question, parameters=None):
     text = question.casefold()
+    parameters = parameters or {}
+    weighted = bool(re.search(r"(?<!un)\bweighted\b|\b(weights|costs|capacities)\b", text))
+    unweighted = bool(re.search(r"\bunweighted\b", text))
+    if parameters.get("weight_mode") == "unweighted":
+        weighted, unweighted = False, True
     return {"exact": bool(re.search(r"\b(exact|guaranteed|certified)\b", text)),
-            "weighted": bool(re.search(r"(?<!un)\bweighted\b|\b(weights|costs|capacities)\b", text)),
-            "unweighted": bool(re.search(r"\bunweighted\b", text)),
-            "parameters": parameters or {}}
+            "weighted": weighted, "unweighted": unweighted, "parameters": parameters}
 
 
 def eligible(card, profile, requested=None):
     """Only hard exclusions. Direction/weight preferences do not hide choices."""
     requested = requested or {}
     req = card["requirements"]
+    if profile.get("role") in SECONDARY_ROLES:
+        return False, "Secondary graphs supply patterns or comparisons; choose a Primary input to analyze."
     if req["input_kind"] != profile["input_kind"]:
         return False, f"Requires {req['input_kind'].replace('_', ' ')} input."
     qualities = card.get("parameters", {}).get("solution_quality", {}).get("choices", [])
@@ -131,9 +138,9 @@ def eligible(card, profile, requested=None):
             return False, "Bipartite sides are missing or some edges do not cross between the declared sides."
         if need == "timestamps" and not profile.get("timestamps_complete") and not profile.get("timestamp_candidates"):
             return False, "Every event needs a timestamp."
-        if need == "query_graph" and not profile.get("query_graph_available") and not any(
+        if need in {"query_graph", "other_graph", "motifs", "temporal_motif"} and not (profile.get("secondary_graph_available") or profile.get("query_graph_available")) and not any(
                 parameters.get(key) is not None for key in ("query_graph", "other_graph", "temporal_motif", "motifs")):
-            return False, "A separate query or comparison graph is required."
+            return False, "Upload or select a Secondary graph as the query, motif or comparison pattern."
     # Source/sink values are arguments, not absent graph data. The lane handler
     # asks for those values before constructing an executable plan.
     return True, None

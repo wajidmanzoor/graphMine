@@ -26,6 +26,7 @@ from ._numeric import float64
         ),
     },
     library="gudhi",
+    backend="gudhi",
     references=("https://gudhi.inria.fr/python/latest/simplex_tree_ref.html",),
 )
 def persistence(graph, args, work, backend="networkx"):

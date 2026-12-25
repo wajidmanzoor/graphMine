@@ -260,7 +260,7 @@ def saved_view_manifest(service, record, step, saved):
     for name, port in result["ports"].items():
         index = default_index(port, None)
         focused, _, selected, edges = focus_graph(original, result, name, index)
-        view = {"profile": profile(result.get("problem")), "index": index, "complete": port.get("complete", False),
+        view = {"profile": profile(result.get("problem"), name), "index": index, "complete": port.get("complete", False),
                 "graph_available": focused is not None, "vertices": (focused or {}).get("vertices", [])[:2000], "edges": (focused or {}).get("edges", [])[:5000],
                 "vertex_count": len((focused or {}).get("vertices", [])), "edge_count": len((focused or {}).get("edges", []))}
         facts = profile_result(result.get("problem"), port, original, focused)

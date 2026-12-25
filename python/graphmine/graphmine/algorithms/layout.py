@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import networkx as nx
-import numpy as np
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -13,6 +11,8 @@ from ._numeric import float64, require_positive_tolerance
 
 def _energy_and_force(positions, edges, k):
     """Integrate the distance-clipped force law used by NetworkX's force solver."""
+    import numpy as np
+
     n = len(positions)
     delta = positions[:, None, :] - positions[None, :, :]
     distances = np.linalg.norm(delta, axis=-1)
@@ -81,6 +81,9 @@ def _energy_and_force(positions, edges, k):
     ),
 )
 def force_layout(graph, args, work, backend="networkx"):
+    import networkx as nx
+    import numpy as np
+
     require_positive_tolerance(args["force_tolerance"])
     n, dim, iterations = graph.vertex_count, args["dimensions"], args["iterations"]
     work.tick(max(1, n * n) * max(1, iterations) * dim)

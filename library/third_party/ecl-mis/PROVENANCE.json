@@ -1,0 +1,15 @@
+{
+  "source_url": "https://userweb.cs.txstate.edu/~mb92/research/ECL-MIS/",
+  "version": "1.3",
+  "source_sha256": "e7fd16b707ea709843673bd008042b4ade92359fb866e436d3c082ed85cd443c",
+  "source_pin_kind": "SHA-256 of upstream CUDA release file, no Git revision",
+  "snapshot": "problems/_sources/ecl_mis-1.3",
+  "license": "LicenseRef-Texas-State-ECL-MIS",
+  "license_file": "library/third_party/ecl-mis/LICENSE",
+  "additional_notice": "library/third_party/ecl-mis/ECLgraph-LICENSE",
+  "entrypoint": "computeMIS",
+  "scope": "Explicit undirected maximal independent set, at most 256 vertices. Original degree-based priorities. No random seed and no maximum-cardinality guarantee. Independence and maximality checked.",
+  "normalization": "Unweighted symmetric simple CSR. For no arcs, a disjoint edge avoids zero-byte allocation without changing any original isolate.",
+  "patches": [],
+  "patent_notice": "Source marks the algorithm patented and expressly excludes a grant of patent rights. Preserve full notice. Local S3 inclusion only."
+}

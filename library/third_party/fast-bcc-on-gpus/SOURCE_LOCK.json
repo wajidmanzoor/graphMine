@@ -1,0 +1,22 @@
+{
+  "commit": "147db596535064ee6ea43efbcab315d5b224a1a6",
+  "collection_commit": "9955949c1657458bd1bb162fad379f1dff94706a",
+  "files": {
+    "gpu/with_filter/Makefile": "3a8c53c5197776dbd932d2bbd24708ecb105d3330fd5d3ca37535464bc241b06",
+    "gpu/with_filter/cc.hxx": "7628a2dac28cdfa6763b0355268b4876029d962e88b77a25349e430325d1ed3c",
+    "gpu/with_filter/common.hxx": "804eab18ad83212c5d71c4f626ad609a2234cbb3449dfeb03004de4c83369004",
+    "gpu/with_filter/euler.cu": "cdb734b94b197e25f9bfe39811d2a3b27c9cde71f97b8d23135dc61c6a5ce3a1",
+    "gpu/with_filter/euler.hxx": "89832aec8bf22425d24c9110996c186785e31e65b36fb63fb271237d51fa4f2a",
+    "gpu/with_filter/graph.hxx": "cf93b69cd714861feb1ef14b751fb57ec2229a7ab0960dbf989ae3fdcc30026f",
+    "gpu/with_filter/list_ranking.hxx": "56440cb1d3d7e1b998a264b97a0c26df6848a2e573a8ecfd691b09fbbe0446a6",
+    "gpu/with_filter/main.cu": "aa16db9b67cef3e8b783bf4062963835702bf806e8d2af8d0cc0d6854010a4d7",
+    "gpu/with_filter/rst.hxx": "cee70f5054ae7668c1bda9d540138ad9dd3ff512be166b1ba69ca0415b26135d",
+    "gpu/with_filter/sparse_table_max.cu": "e122dfd216ce15225acd04b6e9cf1a5775cdd25941f0a25c1aadca5f57cc5703",
+    "gpu/with_filter/sparse_table_max.hxx": "db488758744e7c4d0e4ccbd050b867fe62760cce95b0678fba1a3e926ba472f0",
+    "gpu/with_filter/sparse_table_min.cu": "839b1b0ebba612b8ba8d959be70824b5b638d53806cd2495b598e833739f2348",
+    "gpu/with_filter/sparse_table_min.hxx": "da13f355d0319f79fa3c41d12bdf574fc1ea897ce69ebbe68c768602bca25bfd",
+    "gpu/with_filter/tags.cu": "7f93550489130f28b6b9e2cd84bb54441d43c13cfcdb08a0dc8343a3cf4d3dbe",
+    "gpu/with_filter/tags.hxx": "610322fd5b1a1f5bd60ede4fe4aea145918a3cabe61d36b7eb36d378126efcaa",
+    "README.md": "cee492de17e2d6e93798a7b9458a5b05a88de20c087ba42d3a8e02eca726fc17"
+  }
+}

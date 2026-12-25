@@ -12,6 +12,28 @@ from test_accounts import PASSWORD, login
 recipes = template_fixtures.recipes
 
 
+def test_report_reopens_triangle_count_without_publishing_empty_groups(recipes):
+    client, runtime, alice, _, _, file, record, saved = recipes
+    directory = runtime.analytics._directory(record)
+    graph = runtime.graph_store.read_graph(file["id"], record["session_id"])
+    runtime.analytics._write(directory / "inputs.json", {"main": {"kind": "graph", "data": graph}})
+    record["validation"]["plan"]["steps"][0].update(problem="triangle-counting", parameters={"mode": "count"})
+    runtime.analytics._save(record)
+    saved["steps"]["core"]["result"].update(problem="triangle-counting", ports={
+        "groups": {"type": "vertex_groups", "complete": False, "value": []},
+        "scores": {"type": "vertex_scores", "complete": True,
+                   "value": [{"vertex": v["id"], "score": 1} for v in graph["vertices"]]},
+        "count": {"type": "scalar", "complete": True, "value": 1},
+    })
+    runtime.analytics._write(directory / "result.json", saved)
+    response = client.get("/api/workflows/original/report", headers=alice)
+    assert response.status_code == 200, response.text
+    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["primary_output"] == {"step": "core", "port": "count"}
+        assert json.loads(archive.read("result.json")) == saved
+
+
 def test_report_is_reproducible_complete_and_escaped(recipes):
     client, runtime, alice, bob, _, file, record, saved = recipes
     directory = runtime.analytics._directory(record)

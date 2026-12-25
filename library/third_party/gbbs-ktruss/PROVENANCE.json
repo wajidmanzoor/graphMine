@@ -1,0 +1,33 @@
+{
+  "name": "GBBS",
+  "source_url": "https://github.com/ParAlg/gbbs",
+  "commit": "4e51de437db324f7f7374851cdd7c2400d8ac467",
+  "archive_url": "https://codeload.github.com/ParAlg/gbbs/tar.gz/4e51de437db324f7f7374851cdd7c2400d8ac467",
+  "archive_sha256": "ea4b93577921af3f3114087c1ff4c9e2367eaa2df747aff9b1b2bf80e6ff8913",
+  "source_lock_sha256": "8d42884b57dba2b5b5f3d87a4b3ebc8c6a9f09ab439e788f9bcc61091bda6d14",
+  "csv_rows": [
+    123
+  ],
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "license_note": "Original MIT GBBS headers at the parent of the upstream KTruss removal commit. The matching ParlayLib submodule is MIT. Install both notices. Isolated worker with a separate source lock from the other GBBS algorithms.",
+  "entrypoints": [
+    "benchmarks/KTruss/KTruss.h::KTruss_ht"
+  ],
+  "scope": "Explicit CPU KTruss_ht at the pre-removal GBBS revision. Undirected simple projection of up to 128 vertices and 4096 edges. Return every original edge bundle, exact support levels plus two and optional k-truss selection.",
+  "dependency": {
+    "name": "ParlayLib",
+    "commit": "ab75a97531c665a20f600480ddad12f231c22482",
+    "source_url": "https://github.com/ParAlg/parlaylib",
+    "archive_sha256": "c22d5016d9c02c45aa2ddfd642561897aa9b62411542d1bdd0a734ebbc0b6d5b",
+    "license": "MIT",
+    "license_path": "parlaylib/LICENSE"
+  },
+  "removal_commit": "09fd5ac0743f4ee4cafd1dc701d8ba18ce71f695",
+  "removed_blobs": {
+    "benchmarks/KTruss/KTruss.h": "7a087eb93b3687929487b93c7311237d29ed2ac8",
+    "benchmarks/KTruss/truss_utils.h": "0e0e6c34bdfb94d9b36c1721d3eaeb0672db2b07"
+  },
+  "build": "Unmodified snapshot. Staged observer reads the removal bucket before the final table overwrite. Construct the original buckets directly with the live delayed sequence to avoid the factory returning a dangling reference. Reserve one slot for empty tables to avoid shifting by 64, then free the two upstream table arrays after peeling. Original serial Parlay mode and standard allocator.",
+  "adapter": "Simple sorted undirected CSR with at least ceil(m/2) total vertices via isolated padding. This keeps the optional graph compaction path inactive. Translate the original removal threshold to the public k-2 convention, check every edge, and restore original IDs and the requested threshold."
+}

@@ -72,6 +72,7 @@ std::vector<std::int32_t> copy(const cugraph_resource_handle_t* handle,
 }  // namespace
 
 bool cugraph_compiled() noexcept { return true; }
+bool cugraph_extension_compiled() noexcept { return GRAPHMINE_CUGRAPH_EXTENSION_PIN_MATCH; }
 std::string cugraph_version() { return CUGRAPH_VERSION; }
 
 std::vector<Search> cugraph_bfs(const Graph& graph, const std::vector<VertexIndex>& sources,

@@ -1,3 +1,4 @@
+#include "thirdparty/graphvite.hpp"
 #include "learning.hpp"
 #include "embedding_input.hpp"
 
@@ -45,13 +46,14 @@ KnowledgeInput knowledge_input(const Graph& graph, Work& work) {
   }
   return result;
 }
-json::object node_embedding(const Graph& graph, const json::object& args, const std::string&, int,
+json::object node_embedding(const Graph& graph, const json::object& args, const std::string& backend, int device,
                             Work& work) {
   using namespace family_util;
   using namespace learning;
   using namespace numeric;
   fields(args, {"model", "dimensions", "training_parameters", "random_seed"},
          {"model", "dimensions", "training_parameters"});
+  if (backend == "graphvite") return graphvite_embedding(graph, args, device, work);
   const auto model = choice(args, "model", "line", {"line", "deepwalk", "node2vec"});
   const auto dimension = natural(args, "dimensions", 1, 1), n = graph.vertex_count();
   require(n > 0, "Node embedding requires a nonempty vertex set");

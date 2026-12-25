@@ -1,0 +1,16 @@
+{
+  "source_url": "https://github.com/fhxu00/MBE-GPU",
+  "commit": "4ef91a0c8fd9f756d5bb086fd11ce3e4bfff9942",
+  "archive_url": "https://codeload.github.com/fhxu00/MBE-GPU/tar.gz/4ef91a0c8fd9f756d5bb086fd11ce3e4bfff9942",
+  "archive_sha256": "a6337847e53d087d10670c77c6318c38e37604673cb278b43f3fd53477604743",
+  "snapshot": "library/third_party/mbe-gpu-bitset/upstream",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "No license file in this pinned research snapshot. S3 review scope only. Local opt-in use. Do not distribute source or binaries without clearance.",
+  "entrypoint": "src/IterFinderGpu.cu::IterProcess_bitset, finder_push_bitset, finder_pop_bitset (NN=32, one warp)",
+  "scope": "Explicit GPU bitmap enumeration on an undirected bipartite graph. After removing loops, duplicate edges and isolated vertices, at most 16 vertices on the smaller side and 128 on the larger. Both partitions may be supplied or inferred from side attributes. Minimum sizes and result limits apply after enumeration. Full membership and two-sided closure checks.",
+  "patches": [
+    "Compile only the upstream bitmap class, lane function and three device functions from the verified files. In the build copy return *this from the assignment operator and observe L_stack at each successful count increment. No changes to search order, maximality or backtracking."
+  ],
+  "adapter": "One additional isolated root bit ensures a universal opposite-side vertex still gives a strict first intersection. That bit belongs to no neighborhood. Restore the other side by common neighborhood and check closure in both directions. The 2023 count-only worker remains separate."
+}

@@ -250,3 +250,135 @@ reused by different papers do not collide. Rebuild both with:
 ```bash
 node tools/build_code_docs.mjs
 ```
+
+
+### Optional LAGraph profiles
+
+Initialize the public `library/third_party/lagraph/upstream` and
+`library/third_party/graphblas/upstream` submodules, then configure with
+`-DGRAPHMINE_WITH_LAGRAPH=ON`. The option defaults OFF. Set
+`-DGRAPHMINE_NATIVE_DEPENDENCY_CACHE=/absolute/cache/path` to reuse verified
+static dependencies across builds. The installed native worker needs no Python
+or GPU; job cancellation terminates its process group.
+
+Backend `lagraph` supplies exact local clustering coefficients, all-vertex
+average clustering and transitivity on the simple undirected projection.
+Loops are dropped, parallel/reciprocal edges collapse, and weights are ignored.
+Vertices with degree below two get zero. Floating-point coefficients use
+upstream integer triangle counts; total wedges must fit signed 64 bits.
+
+For community detection explicitly set `method=label_propagation` and use
+unweighted undirected input. CDLP synchronously chooses the most frequent
+neighbor label with smallest-label ties (canonical vertex order); `seed=0` is
+the only accepted seed. The result is heuristic, and modularity is diagnostic.
+`label_propagation_iterations` is a positive signed-int cap; the upstream API
+reports neither the executed iteration count nor convergence, so GraphMine
+records those as unknown. This experimental upstream routine is not claimed
+to optimize modularity. Existing automatic backend ordering is preserved.
+
+
+### Optional private-fork dense-subgraph profiles
+
+With authorized submodule access, initialize
+`library/third_party/cugraph-gthinker/upstream`. Configure
+`GRAPHMINE_WITH_CUGRAPH_GTHINKER=ON` and point `GRAPHMINE_RAPIDS_ROOT` at the
+pinned native RMM/RAFT 26.10 distributions; CUDA 12.8 and a compatible GPU are
+required in the validated build. The option defaults OFF. The isolated worker
+needs native shared libraries but no Python interpreter. It inherits the job
+deadline and GPU visibility; cancellation terminates its process group.
+
+`k-plex` / `cuplex` returns only a maximal-set count. Supply `k` in 2..8 and
+`minimum_size >= 2*k-1`. Weights are ignored, loops removed and parallel edges
+collapsed. Upstream CPU fallback is disclosed in diagnostics, including k=6..8.
+The adapter rejects inputs whose maximal-set antichain bound exceeds uint64;
+this conservative guard prevents silent upstream counter overflow.
+
+`quasi-cliques` / `fastqc` returns globally maximal sets for gamma in [0.5,1].
+Use `maximal_only=true` and no maximum-size bound below the vertex count.
+Inputs are accepted only when upstream floating-point degree thresholds equal
+the contract's decimal-rational thresholds. IDs and group statistics are
+restored and independently checked. Result storage before maximality is limited
+to 64 MiB; exhausting it fails rather than returning partial sets. The private
+source and embedded-license review are recorded in THIRD_PARTY.md.
+
+### Optional METIS partitioning
+
+Initialize `library/third_party/metis/upstream` and `library/third_party/gklib/upstream`,
+then configure with `-DGRAPHMINE_WITH_METIS=ON`. Reuse packages across builds with
+`-DGRAPHMINE_NATIVE_DEPENDENCY_CACHE=/path/to/cache`. The static dependency
+recipe checks source pins, source bytes, compiler identity and installed hashes.
+The public `balanced-partitioning` backend `metis` requires
+`solution_quality=approximate` and `objective=edge_cut`. It accepts undirected
+graphs and positive integral weights; counts and per-kind weight totals must
+fit `2^29-1`. Both exact balance bounds and all nonempty parts are checked
+after the unchanged solver returns. A solver failure does not certify
+infeasibility. The worker inherits the job deadline and hides CUDA devices.
+
+### Optional FAISS CPU HNSW
+
+Initialize `library/third_party/faiss/upstream`, install a C++20 compiler and
+native BLAS/LAPACK libraries, then configure `-DGRAPHMINE_WITH_FAISS=ON`.
+The unchanged generic CPU static library is cached with source, compiler,
+build-option and numeric-library identities. The public installed API remains
+C/C++17; only the isolated dependency worker needs C++20.
+
+Use `backend=faiss`, `device=cpu`, and `search_mode=approximate` for `knn-graph`.
+The exact default remains `cpp`. HNSW uses float32 candidate search with M=32,
+efConstruction=80 and efSearch=max(32,k+1); it widens the search only when too few
+distinct non-self candidates return. Distances are recomputed from original
+features; squared Euclidean, Euclidean, cosine and all three symmetrizations
+are supported. Cosine rejects zero vectors. Input order breaks ties only among
+retrieved candidates. This profile implements CPU HNSW; GPU IVF/CAGRA coverage
+remains outstanding. CUDA is hidden from the deadline-controlled worker.
+## Optional Mt-KaHyPar hypergraph partitioning (CSV 166)
+
+`GRAPHMINE_WITH_MT_KAHYPAR=ON` builds the unchanged pinned C API in an isolated
+native worker. It defaults OFF. Source and dependency pins/notices are in
+`library/third_party/mt-kahypar/PROVENANCE.json`. The source includes MIT
+Mt-KaHyPar/shared-resources/WHFC, BSD-3-Clause CLI11 and Apache-2.0 oneTBB.
+Initialize all five submodules before enabling the option. Verified packages
+are reused through `GRAPHMINE_NATIVE_DEPENDENCY_CACHE`; dependency fetches in
+the upstream recipe are redirected to the pinned local repositories.
+
+The `mt-kahypar` backend requires `solution_quality=approximate`, supports
+cut-net and connectivity-minus-one without graph projection, and restores typed
+IDs. Positive integral weights and conservative signed-32-bit arithmetic
+bounds are required. Output coverage, nonempty parts, exact upper balance and
+the incidence objective are independently checked. Failures never certify
+infeasibility or optimality. Existing exact default behavior remains intact.
+Measured completion is recorded in `docs-internal/extension/high_mt_kahypar_checks.json`.
+
+## Optional KaHyPar hypergraph partitioning (CSV 167)
+
+The user approved S3 inclusion. `GRAPHMINE_WITH_KAHYPAR=ON` builds unchanged
+GPL-3.0-or-later KaHyPar in an isolated native worker; it defaults OFF. Source,
+nested dependency pins and license hashes are recorded in
+`library/third_party/kahypar/PROVENANCE.json`. Initialize the KaHyPar, WHFC,
+shared-resources, googletest and Boost.ProgramOptions submodules. The pinned
+Boost 1.83 ProgramOptions source uses system Boost 1.83 foundation headers;
+their actual compiled hashes are retained and verified before cache reuse.
+`GRAPHMINE_NATIVE_DEPENDENCY_CACHE` reuses the verified native package.
+
+The backend requires `solution_quality=approximate`, uses the original cut/km1
+kKaHyPar_sea20 presets and seed zero, and preserves original incidence and IDs.
+Positive integer weights and conservative signed integer bounds apply. Coverage,
+nonempty parts, exact balance and objective are independently verified. Failures
+do not certify infeasibility. Installed packages retain upstream and dependency
+notices. See `docs-internal/extension/high_kahypar_checks.json` for acceptance.
+
+## Optional Infomap community detection (CSV 141)
+
+S3-approved `GRAPHMINE_WITH_INFOMAP=ON` builds unchanged pinned GPL-3.0-or-later
+Infomap in a native worker; default OFF. Its source pin and bundled MIT notices
+are in `library/third_party/infomap/PROVENANCE.json`. The verified static package
+cache avoids recompiling unchanged source. Build-time Python is not used during
+execution; installed C/C++17 consumers call the same native worker.
+
+Select `method=infomap`, `solution_quality=heuristic`, `quality_function=modularity`,
+`resolution=1` and an explicit positive uint32 `seed`. Upstream two-level
+undirected flow and one trial minimize map-equation codelength. The existing
+quality score remains diagnostic modularity; `codelength_bits` reports the actual
+Infomap objective. Both values are independently checked on the normalized
+original graph. Positive normalized weights, at least one vertex and finite
+float64 degree totals are required. Isolates retain typed IDs. No global optimum
+is claimed. See `docs-internal/extension/high_infomap_checks.json` for evidence.

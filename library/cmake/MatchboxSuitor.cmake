@@ -1,0 +1,51 @@
+set(_ms_root "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/matchbox-suitor")
+set(_ms_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_ms_root}/PROVENANCE.json" "${_ms_root}/SOURCE_LOCK.json" "${_ms_root}/GPL-2")
+if(GRAPHMINE_WITH_MATCHBOX_SUITOR)
+  enable_language(C)
+  file(READ "${_ms_root}/SOURCE_LOCK.json" _ms_lock)
+  file(READ "${_ms_root}/PROVENANCE.json" _ms_proof)
+  string(JSON _ms_expected GET "${_ms_proof}" source_lock_sha256)
+  file(SHA256 "${_ms_root}/SOURCE_LOCK.json" _ms_actual)
+  if(NOT _ms_actual STREQUAL _ms_expected)
+    message(FATAL_ERROR "MatchboxMT Suitor source lock mismatch")
+  endif()
+  string(JSON _ms_expected GET "${_ms_lock}" gpl_sha256)
+  file(SHA256 "${_ms_root}/GPL-2" _ms_actual)
+  if(NOT _ms_actual STREQUAL _ms_expected)
+    message(FATAL_ERROR "MatchboxMT Suitor license mismatch")
+  endif()
+  set(_ms_name "matchingHalfApproxDominatingSuitorSerialNewD.c")
+  foreach(_ms_file IN ITEMS "${_ms_name}" defs.h coloringAndMatchingKernels.h)
+    if(_ms_file STREQUAL _ms_name)
+      set(_ms_section files)
+      set(_ms_dir "${_ms_root}/upstream")
+    else()
+      set(_ms_section adapter_headers)
+      set(_ms_dir "${_ms_worker}/matchbox_suitor")
+    endif()
+    string(JSON _ms_expected GET "${_ms_lock}" ${_ms_section} "${_ms_file}")
+    file(SHA256 "${_ms_dir}/${_ms_file}" _ms_actual)
+    if(NOT _ms_actual STREQUAL _ms_expected)
+      message(FATAL_ERROR "MatchboxMT Suitor mismatch for ${_ms_file}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_ms_dir}/${_ms_file}")
+  endforeach()
+  add_executable(graphmine_matchbox_suitor_worker "${_ms_worker}/matchbox_suitor_worker.cpp"
+                 "${_ms_root}/upstream/${_ms_name}")
+  target_include_directories(graphmine_matchbox_suitor_worker PRIVATE "${_ms_worker}/matchbox_suitor")
+  set_target_properties(graphmine_matchbox_suitor_worker PROPERTIES
+      OUTPUT_NAME graphmine-worker-matchbox-suitor C_STANDARD 11 C_STANDARD_REQUIRED YES
+      CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES)
+  install(TARGETS graphmine_matchbox_suitor_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  set(_ms_notice "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/matchbox-suitor")
+  install(FILES "${_ms_root}/GPL-2" "${_ms_root}/PROVENANCE.json" "${_ms_root}/SOURCE_LOCK.json"
+          DESTINATION "${_ms_notice}")
+  install(FILES "${_ms_root}/upstream/${_ms_name}" "${_ms_worker}/matchbox_suitor_worker.cpp"
+          "${_ms_worker}/suitor_protocol.hpp" "${_ms_worker}/matchbox_suitor_protocol.hpp"
+          "${_ms_root}/BUILD.md" DESTINATION "${_ms_notice}/source")
+  install(FILES "${_ms_worker}/matchbox_suitor/defs.h"
+          "${_ms_worker}/matchbox_suitor/coloringAndMatchingKernels.h"
+          DESTINATION "${_ms_notice}/source/matchbox_suitor")
+endif()

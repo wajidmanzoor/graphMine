@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "maximum_cut",
+  "name": "Approximate maximum cut",
+  "category": "communities",
+  "problem_statement": "Approximate a maximum-weight cut of an undirected graph. Drop loops, treat missing weights as one and sum parallel edges. Keep signed weights and isolates. Return both vertex sides with original typed IDs and the recomputed crossing weight. The seeded one_exchange method uses the selected library’s single-vertex local search. NetworkX also supports randomized partitioning and MQLib supports Burer2002 rank-two search. No optimality certificate or approximation ratio is supplied.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "optional",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Drop self-loops, default a missing weight to one and sum parallel edges in either orientation. Keep signed weights and preserve isolates.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "method",
+      "type": "enum",
+      "required": false,
+      "default": "one_exchange",
+      "allowed_values": [
+        "one_exchange",
+        "randomized",
+        "burer2002"
+      ],
+      "description": "NetworkX supports one_exchange and randomized. MQLib supports one_exchange and burer2002. Local improvement order is provider-specific."
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "description": "Nonnegative seed. MQLib accepts 32-bit unsigned seeds."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    },
+    {
+      "name": "value",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Approximate a maximum-weight cut of an undirected graph. Drop loops, treat missing weights as one and sum parallel edges. Keep signed weights and isolates. Return both vertex sides with original typed IDs and the recomputed crossing weight. The seeded one_exchange method uses the selected library’s single-vertex local search. NetworkX also supports randomized partitioning and MQLib supports Burer2002 rank-two search. No optimality certificate or approximation ratio is supplied.",
+    "exactness": "approximate",
+    "normalization": "Drop self-loops, default a missing weight to one and sum parallel edges in either orientation. Keep signed weights and preserve isolates.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance.",
+    "Verify every vertex belongs to exactly one side. Recompute the sum of original crossing edge weights."
+  ],
+  "edge_cases": [
+    "A side can be empty, including for all-negative weights.",
+    "Burer2002 requires a nonzero normalized weight norm.",
+    "MQLib requires 1 to 512 vertices and at most 32768 edges, with integral non-loop weights of magnitude at most 1000000."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

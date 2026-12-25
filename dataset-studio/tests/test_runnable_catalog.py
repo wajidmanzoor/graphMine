@@ -8,12 +8,16 @@ import studio
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_catalog_covers_native_problems_and_preserves_classic_cli_ids():
+def test_catalog_covers_runnable_problems_and_preserves_classic_cli_ids():
     catalog = studio.Catalog(ROOT)
-    native = json.loads((ROOT / 'catalog/problems.json').read_text())
-    identifiers = {key for problems in native.values() for key in problems}
-    assert len(identifiers) == 82 and identifiers <= catalog.problems.keys()
-    assert len(catalog.families) == 14
+    families = json.loads((ROOT / 'catalog/problems.json').read_text())
+    registry = json.loads((ROOT / 'catalog/algo.json').read_text())
+    identifiers = {key for problems in families.values() for key in problems}
+    assert identifiers == registry.keys()
+    assert identifiers <= catalog.problems.keys()
+    assert catalog.families.keys() == families.keys()
+    for family, problems in families.items():
+        assert all(catalog.problems[key]['family'] == family for key in problems)
     assert {'graph-motifs', 'linear-assignment', 'temporal-motif-mining'} <= catalog.problems.keys()
     assert catalog.problems['k-core']['family'] == 'dense'
     assert catalog.topic_of_problem('k-core') == 'k_core_decomposition'

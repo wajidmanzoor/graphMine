@@ -12,7 +12,8 @@
     "normalization": ["Remove self-loops unless explicitly present in a future motif extension.", "Collapse parallel edges with identical direction into one edge.", "Preserve edge direction for directed motifs."]
   },
   "problem_inputs": [
-    {"name": "motifs", "type": "array<canonical_graph>", "required": true, "constraints": "nonempty array of small connected patterns", "description": "Motif definitions using the same canonical graph format."},
+    {"name": "motifs", "type": "array<canonical_graph>", "required": true, "constraints": "nonempty array of small connected patterns or explicit directed census triads", "description": "Motif definitions using the same canonical graph format."},
+    {"name": "allow_disconnected_triads", "type": "boolean", "required": false, "default": false, "description": "Enable all 16 directed triad classes for induced count-only igraph and NetworkX census profiles. Other profiles require false."},
     {"name": "induced", "type": "boolean", "required": false, "default": false, "description": "Require each occurrence to contain exactly the motif edges among selected vertices."},
     {"name": "occurrence_identity", "type": "enum", "required": false, "default": "unique_vertex_set_and_mapping_class", "allowed_values": ["unique_vertex_set_and_mapping_class", "all_embeddings"], "description": "Controls whether automorphism-equivalent embeddings are counted separately."},
     {"name": "list_instances", "type": "boolean", "required": false, "default": false, "description": "Materialize matching data-graph vertex mappings."},
@@ -28,6 +29,6 @@
   ],
   "solution_semantics": {"objective": "Count subgraphs isomorphic to each motif under direction, inducedness, and occurrence-identity settings.", "exactness": "Counts are exact; listing may be capped but must disclose completeness.", "duplicate_policy": "Occurrences follow occurrence_identity and are otherwise unique.", "ordering": "Result ordering is irrelevant; directed edge orientation is significant."},
   "validation_rules": ["Every instance preserves motif adjacency and direction.", "Induced instances contain no additional edges among mapped vertices.", "Counts account for motif automorphisms according to occurrence_identity."],
-  "edge_cases": ["A motif larger than the data graph has count zero.", "Isomorphic motif definitions may produce identical counts but remain separately identified.", "Disconnected motif definitions are rejected in version 1."],
+  "edge_cases": ["A motif larger than the data graph has count zero.", "Isomorphic motif definitions may produce identical counts but remain separately identified.", "Disconnected patterns are rejected by default. The explicit induced directed census additionally admits 003, 012 and 102."],
   "evaluation_metrics": {"correctness": ["count agreement with exhaustive matcher", "instance validity", "automorphism overcount or undercount"], "performance": ["end-to-end time", "count time per motif", "peak memory", "occurrences processed per second"]}
 }

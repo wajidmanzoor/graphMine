@@ -1,0 +1,21 @@
+{
+  "name": "PNNL MatchboxMT Suitor",
+  "source_url": "https://github.com/ECP-ExaGraph/sumac",
+  "commit": "da94fbb39a0ff37c20f5ad691a1570987ce18afc",
+  "archive": "https://codeload.github.com/ECP-ExaGraph/sumac/tar.gz/da94fbb39a0ff37c20f5ad691a1570987ce18afc",
+  "archive_sha256": "62983b246f42a417d9c13a30a71a649c431ae25a54ab2e002ed1422712bafe6b",
+  "path": "suitorBase/OMPSuitor/MatchboxMT-01-2012/matchingHalfApproxDominatingSuitorSerialNewD.c",
+  "source_basis": "Historical OMPSuitor directory. The retained file credits original source to Fredrik Manne. It names Mahantesh Halappanavar and Pacific Northwest National Lab. No claim to the Kepler K40 implementation.",
+  "license": "GPL-2.0-or-later",
+  "license_file": "GPL-2",
+  "license_note": "The original C file contains the GPL version 2 or later grant. Only that source is vendored from SUMAC. Retain the header and license. Separate optional worker.",
+  "entrypoint": "algoEdgeApproxDominatingEdgesSuitorSerialNew",
+  "source_changes": false,
+  "scope": "Explicit CPU MatchboxMT serial Suitor. Select solution_quality=approximate on an undirected graph with 2..4096 vertices and 1..65536 simple edges. Drop loops and keep the heaviest parallel record. Rank positive weights in exact order with earlier retained input positions winning ties. Zero offers are ignored. Require mutual partners and verify a half-approximation certificate in original weights.",
+  "csv_rows": [
+    327
+  ],
+  "build": "Unchanged C11 source and C++17 IPC adapter. Supply only the CSR data types and get_seconds interface to avoid unrelated SNAP, SPRNG and driver dependencies. Compare all field offsets and sizes to original defs.h.",
+  "source_lock_sha256": "42a0a3a138c97ea27df3ce0f335c10ae473cc1d7f6ea1f0efca8316aad81451a",
+  "worker": "graphmine-worker-matchbox-suitor"
+}

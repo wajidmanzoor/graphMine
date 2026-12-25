@@ -1,0 +1,15 @@
+{
+  "source_url": "https://github.com/yosephbasileal/group-steiner-vlsi-routing-gpu",
+  "commit": "f3da24f2621b9dcde89f71f224e4ca49c5e5d4bc",
+  "archive_url": "https://codeload.github.com/yosephbasileal/group-steiner-vlsi-routing-gpu/tar.gz/f3da24f2621b9dcde89f71f224e4ca49c5e5d4bc",
+  "archive_sha256": "5dd896e4269b198628d43946e4e4f91886f170efc0a8427695181da6313b5d7b",
+  "external_source": "GRAPHMINE_VLSI_STEINER_SOURCE",
+  "license": "LicenseRef-No-Redistribution-Grant",
+  "license_file": null,
+  "license_note": "No license file found at this commit. Private local evaluation with separately supplied source only. Source, builds and workers are excluded from redistribution.",
+  "scope": "Explicit approximate quality. Connected undirected graphs of 3..64 vertices, normalized positive integer edge weights up to 10000, and 2..16 disjoint demands, fewer than the number of vertices. Required vertices become singleton demands and satisfy their groups. Single-rank two-star heuristic with CUDA metric closure and original CPU Prim. No approximation ratio.",
+  "entrypoint": "fw-cuda.cu::fw_gpu, one-star.h::oneStarCost, two-star.h::twostarwrapper, build-solution.h::getPath and drawEdge, mst.h::removeUnconnected2 and primMST",
+  "patches": [],
+  "build": "Use the original CUDA unit and unmodified C algorithm bodies. Extract the single-rank one-star and path helpers before the MPI wrappers. Zero-initialize scratch storage in two-star.h including the inactive suffix read by remSpanned. Require IEC 60559 float operations with default exception handling for original sort ratios. Read parents directly from primMST instead of the value-discarding reporting wrapper.",
+  "verification": "Validate every CUDA distance via tight predecessors and triangle inequalities. Verify the induced Prim tree by the cycle property, original edge costs and provenance, connectivity and every group including required vertices."
+}

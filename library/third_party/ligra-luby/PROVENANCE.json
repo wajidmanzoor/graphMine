@@ -1,0 +1,18 @@
+{
+  "commit": "2a92c6e835648551e0f7e9bb79482d6b8c53b9e9",
+  "source_url": "https://github.com/jshun/ligra",
+  "archive_url": "https://codeload.github.com/jshun/ligra/tar.gz/2a92c6e835648551e0f7e9bb79482d6b8c53b9e9",
+  "archive_sha256": "d2e8bb85b5a060a5b1480bcfb9420e50177bd36c00b7ee944cb379ad90b0b23d",
+  "license": "MIT",
+  "license_file": "upstream/LICENSE",
+  "additional_notices": "NOTICE",
+  "source_changes": false,
+  "entrypoint": "apps/Luby.C::Compute",
+  "worker": "graphmine-worker-ligra-luby",
+  "csv_id": 300,
+  "history": "Added in 18b2929d4081fd166e7f31df7155041acb8008ac. This is the parent of the 3b00a52793789974ac4b0c85f4ccb565aa0e2712 removal. Use apps/Luby.C and the matching ligra headers. The current MIS.C is a different algorithm.",
+  "scope": "Explicit sequential CPU Ligra Luby on 0..4096 undirected vertices and up to 65536 input edges. Drop loops, collapse parallel pairs, ignore weights and preserve isolates. Edgeless inputs use the unique full-set base case. Use a uint32 seed or null. Replay depends on the C library rand implementation. Check independence and maximality and reject failed certificates. No maximum-size guarantee.",
+  "mode": "Original sequential compilation of the randomized benchmark, C srand and rand in an isolated child. No tie repair or retry.",
+  "lifetime": "After including framework headers, the adapter releases ignored vertexSubset values from the two edgeMap calls. It copies inMis at the application release site before free. Empty projections return all vertices and avoid the zero-degree edgeMap leak.",
+  "build": "C++17, -fwrapv and -fno-strict-aliasing only on this target. The sumFlagsSerial packed byte sum reads bool[4] as int, adding 128 groups modulo 2^32. Byte sums are bounded by 128, so carries never cross bytes. Require 8-bit bytes and 32-bit int."
+}

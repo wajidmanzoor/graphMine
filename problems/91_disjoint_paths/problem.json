@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "disjoint_paths",
+  "name": "Disjoint paths",
+  "category": "connectivity",
+  "problem_statement": "Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "source",
+      "type": "vertex_id",
+      "required": true,
+      "description": "source"
+    },
+    {
+      "name": "target",
+      "type": "vertex_id",
+      "required": true,
+      "description": "target"
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "vertex",
+      "allowed_values": [
+        "vertex",
+        "edge"
+      ],
+      "description": "mode"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "paths",
+      "type": "path_set",
+      "description": "Typed path set port for the selected mode."
+    },
+    {
+      "name": "count",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Maximize the number of mutually edge- or internally vertex-disjoint s-t paths.",
+    "exactness": "exact",
+    "normalization": "Exact maximum collection of internally vertex-disjoint or edge-disjoint source-to-target paths in simple unweighted directed or undirected topology. Drop loops, collapse parallel edges, preserve path order and typed IDs. Distinct existing endpoints are required.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

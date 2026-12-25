@@ -1,0 +1,15 @@
+{
+  "source_url": "https://github.com/zlwu92/gHyPart_TACO",
+  "commit": "97b517195c16afe1a8c46d5e3fc418109ed6972a",
+  "archive_url": "https://codeload.github.com/zlwu92/gHyPart_TACO/tar.gz/97b517195c16afe1a8c46d5e3fc418109ed6972a",
+  "archive_sha256": "0d10f03b97a34ea585ad210445fe81a3a68a600e503644cc89603ced0d5ed406",
+  "snapshot": "problems/_sources/ghypart-97b517195c16",
+  "license": "NOASSERTION",
+  "license_file": null,
+  "license_note": "No license file in this pinned research snapshot. S3 review scope only. Local opt-in use. Do not distribute source or binaries without clearance.",
+  "entrypoint": "main.cu UVM driver: coarsen, partition_baseline, parallel_refine, parallel_balance, projectPartition and computeHyperedgeCut",
+  "scope": "Explicit approximate GPU bipartitioning with gHyPart UVM. Even 8..4096 unit vertices, no isolates, 1..8192 unit nets, size 2..32 and at most 32768 pins. Tolerance 0..0.5. Cut-net equals connectivity minus one for two parts. Reject empty parts, cut disagreement and exact balance violations. No optimality or infeasibility guarantee.",
+  "patches": [
+    "Build copy only: give four unused Hypergraph statistics fields a consistent double size on host and CUDA device. UVM allocations explicitly zero-initialized before counters or offsets are read. Observe labels at final computeBalanceResult before cleanup. Non-UVM mode disabled."
+  ]
+}

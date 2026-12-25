@@ -1,0 +1,11 @@
+{
+  "commit": "2b60f2238fcb9452f1be3aac2ce231b5cb7b23ce",
+  "source_url": "https://github.com/KaHIP/KaHIP",
+  "archive_url": "https://codeload.github.com/KaHIP/KaHIP/tar.gz/2b60f2238fcb9452f1be3aac2ce231b5cb7b23ce",
+  "archive_sha256": "fbcaf6164db68c9b452276b3678a32af7cdd99473638bd382d349102fc5d090c",
+  "license": "MIT",
+  "license_file": "upstream/LICENSE",
+  "source_form": "Pinned upstream files retained byte for byte except the omitted optional JNI wrapper directory",
+  "patches": [],
+  "build_mode": "Original CMake, isolated worker, static library, original solver, one thread, seed0"
+}

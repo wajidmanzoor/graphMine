@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -19,6 +18,7 @@ from ._milp import BinaryModel
     title="Connect at least one representative of every required group",
     description="SciPy/HiGHS binary tree model with separated connectivity cuts. Covers every group and required vertex, removes self-loops, and retains the cheapest original parallel edge. Requires a completed numerical optimum; no terminal-only approximation is substituted for the group topic.",
     library="scipy",
+    backend="scipy",
     quality="numerical_optimum",
     parameters={
         "groups": P("array", required=True),
@@ -30,6 +30,8 @@ from ._milp import BinaryModel
     ),
 )
 def group_steiner(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if graph.directed:
         raise GraphMineError("Group Steiner trees require undirected input")
     if not args["groups"] or any(

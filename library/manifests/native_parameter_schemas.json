@@ -584,7 +584,10 @@
   "graph-condensation": {
     "method": {
       "enum": [
-        "gradient_matching_linear_sgc_v1"
+        "gradient_matching_linear_sgc_v1",
+        "gcond",
+        "gcdm",
+        "doscond"
       ]
     },
     "method_parameters": {
@@ -651,77 +654,138 @@
   },
   "graph-geolocation": {
     "method_definition": {
-      "additionalProperties": false,
-      "properties": {
-        "evaluation_locations": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "latitude": {
-                "maximum": 90,
-                "minimum": -90,
-                "type": "number"
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evaluation_locations": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  },
+                  "vertex": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "vertex",
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
               },
-              "longitude": {
-                "maximum": 180,
-                "minimum": -180,
-                "type": "number"
-              },
-              "vertex": {
-                "minLength": 1,
-                "type": [
-                  "integer",
-                  "string"
-                ]
-              }
+              "minItems": 0,
+              "type": "array"
             },
-            "required": [
-              "vertex",
-              "latitude",
-              "longitude"
-            ],
-            "type": "object"
+            "max_iterations": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "metric": {
+              "enum": [
+                "haversine_km"
+              ]
+            },
+            "objective": {
+              "enum": [
+                "seed_location_medoid_energy",
+                "gunrock_spatial_median"
+              ]
+            },
+            "parallel_edges": {
+              "enum": [
+                "sum"
+              ]
+            },
+            "self_loops": {
+              "enum": [
+                "reject"
+              ]
+            },
+            "spatial_iterations": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "tolerance_km": {
+              "minimum": 0,
+              "type": "number"
+            }
           },
-          "minItems": 0,
-          "type": "array"
+          "required": [
+            "objective"
+          ],
+          "type": "object"
         },
-        "max_iterations": {
-          "minimum": 1,
-          "type": "integer"
-        },
-        "metric": {
-          "enum": [
-            "haversine_km"
-          ]
-        },
-        "objective": {
-          "enum": [
-            "seed_location_medoid_energy"
-          ]
-        },
-        "parallel_edges": {
-          "enum": [
-            "sum"
-          ]
-        },
-        "self_loops": {
-          "enum": [
-            "reject"
-          ]
-        },
-        "tolerance_km": {
-          "minimum": 0,
-          "type": "number"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "evaluation_locations": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  },
+                  "vertex": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "vertex",
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object"
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "metric": {
+              "enum": [
+                "haversine_km"
+              ]
+            },
+            "objective": {
+              "enum": [
+                "coordinate_regression"
+              ]
+            }
+          },
+          "required": [
+            "objective"
+          ],
+          "type": "object"
         }
-      },
-      "required": [
-        "objective"
-      ],
-      "type": "object"
+      ]
     },
     "method_family": {
       "enum": [
-        "spatial_propagation"
+        "spatial_propagation",
+        "supervised_graph_learning"
       ]
     },
     "seed_locations": {
@@ -764,6 +828,111 @@
         "rows"
       ],
       "type": "object"
+    },
+    "training_definition": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "architecture": {
+              "enum": [
+                "hb_geo_gat",
+                "gt_geo_1gt",
+                "gt_geo_2gt",
+                "gt_geo_3gt"
+              ]
+            },
+            "epochs": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "features": {
+              "enum": [
+                "degree_one_hot"
+              ]
+            },
+            "learning_rate": {
+              "maximum": 0.05,
+              "minimum": 1e-06,
+              "type": "number"
+            },
+            "normalization": {
+              "enum": [
+                "train_minmax"
+              ]
+            },
+            "optimizer": {
+              "enum": [
+                "adam"
+              ]
+            },
+            "seed": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "split": {
+              "additionalProperties": false,
+              "properties": {
+                "test": {
+                  "items": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "train": {
+                  "items": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "validation": {
+                  "items": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "train",
+                "validation",
+                "test"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "architecture",
+            "features",
+            "normalization",
+            "optimizer",
+            "epochs",
+            "learning_rate",
+            "seed",
+            "split"
+          ],
+          "type": "object"
+        }
+      ]
     }
   },
   "graph-learning": {
@@ -809,7 +978,11 @@
       "properties": {
         "architecture": {
           "enum": [
-            "mean_graph_convolution"
+            "mean_graph_convolution",
+            "pyg_diffpool",
+            "pyg_gin",
+            "pyg_sagpool",
+            "pyg_mean_graph_convolution"
           ]
         },
         "direction": {
@@ -833,6 +1006,11 @@
             "attributes"
           ]
         },
+        "hidden_channels": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
         "l2": {
           "minimum": 0,
           "type": "number"
@@ -845,6 +1023,11 @@
           "exclusiveMinimum": 0,
           "type": "number"
         },
+        "max_nodes": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
         "optimizer": {
           "enum": [
             "gradient_descent"
@@ -854,6 +1037,11 @@
           "enum": [
             "collapse"
           ]
+        },
+        "pooling_ratio": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "type": "number"
         },
         "prediction_split": {
           "enum": [
@@ -1060,49 +1248,138 @@
     },
     "model": {
       "enum": [
-        "distmult"
+        "distmult",
+        "transe",
+        "rotate",
+        "complex"
       ]
     },
     "training_parameters": {
-      "additionalProperties": false,
-      "properties": {
-        "epochs": {
-          "minimum": 1,
-          "type": "integer"
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "epochs": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "l2": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "learning_rate": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "loss": {
+              "enum": [
+                "logistic_negative_sampling"
+              ]
+            },
+            "negative_samples": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "optimizer": {
+              "enum": [
+                "gradient_descent"
+              ]
+            },
+            "random_seed": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tolerance": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object"
         },
-        "l2": {
-          "minimum": 0,
-          "type": "number"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "batch_size": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "epochs": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "l2": {
+              "const": 0
+            },
+            "learning_rate": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "loss": {
+              "enum": [
+                "pykeen_slcwa_softplus"
+              ]
+            },
+            "negative_samples": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "optimizer": {
+              "enum": [
+                "gradient_descent"
+              ]
+            },
+            "random_seed": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "loss"
+          ],
+          "type": "object"
         },
-        "learning_rate": {
-          "exclusiveMinimum": 0,
-          "type": "number"
-        },
-        "loss": {
-          "enum": [
-            "logistic_negative_sampling"
-          ]
-        },
-        "negative_samples": {
-          "minimum": 1,
-          "type": "integer"
-        },
-        "optimizer": {
-          "enum": [
-            "gradient_descent"
-          ]
-        },
-        "random_seed": {
-          "minimum": 0,
-          "type": "integer"
-        },
-        "tolerance": {
-          "exclusiveMinimum": 0,
-          "type": "number"
+        {
+          "additionalProperties": false,
+          "properties": {
+            "batch_size": {
+              "const": 1
+            },
+            "epochs": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "l2": {
+              "const": 0
+            },
+            "learning_rate": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "loss": {
+              "enum": [
+                "dglke_logsigmoid"
+              ]
+            },
+            "negative_samples": {
+              "const": 1
+            },
+            "optimizer": {
+              "enum": [
+                "adagrad"
+              ]
+            },
+            "random_seed": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "loss"
+          ],
+          "type": "object"
         }
-      },
-      "required": [],
-      "type": "object"
+      ]
     },
     "training_triples": {
       "items": {
@@ -1147,6 +1424,44 @@
       },
       "minItems": 0,
       "type": "array"
+    }
+  },
+  "link-prediction": {
+    "method_parameters": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "damping": {
+              "enum": [
+                0.5,
+                0.25,
+                0.125,
+                0.0625
+              ]
+            },
+            "max_path_length": {
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "restart_probability": {
+              "maximum": 0.9,
+              "minimum": 0.1,
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
     }
   },
   "neighbors": {
@@ -1358,6 +1673,14 @@
     "training_parameters": {
       "additionalProperties": false,
       "properties": {
+        "batch_size": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "context_size": {
+          "minimum": 2,
+          "type": "integer"
+        },
         "direction": {
           "enum": [
             "preserve",
@@ -1378,12 +1701,20 @@
         },
         "loss": {
           "enum": [
-            "full_softmax"
+            "full_softmax",
+            "pyg_sgns_tied",
+            "graphvite_sgns"
           ]
+        },
+        "negative_samples": {
+          "minimum": 1,
+          "type": "integer"
         },
         "optimizer": {
           "enum": [
-            "gradient_descent"
+            "gradient_descent",
+            "sparse_adam",
+            "sgd"
           ]
         },
         "p": {
@@ -1392,7 +1723,8 @@
         },
         "parallel_edges": {
           "enum": [
-            "sum"
+            "sum",
+            "collapse"
           ]
         },
         "q": {
@@ -1433,7 +1765,16 @@
       "properties": {
         "architecture": {
           "enum": [
-            "sgc"
+            "sgc",
+            "gcn",
+            "graphsage",
+            "gat",
+            "sgconv",
+            "dgl_gcn",
+            "dgl_graphsage",
+            "dgl_gat",
+            "harmonic_function",
+            "local_global_consistency"
           ]
         },
         "direction": {
@@ -1444,6 +1785,10 @@
           ]
         },
         "epochs": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "hidden_channels": {
           "minimum": 1,
           "type": "integer"
         },
@@ -2262,6 +2607,235 @@
           "string"
         ]
       },
+      "minItems": 0,
+      "type": "array"
+    }
+  },
+  "spectral-sparsification": {
+    "initial_sparsifier": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "edges": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "attributes": {
+                    "type": "object"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "source": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "target": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "maximum": 10000,
+                    "minimum": 0.0001,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "source",
+                  "target",
+                  "weight"
+                ],
+                "type": "object"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "graph": {
+              "additionalProperties": false,
+              "properties": {
+                "allows_parallel_edges": {
+                  "type": "boolean"
+                },
+                "allows_self_loops": {
+                  "type": "boolean"
+                },
+                "attributes": {
+                  "type": "object"
+                },
+                "directed": {
+                  "enum": [
+                    false
+                  ]
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "directed",
+                "allows_self_loops",
+                "allows_parallel_edges"
+              ],
+              "type": "object"
+            },
+            "vertices": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "attributes": {
+                    "type": "object"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "graph",
+            "vertices",
+            "edges"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "update_stream": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "edge": {
+                "additionalProperties": false,
+                "properties": {
+                  "attributes": {
+                    "type": "object"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "source": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "target": {
+                    "minLength": 1,
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "timestamp": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "maximum": 10000,
+                    "minimum": 0.0001,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "source",
+                  "target",
+                  "weight"
+                ],
+                "type": "object"
+              },
+              "operation": {
+                "enum": [
+                  "insert"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "edge"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "edge_id": {
+                "minLength": 1,
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "operation": {
+                "enum": [
+                  "delete"
+                ]
+              }
+            },
+            "required": [
+              "operation",
+              "edge_id"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 32,
       "minItems": 0,
       "type": "array"
     }

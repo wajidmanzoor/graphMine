@@ -1,0 +1,10 @@
+{
+  "files": {
+    "LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "Makefile": "2f187a9c3a043a88f41ec56b65469b337957cf91ca976f7c3f21028aebd5bc58",
+    "README.txt": "2d59a03b0fc66c7d105ac2e12320c97bfaecba80b36dcf18b6ab7365e7b7684e",
+    "example.in": "fc3bdcd343fa643909bd3a31e7d44afa3797d85e530d1c668081131c846b51eb",
+    "example.out": "443d25ebecde568892f6bea8783b78e7c21b5aa8119f209f09306ac9f6973473",
+    "orca.cpp": "f2397e12f5815c6d32ae048ba7cf03dd52f646c2e16f01a4a5bf4f764f6c9d39"
+  }
+}

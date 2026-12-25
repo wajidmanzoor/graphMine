@@ -14,6 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 from graphmine_agent.api import create_app
 from graphmine_agent.config import Settings
+from graphmine_agent.neo4j_backend import set_active_backend
 
 pytestmark = pytest.mark.skipif(
     os.getenv("GRAPHMINE_TEST_DATABASE_INTEGRATION") != "1",
@@ -41,6 +42,7 @@ def live_client(settings, tmp_path):
         analytics_gpu_uuids=(),
         job_timeout_seconds=60,
     )
+    set_active_backend(configured, "local")
     with TestClient(create_app(configured)) as client:
         client.headers["Authorization"] = "Bearer test-secret"
         sources = client.get("/api/database-sources").json()

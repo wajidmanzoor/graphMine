@@ -45,6 +45,17 @@
         "cut_net",
         "connectivity_minus_one"
       ]
+    },
+    {
+      "name": "solution_quality",
+      "type": "enum",
+      "required": false,
+      "default": "exact",
+      "allowed_values": [
+        "exact",
+        "approximate"
+      ],
+      "description": "Exact retains native exhaustive optimization; approximate permits explicitly selected heuristic upstream partitioners with independently verified feasibility and objective."
     }
   ],
   "required_outputs": [

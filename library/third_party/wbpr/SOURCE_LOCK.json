@@ -1,0 +1,16 @@
+{
+  "commit": "6c03c5b950ca689d67a7ec5177f920ce4e43bf0a",
+  "archive_sha256": "6a247a3134f18450fe830c522fba3daf7aac7e06a0054925ec291467cd875007",
+  "files": {
+    "README.md": "69e1a31117eff48b7892b58ba4398fdaa1eab9d590c1692f42baffb7a098cdc3",
+    "maxflow-cuda/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "maxflow-cuda/Makefile": "69f5a56cbe183bf90896918393a0e73970898ea19e8a43c8147faee85947244b",
+    "maxflow-cuda/README.md": "9659d63bf2a4cfaf3635ccc733ee4776bdcba31da0b66f6fe3e76a0b0762e3e4",
+    "maxflow-cuda/include/parallel_graph.cuh": "4d7ae4e5cedfb03133ea174fb32ecb945689bf939a771f6477f5004676f3aa81",
+    "maxflow-cuda/include/utils.cuh": "ff61753a10d3f34ddedb5e248fddd44e0c283b54972bb5760486d247afeadc0c",
+    "maxflow-cuda/src/global_relabel.cu": "c9389a0df2498efdd546e3e6ca84b82feb9119d3c64a6784d7ff20da6bc3eaef",
+    "maxflow-cuda/src/preflow.cu": "c98acf1c71d0fb5066a8c93147303c8582f7f46aea773a44aa5fb23cbba03f2f",
+    "maxflow-cuda/src/push_relabel.cu": "f05afb258688d5080cc90dc2b80380b7d4332a028b60c28b485f081e58f0e608",
+    "maxflow-cuda/src/push_relabel_kernel.cu": "b357dbf9105b0e80c318d7007568e2551131669d68441d54e8e389c78e2d0042"
+  }
+}

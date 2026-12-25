@@ -1,3 +1,4 @@
+#include "thirdparty/gpu_layout.hpp"
 #include <tuple>
 
 #include "native_random.hpp"
@@ -35,8 +36,11 @@ ForceLayoutInput force_layout_input(const Graph& graph, bool weighted, std::size
   }
   return result;
 }
-json::object force_layout(const Graph& graph, const json::object& args, const std::string&, int,
+json::object force_layout(const Graph& graph, const json::object& args, const std::string& backend, int device,
                           Work& work) {
+  if (backend == "gpugraphlayout") return gpu_layout(graph, args, device, work);
+  if (backend == "libcugraph-forceatlas2")return cugraph_next_extension("force-directed-layout",graph,args,backend,device,work);
+  if (backend == "boost") return boost_extension("force-directed-layout",graph,args,backend,work);
   using namespace family_util;
   using namespace numeric;
   fields(args, {"dimensions", "force_model", "weight_mode", "iterations", "random_seed",

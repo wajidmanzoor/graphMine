@@ -3,7 +3,7 @@
   "topic_id": "node_embedding",
   "name": "Node Embedding",
   "category": "learning",
-  "problem_statement": "Learn a vector for every vertex under a declared graph representation-learning objective.",
+  "problem_statement": "Learn vertex vectors under an explicit graph-context objective. Existing native LINE, DeepWalk and node2vec modes use fixed contexts, full-softmax cross entropy and L2 regularization with declared weighted projection. Explicit pyg_sgns_tied uses original PyG Node2Vec with sampled negatives, SparseAdam and a tied table. The pyg backend uses uniform walks. The pyg-biased-node2vec backend accepts bounded return and outward biases on undirected topology. Explicit graphvite_sgns selects GraphVite CUDA LINE, DeepWalk or biased node2vec with separate source and context tables and sampled logistic loss. Preserve typed vertices and declare context, loop, parallel and dead-end semantics. Report the attained objective or its labeled diagnostic sample; no global optimum or unique embedding claim.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
@@ -43,7 +43,7 @@
       "name": "training_parameters",
       "type": "object",
       "required": true,
-      "description": "Model-specific loss, optimizer, sampling and iteration settings."
+      "description": "Model-specific loss, optimizer, sampling and iteration settings. Explicit loss=pyg_sgns_tied uses the unchanged PyG Node2Vec model, model=node2vec only, optimizer=sparse_adam. Use p=q=1 for pyg or select pyg-biased-node2vec with 0.25 <= p <= q <= 4, q >= 1 and at least one non-unit parameter. New context_size counts all vertices in one forward context window including its source; the existing window parameter retains native symmetric-radius semantics and is rejected in this mode. walk_length remains a count of transitions. See declared backend limits for sampling/epoch bounds. Explicit loss=graphvite_sgns selects GraphVite SGD, a supported dimension (8, 32, 64 or 128), and two separate float32 tables."
     },
     {
       "name": "random_seed",
@@ -65,20 +65,35 @@
       "description": "Loss definition, attained loss, training budget and convergence information."
     }
   ],
-  "optional_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "context_embeddings",
+      "type": "map<vertex_id,array<number>>",
+      "description": "For pyg_sgns_tied this is the same original tied table as embeddings, not an independently trained context table. GraphVite updates a separate context table."
+    }
+  ],
   "solution_semantics": {
     "objective": "Optimize the declared representation-learning loss.",
-    "exactness": "Numerical stochastic optimization; no unique embedding or global optimum is implied.",
+    "exactness": "Numerical stochastic optimization; no unique embedding or global optimum is implied. PyG mode reports learned_estimate and a final diagnostic minibatch loss; neither convergence nor a population objective value is claimed. GraphVite reports the observed online loss and the attained diagnostic loss on the final batch. Concurrent GPU updates can vary with scheduling even for a fixed seed.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
     "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
   },
   "validation_rules": [
     "All declared vertices have finite vectors of the requested dimension.",
-    "Evaluate the stated objective and downstream metrics on fixed splits."
+    "Evaluate the stated objective and downstream metrics on fixed splits.",
+    "Recompute the final PyG diagnostic positive/negative window loss independently from emitted embeddings and typed sample windows, including original epsilon1e-15.",
+    "Check original positive-window adjacency/dead-end behavior, typed isolate preservation, tied tables, seed replay and caller RNG/thread restoration.",
+    "GraphVite returns typed positive and negative pairs. Recompute the mean signed logistic loss with epsilon 1e-15 on the emitted tables and check that isolates remain present with zero context vectors."
   ],
   "edge_cases": [
     "Isolated-vertex behavior must be declared.",
-    "Embedding rotations and equivalent parameterizations are valid."
+    "Embedding rotations and equivalent parameterizations are valid.",
+    "PyG CPU profiles accept 1..2048 vertices, at most 50000 edges and 1..128 dimensions. Both require unit weights. Biased walks require undirected adjacency, collapsed parallel edges and dropped or rejected loops. Isolates stay at their starting vertex. No standalone PyG DeepWalk implementation is supplied.",
+    "PyG loops are explicitly rejected, dropped or kept; parallel edges collapse; direction is preserved or explicitly projected to undirected. Original CPU walks stay at dead ends, including isolates.",
+    "PyG fixed-epoch sampling uses one CPU thread for reproducible Torch draw order and restores caller RNG/thread settings. Negative contexts may include the source and observed neighbors.",
+    "PyG training parameters: epochs1..100(default10), learning_rate in(0,1](default0.01), walk_length1..64(default20 transitions), context_size2..65(default5, <=walk_length+1), walks_per_vertex1..16(default5), negative_samples1..16(default1), batch_size1..128(default128).",
+    "The product of batch vertices, walks, sliding windows, context targets, positive/negative multiplicity and dimensions must not exceed2000000. No L2 or tolerance stopping applies to the original SparseAdam profile.",
+    "GraphVite requires undirected input or explicit projection. Drop or reject loops, sum parallel weights, omit zero mass and retain isolated vertices. LINE uses one-hop positives. Walk methods require a window of at least two."
   ],
   "evaluation_metrics": {
     "correctness": [

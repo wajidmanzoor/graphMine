@@ -1,0 +1,41 @@
+{
+  "upstream": "https://github.com/rapidsai/cugraph",
+  "version": "26.12.00",
+  "commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+  "archive_url": "https://codeload.github.com/rapidsai/cugraph/tar.gz/5931900cf6be7063cf855ef230fa14d4216b61de",
+  "archive_sha256": "9ac0a10d61581e917b8772f9db2c721fd26483526adc0101e0196ac77d7818db",
+  "license": "Apache-2.0",
+  "license_path": "problems/_sources/cugraph-5931900cf6be/LICENSE",
+  "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+  "entrypoints": [
+    "cugraph::simple_cycles<int32_t, int32_t, false>"
+  ],
+  "csv_ids": [
+    9
+  ],
+  "patches": [],
+  "snapshot": "problems/_sources/cugraph-5931900cf6be",
+  "files": {
+    "LICENSE": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+    "cpp/src/components/simple_cycles_impl.cuh": "f5a08f187f72e2a700f6694e3afc7e84cacdee4372f0b22ade61a668c1ed7eff",
+    "cpp/src/components/simple_cycles_sg_v32_e32.cu": "196764df24a757b847d7baee0cfc5841883dc19d09f42dbadd1b167f9bd581c4",
+    "cpp/src/structure/renumber_utils_impl.cuh": "958c398c0cd87525a2b4898ebbc684e77fd5cd0c96f1404672398cf8f2ba852c",
+    "cpp/src/utilities/validation_checks.hpp": "9ccf8403aafb4ed5a3f95447864849e983f9ca12c637ac179135b039f5a643e8",
+    "cpp/include/cugraph/utilities/device_functors.cuh": "3281cc2271823499b11955c8b2b876ce8469ed4ab3c36f7585897b14850c7a0d",
+    "cpp/include/cugraph/algorithms.hpp": "1fddc447c23ca7462e77ba23ce0dc75fafc4603ab39bb3094241156ecb9f41f7",
+    "cpp/src/utilities/thrust_wrappers/sort.cu": "5b7db8f498007d559755280e799fea1a4e8b3c10a0ad55bf8d9af5b9a34f4293",
+    "cpp/src/utilities/thrust_wrappers/unique.cu": "a6217320315b66b63552d0b9b8e85a914e32970b40e37c72e3fffb443b137876",
+    "cpp/src/utilities/thrust_wrappers/sequence.cu": "9a108f8db6a261f598350916b14be181e0314e1552f9d224c474452712e7182f",
+    "cpp/src/utilities/thrust_wrappers/fill.cu": "c29884e186282dcaa8c474dcf9e2e190b90d1804cc947fd5fa0ab37ff7e038cb"
+  },
+  "sdk_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "cuco": {
+    "commit": "8ed532dc0ba3ba664d1d41027269908ddcde04c8",
+    "lock": "https://github.com/rapidsai/rapids-cmake/blob/v26.10.00/rapids-cmake/cpm/versions.json",
+    "archive_url": "https://codeload.github.com/NVIDIA/cuCollections/tar.gz/8ed532dc0ba3ba664d1d41027269908ddcde04c8",
+    "archive_sha256": "676f95da52d8ac6a6b3f494b33757112755322685d010dfa30779e200b412ec6",
+    "license": "Apache-2.0",
+    "license_sha256": "32323723e120c5f12f66582393cdab82216c66a4835c71444ddd9027cf54c030"
+  },
+  "build": "Compile the unmodified 26.12 single-device translation unit, its device functors, renumber helpers and four original Thrust wrappers against the 26.10 binary SDK. Only the two single-GPU template instantiations and function declaration are supplied by GraphMine. Keep the rest of the 26.10 public graph and handle ABI."
+}

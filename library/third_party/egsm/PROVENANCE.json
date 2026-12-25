@@ -1,0 +1,18 @@
+{
+  "source_url": "https://github.com/RapidsAtHKUST/EGSM",
+  "commit": "de854d589eef9744b01f395f95c03480f791e322",
+  "archive_url": "https://codeload.github.com/RapidsAtHKUST/EGSM/tar.gz/de854d589eef9744b01f395f95c03480f791e322",
+  "archive_sha256": "f1aeef688150da9530a667e7d79e8ffee1bb74bca0256ad534bd4f80be94751c",
+  "snapshot": "library/third_party/egsm/upstream",
+  "license": "MIT",
+  "license_file": "library/third_party/egsm/upstream/LICENSE",
+  "license_note": "Original MIT source snapshot and license. Unused CLI11 header omitted. The CUDA toolkit supplies CUB because the bundled release includes a Thrust header removed from CUDA 12.8.",
+  "scope": "Explicit GPU, simple undirected non-induced matching. Connected 2..5 vertex query, up to 64 host vertices and at most 65536 possible injections. Unlabeled or one whole-query label/type equality on present strings. No edge predicates. Typed ordered mappings with optional result limit and complete native verification.",
+  "entrypoint": "HashedTrieManager::Filter, Plan::Plan(uint32_t), execution/execution.cu::matchDFSGroup, processing/join_bfs_dfs.cu::joinDFSGroupKernel",
+  "patches": [
+    "library/cmake/prepare_egsm.py",
+    "library/runtime/thirdparty/egsm_join.cu"
+  ],
+  "build": "Unmodified source snapshot. The build copy adds five warp or coalesced group barriers and guards two root-only accesses to nonexistent parent bookkeeping. Compile out disabled nested load balancing and use the upstream adaptive-order branch and GSI plan with one vertex per group. System CUB 2.7.0 on CUDA 12.8. Omit the GetCardinalities diagnostic which can issue zero-block grids. Initialize trailing CSR lookahead and zero-initialize the plan before leaf flags.",
+  "normalization": "Pass a disconnected copy of the connected query as a positive control so empty host results do not cause zero-grid launches. Read the original device-resident tuples using res_pos, separate copies and verify every real and control tuple with independent CPU mapping enumeration."
+}

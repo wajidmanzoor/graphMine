@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "set_cover",
+  "name": "Choose sets that cover every element",
+  "category": "selection",
+  "problem_statement": "Select a small collection of sets covering a nonempty universe. Supply an undirected bipartite membership graph with attributes.side equal to left for sets and right for elements. Every element needs an incident set. Ignore weights, drop loops and collapse duplicate memberships. Return selected set IDs, cardinality and a certified multiplicative bound.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "required_bipartite_side",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Use attributes.side equal to left for a set and right for an element.",
+      "Drop loops. Require all other edges to cross sides and collapse repeated memberships.",
+      "Retain empty sets and require each element to belong to at least one set."
+    ]
+  },
+  "problem_inputs": [],
+  "required_outputs": [
+    {
+      "name": "selected_sets",
+      "type": "vertex_set",
+      "description": "Typed IDs of distinct chosen left-side vertices."
+    },
+    {
+      "name": "cover_size",
+      "type": "integer",
+      "description": "Number of selected sets."
+    },
+    {
+      "name": "covered_count",
+      "type": "integer",
+      "description": "Total number of original elements covered."
+    },
+    {
+      "name": "optimal",
+      "type": "boolean",
+      "description": "Whether a matching cardinality lower bound certifies optimality."
+    },
+    {
+      "name": "approximation_bound",
+      "type": "number",
+      "description": "Certified multiplicative upper bound on returned size divided by optimum."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "Minimize the number of selected sets subject to every element belonging to at least one chosen set.",
+    "exactness": "Approximate, with a per-instance bound. A cover meeting a valid lower bound is optimal.",
+    "ordering": "Set membership is unordered. Return chosen IDs in original vertex order."
+  },
+  "validation_rules": [
+    "Check every returned ID is a unique left-side vertex.",
+    "Check all original right-side vertices are covered.",
+    "Verify the lower bound by dividing universe size by largest set size and rounding up."
+  ],
+  "edge_cases": [
+    "Ignore empty sets.",
+    "Reject an empty universe or any element without a membership."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "Coverage",
+      "Ratio to optimum on small instances"
+    ],
+    "performance": [
+      "Wall time",
+      "Peak memory"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+--- a/RPGraphLayout.cpp
++++ b/RPGraphLayout.cpp
+@@ -25,0 +26 @@
++#if 0  // Headless worker, no PNGWriter dependency
+@@ -26,0 +28 @@
++#endif
+@@ -169,0 +172 @@
++#if 0  // PNG output is outside the layout worker
+@@ -208,0 +212 @@
++#endif

@@ -1,6 +1,6 @@
 # Counting motifs
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 How many small shapes (triangles, butterflies, graphlets, motifs, timed motifs) are there? Count or list the supported shapes, including updates to triangle counts and ordered temporal events. Bipartite and temporal input requirements determine eligibility, not separate families.
 
@@ -42,12 +42,12 @@ Each unordered triple is counted once after the contract's normalization.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
-| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | — | Exact |
+| [`dynamic-triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp` | `edtc` | Exact |
+| [`triangle-counting`](../explorer.md#problem/triangle_counting_listing) | `cpp`, `gapbs`, `gbbs`, `lagraph`, `ligra`, `networkx` (python; optional) | `libcugraph-vertex-triangle-counting`, `tot`, `wetric`, `libcugraph-per-edge-triangle`, `hornet`, `graphblast`, `gunrock`, `cugraph` (python; optional) | Exact |
 
 **`dynamic-triangle-counting`** — Exact deletion-before-insertion batch on an undirected simple graph. Reject repeated updates, absent deletions and existing insertions; preserve external IDs. EDTC GPU counts are checked against bounded native materialization.
 
-**`triangle-counting`** — Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification.
+**`triangle-counting`** — Count three-vertex cliques of an undirected graph. Discard loops and collapse duplicate edges; weights are ignored. GPU enumeration uses native CPU materialization with count verification. The cuGraph vertex-count profile also returns per-vertex triangle counts in its complete scores port. The explicit per-edge profile returns original edge support and derives the global count from its sum; listing is unsupported.
 
 ### Run it
 
@@ -73,6 +73,14 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Wedge-Parallel Triangle Counting for GPUs](https://doi.org/10.1007/978-3-031-99872-0_1). Euro-Par 2025, 2025 · [Author code](https://github.com/jeffreyspaan/wedge-parallel-triangle-counting).
 - cuGraph Vertex triangle counting — upstream implementation documentation. Official upstream implementation and API documentation, 2026 · [Author code](https://github.com/rapidsai/cugraph).
 - [Exact Triangle Counting for Dynamic Graphs on GPU](https://doi.org/10.1109/TPDS.2025.3627974). IEEE TPDS, 2026 · [Author code](https://github.com/WXZ0v0/EDTC).
+- [Pinned nx-cugraph triangle-counting](https://github.com/rapidsai/nx-cugraph). nx-cugraph26.10.0, 2026 · [Author code](https://github.com/rapidsai/nx-cugraph).
+- triangles — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Pinned cuGraph cugraph_triangle_count. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
+- GAPBS Ordered triangle count. GAP Benchmark Suite, 2015 · [Author code](https://github.com/sbeamer/gapbs).
+- GBBS / Degree-ordered exact triangles. Research reference, date not recorded · [Author code](https://github.com/ParAlg/gbbs).
+- LAGraph_TriangleCount. Pinned original LAGraph API, 2026 · [Author code](https://github.com/GraphBLAS/LAGraph).
+- Ligra original Triangle.C. Ligra original application, 2013 · [Author code](https://github.com/jshun/ligra).
+- Original edge triangle support with global sum conversion. Research reference, date not recorded · [Author code](https://github.com/rapidsai/cugraph).
 
 ## Butterfly Counting and (alpha,beta)-Core Decomposition on Bipartite Graphs {#butterfly_counting_bipartite}
 
@@ -96,7 +104,7 @@ Each butterfly has two vertices on each side and all four cross edges.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp` | — | Exact |
+| [`butterfly-counting`](../explorer.md#problem/butterfly_counting_bipartite) | `cpp`, `networkx` (python; optional), `networkx-bipartite-butterflies` (python; optional) | `graphminer`, `gamma-butterfly` | Exact |
 
 **`butterfly-counting`** — Exact 2-by-2 biclique counts, participation and alpha/beta cores. Every vertex requires attributes.side=left|right. Reject directed input, loops and same-side edges; collapse duplicates. Core thresholds explicitly use degree or butterfly participation.
 
@@ -121,6 +129,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [A Graph Pattern Mining Framework for Large Graphs on GPU](https://doi.org/10.1007/s00778-024-00883-8). The VLDB Journal, 2024 · [Author code](https://github.com/pkumod/GAMMA).
 - [Efficient Load-Balanced Butterfly Counting on GPU](https://doi.org/10.14778/3551793.3551806). PVLDB 15(11), 2022.
 - [Accelerating Biclique Counting on GPU](https://arxiv.org/abs/2403.07858). IEEE ICDE 2024, 2024.
+- bipartite.butterflies — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graphlet Counting {#graphlet_counting}
 
@@ -144,7 +153,7 @@ H is a connected induced graphlet; each vertex subset is counted once by its iso
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp` | — | Exact |
+| [`graphlet-counting`](../explorer.md#problem/graphlet_counting) | `cpp`, `orca`, `networkx` (python; optional) | `graphminer-scalable-pattern-mining`, `graphminer-pangolin-flexible-pattern` | Exact |
 
 **`graphlet-counting`** — Native isomorphism classification against the complete connected undirected graph atlas for sizes two through seven. Static atlas IDs and exact automorphism orbits are embedded; Python is not required. Discard loops and duplicate edges, ignore weights. Counts and optional orbit participation stay complete when memberships are capped.
 
@@ -168,6 +177,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
 - [Pangolin: An Efficient and Flexible Graph Pattern Mining System on CPU and GPU](https://arxiv.org/abs/1911.06969). PVLDB 2020, 2019 · [Author code](https://github.com/chenxuhao/GraphMiner).
+- ORCA graphlet orbit counting. Bioinformatics, 2014 · [Author code](https://file.biolab.si/biolab/supp/orca/).
 
 ## Graph Motif Counting {#graph_motif_counting}
 
@@ -177,7 +187,7 @@ $$
 N_H(G)=|\operatorname{occurrences}(H,G)|
 $$
 
-The declared motif, inducedness, and symmetry rules define an occurrence.
+The declared motif, inducedness, and symmetry rules define an occurrence. Use allow_disconnected_triads=true for all 16 classes with an induced directed census.
 
 **Example question:** “Count occurrences of this small graph pattern.”
 
@@ -191,9 +201,9 @@ The declared motif, inducedness, and symmetry rules define an occurrence.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp` | — | Exact |
+| [`motif-counting`](../explorer.md#problem/graph_motif_counting) | `cpp`, `igraph`, `peregrine`, `networkx` (python; optional), `networkx-4-5-cycle` (python; optional), `networkx-triadic-census-16` (python; optional) | `graphminer`, `graphset`, `dumato` | Exact |
 
-**`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped.
+**`motif-counting`** — Exact structural embeddings with explicit occurrence identity: all mappings or unique vertex-set and image-edge classes. Preserve direction; simple projections discard loops, duplicate edges and weights. Non-induced motifs on the same vertex set can be distinct instances. Counts remain complete when lists are capped. Connected patterns are the default. The igraph and NetworkX census profiles accept all 16 induced directed triads with allow_disconnected_triads=true.
 
 ### Run it
 
@@ -213,8 +223,10 @@ The [problem details](../explorer.md#problem/graph_motif_counting) list required
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
 - [Efficient and Scalable Graph Pattern Mining on GPUs](https://www.usenix.org/conference/osdi22/presentation/chen). USENIX OSDI 2022, 2022 · [Author code](https://github.com/chenxuhao/GraphMiner).
-- [GraphSet: High Performance Graph Mining through Equivalent Set Transformations](https://doi.org/10.1145/3581784.3613213). SC 2023, 2023 · [Author code](https://github.com/sth1997/GraphSet).
 - [DuMato: A Dynamic GPU System for Graph Pattern Mining](https://doi.org/10.1016/j.jpdc.2024.104903). Journal of Parallel and Distributed Computing, 2024 · [Author code](https://github.com/samuelbferraz/DuMato).
+- Induced directed triad census for all 16 classes — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- 4- and 5-cycle counting — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
+- Peregrine pattern-aware matching. Research reference, date not recorded · [Author code](https://github.com/pdclab/peregrine).
 
 ## Temporal Motif Mining {#temporal_motif_mining}
 
@@ -238,7 +250,7 @@ An occurrence must match the declared event pattern and its time window; profile
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp` | — | Exact |
+| [`temporal-motifs`](../explorer.md#problem/temporal_motif_mining) | `cpp`, `networkx` (python; optional) | `everest`, `mayura` | Exact |
 
 **`temporal-motifs`** — Exact native structural matching and injective event assignments. Rational UTC timestamps, acyclic partial order, inclusive duration limit, optional temporal inducedness and typed predicates. Event tuples in query-edge input order identify occurrences. Counts and vertex participation remain complete when instance lists are capped.
 
@@ -261,3 +273,4 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 - [Everest: GPU-Accelerated System for Mining Temporal Motifs](https://www.vldb.org/pvldb/vol17/p162-yuan.pdf). PVLDB, 2024 · [Author code](https://github.com/yichao-yuan-99/Everest).
 - [Mayura: Exploiting Similarities in Motifs for Temporal Co-Mining](https://arxiv.org/abs/2507.14813). PVLDB, 2025 · [Author code](https://github.com/singam-sanjay/Mayura).
+- Time-respecting VF2 matcher — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

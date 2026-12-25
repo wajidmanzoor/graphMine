@@ -103,8 +103,20 @@ sys.meta_path.insert(0, NoAlgorithms())
 from graphmine import Graph, list_algorithms, list_families, run
 from graphmine.workflows import execute_workflow
 from graphmine.dispatch import native_library
-assert list_algorithms() == native_library().catalog()['problems']
-assert list_families() == native_library().catalog()['families']
+shared = {card['id']: card for card in list_algorithms()}
+for native_card in native_library().catalog()['problems']:
+    card = shared[native_card['id']]
+    assert all(card[key] == value for key, value in native_card.items() if key != 'backends')
+    backends = {backend['id']: backend for backend in card['backends']}
+    for backend in native_card['backends']:
+        assert all(backends[backend['id']][key] == value for key, value in backend.items())
+assert any(b['runtime'] == 'python' for c in shared.values() for b in c['backends'])
+shared_families = {family['id']: family for family in list_families()}
+assert {problem for family in shared_families.values() for problem in family['problems']} == set(shared)
+for native_family in native_library().catalog()['families']:
+    family = shared_families[native_family['id']]
+    assert all(family[key] == value for key, value in native_family.items() if key != 'problems')
+    assert set(native_family['problems']) <= set(family['problems'])
 graph = Graph.from_edges([(0, '0'), ('0', 'é'), ('é', 0)])
 plan = {'version':1, 'device':'cpu', 'steps':[{'id':'count','problem':'triangle-counting','input':{'input':'g'}}]}
 result = execute_workflow(plan, {'g':{'kind':'graph','data':graph.to_canonical()}})

@@ -1,3 +1,6 @@
+#include "thirdparty/sgmgpu.hpp"
+#include "thirdparty/egsm.hpp"
+#include "thirdparty/peregrine.hpp"
 #include "pattern_match.hpp"
 
 namespace graphmine::runtime {
@@ -10,8 +13,9 @@ const ViewProfile motif_input{"motif-counting:cpp:input", {"motif-counting"},
 const ViewProfile motif_query{"motif-counting:cpp:motif", {"motif-counting"},
   R"({"kind":"csr","direction":"both","self_loops":"drop","parallel_edges":"collapse:first","weights":"none"})"};
 }
-json::object subgraph_isomorphism(const Graph& graph, const json::object& args, const std::string&,
-                                  int, Work& work) {
+json::object subgraph_isomorphism(const Graph& graph, const json::object& args, const std::string& backend,
+                                  int device, Work& work) {
+  if (backend == "boost") return boost_extension("subgraph-isomorphism",graph,args,backend,work);
   using namespace family_util;
   fields(args, {"query_graph", "induced", "vertex_predicates", "edge_predicates", "result_limit"},
          {"query_graph"});
@@ -28,15 +32,27 @@ json::object subgraph_isomorphism(const Graph& graph, const json::object& args, 
     edge_specs = args.at("edge_predicates").as_array();
   }
   json::array matches;
-  const bool complete = pattern_mappings(
-      graph, query, induced, vertex_specs, edge_specs,
-      [&](const Vertices& mapping) {
-        if (cap && matches.size() == *cap) return false;
-        work.output((matches.size() + 1) * std::max<std::size_t>(1, query.vertex_count()));
-        matches.push_back(mapping_rows(graph, query, mapping));
-        return true;
-      },
-      work, subgraph_profile);
+  const auto emit = [&](const Vertices& mapping) {
+    if (cap && matches.size() == *cap) return false;
+    work.output((matches.size() + 1) * std::max<std::size_t>(1, query.vertex_count()));
+    matches.push_back(mapping_rows(graph, query, mapping));
+    return true;
+  };
+  bool complete = true;
+  if (backend == "egsm" || backend == "sgmgpu") {
+    if (induced || !edge_specs.empty())
+      throw Failure("unsupported_input", "GPU joins support non-induced matching without edge predicates");
+    const auto join = backend == "egsm" ? egsm_mappings : sgmgpu_mappings;
+    const auto tuples = join(graph, query, vertex_specs, device, work, subgraph_profile);
+    for (const auto& row : tuples) {
+      if (!emit(row)) {
+        complete = false;
+        break;
+      }
+    }
+  } else {
+    complete = pattern_mappings(graph, query, induced, vertex_specs, edge_specs, emit, work, subgraph_profile);
+  }
   auto port = result_port("vertex_mappings", matches, complete);
   port["query_graph_fingerprint"] = input_fingerprint(args.at("query_graph"));
   return output({{"query_graph", args.at("query_graph")},
@@ -48,11 +64,12 @@ json::object subgraph_isomorphism(const Graph& graph, const json::object& args, 
                 {{"matches", port}}, complete);
 }
 
-json::object motif_counting(const Graph& graph, const json::object& args, const std::string&, int,
+json::object motif_counting(const Graph& graph, const json::object& args, const std::string& backend, int,
                             Work& work) {
+  if(backend=="igraph")return igraph_extension("motif-counting",graph,args,work);
   using namespace family_util;
   fields(args,
-         {"motifs", "induced", "occurrence_identity", "list_instances", "result_limit_per_motif"},
+         {"motifs", "induced", "allow_disconnected_triads", "occurrence_identity", "list_instances", "result_limit_per_motif"},
          {"motifs"});
   require(args.at("motifs").is_array() && !args.at("motifs").as_array().empty(),
           "motifs must contain connected canonical graphs");
@@ -62,6 +79,8 @@ json::object motif_counting(const Graph& graph, const json::object& args, const 
                                {"unique_vertex_set_and_mapping_class", "all_embeddings"});
   const auto cap = limit(args, "result_limit_per_motif");
   require(!cap || listing, "result_limit_per_motif applies only when listing instances");
+  if (backend == "peregrine" && graph.directed())
+    throw Failure("unsupported_input", "Peregrine requires undirected graphs");
   const auto input = consume_view(graph, motif_input, work, ViewBudget::original_edges);
   const auto adj = adjacency_layout(std::get<CsrView>(input->view));
   json::object counts, completeness, instances;
@@ -91,7 +110,16 @@ json::object motif_counting(const Graph& graph, const json::object& args, const 
     std::set<std::pair<Vertices, std::vector<Pair>>> seen;
     Integer count = 0;
     json::array matches;
-    simple_mappings(
+    if (backend == "peregrine") {
+      const auto found = peregrine(adj, qadj, induced, identity == "all_embeddings",
+                                   listing ? cap.value_or(UINT64_MAX) : 0, work);
+      count = found.count;
+      for (const auto& mapping : found.matches) {
+        materialized += query.vertex_count();
+        work.output(materialized);
+        matches.push_back(mapping_rows(graph, query, mapping));
+      }
+    } else simple_mappings(
         adj, qadj, graph.directed(), induced,
         [&](const Vertices& mapping) {
           if (identity != "all_embeddings") {

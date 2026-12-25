@@ -1,0 +1,63 @@
+{
+  "upstream": "https://github.com/google/or-tools",
+  "commit": "8dc64bbc69a739c55a2fa40a2ec5c18345acee7b",
+  "snapshot": "problems/_sources/ortools-8dc64bbc69a7",
+  "archive": "https://codeload.github.com/google/or-tools/tar.gz/8dc64bbc69a739c55a2fa40a2ec5c18345acee7b",
+  "archive_sha256": "2d8689ea63d388c5236be4f432fea054d014effc14b7970f4ee37920e326320c",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/ortools-8dc64bbc69a7/LICENSE",
+  "patches": [],
+  "entrypoints": [
+    "ChristofidesPathSolver::TravelingSalesmanPath (MINIMUM_WEIGHT_MATCHING)",
+    "routing::Model::SolveWithParameters (GREEDY_DESCENT with TwoOpt only or GUIDED_LOCAL_SEARCH)",
+    "ComputeAllToAllShortestPathsWithMultipleThreads",
+    "SimpleMinCostFlow::Solve",
+    "MinimizeLinearAssignment",
+    "MaximizeLinearAssignment"
+  ],
+  "build": "Unmodified entrypoint snapshot and matching full pinned upstream archive for CMake. The Ubuntu SDK supplies dependency headers, protoc and support libraries only. OR-Tools source, generated headers and all three solver libraries come from the pinned source build.",
+  "sdk": "https://github.com/google/or-tools/releases/download/v10.0-rc.1/or-tools_amd64_ubuntu-24.04_cpp_v10.0.0-rc.1.tar.gz",
+  "sdk_sha256": "287481bca55ad3af796ecd1b37668742dd4207a162dfc50a7a6eaa2a51733e47",
+  "support_notices": {
+    "abseil": {
+      "url": "https://github.com/abseil/abseil-cpp/blob/20260817.0/LICENSE",
+      "git_blob": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b",
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+    },
+    "bzip2": {
+      "url": "https://gitlab.com/api/v4/projects/bzip2%2Fbzip2/repository/blobs/604eb1c1d2fec63aeadf75ca0e50fdc529b1dbd5/raw",
+      "git_blob": "604eb1c1d2fec63aeadf75ca0e50fdc529b1dbd5",
+      "sha256": "452871c08826ffb38b1a77960f23ef9c4b8b457887c3a6b691b7d42e882426e3"
+    },
+    "eigen": {
+      "url": "https://github.com/eigen-mirror/eigen/blob/3.4.0/COPYING.MPL2",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    "eigen-readme": {
+      "url": "https://github.com/eigen-mirror/eigen/blob/3.4.0/COPYING.README",
+      "git_blob": "de5b6321582327d85c88749388edf2576cd242c8",
+      "sha256": "c83230b770f17ef1386ea1fd3681271dd98aa93646bdbfb5bff3a1b7050fff9d"
+    },
+    "protobuf": {
+      "url": "https://github.com/protocolbuffers/protobuf/blob/v35.1/LICENSE",
+      "git_blob": "19b305b00060a774a9180fb916c14b49edb2008f",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    },
+    "re2": {
+      "url": "https://github.com/google/re2/blob/2025-11-05/LICENSE",
+      "git_blob": "09e5ec1c74c187adc8fde6c74308c3492ef31f77",
+      "sha256": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449"
+    },
+    "utf8_range": {
+      "url": "https://github.com/protocolbuffers/protobuf/blob/v35.1/third_party/utf8_range/LICENSE",
+      "git_blob": "e59f14fa55de789cc2aa634e9788e0514be74611",
+      "sha256": "02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074"
+    },
+    "zlib": {
+      "url": "https://github.com/madler/zlib/blob/v1.3.2/LICENSE",
+      "git_blob": "b7a69d058e616651eae27b3f90c0b7fd36c099b2",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    }
+  }
+}

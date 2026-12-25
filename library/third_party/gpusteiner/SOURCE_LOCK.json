@@ -1,0 +1,13 @@
+{
+  "commit": "61e2c94def74d84d4d79d59c7499218ab75d720e",
+  "archive_sha256": "42d9bd9a112fe962679a24a0780bc5885bb298fd36a723ae4d1b239c35898c7b",
+  "files": {
+    "CUDAMST.cu": "2dcba8ca0de8b83c900db22a19ac9c5c8921ca30fd8e7c2fd0e712c61560e622",
+    "CUDAMST.h": "e6f1d64c66ee90f5c566cbb64f68089c0a3359e56c1a4f6e638a0817de81c957",
+    "CUDAMST_kernel.cu": "b27e28ffe337dffd4a6adffabb786655a504388e83daed395f59e210a0f50225",
+    "LICENSE": "b39d194bfb2010b213439f46a086e80f1239b25bc87cc9d5082f177c671dfb36",
+    "Makefile": "fd6e1221ea77eceebead56dc9221ad1df4e3a7052262c00674e19093e4a92ac4",
+    "README.md": "f03ca5a80c92607451eb9cee837968990e0874416400f39396b5399275ff6094",
+    "gpuSteiner6-oddAgainWithKtimer2Sh3.cu": "3af50f0e416f149f1526c10878d85583bccda1f6b38590d9517338e217cbb6b4"
+  }
+}

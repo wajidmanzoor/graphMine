@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 from .analytics_scheduler import (
     AnalyticsScheduler,
@@ -42,9 +42,17 @@ from .query_results import is_database_query
 class InputReference(BaseModel):
     model_config = ConfigDict(extra="forbid")
     file_id: str
+    role: Literal["graph", "query_graph", "motif"] | None = None
     kind: Literal["graph", "graph_collection", "feature_vectors", "hypergraph"] = (
         "graph"
     )
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler):
+        value = handler(self)
+        if self.role is None:
+            value.pop("role", None)
+        return value
 
 
 class WorkflowRequest(BaseModel):
@@ -322,6 +330,9 @@ class AnalyticsService(AnalyticsResults):
         for alias, reference in references.items():
             path = self.graph_store.execution_path(reference.file_id, session_id)
             record = self.database.get_file(reference.file_id)
+            stored_kind = record.provenance.get("kind")
+            if stored_kind in {"graph", "graph_collection", "feature_vectors", "hypergraph"} and reference.kind != stored_kind:
+                raise AnalyticsError(f"{record.original_name} is a {stored_kind.replace('_', ' ')} input; use its saved input kind.")
             if not (reference.kind == "graph" and is_database_query(record.provenance.get("source"))):
                 total += path.stat().st_size
             if self.settings.analytics_max_input_bytes is not None and total > self.settings.analytics_max_input_bytes:
@@ -334,11 +345,15 @@ class AnalyticsService(AnalyticsResults):
                 raise AnalyticsError(
                     "Workflow inputs must be uploaded canonical JSON files"
                 ) from exc
+            from .analytics_input_time import normalize_input_time
+            normalize_input_time(data, reference.kind)
             if self.database.capture:
                 self.database.capture.dataset(
                     session_id, self.database.get_file(reference.file_id), path
                 )
-            result[alias] = {"kind": reference.kind, "data": data}
+            role = reference.role or (record.role.value if record.role.value in {"query_graph", "motif"} else None)
+            result[alias] = {"kind": reference.kind, "data": data,
+                             "role": role, "filename": record.original_name}
         return result
 
     async def load_inputs(self, session_id, references):
@@ -359,6 +374,9 @@ class AnalyticsService(AnalyticsResults):
         both use the same files and native implementation, so the second check
         would only repeat the first.
         """
+        from .analytics_graph_roles import resolve_pattern_bindings
+
+        plan = resolve_pattern_bindings(plan, inputs)
         key = await asyncio.to_thread(self._validation_key, session_id, references, plan)
         now = time.monotonic()
         cached = self.validations.get(key)
@@ -427,6 +445,9 @@ class AnalyticsService(AnalyticsResults):
         from .backend_learning.worker import outcome_for
 
         request = dict(request)
+        if "inputs" in request:
+            request["inputs"] = {key: {"kind": row["kind"], "data": row["data"]}
+                                 for key, row in request["inputs"].items()}
         telemetry = request.pop("telemetry", {})
         native_runs = {}
         terminal_runs = set()

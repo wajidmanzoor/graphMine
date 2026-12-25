@@ -1,0 +1,17 @@
+# GraKeL graph kernels
+
+CSV 249 adds `graph-kernels/grakel` under topic 131. The adapter calls the unchanged original `grakel.kernels.WeisfeilerLehman.fit_transform` with `VertexHistogram`. It computes the subtree-kernel Gram matrix for a canonical graph collection. It does not replace that algorithm with NetworkX WL hashes; CSV 250 remains unsupported.
+
+Use `graphmine.run("graph-kernels", collection, backend="grakel", parameters={"iterations":3,"label_mode":"unlabeled","normalize":False})`. `collection` has `dataset_id` and canonical `graphs`, each with a unique original graph ID. The complete `gram` table has every ordered pair `{graph_a, graph_b, value}` in input graph order; `result.kernel_matrix` and `result.graph_ids` expose the same matrix and axis order.
+
+`iterations` is 1–10, default 3. The initial histogram is included in addition to every refinement round. `label_mode=unlabeled` starts every vertex with the same label. `vertex_type` uses the exact nonempty string in each vertex's `type` field. The graph projection drops self-loops, collapses parallel edges, ignores all weights and other attributes, and retains isolates. Original typed vertex IDs have separate namespaces in each graph. Vertex renaming leaves kernel values unchanged.
+
+The profile accepts 1–32 nonempty undirected graphs, 1–256 vertices per graph, at most 2,048 vertices and 20,000 input edge records in total. Automatic selection has measured limits of eight graphs, 256 total vertices and 2,048 total edges; larger supported inputs require an explicit backend. Directed graphs, empty graphs, weighted kernels, edge-label kernels and other GraKeL kernel families are outside this profile.
+
+Unnormalized values are exact integer counts within these bounds. `normalize=True` calls upstream diagonal normalization, `K(i,j)/sqrt(K(i,i)*K(j,j))`, and reports numerical float64 result quality while retaining exact mathematical-method catalog quality. A kernel is a similarity measure, not an isomorphism certificate.
+
+The optional `grakel` extra pins original source commit `19e67cb099c7593446ac5e1160196fa82d0301d2` and NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.9.1. Runtime verifies all 30 original Python source files and dependency versions. The distribution metadata says 0.1.12 while its unchanged `__version__` still says 0.1.11. Install/build against the pinned NumPy 2 ABI; the tested build used Cython 3.3.2, setuptools 84.2.1 and wheel 0.48.0. Build from the original archive with `python -m pip wheel --no-deps --no-build-isolation <source-directory>` after installing those prerequisites. No upstream source patch is applied. Exact tested wheel and compiled-file hashes are recorded in `validation/extension/grakel/upstream-build.json`.
+
+Licensing is `BSD-3-Clause AND GPL-2.0-only`: GraKeL's BSD notice and the bundled bliss 0.50 GPLv2 notices are preserved under `graphmine/upstream/grakel`, including the GPLv2 text. The CSV's BSD-only attribution did not account for bundled bliss. This library remains local for review under the existing S3 inclusion decision.
+
+Seven compact public API checks independently verify recursive-label histogram products, normalization, matrix invariants, typed-ID/graph permutations, ignored loops/parallels/weights, isolates, work limits, collection admission and source verification. One installed-wheel smoke and absent-extra import check cover packaging. See `docs-internal/extension/grakel_checks.json`. Aggregate regressions remain a separate gate.

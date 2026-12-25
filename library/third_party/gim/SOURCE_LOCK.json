@@ -1,0 +1,20 @@
+{
+  "commit": "d84b81a47606aa7912a8d1a96770568f92f5c98d",
+  "archive_sha256": "8f1d387c26b26492b95d3d44b2186e1a56bc0cf0093dca304f1c9fbae607d2f4",
+  "files": {
+    "IM.cu": "31661c19bd16bf086a7d6041441a1f3353cb3ae4085f443b3146946432e2dc95",
+    "IM.h": "4629d377892a88b0ea2ad0f6c600bed672d4f9a2fb6a4daaf9e234af23941c15",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "README.md": "035104e87ae1d6343b9f09ddf4c112757da109b4183bf6c9e43c3eba4ed23d44",
+    "kernels.cu": "11834a658ede5d437857cbee1e210008d3f4df8cc9a9d071b9b1e23559e00018",
+    "kernels.h": "f237a887e9fea95a12c3fd1dfa252ebed64d8e6fc75c1a2b9dee38ac1eb83492",
+    "testgraph.cu": "b804881d019841c874f3c6a50c384b317f4a2d334f95fd76f7536a30cc69e8b0"
+  },
+  "patch_sha256": "016af5d21ad61a229e88c3f74136fa3eb0009cef5cccc117b576be3318f14f3e",
+  "staged": {
+    "IM.cu": "087bb4acab253ae1e68a9947e20a98bb16be8f22ad14ff1cb457573ee64067c2",
+    "IM.h": "65232ea70faa6674ca67577eaa0bc451cc79554f02937ca9a08c88f1aed21121",
+    "kernels.cu": "ac1e0d4b318e51d4d98b3341d91a85634c120096bdaa8669df5b2143f6ccc1bf",
+    "kernels.h": "f237a887e9fea95a12c3fd1dfa252ebed64d8e6fc75c1a2b9dee38ac1eb83492"
+  }
+}

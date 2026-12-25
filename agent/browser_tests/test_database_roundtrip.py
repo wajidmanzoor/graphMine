@@ -21,6 +21,7 @@ import uvicorn
 from graphmine_agent.analytics_planning import AnalyticsPlanner
 from graphmine_agent.api import create_app
 from graphmine_agent.config import Settings
+from graphmine_agent.neo4j_backend import set_active_backend
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select, WebDriverWait
@@ -90,6 +91,8 @@ def database_server(tmp_path, monkeypatch):
 
     monkeypatch.setattr(AnalyticsPlanner, "_generate", generated)
     monkeypatch.setattr("graphmine_agent.analytics_answers.compose", answer)
+    # The opt-in integration exercises the disposable local demo.
+    set_active_backend(settings, "local")
     app = create_app(settings)
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
@@ -136,6 +139,35 @@ def click(browser, id):
     button.click()
 
 
+def transfers_query(browser):
+    # Request the full fixture explicitly because the starter uses a neighborhood.
+    wait(browser, "!document.getElementById('preview-cypher').disabled")
+    editor = browser.find_element(By.ID, "cypher-editor")
+    editor.clear()
+    editor.send_keys("MATCH p=(:Account)-[:TRANSFER]->(:Account) RETURN p")
+
+
+def open_dense_result(browser):
+    click(browser, "plan-question")
+    wait(browser, "document.querySelector('[data-pick-option]:enabled')")
+    browser.find_element(By.CSS_SELECTOR, "[data-pick-option]").click()
+    wait(browser, """
+        GraphMineWorkspace.state.record?.status === 'completed'
+        && !GraphMineWorkspace.state.busy
+        && (GraphMineWorkspace.state.view === 'results'
+            || document.querySelector('#messages .result-link')?.getClientRects().length)
+    """.strip())
+    if browser.execute_script("return GraphMineWorkspace.state.view") != "results":
+        browser.find_element(By.CSS_SELECTOR, "#messages .result-link").click()
+
+
+def surrounding(browser, enabled):
+    control = browser.find_element(By.ID, "view-surrounding-input")
+    if control.is_selected() != enabled:
+        click(browser, "view-surrounding")
+    wait(browser, f"GraphMineWorkspace.state.resultView?.context === {str(enabled).lower()}")
+
+
 def screenshot(browser, name):
     if os.getenv("GRAPHMINE_TEST_SCREENSHOTS"):
         directory = Path(os.environ["GRAPHMINE_TEST_SCREENSHOTS"])
@@ -155,10 +187,15 @@ def test_database_cypher_chat_dense_result_and_enrichment(
         "window.browserErrors=[]; window.addEventListener('error', e => browserErrors.push(e.message))"
     )
     click(browser, "open-database-workspace")
-    wait(browser, "document.getElementById('database-workspace')?.isConnected")
+    wait(
+        browser,
+        "document.querySelector('#database-source option[value=local-transfers]')"
+        " && !document.getElementById('database-source').disabled",
+    )
     Select(browser.find_element(By.ID, "database-source")).select_by_value(
         "local-transfers"
     )
+    transfers_query(browser)
     Select(browser.find_element(By.ID, "query-graph-direction")).select_by_value(
         "undirected"
     )
@@ -181,7 +218,7 @@ def test_database_cypher_chat_dense_result_and_enrichment(
     browser.find_element(By.ID, "question").send_keys(
         "Find the densest subgraph and show just that group."
     )
-    click(browser, "plan-question")
+    open_dense_result(browser)
     wait(
         browser,
         "GraphMineWorkspace.state.record?.status==='completed' && GraphMineWorkspace.state.resultView?.graph_available && GraphMineWorkspace.state.cy?.nodes().length===4",
@@ -192,18 +229,18 @@ def test_database_cypher_chat_dense_result_and_enrichment(
     )
     screenshot(browser, "densest-result.png")
     assert server.calls
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+    surrounding(browser, True)
     wait(
         browser,
         "GraphMineWorkspace.state.resultView?.context && GraphMineWorkspace.state.cy?.nodes().length===8",
     )
-    assert (
-        browser.execute_script(
-            "return GraphMineWorkspace.state.cy.nodes('.chosen').length"
-        )
-        == 4
-    )
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("focus")
+    assert browser.execute_script("""
+        const s = GraphMineWorkspace.state;
+        return s.cy.nodes().filter(n => n.data('original').view.result)
+            .map(n => n.data('original').id).sort();
+    """) == sorted(browser.execute_script("return GraphMineWorkspace.state.resultView.selected_vertices"))
+    assert browser.execute_script("return GraphMineWorkspace.state.cy.nodes('.faded').length") == 4
+    surrounding(browser, False)
     wait(
         browser,
         "!GraphMineWorkspace.state.resultView.context && GraphMineWorkspace.state.cy.nodes().length===4",
@@ -242,7 +279,7 @@ def test_database_cypher_chat_dense_result_and_enrichment(
     ) == ["60", "73", "85", "91"]
     screenshot(browser, "enriched-result.png")
     # Changing view retains fetched attribute overlays, including the larger input context.
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+    surrounding(browser, True)
     wait(browser, "GraphMineWorkspace.state.cy.nodes().length===8")
     assert (
         browser.execute_script(
@@ -250,7 +287,7 @@ def test_database_cypher_chat_dense_result_and_enrichment(
         )
         == 4
     )
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("focus")
+    surrounding(browser, False)
     wait(browser, "GraphMineWorkspace.state.cy.nodes().length===4")
     click(browser, "enrich-relationships")
     wait(browser, "document.getElementById('enrichment-dialog')?.open")
@@ -332,7 +369,10 @@ def test_shortest_path_destination_shows_only_its_witness(
         browser,
         "Boolean(GraphMineWorkspace.state.resultView && GraphMineWorkspace.state.cy)",
     )
-    Select(browser.find_element(By.ID, "result-destination")).select_by_value(
+    browser.find_element(By.CSS_SELECTOR, "#view-more > summary").click()
+    destinations = Select(browser.find_element(By.ID, "result-destination"))
+    assert any("Hana" in option.text for option in destinations.options)
+    destinations.select_by_value(
         str(index)
     )
     wait(
@@ -344,33 +384,35 @@ def test_shortest_path_destination_shows_only_its_witness(
             "return GraphMineWorkspace.state.cy.nodes().map(n=>n.data('original').label)"
         )
     ) == {"Ada", "Ben", "Chen"}
-    assert "distance: 20" in browser.find_element(By.ID, "result-building-block").text
-    assert "Hana" in browser.find_element(By.ID, "result-destination").text
+    assert browser.execute_script(
+        "return GraphMineWorkspace.state.port.value[arguments[0]].distance", index
+    ) == 20
+    assert "Chen · distance: 20" in browser.find_element(By.ID, "results-view").text
+    witness_edges = browser.execute_script(
+        "return GraphMineWorkspace.state.cy.edges().map(e => e.data('original').id).sort()"
+    )
     browser.execute_script(
         "document.getElementById('network').scrollIntoView({block:'center'})"
     )
     screenshot(browser, "shortest-path.png")
-    browser.execute_script(
-        "document.getElementById('result-view-mode').scrollIntoView({block:'center'})"
-    )
-    Select(browser.find_element(By.ID, "result-view-mode")).select_by_value("context")
+    surrounding(browser, True)
     wait(
         browser,
         "GraphMineWorkspace.state.cy.nodes().length===8 && GraphMineWorkspace.state.cy.edges().length===10",
     )
-    assert (
-        browser.execute_script(
-            "return GraphMineWorkspace.state.cy.edges('.chosen').length"
-        )
-        == 2
-    )
+    assert browser.execute_script("""
+        return GraphMineWorkspace.state.cy.edges().filter(e => e.data('original').view.result)
+            .map(e => e.data('original').id).sort();
+    """) == witness_edges
     assert (
         browser.execute_script(
             "return GraphMineWorkspace.state.cy.edges('.faded').length"
         )
         == 8
     )
-    click(browser, "clear-selection")
+    browser.execute_script("GraphMineWorkspace.state.cy.nodes()[0].emit('tap')")
+    wait(browser, "GraphMineWorkspace.state.cy.nodes('.chosen').length===1")
+    click(browser, "view-clear-selection")
     assert (
         browser.execute_script(
             "return GraphMineWorkspace.state.cy.elements('.chosen').length"

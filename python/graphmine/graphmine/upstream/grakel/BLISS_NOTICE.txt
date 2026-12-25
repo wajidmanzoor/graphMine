@@ -1,0 +1,8 @@
+Bundled upstream grakel/kernels/_isomorphism/bliss-0.50/graph.cc:
+
+/*
+ * Copyright (c) Tommi Junttila
+ * Released under the GNU General Public License version 2.
+ */
+
+The same notice appears in the other bliss-0.50 source/header files.

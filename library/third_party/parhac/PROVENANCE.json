@@ -1,0 +1,25 @@
+{
+  "source_url": "https://github.com/ParAlg/ParHAC",
+  "commit": "feb0f7246c28dd8e771662bb64e2c7b405d6a05a",
+  "archive_url": "https://codeload.github.com/ParAlg/ParHAC/tar.gz/feb0f7246c28dd8e771662bb64e2c7b405d6a05a",
+  "archive_sha256": "c4f7ba39d599072ee304e5ddd53044f8a46a3c001e85ab45a634ddb58c70b401",
+  "license_path": null,
+  "license": "LicenseRef-No-Redistribution-Grant",
+  "name": "ParHAC on Aspen and CPAM",
+  "csv_rows": [
+    164
+  ],
+  "license_note": "The authors publish the ParHAC code without a repository-wide license. Use a separately supplied source tree for private local evaluation only. Do not redistribute the sources or worker. The bundled ParlayLib MIT notice applies to that dependency.",
+  "external_source": "GRAPHMINE_PARHAC_SOURCE",
+  "entrypoints": [
+    "aspen::traversable_graph<aspen::symmetric_graph<float>>",
+    "aspen::ParHac"
+  ],
+  "source_lock_sha256": "ef8054bf9416782a2b8831a7d12f7172975e36121bd8025189411e64408b2c1f",
+  "notice_sha256": "b613b1d8dfb2278f0840f3cb00b6be8f252aab43600e79f77822851a4270a0ed",
+  "build": "External unmodified sources. C++17, PARLAY_SEQUENTIAL and the CPAM representation without differential encoding. No patch or local redistribution.",
+  "patches": [],
+  "scope": "Explicit CPU graph HAC on 2..128 connected undirected vertices and at most 16384 edge records. Drop loops, take the strongest parallel tie and use unweighted unit ties or normalized similarities in [1/4096,4096]. Missing pairs contribute zero. One Parlay thread and epsilon 0.01. Replay every merge against the original binary64 similarities. Reject if any chosen average is less than 10/11 of the best available average. No exact HAC or global optimum claim.",
+  "reported_score": "Original merge score divided by the input scale, separate from measured average similarity.",
+  "normalization": "Multiply float similarities by 2^18. A cut containing one tie of 1/4096 has average scaled similarity at least 64/4096. This exceeds the 0.01 early exit threshold. The scale is removed on output."
+}

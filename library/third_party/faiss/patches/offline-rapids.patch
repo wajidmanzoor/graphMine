@@ -1,0 +1,34 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -60,19 +60,7 @@
+   endif()
+ endif()
+ 
+-if(FAISS_ENABLE_CUVS)
+-  include(cmake/thirdparty/fetch_rapids.cmake)
+-  include(rapids-cmake)
+-  include(rapids-cpm)
+-  include(rapids-cuda)
+-  include(rapids-export)
+-  include(rapids-find)
+-
+-  rapids_cuda_init_architectures(faiss)
+-  rapids_cuda_init_architectures(pyfaiss)
+-  rapids_cuda_init_architectures(faiss_c_library)
+-endif()
+-
++# GraphMine supplies a pinned, offline RAPIDS package and an explicit CUDA architecture.
+ project(faiss
+   VERSION 1.15.1
+   DESCRIPTION "A library for efficient similarity search and clustering of dense vectors."
+@@ -119,6 +107,10 @@
+     enable_language(CUDA)
+     set(GPU_EXT_PREFIX "cu")
+   endif()
++endif()
++
++if(FAISS_ENABLE_CUVS)
++  include("${GRAPHMINE_FAISS_IMPORTS}")
+ endif()
+ 
+ if(FAISS_ENABLE_CUVS AND NOT TARGET cuvs::cuvs)

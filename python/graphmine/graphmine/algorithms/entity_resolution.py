@@ -5,8 +5,6 @@ import unicodedata
 from fractions import Fraction
 from itertools import combinations
 
-import networkx as nx
-from rapidfuzz.distance import Levenshtein
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -28,6 +26,8 @@ def _field(attributes, path):
 
 
 def _rule(spec, records, work):
+    from rapidfuzz.distance import Levenshtein
+
     if (
         not isinstance(spec, dict)
         or set(spec) != {"all"}
@@ -108,6 +108,8 @@ def _rule(spec, records, work):
         predicates.append((op, values, distance))
 
     def compare(u, v):
+        from rapidfuzz.distance import Levenshtein
+
         for op, values, distance in predicates:
             work.tick()
             a, b = values[u], values[v]
@@ -140,6 +142,7 @@ def _rule(spec, records, work):
     title="Generate candidate record pairs and resolve entities using declared rules",
     description="RapidFuzz Levenshtein and declared equality/token/numeric predicates generate complete candidate pairs. NetworkX components provide transitive resolution; SciPy/HiGHS can minimize unit candidate-pair disagreements instead. Noncandidate pairs are neutral; clusters never cross candidate-graph components. Input graph edges are unused hints, not match decisions.",
     library="rapidfuzz",
+    backend="rapidfuzz",
     parameters={
         "task": P("string", required=True, choices=("blocking", "resolution")),
         "blocking_rules": P(
@@ -166,6 +169,8 @@ def _rule(spec, records, work):
     ),
 )
 def resolve_entities(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     records = graph.to_canonical()["vertices"]
     rules, ids = [], set()
     if not args["blocking_rules"]:

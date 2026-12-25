@@ -1,0 +1,30 @@
+set(_wb_dir "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/wbpr")
+set(_wb_src "${_wb_dir}/upstream")
+set(GRAPHMINE_WBPR_ARCHITECTURE "89" CACHE STRING "CUDA architecture for WBPR")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_wb_dir}/PROVENANCE.json" "${_wb_dir}/SOURCE_LOCK.json"
+     "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/wbpr_worker.cu")
+if(GRAPHMINE_WITH_WBPR)
+  enable_language(CUDA)
+  file(READ "${_wb_dir}/SOURCE_LOCK.json" _wb_lock)
+  string(JSON _wb_count LENGTH "${_wb_lock}" files)
+  math(EXPR _wb_last "${_wb_count} - 1")
+  foreach(i RANGE ${_wb_last})
+    string(JSON _name MEMBER "${_wb_lock}" files ${i})
+    string(JSON _expected GET "${_wb_lock}" files "${_name}")
+    file(SHA256 "${_wb_src}/${_name}" _actual)
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "WBPR source verification failed for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_wb_src}/${_name}")
+  endforeach()
+  add_executable(graphmine_wbpr_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/wbpr_worker.cu")
+  target_include_directories(graphmine_wbpr_worker PRIVATE "${_wb_src}/maxflow-cuda")
+  target_compile_options(graphmine_wbpr_worker PRIVATE -lineinfo)
+  set_target_properties(graphmine_wbpr_worker PROPERTIES
+      OUTPUT_NAME graphmine-worker-wbpr CUDA_ARCHITECTURES "${GRAPHMINE_WBPR_ARCHITECTURE}"
+      CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  install(TARGETS graphmine_wbpr_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_wb_dir}/PROVENANCE.json" "${_wb_dir}/SOURCE_LOCK.json" "${_wb_src}/maxflow-cuda/LICENSE"
+          DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/wbpr")
+endif()

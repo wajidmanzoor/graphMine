@@ -1,0 +1,29 @@
+{
+  "upstream": "https://github.com/GraphBLAS/LAGraph",
+  "commit": "7543de1f310371c540c23ff5da82705aa4e94ea0",
+  "source_form": "unchanged pinned public git submodule",
+  "license": "BSD-2-Clause",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "d92d9b022d4b8ee7baa11e750f396ab333f257b08d389d5615997e13eec70c79",
+  "patches": [],
+  "validation": "Focused public API fixtures passed; installed-consumer, evidence and shared broad checkpoint status is recorded in docs-internal/extension/high_lagraph_checks.json.",
+  "version": "1.2.2",
+  "entrypoints": [
+    "LAGraph_cdlp",
+    "LAGraph_lcc",
+    "LAGraph_TriangleCount"
+  ],
+  "dependencies": [
+    {
+      "name": "SuiteSparse:GraphBLAS",
+      "commit": "7d4d263278f6583806c77e6e70a0a43c4a4dc723",
+      "license": "Apache-2.0 plus retained BSD/Apache notices"
+    },
+    {
+      "name": "json.h",
+      "license": "Unlicense",
+      "license_path": "upstream/deps/json_h/LICENSE",
+      "scope": "upstream bundled serialization utility; preserved with source"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "negative_cycles_min_mean_cycle",
+  "name": "Negative-cycle detection and minimum-mean cycles",
+  "category": "paths",
+  "problem_statement": "Exact negative-cycle detection in a weighted graph. Drop loops, retain minimum parallel weights and treat undirected edges as opposite arcs. Detection profiles may support a source-reachable negative witness. Explicit LEMON Karp and Howard profiles instead optimize the global cycle mean. They return a closed minimizing cycle even for a nonnegative mean, or a null minimum_mean on acyclic input. The detected flag always reports whether a negative cycle exists.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "required",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact negative-cycle detection in a weighted graph. Drop loops, retain minimum parallel weights and treat undirected edges as opposite arcs. Detection profiles may support a source-reachable negative witness. Explicit LEMON Karp and Howard profiles instead optimize the global cycle mean. They return a closed minimizing cycle even for a nonnegative mean, or a null minimum_mean on acyclic input. The detected flag always reports whether a negative cycle exists.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "source",
+      "type": "vertex_id",
+      "required": false,
+      "default": null,
+      "description": "source"
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "detected",
+      "type": "scalar",
+      "description": "Typed scalar port for the selected mode."
+    },
+    {
+      "name": "cycle",
+      "type": "table",
+      "description": "Typed table port for the selected mode."
+    },
+    {
+      "name": "minimum_mean",
+      "type": "scalar",
+      "description": "Global minimum cycle mean, null if no cycle exists. The exact rational is available in minimum_mean_exact for a cycle."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Detect a cycle of negative total weight or minimize total weight divided by cycle length over all cycles.",
+    "exactness": "exact",
+    "normalization": "Exact negative-cycle detection in a weighted graph. Drop loops, retain minimum parallel weights and treat undirected edges as opposite arcs. Detection profiles may support a source-reachable negative witness. Explicit LEMON Karp and Howard profiles instead optimize the global cycle mean. They return a closed minimizing cycle even for a nonnegative mean, or a null minimum_mean on acyclic input. The detected flag always reports whether a negative cycle exists.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode.",
+    "executable_profiles": {
+      "negative-cycles-min-mean-cycle/boost": "Bellman-Ford global negative-cycle detection only, without source witness or Karp/Howard min-mean optimization. Bounded integer weights as for all-pairs.",
+      "negative-cycles-min-mean-cycle/lemon-karp-mmc": "Karp minimum cycle mean on a global graph with up to 512 vertices and 32768 input edges. Require normalized weights divisible by 1/1024 with magnitude at most one million. No source restriction. Verify the cycle and the shifted costs.",
+      "negative-cycles-min-mean-cycle/lemon-howard-mmc": "Howard minimum cycle mean on a global graph with up to 512 vertices and 32768 input edges. Require normalized weights divisible by 1/1024 with magnitude at most one million. No source restriction. Verify the cycle and the shifted costs."
+    }
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

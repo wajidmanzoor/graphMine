@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/burtscher/graphBplus",
+  "commit": "85dc76604835484d9cbc0f12b243c9c290737e75",
+  "snapshot": "graphbplus-85dc76604835",
+  "entry": "graphBplus_02.cu",
+  "files": {
+    "graphBplus_02.cu": "144b4da7908fc23f7188db9a06e5b1c431d6e79498f36b8e349b4fd984bc009a",
+    "LICENSE": "ea5af3cbc7bd780f77fe5fa71b89d9994b10b8204749d10e9e915fe6606f1b2e"
+  }
+}

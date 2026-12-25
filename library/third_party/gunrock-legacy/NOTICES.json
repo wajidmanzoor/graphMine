@@ -1,0 +1,9 @@
+{
+  "json_spirit": {
+    "copyright": "Copyright John W. Wilkinson 2007 - 2014",
+    "header_reference": "Gunrock v0.5.1 gunrock/util/json_spirit_value.h, json_spirit_writer_template.h and json_spirit_writer_options.h",
+    "license": "MIT",
+    "license_text_reference": "https://github.com/sirikata/json-spirit/blob/master/LICENSE",
+    "license_text_blob": "6ed66a2e69072a473aab50a9e98db505bf0a18df"
+  }
+}

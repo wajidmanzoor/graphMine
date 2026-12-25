@@ -87,6 +87,8 @@ window.GraphMineActivity = ({state, api, node, W, methodName, qualityDescription
       section.append(node("h4", {}, methodName(step.problem)), copyId(`${record.id}:${step.id}`));
       fields(section, [["Family", family(card?.family)], ["Topic", card?.topic_title || title(card?.topic_id)], ["Problem", step.problem],
         ["Algorithm", backend.algorithm || backend.algorithm_id || output?.diagnostics?.solver || (backend.id ? `${backend.id} · ${step.problem}` : "Not recorded")],
+        ["Backend", backend.id], ["Execution runtime", backend.runtime],
+        ["Library", backend.library], ["Source revision", backend.source_commit],
         ["Parameters", Object.keys(output?.parameters || step.parameters || {}).length ? output?.parameters || step.parameters : "Defaults"],
         ["Device", device], ["Device selection", backend.selection_reason || backend.fallback_reason],
         ["Calculation time", output?.elapsed_seconds != null ? `${output.elapsed_seconds.toLocaleString(undefined, {maximumFractionDigits: 6})} s` : null],

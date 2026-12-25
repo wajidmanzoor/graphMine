@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_kernels",
+  "name": "Weisfeiler-Lehman Graph Kernels",
+  "category": "similarity",
+  "problem_statement": "Weisfeiler-Lehman subtree kernel on a collection of nonempty undirected graphs. Count matching refined vertex labels at the initial labeling and each requested round, then sum their histogram inner products. Use one common initial label or explicit vertex types. Drop loops, collapse parallel edges, ignore weights and retain isolates. Return the complete Gram matrix in original graph order. Optional normalization divides each entry by the square root of its two diagonal entries; no learned model or WL-hash approximation.",
+  "graph_input": {
+    "format": "canonical_graph_collection_v1",
+    "schema_ref": "../graph_collection_input.schema.json",
+    "cardinality": "graph_collection",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "type used only with label_mode=vertex_type",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Separate typed vertex namespaces for every graph; preserve original graph IDs and input order.",
+      "Drop self-loops, collapse parallel edges and ignore their weights. Retain isolated vertices.",
+      "Use all-identical initial labels by default; vertex_type requires a nonempty type on every vertex."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "iterations",
+      "type": "integer",
+      "required": false,
+      "default": 3,
+      "description": "1..10 refinement rounds, plus the initial label histogram."
+    },
+    {
+      "name": "label_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unlabeled",
+      "allowed_values": [
+        "unlabeled",
+        "vertex_type"
+      ]
+    },
+    {
+      "name": "normalize",
+      "type": "boolean",
+      "required": false,
+      "default": false
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "gram",
+      "type": "table",
+      "description": "All ordered graph pairs as {graph_a,graph_b,value}, in row-major input graph order. Complete square Gram matrix."
+    }
+  ],
+  "optional_outputs": [
+    {
+      "name": "kernel_matrix",
+      "type": "array<array<number>>",
+      "description": "The same complete Gram matrix in the result object."
+    },
+    {
+      "name": "graph_ids",
+      "type": "array<string>",
+      "description": "Original graph IDs in matrix order."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Sum the inner products of matching vertex-label histograms at initialization and every requested WL refinement round.",
+    "exactness": "Exact mathematical subtree kernel; unnormalized counts are exact integers within the declared bounds. Optional diagonal normalization uses float64, without exact-arithmetic claims.",
+    "duplicate_policy": "Distinct collection graph IDs required; repeated isomorphic graphs remain separate entries. Parallel edges collapse and loops drop.",
+    "ordering": "Preserve graph input order; vertex renaming or input order cannot change a corresponding kernel entry.",
+    "quality": "Exact backend. Result exact for count kernel or numerical for normalized kernel. This is not an isomorphism certificate."
+  },
+  "validation_rules": [
+    "Compare to independent recursive-label histogram inner products, including iteration zero.",
+    "Check symmetry, positive semidefiniteness, normalized unit diagonal, graph permutation and vertex-renaming invariance.",
+    "Exercise isolates, selected vertex types, loops and parallel edges, typed IDs, input immutability and work budgets.",
+    "Check actual automatic collection graph/vertex/edge bounds, immutable source rejection, installed consumer and optional dependency absence."
+  ],
+  "edge_cases": [
+    "1..32 graphs, each1..256vertices, at most2048 totalvertices and20000 total inputedges.",
+    "Automatic admission is limited to8graphs,256totalvertices,2048totaledges. Explicit backend admits the larger declared domain.",
+    "Reject empty graphs or collection, directed graphs, missing or empty selected vertex types. Disconnected graphs and isolates are supported.",
+    "A single nonempty graph returns its self-kernel; normalization returns1."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent Gram matrix error",
+      "symmetry",
+      "positive semidefiniteness",
+      "ID/order invariance",
+      "admission enforcement"
+    ],
+    "performance": [
+      "wall time",
+      "peak host memory"
+    ]
+  }
+}

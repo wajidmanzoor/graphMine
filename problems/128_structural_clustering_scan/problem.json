@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "structural_clustering_scan",
+  "name": "Structural similarity clustering",
+  "category": "communities",
+  "problem_statement": "SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mu",
+      "type": "integer",
+      "required": false,
+      "default": 2,
+      "description": "Minimum closed epsilon-neighborhood cardinality, 1..4096."
+    },
+    {
+      "name": "epsilon",
+      "type": "number",
+      "required": false,
+      "default": 0.7,
+      "description": "Similarity threshold in (0,1]. The ppSCAN profile requires an exact hundredth and compatible integer cutoffs."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex_groups output."
+    },
+    {
+      "name": "membership",
+      "type": "table",
+      "description": "Typed table output."
+    },
+    {
+      "name": "unassigned",
+      "type": "vertex_set",
+      "description": "Typed vertex_set output."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.",
+    "exactness": "numerical",
+    "normalization": "SCAN structural-similarity clusters on simple undirected topology. Drop loops and collapse parallel edges; ignore weights. Compare closed-neighborhood cosine similarity at the float32 threshold. Preserve all original memberships of border vertices, including overlaps. Unassigned vertices are reported without inventing a hub/outlier classification. GBBS uses naive SCAN. Explicit ppSCAN uses hundredths and checks that its integer cutoffs agree with the float32 comparisons.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

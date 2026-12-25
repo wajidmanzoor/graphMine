@@ -1,0 +1,52 @@
+set(GRAPHMINE_GPU_LAYOUT_ARCHITECTURE "89" CACHE STRING "CUDA architecture for GPUGraphLayout")
+set(_layout_meta "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/gpugraphlayout")
+set(_layout_repo "${CMAKE_CURRENT_SOURCE_DIR}/../../problems/_sources/gpu_layout-9da3af0b7ae7")
+set(_layout_src "${_layout_repo}/src")
+set(_layout_notices "${_layout_meta}/LICENSE" "${_layout_meta}/BARNES-HUT-NOTICE.txt"
+    "${_layout_meta}/PROVENANCE.json" "${_layout_meta}/SOURCE_LOCK.json" "${_layout_meta}/headless.patch")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}" ${_layout_notices})
+if(GRAPHMINE_WITH_GPUGRAPHLAYOUT)
+  enable_language(CUDA)
+  find_program(GRAPHMINE_LAYOUT_PATCH patch REQUIRED)
+  file(READ "${_layout_meta}/SOURCE_LOCK.json" _layout_lock)
+  string(JSON _layout_count LENGTH "${_layout_lock}" files)
+  math(EXPR _layout_last "${_layout_count} - 1")
+  foreach(i RANGE ${_layout_last})
+    string(JSON _name MEMBER "${_layout_lock}" files ${i})
+    string(JSON _expected GET "${_layout_lock}" files "${_name}")
+    file(SHA256 "${_layout_repo}/${_name}" _actual)
+    if(NOT _actual STREQUAL _expected)
+      message(FATAL_ERROR "GPUGraphLayout source verification failed for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_layout_repo}/${_name}")
+  endforeach()
+  set(_headless "${CMAKE_CURRENT_BINARY_DIR}/generated/RPGraphLayout.cpp")
+  file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+  file(SHA256 "${_layout_meta}/headless.patch" _actual)
+  string(JSON _expected GET "${_layout_lock}" patch_sha256)
+  if(NOT _actual STREQUAL _expected)
+    message(FATAL_ERROR "GPUGraphLayout patch verification failed")
+  endif()
+  execute_process(COMMAND "${GRAPHMINE_LAYOUT_PATCH}" --batch --silent -o "${_headless}.tmp"
+      "${_layout_src}/RPGraphLayout.cpp" "${_layout_meta}/headless.patch" RESULT_VARIABLE _status)
+  file(SHA256 "${_headless}.tmp" _actual)
+  string(JSON _expected GET "${_layout_lock}" patched_source_sha256)
+  if(NOT _status EQUAL 0 OR NOT _actual STREQUAL _expected)
+    message(FATAL_ERROR "GPUGraphLayout headless source verification failed")
+  endif()
+  configure_file("${_headless}.tmp" "${_headless}" COPYONLY)
+  add_executable(graphmine_gpu_layout_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/gpu_layout_worker.cpp"
+      "${_headless}" "${_layout_src}/RPGraph.cpp" "${_layout_src}/RPCommon.cpp"
+      "${_layout_src}/RPLayoutAlgorithm.cpp" "${_layout_src}/RPForceAtlas2.cpp"
+      "${_layout_src}/RPBHKernels.cu" "${_layout_src}/RPFA2Kernels.cu" "${_layout_src}/RPGPUForceAtlas2.cu")
+  target_include_directories(graphmine_gpu_layout_worker PRIVATE "${_layout_src}" "${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES}")
+  target_compile_features(graphmine_gpu_layout_worker PRIVATE cxx_std_17)
+  # RPGraph.hpp relies on an indirect uint32_t declaration in older compilers.
+  target_compile_options(graphmine_gpu_layout_worker PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-UNDEBUG>
+      $<$<COMPILE_LANGUAGE:CXX>:-include> $<$<COMPILE_LANGUAGE:CXX>:cstdint>)
+  set_target_properties(graphmine_gpu_layout_worker PROPERTIES OUTPUT_NAME graphmine-worker-gpugraphlayout
+      CUDA_ARCHITECTURES "${GRAPHMINE_GPU_LAYOUT_ARCHITECTURE}" CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON
+      CUDA_SEPARABLE_COMPILATION ON CUDA_RESOLVE_DEVICE_SYMBOLS ON)
+  install(TARGETS graphmine_gpu_layout_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES ${_layout_notices} DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/gpugraphlayout")
+endif()

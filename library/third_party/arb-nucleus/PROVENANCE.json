@@ -1,0 +1,30 @@
+{
+  "name": "Arb-Nucleus",
+  "source_url": "https://github.com/jeshi96/arb-nucleus-decomp",
+  "commit": "a08c9623a9143c0016d0ffa9f76aa79216e870c9",
+  "archive_url": "https://codeload.github.com/jeshi96/arb-nucleus-decomp/tar.gz/a08c9623a9143c0016d0ffa9f76aa79216e870c9",
+  "archive_sha256": "9941bb68ae9ab8b182b9a3248e3f5b888c357acebbc3046a96f8439ad9119457",
+  "source_lock_sha256": "0d2ade071741bcc4378ab3c75b5ee8ef47ca8c6e5bad87b5baf043f68cbe6302",
+  "csv_rows": [
+    132
+  ],
+  "license": "MIT",
+  "license_path": "upstream/LICENSE",
+  "license_note": "Original MIT source files and upstream MIT ParlayLib submodule headers. The isolated C++17 worker includes both copyright notices in the install.",
+  "entrypoints": [
+    "benchmarks/NucleusDecomposition/onetable.h::OnelevelHash",
+    "benchmarks/NucleusDecomposition/NucleusDecomposition_common.h::CountCliquesNuc",
+    "benchmarks/NucleusDecomposition/NucleusDecomposition_common.h::Peel"
+  ],
+  "scope": "Exact Arb-Nucleus peeling on up to 24 undirected vertices with 2 ≤ r < s ≤ 5. Single-level table, degree ordering and one Parlay worker. All r-cliques, including zero-support rows. Threshold groups use intact s-cliques.",
+  "dependency": {
+    "name": "ParlayLib",
+    "commit": "40bb32c9d5335ed1d5d724cd36024c9d7fcbb59f",
+    "source_url": "https://github.com/ParAlg/parlaylib",
+    "archive_sha256": "c2b91cd6623cbb172f90a5137c34ec9070302761f8e0f981abe679bd82ae3574",
+    "license": "MIT",
+    "license_path": "parlaylib/LICENSE"
+  },
+  "build": "Unchanged source. Single-level 32-bit clique key, size_t support buckets. Upstream release mode with HOMEGROWN, LONG, AMORTIZEDPD, USEMALLOC and NDEBUG. The debug-only assertion in unused twotable_nosearch.h references an undefined variable. No compressed input, verification table, relabeling, PND or PAM dependency.",
+  "adapter": "Pass a symmetric simple CSR. Use degree ordering and the upstream filter, clique count and bucket peeling in a fresh worker. Restore every positive-support r-clique using its stored key. Complete the zero-support rows from canonical r-cliques, check the support certificate and connect active r-cliques through intact s-cliques at the selected level."
+}

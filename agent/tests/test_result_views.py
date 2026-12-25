@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from graphmine_agent._families import PROBLEM_FAMILY
 from graphmine_agent.analytics import AnalyticsError, AnalyticsService
 from graphmine_agent.result_views import PROFILES, focus_graph, input_graph, result_view
 
@@ -48,8 +49,58 @@ def test_all_declared_native_problems_have_intentional_views():
     )
     OUTPUT_PORTS = ast.literal_eval(assignment.value)
     assert set(OUTPUT_PORTS) <= set(PROFILES)
-    assert len(PROFILES) == 82
+    assert set(PROFILES) == set(PROBLEM_FAMILY)
     assert all(p["preferred_ports"] and p["blocks"] for p in PROFILES.values())
+
+
+@pytest.mark.parametrize("problem,kind,preferred", [
+    ("distance-oracle", "pairs", "distances"),
+    ("graph-hac", "table", "merges"),
+    ("nucleus-decomposition", "groups", "nuclei"),
+    ("triangle-counting", "groups", "groups"),
+    ("set-cover", "vertices", "vertices"),
+    ("salsa", "scores", "hubs"),
+    ("gnn-link-prediction", "pairs", "pairs"),
+])
+def test_extension_views_prefer_an_actual_output_port(problem, kind, preferred):
+    import json
+    path = Path(__file__).resolve().parents[2] / "python/graphmine/graphmine/_catalog.json"
+    card = next(c for c in json.loads(path.read_text())["problems"] if c["id"] == problem)
+    view = PROFILES[problem]
+    assert view["kind"] == kind
+    assert view["preferred_ports"][0] == preferred
+    assert set(view["preferred_ports"]) <= card["output_ports"].keys()
+
+
+def test_triangle_views_keep_enumeration_and_per_vertex_counts_distinct():
+    from graphmine_agent.result_views import default_report_port, profile
+
+    saved = {"problem": "triangle-counting", "ports": {
+        "scores": {"type": "vertex_scores", "value": [{"vertex": 0, "score": 0}], "complete": True},
+        "groups": {"type": "vertex_groups", "value": [], "complete": False},
+        "count": {"type": "scalar", "value": 0, "complete": True},
+    }}
+    assert default_report_port(saved) == "count"
+    assert profile("triangle-counting", "scores")["kind"] == "scores"
+    assert profile("triangle-counting", "groups")["kind"] == "groups"
+    # A completed empty enumeration is distinct from a count-only run.
+    saved["ports"]["groups"]["complete"] = True
+    assert default_report_port(saved) == "groups"
+    saved["ports"]["groups"].update(complete=False, value=[{"group": 0, "vertices": [0, 1, 2]}])
+    assert default_report_port(saved) == "groups"
+
+
+def test_extension_table_roles_preserve_input_ids_and_cluster_namespaces():
+    from graphmine_agent.view_contracts import field_roles
+    table = {"type": "table"}
+    for problem in ("distance-oracle", "gnn-link-prediction"):
+        roles = field_roles(problem, table)
+        assert roles["source"] == roles["target"]
+        assert roles["source"]["namespace"] == "input"
+    roles = field_roles("graph-hac", table)
+    assert roles["vertex"]["role"] == "entity"
+    assert roles["left"] == roles["right"] == roles["cluster"] == {"role": "group_key"}
+    assert field_roles("nucleus-decomposition", table)["vertices[]"]["identity"] == "typed"
 
 
 def test_shortest_path_excludes_chords_parallel_alternatives_and_other_destinations():

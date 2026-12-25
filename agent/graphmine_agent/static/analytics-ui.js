@@ -133,16 +133,20 @@
     renderOutput(); renderGraph(state.previews.get(state.active) || null);
   }
   function refs() {
-    if (state.pendingSelectionInput && state.pendingSelectionInput === state.active) return {main: {file_id: state.active, kind: "graph"}};
     const value = {};
+    const primary = state.files.find(file => file.id === state.active && !isSecondary(file)) || state.files.find(file => !isTable(file) && !isSecondary(file));
     for (const [index, file] of state.files.entries()) {
       if (isTable(file)) continue;
+      if (state.pendingSelectionInput === state.active && file.id !== state.active && !isSecondary(file)) continue;
       if (file.id !== state.active && !state.kinds[file.id]) continue;
-      value[file.id === state.active ? "main" : `data_${index + 1}`] = {file_id: file.id, kind: state.kinds[file.id] || "graph"};
+      const kind = state.kinds[file.id] || "graph";
+      value[file.id === primary?.id ? "main" : `data_${index + 1}`] = {file_id: file.id, kind,
+        ...(kind === "graph" ? {role: isSecondary(file) ? file.role : "graph"} : {})};
     }
     return value;
   }
   function card(id) { return state.caps?.problems.find(c => c.id === id); }
+  function isSecondary(file) { return ["query_graph", "motif"].includes(file?.role); }
   function isTable(file) { return file.role === "attachment" && (file.provenance?.kind === "table" || file.original_name.toLowerCase().endsWith(".csv")); }
   function methodName(id) { return card(id)?.title || title(String(id).replaceAll("-", " ")); }
   const portNames = {vertex_groups: "groups of vertices", vertex_partition: "partition", vertex_scores: "score per vertex", edge_scores: "score per connection", vertex_set: "vertices", edge_set: "connections", scalar: "value", graph: "graph", table: "table", path_set: "paths", cross_graph_mapping: "matching between graphs", pattern_collection: "patterns"};
@@ -188,7 +192,7 @@
     renderActivity();
   }
   function updateControls() {
-    const controls = ["plan-question", "use-problem", "save-editor", "sample-data", "welcome-sample", "data-upload", "chat-domain-label", "nav-new-chat", "active-input", "upload-kind", "device"];
+    const controls = ["plan-question", "use-problem", "save-editor", "sample-data", "welcome-sample", "data-upload", "chat-domain-label", "nav-new-chat", "active-input", "upload-kind", "upload-role", "device"];
     controls.forEach(id => $(id).disabled = state.busy);
     document.querySelectorAll("[data-mode]").forEach(button => button.disabled = state.busy);
     ["plan-question", "use-problem", "save-editor", "problem-select", "device", "approve-plan"].forEach(id => $(id).disabled = state.busy || !state.caps);
@@ -236,6 +240,7 @@
     sessionController = new AbortController(); workflowController = null; workflowTarget = null;
     const reads = readScope(); sessionLoading = Boolean(id);
     state.session = null; state.files = []; state.kinds = {}; state.active = ""; state.record = null; state.previews.clear();
+    $("upload-role").value = "graph";
     historyRead?.abort(); historyGeneration++; historyPage = null; historyLoading = false; historyError = ""; unreadMessages = false; turnNumbers = new Map(); historyControls();
     manualWorkflows = null; savedLoaded = false; state.eventBacklog = false;
     eventIndex.reset(); messageNodes.clear();
@@ -267,10 +272,10 @@
         if (file.provenance?.kind) state.kinds[file.id] = file.provenance.kind;
         else if (file.role !== "attachment") state.kinds[file.id] = "graph";
       }
-      state.active = state.files.find(file => !isTable(file))?.id || "";
+      state.active = state.files.find(file => !isTable(file) && !isSecondary(file))?.id || "";
       const remembered = await exploration?.open(id, sessionController.signal);
       if (!reads.current()) return false;
-      const rememberedInput = state.files.find(file => file.id === remembered?.active_file_id && !isTable(file));
+      const rememberedInput = state.files.find(file => file.id === remembered?.active_file_id && !isTable(file) && !isSecondary(file));
       if (rememberedInput) state.active = rememberedInput.id;
       setMode(read(`graphmine.mode.${id}`) || "normal");
       showPage("chat"); renderFiles(); await loadSaved();
@@ -353,6 +358,7 @@
       else if (/^(?:a heuristic|approximate|a numerical calculation|randomized)/.test(fragment)) sentence = `The result is ${fragment}`;
       else if (/^returned (.+) bicliques\.$/.test(fragment) && problems.includes("maximal-bicliques")) sentence = fragment.replace(/^returned (.+) bicliques\.$/, "Found $1 maximal bicliques.");
       else if (/^count is (.+)\.$/.test(fragment) && problems.includes("maximal-biclique-counting")) sentence = fragment.replace(/^count is (.+)\.$/, "Found $1 maximal bicliques.");
+      else if (problems.includes("motif-counting") && fact.kind === "value") sentence = fragment;
       else sentence = fragment.replace(/^./, c => c.toUpperCase());
       text = text.replaceAll(fact.statement || fragment, sentence).replaceAll(fragment, sentence);
     }
@@ -436,13 +442,29 @@
     panel.append(heading, node("p", {id: "clarification-question", class: "clarification-question", "aria-live": "polite"}, row.message));
     question.setAttribute("aria-describedby", "clarification-question");
     const choices = node("div", {class: "reply-choices", role: "group", "aria-label": "Suggested answers"});
-    for (const [index, label] of (row.choices || []).entries()) {
+    const selectedPatterns = new Set();
+    const labels = pending?.multi_select ? pending.choices.map(choice => choice.label) : row.choices || [];
+    for (const [index, label] of labels.entries()) {
       const choice = pending?.choices?.find(choice => choice.label === label);
+      if (pending?.multi_select && choice?.action === "binding") {
+        const wrapper = node("label"), checkbox = node("input", {type: "checkbox", "data-pattern-choice": choice.id});
+        checkbox.disabled = state.planning;
+        checkbox.addEventListener("change", () => checkbox.checked ? selectedPatterns.add(choice.id) : selectedPatterns.delete(choice.id));
+        wrapper.append(checkbox, document.createTextNode(label)); choices.append(wrapper); continue;
+      }
       const button = node("button", {class: "clarification-choice", type: "button", "data-choice": label}, label);
       button.prepend(node("span", {class: "clarification-number", "aria-hidden": "true"}, String(index + 1)));
       button.disabled = state.planning;
       button.addEventListener("click", () => replyWith(label, row, choice));
       choices.append(button);
+    }
+    if (pending?.multi_select && pending.choices.some(choice => choice.action === "binding")) {
+      const use = node("button", {type: "button", class: "primary"}, "Use selected motifs");
+      use.disabled = state.planning;
+      use.addEventListener("click", () => {
+        if (selectedPatterns.size) replyWith(pending.choices.filter(choice => selectedPatterns.has(choice.id)).map(choice => choice.filename).join(", "), row, {ids: [...selectedPatterns]});
+      });
+      choices.append(use);
     }
     panel.append(choices);
     if (pending?.answer_error) panel.append(node("p", {class: "clarification-error", role: "alert"}, pending.answer_error));
@@ -627,10 +649,12 @@
     const tree = node("ul", {class: "input-tree-list"});
     function addInput(file, list, depth = 0) {
       if (seen.has(file.id)) return; seen.add(file.id);
-      $("active-input").append(node("option", {value: file.id}, `${"  ".repeat(depth)}${depth ? "↳ " : ""}${file.original_name}`));
+      const roleLabel = (state.kinds[file.id] || "graph") === "graph" ? (isSecondary(file) ? "Secondary" : "Primary") : title(state.kinds[file.id]);
+      $("active-input").append(node("option", {value: file.id, ...(isSecondary(file) ? {disabled: true} : {})}, `${"  ".repeat(depth)}${depth ? "↳ " : ""}${file.original_name} · ${roleLabel}`));
       const row = node("li", {"data-file": file.id}), select = node("button", {type: "button", class: "quiet input-tree-button", "aria-current": String(state.active === file.id)}, file.original_name);
+      select.disabled = isSecondary(file);
       select.onclick = () => { $("active-input").value = file.id; $("active-input").dispatchEvent(new Event("change")); };
-      row.append(select); if (depth) row.append(node("small", {}, "Derived snapshot"));
+      row.append(select, node("small", {}, roleLabel)); if (depth) row.append(node("small", {}, "Derived snapshot"));
       const derived = children.get(file.id); if (derived?.length) { const nested = node("ul"); for (const child of derived) addInput(child, nested, depth + 1); row.append(nested); }
       list.append(row);
     }
@@ -650,7 +674,7 @@
     if (state.session) save(`graphmine.inputKinds.${state.session.id}`, W.stringify(state.kinds));
     renderParameters();
   }
-  async function upload(file, kind = $("upload-kind").value) {
+  async function upload(file, kind = $("upload-kind").value, role = $("upload-role").value) {
     await ensureSession();
     const sessionId = state.session.id, epoch = state.epoch;
     let options = {directed: $("csv-directed").checked, source_column: $("csv-source").value.trim(), target_column: $("csv-target").value.trim()};
@@ -659,14 +683,18 @@
       if (!options) return;
       if (state.session?.id !== sessionId || state.epoch !== epoch) throw new Error("The conversation changed. Choose the file again.");
     }
-    const form = new FormData(); form.append("file", file); form.append("role", kind === "graph" ? "graph" : "attachment");
+    const form = new FormData(); form.append("file", file); form.append("role", kind === "graph" ? role : "attachment");
+    form.append("input_kind", kind);
+    if (kind === "graph" && /\.(csv|txt)$/i.test(file.name)) form.append("timestamp_unit", $("csv-timestamp-unit").value);
     form.append("directed", String(options.directed));
     if (options.source_column) form.append("source_column", options.source_column);
     if (options.target_column) form.append("target_column", options.target_column);
     const result = await api(`/api/sessions/${sessionId}/files`, {method: "POST", body: form});
     if (state.session?.id !== sessionId || state.epoch !== epoch) throw new Error("The file was saved to the original conversation. Reopen that conversation to use it.");
-    state.files.push(result); state.kinds[result.id] = kind; state.active = result.id;
-    renderFiles(); await previewActive(); notice("Your data is ready. Ask a question to begin.");
+    state.files.push(result); state.kinds[result.id] = kind;
+    if (!isSecondary(result)) state.active = result.id;
+    renderFiles(); if (state.active) await previewActive();
+    notice(isSecondary(result) ? "Secondary graph ready. Your Primary graph remains active." : "Your data is ready. Ask a question to begin.");
     return result;
   }
   async function preview(fileId) {
@@ -773,7 +801,7 @@
       await sendQuestion({message: text, inputs: choice?.action === "current_input" ? refs() : question?.inputs || refs(),
         mode: question?.mode || state.mode, previous: state.record?.id || null, device: question?.device || $("device").value, selection: currentSelection(),
         clarification: question?.pending_question?.id ? {clarification_id: question.pending_question.id,
-          ...(choice ? {clarification_choice: choice.id} : {}), ...(cancel ? {clarification_cancel: true} : {})} : null});
+          ...(choice?.ids ? {clarification_choices: choice.ids} : choice ? {clarification_choice: choice.id} : {}), ...(cancel ? {clarification_cancel: true} : {})} : null});
     });
   }
   function chooseOption(row, option) {
@@ -1748,7 +1776,7 @@
     runAction(async () => {
       await api(`/api/files/${encodeURIComponent(file.id)}`, {method: "DELETE"});
       state.files = state.files.filter(row => row.id !== file.id); state.previews.delete(file.id);
-      state.active = state.files.find(row => !isTable(row))?.id || ""; renderFiles(); await previewActive();
+      state.active = state.files.find(row => !isTable(row) && !isSecondary(row))?.id || ""; renderFiles(); await previewActive();
       notice(`${file.original_name} was removed.`);
     });
   });
@@ -1817,7 +1845,7 @@
     await upload(new File([W.stringify(graph)], "example-team.json", {type: "application/json"}), "graph");
   }));
   $("active-input").addEventListener("change", () => runAction(async () => { state.active = $("active-input").value; renderFiles(); await previewActive(); }));
-  $("upload-kind").addEventListener("change", () => { if (activeFile()?.role === "attachment") runAction(async () => { state.kinds[state.active] = $("upload-kind").value; renderFiles(); await previewActive(); }); });
+  $("upload-kind").addEventListener("change", () => { if (activeFile()?.role === "attachment" && !activeFile()?.provenance?.kind) runAction(async () => { state.kinds[state.active] = $("upload-kind").value; renderFiles(); await previewActive(); }); });
   $("device").addEventListener("change", () => { if (state.session) save(`graphmine.device.${state.session.id}`, $("device").value); if (state.problem && !capable(card(state.problem))) state.problem = ""; renderProblems(); });
   $("problem-select").addEventListener("change", () => { state.problem = $("problem-select").value; renderParameters(); });
   $("problem-form").addEventListener("submit", event => { event.preventDefault(); runAction(() => submitPlan(planFromProblem())); });

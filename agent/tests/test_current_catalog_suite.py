@@ -130,11 +130,13 @@ def test_cpu_contract_audit_cannot_start_inference_or_native_jobs(
     monkeypatch.setattr(httpx.Client, "send", forbidden)
     monkeypatch.setattr(httpx.AsyncClient, "send", forbidden)
     result = audit_suite(replace(settings, data_root=pilot, llm_enabled=True), path)
-    assert result["passed"] == result["total"] == 79
-    assert result["problem_count"] == 24 and result["topic_count"] == 70
+    unsupported = sum(not topic["library_support"]["available"]
+                      for topic in catalog.topics.values()) + 2
+    assert result["passed"] == result["total"] == 29 + unsupported
+    assert result["problem_count"] == 24 and result["topic_count"] == len(catalog.topics)
     assert result["by_status"] == {
         "ready": 26,
-        "unsupported": 50,
+        "unsupported": unsupported,
         "needs_information": 3,
     }
     assert all(

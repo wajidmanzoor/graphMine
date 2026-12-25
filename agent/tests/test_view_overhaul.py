@@ -6,6 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from graphmine_agent._families import PROBLEM_FAMILY
 
 from graphmine_agent.analytics import AnalyticsError
 from graphmine_agent.models import ChartTemplateRequest, TemplateNarrative, ViewSpec
@@ -54,13 +55,14 @@ def request(cls=ViewRequest, **kwargs):
     return cls(expected_revision=1, **kwargs)
 
 
-def test_all_native_types_and_82_problems_have_roles_and_25_profile_defaults():
+def test_all_declared_problems_have_roles_and_explicit_profile_defaults():
     root = Path(__file__).resolve().parents[2]
     types = set(re.findall(r'port\("([a-z_]+)"\)', (root / "library/runtime/registry.cpp").read_text()))
     assert types <= TYPE_ROLES.keys()
     source = ast.parse((root / "python/graphmine/graphmine/ports.py").read_text())
     ports = ast.literal_eval(next(n.value for n in source.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "OUTPUT_PORTS" for t in n.targets)))
-    assert len(PROFILES) == 82 and len({p["kind"] for p in PROFILES.values()}) == 25
+    assert set(PROFILES) == set(PROBLEM_FAMILY)
+    assert {p["kind"] for p in PROFILES.values()} <= DEFAULTS.keys()
     for problem, declared in ports.items():
         assert catalog_roles(problem, declared).keys() == declared.keys()
         assert all(catalog_roles(problem, declared).values())

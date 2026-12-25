@@ -1,3 +1,5 @@
+#include "thirdparty/matchmaker2.hpp"
+#include "thirdparty/suitor.hpp"
 #include <algorithm>
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/maximum_weighted_matching.hpp>
@@ -9,7 +11,10 @@
 #include "exact_number.hpp"
 #include "internal.hpp"
 #include "matching_input.hpp"
+#include "thirdparty/ortools.hpp"
 #include "bipartite_input.hpp"
+#include "cugraph_cpp_extension.hpp"
+#include "thirdparty/bootcmatchg.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -299,11 +304,100 @@ MatchingEdges general_matching_edges(const Graph& graph, Work& work) {
     result.push_back({edge.u,edge.v,edge.original,edge.weight});
   return result;
 }
-json::object weighted_matching(const Graph& graph, const json::object& args, const std::string&,
-                               int, Work& work) {
+json::object weighted_matching(const Graph& graph, const json::object& args, const std::string& backend,
+                               int device, Work& work) {
   fields(args, {"solution_quality"});
   const auto requested = quality(args);
   const auto edges = general_matching_edges(graph,work);
+  if (backend == "suitor" || backend == "matchbox-suitor") {
+    if (requested != "approximate")
+      throw Failure("unsupported_input", "Suitor requires solution_quality=approximate");
+    const auto chosen = suitor_matching(graph.vertex_count(), edges, backend, work);
+    auto result = selected_output(graph, edges, chosen, {{"solution_quality", requested}}, nullptr, work);
+    result["quality"] = "approximate";
+    result["result"].as_object()["optimal"] = false;
+    auto& diagnostics = result["diagnostics"].as_object();
+    diagnostics["approximation_used"] = true;
+    const bool serial = backend == "matchbox-suitor";
+    diagnostics["solver"] = serial ? "MatchboxMT::algoEdgeApproxDominatingEdgesSuitorSerialNew"
+                                   : "ECP-ExaGraph::bSuitorBPQD";
+    diagnostics["capacity_per_vertex"] = 1;
+    diagnostics["threads"] = 1;
+    diagnostics["comparison_weights"] = serial
+        ? "positive exact order ranks with earlier input positions first and zero preserved"
+        : "positive exact order ranks with zero preserved";
+    diagnostics["approximation_ratio_lower_bound"] = 0.5;
+    diagnostics["vertex_price_certificate_checked"] = true;
+    diagnostics["optimality_certified"] = false;
+    return result;
+  }
+  if (backend == "bootcmatchg") {
+    if (requested != "approximate")
+      throw Failure("unsupported_input", "BootCMatchG requires solution_quality=approximate");
+    const auto chosen = bootcmatchg_matching(graph.vertex_count(), edges, device, work);
+    auto result = selected_output(graph, edges, chosen, {{"solution_quality", requested}}, nullptr, work);
+    result["quality"] = "approximate";
+    result["result"].as_object()["optimal"] = false;
+    auto& diagnostics = result["diagnostics"].as_object();
+    diagnostics["approximation_used"] = true;
+    diagnostics["solver"] = "BootCMatchG::approx_match_gpu_suitor";
+    diagnostics["approximation_ratio_lower_bound"] = 0.5;
+    diagnostics["vertex_price_certificate_checked"] = true;
+    diagnostics["optimality_certified"] = false;
+    return result;
+  }
+  if (backend == "libcugraph") {
+    if (requested != "approximate")
+      throw Failure("unsupported_input", "cuGraph requires solution_quality=approximate");
+    if (graph.vertex_count() > 65536 || edges.empty() || edges.size() > 65536)
+      throw Failure("unsupported_input", "cuGraph matching needs at most 65536 vertices and 1..65536 simple edges");
+    // The solver compares offers lexicographically by (weight, vertex). Positive ranks
+    // preserve all ties, separate zero from its sentinel and make the checksum exact.
+    std::map<Exact, int> ranks;
+    for (const auto& edge : edges) ranks.emplace(edge.value, 0);
+    int rank = 0;
+    for (auto& entry : ranks) entry.second = ++rank;
+    std::map<std::pair<VertexIndex, VertexIndex>, std::size_t> original;
+    std::vector<CuWeightedArc> arcs;
+    for (std::size_t i = 0; i < edges.size(); ++i) {
+      const auto& e = edges[i];
+      const auto u = static_cast<std::int32_t>(e.u), v = static_cast<std::int32_t>(e.v);
+      original.emplace(std::minmax(e.u, e.v), i);
+      const double value = ranks.at(e.value);
+      arcs.push_back({u, v, value});
+      arcs.push_back({v, u, value});
+    }
+    const auto [partners, total] = cugraph_match(graph.vertex_count(), arcs, device, work);
+    if (partners.size() != graph.vertex_count())
+      throw Failure("correctness_mismatch", "Incomplete cuGraph partner array");
+    std::vector<std::size_t> chosen;
+    double checksum = 0;
+    for (std::int32_t u = 0; u < static_cast<std::int32_t>(partners.size()); ++u) {
+      const auto v = partners[u];
+      if (v == -1) continue;
+      if (v < 0 || v >= static_cast<std::int32_t>(partners.size()) || u == v || partners[v] != u)
+        throw Failure("correctness_mismatch", "Invalid cuGraph matching");
+      if (u > v) continue;
+      const auto it = original.find({u, v});
+      if (it == original.end()) throw Failure("correctness_mismatch", "Missing original matching edge");
+      chosen.push_back(it->second);
+      checksum += ranks.at(edges[it->second].value);
+    }
+    if (checksum != total)
+      throw Failure("correctness_mismatch", "cuGraph matching weight checksum failed");
+    for (const auto& e : edges)
+      if (partners[e.u] == -1 && partners[e.v] == -1)
+        throw Failure("correctness_mismatch", "cuGraph matching is not maximal");
+    auto result = selected_output(graph, edges, chosen, {{"solution_quality", requested}}, nullptr, work);
+    result["quality"] = "approximate";
+    result["result"].as_object()["optimal"] = false;
+    auto& diagnostics = result["diagnostics"].as_object();
+    diagnostics["approximation_used"] = true;
+    diagnostics["solver"] = "cugraph::approximate_weighted_matching";
+    diagnostics["weight_encoding"] = "positive_ordinal";
+    diagnostics["optimality_certified"] = false;
+    return result;
+  }
   return selected_output(graph, edges, blossom(graph.vertex_count(), edges, work),
                          {{"solution_quality", requested}}, nullptr, work);
 }
@@ -356,6 +450,91 @@ json::object bipartite_matching(const Graph& graph, const json::object& args,
     left=std::move(input.left); edges=std::move(input.edges);
   } else {
     left=sides(graph,work); edges=normalized(graph,&left,objective,work);
+  }
+  if (backend == "matchmaker2") {
+    if (objective != "maximum_cardinality" || mode != "unweighted" || requested != "exact")
+      throw Failure("unsupported_input", "Matchmaker2 requires exact unweighted maximum_cardinality");
+    auto result = matchmaker2_cardinality(left, edges, device, work);
+    const std::size_t cols = std::count(left.begin(), left.end(), true);
+    json::array cover;
+    for (auto v : result.cover) cover.push_back(id_json(graph.external_id(v)));
+    json::object diagnostics{{"solver", "Matchmaker2::APFB_GPUBFS"}, {"initial_matching", "empty"},
+                             {"cuda_threads", 1}, {"vertex_cover", std::move(cover)},
+                             {"vertex_cover_certificate_checked", true}, {"approximation_used", false}};
+    if (perfect && result.chosen.size() != std::min(cols, left.size() - cols)) {
+      return {{"parameters", parameters},
+              {"result", {{"matching_edges", json::array{}}, {"matching_size", 0},
+                          {"objective_value", nullptr}, {"optimal", false}, {"feasible", false},
+                          {"infeasibility_certified", true}, {"maximum_matching_size", result.chosen.size()}}},
+              {"ports", json::object{}}, {"complete", true}, {"quality", "exact"},
+              {"diagnostics", std::move(diagnostics)}};
+    }
+    auto output = selected_output(graph, edges, result.chosen, parameters, &left, work);
+    output["diagnostics"] = std::move(diagnostics);
+    return output;
+  }
+  if (backend == "boost") {
+    if(objective!="maximum_cardinality" || mode!="unweighted")throw Failure("unsupported_input","Boost bipartite matching supports unweighted maximum_cardinality only");
+    std::vector<std::pair<VertexIndex,VertexIndex>> input;
+    for(const auto& edge:edges)input.emplace_back(edge.u,edge.v);
+    const auto mate=boost_cardinality_matching(graph.vertex_count(),input,work);
+    std::vector<std::size_t> chosen;
+    for(std::size_t i=0;i<edges.size();++i)if(mate[edges[i].u]==edges[i].v)chosen.push_back(i);
+    const auto left_count=std::count(left.begin(),left.end(),true);
+    const auto required=std::min<std::size_t>(left_count,graph.vertex_count()-left_count);
+    if(perfect && chosen.size()!=required)return {{"parameters",parameters},{"result",{{"matching_edges",json::array{}},{"matching_size",0},{"objective_value",nullptr},{"optimal",false},{"feasible",false},{"infeasibility_certified",true},{"maximum_matching_size",chosen.size()}}},{"ports",json::object{}},{"complete",true},{"quality","exact"},{"diagnostics",{{"solver","boost::checked_edmonds_maximum_cardinality_matching"}}}};
+    auto output=selected_output(graph,edges,chosen,parameters,&left,work);
+    output.at("diagnostics").as_object()["solver"]="boost::checked_edmonds_maximum_cardinality_matching";
+    output.at("diagnostics").as_object()["algorithm_attribution"]="Edmonds augmenting paths, not Hopcroft-Karp";
+    return output;
+  }
+  if (backend == "ortools") {
+    const std::size_t n = std::count(left.begin(), left.end(), true);
+    if (objective == "maximum_cardinality" || !perfect || requested != "exact" || n < 1 ||
+        n > graphmine_ortools::max_order || graph.vertex_count() != 2 * n || edges.size() != n * n)
+      throw Failure("unsupported_input", "OR-Tools requires complete balanced perfect assignment, "
+                                         "1..128 vertices per side and exact weighted objectives");
+    std::vector<std::size_t> row(graph.vertex_count()), index(n * n);
+    std::size_t l = 0, r = 0;
+    for (VertexIndex v = 0; v < left.size(); ++v) row[v] = left[v] ? l++ : r++;
+    std::vector<std::int64_t> costs(n * n);
+    for (std::size_t i = 0; i < edges.size(); ++i) {
+      const auto& e = edges[i];
+      if (denominator(e.value) != 1 || e.value < -graphmine_ortools::unit_limit ||
+          e.value > graphmine_ortools::unit_limit)
+        throw Failure("unsupported_input", "OR-Tools Hungarian requires integers in [-1000000,1000000]");
+      const auto at = row[e.u] * n + row[e.v];
+      costs[at] = e.value.convert_to<std::int64_t>();
+      index[at] = i;
+    }
+    const auto columns = ortools_assignment(costs, n, objective, work);
+    std::vector<std::size_t> chosen;
+    for (std::size_t i = 0; i < n; ++i) chosen.push_back(index.at(i * n + columns.at(i)));
+    auto output = selected_output(graph, edges, chosen, parameters, &left, work);
+    auto& diagnostics = output.at("diagnostics").as_object();
+    diagnostics["solver"] = objective == "minimum_cost" ? "MinimizeLinearAssignment (Hungarian)"
+                                                       : "MaximizeLinearAssignment (Hungarian)";
+    diagnostics["arithmetic"] = "Bounded integer costs in binary64 and exact original-edge totals";
+    return output;
+  }
+  if(backend=="libcugraph-hungarian") {
+    const std::size_t n=std::count(left.begin(),left.end(),true);
+    if(objective!="minimum_cost" || !perfect || requested!="exact" || n<1 || n>64 || graph.vertex_count()!=2*n || edges.size()!=n*n)
+      throw Failure("unsupported_input","cuGraph Hungarian requires complete balanced bipartite input,1..64 vertices per side, minimum_cost, exact and perfect_matching_required=true");
+    std::vector<std::size_t> row(graph.vertex_count());std::size_t l=0,r=0;
+    for(VertexIndex v=0;v<left.size();++v)row[v]=left[v]?l++:r++;
+    std::vector<std::int32_t> costs(n*n);std::vector<std::size_t> edge_index(n*n);
+    for(std::size_t i=0;i<edges.size();++i){const auto& e=edges[i];
+      if(denominator(e.value)!=1 || e.value < -10000 || e.value>10000)
+        throw Failure("unsupported_input","cuGraph integer Hungarian requires integral costs in[-10000,10000]");
+      const auto at=row[e.u]*n+row[e.v];costs[at]=e.value.convert_to<std::int32_t>();edge_index[at]=i;
+    }
+    const auto assignment=cugraph_dense_assignment(costs,n,device,work);std::vector<std::size_t> chosen;
+    for(std::size_t i=0;i<n;++i)chosen.push_back(edge_index[i*n+assignment[i]]);
+    auto output=selected_output(graph,edges,chosen,parameters,&left,work);
+    output.at("diagnostics").as_object()["solver"]="cugraph::dense::hungarian<int32_t,int32_t>";
+    output.at("diagnostics").as_object()["arithmetic"]="Original integer Hungarian/RAFT LAP; exact zero comparisons, bounded int32 costs and matrix";
+    return output;
   }
   const auto result = assign(graph.vertex_count(), left, edges, objective, perfect, work);
   if (!result.feasible)

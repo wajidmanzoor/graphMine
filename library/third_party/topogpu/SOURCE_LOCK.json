@@ -1,0 +1,15 @@
+{
+  "commit": "0f39a80e874dda736e90432ef1b4879f728b89d3",
+  "archive_sha256": "8d58db146c4e8a26e30be04f1987f88e31ff9548afd6c8e9a4019ba0ff6cba0f",
+  "files": {
+    "LICENSE": "54372ac949662b8b65cbf6ab975b822f5ae7951776bd86d5b16550fa3c3b9cc5",
+    "THIRD_PARTY_LICENSES.md": "9a44401da6281c9ae27f7a4941c2c1bab145349df7868f0ef94a6116dacd9e5a",
+    "CITATION.cff": "138371ac6dd74f2b7c6ee73a46ff3261dbfc33e0c4ecaced9fce2fe7533cbe59",
+    "third_party/ctpl_stl.h": "df6a7a9a390370df8633acfb2622228a0f7c8e25ae39121ece701820daf0732e",
+    "third_party/CTPL_LICENSE": "a0ed92ec2ff2c8def317d9ac0ca347c32714ade27ea7c6601db9d73d0ae81e16",
+    "src/morse_boundary.cu": "466bf95f63bd26eb80f3df2d43f9fbf7c5114b28dcceddaa8c4622c38d7e5bcf",
+    "src/morse_boundary.cuh": "b2d2b3932f8cd0bb924473dd69ab72b21fb12ac8bb2416e3142bf5b68d764c5c",
+    "src/util.h": "39aacdd01b623720692bf6dab9a40d115f0d174be1eeb3f5b53c2a08762a0178",
+    "src/util_cu.cuh": "6b7bd39136a6ef3f4e194c7eb0c15786e2867361d0102ec2f895230bd8b3253b"
+  }
+}

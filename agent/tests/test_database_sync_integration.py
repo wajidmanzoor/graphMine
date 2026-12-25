@@ -33,8 +33,11 @@ pytestmark = pytest.mark.skipif(os.getenv('GRAPHMINE_TEST_SYNC_NEO4J') != '1' an
 
 
 @pytest.fixture
-def live_sync(source, monkeypatch):
+def live_sync(source, settings, monkeypatch):
     uri = os.getenv('GRAPHMINE_TEST_SYNC_NEO4J_URI')
+    # Direct reconciliation runs outside the app's connection pool. Bind the
+    # same private local backend as configured() would for an API request.
+    source._backend_settings = settings
     source.id = 'sync-test-' + uuid.uuid4().hex
     if uri:
         source.neo4j_uri = uri

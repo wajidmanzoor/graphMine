@@ -1,0 +1,44 @@
+{
+  "source_commit": "691b39309da1c6b5df46b264b5a300a35d644f70",
+  "files": {
+    "LICENSE": "5a0125281ef5b8b0377493f00fbe613a01e3be7ce4231bd59c6865e4bce358c1",
+    "README.md": "52077221eb2ed554a5364a3c099607eaa15641ff294be6017da683d9b4746b1d",
+    "ppSCAN-release/Graph.h": "f38e6a754d8129c6b5ac688c88a6d9a30abb542c8049fb4c670546315a46188e",
+    "ppSCAN-release/Graph.cpp": "6d71108c517c8c3e99057c1c5007dd56a4b1c6a23ddc00b242e0bd2427ae9201",
+    "ppSCAN-release/SetIntersection.cpp": "d50e193e2086ef10f0b5ead7cf5eafa51456f8725ea0286845ff16647771e5ee",
+    "ppSCAN-release/ThreadPool.h": "e9332af4df2743103222765a6d03c3561569757c418c328e777b860da2fb9a1b",
+    "ppSCAN-release/ThreadSafeDisjointSet.h": "bcdb1dfa302c8eb4d352a2d5c8412e0edaaf68c47a58e4188f2b644d798e3c8b",
+    "ppSCAN-release/Util.h": "27e5b20cbd67275a0438aa0a2d6a257acc73b4a69e3132c079df5ee7e7d7de3c",
+    "ppSCAN-release/InputOutput.h": "71846cc6222819902316885acaee075002ad74e15030a5b2477283aee32d109d",
+    "ppSCAN-release/InputOutput.cpp": "c36a894c9b2d968ab392da0bc1115696ee215a442b7eab925b8d7c02b2a70b95",
+    "ppSCAN-release/DisjointSet.cpp": "b8b1b12c8565e5096d4a66819ded315ae50bb02abd59023327241bc561411024",
+    "ppSCAN-release/DisjointSet.h": "0756ea3a9212ac6a1fd61fccb615f1d398aacc7188e2c78d654de395c6787fdc",
+    "ppSCAN-release/CMakeLists.txt": "6431bbff52852082f66614b5dc9b399f98e987e636a5018a89603ace545e97ea",
+    "ppSCAN-release/README.md": "113196023ff7c6c8139da90f6f99a2f0f15ea39549e96bf4552841e23767a885",
+    "ppSCAN-release/main.cpp": "92ffbadbe770898244a0e367502d5f16a78af229a570449754533f5fe9fec9a4",
+    "ppSCAN-release/playground/pretty_print.h": "2ca17856f04526c0de57820a4141d78d2f901c39be46dc69b87d4461be818fa4",
+    "ppSCAN-release/util/log/log.h": "c8786f6ffb583af778315f1590a4cd6670b67c374b474ae5f2e9a3d07c734db3",
+    "ppSCAN-release/util/log/log.cpp": "9077a862228e84b9c77df96e00efabc9ecc9510156433ac67e2ac575f453f15a",
+    "ppSCAN-release/util/util.h": "4f0c8c39dc41269f4ae313f748bff2a6adeedc89821689cab24eac06badd6c74"
+  },
+  "notices": {
+    "THREADPOOL-COPYING": {
+      "source": "https://github.com/progschj/ThreadPool/blob/master/COPYING",
+      "blob": "7d69178f4e6ea6b1f8ab4ed771ca93396e347e5f",
+      "sha256": "8afbc5160151ecc1fc27dce6cb03e4af8fb1033d59848107ce7561161242b0c7"
+    },
+    "DSET-LICENSE.txt": {
+      "source": "https://github.com/wjakob/dset/blob/master/LICENSE.txt",
+      "blob": "42b5a5708fe5f15b2889399854b418fd990a0365",
+      "sha256": "66a9d01129a59c0c228ccb2d41db2e267741716a1fb72a2e41ef54a6148bad54"
+    },
+    "LICENSE_1_0.txt": {
+      "source": "problems/_sources/libgrape-beaa6e8a0a6d/thirdparty/flat_hash_map/LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    "LOG-LICENSE.txt": {
+      "source": "ppSCAN-release/util/log/log.cpp",
+      "sha256": "2b58979b8e640fb920170418455588b01717396b7971d07cd6c938215ed0edc3"
+    }
+  }
+}

@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import (
     APIRouter,
@@ -733,6 +733,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         source_column: Annotated[str | None, Form()] = None,
         target_column: Annotated[str | None, Form()] = None,
         timestamp_unit: Annotated[str | None, Form()] = None,
+        input_kind: Annotated[Literal["graph", "graph_collection", "hypergraph", "feature_vectors"] | None, Form()] = None,
     ) -> FileInfo:
         runtime = _runtime(request)
         runtime.database.get_session(session_id)
@@ -758,6 +759,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 source_column=source_column,
                 target_column=target_column,
                 timestamp_unit=timestamp_unit,
+                **({"input_kind": input_kind} if input_kind is not None else {}),
             )
         return FileInfo.from_stored(record)
 

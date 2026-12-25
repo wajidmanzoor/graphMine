@@ -1,0 +1,23 @@
+{
+  "name": "FlowCutter PACE 2017",
+  "source_url": "https://github.com/kit-algo/flow-cutter-pace17",
+  "commit": "7f94541b0119284ea9322d528cef420e041539b6",
+  "archive_url": "https://github.com/kit-algo/flow-cutter-pace17/archive/7f94541b0119284ea9322d528cef420e041539b6.tar.gz",
+  "archive_sha256": "4320fe74db74b805785d1abd10bd31fb13555a67f4d8148b7ef32052daecb9aa",
+  "source_lock_sha256": "c7e13c8751171b0817efa86ab404fc1d719fab800a3c6b57ed5789b2e34468b4",
+  "license": "BSD-2-Clause",
+  "license_path": "upstream/LICENSE",
+  "scope": "Original C++ sources including pace.cpp. One bounded partition, or original greedy minimum-degree or minimum-shortcut order.",
+  "entrypoints": [
+    "compute_multilevel_partition",
+    "flow_cutter::ComputeSeparator",
+    "compute_greedy_min_degree_order",
+    "compute_greedy_min_shortcut_order",
+    "print_tree_decompostion_of_order",
+    "print_tree_decompostion_of_multilevel_partition"
+  ],
+  "changes": "None. Rename only competition main in the worker translation unit. The signal handlers and the open-ended driver do not execute.",
+  "csv_rows": [
+    426
+  ]
+}

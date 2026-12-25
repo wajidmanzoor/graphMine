@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/Ripser/ripser",
+  "commit": "01add51ff64aaf40889483260cc5c3b7d0f2a1e7",
+  "archive_url": "https://codeload.github.com/Ripser/ripser/tar.gz/01add51ff64aaf40889483260cc5c3b7d0f2a1e7",
+  "archive_sha256": "f26443415f4d5fe91acf96048b9849ce0349c7f8e349f3deee57ccee18895aec",
+  "source_form": "Byte-exact required source slice from pinned original archive",
+  "files": {
+    "Makefile": "ef32941625c309d7c8dcaa733bb07b87808c5e4cde34bff01a656ee943ed6598",
+    "README.md": "ed9b924273e60545956a1c1e84325898ffcc27292a1b37479cb2cfa1c506a1bd",
+    "ripser.cpp": "6ef9c828944316974ed62408a55b351cba896c8e548eb7193af733d005585bf0"
+  },
+  "patches": [],
+  "license": "MIT",
+  "build": "Unchanged original CLI; Ripser uses USE_COEFFICIENTS, Ripser++ uses original PRINT_PERSISTENCE_PAIRS to retain essential intervals."
+}

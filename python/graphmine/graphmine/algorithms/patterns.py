@@ -1,19 +1,20 @@
 from __future__ import annotations
 
 import json
+from math import perm
 import operator
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
-from ..exceptions import GraphMineError
+from ..exceptions import GraphMineError, UnsupportedProblem
 from ..graph import Graph
 from ..registry import register
 from ._common import simple
+from ._networkx import shared
 
 _MISSING = object()
 
@@ -134,6 +135,8 @@ def _predicates(specs, query, *, edge=False):
 
 
 def _multigraph(graph):
+    import networkx as nx
+
     g = (
         nx.MultiDiGraph(backend="networkx")
         if graph.directed
@@ -176,9 +179,81 @@ def _mapping_rows(graph, query, mapping):
     ),
 )
 def subgraph_isomorphism(graph, args, work, backend="networkx"):
+    return _subgraphs(graph, args, work, vf2pp=False)
+
+
+def vf2pp_subgraphs(graph, args, work, backend):
+    return _subgraphs(graph, args, work, vf2pp=True)
+
+
+def _vf2pp_matches(data, pattern, induced, node_check, bundle_check, match_edges, work):
+    import networkx as nx
+
+    enumerate_matches = (nx.vf2pp_all_subgraph_isomorphisms if induced
+                         else nx.vf2pp_all_monomorphisms)
+    observed = set()
+    # The executed revision yields data -> query, as in its cp_rev_map.
+    for mapping in enumerate_matches(data, pattern, backend="networkx"):
+        work.tick()
+        inverse = {q: v for v, q in mapping.items()}
+        if (len(mapping) != len(pattern) or set(inverse) != set(pattern)
+                or not set(mapping).issubset(data)):
+            raise GraphMineError("Invalid VF2++ mapping domain")
+        key = tuple(inverse[q] for q in pattern)
+        if key in observed:
+            raise GraphMineError("VF2++ repeated a mapping")
+        observed.add(key)
+        if not all(node_check(data.nodes[v], pattern.nodes[q]) for v, q in mapping.items()):
+            continue
+        accepted = True
+        for q in pattern:
+            for r in pattern:
+                if not data.is_directed() and q > r:
+                    continue
+                work.tick()
+                u, v = inverse[q], inverse[r]
+                required = pattern.number_of_edges(q, r)
+                present = data.number_of_edges(u, v)
+                if present < required or (induced and present != required):
+                    raise GraphMineError("VF2++ mapping failed edge multiplicity check")
+                if match_edges and required and not bundle_check(data[u][v], pattern[q][r]):
+                    accepted = False
+                    break
+            if not accepted:
+                break
+        if accepted:
+            yield mapping
+
+    # A directed multigraph with a loop exposed a false negative at this
+    # revision. Certify the *whole* topology mapping set on exhaustion. A
+    # result limited before exhaustion is already marked incomplete.
+    cls = (nx.algorithms.isomorphism.MultiDiGraphMatcher if data.is_directed()
+           else nx.algorithms.isomorphism.MultiGraphMatcher)
+    verifier = cls(data, pattern)
+    reference = (verifier.subgraph_isomorphisms_iter() if induced
+                 else verifier.subgraph_monomorphisms_iter())
+    for mapping in reference:
+        work.tick()
+        inverse = {q: v for v, q in mapping.items()}
+        key = tuple(inverse[q] for q in pattern)
+        if key not in observed:
+            raise GraphMineError("VF2++ failed the independent VF2 completeness check")
+        observed.remove(key)
+    if observed:
+        raise GraphMineError("VF2++ returned mappings absent from the independent VF2 check")
+
+
+def _subgraphs(graph, args, work, *, vf2pp):
+    import networkx as nx
+
     query = Graph(args["query_graph"])
     if graph.directed != query.directed:
         raise GraphMineError("Query and data graph direction must match")
+    if vf2pp and (not 1 <= query.vertex_count <= 8 or graph.vertex_count > 64
+                  or max(query.edge_count, graph.edge_count) > 256
+                  or perm(graph.vertex_count, query.vertex_count) > 500_000):
+        raise UnsupportedProblem("VF2++ supports 1..8 query vertices, at most 64 data vertices, "
+                                 "256 edges per graph and 500000 possible injections")
     vertex_match = _predicates(args["vertex_predicates"], query)
     edge_match = _predicates(args["edge_predicates"], query, edge=True)
 
@@ -189,6 +264,8 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
     def bundle_check(data, pattern):
         # VF2 checks multiplicities. Attribute matching additionally requires
         # an injective assignment of each query edge to a distinct data edge.
+        import networkx as nx
+
         candidates = nx.Graph(backend="networkx")
         left = [("query", i) for i in pattern]
         candidates.add_nodes_from(left)
@@ -203,22 +280,16 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
         )
         return all(v in matched for v in left)
 
-    cls = (
-        nx.algorithms.isomorphism.MultiDiGraphMatcher
-        if graph.directed
-        else nx.algorithms.isomorphism.MultiGraphMatcher
-    )
-    matcher = cls(
-        _multigraph(graph),
-        _multigraph(query),
-        node_match=node_check,
-        edge_match=bundle_check,
-    )
-    iterator = (
-        matcher.subgraph_isomorphisms_iter()
-        if args["induced"]
-        else matcher.subgraph_monomorphisms_iter()
-    )
+    data, pattern = _multigraph(graph), _multigraph(query)
+    if vf2pp:
+        iterator = _vf2pp_matches(data, pattern, args["induced"], node_check, bundle_check,
+                                  bool(args["edge_predicates"]), work)
+    else:
+        cls = (nx.algorithms.isomorphism.MultiDiGraphMatcher if graph.directed
+               else nx.algorithms.isomorphism.MultiGraphMatcher)
+        matcher = cls(data, pattern, node_match=node_check, edge_match=bundle_check)
+        iterator = (matcher.subgraph_isomorphisms_iter() if args["induced"]
+                    else matcher.subgraph_monomorphisms_iter())
     rows, complete = [], True
     for mapping in iterator:
         work.tick()
@@ -238,7 +309,13 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
             }
         },
         complete=complete,
+        diagnostics={"solver": ("networkx.vf2pp_all_subgraph_isomorphisms" if args["induced"]
+                                else "networkx.vf2pp_all_monomorphisms"),
+                     "vf2_completeness_checked": complete} if vf2pp else {},
     )
+
+
+shared("subgraph-isomorphism", "networkx-vf2pp", vf2pp_subgraphs)
 
 
 @register(
@@ -259,6 +336,8 @@ def subgraph_isomorphism(graph, args, work, backend="networkx"):
     },
 )
 def motifs(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not args["motifs"]:
         raise GraphMineError("At least one connected motif is required")
     g = simple(graph, directed=True)
@@ -339,6 +418,8 @@ def motifs(graph, args, work, backend="networkx"):
 
 @lru_cache(maxsize=1)
 def _atlas():
+    import networkx as nx
+
     return [
         (i, g)
         for i, g in enumerate(nx.graph_atlas_g())
@@ -351,6 +432,8 @@ def _signature(g):
 
 
 def _orbits(pattern, work):
+    import networkx as nx
+
     union = nx.utils.UnionFind(pattern.nodes)
     for mapping in nx.algorithms.isomorphism.GraphMatcher(
         pattern, pattern
@@ -382,6 +465,8 @@ def _orbits(pattern, work):
     ),
 )
 def graphlets(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     sizes = args["graphlet_sizes"]
     if (
         not sizes

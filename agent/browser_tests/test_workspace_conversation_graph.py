@@ -1123,7 +1123,7 @@ def test_suggested_follow_ups_are_asked_about_their_analysis(
 
     server.plan_handler = plan
     open_saved(browser, server)
-    chips = browser.find_elements(By.CSS_SELECTOR, "[data-suggestion]")
+    chips = browser.find_elements(By.CSS_SELECTOR, ".answer-suggestions button[data-suggestion]")
     assert [chip.text for chip in chips] == suggestions
     chips[1].click()
     wait_for(browser, "!GraphMineWorkspace.state.busy")

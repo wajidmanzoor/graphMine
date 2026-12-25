@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/seravee08/GPU-Computation-of-Persistent-Homology-for-Image-Data",
+  "commit": "0f39a80e874dda736e90432ef1b4879f728b89d3",
+  "archive_url": "https://codeload.github.com/seravee08/GPU-Computation-of-Persistent-Homology-for-Image-Data/tar.gz/0f39a80e874dda736e90432ef1b4879f728b89d3",
+  "archive_sha256": "8d58db146c4e8a26e30be04f1987f88e31ff9548afd6c8e9a4019ba0ff6cba0f",
+  "source_root": "problems/_sources/topogpu-0f39a80e874d",
+  "license": "MIT",
+  "additional_licenses": {
+    "CTPL": "Apache-2.0"
+  },
+  "license_files": [
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md",
+    "CITATION.cff",
+    "third_party/CTPL_LICENSE"
+  ],
+  "csv_rows": [
+    54
+  ],
+  "entrypoint": "topoSort_kernel2D<33,33,1089> in src/morse_boundary.cu",
+  "build": "Include the original translation unit and use the tile specialization selected by the upstream 16 by 16 image block. No PHAT, stb, image processing or persistence code is called. CTPL is included by util_cu.cuh. CUDA toolkit external.",
+  "patches": [],
+  "scope": "Explicit TopoGPU 2D topological ordering. Directed acyclic input with 1..1089 vertices and up to 8192 edge records. In canonical vertex order, each edge must be a horizontal or vertical step for one common row-major width and height of at most 33 each. Trailing cells are isolated padding. Drop duplicate arcs and ignore weights. Reject cycles before launch. The unchanged CUDA kernel runs in one lane. Verify the permutation, inverse and every arc. Order only.",
+  "adapter": "The direct input is a two-bit four-direction lattice, independent of image processing. Encode source slots as zero, reverse slots as one and omitted directions as two, the inactive value in the kernel. Initialize the critical-cell mask to zero. Preserve canonical order in memory. Remove only trailing isolated padding from the returned permutation.",
+  "pin_note": "Original source matched the archived research pin. This specialized grid kernel accepts encoded dependencies directly. It cannot accept arbitrary edge-list DAGs. No speedup or image-analysis claim."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "effective_diameter",
+  "name": "Estimate an effective hop radius",
+  "category": "paths",
+  "problem_statement": "Estimate the mean per-vertex hop radius that reaches a requested fraction of vertices on a connected undirected graph. NetworKit uses stochastic ANF sketches without an accuracy certificate. Drop loops, collapse parallel edges and ignore weights.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Drop loops, collapse parallel edges, keep every vertex, discard weights and use both orientations."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "ratio",
+      "type": "number",
+      "required": false,
+      "description": "Fraction of vertices to reach in (0, 1].",
+      "default": 0.9
+    },
+    {
+      "name": "sketches",
+      "type": "integer",
+      "required": false,
+      "description": "Number of ANF sketches from 1 to 256.",
+      "default": 64
+    },
+    {
+      "name": "extra_bits",
+      "type": "integer",
+      "required": false,
+      "description": "Extra bits per ANF sketch from 1 to 16.",
+      "default": 7
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "description": "Nonnegative integer seed.",
+      "default": 0
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "required": false,
+      "default": "anf",
+      "description": "Use anf to estimate the mean per-vertex radius."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "description": "Estimated mean hop radius across vertices."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Estimate the mean per-vertex hop radius that reaches a requested fraction of vertices on a connected undirected graph. NetworKit uses stochastic ANF sketches without an accuracy certificate. Drop loops, collapse parallel edges and ignore weights.",
+    "exactness": "approximate",
+    "normalization": "Drop loops, collapse parallel edges, keep every vertex, discard weights and use both orientations.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Reject disconnected or directed inputs and fewer than two vertices."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

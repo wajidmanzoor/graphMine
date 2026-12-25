@@ -1,0 +1,8 @@
+--- a/gpu_graph.cuh
++++ b/gpu_graph.cuh
+@@ -23,0 +24 @@
++        gpu_graph() = default;
+--- a/sample_class.cuh
++++ b/sample_class.cuh
+@@ -163,0 +164 @@
++    Sampling() = default;

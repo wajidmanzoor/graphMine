@@ -1,4 +1,6 @@
+#include <algorithm>
 #include "record_query.hpp"
+#include "cugraph_cpp_extension.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -98,7 +100,7 @@ json::object edge_filter(const Graph& graph, const json::object& args, const std
       {{"vertices", result_port("vertex_set", vertex_ids(graph, vertices), output.complete())},
        {"edges", result_port("edge_ids", edge_ids(index, edges), output.complete())}});
 }
-json::object query_neighbors(const Graph& graph, const json::object& args, const std::string&, int,
+json::object query_neighbors(const Graph& graph, const json::object& args, const std::string& backend, int device,
                              Work& work) {
   fields(args, {"entity", "hops", "direction", "edge_filters", "include_seed", "result_limit"},
          {"entity"});
@@ -107,7 +109,19 @@ json::object query_neighbors(const Graph& graph, const json::object& args, const
   const auto entity = graph.dense_index(external_id(args.at("entity")));
   const auto hops = natural(args, "hops", 1);
   const bool include = boolean(args, "include_seed", false);
-  const auto distances = query::distances(adj, entity, hops, work);
+  std::vector<std::int64_t> distances;
+  if(backend=="libcugraph-k-hop") {
+    if(hops!=1 || graph.vertex_count()>2048 || graph.edge_count()>65536)
+      throw Failure("unsupported_input","cuGraph k-hop neighbor profile supports hops=1, <=2048 vertices and65536 input edges");
+    MiningGraph prepared(graph.vertex_count());
+    for(VertexIndex u=0;u<adj.size();++u){for(const auto& [v,e]:adj[u]){work.tick();prepared[u].push_back(v);}
+      std::sort(prepared[u].begin(),prepared[u].end());prepared[u].erase(std::unique(prepared[u].begin(),prepared[u].end()),prepared[u].end());}
+    const auto selected=cugraph_one_hop(prepared,!graph.directed(),entity,device,work);
+    distances.assign(graph.vertex_count(),-1);for(auto v:selected)distances[v]=1;distances[entity]=0;
+  } else {
+    const auto original=query::distances(adj, entity, hops, work);
+    distances.assign(original.begin(),original.end());
+  }
   Collection output(work, args);
   json::array vertices;
   for (VertexIndex v = 0; v < graph.vertex_count(); ++v)

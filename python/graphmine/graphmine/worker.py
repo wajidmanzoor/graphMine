@@ -29,6 +29,8 @@ def handle(request, emit):
     if command == "run":
         visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
         for card in caps["problems"]:
+            allowed_cpu = {backend["id"] for backend in card["backends"]
+                           if backend.get("verified") and backend["device"] == "cpu"}
             allowed_gpu = {
                 backend["id"]
                 for backend in card["backends"]
@@ -39,7 +41,7 @@ def handle(request, emit):
             card["verified_backends"] = [
                 backend
                 for backend in card.get("verified_backends", [])
-                if backend == "cpp" or backend in allowed_gpu
+                if backend in allowed_cpu or backend in allowed_gpu
             ]
             card["execution"]["gpu"] = bool(allowed_gpu)
     if command == "capabilities":

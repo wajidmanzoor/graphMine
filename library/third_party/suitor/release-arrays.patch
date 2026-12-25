@@ -1,0 +1,14 @@
+--- a/bSuitorD.cpp
++++ b/bSuitorD.cpp
+@@ -457,5 +457,9 @@
+ 
+-    delete Q1,Q2,Qb1,Qb2,tindx;
++    delete[] Q1;
++    delete[] Q2;
++    delete[] Qb1;
++    delete[] Qb2;
++    delete[] tindx;
+     for(int i=0;i<numThreads;i++)
+-        delete TQ[i];
++        delete[] TQ[i];
+     delete []TQ;

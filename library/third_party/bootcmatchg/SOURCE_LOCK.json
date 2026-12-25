@@ -1,0 +1,14 @@
+{
+  "commit": "e4636be918902feeb8dde63f3c5ee207ae3a5d94",
+  "archive_sha256": "7ce2f6e55a101f78828f07a9fc47482f79034b449bc99d2a639ec1d0f5ced7e4",
+  "files": {
+    "LICENSE.txt": "9ac07dfc8bda1747b73124f5d25a35fcf7f072dcb24fd77bdedd84545f2d7dee",
+    "README.md": "5b2e749c64df4fd041d34a40e2d91ed2560350cbf2d68a4fb7c80a11acbd64d0",
+    "src/AMG/matching.cu": "c4eecc016a0b480a2b4dc44fc0b8a056559b020549b36929cf9543832efbffa5",
+    "src/AMG/suitor.cu": "99b7b9e58224282b1691696d473321508f55806ed18378c3942acf5917ed317c",
+    "src/matrix/CSR.h": "573cfc0fb584be4cb2f997fec41af0ff0531fd6512470557d2d5e22c23aee5f1",
+    "src/matrix/vector.cu": "fed3693b20f058ee04cb9bf4c764abc3e5fae74596e95c10b6ff159162ae40b5",
+    "src/utility/setting.h": "5069ca16c74d5a5a361fabad3fac952871fdb5f7aa3379258cfdbdfde6bea692",
+    "src/utility/utils.h": "21dfb9e07508644c6f2e071a06c6abe7c3cf05b8ae29ecf6b3688aa138c2100b"
+  }
+}

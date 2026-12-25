@@ -3,35 +3,154 @@
   "topic_id": "graph_anomaly_detection",
   "name": "Graph Anomaly Detection",
   "category": "statistics",
-  "problem_statement": "Rank graph entities by how strongly their declared structural or temporal features deviate from a specified normality reference.",
+  "problem_statement": "Rank graph entities against an explicit normality reference. Statistical modes use population or declared location/scale and weighted standardized L1, L2 or maximum deviation, preserving zero-variance failures. Explicit PyGOD modes fit original unsupervised vertex detectors on the declared transductive input graph and score the final model, or replay its saved state on that exact graph. Preserve typed entity IDs, stable score ordering and top-k completeness; scores are relative to the declared baseline, not ground truth.",
   "graph_input": {
     "format": "canonical_edge_list_v1",
     "schema_ref": "../graph_input.schema.json",
     "cardinality": "single_graph_or_target_plus_reference_graph",
-    "requirements": {"direction": "definition_dependent", "weights": "optional", "timestamps": "optional_or_required_by_features", "vertex_attributes": "optional", "edge_attributes": "optional"},
-    "normalization": ["Use identical normalization for target and reference data.", "Preserve fields required by feature definitions.", "Do not merge parallel temporal events when event multiplicity is a feature."]
+    "requirements": {
+      "direction": "definition_dependent",
+      "weights": "optional",
+      "timestamps": "optional_or_required_by_features",
+      "vertex_attributes": "optional",
+      "edge_attributes": "optional"
+    },
+    "normalization": [
+      "Use identical normalization for target and reference data.",
+      "Preserve fields required by feature definitions.",
+      "Do not merge parallel temporal events when event multiplicity is a feature."
+    ]
   },
   "problem_inputs": [
-    {"name": "anomaly_target", "type": "enum", "required": true, "allowed_values": ["vertex", "edge", "subgraph"], "description": "Entity type to score."},
-    {"name": "feature_definitions", "type": "array<declarative_feature>", "required": true, "constraints": "nonempty", "description": "Structural, attribute, or temporal measurements used to characterize each entity."},
-    {"name": "normality_reference", "type": "object", "required": true, "description": "Reference population, graph, time range, labels, or baseline statistics defining normal behavior."},
-    {"name": "scoring_definition", "type": "object", "required": true, "description": "Exact rule or trained-model reference that maps entity features to a comparable anomaly score."},
-    {"name": "candidate_entities", "type": "array<entity_id>_or_null", "required": false, "default": null, "description": "Entities to score; null means every eligible entity of anomaly_target."},
-    {"name": "top_k", "type": "integer", "required": true, "constraints": "value >= 1", "description": "Maximum highest-scoring anomalies to return."}
+    {
+      "name": "anomaly_target",
+      "type": "enum",
+      "required": true,
+      "allowed_values": [
+        "vertex",
+        "edge",
+        "subgraph"
+      ],
+      "description": "Entity type to score."
+    },
+    {
+      "name": "feature_definitions",
+      "type": "array<declarative_feature>",
+      "required": true,
+      "constraints": "nonempty",
+      "description": "Structural, attribute, or temporal measurements used to characterize each entity."
+    },
+    {
+      "name": "normality_reference",
+      "type": "object",
+      "required": true,
+      "description": "Reference population, graph, time range, labels, or baseline statistics defining normal behavior. PyGOD modes require exactly {kind:transductive_graph}: every input vertex enters unsupervised training; no external reference graph or held-out normality assertion."
+    },
+    {
+      "name": "scoring_definition",
+      "type": "object",
+      "required": true,
+      "description": "Exact rule or trained-model reference that maps entity features to a comparable anomaly score. Explicit methods pygod_dominant, pygod_anomalydae and pygod_cola add original learned scoring. mode=fit_score (default) accepts epochs1..200 (default30), learning_rate in(0,1] (default0.004), hidden_channels1..64 (default16), layers2..8 (default4, AnomalyDAE fixed4), random_seed0..2^32-1 (default0), and attribute_weight0..1 (default0.5; reconstruction methods only). mode=score requires model_state and method, with no training overrides; state must match the exact fitted graph and feature definitions."
+    },
+    {
+      "name": "candidate_entities",
+      "type": "array<entity_id>_or_null",
+      "required": false,
+      "default": null,
+      "description": "Entities to score; null means every eligible entity of anomaly_target."
+    },
+    {
+      "name": "top_k",
+      "type": "integer",
+      "required": true,
+      "constraints": "value >= 1",
+      "description": "Maximum highest-scoring anomalies to return."
+    }
   ],
   "required_outputs": [
-    {"name": "ranked_anomalies", "type": "array<object>", "description": "Entity identity, anomaly score, rank, and resolved target type."},
-    {"name": "scored_entity_count", "type": "integer", "description": "Number of eligible entities evaluated."},
-    {"name": "complete", "type": "boolean", "description": "Whether all eligible candidate entities were scored before top-k selection."}
+    {
+      "name": "ranked_anomalies",
+      "type": "array<object>",
+      "description": "Entity identity, anomaly score, rank, and resolved target type."
+    },
+    {
+      "name": "scored_entity_count",
+      "type": "integer",
+      "description": "Number of eligible entities evaluated."
+    },
+    {
+      "name": "complete",
+      "type": "boolean",
+      "description": "Whether all eligible candidate entities were scored before top-k selection."
+    }
   ],
   "optional_outputs": [
-    {"name": "feature_values", "type": "map<entity_id,object>", "description": "Resolved feature vector for returned anomalies."},
-    {"name": "feature_contributions", "type": "map<entity_id,object>", "description": "Available per-feature contribution to the score."},
-    {"name": "supporting_subgraph", "type": "map<entity_id,canonical_graph>", "description": "Local evidence subgraph used to explain a returned anomaly."},
-    {"name": "evaluation_against_labels", "type": "object", "description": "Precision, recall, average precision, or ROC-AUC when trusted anomaly labels exist."}
+    {
+      "name": "feature_values",
+      "type": "map<entity_id,object>",
+      "description": "Resolved feature vector for returned anomalies."
+    },
+    {
+      "name": "feature_contributions",
+      "type": "map<entity_id,object>",
+      "description": "Available per-feature contribution to the score."
+    },
+    {
+      "name": "supporting_subgraph",
+      "type": "map<entity_id,canonical_graph>",
+      "description": "Local evidence subgraph used to explain a returned anomaly."
+    },
+    {
+      "name": "evaluation_against_labels",
+      "type": "object",
+      "description": "Precision, recall, average precision, or ROC-AUC when trusted anomaly labels exist."
+    },
+    {
+      "name": "model_state",
+      "type": "object",
+      "description": "For PyGOD methods only: original float32 parameter tensors, configuration, ordered feature definitions, graph fingerprint and typed vertex IDs; plain JSON for exact-graph inference."
+    },
+    {
+      "name": "training_summary",
+      "type": "object",
+      "description": "Declared original fixed-epoch full-batch Adam protocol, all-neighbor sampling, no dropout/weight decay/feature standardization, final-model scoring stage and inference seed. No supervised labels used."
+    }
   ],
-  "solution_semantics": {"objective": "Compute the declared anomaly score for every eligible entity and return the highest-ranked entities.", "exactness": "Exactness means faithful feature and score computation; an anomaly score is relative to normality_reference, not universal ground truth.", "duplicate_policy": "Each eligible entity appears at most once.", "ordering": "Descending anomaly score with a stable entity-ID tie break."},
-  "validation_rules": ["Every returned entity exists and matches anomaly_target.", "Features recompute from the normalized graph and reference.", "Scores reproduce from feature values and scoring_definition within tolerance.", "Ranks follow score and tie policy."],
-  "edge_cases": ["An empty candidate population returns no anomalies.", "All entities may tie under a constant or uninformative scoring definition.", "Reference and target populations must not be mixed accidentally when temporal leakage matters."],
-  "evaluation_metrics": {"correctness": ["feature equality", "score reproducibility", "top-k ranking agreement", "label-based metrics when available"], "performance": ["end-to-end time", "feature extraction time", "scoring time", "peak memory", "entities scored per second"]}
+  "solution_semantics": {
+    "objective": "Compute the declared anomaly score for every eligible entity and return the highest-ranked entities.",
+    "exactness": "Exactness means faithful feature and score computation; an anomaly score is relative to normality_reference, not universal ground truth. PyGOD profiles are learned estimates, with no optimum or ground-truth guarantee. CoLA is the pinned PyGOD neighbor-sampling implementation, not the original paper random-walk variant.",
+    "duplicate_policy": "Each eligible entity appears at most once.",
+    "ordering": "Descending anomaly score with a stable entity-ID tie break."
+  },
+  "validation_rules": [
+    "Every returned entity exists and matches anomaly_target.",
+    "Features recompute from the normalized graph and reference.",
+    "Scores reproduce from feature values and scoring_definition within tolerance.",
+    "Ranks follow score and tie policy.",
+    "For original PyGOD reconstruction models compare final score to independent NumPy feature/adjacency residual norms. For CoLA compare original encoder outputs through independent bilinear logits and the original sampled negative permutation.",
+    "Verify public fit_score followed by score preserves final trained scores and ranking; score is computed after the last optimizer step, not copied from the fit-time pre-update decision_score_."
+  ],
+  "edge_cases": [
+    "An empty candidate population returns no anomalies.",
+    "All entities may tie under a constant or uninformative scoring definition.",
+    "Reference and target populations must not be mixed accidentally when temporal leakage matters.",
+    "PyGOD: undirected2..512vertices, at most10000inputedges,1..64numeric_attributefeatures, absolute feature values<=1e6, converted to float32. Drop loops and collapse parallels; weights ignored.",
+    "Original DOMINANT/AnomalyDAE dense adjacency construction omits trailing isolates, so their profiles reject all isolates; CoLA supports isolates.",
+    "PyGOD score mode accepts only the exact fitted graph/feature definitions. Seeded final-model inference is replayable; binary outlier labels and probabilities are not returned."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "feature equality",
+      "score reproducibility",
+      "top-k ranking agreement",
+      "label-based metrics when available"
+    ],
+    "performance": [
+      "end-to-end time",
+      "feature extraction time",
+      "scoring time",
+      "peak memory",
+      "entities scored per second"
+    ]
+  }
 }

@@ -1,0 +1,43 @@
+{
+  "source_url": "https://github.com/Thinklab-SJTU/pygmtools",
+  "commit": "5b7b3f84a34528e455a6df6404822c306aa45dc1",
+  "version": "0.6.0",
+  "license": "MulanPSL-2.0",
+  "license_correction": "Original LICENSE identifies Mulan PSL v2; CSV unknown/collection NOASSERTION are superseded by source inspection. S3 inclusion already approved.",
+  "archive_sha256": "7bc995e3b9e92644199bce7c2a9dc3958bdc2c2167cfcb1282fec5a4510b7af3",
+  "source_files": {
+    "__init__.py": "b3f934bedad14a00fcfd8177b6923f62c653f11a24d0ab481ad58c6f3d6eda27",
+    "benchmark.py": "86d0217b3a40528b487bb8cf0a894cbcaa20d2905a85e9403966b3f382312fe7",
+    "c_astar_src/build_c_astar.py": "36223cf3fb4daa19a5aa9be73ed090cd93de6d30eb8667bb0c8e88b8080a42d4",
+    "c_astar_src/c_astar_setup.py": "b3079e2b86a7086348c5b8d58c1b27980727dc27f0faf7d8c18a550b2144f935",
+    "classic_solvers.py": "c1bfe9c513be616ef98e7e933a762fbfcf423b9614f2c37e6058304f3a921ac3",
+    "dataset.py": "2b16357bdbe105eff4ae31b844bd371e1da7085982cf6e18a9ce2adeba92615d",
+    "dataset_config.py": "2ecd53f0acd4b0690b9a2009a27b9e55c80d8f32f021d79ab2a235f94ad75699",
+    "jittor_backend.py": "13b1c02d220754ffe303b40c506bcfae860759221b5a5a9292fb2ead1949be78",
+    "jittor_modules.py": "aac2831c54e5bdff159943da6d793ecfcd451e9ce73158b2cb2f328fba605f29",
+    "linear_solvers.py": "50e559b681bce6538fb53adddf2fdceb91864dd5d6527a21d4e83eb2c56af416",
+    "mindspore_backend.py": "a48e4e0795d023a8512f29b7d95bb9874bc73b142f9895e29a02db03008786fe",
+    "mindspore_modules.py": "7a3d3cf6acc65b83a9eacc09ec1f2107bf270404d956c424dca3290cfad3fc07",
+    "multi_graph_solvers.py": "144bcce7b49b0de726f2f21aecd09448a197b85a3bbecff65d3087a24dd03a19",
+    "neural_solvers.py": "d0db39033a5d56b09e7a31ff0949e363cbd9c211146d96c7c7491be716269cd2",
+    "numpy_backend.py": "ceba18df0c05382e8d6fe40b96483932e74684d9b6106d7df740753d55dd336d",
+    "numpy_modules.py": "a7f9b578c0bd6c19ad086343e74e79a5d32ef94ac2324e9936ea7478097e9edb",
+    "paddle_backend.py": "52992ceee461ea30249aa2dc532eafb7880f14a1d0f270d0ec86a37222474991",
+    "paddle_modules.py": "8e0a9c7ecdc66b6a85ff51c2a6b7d7d05fdc71d423450667cfbe48cbca9ac316",
+    "pytorch_astar_modules.py": "311ad21ba4dafe33f849d027df926b7c49d94184c6d8f28b7aae3443a88ec561",
+    "pytorch_backend.py": "49ca03b040453fd1870ff463898d4e5e6c9c2e407d36b06a99d38b734a24cb7d",
+    "pytorch_modules.py": "ca0e0a091f0261f08b11effd09b09ddf5b4c8de3e505d97f0d33790a52f7414b",
+    "tensorflow_backend.py": "100edbb68e76ea04adec52d3049a854dc0e7e42791b07eef964e9f88dd6ba81e",
+    "tensorflow_modules.py": "6865eb6c0e90f9d7e2f25c088b37342e951553c93d27fefd4f7805244eb6434b",
+    "utils.py": "ffe4a178748e7dd4fbd19505fb74305e8cb2297132479cb23ca3799132e23f92"
+  },
+  "tested_dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "support_wheel_sha256": {
+    "appdirs-1.4.4-py2.py3-none-any.whl": "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128",
+    "async_timeout-5.0.1-py3-none-any.whl": "39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c",
+    "easydict-1.15-py3-none-any.whl": "3c36407d7b9aed83fb9e5ba3200d217a6da717411495e8fb4d3d08634d66d50f"
+  }
+}

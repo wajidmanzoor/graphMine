@@ -1,0 +1,14 @@
+{
+  "commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+  "tree": "fb72f4a39d91cb3708a6acec5cf2ab0b4b5d6972",
+  "source_form": "private submodule only",
+  "files": {
+    "LICENSE": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+    "cpp/include/cugraph/graph_view.hpp": "05ed5f9db0b0f1b01584090b2a4cb0edc4f61ea9f03de5a831b0b2c8e7c84401",
+    "cpp/src/cliques/maximal_cliques_impl.cuh": "4bcfcad03883159f5319dab1571fba8443a6613b9a94dae619dc3fe33edcd43e",
+    "cpp/src/quasi_cliques/mqc_impl.cuh": "4047aff06e65e201a10123b389031d922296c9a7d0b40834242aaeab46b52899",
+    "cpp/src/quasi_cliques/qc_quick_gpu.cuh": "fc9e756105ca44b6b5944d66158ec0bfd3326dc6035ca156c16d057ac679d770"
+  },
+  "libcugraph_commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "libcugraph_sha256": "fa287858d8838079897efe86adf1e849ba8d7f6d397d8bc355090783d57c7acf"
+}

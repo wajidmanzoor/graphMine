@@ -1,0 +1,32 @@
+set(_cuda_floyd_root "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/cuda-floyd-warshall")
+set(_cuda_floyd_source "${CMAKE_CURRENT_SOURCE_DIR}/../../problems/_sources/apsp_blocked_lic-c21f114eb4da")
+set(GRAPHMINE_CUDA_FLOYD_WARSHALL_ARCHITECTURE "89" CACHE STRING "Blocked Floyd-Warshall worker CUDA architecture")
+list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${CMAKE_CURRENT_LIST_FILE}"
+     "${_cuda_floyd_root}/PROVENANCE.json" "${_cuda_floyd_root}/SOURCE_LOCK.json"
+     "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/cuda_floyd_worker.cu")
+if(GRAPHMINE_WITH_CUDA_FLOYD_WARSHALL)
+  enable_language(CUDA)
+  file(READ "${_cuda_floyd_root}/SOURCE_LOCK.json" _cuda_floyd_lock)
+  string(JSON _cuda_floyd_n LENGTH "${_cuda_floyd_lock}" files)
+  math(EXPR _cuda_floyd_last "${_cuda_floyd_n}-1")
+  foreach(i RANGE ${_cuda_floyd_last})
+    string(JSON _name MEMBER "${_cuda_floyd_lock}" files ${i})
+    string(JSON _expected GET "${_cuda_floyd_lock}" files "${_name}")
+    set(_file "${_cuda_floyd_source}/${_name}")
+    file(SHA256 "${_file}" _actual)
+    if(NOT _expected STREQUAL _actual)
+      message(FATAL_ERROR "Blocked Floyd-Warshall source verification failed for ${_name}")
+    endif()
+    list(APPEND GRAPHMINE_RUNTIME_HASH_INPUTS "${_file}")
+  endforeach()
+  add_executable(graphmine_cuda_floyd_worker "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/cuda_floyd_worker.cu")
+  set_target_properties(graphmine_cuda_floyd_worker PROPERTIES
+      OUTPUT_NAME graphmine-worker-cuda-floyd-warshall CUDA_ARCHITECTURES "${GRAPHMINE_CUDA_FLOYD_WARSHALL_ARCHITECTURE}"
+      CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  target_sources(graphmine_cuda_floyd_worker PRIVATE "${_cuda_floyd_source}/lib/cuda/cuda_apsp.cu")
+  target_include_directories(graphmine_cuda_floyd_worker PRIVATE "${_cuda_floyd_source}/lib")
+  target_compile_options(graphmine_cuda_floyd_worker PRIVATE --pre-include=cstdio,cstdlib)
+  install(TARGETS graphmine_cuda_floyd_worker RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/graphmine")
+  install(FILES "${_cuda_floyd_source}/LICENSE" "${_cuda_floyd_root}/PROVENANCE.json" "${_cuda_floyd_root}/SOURCE_LOCK.json"
+          DESTINATION "${CMAKE_INSTALL_DATADIR}/graphmine/licenses/cuda-floyd-warshall")
+endif()

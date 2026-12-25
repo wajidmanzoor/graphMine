@@ -1,0 +1,28 @@
+{
+  "commit": "5894df11cf47f8839945edadff43dc79e260216d",
+  "archive": "https://codeload.github.com/chenxuhao/gardenia/tar.gz/5894df11cf47f8839945edadff43dc79e260216d",
+  "archive_sha256": "bed3ee9a615c3bd275a1b5f14e8002228973b0fc4fc74619fc15e4d83972b4f8",
+  "files": {
+    "LICENSE": "c9d44b4f14367198217d51ff30245d9ad4a6a9b386671beb5e23fc760cf81a76",
+    "include/common.h": "6aeaa82ce850dc85a0ad5087173822c756cde98e70f3f3d0dbe53c27be886c47",
+    "include/component.h": "7f24f1b101047120899134a764cdc283a609b56b23b1ec3146783ee1fb45e8e3",
+    "include/csr_graph.h": "4f08ee7a601f8596976c24de67f23175a72f0539d93759b34e1c7b008db9285e",
+    "include/cuda_launch_config.hpp": "2b9cb42b9710ef0a01adda11e7ac046c0187f22c59aac11fc617d9507fcf61fd",
+    "include/custom_alloc.h": "3c87271da82869f23aab20ce4888d44a6e0fbcd5449c3d5c7091d90670331d62",
+    "include/cutil_subset.h": "2c6dbf7cb68b3f5ae015eebdf7bb5c750e97fabf0dd724eaa1f45090c2dbe665",
+    "include/gbar.h": "78a3a26ed56a70d294e61b60231c7cd861945b75f4de3174fea7ed5628c70276",
+    "include/graph_io.h": "796067f24b275ee3b22c49eebf179b7a9294dc4feddccd3e2ca70d4663fc48c7",
+    "include/timer.h": "c779bc00d7f1505447878fcb1448b5728fa7ae4c741c0ebaa8f68c0caf741c6a",
+    "include/worklistc.h": "c7d4faf3521dededb616f8af6a14b1c4b45005d2c0324ce8d504ac1d0112e262",
+    "src/bfs/bfs.h": "bb65a75b16b63848dfda69a2cf23f7338210ba11f2784748203229fb57c470af",
+    "src/bfs/linear_base.cu": "04e9aa37c1cb4a6ec059e4aadcf4930babd0ac4fcf95f9bc22c32422511f5b9b",
+    "src/mst/main.cu": "1acb18e8d711956d0d07c38379a37e51500fc38fd5924320c7ba055ff7cf9075",
+    "src/sssp/sssp.h": "c43189b695f783cadc9cb28aa4fc42ddbcfcbc317baea1a5ee3c1f5cddc26345",
+    "src/sssp/topo_base.cu": "f1c88c7219e0ad51802272cae9f18bfb3a33338d1f601ce15e5eb32e1982d361",
+    "src/vc/linear_base.cu": "6c59a23a4efc9e46e4befdc3dbc31cc488bc7adc855101c07fae0ff3fd343d2b",
+    "src/vc/vc.h": "323a23c65fd731834639922ac387e503057b9262cdf077c0455f2e39ec043cbd"
+  },
+  "apache_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "patch_sha256": "f7d26bc0855e50f8fe395fb18c652954a26d98ac760c42badc3772ec5a29b522",
+  "patched_diagnostic_sha256": "1832f4709883866b6c6a0f157cd50eeae724751e4741873f9734a3d9a2988121"
+}

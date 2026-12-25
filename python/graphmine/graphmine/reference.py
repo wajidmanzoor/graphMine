@@ -1,7 +1,4 @@
-"""Explicit Python reference implementations for independent comparison only.
-
-The public graphmine API and application never select this module as a fallback.
-"""
+"""Python implementations, also available through explicit unified backends."""
 
 from __future__ import annotations
 
@@ -10,6 +7,7 @@ import importlib.metadata
 import json
 import platform
 import time
+from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
 from threading import RLock
@@ -23,6 +21,13 @@ from .result_layout import compact_groups
 from .registry import reference_algorithm as algorithm
 
 _backend_configuration_lock = RLock()
+from .backends.pcqo_mis import BACKEND as _PCQO_MIS
+from .backends.hyspecpro import BACKEND as _HYSPECPRO
+from .backends.dgl_cuda import BACKEND as _DGL_CUDA_MATCHING
+from .backends.apsp_gpu import BACKEND as _APSP_GPU
+from .backends.torch_cluster import BACKEND as _TORCH_CLUSTER
+from .backends.cupy import BACKENDS as _CUPY_BACKENDS
+_GPU_BACKENDS = frozenset({"cugraph", "nx-cugraph", _APSP_GPU, _TORCH_CLUSTER, _HYSPECPRO, _DGL_CUDA_MATCHING, _PCQO_MIS})| _CUPY_BACKENDS
 _CPU_BACKENDS = frozenset(
     {"networkx", "numpy", "scipy", "cvxpy", "gudhi", "rapidfuzz", "igraph", "python"}
 )
@@ -31,7 +36,8 @@ _CPU_BACKENDS = frozenset(
 def implementation_hash() -> str:
     digest = hashlib.sha256()
     root = Path(__file__).parent
-    for path in sorted(root.rglob("*.py")):
+    paths = [*root.rglob("*.py"), *(p for p in (root / "upstream").rglob("*") if p.is_file())]
+    for path in sorted(paths):
         digest.update(str(path.relative_to(root)).encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()
@@ -56,17 +62,17 @@ def run(
         raise GraphMineError("problem must be a string")
     if not isinstance(device, str) or device not in {"auto", "cpu", "gpu"}:
         raise GraphMineError("device must be auto, cpu, or gpu")
-    if backend is not None and (
-        not isinstance(backend, str) or backend not in _CPU_BACKENDS | {"cugraph"}
-    ):
+    if backend is not None and not isinstance(backend, str):
         raise GraphMineError("Unknown backend")
-    if (device == "cpu" and backend == "cugraph") or (
-        device == "gpu" and backend in _CPU_BACKENDS
+    if (device == "cpu" and backend in _GPU_BACKENDS) or (
+        device == "gpu" and backend is not None and backend not in _GPU_BACKENDS
     ):
         raise GraphMineError("Backend conflicts with the requested device policy")
     if backend:
-        device = "gpu" if backend == "cugraph" else "cpu"
-    definition = algorithm(problem)
+        device = "gpu" if backend in _GPU_BACKENDS else "cpu"
+    if problem == "graph-geolocation" and backend is None:
+        raise UnsupportedProblem("Choose hb-geo or gt-geo explicitly for supervised coordinates")
+    definition = algorithm(problem, backend)
     graph = load_input(graph, definition.input_kind)
     args = definition.arguments({} if parameters is None else parameters)
     if definition.input_validator is not None:
@@ -75,24 +81,52 @@ def run(
         json.dumps(args, allow_nan=False)
     except (ValueError, TypeError) as exc:
         raise GraphMineError("parameters must contain finite JSON values") from exc
-    if backend in _CPU_BACKENDS and backend != definition.library:
-        raise UnsupportedProblem(
-            f"{problem} uses the {definition.library} CPU integration"
-        )
     if budget is not None and not isinstance(budget, Budget):
         raise GraphMineError("budget must be a Budget")
     work = WorkCounter(budget or Budget())
     started = time.monotonic()
     selected = "networkx"
+    def version(name):
+        try:
+            return importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            return None
+
+    provider_version = platform.python_version() if definition.library == "python" else version(definition.library)
+    if definition.library == "graph-tool":
+        from .algorithms.graph_tool_sbm import VERSION
+        provider_version = VERSION
+    if definition.library == "dgl-ke":
+        from .algorithms.dgl_ke import VERSION
+        provider_version = VERSION
+    if definition.library == "difusco":
+        from .algorithms.difusco import VERSION
+        provider_version = VERSION
+    if definition.library == "dynamic-mis":
+        from .algorithms.dynamic_mis import VERSION
+        provider_version = VERSION
+    if definition.library in {"hb-geo", "gt-geo"}:
+        from .algorithms.coordinate_models import PROVIDERS
+        provider_version = "0+" + PROVIDERS[definition.library]["source_commit"][:12]
+    if definition.library == "hgnn-part":
+        from .algorithms.hgnn_part import VERSION
+        provider_version = VERSION
+    if definition.library == "graphslim":
+        # The verified source snapshot is bundled, independent of any site distribution.
+        from .algorithms.graph_condensation import VERSION
+        provider_version = VERSION
+    if backend not in _GPU_BACKENDS and provider_version is None:
+        raise BackendUnavailable(f"Install the {definition.library} dependency for {problem}/{definition.backend}")
+    if definition.library == "networkx" and backend != "cugraph":
+        from .algorithms._networkx import verify_source
+        verify_source()
     provenance = {
-        "id": definition.library,
+        "id": definition.backend,
         "device": "cpu",
         "library": definition.library,
-        "version": platform.python_version()
-        if definition.library == "python"
-        else importlib.metadata.version(definition.library),
+        "version": provider_version,
         "dependencies": {
-            name: importlib.metadata.version(name)
+            name: version(name)
             for name in (
                 "networkx",
                 "numpy",
@@ -105,27 +139,55 @@ def run(
             )
         },
     }
+    if problem == "graph-kernels" and definition.backend == "networkx":
+        provenance["dependencies"]["grakel"] = version("grakel")
     if device != "cpu":
         from .backends import cugraph
 
         try:
-            provenance = cugraph.prepare(problem, args, graph)
-            selected = "cugraph"
+            if backend == _PCQO_MIS:
+                from .backends.pcqo_mis import prepare
+                provenance = prepare()
+                selected = _PCQO_MIS
+            elif backend == _DGL_CUDA_MATCHING:
+                from .backends.dgl_cuda import prepare
+                provenance = prepare()
+                selected = _DGL_CUDA_MATCHING
+            elif backend == _HYSPECPRO:
+                from .backends.hyspecpro import prepare
+                provenance = prepare()
+                selected = _HYSPECPRO
+            elif backend == _TORCH_CLUSTER:
+                from .backends.torch_cluster import prepare
+                provenance = prepare()
+                selected = _TORCH_CLUSTER
+            elif backend == _APSP_GPU:
+                from .backends.apsp_gpu import prepare
+                provenance = prepare()
+                selected = _APSP_GPU
+            elif backend in _CUPY_BACKENDS:
+                from .backends.cupy import prepare
+                provenance = prepare(backend)
+                selected = "cupy"
+            else:
+                provenance = cugraph.prepare(problem, args, graph, backend_id=backend or "cugraph")
+                selected = "cugraph"
         except (UnsupportedProblem, BackendUnavailable) as exc:
             if device == "gpu":
                 raise
             provenance["selection_reason"] = str(exc)
-    import networkx as nx
-
     # NetworkX 3.7 auto-configuration also redirects graph constructors and
     # internal helper calls. Explicit algorithm dispatch alone is insufficient
     # for CPU-only execution. Restore the caller's settings after each run;
     # workers use separate processes, and in-process calls share this lock.
-    with (
-        _backend_configuration_lock,
-        nx.config.backend_priority(algos=[], generators=[], classes=[]),
-    ):
-        output = definition.function(graph, args, work, selected)
+    try:
+        with _backend_configuration_lock, ExitStack() as stack:
+            if version("networkx") is not None:
+                import networkx as nx
+                stack.enter_context(nx.config.backend_priority(algos=[], generators=[], classes=[]))
+            output = definition.function(graph, args, work, selected)
+    except ModuleNotFoundError as exc:
+        raise BackendUnavailable(f"Missing optional dependency {exc.name} for {problem}/{definition.backend}") from exc
     work.tick(0)
     validate_ports(problem, output.ports)
     try:

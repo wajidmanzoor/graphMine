@@ -534,8 +534,11 @@ async def test_explicit_count_waits_for_a_card_then_uses_native_validation(setup
 @pytest.mark.parametrize("device", ["auto", "cpu", "gpu"])
 async def test_planner_preserves_device_policy_through_native_validation(setup, device):
     settings, analytics, events, session, body = setup
-    if device == "gpu" and not any(c["execution"]["gpu"] for c in (await analytics.capabilities())["problems"]):
-        pytest.skip("No verified GPU runtime in this test build")
+    if device == "gpu" and not any(
+        c["id"] == "triangle-counting" and c["execution"]["gpu"]
+        for c in (await analytics.capabilities())["problems"]
+    ):
+        pytest.skip("No verified GPU triangle-counting runtime in this test build")
     body.device = device
     proposed = proposal()
     proposed["plan"]["device"] = device

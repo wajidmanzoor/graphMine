@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 
 import pytest
 
@@ -87,7 +88,10 @@ def test_vendored_source_matches_lock_and_has_no_gitlink(builder):
     lock = json.loads(builder.LOCK_PATH.read_text())
     builder.checked_source(ROOT / "third_party/tento", lock)
     assert "patches" not in lock
-    assert not (ROOT / ".gitmodules").exists()
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--stage", "--", "third_party/tento"], cwd=ROOT, text=True
+    ).splitlines()
+    assert tracked and all(not entry.startswith("160000 ") for entry in tracked)
     assert not (ROOT / "third_party/tento/.git").exists()
 
 

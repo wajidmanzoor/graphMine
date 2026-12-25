@@ -56,17 +56,39 @@ def install(evidence, store):
     changed = []
 
     class RememberedHashes(evidence._FileHashes):
+        def __init__(self):
+            super().__init__()
+            self._source_paths = {}
+
+        def repository_path(self, root, name):
+            # Reports for the same build share thousands of source names.
+            # Reuse the Path object, but still check its identity on every
+            # lookup. Only the library resolves or admits a changed path.
+            key = (root, name)
+            original = self._source_paths.get(key)
+            if original is not None:
+                previous = self.paths.get(original)
+                if previous is not None and self.identity(original) == previous[0]:
+                    return previous[1]
+            resolved = super().repository_path(root, name)
+            self._source_paths[key] = root / name
+            return resolved
+
         def __call__(self, path):
-            path = Path(path)
-            identity = list(self.identity(path))
+            if not isinstance(path, Path):
+                path = Path(path)
+            identity = self.identity(path)
+            previous = self.values.get(path)
+            if previous is not None and previous[0] == identity:
+                return previous[1]
             remembered = saved.get(str(path))
             if (
                 isinstance(remembered, list)
                 and len(remembered) == 6
-                and remembered[:5] == identity
+                and remembered[:5] == list(identity)
                 and isinstance(remembered[5], str)
             ):
-                self.values[path] = tuple(identity), remembered[5]
+                self.values[path] = identity, remembered[5]
                 return remembered[5]
             digest = super().__call__(path)
             saved[str(path)] = [*self.values[path][0], digest]

@@ -1,0 +1,56 @@
+{
+  "source_url": "https://github.com/NVlabs/HySpecPro",
+  "commit": "1e9db172ce26a33be394369c94bedfba913ca41a",
+  "archive_url": "https://codeload.github.com/NVlabs/HySpecPro/tar.gz/1e9db172ce26a33be394369c94bedfba913ca41a",
+  "archive_sha256": "011e7a2f81d74c0e77b189feecf67a35b7f8ee8890762aac6d1cfd2e9cc73890",
+  "snapshot": "problems/_sources/hyspecpro-1e9db172ce26",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "license_note": "Apache-2.0. NVIDIA license and third-party notices copied verbatim. DGL retains its own pinned dependency notices. No benchmarks packaged.",
+  "entrypoint": "HySpecPro.py run_partitioner, helper.py read_hgr, CuPy eigsh, five CMA-ES embeddings, FM/KL refinement",
+  "scope": "Explicit GPU HySpecPro cut_net bipartition on unit hypergraphs with 64..2048 vertices, 64..4096 nets of 2..128 pins, at most 32768 pins, no isolates and tolerance 0..0.5. One CMA-ES run on each of five projection widths, batch size 16, followed by the original FM/KL pass. Reject any score mismatch or infeasible assignment. Stochastic, no optimality guarantee.",
+  "source_files": {
+    "HySpecPro.py.source": "0c4115cd00987df095df98153dbf80f1d8d9d4990b090a200688d8887531e67b",
+    "LICENSE": "7ce8e6233738c5a334d0275e7e23d478dd6087f1c72ea53369f3b13fa599a497",
+    "LICENSES.txt": "7603e290ceb1aa5b8645a603dc9797967b6728611aa201e3b1747e7cb9f67814",
+    "helper.py.source": "b110c1d0f83a5a8e0419108d0973c89ae269bcb85fc97ebba1ca1b5d63d277a4"
+  },
+  "dgl": {
+    "source_commit": "3d16000b4170fa741ed9e9667f22ba84d3493026",
+    "submodules": {
+      "third_party/GKlib": "8bd6bad750b2b0d90800c632cf18e8ee93ad72d7",
+      "third_party/METIS": "e0f1b88b8efcb24ffa0ec55eabb78fbe61e58ae7",
+      "third_party/cccl": "709ddec37ff87e6087097ed6e49526dac21dcbc9",
+      "third_party/dlpack": "e2bdd3bee8cb6501558042633fa59144cc8b7f5f",
+      "third_party/dmlc-core": "bfad207b448480783a1f428ae3d93d87032d8349",
+      "third_party/nanoflann": "4c47ca200209550c5628c89803591f8a753c8181",
+      "third_party/pcg": "428802d1a5634f96bcd0705fab379ff0113bcf13",
+      "third_party/taskflow": "7d9e85b6b2e9bf501021f857f2f3cbe43bc37c85",
+      "third_party/tsl_robin_map": "1115dad3ffa0994e3f43b693d9b9cc99944c64c1"
+    },
+    "recipe_sha256": "f401d40ba59c257f5f5a0280f0cec35b21b45477ea03644d04cbe7d087e9a1cf",
+    "build_flags": {
+      "BUILD_TYPE": "release",
+      "CMAKE_BUILD_TYPE": "Release",
+      "USE_CUDA": "ON",
+      "USE_LIBXSMM": "OFF",
+      "BUILD_SPARSE": "OFF",
+      "BUILD_TORCH": "OFF",
+      "BUILD_GRAPHBOLT": "OFF",
+      "BUILD_CPP_TEST": "OFF",
+      "CUDA_ARCH_NAME": "Ada"
+    },
+    "python_files": 354,
+    "python_provenance_sha256": "3da8247a3a8a75bb0feb27fa849a22ee2ca4e109e057b4ad50b734fbf171670b"
+  },
+  "runtime": {
+    "torch": "2.8.0+cu126",
+    "dgl": "2.5",
+    "cupy-cuda12x": "13.0.0",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "cma": "4.4.0",
+    "networkx": "3.7"
+  },
+  "patches": []
+}

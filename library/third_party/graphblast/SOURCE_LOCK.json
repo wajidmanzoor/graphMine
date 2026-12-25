@@ -1,0 +1,193 @@
+{
+  "upstream_files": {
+    "LICENSE": "847d20d3ebd80c9b1207a09ee03dfa9af942b365df530045bf3050d4e7255b59",
+    "graphblas/algorithm/bfs.hpp": "8a9a1f24ea25decf48ec95edd02e1bff7924596ba001ca27030a76102ad0cc8d",
+    "graphblas/algorithm/cc.hpp": "8c850a8a7d5136e36825e7813aca59da84899f91ba0919d5d9d14a6b978539e2",
+    "graphblas/algorithm/common.hpp": "a39c3f09e28be03a342344bdfb1951dd6f7520fae1a8abbffee80df8f1b267de",
+    "graphblas/algorithm/diameter.hpp": "78309391af2d925625f378c95926aed7eb73b1bd86cd09f4b2a28c6c564343c1",
+    "graphblas/algorithm/gc.hpp": "7a26a3a326bf0923ede5ec0f1d49277eb5cb33e869fbfd9c27e5d8dcaacd4798",
+    "graphblas/algorithm/lgc.hpp": "d8535c29078110e56de807477122051445e24fa719479c35fa6ecffb00d0b924",
+    "graphblas/algorithm/mis.hpp": "59db98c38d4c6f5984baa9d829dd37b1deac45aba1c211722db88990b6f781df",
+    "graphblas/algorithm/pr.hpp": "07eb447ab982b10260a61354d2297fdf768c58501c74c75362341dca396e2aa8",
+    "graphblas/algorithm/sssp.hpp": "3c04ac0c079c7191a16d98c82fb2b12e351d3b7b7780e27949e306c918521df0",
+    "graphblas/algorithm/tc.hpp": "b80678684aaf32fa46773d2c586dbe787dffb7ddb30345653af38be84819e1d2",
+    "graphblas/algorithm/test_bfs.hpp": "6239dcc9f11d0e5e02f119566a08ade3ea5fd9d6f5875a7ef2f638a8252dbb9b",
+    "graphblas/algorithm/test_cc.hpp": "275fe8e9ee69fea873ea5fde3a94196afb17e78359e4826f40c3f10b96619c75",
+    "graphblas/algorithm/test_gc.hpp": "c87cdddf31fbe2ad42616f546740b1d9f37b99e6d40e02c4684f5af133683a9d",
+    "graphblas/algorithm/test_lgc.hpp": "8435634b0edda7b083b29c79c41fcb2ead6b006f9b9c7bb57f70b4817cb9aadd",
+    "graphblas/algorithm/test_mis.hpp": "cce131dd00bff2e3ce7b79c033c74a501c00a7ebd2b812dd1f771145fee40a43",
+    "graphblas/algorithm/test_pr.hpp": "abb22fa8a86b345e77c55e229f7165250c7af7c92cc14b47a9234cef7190529c",
+    "graphblas/algorithm/test_sssp.hpp": "3a3d0363aeaa891f384323fd1a3525ab4d3d3907d8d3d82d27e18060e452244d",
+    "graphblas/algorithm/test_tc.hpp": "0a215a2a370d63e80450c5a4ba3414bec70c7be5159fcf15891e6b97858c4d20",
+    "graphblas/backend/cuda/apply.hpp": "1a2cf8cdfc1f9455b080887393c39eeccf41e22255582ff85526ddef47a0c829",
+    "graphblas/backend/cuda/assign.hpp": "99e9dabd5f9a246a612d84799048648ddd6de1bd26c0b117c790a0d9a334bf51",
+    "graphblas/backend/cuda/color.hpp": "9cd33f67a115ebfeb0fb30b31d1310d458e8b123d03e088477f77a5c28e5e963",
+    "graphblas/backend/cuda/cuda.hpp": "a3d30b95cd75bc0bb638903b93c4a432a1a7b22300413d6b3c9e5d6c3c2e13fd",
+    "graphblas/backend/cuda/dense_matrix.hpp": "26341f0ee8cbc7605dbb7bcc89a3008d9e92a99ef993b78f41b51fa08cd688d3",
+    "graphblas/backend/cuda/dense_vector.hpp": "38673c6f745608b0ad20d4a9e1070f71714ccad34a1d014e7662012b1c907ae8",
+    "graphblas/backend/cuda/descriptor.hpp": "2b9352e94beadde7c3bee64976b7cf520df9aec30aa5e305eee51ecb76a69630",
+    "graphblas/backend/cuda/ewiseadd.hpp": "648853940e9082011c34e9eedcfa0e95e2c0f67a86ddbdf418c79954c030afc5",
+    "graphblas/backend/cuda/ewisemult.hpp": "46eb4746f8ed7254ca97a117709a448f0d5b57d78c34aeb585324bb828c77704",
+    "graphblas/backend/cuda/gather.hpp": "054e5aebb879f099df68ec0d06deeb44f8ec5e5e13668c82bed1c95f00254574",
+    "graphblas/backend/cuda/gemm.hpp": "8efdff963c4c83225c79477f0c3e409ea6fda8537cda5d3ef66748d2f3d19b5c",
+    "graphblas/backend/cuda/gemv.hpp": "0da264b16e27c9c2e2e5e1765385b663ec416da4eb88489db7f9caf9d113c76a",
+    "graphblas/backend/cuda/kernels/assign_dense.hpp": "4726f21c3aa0cbe836ce2b8a66610d58aa76b0529775e7ffe97957286fe3ea62",
+    "graphblas/backend/cuda/kernels/assign_sparse.hpp": "d38b3e404904f3b3d3083a39b24d83d19da1bcd93d1e4969d2e62c13d4beb719",
+    "graphblas/backend/cuda/kernels/ewiseadd.hpp": "8ba4942579e3daddebc99c82f3fab4aa7b579c59ad1b91835da9e5e2bd3623f4",
+    "graphblas/backend/cuda/kernels/ewisemult.hpp": "41fae3eb9bf22dde669d10d67d3e1a6d75253963375d69bd2788a622bada4527",
+    "graphblas/backend/cuda/kernels/gather.hpp": "fa1713815552c78dd21358037c5ea062d6ba087e09eb480c0ef4b8c3674e73c4",
+    "graphblas/backend/cuda/kernels/kernels.hpp": "eace267c9ea573b61a811bbe1e05cf71274dee0bda292aeeb19827aaa3a56043",
+    "graphblas/backend/cuda/kernels/scatter.hpp": "2fdbbe69dd5a573b52d257d8ec40823169e759b18cca090da2f83e7df291bc2c",
+    "graphblas/backend/cuda/kernels/spgemm.hpp": "07eb17005df857d8aa6ac7a92640546665fe0bf7e78a54ded4ddd3b37f60f840",
+    "graphblas/backend/cuda/kernels/spmspv.hpp": "565ee730b33ad993360b8ed8adffe21cab29dd7a36a672ca6ffdecea6b89ad8d",
+    "graphblas/backend/cuda/kernels/spmv.hpp": "308d8cc9fbf1adbad8a6fdf86869fb8ac640549318c3f0ffb80c89fc93fb4e1c",
+    "graphblas/backend/cuda/kernels/trace.hpp": "8dfd5641f7567c6bfcaf5f0e428772ee5193ba822142d2f54d2d757c631a7954",
+    "graphblas/backend/cuda/kernels/util.hpp": "27d1212730d4de938c7789844046fa57fb6590d034cea1b62a6748cafe1200e8",
+    "graphblas/backend/cuda/matrix.hpp": "94616d4b1747562a6fa9ea9f6ba4d2442e7ed5c9ed031fff203f4cbcbe758ca6",
+    "graphblas/backend/cuda/operations.hpp": "c0921b8a2721745bc4559cbfc23bfa0f1cfcfb77e1438c5871b8810dc4167379",
+    "graphblas/backend/cuda/reduce.hpp": "83cb82bf574e4dca99c041c52c777c4019b4df6041b4496125d57f7fdb78194b",
+    "graphblas/backend/cuda/scatter.hpp": "b984043ecd674b637b16038e997f3dd1ee8255ca7a7f5c4833b6773abd6d5e80",
+    "graphblas/backend/cuda/sparse_matrix.hpp": "6e0f35529437cba7a4ec758cb55fba98edff79701f3e4cbfebd219986ee69e38",
+    "graphblas/backend/cuda/sparse_vector.hpp": "cfab67a858d567906f9e10509e85ad56ab13d800b2181a84ba4d7eb1ff23a773",
+    "graphblas/backend/cuda/spgemm.hpp": "321faa30f9deff9b8dbdfb925ec923f47dad2ddd572ea47e3a18654b5e64d26c",
+    "graphblas/backend/cuda/spmm.hpp": "b4e64eca3321d7350526bc011a705f12c891b1827b28d2f8fae020eb30811650",
+    "graphblas/backend/cuda/spmspv.hpp": "cc64c1664f1457a28ad8a28da98dd622432a206a532e5ec7aae634cffcfc8e71",
+    "graphblas/backend/cuda/spmspv_inner.hpp": "bb68b58300dd8bfadacab9f77170ba4baeab774326e1c54b069b33ffda188d47",
+    "graphblas/backend/cuda/spmv.hpp": "3924c7aad2f20c0b559ac9980abdb95e1ad98d924c53682b417fcd925ec97ef1",
+    "graphblas/backend/cuda/trace.hpp": "d1ebe457057363c85c9aed99894803f9aaab9ea4a7b755c51fea2b6d17d7d9ab",
+    "graphblas/backend/cuda/transpose.hpp": "b7cd2c3bbe17e8f95df1fc9e8d8695248532e20cae32d2b6020afa43b2b198e0",
+    "graphblas/backend/cuda/tri.hpp": "53952a3d0e49043a28cf23f8cba2571aee728a6e9157dd6af81c6d9e50649043",
+    "graphblas/backend/cuda/types.hpp": "70ea40b25115fb11fdbaaddb895389ede995bf2165806bfe9f88dbeb7f1840e1",
+    "graphblas/backend/cuda/util.hpp": "4ced8ac53d9c4458bf3a0385c795226a0667b91cc5f9cd5f267a8f1650f3c412",
+    "graphblas/backend/cuda/vector.hpp": "82631838fdd826426f7bd306d4a9d78d959a3cfcac2d5905cd8df1dd04808cf8",
+    "graphblas/backend/sequential/dense_matrix.hpp": "cfc31eb6183b53eda228dc6850d1129a57a298c6c470fa09ffb999741db7cf88",
+    "graphblas/backend/sequential/matrix.hpp": "96dd4f1265ec44cb27de769130f5dffab1632a9b340c437312cbafbb4784c4a1",
+    "graphblas/backend/sequential/mxm.hpp": "d888b6138c2944373fd9bcc5a4acd940f60cbf0707c6ee96b85c126f8bb28d62",
+    "graphblas/backend/sequential/sequential.hpp": "90fa0892509afc64cb3d19a7018bbf6c07f4118c85beb6d498d47ecd6c8b8444",
+    "graphblas/backend/sequential/sparse_matrix.hpp": "de470f43152e15787fc72a2dd6afca367d8adc168cada1c0ca0fac3be597d7d2",
+    "graphblas/backend/sequential/spgemm.hpp": "a2587f6b5149585f3b5c1dc413d619249da9363d2b4f0b033bec67bbe66371df",
+    "graphblas/backend/sequential/spmm.hpp": "f570c593690a5f7dcc273d298c2c56f58fa3248849ae23c19927968df47a6572",
+    "graphblas/backend/sequential/util.hpp": "8b5ef2ea9a1bfe9f38367cb4b4f770106cc251047156f853c61c2baa2fcb12b7",
+    "graphblas/backend.hpp": "2e0b2028f3ad8f0bb6d3f3edaa64788c9c59026de3f1a28a7884854e6438b7ab",
+    "graphblas/descriptor.hpp": "b624dc6f25ff85728285c513283edf977d3bc3a4a69097f84c62ca46a48c7d7e",
+    "graphblas/dimension.hpp": "e6f12ed7aad637e4de004d44a7ed54c51311cb2bc91fb0588169072411bdf2a4",
+    "graphblas/graphblas.hpp": "7a6003f17704920640047485804e35649f720973c3dd2b0fddebdf5492e96d24",
+    "graphblas/matrix.hpp": "73bfd9e7ded295933899bd6af87a226cd5e49813a6f7f596ce9b93d17701a5ea",
+    "graphblas/mmio.hpp": "64fddcb34224cee11c4748682b1d943e38fc73d076903b243b121b6d31743382",
+    "graphblas/operations.hpp": "c932a18ef291a10ea484391e45dba7a745fec971e1eebd5592d8905507b5e016",
+    "graphblas/stddef.hpp": "9951684e563e45c9679971e018b2c4ddf0e526b91dce591f49a69365064cf8f3",
+    "graphblas/types.hpp": "e0212c4006ade5dc7897ee247e19af73d9f981bf68361824e64d98313ff078cc",
+    "graphblas/util.hpp": "d820786def3b6009b2a5f9f544688ba06c8e878419bb64163021016e3de3a7a5",
+    "graphblas/vector.hpp": "0e6e2f81c56131545750cf25d0bdae685891f8414f622dc2b824a08e3d8301a9"
+  },
+  "archives": {
+    "cub.tar.gz": {
+      "url": "https://codeload.github.com/NVlabs/cub/tar.gz/d622848f9fb62f13e5e064e1deb43b6bcbb12bad",
+      "version": "d622848f9fb62f13e5e064e1deb43b6bcbb12bad",
+      "size": 384859,
+      "sha256": "a7f1d066dcbe637b512fb7592e507d7e1c4ff0a01f7c517a5a25aa10b4cb6a63"
+    },
+    "moderngpu.tar.gz": {
+      "url": "https://codeload.github.com/ctcyang/moderngpu/tar.gz/9e491c383e935c2cbc0279350640dad3febb8b9d",
+      "version": "9e491c383e935c2cbc0279350640dad3febb8b9d",
+      "size": 303727,
+      "sha256": "26e27e1412f00e6b9ef4eaee731c22dbd7ce027b7e3e4f4c91cd3543aadd46ef"
+    },
+    "cuda-cudart-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-cudart-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "5ffe104f2ff54a809133a6189a72a9fcc68d63cd851f882de45856bf17e62198",
+      "size": 490524
+    },
+    "cuda-cusparse-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-cusparse-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "df2341790af3367b7610d7e3f85b46038143b9b390679ce0d8e92c20f0fae14d",
+      "size": 59668256
+    },
+    "cuda-driver-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-driver-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "282c90c8f0b0aa1f47d41087ba8f64b0192ce1d53df8a187bf7a43d5f3c55d1a",
+      "size": 11774
+    },
+    "cuda-license-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-license-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "b28acaa46bd9a9b384cb898e2c3a64272970ec0eb10fc558cf20c663a0f6a494",
+      "size": 16376
+    },
+    "cuda-misc-headers-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-misc-headers-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "3464c1e96a918b9421f476c67d7f76f6f943468d7379acd493d8355905562bcf",
+      "size": 1111476
+    },
+    "cuda-nvcc-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-nvcc-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "15889be8f16e85eb57133b901c56f55714ddb6124091b0636d866dea741104b7",
+      "size": 37443924
+    },
+    "cpp-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/cpp-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "bcb2e518cabc0cc35c609055480a7244cd3f7b481202eb9c6532c499c4991904",
+      "size": 6734128
+    },
+    "g++-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/g++-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "4d86e1a5fd43fa358ca031c270b5f1cca30cd454aaf39de7d5dda4a6651d53ad",
+      "size": 7565960
+    },
+    "gcc-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/gcc-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e8d83c288e08da39c5ccd289b550e2097f562bf848480f71f94cebbd187e60da",
+      "size": 7444532
+    },
+    "libboost-program-options1.65-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.65.1/libboost-program-options1.65-dev_1.65.1+dfsg-0ubuntu5_amd64.deb",
+      "version": "1.65.1+dfsg-0ubuntu5",
+      "sha256": "d096df7c69f1381acc5c03833e2c0daf1308dc2ec813c7d46dda79fe3e778fc5",
+      "size": 162592
+    },
+    "libboost1.65-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.65.1/libboost1.65-dev_1.65.1+dfsg-0ubuntu5_amd64.deb",
+      "version": "1.65.1+dfsg-0ubuntu5",
+      "sha256": "bec8082fb8e219d54676d59f0ad468452f2d63f01878acb2fe7228085b33c011",
+      "size": 7217696
+    },
+    "libc6-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6-dev_2.27-3ubuntu1_amd64.deb",
+      "version": "2.27-3ubuntu1",
+      "sha256": "e426c70a940a7d0c5c95823a5fd01f26bd8bcb08d109df2f8c96c439da8dc440",
+      "size": 2586592
+    },
+    "libgcc-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libgcc-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "becbeba33d3824aa3c0d1b1e62653fcee776eb7cad631df0748fa77032e293c6",
+      "size": 2377856
+    },
+    "libisl19.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/isl/libisl19_0.19-1_amd64.deb",
+      "version": "0.19-1",
+      "sha256": "07a0827aba14140b1833ca19ced3f939b2d075646094926d43678a0d19cc942f",
+      "size": 551452
+    },
+    "libstdc++-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libstdc++-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e47fe34c143dd0461050eb8e6bcecc250d54951917f5a07ee72d568271d223fe",
+      "size": 1460828
+    },
+    "linux-libc-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-libc-dev_4.15.0-20.21_amd64.deb",
+      "version": "4.15.0-20.21",
+      "sha256": "4a73fc5ea2d0284e9c9c84cba68cbe5880505afbae0a3201c65c336daf8f8239",
+      "size": 1015656
+    }
+  }
+}

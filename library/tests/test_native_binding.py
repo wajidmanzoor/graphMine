@@ -141,7 +141,7 @@ def test_native_catalog_and_python_families_are_identical():
     assert native["families"] == FAMILIES
     assert lib.list_algorithms() == native["problems"]
     topics = {row["id"]: row for row in native["topics"]}
-    assert len(topics) == 71
+    assert set(topics) == set(json.loads((ROOT / "catalog/topics.json").read_text()))
     for card in lib.list_algorithms():
         assert card["family"] == topics[card["topic_id"]]["family"]
         assert card in lib.family(card["family"]).list_algorithms()
@@ -201,7 +201,13 @@ def test_python_cli_family_filter_and_rejection():
     }
     command = [sys.executable, "-m", "graphmine.cli", "list", "--family"]
     result = subprocess.run(command + [valid[0]], env=environment, capture_output=True, text=True, check=True)
-    assert json.loads(result.stdout) == lib.list_algorithms(family=valid[0])
+    shared = {card["id"]: card for card in json.loads(result.stdout)}
+    assert all(card["family"] == valid[0] for card in shared.values())
+    for native in lib.list_algorithms(family=valid[0]):
+        card = shared[native["id"]]
+        assert all(card[key] == value for key, value in native.items() if key != "backends")
+        backends = {backend["id"]: backend for backend in card["backends"]}
+        assert all(all(backends[b["id"]][key] == value for key, value in b.items()) for b in native["backends"])
     failed = subprocess.run(command + [valid[0] + "_removed"], env=environment, capture_output=True, text=True)
     assert failed.returncode == 2
     error = json.loads(failed.stderr)["error"]

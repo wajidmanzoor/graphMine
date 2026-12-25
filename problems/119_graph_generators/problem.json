@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_generators",
+  "name": "Random graph generators",
+  "category": "preparation",
+  "problem_statement": "Seeded graph generation ignores input topology and creates integer IDs 0..n-1. The default erdos_renyi uses independent probability trials. Explicit erdos_renyi_gnm requests exactly gnm_edges distinct nonloop edges, directed or undirected. Use 2..4096 vertices and 0..8192 edges within the simple graph capacity. NetworkX calls gnm_random_graph. GAPBS retains the first distinct nonloop pairs from its bounded uniform stream on power-of-two orders with seed 27491095. Barabasi-Albert and LFR retain their controls. R-MAT draws n*rmat_edge_factor edges on power-of-two orders using four quadrant probabilities. Simple removes loops and duplicates, preserve retains every R-MAT draw. No cross-backend graph identity guarantee.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Seeded graph generation ignores input topology and creates integer IDs 0..n-1. The default erdos_renyi uses independent probability trials. Explicit erdos_renyi_gnm requests exactly gnm_edges distinct nonloop edges, directed or undirected. Use 2..4096 vertices and 0..8192 edges within the simple graph capacity. NetworkX calls gnm_random_graph. GAPBS retains the first distinct nonloop pairs from its bounded uniform stream on power-of-two orders with seed 27491095. Barabasi-Albert and LFR retain their controls. R-MAT draws n*rmat_edge_factor edges on power-of-two orders using four quadrant probabilities. Simple removes loops and duplicates, preserve retains every R-MAT draw. No cross-backend graph identity guarantee."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "model",
+      "type": "enum",
+      "required": false,
+      "default": "erdos_renyi",
+      "allowed_values": [
+        "erdos_renyi",
+        "barabasi_albert",
+        "lfr",
+        "rmat",
+        "erdos_renyi_gnm"
+      ],
+      "description": "model"
+    },
+    {
+      "name": "n",
+      "type": "integer",
+      "required": true,
+      "description": "n"
+    },
+    {
+      "name": "probability",
+      "type": "number",
+      "required": false,
+      "default": 0.1,
+      "description": "probability"
+    },
+    {
+      "name": "attachment_edges",
+      "type": "integer",
+      "required": false,
+      "default": 1,
+      "description": "attachment edges"
+    },
+    {
+      "name": "directed",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "directed"
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "description": "seed"
+    },
+    {
+      "name": "tau1",
+      "type": "number",
+      "required": false,
+      "default": 3.0,
+      "description": "tau1"
+    },
+    {
+      "name": "tau2",
+      "type": "number",
+      "required": false,
+      "default": 1.5,
+      "description": "tau2"
+    },
+    {
+      "name": "mixing",
+      "type": "number",
+      "required": false,
+      "default": 0.1,
+      "description": "mixing"
+    },
+    {
+      "name": "average_degree",
+      "type": "number",
+      "required": false,
+      "default": 5.0,
+      "description": "average degree"
+    },
+    {
+      "name": "min_community",
+      "type": "integer",
+      "required": false,
+      "default": 20,
+      "description": "min community"
+    },
+    {
+      "name": "max_iterations",
+      "type": "integer",
+      "required": false,
+      "default": 500,
+      "description": "max iterations"
+    },
+    {
+      "name": "rmat_edge_factor",
+      "type": "integer",
+      "required": false,
+      "default": 16,
+      "description": "R-MAT original edge draws per vertex; positive integer."
+    },
+    {
+      "name": "rmat_probabilities",
+      "type": "array<number>",
+      "required": false,
+      "default": [
+        0.57,
+        0.19,
+        0.19,
+        0.05
+      ],
+      "description": "Four nonnegative R-MAT quadrant probabilities summing to one."
+    },
+    {
+      "name": "rmat_scramble",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Request original upstream vertex-ID scrambling."
+    },
+    {
+      "name": "rmat_edge_policy",
+      "type": "enum",
+      "required": false,
+      "default": "simple",
+      "allowed_values": [
+        "simple",
+        "preserve"
+      ],
+      "description": "R-MAT only: simple removes loops and collapses parallel endpoint pairs after original generation; preserve retains original edge draws."
+    },
+    {
+      "name": "gnm_edges",
+      "type": "integer_or_null",
+      "required": false,
+      "default": null,
+      "description": "Number of distinct nonloop edges. Required only for erdos_renyi_gnm."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "graph",
+      "type": "graph",
+      "description": "Typed graph port for the selected mode."
+    },
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Seeded graph generation ignores input topology and creates integer IDs 0..n-1. The default erdos_renyi uses independent probability trials. Explicit erdos_renyi_gnm requests exactly gnm_edges distinct nonloop edges, directed or undirected. Use 2..4096 vertices and 0..8192 edges within the simple graph capacity. NetworkX calls gnm_random_graph. GAPBS retains the first distinct nonloop pairs from its bounded uniform stream on power-of-two orders with seed 27491095. Barabasi-Albert and LFR retain their controls. R-MAT draws n*rmat_edge_factor edges on power-of-two orders using four quadrant probabilities. Simple removes loops and duplicates, preserve retains every R-MAT draw. No cross-backend graph identity guarantee.",
+    "exactness": "exact",
+    "normalization": "Seeded Erdos-Renyi, Barabasi-Albert, or LFR benchmark generation using upstream NetworkX. Canonical input topology is unused; generated vertices have integer IDs 0..n-1. LFR returns community memberships and can fail when requested constraints are infeasible. R-MAT is not available in this upstream revision. No statistical estimate or graph-equivalence claim is made.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

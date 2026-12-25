@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 
 from test_workspace_conversation_graph import enable_admin_working_notes, event, open_saved, saved_network
 from test_workspace_loading import SESSION, loading_browser, loading_server, wait_for
@@ -177,7 +178,11 @@ def test_graph_refresh_retains_instance_positions_viewport_and_event_handlers(lo
     browser.find_element(By.ID, "results-page-link").click()
     wait_for(browser, "GraphMineWorkspace.state.view==='results' && Boolean(GraphMineWorkspace.state.cy)")
     assert browser.execute_script("return originalCy===GraphMineWorkspace.state.cy")
-    browser.execute_script("const low=document.getElementById('time-start'); low.value='1'; low.dispatchEvent(new Event('input'))")
+    # A retained Cytoscape instance exists before the results page redraws.
+    # Let the scheduled render finish before using its time filter.
+    browser.execute_async_script("const done=arguments[0]; requestAnimationFrame(() => done(true))")
+    browser.find_element(By.CSS_SELECTOR, "#time-controls summary").click()
+    browser.find_element(By.ID, "time-start").send_keys(Keys.END)
     assert browser.execute_script("return originalCy.edges().some(e=>e.style('display')==='none')")
     browser.execute_script("""
       const s=GraphMineWorkspace.state;

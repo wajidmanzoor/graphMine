@@ -65,7 +65,11 @@
     "objective": "Compute persistence intervals over a declared prime field for the flag-complex filtration induced by nonnegative undirected edge filtration values.",
     "exactness": "Exact mathematical objective; implementations must declare approximation and termination status.",
     "duplicate_policy": "Each external vertex ID occurs once; output multiplicities follow the declared task.",
-    "ordering": "No ordering among equally valid solutions is required."
+    "ordering": "No ordering among equally valid solutions is required.",
+    "executable_profiles": {
+      "persistent-homology/ripser": "Original cohomology CLI, prime fields<=251, max dimension<=2 and2..64 vertices. Integral filtration and cutoff0..1000000 admit exactly represented float32 input and original decimal output. Absent edges use a sentinel above an explicit threshold; isolates and essential intervals retained.",
+      "persistent-homology/ripserpp": "Original hybrid CUDA/C++ cohomology CLI with PRINT_PERSISTENCE_PAIRS, field2 only; same size/filtration bounds. The array API omits essential intervals and is not used. Bundled HYPHA stopwatch LGPL-3.0-or-later notices are retained alongside MIT/Apache/BSD terms."
+    }
   },
   "validation_rules": [
     "Vertices enter at zero; a clique simplex enters at the maximum filtration value of its edges.",
@@ -100,5 +104,5 @@
     "vietoris rips complex",
     "flag complex"
   ],
-  "research_only": true
+  "research_only": false
 }

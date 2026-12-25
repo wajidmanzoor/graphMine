@@ -86,6 +86,11 @@ BROWSER = [
 
 DATABASE_BACKEND = ["test_database_integration", "test_database_pool_integration", "test_database_sync_integration"]
 DATABASE_BROWSER = ["test_database_roundtrip", "test_data_source_workspace"]
+BENCHMARK_BACKEND = ["test_benchmark_instances_integration"]
+BENCHMARK_SETTINGS = {
+    "GRAPHMINE_NEO4J_DATASETS_REGISTRY", "GRAPHMINE_NEO4J_INSTANCES_ROOT",
+    "GRAPHMINE_NEO4J_DATASETS_PASSWORD_FILE", "GRAPHMINE_BENCHMARK_DATASETS_ROOT",
+}
 
 
 def discover(directory, patterns):
@@ -98,27 +103,41 @@ BACKEND = sorted(set(BACKEND) | (discover(ROOT / "agent/tests", (
     "test_database*.py", "test_benchmark*.py", "test_query*.py", "test_*mapping*.py",
     "test_neo4j*.py", "test_remote_neo4j*.py", "test_iu_neo4j*.py", "test_admin_neo4j.py", "test_check_iu_neo4j.py",
     "test_result_views.py", "test_result_resources.py", "test_result_context.py", "test_result_index.py",
-)) - set(DATABASE_BACKEND)))
+)) - set(DATABASE_BACKEND) - set(BENCHMARK_BACKEND)))
 BROWSER = sorted(set(BROWSER) | (discover(ROOT / "agent/browser_tests", (
     "test_database*.py", "test_data_source*.py", "test_query*.py", "test_workspace*.py",
 )) - set(DATABASE_BROWSER)))
 
 
 def suite_plan(*, databases=False, benchmarks=False, gpus=False):
+    live = DATABASE_BACKEND + (BENCHMARK_BACKEND if benchmarks else [])
     return {
         "backend": [f"agent/tests/{name}.py" for name in BACKEND],
         "browser": [f"agent/browser_tests/{name}.py" for name in BROWSER],
-        "database_backend": [f"agent/tests/{name}.py" for name in DATABASE_BACKEND] if databases else [],
+        "database_backend": [f"agent/tests/{name}.py" for name in live] if databases else [],
         "database_browser": [f"agent/browser_tests/{name}.py" for name in DATABASE_BROWSER] if databases else [],
         "benchmark_checks": benchmarks,
-        "gpu": ["agent/tests/test_analytics_workflows.py::test_live_configured_gpu_workflow"] if gpus else [],
+        "gpu": [
+            "agent/tests/test_analytics_projection.py::test_native_table_join_builds_a_scoped_reusable_input[1]",
+            "agent/tests/test_analytics_workflows.py::test_live_configured_gpu_workflow",
+        ] if gpus else [],
+    }
+
+
+def demo_variable(name):
+    return name.startswith("GRAPHMINE_DEMO_") or name in {
+        "GRAPHMINE_DATABASE_SOURCES_FILE", "GRAPHMINE_DATABASE_CREDENTIALS_FILE",
     }
 
 
 def local_environment(output, environ=None):
     env = {
         **(os.environ if environ is None else environ),
-        "PYTHONPATH": os.pathsep.join((str(ROOT / "agent"), str(ROOT / "python/graphmine"))),
+        # Browser modules import shared fixtures from agent/tests in a fresh
+        # pytest process, before the backend suite has added its test directory.
+        "PYTHONPATH": os.pathsep.join(
+            str(ROOT / name) for name in ("agent", "python/graphmine", "agent/tests")
+        ),
         "PYTHONDONTWRITEBYTECODE": "1",
         "UV_CACHE_DIR": str(output / "cache"),
     }
@@ -126,6 +145,11 @@ def local_environment(output, environ=None):
     # work just because a developer's shell has integration variables set.
     for name in ("GRAPHMINE_ANALYTICS_TEST_GPUS", "GRAPHMINE_TEST_GRAPH_GPU_UUID", "GRAPHMINE_TEST_DATABASE_INTEGRATION", "GRAPHMINE_TEST_BENCHMARK_INTEGRATION", "GRAPHMINE_TEST_SYNC_NEO4J", "GRAPHMINE_TEST_SYNC_NEO4J_URI", "GRAPHMINE_TEST_SYNC_NEO4J_PASSWORD"):
         env.pop(name, None)
+    # Only the disposable database phases should see demo credentials or
+    # discover configured sources. Keep them out of browser and build tools.
+    for name in list(env):
+        if demo_variable(name) or name in BENCHMARK_SETTINGS:
+            env.pop(name)
     return env
 
 
@@ -155,8 +179,8 @@ def prerequisites(*, databases=False, benchmarks=False, gpus=False):
     if benchmarks and not databases:
         problems.append("Benchmark checks require --with-databases")
     devices = os.getenv("GRAPHMINE_ANALYTICS_TEST_GPUS", "").split(",")
-    if gpus and (len(devices) != 2 or not all(device.strip() for device in devices)):
-        problems.append("GPU checks require two UUIDs in GRAPHMINE_ANALYTICS_TEST_GPUS")
+    if gpus and not all(device.strip() for device in devices):
+        problems.append("Set GRAPHMINE_ANALYTICS_TEST_GPUS to the UUID of physical GPU 1")
     return problems
 
 
@@ -277,8 +301,10 @@ def main(output, *, databases=False, benchmarks=False, gpus=False):
             report["integrations"]["databases"] = "running"
             if benchmarks:
                 report["integrations"]["benchmarks"] = "running"
-            integration_env = {**env, "GRAPHMINE_TEST_DATABASE_INTEGRATION": "1"}
+            demo = {key: value for key, value in os.environ.items() if demo_variable(key)}
+            integration_env = {**env, **demo, "GRAPHMINE_TEST_DATABASE_INTEGRATION": "1"}
             if benchmarks:
+                integration_env.update({key: os.environ[key] for key in BENCHMARK_SETTINGS if key in os.environ})
                 integration_env["GRAPHMINE_TEST_BENCHMARK_INTEGRATION"] = "1"
             for phase in ("database_backend", "database_browser"):
                 report_path = output / f"{phase}.xml"
@@ -286,6 +312,8 @@ def main(output, *, databases=False, benchmarks=False, gpus=False):
                 report["steps"][-1]["tests"] = junit_summary(report_path)
                 if not report["steps"][-1]["tests"]["passed"]:
                     raise RuntimeError(f"{phase} did not execute any passing checks")
+                if benchmarks and report["steps"][-1]["tests"]["skipped"]:
+                    raise RuntimeError(f"{phase} skipped checks during full benchmark acceptance")
             report["integrations"]["databases"] = "passed"
             if benchmarks:
                 report["integrations"]["benchmarks"] = "passed"
@@ -294,8 +322,11 @@ def main(output, *, databases=False, benchmarks=False, gpus=False):
             gpu_env = {**env, "GRAPHMINE_ANALYTICS_TEST_GPUS": os.environ["GRAPHMINE_ANALYTICS_TEST_GPUS"]}
             run("gpu", [sys.executable, "-m", "pytest", "-q", *plan["gpu"], "--junitxml", str(output / "gpu.xml")], environment=gpu_env)
             report["steps"][-1]["tests"] = junit_summary(output / "gpu.xml")
-            if report["steps"][-1]["tests"]["passed"] != 2:
-                raise RuntimeError("Both configured GPU checks must execute and pass")
+            # The application test selects physical GPU 1 by UUID. GPU 0 is
+            # reserved for the model service and has no application test case.
+            gpu_tests = report["steps"][-1]["tests"]
+            if gpu_tests["passed"] != len(plan["gpu"]) or gpu_tests["skipped"]:
+                raise RuntimeError("Every planned GPU application check must execute and pass")
             report["integrations"]["gpus"] = "passed"
         node = shutil.which("node")
         if not node:
@@ -377,7 +408,7 @@ if __name__ == "__main__":
     parser.add_argument("--list", action="store_true", help="Print the planned suites without running checks")
     parser.add_argument("--with-databases", action="store_true", help="Run against the configured disposable PostgreSQL/Neo4j demo (synchronizes its mapped graph)")
     parser.add_argument("--with-benchmarks", action="store_true", help="Also check the completed benchmark import; requires --with-databases")
-    parser.add_argument("--with-gpus", action="store_true", help="Run the two explicitly configured application GPU checks")
+    parser.add_argument("--with-gpus", action="store_true", help="Run the application workflow on physical GPU 1")
     arguments = parser.parse_args()
     options = {"databases": arguments.with_databases, "benchmarks": arguments.with_benchmarks, "gpus": arguments.with_gpus}
     if arguments.with_benchmarks and not arguments.with_databases:

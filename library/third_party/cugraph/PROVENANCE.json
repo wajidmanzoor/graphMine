@@ -1,0 +1,99 @@
+{
+  "upstream": "https://github.com/rapidsai/cugraph",
+  "commit": "8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "version": "26.10.0",
+  "source_form": "unchanged git submodule",
+  "archive_url": "https://codeload.github.com/rapidsai/cugraph/tar.gz/8ff922fabf4521cf540a7ac3cfae857f7edc6f10",
+  "archive_sha256": "572375fc37e1cf8b9a59b1d4de4d040323e1068f91fc999ccd49875db2cc2418",
+  "license": "Apache-2.0",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+  "patches": [],
+  "build": "GraphMine links the upstream native distribution, whose GIT_COMMIT must match this pin for these extension profiles. cuGraph itself is not claimed to have been rebuilt locally. Actual binary/dependency hashes belong to each validation report.",
+  "entrypoints": [
+    "cugraph::approximate_weighted_matching",
+    "cugraph::bfs",
+    "cugraph::coarsen_graph",
+    "cugraph::compute_out_weight_sums",
+    "cugraph::dense::hungarian<int32_t,int32_t>",
+    "cugraph::edge_triangle_count",
+    "cugraph::generate_erdos_renyi_graph_edgelist_gnp<int32_t>",
+    "cugraph::k_hop_nbrs",
+    "cugraph::topological_sort",
+    "cugraph_analyze_clustering_edge_cut",
+    "cugraph_analyze_clustering_modularity",
+    "cugraph_analyze_clustering_ratio_cut",
+    "cugraph_balanced_cut_clustering",
+    "cugraph_betweenness_centrality",
+    "cugraph_cosine_similarity_coefficients",
+    "cugraph_degrees",
+    "cugraph_ecg",
+    "cugraph_edge_betweenness_centrality",
+    "cugraph_eigenvector_centrality",
+    "cugraph_force_atlas2",
+    "cugraph_generate_rmat_edgelist",
+    "cugraph_hits",
+    "cugraph_katz_centrality",
+    "cugraph_leiden",
+    "cugraph_louvain",
+    "cugraph_negative_sampling",
+    "cugraph_neighbor_sample",
+    "cugraph_overlap_coefficients",
+    "cugraph_select_random_vertices",
+    "cugraph_sorensen_coefficients",
+    "cugraph_spectral_modularity_maximization",
+    "cugraph_triangle_count"
+  ],
+  "structure_profiles": {
+    "collection_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+    "csv_ids": [
+      12,
+      53,
+      328,
+      341
+    ],
+    "identical_implementation_sha256": {
+      "cpp/src/traversal/bfs_impl.cuh": "d2157642cf9e5bd0d65d8ae449522850cfbda6b95650eff573aa11359c3b3b7f",
+      "cpp/src/dag/topological_sort_impl.cuh": "ec892159b974de6839f1a1b9a15cbcd9f1fd1d22d8a43bd3130e8da66e8a36fa",
+      "cpp/src/community/approx_weighted_matching_impl.cuh": "ac18fead059701152ee7b39e2c44092896d61c27e51685bedca936a84a2d7784",
+      "cpp/src/structure/coarsen_graph_impl.cuh": "2ef671bb5b996d3e0afbb1030f14844b0b3e036356bc893b862fa819d41a318b"
+    }
+  },
+  "cosine_profile": {
+    "collection_commit": "5931900cf6be7063cf855ef230fa14d4216b61de",
+    "csv_ids": [
+      253
+    ],
+    "identical_implementation_sha256": {
+      "cpp/src/link_prediction/cosine_similarity_impl.cuh": "1814687afb4654e58e2bf41d61711d5c478db576cadd73ab4c4198334bde1c7c",
+      "cpp/src/link_prediction/detail/similarity_impl.cuh": "c7e2cf60f79cfa97ba0d4c05f03f92643e7e80bd384d3af8a7d809bc876ea111",
+      "cpp/src/link_prediction/detail/similarity_functor.cuh": "c9e0e3fbba454d5eef8c5ec7612b7465f01bf63128f2ac343ffafbaeca50f8cd",
+      "cpp/src/c_api/similarity.cpp": "9e3eb84fe6074c29d2f14d80e9e98d09c72be5ba674ed860dfb948fd501bdebc"
+    }
+  },
+  "measures_and_gnp": {
+    "csv_ids": [
+      345,
+      437
+    ],
+    "source_files": {
+      "cpp/src/c_api/triangle_count.cpp": "4034d52c706b0566503682c14983eb5b50f9ba2e629e2dcdbd36df23ed378194",
+      "cpp/src/community/triangle_count_impl.cuh": "fb77774659da3c3070f58010e3b8327de705e140388d59ccfd797afb0014768a",
+      "cpp/src/c_api/degrees.cu": "89225da31f06531ee1e840cfa3c97ef3cb281e76429f461f902802ea7cfb549d",
+      "cpp/include/cugraph/graph_generators.hpp": "4d8fab2cc40838903d46ee08605f8b1d000180ae9d947d17f2c4603d2a7919f3",
+      "cpp/src/generators/erdos_renyi_generator.cuh": "86201facc42303433ea700b55d17532d5f369365bc580158e3b90d8afd790bd2",
+      "cpp/src/generators/erdos_renyi_generator_sg_v32_e32.cu": "b3375d0e83d1c3ef425851869e0e0e23c9c6183802fd7281ef8b6443a1d10104"
+    }
+  },
+  "cut_statistics": {
+    "csv_ids": [
+      161
+    ],
+    "source_files": {
+      "cpp/src/c_api/legacy_spectral.cpp": "e0b072fae063c6daa7ff0adb86f990aab344d9b73b793a8082bce8a809d12929",
+      "cpp/src/community/legacy/spectral_clustering.cu": "9a9d4223611608c8056ebef7e71642576b1332923f51f7a36fe440f4aae3b8fa",
+      "cpp/src/structure/graph_weight_utils_impl.cuh": "0c92ebc4fc3925d5960d0583452e357e6bc5d33d14a56d797119cf33ce5b424f",
+      "cpp/src/structure/graph_weight_utils_sg_v32_e32.cu": "e0dc6ffc5a265ad80536c7ea03f739b485cf144fc1d7a3c645bb1db747ab891e"
+    }
+  }
+}

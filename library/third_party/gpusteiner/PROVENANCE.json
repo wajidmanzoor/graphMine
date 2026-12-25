@@ -1,0 +1,14 @@
+{
+  "source_url": "https://github.com/mrprajesh/gpuSteiner",
+  "commit": "61e2c94def74d84d4d79d59c7499218ab75d720e",
+  "archive_url": "https://codeload.github.com/mrprajesh/gpuSteiner/tar.gz/61e2c94def74d84d4d79d59c7499218ab75d720e",
+  "archive_sha256": "42d9bd9a112fe962679a24a0780bc5885bb298fd36a723ae4d1b239c35898c7b",
+  "snapshot": "problems/_sources/gpu_steiner-61e2c94def74",
+  "license": "MIT AND LicenseRef-IIIT-H-Educational",
+  "license_file": "library/third_party/gpusteiner/LICENSE",
+  "additional_notice": "library/third_party/gpusteiner/IIIT-H-NOTICES.txt",
+  "license_note": "The gpuSteiner driver is MIT. Its three CUDA MST files carry a separate 2009 IIIT Hyderabad educational-use notice requiring preservation of the notices and forbidding sale. Optional local educational build only.",
+  "entrypoint": "gpuSteiner6-oddAgainWithKtimer2Sh3.cu main, KMBAlgo, MSTGraph and conditional MSTGraphG2, with verbose edge output",
+  "scope": "Explicit approximate quality. Singleton groups and required vertices, 2..64 distinct connected terminals. Undirected, up to 8192 vertices and 65536 normalized edges, strictly positive integer weights, checked int32 cost bounds. Educational use only.",
+  "patches": []
+}

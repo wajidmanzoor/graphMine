@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/gunrock/gunrock",
+  "license": "Apache-2.0",
+  "patches": [],
+  "cc": {
+    "commit": "386d04450b9ae11097e9789a648042d4d310f199",
+    "snapshot": "problems/_sources/gunrock_legacy-386d04450b9a",
+    "license_file": "problems/_sources/gunrock_legacy-386d04450b9a/LICENSE.TXT",
+    "archive_sha256": "4cc16c7a47c6f8b4bb6b747f2438740f4120f1bb62c924043f2049a9d0c6e7d4",
+    "entrypoint": "gunrock_cc (all four unchanged cc application files at project pin)"
+  },
+  "salsa": {
+    "commit": "0c9a96dd64ddeecae9208644631983fc889b32b4",
+    "snapshot": "problems/_sources/gunrock-0c9a96dd64dd",
+    "license_file": "problems/_sources/gunrock-0c9a96dd64dd/LICENSE.TXT",
+    "archive_sha256": "4c63ac69cf71fb0a341c7d6f8ae92d5fbeabf93db854d832b5a9f12fca5ba6c5",
+    "entrypoint": "SALSAProblem::Init / Reset, SALSAEnactor::Enact and SALSAProblem::Extract"
+  },
+  "build": "Gunrock v0.5.1 supplies the original SALSA app and matching framework that still includes util/memset_kernel.cuh for the unchanged connected-components application. GR_CUDA_ARCH=300 restores the v0.5.1 policy selection. ModernGPU and CUB are the original v0.5.1 gitlinks. Build on Linux x86-64 with CUDA 10.2 PTX and G++7, isolated from the modern Gunrock worker."
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "salsa",
+  "name": "Rank hubs and authorities by SALSA walks",
+  "category": "importance",
+  "problem_statement": "Compute two stationary score vectors for stochastic approach for link-structure analysis (SALSA). Start uniformly over vertices with outgoing links for hubs and incoming links for authorities. Preserve directed arcs, expand undirected edges in both directions, drop loops, collapse parallel arcs and ignore weights. Return all typed IDs and zero for inactive roles. Each vector has unit mass and a checked L1 error against its component-wise stationary distribution. Reject edgeless input and unconverged results.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Keep directed arcs. Add both orientations of each undirected edge.",
+      "Drop self-loops. Collapse parallel arcs and ignore weights.",
+      "Keep isolates and restore original vertex IDs in both vectors."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "tolerance",
+      "type": "number",
+      "required": false,
+      "default": 1e-09,
+      "description": "Maximum stationary L1 error for each role, between 1e-12 and 1e-5."
+    },
+    {
+      "name": "max_iterations",
+      "type": "integer",
+      "required": false,
+      "default": 512,
+      "description": "Number of transitions for both walks, between 1 and 4096."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "hubs",
+      "type": "vertex_scores",
+      "description": "One vertex and probability score for every supplied ID in the hubs vector."
+    },
+    {
+      "name": "authorities",
+      "type": "vertex_scores",
+      "description": "One vertex and probability score for every supplied ID in the authorities vector."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "Treat source and destination copies of each vertex as distinct roles on a bipartite graph. The hub walk follows one uniform outgoing link and then one uniform reverse link. The authority walk reverses this order. Initialize each role uniformly on its active vertices.",
+    "exactness": "Numerical convergence to the stationary distributions. For each role, each connected component retains its initial probability share and distributes it in proportion to degree.",
+    "ordering": "Return rows in input vertex order."
+  },
+  "validation_rules": [
+    "Check nonnegative finite scores and zero mass on inactive roles.",
+    "Verify each vector against its component masses and degree proportions within the requested L1 tolerance.",
+    "Reject results outside tolerance after the iteration budget."
+  ],
+  "edge_cases": [
+    "Vertices with no in-links have zero authority score. Vertices with no out-links have zero hub score.",
+    "With no arcs neither role has a starting distribution.",
+    "An undirected bipartite graph can induce multiple components in the role graph."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "Maximum per-vector stationary L1 error",
+      "Typed vertex ID preservation"
+    ],
+    "performance": [
+      "Wall time",
+      "Peak device memory"
+    ]
+  }
+}

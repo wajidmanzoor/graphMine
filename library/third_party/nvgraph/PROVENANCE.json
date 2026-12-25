@@ -1,0 +1,24 @@
+{
+  "source_url": "https://github.com/rapidsai/nvgraph",
+  "commit": "1ea93b51387bd3ff149b6ac8fa91d64edd43d31c",
+  "archive_url": "https://codeload.github.com/rapidsai/nvgraph/tar.gz/1ea93b51387bd3ff149b6ac8fa91d64edd43d31c",
+  "archive_sha256": "92fffb60e2f78e9638a0d43326a2a90bf39b321d4196b0f3cb756dc2e6fa6ab4",
+  "snapshot": "problems/_sources/nvgraph-1ea93b51387b",
+  "license": "Apache-2.0",
+  "license_file": "problems/_sources/nvgraph-1ea93b51387b/LICENSE",
+  "license_note": "Archived project. Apache-2.0 with separate CUB and CNMeM BSD-3-Clause, CUSP Apache-2.0 and CUDA/cuBLAS notices. Local optional build using system cuBLAS 12.",
+  "submodules": {
+    "cpp/thirdparty/cnmem": "37896cc9bfc6536a8c878a1e675835c22d827821",
+    "cpp/thirdparty/cub": "c3cceac115c072fb63df1836ff46d8c60d9eb304",
+    "external/cusp": "dc77579004a5d79a79c9463d7a9621834e73d089"
+  },
+  "entrypoints": {
+    "widest-paths": "nvgraph::WidestPath<int, double>::solve",
+    "graph-coarsening": "nvgraph::GraphContractionVisitor with Multiply and Sum on ValuedCsrGraph<int, double>"
+  },
+  "scope": {
+    "widest-paths": "Explicit nonnegative binary64 edge capacities, 1..4096 vertices and 1..131072 normalized arcs. Order ranks and tight-edge witnesses.",
+    "graph-coarsening": "Explicit integer partition on 2..1024 undirected vertices with 1..32768 normalized edges. Exact nonnegative fixed-point encoding with a 52-bit total. Optional feature aggregation runs on host."
+  },
+  "patches": []
+}

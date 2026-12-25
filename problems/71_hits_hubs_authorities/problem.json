@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "hits_hubs_authorities",
+  "name": "HITS Hubs and Authorities",
+  "category": "importance",
+  "problem_statement": "Compute mutually reinforcing hub and authority scores on graph topology, returning both complete vertex score vectors.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "directed_or_undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Preserve directed arcs; represent undirected edges by both arcs.",
+      "Drop self-loops and collapse parallel edges to one arc.",
+      "Ignore edge weights. Preserve every typed external vertex ID, including isolates."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "tolerance",
+      "type": "number",
+      "required": false,
+      "default": 1e-09,
+      "constraints": "finite and >0",
+      "description": "Accepted sum of L1 residuals of the normalized hub and authority equations, with a 1e-12 numerical floor."
+    },
+    {
+      "name": "max_iterations",
+      "type": "integer",
+      "required": false,
+      "default": 1000,
+      "constraints": ">=1",
+      "description": "Maximum upstream power iterations; failure to converge produces an error."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "hubs",
+      "type": "array<object>",
+      "description": "Each original vertex ID and its nonnegative L1-normalized hub score."
+    },
+    {
+      "name": "authorities",
+      "type": "array<object>",
+      "description": "Each original vertex ID and its nonnegative L1-normalized authority score."
+    },
+    {
+      "name": "score_definition",
+      "type": "object",
+      "description": "Direction, loops, duplicates, weights, initialization and normalization semantics."
+    },
+    {
+      "name": "complete",
+      "type": "boolean",
+      "description": "True only when both vectors contain all vertices."
+    }
+  ],
+  "optional_outputs": [
+    {
+      "name": "converged",
+      "type": "boolean",
+      "description": "True after upstream convergence and independent residual verification."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "For adjacency A, return h proportional to A a and a proportional to A^T h; each vector has L1 norm one. Start upstream power iteration from uniform hubs.",
+    "exactness": "Numerical solution of the declared HITS equations to tolerance; repeated dominant singular values need not give unique vectors. No approximation of another centrality is implied.",
+    "duplicate_policy": "One row per original vertex in each vector.",
+    "ordering": "Original canonical vertex order; no arbitrary reordering of typed IDs."
+  },
+  "validation_rules": [
+    "All scores are finite and nonnegative.",
+    "Each nonempty vector has L1 norm one within 1e-10.",
+    "Verify ||normalize_L1(A a)-h||1 + ||normalize_L1(A^T h)-a||1 <= max(tolerance,1e-12).",
+    "An explicitly requested unavailable backend is never substituted."
+  ],
+  "edge_cases": [
+    "Empty input returns two empty vectors.",
+    "Nonempty input with no non-loop edge is unsupported because HITS normalization is undefined.",
+    "Disconnected graphs may have repeated dominant singular values; uniform initialization defines the returned power-iteration limit.",
+    "Isolates receive zero scores when any edge exists."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "equation residual",
+      "L1 normalization",
+      "typed ID restoration",
+      "comparison with an independent exact objective on graphs with a unique dominant solution"
+    ],
+    "performance": [
+      "end-to-end time",
+      "peak memory",
+      "iterations"
+    ]
+  }
+}

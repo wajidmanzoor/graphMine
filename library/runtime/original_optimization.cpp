@@ -24,9 +24,14 @@ std::vector<std::int64_t> run_worker(const char* name, const char* marker, int d
     Dl_info location{};
     if (dladdr(reinterpret_cast<const void*>(&original_optimization_backends), &location) &&
         location.dli_fname) {
-      auto candidate = fs::path(location.dli_fname).parent_path() / "../libexec/graphmine";
-      if (fs::is_regular_file(candidate / (std::string("graphmine-worker-") + name)))
-        options.worker_directory = candidate.string();
+      const auto directory = fs::path(location.dli_fname).parent_path();
+      for (const auto& candidate : {directory / "../libexec/graphmine",
+                                    directory / "optimization-workers"}) {
+        if (fs::is_regular_file(candidate / (std::string("graphmine-worker-") + name))) {
+          options.worker_directory = candidate.string();
+          break;
+        }
+      }
     }
   }
   try {

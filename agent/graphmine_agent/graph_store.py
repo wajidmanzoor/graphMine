@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
 
 from .config import Settings
 from .calculation_limits import minimum_limit
@@ -52,6 +53,7 @@ class GraphStore:
         timestamp_unit: str | None = None,
         provenance: dict[str, Any] | None = None,
         unlimited: bool = False,
+        input_kind: str | None = None,
     ) -> StoredFile:
         return self.ingest_stream(
             session_id=session_id,
@@ -65,6 +67,7 @@ class GraphStore:
             timestamp_unit=timestamp_unit,
             provenance=provenance,
             unlimited=unlimited,
+            input_kind=input_kind,
         )
 
     def ingest_stream(
@@ -81,6 +84,7 @@ class GraphStore:
         timestamp_unit: str | None = None,
         provenance: dict[str, Any] | None = None,
         unlimited: bool = False,
+        input_kind: str | None = None,
     ) -> StoredFile:
         """Consume a caller-owned stream in bounded chunks; graphs remain in memory.
 
@@ -88,6 +92,13 @@ class GraphStore:
         leave no file record or staged source directory behind.
         """
         self.database.get_session(session_id)
+        if input_kind is not None:
+            if input_kind not in {"graph", "graph_collection", "hypergraph", "feature_vectors"}:
+                raise UploadError("Unknown analytics input kind")
+            if (input_kind == "graph" and role not in {FileRole.graph, FileRole.query_graph, FileRole.motif}
+                    or input_kind != "graph" and role != FileRole.attachment):
+                raise UploadError("The upload role does not match its input kind")
+            provenance = {**(provenance or {}), "kind": input_kind}
         principal = current_principal.get()
         # Server-side graph query imports bypass per-file size caps. Account
         # storage allowances still apply; HTTP uploads cannot set this option.
@@ -147,6 +158,16 @@ class GraphStore:
                     ] = timestamp_unit
                 self._validate_graph(canonical_graph)
                 metadata = self._metadata(file_id, canonical_graph)
+            elif input_kind in {"graph_collection", "hypergraph", "feature_vectors"}:
+                value = self._read_json_path(source_path)
+                schema = json.loads((self.settings.repository_root / "problems" / f"{input_kind}_input.schema.json").read_text())
+                registry = Registry().with_resource("graph_input.schema.json", Resource.from_contents(self.validator.schema))
+                error = next(Draft202012Validator(schema, registry=registry).iter_errors(value), None)
+                if error:
+                    raise UploadError(f"Invalid {input_kind.replace('_', ' ')} input: {error.message}")
+                if input_kind == "graph_collection":
+                    for graph in value["graphs"]:
+                        self._validate_graph(graph)
             elif role == FileRole.left_partition:
                 value = self._read_json_path(source_path)
                 if not isinstance(value, dict) or not isinstance(

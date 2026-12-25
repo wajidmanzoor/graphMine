@@ -1,0 +1,11 @@
+--- a/src/Support/Device/CubWrapper.cu
++++ b/src/Support/Device/CubWrapper.cu
+@@ -242,7 +242,7 @@
+ 
+     //CUB_RUNTIME_FUNCTION __forceinline__
+     //bool operator()(const T& item) const { return item != diff; }*/
+-    CUB_RUNTIME_FUNCTION __forceinline__
++    __host__ __device__ __forceinline__
+     bool operator()(const T& item) const { return item != diff; }
+ };
+ 

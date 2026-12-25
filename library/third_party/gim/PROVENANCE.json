@@ -1,0 +1,20 @@
+{
+  "source_url": "https://github.com/LIS-Laboratory/gim",
+  "commit": "d84b81a47606aa7912a8d1a96770568f92f5c98d",
+  "archive_url": "https://codeload.github.com/LIS-Laboratory/gim/tar.gz/d84b81a47606aa7912a8d1a96770568f92f5c98d",
+  "archive_sha256": "8f1d387c26b26492b95d3d44b2186e1a56bc0cf0093dca304f1c9fbae607d2f4",
+  "snapshot": "problems/_sources/gim-d84b81a47606",
+  "license": "GPL-3.0",
+  "license_file": "problems/_sources/gim-d84b81a47606/LICENSE",
+  "license_note": "GPL version 3. Opt-in separate executable with original license, verified source and CUDA build patch installed alongside the worker.",
+  "entrypoint": "IM::maximizeInfluence with IC or LT reverse sampling, estimate_opt and greedy_seed_selection (epsilon=0.2)",
+  "scope": "Explicit solution_quality=heuristic. Directed probabilities on 2..32 vertices. Random linear threshold with 1..min(n-1,8) seeds, or single-seed independent cascade with at least one positive arc. Float32 seed selection, exactly representable probabilities after parallel composition. At most 4096 live-edge states. Adaptive RR count and no sample_count or fixed thresholds. Exact rational spread for the returned seeds only. No optimality or approximation guarantee.",
+  "patches": [
+    {
+      "file": "cuda12.patch",
+      "sha256": "016af5d21ad61a229e88c3f74136fa3eb0009cef5cccc117b576be3318f14f3e",
+      "purpose": "Use CUDA toolkit CUB in place of an absent relative include. Modern warp barriers and atomic reads and clears of shared bit words. Bound allocations and check failures. Expose seed input and observed sample count. The upstream sampler, coverage score, greedy selection and stopping criteria are preserved."
+    }
+  ],
+  "adapter": "The IC kernel omits the sampled root. For one seed the target differs from spread by one. Never report the raw RR coverage estimate as expected spread. Evaluate the selected set only using the existing exact rational live-edge path for both models."
+}

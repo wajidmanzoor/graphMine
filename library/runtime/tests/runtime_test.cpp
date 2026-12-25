@@ -243,7 +243,11 @@ void contract_tests() {
   check(full.at("ports").as_object().at("count").as_object().at("complete").as_bool(),
         "Full count lost completeness");
   auto catalog = call({{"command", "catalog"}});
-  check(catalog.at("topics").as_array().size() == 71, "Topic inventory drift");
+  check(!catalog.at("topics").as_array().empty(), "Missing topic inventory");
+  std::set<std::string> topic_ids;
+  for (const auto& topic : catalog.at("topics").as_array())
+    check(topic_ids.insert(std::string(topic.as_object().at("id").as_string())).second,
+          "Duplicate topic ID");
   for (const auto& op : catalog.at("problems").as_array()) {
     bool found = false;
     for (const auto& topic : catalog.at("topics").as_array())

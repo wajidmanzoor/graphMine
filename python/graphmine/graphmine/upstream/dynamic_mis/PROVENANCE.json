@@ -1,0 +1,30 @@
+{
+  "source_url": "https://github.com/LIONS-EPFL/dynamic-MIS",
+  "commit": "32462fa7fb4bd5c459364a9efb6b749d9c06b53f",
+  "archive_url": "https://codeload.github.com/LIONS-EPFL/dynamic-MIS/tar.gz/32462fa7fb4bd5c459364a9efb6b749d9c06b53f",
+  "archive_sha256": "ba8a4d6702a8fdfb3c3838a55c53f4811681dfc9b3106e358200159c2202bb9a",
+  "snapshot": "problems/_sources/dynamic_mis-32462fa7fb4b",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "license_note": "Apache-2.0 from LICENSE at the exact upstream pin. Include unmodified files with the original license and README. No upstream NOTICE in this snapshot.",
+  "entrypoint": {
+    "MIS": "MIS/model.py::Comparator, buffer.py::buffer, train.py::train_dataset and recursive_tree.py::create_dataset_buffer, find_MIS_value",
+    "MVC": "MVC/model.py::Comparator, buffer.py::buffer, train.py::train_dataset and recursion_tree.py::create_dataset_buffer, find_MVC_value"
+  },
+  "scope": "Explicit mode=heuristic, 1..64 undirected vertices and at most 4096 input edges. Ignore weights and collapse parallel edges. MIS drops loops and accepts a nonnegative int32 seed. MVC rejects loops and non-null k, seed fixed to zero. Original CPU Comparator, self-training on the input graph and five inference trials. Only feasibility and the returned size are verified. No optimality or ratio guarantee.",
+  "source_files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "MIS/buffer.py": "db27e987c1edae216cf210073c0161f4b463f2c51e68a5030212e91765ea06e1",
+    "MIS/model.py": "424ad8f2de319e273e8d29c1f3d9a6c4f58a6e943bbc20281fc83f967ee1bc1d",
+    "MIS/recursive_tree.py": "944409b8c3763f5a0bd2b34b748669df0143f1be1b40925668ad733e4055f01e",
+    "MIS/train.py": "67f62c283144165ff7efa92ab72747421efcd69fa9b6ff8a39872c590947b695",
+    "MVC/buffer.py": "db27e987c1edae216cf210073c0161f4b463f2c51e68a5030212e91765ea06e1",
+    "MVC/model.py": "424ad8f2de319e273e8d29c1f3d9a6c4f58a6e943bbc20281fc83f967ee1bc1d",
+    "MVC/recursion_tree.py": "000f4b4e66e0f6d229954275f60057a8c6b42ca4369c9f4cf23c6f5cc1aa1985",
+    "MVC/train.py": "5d5744cd5b7f28ddc6ac1c040c4ff211e8c687f00cc44bae35057d33c66504ba",
+    "README.md": "ae595a6c00bea08b447b8fabd0873db1caafa117dbaeaaceaf5414e24b5d6c63"
+  },
+  "patches": [],
+  "isolation": "Select original definitions without dataset, ILP or plotting imports. Supply an in-memory save observer. During inference delegate NumPy operations and record the row identities or final matching needed to reconstruct the witness. Validate each witness independently.",
+  "profile": "One input graph per run, D=32, gnn_depth=3, dense_depth=4, 15 pairs at most, batch size 1, two epochs, five rollouts per label, Adam at 0.001 and CrossEntropyLoss. Skip fitting on already-terminal input. Five inference trials."
+}

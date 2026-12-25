@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from itertools import combinations
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -40,6 +39,8 @@ def _partitions(graph, left=None, right=None):
 
 
 def _graph(graph, left, *, loop_policy="reject", objective=None):
+    import networkx as nx
+
     if graph.directed:
         raise GraphMineError("A bipartite problem requires an undirected graph")
     g = nx.Graph(backend="networkx")
@@ -79,6 +80,8 @@ def _graph(graph, left, *, loop_policy="reject", objective=None):
     },
 )
 def maximal_bicliques(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     left, right = _partitions(graph, args["left_partition"], args["right_partition"])
     g = _graph(graph, left, loop_policy="drop")
     # Completing each side turns bicliques into cliques and preserves
@@ -267,6 +270,8 @@ def butterflies(graph, args, work, backend="networkx"):
     },
 )
 def matching(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     objective = args["objective"]
     if objective != "maximum_cardinality" and args["weight_mode"] != "edge_weight":
         raise GraphMineError(

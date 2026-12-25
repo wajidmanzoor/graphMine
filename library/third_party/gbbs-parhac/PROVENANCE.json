@@ -1,0 +1,48 @@
+{
+  "source_url": "https://github.com/ParAlg/gbbs",
+  "commit": "382b069e8611cf3c4c6a1c611bf0179144c46c31",
+  "archive_url": "https://codeload.github.com/ParAlg/gbbs/tar.gz/382b069e8611cf3c4c6a1c611bf0179144c46c31",
+  "archive_sha256": "3601c3e98f4172e54bb528f95f28eba1bc4b76075a9019596e2f6544d2d108e0",
+  "license_path": "upstream/LICENSE",
+  "license": "MIT",
+  "name": "GBBS parallel average linkage",
+  "branch": "cluster",
+  "csv_rows": [
+    164
+  ],
+  "license_note": "MIT for GBBS, PAM and ParlayLib. Original notices retained.",
+  "entrypoints": [
+    "gbbs::ApproxAverageLinkage<Graph, SimilarityClustering, ActualWeight>",
+    "gbbs::clustering::ParallelUPGMA"
+  ],
+  "dependencies": {
+    "PAM": {
+      "source_url": "https://github.com/ldhulipala/PAM",
+      "commit": "713c8fdd448f6e6d3d7539171d4777e88b95901b",
+      "archive_url": "https://codeload.github.com/ldhulipala/PAM/tar.gz/713c8fdd448f6e6d3d7539171d4777e88b95901b",
+      "archive_sha256": "8af0328f3e27e2b11adc21a7069e0252e5f731e5854eacc16e0caff82679489e",
+      "license_path": "copyright",
+      "license": "MIT"
+    },
+    "parlaylib": {
+      "source_url": "https://github.com/cmuparlay/parlaylib",
+      "commit": "ae5bd75ec86c51fa0cecd780d73e410bd560bf64",
+      "archive_url": "https://codeload.github.com/cmuparlay/parlaylib/tar.gz/ae5bd75ec86c51fa0cecd780d73e410bd560bf64",
+      "archive_sha256": "7cf3a1a67f7622b92000fbf486749aecfe47b12f20ecf234554f7b3a6a905afb",
+      "license_path": "LICENSE",
+      "license": "MIT"
+    }
+  },
+  "source_lock_sha256": "31c4ae20538de7de2282bab5dcb05ca33c5bbbeaa032f8300b89b93d4e0fb909",
+  "source_form": "Unmodified include closure from the GBBS cluster branch with both gitlink targets and original notices.",
+  "patches": [
+    {
+      "file": "pam-call-compatibility.patch",
+      "sha256": "111d8f88f2aa0c57914200b54b6b961fe2bd28cd02ba4d78eff5afc09cf18ca6",
+      "purpose": "Apply only to a staged copy of PAM. Forward missing foreach_cond to foreach_seq and stop invoking the visitor after false. Forward keyed_multi_insert_sorted to multi_insert_sorted with the actual matching key supplied to the existing combiner. GBBS and ParlayLib are unchanged."
+    }
+  ],
+  "build": "Separate C++17 worker with PARLAY_SEQUENTIAL and PARLAY_USE_STD_ALLOC. One thread avoids unsynchronized concurrent reductions.",
+  "scope": "Explicit CPU graph HAC on 2..128 connected undirected vertices and at most 16384 edge records. Drop loops, take the strongest parallel tie and use unweighted unit ties or normalized similarities in [1/4096,4096]. Missing pairs contribute zero. One Parlay thread and epsilon 0.01. Replay every merge against the original binary64 similarities. Reject if any chosen average is less than 10/11 of the best available average. No exact HAC or global optimum claim.",
+  "reported_score": "Original binary32 bucket threshold, separate from measured average similarity."
+}

@@ -51,6 +51,7 @@ class CypherRequest(Strict):
 class OpenChat(Strict):
     title: str | None = Field(default=None, max_length=200)
     domain_id: str = Field(default="general", min_length=1, max_length=128)
+    role: Literal["graph", "query_graph", "motif"] = "graph"
 
 
 class GraphCollector:
@@ -569,7 +570,9 @@ def open_chat(runtime, version_id, body):
         SessionRecord(domain_id=body.domain_id, title=body.title or metadata["name"])
     )
     try:
-        imported = library.import_into(version_id, session.id)
+        from .models import FileRole
+
+        imported = library.import_into(version_id, session.id, **({"role": FileRole(body.role)} if body.role != "graph" else {}))
     except Exception:
         from .api import remove_session
 

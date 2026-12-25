@@ -40,6 +40,7 @@ def workflow(file, **extra):
                     "problem": "triangle-counting",
                     "input": {"input": "main"},
                     "parameters": {},
+                    "bindings": {},
                 }
             ],
         },

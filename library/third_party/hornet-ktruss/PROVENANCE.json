@@ -1,0 +1,33 @@
+{
+  "upstream": "https://github.com/hornet-gt/hornet",
+  "commit": "6460a1d23ebe9964cd3cbf071945c99f0e527b13",
+  "sources": {
+    "algorithms": {
+      "commit": "6460a1d23ebe9964cd3cbf071945c99f0e527b13",
+      "archive": "https://codeload.github.com/hornet-gt/hornet/tar.gz/6460a1d23ebe9964cd3cbf071945c99f0e527b13",
+      "archive_sha256": "2db93714444efea849f222b46b04eefa715b6d3bb41ce7159e3724e6e5c8ecbf"
+    },
+    "custinger": {
+      "commit": "c0d7a2fc94649cc9d6ba35bf93ca30f08b1bf15b",
+      "archive": "https://codeload.github.com/hornet-gt/hornet/tar.gz/c0d7a2fc94649cc9d6ba35bf93ca30f08b1bf15b",
+      "archive_sha256": "3e9c07ee8b1d82ada395be7c898eba070ee36ecc99f430dc3194ce06973e9793",
+      "submodule_path": "externals/cuStinger",
+      "original_url": "https://github.com/FedericoUnivr/cuStinger.git"
+    }
+  },
+  "snapshot": "library/third_party/hornet-ktruss/upstream",
+  "entrypoint": "algorithms/src/Static/KTruss/KTruss.cu, custinger_alg::KTruss::runForK",
+  "license": "BSD-3-Clause",
+  "license_file": "library/third_party/hornet-ktruss/upstream/algorithms/LICENSE",
+  "notices": {
+    "LICENSE": "algorithms/LICENSE",
+    "cuStinger-LICENSE": "custinger/LICENSE",
+    "CUB-NOTICE.cuh": "custinger/externals/cub/cub.cuh"
+  },
+  "scope": "Explicit historical KTruss GPU solver from hornet-gt/hornet at its 2017 cuStinger revision. Undirected graphs with 2..64 vertices and 1..256 distinct nonloop edges. Ignore weights and loops, bundle parallel edges and return all truss numbers and the optional requested_k selection. Check support and deletion batches independently.",
+  "attribution": "Historical precursor in the requested Hornet repository. This release names the engine cuStinger. It predates the 2018 Hornet API and uses the exact cuStinger gitlink now served by hornet-gt/hornet. No claim of compatibility with the later Hornet data structure.",
+  "build": "CUDA 10.2 PTX, GCC 7 and the same external toolchain archives as the later Hornet profiles. Staged CUB wrapper patch adds host and device attributes to the original selection predicate. No changes to the KTruss sources.",
+  "allocation": "Adapter overloads used only by the host cuStinger.cpp initializer. Reserve two flags per input arc for the mirrored deletion batch before duplicate removal. Initialize integer workspace including the exclusive scan sentinel.",
+  "observation": "The typed forAllVertices overload first invokes the original void-pointer template. Read directional deletions after findUnderK and before batch mirroring. Both arcs of each input edge must disappear together. The native adapter checks the surviving triangle support at each returned level and the upper bound in deletion order.",
+  "bound": "Reject more than 256 normalized edges before execution. Exploratory 1547- and 2016-edge runs triggered initialization reports in historical CUB. At the limit the 512 directed arcs fit in one original move batch and at most 1024 mirrored records reach the sort."
+}

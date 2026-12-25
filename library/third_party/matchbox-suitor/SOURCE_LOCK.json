@@ -1,0 +1,18 @@
+{
+  "commit": "da94fbb39a0ff37c20f5ad691a1570987ce18afc",
+  "path": "suitorBase/OMPSuitor/MatchboxMT-01-2012/",
+  "archive_sha256": "62983b246f42a417d9c13a30a71a649c431ae25a54ab2e002ed1422712bafe6b",
+  "files": {
+    "matchingHalfApproxDominatingSuitorSerialNewD.c": "41fd0a1c52bd181b7d1132e123424607a827f0f59c4260d04b23c30d9f2f5489"
+  },
+  "reference_headers": {
+    "defs.h": "c6fccc0751a91ae17f62672be876e37d07f556f8605d0db3d20f50768051696f",
+    "coloringAndMatchingKernels.h": "8063d1b19cb0fabd179f333e804ffbc8836d089347e681586297493fefb1c631",
+    "snap-0.3/include/utils.h": "cd8097a7b9a2c9177d6cefcfd53302868f1671fa733d199b5dea3f7a041c2cff"
+  },
+  "gpl_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+  "adapter_headers": {
+    "defs.h": "c49e2bfea210fe663455855d0c076e80e6a109f9966323a215a73574368e1c69",
+    "coloringAndMatchingKernels.h": "78a875e33c519a185f40232ab3d718286eb51488d72dbc7ff70560688636f098"
+  }
+}

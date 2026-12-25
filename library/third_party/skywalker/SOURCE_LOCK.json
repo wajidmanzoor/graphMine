@@ -1,0 +1,23 @@
+{
+  "commit": "b12bb95d01c5feabb69699985b85a6ea3cbdc944",
+  "archive_sha256": "2cc44daf01ff27c6ff8238913c92646b7f18e1718b1161387c755102114584d4",
+  "files": {
+    ".gitmodules": "05ebcb0c21f274ff2675c942014ee2eb7cb4356da00d30ec4d623cc8dbea739a",
+    "README.md": "f3526ae071ffb702c289d9294388778caf1c80470223657c03caa0078a1c424c",
+    "include/alias_table.cuh": "5cdc27edcf03759128b6d86cb1599923e749211c40bf85e9723b18c02b75ee22",
+    "include/alias_table_new.cuh": "b0bf4ecb8e7ece441394f2fa212d0c314932c471d42734a7f281794c33c3794f",
+    "include/app.cuh": "9e4eb3ea06aa5b52e52fd3b282d15cc3946c51d02962b301cc32a43b018436b6",
+    "include/frontier.cuh": "0f84df453ae2c037e4ee113f0fac382994d8060671b17d4788a01ce8019dddb6",
+    "include/gpu_graph.cuh": "24ba99716fbc1550c5aa1097d7fc819031e65e2fd2dd6e30d2140cb273c1237a",
+    "include/graph.cuh": "29ad90b09182c4e4f8e5d4d3ea1de60fbc06cf385fef18bcbb994fd4430bd68d",
+    "include/kernel.cuh": "cdf1f03fb15b0131e42ed4afdc696f88258ef2453443e4e2b56df99605aa035a",
+    "include/roller.cuh": "5d3511219e2b04c0c9a9450d9df089203c89b5ee74e7565834973f5d32b2df85",
+    "include/sampler.cuh": "e9641820284d0941a210a3f7400f681b986299b9df562f272b3303c4c2bb63ee",
+    "include/sampler_result.cuh": "6b9761f00b20b52fbbd8cecee7a2d1e82f81715d4a7bc0ea8486686f13966139",
+    "include/util.cuh": "b8674d7aa40aa7bf764408d63618d3450498c83dbdafa549a79c8d909a057d88",
+    "include/vec.cuh": "2b4ac360e971347164385b0073e051cbd11c8402754b91feef3da88840fcd519",
+    "src/api/bias_static.cu": "68ca165260c87a5edd49dac5ebaff24653f7d29b53a2921a4e6aa206933f5f04",
+    "src/offline_sample.cu": "58f4e61ec657d68d0773a76b22d15c0d1e96399a4ffd2439f3ba6ccc59bedb3e",
+    "src/offline_walk.cu": "9b989f406f3b0f78fe986c5f8a58a479ca96ff3ac3fe0f88aa0f3421fb97237f"
+  }
+}

@@ -213,6 +213,16 @@ def result_sentence(result, sides=()):
     sides = [name + ("es" if name.endswith("s") else "s") for name in sides]
     ports = result.get("ports", {})
     problem = result.get("problem")
+    if problem == "motif-counting":
+        rows = ports.get("counts", {}).get("value", [])
+        if rows:
+            return "; ".join(f"{row['motif']}: {_number(row['count'])}" for row in rows) + "."
+    if problem == "subgraph-isomorphism":
+        port = ports.get("matches", {})
+        matches = port.get("value", [])
+        sets = {frozenset(json.dumps(row["data_vertex"]) for row in mapping) for mapping in matches}
+        verb = "Found" if port.get("complete", result.get("complete", False)) else "Retained"
+        return f"{verb} {_count(len(sets), 'matching vertex sets')} ({_count(len(matches), 'vertex mappings')})."
     if problem in {"maximal-bicliques", "maximal-biclique-counting"}:
         port = next((p for p in ports.values() if p.get("type") == "bipartite_groups"), None)
         scalar = next((p.get("value") for p in ports.values() if p.get("type") == "scalar"), None)
@@ -263,7 +273,8 @@ def build_facts(saved, titles, labels, input_context=None):
         primary = result_sentence(result, (input_context or {}).get(step, []))
         if primary and kind not in {"quality", "scope", "sizes"}:
             text = primary
-        text = text[:1].upper() + text[1:]
+        if result.get("problem") != "motif-counting" or kind in {"quality", "scope"}:
+            text = text[:1].upper() + text[1:]
         facts.append(
             {
                 "id": f"f{len(facts) + 1}",
@@ -300,6 +311,9 @@ def build_facts(saved, titles, labels, input_context=None):
             what = _title(name)
             if kind == "scalar":
                 add("value", step_id, f"{method}: {what} is {_number(value)}.")
+            elif result.get("problem") == "motif-counting" and name == "counts" and isinstance(value, list):
+                add("value", step_id, f"{method}: " + "; ".join(
+                    f"{row['motif']}: {_number(row['count'])}" for row in value) + ".")
             elif kind == "vertex_groups" and isinstance(value, list):
                 groups = sorted(
                     (g.get("vertices", []) for g in value if isinstance(g, dict)),

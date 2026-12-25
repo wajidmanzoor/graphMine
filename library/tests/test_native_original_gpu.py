@@ -170,6 +170,17 @@ def test_quasi_cliques_subset_oracle(native):
 )
 def test_biclique_enumeration_and_count(native, op, backend):
     left, right = {0, 1, 2}, {3, 4, 5}
+    if POLICY == "gpu" and backend == "cumbe":
+        card = next(c for c in native.catalog()["problems"] if c["id"] == op)
+        profile = next(b for b in card["backends"] if b["id"] == backend)
+        if not profile["compiled"]:
+            # A release that excludes cuMBE must reject even a valid request
+            # for it without running another backend on the caller's behalf.
+            with pytest.raises(BINDING.NativeError) as caught:
+                call(native, op, backend, graph(6, [(0, 3)], left=left),
+                     left_partition=sorted(left), right_partition=sorted(right))
+            assert caught.value.code == "backend_unavailable"
+            return
     for edges in [[], [(0, 3), (0, 4), (1, 3), (1, 4), (2, 4), (2, 5)]]:
         expected = set()
         for a in range(1, 8):
@@ -493,6 +504,22 @@ def test_gpu_validation_checks_community_quality(native):
     assert caught.value.code == "unsupported_input"
     request["parameters"]["solution_quality"] = "heuristic"
     assert native.request(request)["problem"] == "community-detection"
+    spectral = {"method": "spectral", "num_communities": 2}
+    for objective in ("modularity", "balanced_cut"):
+        request["parameters"] = {**spectral, "quality_function": objective}
+        assert native.request(request)["problem"] == "community-detection"
+    for invalid in (
+        {"method": "spectral"},
+        {**spectral, "solution_quality": "exact"},
+        {**spectral, "quality_function": "constant_potts_model"},
+        {**spectral, "num_communities": 3},
+        {**spectral, "resolution": 2},
+        {**spectral, "label_propagation_iterations": 2},
+    ):
+        request["parameters"] = invalid
+        with pytest.raises(BINDING.NativeError) as caught:
+            native.request(request)
+        assert caught.value.code == "unsupported_input"
 
 
 def test_catalog_restores_all_original_choices(native):
@@ -525,6 +552,8 @@ def test_catalog_restores_all_original_choices(native):
         actual = {
             b["id"]
             for b in cards[op]["backends"]
-            if b["device"] == "gpu" and (b["compiled"] or POLICY == "cpu")
+            if b["device"] == "gpu" and (
+                b["compiled"] or POLICY == "cpu" or (op, b["id"]) == ("maximal-bicliques", "cumbe")
+            )
         }
         assert backends <= actual

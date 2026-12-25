@@ -1,0 +1,18 @@
+{
+  "source_url": "https://github.com/Feng-Research/dyGRASS",
+  "commit": "3a69c8b45bf044fbf3b60b47cb5efa8c40576691",
+  "archive_url": "https://codeload.github.com/Feng-Research/dyGRASS/tar.gz/3a69c8b45bf044fbf3b60b47cb5efa8c40576691",
+  "archive_sha256": "62d5cefdbf3b25c1221671a35c72bbf5aeec4f43f373c4f790ad4acafc0cc73a",
+  "snapshot": "problems/_sources/dygrass-3a69c8b45bf0",
+  "license": "MIT",
+  "license_file": "problems/_sources/dygrass-3a69c8b45bf0/LICENSE",
+  "license_note": "Original MIT dynamic_update kernel and host helpers. The adapter omits the interactive main, NVIDIA example helpers, Julia scripts and dataset downloader. NVIDIA CUDA and cuRAND are supplied by the local toolkit.",
+  "scope": "Explicit GPU dynamic_updates on two connected undirected graphs with the same 3..64 vertex IDs. Supply a weighted initial sparsifier and 1..32 ordered insertions or deletions. Positive simple edges, weights in [0.0001,10000], fixed random_seed=0. Verify final all-direction spectral distortion numerically and enforce the edge budget. No fallback when a deletion walk misses.",
+  "entrypoint": "dynamic_update/gpu_graph.cuh::NBRW_incremental, NBRW_decremental and GPU_Dual_Graph::updateSparsiferFromResult",
+  "patches": [],
+  "build": "Unchanged upstream CUDA headers and functions.cpp. Rebuild the graph and sparsifier CSR for each singleton batch. Initialize the unused suffix of the device walk before upstream downloads it. Keep 512 walkers, 100 steps, distortion threshold 100 and the original per-thread cuRAND states.",
+  "adapter": "Only active canonical edge IDs with unchanged endpoints are eligible. Reject disconnected updates, check bin capacity and stop before the unsafe no-path fallback. Verify all final weights and edge identities. Compute the numerical bounds on the updated dense graph.",
+  "csv_rows": [
+    373
+  ]
+}

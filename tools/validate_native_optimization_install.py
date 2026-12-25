@@ -23,7 +23,12 @@ def main():
     parser.add_argument("--gpu-build", type=Path, required=True)
     parser.add_argument("--prefix", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--gpu-device", type=int, action="append",
+                        help="Visible CUDA ordinal to test. Repeat to select several. Defaults to 0 and 1.")
     args = parser.parse_args()
+    devices = args.gpu_device or [0, 1]
+    if min(devices) < 0 or len(set(devices)) != len(devices):
+        parser.error("Use distinct nonnegative CUDA ordinals")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["cmake", "--install", args.gpu_build, "--prefix", args.prefix], check=True
@@ -38,7 +43,7 @@ def main():
     spec.loader.exec_module(wrapper)
     api = wrapper.NativeLibrary(library)
     rows = []
-    for device in (0, 1):
+    for device in devices:
         for problem, backend in (
             ("max-flow-min-cut", "ecl-maxflow"),
             ("bipartite-matching", "hungarian-cuda"),
@@ -168,7 +173,7 @@ def main():
         },
     }
     args.output.write_text(json.dumps(record, indent=2) + "\n")
-    print("Installed CUDA flow/assignment and wrapper parity passed on both GPUs")
+    print(f"Installed CUDA flow/assignment and wrapper parity passed on visible devices {devices}")
 
 
 if __name__ == "__main__":

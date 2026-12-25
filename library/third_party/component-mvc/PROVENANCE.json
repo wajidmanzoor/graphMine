@@ -1,0 +1,17 @@
+{
+  "source_url": "https://github.com/HusseinAmro/component-aware-vertex-cover-gpu",
+  "commit": "9adba41659d320ca2fd0e01c6907916db1f4fdf5",
+  "archive_url": "https://codeload.github.com/HusseinAmro/component-aware-vertex-cover-gpu/tar.gz/9adba41659d320ca2fd0e01c6907916db1f4fdf5",
+  "archive_sha256": "a787a4ef5f929fc7e208d5ac6c96acce93d23c600833c66ed5f5c5b35e5538f2",
+  "snapshot": "problems/_sources/mvc_components-9adba41659d3",
+  "required_source": null,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "license_note": "MIT with original copyright notice in LICENSE.",
+  "scope": "Explicit single-GPU local-stack branch and bound. Exact optimum and decision against k via the optimum. Undirected 1..32 vertices, no loops, collapse duplicate edges and ignore weights. Two blocks with one lane each at initial depth one. Restore a cover through residual GPU calls and verify its optimality with the bounded native complement search.",
+  "entrypoint": "src/LocalStacks.cuh::LocalStacks_shared_kernel_int with bfsCC_StackOnly",
+  "patches": [
+    "In the generated build header only, read the global incumbent with atomicOr of zero in place of a plain read. Keep the same branches, reductions, stack and updates."
+  ],
+  "adapter": "Use sorted symmetric CSR with one reserved leading slot, at least eight positions including isolated padding, and an initial upper bound n+1. Execute the original local-stack solver at initial depth one without the benchmark CPU preprocessing. Resolve one endpoint of an uncovered edge per original size call. Reject invalid covers or disagreement with the independent complement search."
+}

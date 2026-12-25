@@ -378,8 +378,11 @@ def test_workflow_forced_backend_validation_hash_and_native_propagation(monkeypa
         workflows.validate_workflow(plan, inputs)
     plan["device"] = "auto"
     checked = workflows.validate_workflow(plan, inputs)
-    cards = [dict(id="triangle-counting", backends=[dict(id=compiled_gpu, device="gpu", verified=True,
-        verified_devices=["GPU-B"])], execution={"cpu": True, "gpu": True})]
+    # Device selection now uses the backend list for CPU providers as well.
+    cards = [dict(id="triangle-counting", backends=[
+        dict(id="cpp", device="cpu", verified=True, verified_devices=[]),
+        dict(id=compiled_gpu, device="gpu", verified=True, verified_devices=["GPU-B"]),
+    ], execution={"cpu": True, "gpu": True})]
     assert execution_admission(checked["plan"], cards) == ("gpu", {"GPU-B"})
     checked["plan"]["steps"][0]["backend"] = "cpp"
     assert execution_admission(checked["plan"], cards) == ("cpu", set())

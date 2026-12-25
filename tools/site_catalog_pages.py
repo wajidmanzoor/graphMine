@@ -1,4 +1,4 @@
-"""Reader-facing pages combining formal references with runnable native entries."""
+"""Reader-facing pages combining formal references with unified runtime entries."""
 import json
 from pathlib import Path
 
@@ -11,7 +11,9 @@ def cell(value):
 
 
 def devices(op, device):
-    names = [f"`{b['id']}`" for b in op["backends"] if b["device"] == device and b["compiled"]]
+    names = [f"`{b['id']}`" + (f" ({b['runtime']}; optional)" if b.get("runtime", "native") != "native"
+             else "" if b.get("compiled", False) else " (optional build)")
+             for b in op["backends"] if b["device"] == device]
     return ", ".join(names) or "—"
 
 
@@ -26,12 +28,14 @@ def generated_pages(document):
     pages = {}
     for family in document["families"]:
         members = [p for p in document["topics"] if p["family"] == family["id"]]
-        lines = [f"# {family['title']}", "", "Find the right topic in this family, understand its contract, and choose a compiled problem to run.", "",
+        lines = [f"# {family['title']}", "", "Find the right topic in this family, understand its contract, and choose a registered backend to run.", "",
                  family["description"], "", f"**Start with this question:** {family['deciding_question']}", "",
                  "[Explore these problems](../explorer.md#family/" + family["id"] + ") · [Install the library](../../library/install.md) · [Code reference](../../library/code-reference.md)", "",
                  "The definitions below describe the formal topics. Each problem implements a particular parameter profile; check its inputs before running it. Research references are reading material, not a list of installed implementations.", "",
                  "Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its induced graph. Other symbols are defined with each topic.", "",
                  "## Topics in this family", ""]
+        if not members:
+            lines += ["This family is reserved for the extension. No runnable problems are registered in it yet.", ""]
         for p in members:
             lines.append(f"- [{p['name']}](#{p['id']})")
         for p in members:
@@ -55,11 +59,36 @@ def generated_pages(document):
             for oid in p["problem_ids"]:
                 op=problems[oid]
                 lines += ["", f"**`{oid}`** — {op['description']}"]
-            lines += ["", "### Run it", "", "After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.", "",
-                      "```sh", f"graphmine-native run {p['problem_ids'][0]} INPUT.json \\", "  --parameters PARAMETERS.json --device cpu", "```", "",
-                      f"The [problem details](../explorer.md#problem/{p['id']}) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.", ""]
-            if p.get("contract"):
-                lines += [f"[Full formal contract]({REPO}{p['contract']}) · [Native API and implementation](../../library/code-reference.md)", ""]
+            example_id = p["problem_ids"][0]
+            backends = problems[example_id]["backends"]
+            if backends and all(b.get("runtime") == "python" for b in backends):
+                candidate = next((b for b in backends if b["device"] == "cpu"), backends[0])
+                lines += ["", "### Run it", "",
+                          "Install the selected Python backend and its dependencies. Supply the graph or other input in `INPUT.json` and the problem parameters in `PARAMETERS.json`.", "",
+                          "```sh", f"graphmine-python run {example_id} INPUT.json \\",
+                          f"  --parameters PARAMETERS.json --device {candidate['device']} --backend {candidate['id']}", "```", "",
+                          f"The [problem details](../explorer.md#problem/{p['id']}) list required parameters, defaults and output ports.", ""]
+                if p.get("contract"):
+                    lines += [f"[Full formal contract]({REPO}{p['contract']})", ""]
+            else:
+                native = [b for b in backends if b.get("runtime", "native") == "native"]
+                if not native:
+                    raise ValueError(f"No native example backend for {example_id}")
+                # Commands go to the native CLI even when the same problem
+                # has optional Python providers. A sole native worker
+                # may require explicit selection, including CPU workers.
+                device = "cpu" if any(b["device"] == "cpu" for b in native) else "gpu"
+                candidates = [b for b in native if b["device"] == device]
+                flags = f"--device {device}"
+                # Multiple optional providers can all require explicit selection.
+                if (len(candidates) == 1 and candidates[0]["id"] != "cpp") or all(
+                        b.get("explicit_backend_required") for b in candidates):
+                    flags += f" --backend {candidates[0]['id']}"
+                lines += ["", "### Run it", "", "After [building the runtime](../../library/install.md), put a compatible input in `INPUT.json` and the problem's parameters in `PARAMETERS.json`.", "",
+                          "```sh", f"graphmine-native run {p['problem_ids'][0]} INPUT.json \\", f"  --parameters PARAMETERS.json {flags}", "```", "",
+                          f"The [problem details](../explorer.md#problem/{p['id']}) list required parameters, defaults, and output ports. This is a command template, not a ready-made dataset.", ""]
+                if p.get("contract"):
+                    lines += [f"[Full formal contract]({REPO}{p['contract']}) · [Native API and implementation](../../library/code-reference.md)", ""]
             lines += ["### Research references", "", "These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.", ""]
             for a in p["research_algorithms"]:
                 title=cell(a["title"])
@@ -69,8 +98,8 @@ def generated_pages(document):
             if not p["research_algorithms"]:
                 lines.append("This utility group has no separate research-paper entry in the catalog.")
         pages[f"problem/families/{family['id']}.md"] = "\n".join(lines) + "\n"
-    lines=["# CPU and GPU backends", "", "Check which compiled implementations are recorded for each problem, and which guarantee the problem advertises.", "",
-           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include different backends. Run `graphmine-native catalog` to inspect it. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
+    lines=["# CPU and GPU backends", "", "Check which implementations are recorded for each problem, and which guarantee the problem advertises.", "",
+           "This table describes the source-bound catalog snapshot used to build these docs. Your local build may include different backends. Run `graphmine-native catalog` for native availability and `python -m graphmine catalog` for Python declarations. Optional entries require their dependencies and current validation evidence. Compilation, compatible inputs, and validation evidence are separate requirements. A GPU implementation can include CPU verification or bounded materialization.", "",
            "Quality can depend on parameters or the chosen backend. Read the actual result's guarantee and completeness fields. A CPU implementation is not automatically exact; a GPU implementation is not automatically approximate.", "",
            "| Problem | Topic | CPU | GPU | Quality | Supported profile / limitations |", "| --- | --- | --- | --- | --- | --- |"]
     for op in document["problems"]:

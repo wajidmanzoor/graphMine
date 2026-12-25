@@ -1,0 +1,19 @@
+{
+  "commit": "2a92c6e835648551e0f7e9bb79482d6b8c53b9e9",
+  "archive_sha256": "d2e8bb85b5a060a5b1480bcfb9420e50177bd36c00b7ee944cb379ad90b0b23d",
+  "files": {
+    "LICENSE": "09247d610f3dba65ed27c14a1bc5b9014b36f3a26ea9ac3a208ab7addbcd70a9",
+    "README.md": "2f5a8ff3c7660cd8307963716c484d767a48c38bc6074b1ad02d110f79c1cdc8",
+    "apps/Luby.C": "13000fc002703f1c0f57f3de03c418cd9c832cf2c7f1a2007cecdc82027c0472",
+    "apps/Makefile.ligra": "1726b128bc5350dd2f693843d2dde48349fcc00d392b8da5e2ea6ed81a358c4e",
+    "ligra/IO.h": "7bbee4fcbbf1f1bb9e0f5d0bd6b6a53eeec31b2d7d47a66d132f174ee51b62ae",
+    "ligra/gettime.h": "45a35247cd234259a217c983d7ea979bb172ff20c5a52eb2077bd0d0abfce688",
+    "ligra/graph.h": "efddceaddd975e3d55dfb04106572ee0554ff75672805b6adeabc266fc41c107",
+    "ligra/ligra.h": "11d93d985409ba76520e776bfb8e679ce0381813190bdb0accde576e3ccfd923",
+    "ligra/parallel.h": "bfcee066ed0fa9cb0118eed820df02b5e74c48e9185953e9b96eaca5e2cdf1d0",
+    "ligra/parseCommandLine.h": "32c79b8a42f1d1a81c8937a6675afc0bbb69c05a665ebc87f1613d49fe3a563f",
+    "ligra/quickSort.h": "37b848237ed2d776de368d0fb9e08f8952dec4be661fd1f9b4fe379175b08a46",
+    "ligra/utils.h": "a29e0fceb44e52fe561ad6aca803b92e0b0a0925b7d8d2e6d9b0418076189901"
+  },
+  "notice_sha256": "2315c5d7422046582a19f229e6175895831afe93ba54ab4af2d8d1b30d4f5a85"
+}

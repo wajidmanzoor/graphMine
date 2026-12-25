@@ -110,9 +110,11 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     const saveSnapshot = button("save-query-snapshot", "Save graph to datasets");
     const discardPreview = button("discard-query-preview", "Discard preview", "quiet"); discardPreview.hidden = true;
     const open = button("run-cypher-chat", state.session ? "Use graph in chat" : "Start conversation", "primary");
+    const graphRole = node("select", {id: "query-graph-role", "aria-label": "Graph role"});
+    graphRole.append(node("option", {value: "graph"}, "Primary"), node("option", {value: "query_graph"}, "Secondary"));
     const actions = node("div", {class: "source-query-actions"});
     const options = node("div", {class: "source-query-options"});
-    options.append(parameterBox, projectionField, label("Direction", direction));
+    options.append(parameterBox, projectionField, label("Direction", direction), label("Graph role", graphRole));
     actions.append(node("span", {class: "source-hint"}, "⌘ / Ctrl + Enter to run"), preview);
     const previewHeader = node("div", {class: "source-section-heading"});
     const count = node("span", {id: "database-preview-count", class: "source-hint"}, "No query run yet");
@@ -411,7 +413,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
         : "Preview the graph, then choose a domain to start your conversation.";
       remember(); setBusy(false);
     }
-    async function describe(restore = false, preserve = false) {
+    async function describe(restore = false, preserve = false, {opening = false} = {}) {
       resetPreview(); schema.replaceChildren();
       const selected = sources.find(s => s.id === source.value);
       const isImport = importing();
@@ -445,7 +447,10 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
         status.textContent = datasetPickerOnly ? "Choose a dataset, or upload a file to get started." : "Add a database connection, or choose Upload file to get started.";
         health.replaceChildren(); connectionSummary.textContent = "Connection details"; datasets = []; dataset.replaceChildren(); describeDataset(); return;
       }
-      checkHealth(); setBusy(true); datasetStatus.textContent = datasetPickerOnly ? "Loading dataset details…" : "Loading datasets from this database…";
+      // Opening a source returns its health. A simultaneous status probe
+      // can exhaust the connection slots while the previous source closes.
+      if (opening) renderHealth(); else checkHealth();
+      setBusy(true); datasetStatus.textContent = datasetPickerOnly ? "Loading dataset details…" : "Loading datasets from this database…";
       queryScope.textContent = `Selecting ${selected.name}…`;
       const current = ++datasetGeneration, selectedId = selected.id;
       try {
@@ -463,7 +468,10 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
         if (current === datasetGeneration && dialog.isConnected) { datasets = []; dataset.replaceChildren(); datasetStatus.textContent = error.message; datasetStatus.classList.add("source-error"); setBusy(false); }
       }
     }
-    source.onchange = async () => { remember(); dataset.replaceChildren(); await describe(); await openSource(); };
+    source.onchange = async () => {
+      remember(); dataset.replaceChildren();
+      if (await describe(false, false, {opening: true})) await openSource();
+    };
     dataset.onchange = () => { remember(); describeDataset(); };
     reloadDatasets.onclick = async () => { connectionMenu.open = false; try { if (await refresh(source.value)) await describe(false, true); } catch (error) { if (dialog.isConnected) datasetStatus.textContent = error.message; } };
     check.onclick = openSource;
@@ -647,13 +655,14 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
       if (!snapshot) return;
       let tableFileId = null;
       if (sessionId && epoch === state.epoch) {
-        const imported = await api(`/api/sessions/${sessionId}/datasets/${snapshot.id}/import`, {method: "POST"});
+        const imported = await api(`/api/sessions/${sessionId}/datasets/${snapshot.id}/import?role=${encodeURIComponent(graphRole.value)}`, {method: "POST"});
         if (!dialog.isConnected || state.session?.id !== sessionId || state.epoch !== epoch) return;
         state.files.push(imported.file); state.kinds[imported.file.id] = imported.kind;
         if (imported.kind === "table") { tableFileId = imported.file.id; renderFiles(); }
+        else if (["query_graph", "motif"].includes(imported.file.role)) { renderFiles(); }
         else { state.active = imported.file.id; state.record = null; clearResults(); renderFiles(); await previewActive(); }
       } else if (!sessionId) {
-        const result = await api(`/api/${fromConnector ? "datasets" : "database-query-snapshots"}/${snapshot.id}/chat`, {method: "POST", body: W.stringify({domain_id: domain.value})});
+        const result = await api(`/api/${fromConnector ? "datasets" : "database-query-snapshots"}/${snapshot.id}/chat${fromConnector ? `?role=${encodeURIComponent(graphRole.value)}` : ""}`, {method: "POST", body: W.stringify({domain_id: domain.value, ...(!fromConnector ? {role: graphRole.value} : {})})});
         if (!dialog.isConnected) return;
         await openSession(result.session.id); await loadSessions();
         if (result.kind === "table") tableFileId = result.file.id;
@@ -671,6 +680,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
     async function importFile(selected) {
       if (!selected || uploading) return;
       const initialEpoch = state.epoch;
+      const uploadRole = $("upload-role").value;
       uploading = true; file.disabled = true; fileStatus.textContent = `Uploading ${selected.name}…`;
       try {
         if (!state.session) {
@@ -679,7 +689,7 @@ window.GraphMineDataSource = ({state, api, W, node, runAction, notice, openSessi
           await openSession(session.id); await loadSessions();
         }
         if (!dialog.isConnected) return;
-        const imported = await upload(selected, fileKind.value);
+        const imported = await upload(selected, fileKind.value, uploadRole);
         if (!imported) { fileStatus.textContent = "Upload cancelled. Choose a file when you’re ready."; return; }
         if (!dialog.isConnected) return;
         state.record = null; clearResults(); await previewActive();

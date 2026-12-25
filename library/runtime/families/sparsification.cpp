@@ -1,3 +1,4 @@
+#include "thirdparty/dygrass.hpp"
 #include "native_random.hpp"
 #include "numeric.hpp"
 #include "pattern_match.hpp"
@@ -37,19 +38,33 @@ SparsificationInput sparsification_input(const Graph& graph, Work& work) {
   std::sort(result.edges.begin(),result.edges.end(),[](const auto& a,const auto& b) { return a.original < b.original; });
   return result;
 }
-json::object spectral_sparsification(const Graph& graph, const json::object& args,
-                                     const std::string&, int, Work& work) {
+json::object spectral_sparsification(const Graph& base, const json::object& args,
+                                     const std::string& backend, int device, Work& work) {
   using namespace family_util;
   using namespace numeric;
-  fields(args, {"mode", "edge_budget", "epsilon", "random_seed"}, {"edge_budget"});
-  choice(args, "mode", "static", {"static"});
-  require(!graph.directed(), "Sparsification requires undirected input");
+  fields(args, {"mode", "edge_budget", "epsilon", "random_seed", "initial_sparsifier", "update_stream"},
+         {"edge_budget"});
+  const auto mode = choice(args, "mode", "static", {"static", "dynamic_updates"});
+  require((mode == "dynamic_updates") == (backend == "dygrass"),
+          "Dynamic updates require the dygrass backend and a supplied sparsifier");
+  require(!base.directed(), "Sparsification requires undirected input");
   const auto budget = natural(args, "edge_budget", 0), seed = natural(args, "random_seed", 0);
   std::optional<double> epsilon;
   if (args.contains("epsilon") && !args.at("epsilon").is_null()) {
     epsilon = number(args.at("epsilon"), "epsilon");
     require(*epsilon > 0 && *epsilon < 1, "epsilon must lie strictly between zero and one");
   }
+  std::optional<DyGrassResult> dynamic;
+  if (mode == "dynamic_updates") {
+    require(!seed, "dyGRASS has fixed cuRAND states");
+    dynamic.emplace(dygrass_updates(base, args, budget, device, work));
+  } else {
+    require((!args.contains("initial_sparsifier") || args.at("initial_sparsifier").is_null()) &&
+            (!args.contains("update_stream") || (args.at("update_stream").is_array() &&
+                                                  args.at("update_stream").as_array().empty())),
+            "Static sparsification does not accept updates");
+  }
+  const auto& graph = dynamic ? dynamic->updated : base;
   const auto n = graph.vertex_count();
   const auto prepared = sparsification_input(graph,work);
   const auto& input = prepared.edges;
@@ -72,7 +87,7 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
       components.push_back(std::move(members));
     }
   const auto m = input.size(), rank = n - components.size();
-  const bool identity = budget >= m, zero = budget == 0;
+  const bool identity = !dynamic && budget >= m, zero = budget == 0;
   std::vector<double> retained(m, 0), probabilities(m, 0);
   std::vector<std::uint64_t> counts(m, 0);
   double lower = identity ? 1 : 0, upper = lower;
@@ -115,43 +130,52 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
           matrix(v, u) -= w;
         }
       }
-      const auto solution = positive_solve(matrix, incidence, work);
-      for (std::size_t col = 0; col < selected.size(); ++col) {
-        long double resistance = 0;
-        for (std::size_t i = 0; i < r; ++i) {
-          work.tick();
-          resistance += static_cast<long double>(incidence(i, col)) * solution(i, col);
+      if (!dynamic) {
+        const auto solution = positive_solve(matrix, incidence, work);
+        for (std::size_t col = 0; col < selected.size(); ++col) {
+          long double resistance = 0;
+          for (std::size_t i = 0; i < r; ++i) {
+            work.tick();
+            resistance += static_cast<long double>(incidence(i, col)) * solution(i, col);
+          }
+          leverage[selected[col]] = finite(input[selected[col]].weight / scale * resistance);
         }
-        leverage[selected[col]] = finite(input[selected[col]].weight / scale * resistance);
       }
       systems.push_back({selected, std::move(incidence), std::move(matrix)});
     }
-    long double total = 0;
-    for (const auto l : leverage) {
-      require(l > 0 && l <= 1 + 1e-7, "Effective resistance failed positivity check");
-      total += l;
-    }
-    require(std::abs(total - rank) <= 1e-7 * std::max<std::size_t>(1, rank),
-            "Effective resistance failed rank check");
-    std::vector<Exact> masses;
-    for (std::size_t i = 0; i < m; ++i) {
-      probabilities[i] = finite(leverage[i] / total);
-      require(probabilities[i] > 0, "Sampling probability underflowed");
-      masses.emplace_back(probabilities[i]);
-    }
-    // NativeRandom normalizes rational binary64 masses exactly. Reweight using
-    // that same normalized probability, including any rounding in their sum.
-    Exact mass_total = 0;
-    for (const auto& mass : masses) mass_total += mass;
-    NativeRandom random(json::object{{"random_seed", seed}});
-    work.tick(budget);
-    for (std::uint64_t i = 0; i < budget; ++i) ++counts[*random.weighted(masses, work)];
-    for (std::size_t e = 0; e < m; ++e)
-      if (counts[e]) {
-        const Exact value = Exact(input[e].weight) * counts[e] * mass_total / (budget * masses[e]);
-        retained[e] = finite(value.convert_to<long double>());
-        require(retained[e] > 0, "Sparsifier weight underflowed");
+    if (dynamic) {
+      if (dynamic->retained.size() != m)
+        throw Failure("correctness_mismatch", "dyGRASS edge order differs from the positive projection");
+      retained = std::move(dynamic->retained);
+    } else {
+      long double total = 0;
+      for (const auto l : leverage) {
+        require(l > 0 && l <= 1 + 1e-7, "Effective resistance failed positivity check");
+        total += l;
       }
+      require(std::abs(total - rank) <= 1e-7 * std::max<std::size_t>(1, rank),
+              "Effective resistance failed rank check");
+      std::vector<Exact> masses;
+      for (std::size_t i = 0; i < m; ++i) {
+        probabilities[i] = finite(leverage[i] / total);
+        require(probabilities[i] > 0, "Sampling probability underflowed");
+        masses.emplace_back(probabilities[i]);
+      }
+      // NativeRandom normalizes rational binary64 masses exactly. Reweight using
+      // that same normalized probability, including any rounding in their sum.
+      Exact mass_total = 0;
+      for (const auto& mass : masses) mass_total += mass;
+      NativeRandom random(json::object{{"random_seed", seed}});
+      work.tick(budget);
+      for (std::uint64_t i = 0; i < budget; ++i) ++counts[*random.weighted(masses, work)];
+      for (std::size_t e = 0; e < m; ++e)
+        if (counts[e]) {
+          const Exact value = Exact(input[e].weight) * counts[e] * mass_total / (budget * masses[e]);
+          retained[e] = finite(value.convert_to<long double>());
+          require(retained[e] > 0, "Sparsifier weight underflowed");
+        }
+      draws = budget;
+    }
     lower = std::numeric_limits<double>::infinity();
     upper = -lower;
     for (const auto& system : systems) {
@@ -185,7 +209,6 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
       lower = std::min(lower, eigen.values.front());
       upper = std::max(upper, eigen.values.back());
     }
-    draws = budget;
   }
   MiningGraph output_adj(n);
   json::array output_edges;
@@ -211,7 +234,8 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
   const auto error = rank ? std::max(std::abs(1 - lower), std::abs(upper - 1)) : 0;
   if (epsilon)
     require(error <= *epsilon,
-            "Requested epsilon was not met; increase edge_budget or choose another random_seed");
+            dynamic ? "Updated sparsifier misses the requested epsilon"
+                    : "Requested epsilon was not met; increase edge_budget or choose another random_seed");
   auto output_graph = selected_graph(graph, std::vector<bool>(n, true), work);
   output_graph["edges"] = output_edges;
   auto& meta = output_graph.at("graph").as_object();
@@ -219,7 +243,7 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
   meta["allows_self_loops"] = false;
   meta["allows_parallel_edges"] = false;
   json::array sampling;
-  if (!identity && !zero)
+  if (!dynamic && !identity && !zero)
     for (std::size_t e = 0; e < m; ++e)
       sampling.push_back(
           json::object{{"edge", id_json(graph.canonical().edges[input[e].original].id)},
@@ -246,7 +270,7 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
                            ? "identity_or_zero_algebra"
                            : "all generalized eigenvalues on grounded positive-weight components"}};
   work.output(n + output_edges.size() + sampling.size());
-  auto result = output({{"mode", "static"},
+  auto result = output({{"mode", mode},
                         {"edge_budget", budget},
                         {"epsilon", epsilon ? json::value(*epsilon) : json::value(nullptr)},
                         {"random_seed", seed}},
@@ -257,6 +281,12 @@ json::object spectral_sparsification(const Graph& graph, const json::object& arg
       {"draws", sampling},
       {"arithmetic",
        "float64 numerical eigenvalue diagnostics; no exact-arithmetic approximation guarantee"}};
+  if (dynamic) {
+    auto& params = result.at("parameters").as_object();
+    params["initial_sparsifier"] = args.at("initial_sparsifier");
+    params["update_stream"] = args.at("update_stream");
+    result["diagnostics"] = std::move(dynamic->diagnostics);
+  }
   return result;
 }
 }  // namespace graphmine::runtime

@@ -1,0 +1,14 @@
+{
+  "source_url": "https://github.com/burtscher/graphBplus",
+  "commit": "85dc76604835484d9cbc0f12b243c9c290737e75",
+  "archive_url": "https://codeload.github.com/burtscher/graphBplus/tar.gz/85dc76604835484d9cbc0f12b243c9c290737e75",
+  "archive_sha256": "2a1ed0eb6dcc7c1d6c0ea7791dfee32b901d0027a586bd0c1a4a32cd2891fb82",
+  "snapshot": "problems/_sources/graphbplus-85dc76604835",
+  "license": "BSD-3-Clause",
+  "license_file": "library/third_party/graphbplus/LICENSE",
+  "entrypoint": "generateSpanningTree, rootcount, treelabel, inTreeUpdate, initMinus, processCycles",
+  "scope": "One original GPU tree with checked edge signs and spanning certificate. Exact balance decision or explicit approximate frustration with additive gap bound. Undirected input, 2..1024 vertices, at most 65536 normalized edges.",
+  "normalization": "Signed simple undirected edges with positive bridges between components, discarded before scoring. Exact costs remain in the adapter.",
+  "patches": [],
+  "readout": "Original command line prints host edge arrays without device readback. A standalone host launcher reads the reordered device neighbors, tree flags and negative signs immediately after processCycles."
+}

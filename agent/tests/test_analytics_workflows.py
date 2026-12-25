@@ -504,9 +504,12 @@ def test_live_capabilities_authorization_and_input_scope(settings, triangle_grap
     with TestClient(create_app(settings)) as client:
         assert client.get("/api/analytics/capabilities").status_code == 401
         caps = client.get("/api/analytics/capabilities", headers=AUTH).json()
-        assert caps["problems"] and all(
-            card["execution"]["cpu"] for card in caps["problems"]
-        ), caps.get("reports")
+        assert caps["problems"]
+        for card in caps["problems"]:
+            cpu = [backend for backend in card["backends"] if backend["device"] == "cpu"]
+            assert card["execution"]["cpu"] == any(backend.get("verified") for backend in cpu)
+            if any(backend["id"] == "cpp" for backend in cpu):
+                assert card["execution"]["cpu"], caps.get("reports")
         session, graph = upload(client, triangle_graph)
         other, _ = upload(client, triangle_graph)
         assert client.post(

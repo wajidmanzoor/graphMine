@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/KarlsruheMIS/KaMIS",
+  "commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7",
+  "source_form": "unchanged pinned public git submodule",
+  "entrypoint": "app/reduction_evomis.cpp; redumis --kernelization=full",
+  "license": "MIT AND BSD-3-Clause-LBNL AND BSD-3-Clause",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "885c07454c5f62662f376384ad581154e74871303c4a10e49d7e3bec2f062ea4",
+  "embedded_notices": [
+    "extern/argtable3-3.0.3/LICENSE",
+    "lib/mis/kernel/ParFastKer/fast_reductions/src/MaximumMatching.cpp",
+    "lib/mis/kernel/ParFastKer/LinearTime/MIS_sigmod_pub/Graph.cpp"
+  ],
+  "patches": [],
+  "validation": "Focused acceptance pending; shared checkpoint pending"
+}

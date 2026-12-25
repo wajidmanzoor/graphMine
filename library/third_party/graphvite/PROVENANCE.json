@@ -1,0 +1,25 @@
+{
+  "source_url": "https://github.com/DeepGraphLearning/graphvite",
+  "commit": "5aad6dcc5e6318396a13d1c6a05f44a833b9c3bc",
+  "archive_url": "https://codeload.github.com/DeepGraphLearning/graphvite/tar.gz/5aad6dcc5e6318396a13d1c6a05f44a833b9c3bc",
+  "archive_sha256": "a51393f2713780ae788fe37126e998880cb1525ae6ea8ce3f21169ba5e319706",
+  "snapshot": "problems/_sources/graphvite-5aad6dcc5e63",
+  "license": "Apache-2.0 AND BSD-3-Clause",
+  "license_file": "library/third_party/graphvite/LICENSE",
+  "additional_notice": "library/third_party/graphvite/GLOG-COPYING",
+  "license_note": "Apache-2.0 GraphVite, statically linked BSD-3-Clause glog 0.6.0 and CUDA Toolkit cuRAND. NumPy prediction-only bindings excluded in a private build copy.",
+  "entrypoint": "graphvite::GraphSolver::build and train with SGD and graphvite::GraphWorker::train_dispatch",
+  "scope": "Explicit graphvite_sgns and SGD. Two float32 tables, single GPU, undirected or explicit undirected projection, summed positive edges with zero mass skipped, loops rejected or dropped. Dimensions 8, 32, 64 and 128. 2..4096 vertices, 1..32768 pairs and 1..512 complete batches. node2vec p and q in [1/64,64] and sum of squared degrees at most 1048576.",
+  "glog": {
+    "version": "0.6.0",
+    "url": "https://codeload.github.com/google/glog/tar.gz/refs/tags/v0.6.0",
+    "sha256": "8a83bf982f37bb70825df71a9709fa90ea9f4447fb3c099e1d720a439d88bad6",
+    "notice_sha256": "0fc497129c5c69ff6f22da6933c7e4aaef082fde8437fd57680c2780100772a4"
+  },
+  "patches": [
+    {
+      "file": "standalone.patch",
+      "purpose": "Build copy only. Remove the pybind11 include, Python array field and NumPy prediction-only methods from core/solver.h. Sampling, optimization, kernel and embedding code is unmodified."
+    }
+  ]
+}

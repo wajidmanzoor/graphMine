@@ -1,3 +1,5 @@
+#include "cugraph_cpp_extension.hpp"
+#include "thirdparty/ligra_bfs.hpp"
 #include <algorithm>
 #include <deque>
 #include <set>
@@ -73,7 +75,7 @@ json::object bfs(const Graph& graph, const json::object& args, const std::string
   const auto row_count = static_cast<std::uint64_t>(graph.vertex_count()) *
                          (mode == "independent" ? sources.size() : 1);
   work.output(row_count);
-  // Both backends retain per-source distances until nearest-source merging.
+  // All backends retain per-source distances until nearest-source merging.
   // Admit that memory before allocating even when the final table is small.
   work.tick(static_cast<std::uint64_t>(graph.vertex_count()) * sources.size());
   std::vector<Search> found;
@@ -82,7 +84,12 @@ json::object bfs(const Graph& graph, const json::object& args, const std::string
   } else {
     const auto input = consume_view(graph, bfs_view, work, ViewBudget::original_edges);
     const auto& adj = std::get<CsrView>(input->view);
-    for (auto source : sources) found.push_back(cpu_bfs(adj, source, depth, work));
+    if (backend == "libcugraph-multi-source-bfs")
+      found = cugraph_multi_bfs(adjacency_layout(adj), !graph.directed(), sources, depth, device, work);
+    else if (backend == "ligra")
+      found = ligra_bfs(adj, sources, depth, work);
+    else
+      for (auto source : sources) found.push_back(cpu_bfs(adj, source, depth, work));
   }
   json::array rows, reached;
   std::set<VertexIndex> reached_ids;

@@ -1,0 +1,132 @@
+{
+  "cc": {
+    "LICENSE.TXT": "3e56877a9e0393fd8c2e72cbc7084388820d06133acfd3984d9ac7647b6c71c4",
+    "gunrock/app/cc/cc_app.cu": "00dfc49d5fd0714a2d319f5d4d60d2b4c97da8701c7ebe302ec47f26e7b74916",
+    "gunrock/app/cc/cc_enactor.cuh": "3551477a589cb67a2f29c251d12cbd92450d03259396f06f4919cbeca7d4cbdb",
+    "gunrock/app/cc/cc_functor.cuh": "70c565c7ffb7ea5aa85626660d578ffe5594d0f50a9ab91137dff0ca28ac5d93",
+    "gunrock/app/cc/cc_problem.cuh": "f02d0556be3a71fe3624ad1a92c3aa7d6be308f2f83a2ced79ccc5385d653acf"
+  },
+  "salsa": {
+    "LICENSE.TXT": "3e56877a9e0393fd8c2e72cbc7084388820d06133acfd3984d9ac7647b6c71c4",
+    "gunrock/app/salsa/salsa_enactor.cuh": "fe9e394d5d7457dfb9035627eb46d5fa3cac5e6109d404439bce7e6a05b93d65",
+    "gunrock/app/salsa/salsa_problem.cuh": "9db625356dbe0df8b9d9d146fce5c87c9808bf4cd4967d3b6c012a925bbd4c2e",
+    "gunrock/app/salsa/salsa_functor.cuh": "ca1992f15f1982547bd193c954a5893e8e18f7e3a2e699ee0c2cc9b8d1a4ca68",
+    "examples/salsa/test_salsa.cu": "f83372a7aa4a332bfed751ecf1c40d8359da83eb804453443c006d618ce19b47"
+  },
+  "archives": {
+    "cuda-cudart-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-cudart-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "5ffe104f2ff54a809133a6189a72a9fcc68d63cd851f882de45856bf17e62198",
+      "size": 490524
+    },
+    "cuda-driver-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-driver-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "282c90c8f0b0aa1f47d41087ba8f64b0192ce1d53df8a187bf7a43d5f3c55d1a",
+      "size": 11774
+    },
+    "cuda-license-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-license-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "b28acaa46bd9a9b384cb898e2c3a64272970ec0eb10fc558cf20c663a0f6a494",
+      "size": 16376
+    },
+    "cuda-misc-headers-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-misc-headers-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "3464c1e96a918b9421f476c67d7f76f6f943468d7379acd493d8355905562bcf",
+      "size": 1111476
+    },
+    "cuda-nvcc-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-nvcc-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "sha256": "15889be8f16e85eb57133b901c56f55714ddb6124091b0636d866dea741104b7",
+      "size": 37443924
+    },
+    "cpp-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/cpp-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "bcb2e518cabc0cc35c609055480a7244cd3f7b481202eb9c6532c499c4991904",
+      "size": 6734128
+    },
+    "g++-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/g++-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "4d86e1a5fd43fa358ca031c270b5f1cca30cd454aaf39de7d5dda4a6651d53ad",
+      "size": 7565960
+    },
+    "gcc-7.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/gcc-7_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e8d83c288e08da39c5ccd289b550e2097f562bf848480f71f94cebbd187e60da",
+      "size": 7444532
+    },
+    "libboost1.65-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.65.1/libboost1.65-dev_1.65.1+dfsg-0ubuntu5_amd64.deb",
+      "version": "1.65.1+dfsg-0ubuntu5",
+      "sha256": "bec8082fb8e219d54676d59f0ad468452f2d63f01878acb2fe7228085b33c011",
+      "size": 7217696
+    },
+    "libc6-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6-dev_2.27-3ubuntu1_amd64.deb",
+      "version": "2.27-3ubuntu1",
+      "sha256": "e426c70a940a7d0c5c95823a5fd01f26bd8bcb08d109df2f8c96c439da8dc440",
+      "size": 2586592
+    },
+    "libgcc-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libgcc-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "becbeba33d3824aa3c0d1b1e62653fcee776eb7cad631df0748fa77032e293c6",
+      "size": 2377856
+    },
+    "libisl19.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/i/isl/libisl19_0.19-1_amd64.deb",
+      "version": "0.19-1",
+      "sha256": "07a0827aba14140b1833ca19ced3f939b2d075646094926d43678a0d19cc942f",
+      "size": 551452
+    },
+    "libstdc++-7-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-7/libstdc++-7-dev_7.3.0-16ubuntu3_amd64.deb",
+      "version": "7.3.0-16ubuntu3",
+      "sha256": "e47fe34c143dd0461050eb8e6bcecc250d54951917f5a07ee72d568271d223fe",
+      "size": 1460828
+    },
+    "linux-libc-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-libc-dev_4.15.0-20.21_amd64.deb",
+      "version": "4.15.0-20.21",
+      "sha256": "4a73fc5ea2d0284e9c9c84cba68cbe5880505afbae0a3201c65c336daf8f8239",
+      "size": 1015656
+    },
+    "cub.tar.gz": {
+      "url": "https://codeload.github.com/NVlabs/cub/tar.gz/c3cceac115c072fb63df1836ff46d8c60d9eb304",
+      "version": "c3cceac115c072fb63df1836ff46d8c60d9eb304",
+      "size": 385598,
+      "sha256": "ecb8b5b7c2e9493b1661cf023b29edcf5cdb80de7033e90f286501251e293b97"
+    },
+    "moderngpu.tar.gz": {
+      "url": "https://codeload.github.com/NVlabs/moderngpu/tar.gz/5029d38cab83492d8091cce5902c077ab3ca72a9",
+      "version": "5029d38cab83492d8091cce5902c077ab3ca72a9",
+      "size": 301543,
+      "sha256": "736097a87e6e30547197350053262f802081c003e622a1bf380abf26eb0cece6"
+    },
+    "gunrock.tar.gz": {
+      "url": "https://codeload.github.com/gunrock/gunrock/tar.gz/0c9a96dd64ddeecae9208644631983fc889b32b4",
+      "version": "0c9a96dd64ddeecae9208644631983fc889b32b4",
+      "size": 2240099,
+      "sha256": "4c63ac69cf71fb0a341c7d6f8ae92d5fbeabf93db854d832b5a9f12fca5ba6c5"
+    },
+    "cuda-curand-dev-10-2.deb": {
+      "url": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-curand-dev-10-2_10.2.89-1_amd64.deb",
+      "version": "10.2.89-1",
+      "size": 39092830,
+      "sha256": "9355496dcf3d274fb753788a69ecec2035b7e8771fb67c74efb5140c393c676c"
+    },
+    "libboost-system1.65-dev.deb": {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/b/boost1.65.1/libboost-system1.65-dev_1.65.1+dfsg-0ubuntu5_amd64.deb",
+      "version": "1.65.1+dfsg-0ubuntu5",
+      "size": 11812,
+      "sha256": "98f7a2a1d44a346249c4398e1e2fa37656c83651aaabc6e81aad416339b37a9c"
+    }
+  }
+}

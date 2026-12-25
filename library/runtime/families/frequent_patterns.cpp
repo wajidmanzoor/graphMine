@@ -1,6 +1,7 @@
 #include "pattern_match.hpp"
 #include "structured_input.hpp"
 #include "frequent_input.hpp"
+#include "thirdparty/graphminer.hpp"
 
 namespace graphmine::runtime {
 namespace {
@@ -56,13 +57,8 @@ FrequentInput single_frequent_input(const Graph& graph, const std::string& vf,
   const auto built=consume_view(graph,single_profile,work,ViewBudget::algorithm_owned);
   return frequent_member_input(graph,std::get<CsrView>(built->view),vf,"","reject",parallel,work);
 }
-namespace {
-struct CanonicalPattern {
-  std::string key;
-  json::object graph;
-};
 CanonicalPattern canonical_pattern(const Labeled& host, const Vertices& vertices,
-                                   const Vertices& chosen, Work& work) {
+                                   const Vertices& chosen, Work& work, Vertices* canonical_order) {
   std::vector<std::size_t> inverse(host.labels.size(), 0);
   std::optional<std::string> best;
   json::array best_vertices, best_edges;
@@ -106,6 +102,7 @@ CanonicalPattern canonical_pattern(const Labeled& host, const Vertices& vertices
         work.tick(key.size());
         if (!best || key < *best) {
           best = key;
+          if (canonical_order) *canonical_order = order;
           best_vertices = records;
           best_edges = edges;
         }
@@ -126,6 +123,7 @@ CanonicalPattern canonical_pattern(const Labeled& host, const Vertices& vertices
            {"vertices", best_vertices},
            {"edges", best_edges}}};
 }
+namespace {
 bool connected(const Labeled& host, const Vertices& vertices, const Vertices& edges, Work& work) {
   if (vertices.empty()) return false;
   std::map<VertexIndex, Vertices> adj;
@@ -150,7 +148,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
   fields(args,
          {"minimum_support_fraction", "minimum_edges", "maximum_edges", "minimum_vertices",
           "maximum_vertices", "induced", "label_semantics", "self_loops", "parallel_edges",
-          "include_supporting_graph_ids"},
+          "include_supporting_graph_ids", "connected_only"},
          {"minimum_support_fraction", "maximum_edges"});
   const auto collection = graph_collection(input, work);
   const auto support =
@@ -172,6 +170,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
                              : "",
                     ef = (semantics == "edge_type" || semantics == "vertex_and_edge_type") ? "type"
                                                                                            : "";
+  const bool connected_only = boolean(args, "connected_only", false);
   const bool induced = boolean(args, "induced", false),
              include_ids = boolean(args, "include_supporting_graph_ids", false);
   struct Record {
@@ -196,6 +195,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
           if (members.count(host.edges[i].u) && members.count(host.edges[i].v)) inside.push_back(i);
         }
         auto save = [&](const Vertices& chosen) {
+          if (connected_only && !connected(host, vertices, chosen, work)) return true;
           const auto pattern = canonical_pattern(host, vertices, chosen, work);
           if (seen.insert(pattern.key).second) {
             auto [it, inserted] = records.emplace(pattern.key, Record{pattern.graph, {}});
@@ -250,7 +250,7 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
                           {"label_semantics", semantics},
                           {"self_loops", loops},
                           {"parallel_edges", parallel},
-                          {"include_supporting_graph_ids", include_ids}};
+                          {"include_supporting_graph_ids", include_ids}, {"connected_only", connected_only}};
   auto result = output(parameters,
                        {{"patterns", patterns},
                         {"complete", true},
@@ -266,8 +266,8 @@ json::object frequent_subgraphs(const json::value& input, const json::object& ar
   return result;
 }
 
-json::object single_graph_frequent(const Graph& graph, const json::object& args, const std::string&,
-                                   int, Work& work) {
+json::object single_graph_frequent(const Graph& graph, const json::object& args, const std::string& backend,
+                                   int device, Work& work) {
   using namespace family_util;
   fields(args,
          {"minimum_image_support", "max_pattern_edges", "match_mode", "output_mode",
@@ -285,38 +285,11 @@ json::object single_graph_frequent(const Graph& graph, const json::object& args,
   const auto host = single_frequent_input(graph,field,parallel,work);
   for (const auto& label : host.labels)
     require(label.is_string(), "Every vertex needs the selected label/type");
-  // Match against the normalized simple host, retaining its original IDs.
-  json::array normalized_vertices, normalized_edges;
-  for (std::size_t v = 0; v < host.labels.size(); ++v)
-    normalized_vertices.push_back(
-        json::object{{"id", id_json(graph.external_id(v))}, {field, host.labels[v]}});
-  for (const auto& e : host.edges)
-    normalized_edges.push_back(json::object{{"id", normalized_edges.size()},
-                                            {"source", id_json(graph.external_id(e.u))},
-                                            {"target", id_json(graph.external_id(e.v))}});
-  const auto normalized = parse_graph(json::object{{"graph",
-                                                    {{"id", "normalized"},
-                                                     {"directed", false},
-                                                     {"allows_self_loops", false},
-                                                     {"allows_parallel_edges", false}}},
-                                                   {"vertices", normalized_vertices},
-                                                   {"edges", normalized_edges}});
   std::set<std::string> seen;
   json::array patterns;
   std::uint64_t count = 0, materialized = 0;
-  auto candidate = [&](const Vertices& vertices, const Vertices& edges) {
-    const auto pattern = canonical_pattern(host, vertices, edges, work);
-    if (!seen.insert(pattern.key).second) return;
-    const auto query = parse_graph(pattern.graph);
-    std::vector<std::set<VertexIndex>> images(vertices.size());
-    pattern_mappings(
-        normalized, query, induced,
-        json::array{json::object{{"field", field}, {"operator", "eq_query"}}}, {},
-        [&](const Vertices& mapping) {
-          for (std::size_t v = 0; v < mapping.size(); ++v) images[v].insert(mapping[v]);
-          return true;
-        },
-        work,bundle_profile);
+  auto emit = [&](const CanonicalPattern& pattern, const Vertices& vertices, const Vertices& edges,
+                  const std::vector<std::set<VertexIndex>>& images) {
     std::size_t value = graph.vertex_count();
     for (const auto& image : images) value = std::min(value, image.size());
     if (value < support) return;
@@ -343,28 +316,87 @@ json::object single_graph_frequent(const Graph& graph, const json::object& args,
     work.output(materialized);
     patterns.push_back(row);
   };
-  if (support <= host.labels.size()) {
-    for (VertexIndex v = 0; v < host.labels.size(); ++v) candidate({v}, {});
-    for (std::size_t size = 1; size <= std::min<std::uint64_t>(maximum, host.edges.size()); ++size)
-      combinations(host.edges.size(), size, work, [&](const Vertices& chosen) {
-        std::set<VertexIndex> members;
-        for (const auto e : chosen) {
-          members.insert(host.edges[e].u);
-          members.insert(host.edges[e].v);
-        }
-        const Vertices vertices(members.begin(), members.end());
-        if (vertices.size() > size + 1 || !connected(host, vertices, chosen, work)) return true;
-        if (induced) {
-          std::size_t inside = 0;
-          for (const auto& e : host.edges) {
-            work.tick();
-            if (members.count(e.u) && members.count(e.v)) ++inside;
+  if (graphmine_graphminer::supported(backend)) {
+    if (induced && maximum != 1)
+      throw Failure("unsupported_input", "Induced GPU mining requires max_pattern_edges=1");
+    const auto rows = graphminer_patterns(host, maximum, support, backend, device, work);
+    for (const auto& row : rows) {
+      if (mode == "count") {
+        ++count;
+        continue;
+      }
+      // The worker returns singleton, edge or path roles in path order.
+      // Use the same canonical permutation for labels and GPU image sets.
+      Labeled path{false, field, "", row.labels, {}};
+      Vertices vertices, edges, order;
+      for (VertexIndex v = 0; v < row.labels.size(); ++v) {
+        vertices.push_back(v);
+        if (!v) continue;
+        edges.push_back(v - 1);
+        path.edges.push_back({v - 1, v, nullptr});
+      }
+      const auto pattern = canonical_pattern(path, vertices, edges, work, &order);
+      if (!seen.insert(pattern.key).second)
+        throw Failure("correctness_mismatch", "Repeated canonical GPU pattern");
+      std::vector<std::set<VertexIndex>> images;
+      for (auto i : order) images.push_back(row.domains.at(i));
+      emit(pattern, vertices, edges, images);
+    }
+  } else {
+    // Match against the normalized simple host, retaining its original IDs.
+    json::array normalized_vertices, normalized_edges;
+    for (std::size_t v = 0; v < host.labels.size(); ++v)
+      normalized_vertices.push_back(
+          json::object{{"id", id_json(graph.external_id(v))}, {field, host.labels[v]}});
+    for (const auto& e : host.edges)
+      normalized_edges.push_back(json::object{{"id", normalized_edges.size()},
+                                              {"source", id_json(graph.external_id(e.u))},
+                                              {"target", id_json(graph.external_id(e.v))}});
+    const auto normalized = parse_graph(json::object{{"graph",
+                                                      {{"id", "normalized"},
+                                                       {"directed", false},
+                                                       {"allows_self_loops", false},
+                                                       {"allows_parallel_edges", false}}},
+                                                     {"vertices", normalized_vertices},
+                                                     {"edges", normalized_edges}});
+    auto candidate = [&](const Vertices& vertices, const Vertices& edges) {
+      const auto pattern = canonical_pattern(host, vertices, edges, work);
+      if (!seen.insert(pattern.key).second) return;
+      const auto query = parse_graph(pattern.graph);
+      std::vector<std::set<VertexIndex>> images(vertices.size());
+      pattern_mappings(
+          normalized, query, induced,
+          json::array{json::object{{"field", field}, {"operator", "eq_query"}}}, {},
+          [&](const Vertices& mapping) {
+            for (std::size_t v = 0; v < mapping.size(); ++v) images[v].insert(mapping[v]);
+            return true;
+          },
+          work,bundle_profile);
+      emit(pattern, vertices, edges, images);
+    };
+    if (support <= host.labels.size()) {
+      for (VertexIndex v = 0; v < host.labels.size(); ++v) candidate({v}, {});
+      for (std::size_t size = 1; size <= std::min<std::uint64_t>(maximum, host.edges.size()); ++size)
+        combinations(host.edges.size(), size, work, [&](const Vertices& chosen) {
+          std::set<VertexIndex> members;
+          for (const auto e : chosen) {
+            members.insert(host.edges[e].u);
+            members.insert(host.edges[e].v);
           }
-          if (inside != size) return true;
-        }
-        candidate(vertices, chosen);
-        return true;
-      });
+          const Vertices vertices(members.begin(), members.end());
+          if (vertices.size() > size + 1 || !connected(host, vertices, chosen, work)) return true;
+          if (induced) {
+            std::size_t inside = 0;
+            for (const auto& e : host.edges) {
+              work.tick();
+              if (members.count(e.u) && members.count(e.v)) ++inside;
+            }
+            if (inside != size) return true;
+          }
+          candidate(vertices, chosen);
+          return true;
+        });
+    }
   }
   std::sort(patterns.begin(), patterns.end(), [](const auto& a, const auto& b) {
     return a.as_object().at("pattern_id").as_string() < b.as_object().at("pattern_id").as_string();
@@ -387,6 +419,8 @@ json::object single_graph_frequent(const Graph& graph, const json::object& args,
       json::object{{"support", "minimum_image_support"},
                    {"canonicalization", "native-lexicographic-v1"},
                    {"pattern_vertex_namespace", "local to each canonical pattern"}};
+  if (graphmine_graphminer::supported(backend))
+    result.at("diagnostics").as_object()["image_source"] = graphmine_graphminer::fsm_worker(backend);
   return result;
 }
 }  // namespace graphmine::runtime

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "graph_hac",
+  "name": "Cluster vertices by average-linkage graph HAC",
+  "category": "communities",
+  "problem_statement": "Build a binary hierarchy by approximate average-linkage clustering on a connected undirected graph. Use unit ties or edge weights as similarities. Drop loops and keep the strongest parallel edge. Missing pairs have similarity zero. Return typed leaves and merges in upstream order, with realized and best available average similarities. Each merge must achieve at least 10/11 of the best available average.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "optional_nonnegative",
+      "timestamps": "ignored",
+      "vertex_attributes": "ignored",
+      "edge_attributes": "ignored"
+    },
+    "normalization": [
+      "Use a connected undirected graph. Drop loops. Use a single unit tie per adjacent pair in unweighted mode. In edge_weight mode keep the maximum weight of parallel edges. Each retained similarity must lie in [1/4096,4096].",
+      "Use all vertex pairs for the denominator of a linkage score. Unconnected pairs contribute zero to its numerator."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "weight_mode",
+      "type": "enum",
+      "required": false,
+      "default": "unweighted",
+      "allowed_values": [
+        "unweighted",
+        "edge_weight"
+      ],
+      "description": "Select unit ties or use edge weights as similarities."
+    }
+  ],
+  "required_outputs": [
+    {
+      "name": "leaves",
+      "type": "table",
+      "description": "One cluster per vertex, from zero in input order. Store both the cluster index and the external vertex ID."
+    },
+    {
+      "name": "merges",
+      "type": "table",
+      "description": "One row per merge in solver order. The parent cluster index, child indices left and right, size, similarity and best_similarity. Both scores include reduced exact fractions. Keep the original bucket_threshold for GBBS or upstream_similarity for ParHAC."
+    },
+    {
+      "name": "root",
+      "type": "integer",
+      "description": "Index 2n-2 of the cluster covering the entire vertex set."
+    }
+  ],
+  "optional_outputs": [],
+  "solution_semantics": {
+    "objective": "Hierarchical agglomerative clustering. At each step merge two clusters whose mean cross similarity is at least 10/11 of the largest available. Use the full product of the two sizes as denominator.",
+    "exactness": "Approximate. Replay every merge with exact binary64 inputs to verify this local quality bound. No global optimum or monotone ordering guarantee.",
+    "ordering": "Preserve solver merge order, even for independent merges whose scores rise. Leaves have indices 0 through n-1 and parents have indices n through 2n-2. The smaller child index comes first.",
+    "id_policy": "Only the leaves table contains external IDs. Cluster indices belong to a separate local namespace.",
+    "executable_profiles": {
+      "graph-hac/gbbs-parhac": "Explicit CPU graph HAC on 2..128 connected undirected vertices and at most 16384 edge records. Drop loops, take the strongest parallel tie and use unweighted unit ties or normalized similarities in [1/4096,4096]. Missing pairs contribute zero. One Parlay thread and epsilon 0.01. Replay every merge against the original binary64 similarities. Reject if any chosen average is less than 10/11 of the best available average. No exact HAC or global optimum claim. Original GBBS ParallelUPGMA.",
+      "graph-hac/parhac": "Explicit CPU graph HAC on 2..128 connected undirected vertices and at most 16384 edge records. Drop loops, take the strongest parallel tie and use unweighted unit ties or normalized similarities in [1/4096,4096]. Missing pairs contribute zero. One Parlay thread and epsilon 0.01. Replay every merge against the original binary64 similarities. Reject if any chosen average is less than 10/11 of the best available average. No exact HAC or global optimum claim. External ParAlg ParHAC on Aspen and CPAM."
+    }
+  },
+  "validation_rules": [
+    "Check for two distinct live children at every merge and exactly one final n-leaf root.",
+    "For each row compare 11 times the actual average against 10 times the largest current average. Reject failures without reordering or filling missing merges."
+  ],
+  "edge_cases": [
+    "Reject disconnected, directed, oversize and singleton inputs.",
+    "A graph with two vertices and a single edge gives one merge. Identical similarities allow alternative valid trees."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "full binary tree coverage",
+      "worst ratio of best available to realized similarity"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

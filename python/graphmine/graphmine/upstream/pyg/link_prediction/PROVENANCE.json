@@ -1,0 +1,27 @@
+{
+  "commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+  "source_url": "https://github.com/pyg-team/pytorch_geometric",
+  "archive_sha256": "32ad62f43bf94ba3283c06fc594dd6f0044dd05702ebe9d0d6238a1b98386fd0",
+  "license": "MIT",
+  "license_path": "../LICENSE",
+  "source_files": {
+    "examples/autoencoder.py": "c0ea814a0f41be182d035d8939a3bc6aabea4e0d1998c304108ef818055630c2",
+    "examples/link_pred.py": "82aa78f2908c8f54800064736f7e2d55591d50bb6f98391ff9f64a169aa2b74a",
+    "examples/seal_link_pred.py": "143154a905d952bb2e006eb2e713a4e6a38e074c2685ba13995bae300078f6c3"
+  },
+  "definitions": {
+    "examples/autoencoder.py": [
+      "GCNEncoder",
+      "VariationalGCNEncoder"
+    ],
+    "examples/link_pred.py": [
+      "Net"
+    ],
+    "examples/seal_link_pred.py": [
+      "SEALDataset",
+      "DGCNN"
+    ]
+  },
+  "execution": "Use only the named original definitions from hash-verified examples. Skip all module-level dataset, CLI, training and evaluation code. The adapter supplies explicit labels and candidate pairs.",
+  "runtime_verification": "../PROVENANCE.json"
+}

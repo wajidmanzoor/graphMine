@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "728f96de1f4e13d81c859789db1006379bea4884c8ed17f4da1bfd5d88392c5d",
+  "files": {
+    "README.md": "b8cce2097c41d8c7e94f3929e87c08d4479e7615f4dfc878d9c23972d1026d49",
+    "LICENSE.md": "9301effd789307386e3c3cf2d1f0cba0a2a8b24f22e1eee41c2d1658b7a6a2b4",
+    "bMatching.h": "b4fae1f3dc0ec5b0d18b39fa43ec223ce9df79a0d14eeb65b29b88b9186f0579",
+    "mtxReader.h": "fc18c341363ca1de479d2157881ab03cefd0adbf55b83f8c867952135833bcf2",
+    "bSuitor.cpp": "7d82ce7d1f85e70d8087fe3401b27eaba69503a8bd6799a51a954e7742b48c37",
+    "bSuitorD.cpp": "1612a487ec9ebf5401c84fae77c3fbd0f0ab39e76194ff1f8a61bc2f51a0b703"
+  },
+  "patch": "c686a54ccdf7a549a87ea3edc7f4e36de1e85ed3b36c0891e510f4bb222c82e4",
+  "staged_sha256": "1c617bbde9b8f86a77e4b655ecaeb459a48b619d31a03ec42630368eaf751387"
+}

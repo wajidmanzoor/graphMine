@@ -48,10 +48,12 @@ def snapshot(build):
     files += sorted((build / "optimization-workers").glob("graphmine-worker-*"))
     files += sorted((build.parent / "workers").glob("graphmine-worker-*"))
     files += sorted((build / "optimization-generated").glob("*.cu"))
+    files += sorted(p for p in (build.parent / "gmatch-generated").glob("*") if p.is_file())
     return {str(path.resolve()): sha(path) for path in files}
 
 
-def validate(build, label, ordinal, output):
+def validate(build, label, ordinal, output, *, report_names=None):
+    """Run complete oracle groups, optionally selecting specific reports by name."""
     before = snapshot(build)
     sources = source_snapshot(build)
     catalog = json.loads(
@@ -238,6 +240,14 @@ def validate(build, label, ordinal, output):
                     [(s, backend) for s in ["contracts", *algorithms, "boundaries"]],
                 )
             )
+    if report_names is not None:
+        selected = set(report_names)
+        unknown = selected.difference(name for name, _, _ in groups)
+        if not selected or unknown:
+            raise ValueError(
+                f"Select at least one valid report for {label}, unknown: {sorted(unknown)}"
+            )
+        groups = [group for group in groups if group[0] in selected]
     for report_name, executable, cases in groups:
         rows = []
         for suite, backend in cases:

@@ -1,6 +1,6 @@
 # Statistics & anomalies
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
 Is this unusual compared with a baseline or a random graph? Detect graph anomalies under an explicit baseline or assess significance against a declared null-model ensemble.
 
@@ -19,19 +19,19 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 
 ## Graph Anomaly Detection {#graph_anomaly_detection}
 
-Rank graph entities by how strongly their declared structural or temporal features deviate from a specified normality reference.
+Rank graph entities against an explicit normality reference. Statistical modes use population or declared location/scale and weighted standardized L1, L2 or maximum deviation, preserving zero-variance failures. Explicit PyGOD modes fit original unsupervised vertex detectors on the declared transductive input graph and score the final model, or replay its saved state on that exact graph. Preserve typed entity IDs, stable score ordering and top-k completeness; scores are relative to the declared baseline, not ground truth.
 
 $$
 a(v)=\operatorname{deviation}(\phi(v),\mathcal R)
 $$
 
-phi is the declared feature vector and R the reference for normal behavior; a score is not proof of wrongdoing.
+phi is the declared feature vector and R the reference for normal behavior; a score is not proof of wrongdoing. Explicit PyGOD methods use a full-graph transductive reference and original learned reconstruction or contrastive scores; their saved model state supports exact-graph replay. Defaults for statistical baselines are unchanged.
 
 **Example question:** “Which vertices are structurally unusual?”
 
 **Input assumptions.** direction: definition dependent; weights: optional; timestamps: optional or required by features; vertex attributes: optional; edge attributes: optional.
 
-**Guarantee.** Exactness means faithful feature and score computation; an anomaly score is relative to normality_reference, not universal ground truth.
+**Guarantee.** Exactness means faithful feature and score computation; an anomaly score is relative to normality_reference, not universal ground truth. PyGOD profiles are learned estimates, with no optimum or ground-truth guarantee. CoLA is the pinned PyGOD neighbor-sampling implementation, not the original paper random-walk variant.
 
 **Required outputs:** `ranked_anomalies`, `scored_entity_count`, `complete`.
 
@@ -39,9 +39,9 @@ phi is the declared feature vector and R the reference for normal behavior; a sc
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-anomalies`](../explorer.md#problem/graph_anomaly_detection) | `cpp` | — | Numerical |
+| [`graph-anomalies`](../explorer.md#problem/graph_anomaly_detection) | `cpp`, `pygod-pygod-python-outlier` (python; optional), `scipy` (python; optional) | — | Numerical |
 
-**`graph-anomalies`** — Native structural and numeric features for vertices, original edge instances or supplied induced subgraphs. Population or explicit location/scale reference; weighted standardized L1, L2 or maximum deviation with declared minimum scale. Recompute scores, preserve zero-variance failures and disclose top-k truncation. Numerical deviation scores are not learned ground truth.
+**`graph-anomalies`** — Rank graph entities against an explicit normality reference. Statistical modes use population or declared location/scale and weighted standardized L1, L2 or maximum deviation, preserving zero-variance failures. Explicit PyGOD modes fit original unsupervised vertex detectors on the declared transductive input graph and score the final model, or replay its saved state on that exact graph. Preserve typed entity IDs, stable score ordering and top-k completeness; scores are relative to the declared baseline, not ground truth.
 
 ### Run it
 
@@ -63,6 +63,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [PyGOD: A Python Library for Graph Outlier Detection](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research 25(141), 2024 · [Author code](https://github.com/pygod-team/pygod).
 - [PyGOD: A Python Library for Graph Outlier Detection](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research 25(141), 2024 · [Author code](https://github.com/pygod-team/pygod).
 - [PyGOD: A Python Library for Graph Outlier Detection](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research 25(141), 2024 · [Author code](https://github.com/pygod-team/pygod).
+- [Original PyGOD DOMINANT, AnomalyDAE and CoLA training/inference](https://jmlr.org/papers/v25/23-0963.html). Journal of Machine Learning Research, 2024 · [Author code](https://github.com/pygod-team/pygod).
 
 ## Null-Model Significance Testing via Degree-Preserving Graph Randomization {#null_model_significance_testing}
 
@@ -86,9 +87,9 @@ This illustrates an upper-tail empirical test; the declared null model, tail, an
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp` | — | Statistical estimate |
+| [`null-model-significance`](../explorer.md#problem/null_model_significance_testing) | `cpp`, `networkx` (python; optional), `networkx-configuration-model-double` (python; optional), `networkx-non-randomness-score` (python; optional) | — | Statistical estimate |
 
-**`null-model-significance`** — Uniform G(n,m), or uniform stub pairing conditioned on simplicity and exact degree invariants. Dense fixed-degree graphs use complement sampling. Preserve direction, discard loops and collapse duplicates. Statistics: triangles, directed triangles, k-cliques, density or a supplied-partition modularity. Report every sample, population standard deviation and declared empirical tail; no hidden pseudocount.
+**`null-model-significance`** — Uniform G(n,m), or uniform stub pairing conditioned on simplicity and exact degree invariants. Dense fixed-degree graphs use complement sampling. Preserve direction, discard loops and collapse duplicates. Statistics: triangles, directed triangles, k-cliques, density or a supplied-partition modularity. Report every sample, population standard deviation and declared empirical tail; no hidden pseudocount. Explicit NetworkX double_edge_swap restarts from the observed undirected graph for m successful swaps per sample, without a uniformity guarantee. The non_randomness statistic checks each spectral score against the largest k eigenvalues.
 
 ### Run it
 
@@ -107,4 +108,4 @@ The [problem details](../explorer.md#problem/null_model_significance_testing) li
 
 These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
 
-This utility group has no separate research-paper entry in the catalog.
+- configuration_model, double_edge_swap, gnm_random_graph — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).

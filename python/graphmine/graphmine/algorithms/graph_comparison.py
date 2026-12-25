@@ -13,7 +13,6 @@ from copy import deepcopy
 from fractions import Fraction
 from itertools import combinations, pairwise
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -80,6 +79,8 @@ def _label(record, fields, ignore):
 
 
 def _normalize(graph, args, work):
+    import networkx as nx
+
     raw = graph.to_canonical()
     result = (
         nx.DiGraph(backend="networkx")
@@ -150,6 +151,8 @@ def _data(graph):
 
 
 def _label_matching(a, b, work):
+    import networkx as nx
+
     pairs = nx.Graph(backend="networkx")
     left = [(0, u) for u in a]
     pairs.add_nodes_from(left)
@@ -165,6 +168,8 @@ def _label_matching(a, b, work):
 
 
 def _matcher(host, pattern, work):
+    import networkx as nx
+
     def match(first, second):
         work.tick()
         return first["label"] == second["label"]
@@ -239,6 +244,8 @@ def _mapping_cost(a, b, mapping, costs):
 def _edit_optimum(a, b, costs, work):
     # A label-compatible matching supplies a feasible incumbent. If both graphs
     # are edgeless, it is also optimal for the specified replacement cost.
+    import networkx as nx
+
     incumbent = _label_matching(a, b, work)
     upper = _mapping_cost(a, b, incumbent, costs)
     if not upper or not a.graph["edge_rows"] and not b.graph["edge_rows"]:
@@ -434,6 +441,7 @@ def _edit_script(a, b, mapping, costs, work):
     description="Exact reference edit distance between simple directed/undirected graphs using NetworkX rational shortest paths over partial correspondences. Exact vertex-label replacement costs insertion+deletion; equal selected labels cost zero. Edge relabeling competes with deletion+insertion. Weights/times/unselected attributes are ignored. Returns an ordered edit script on normalized graphs with stable handles and original IDs. Exponential work is budgeted; no timed-out or approximate result is advertised as optimal.",
     parameters={
         **_PARAMETERS,
+        "solution_quality": P("string", "exact", choices=("exact",)),
         "edit_costs": P(
             "object",
             {},

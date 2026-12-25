@@ -26,11 +26,13 @@
       "name": "objective",
       "type": "enum",
       "required": false,
-      "description": "Optimization direction.",
+      "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality.",
       "default": "minimum",
       "allowed_values": [
         "minimum",
-        "maximum"
+        "maximum",
+        "random_uniform",
+        "random_product"
       ]
     },
     {
@@ -39,6 +41,13 @@
       "required": false,
       "description": "Reject disconnected graphs when true.",
       "default": false
+    },
+    {
+      "name": "seed",
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "description": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
     }
   ],
   "required_outputs": [
@@ -68,7 +77,8 @@
   "validation_rules": [
     "Selected edges are acyclic and preserve each input connected component.",
     "Edge count equals vertex count minus component count.",
-    "Compare objective with a Kruskal oracle."
+    "Compare objective with a Kruskal oracle.",
+    "Select explicit NetworkX mode for its distinct mathematical output; other backends reject unsupported modes."
   ],
   "edge_cases": [
     "Negative weights are valid.",
@@ -87,5 +97,8 @@
       "peak host memory",
       "peak device memory"
     ]
+  },
+  "extension_profiles": {
+    "networkx": "The minimum/maximum objectives remain optimization problems. Explicit random_uniform samples uniformly from normalized simple spanning trees; random_product samples in proportion to the product of positive normalized edge weights. NetworkX sampling requires a nonempty connected undirected graph, drops loops and keeps the minimum parallel weight. seed controls replay; sampled results do not claim weight optimality."
   }
 }

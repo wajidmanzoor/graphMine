@@ -1,0 +1,17 @@
+{
+  "source_url": "https://github.com/pnnl/ripples",
+  "commit": "82b20dc261ea8d097ecd31c2d2ad07c218abc488",
+  "archive_url": "https://codeload.github.com/pnnl/ripples/tar.gz/82b20dc261ea8d097ecd31c2d2ad07c218abc488",
+  "archive_sha256": "0deb9bd5e518a0e040488797da5fa54909430dc16b911b2d8191e695771577ab",
+  "snapshot": "problems/_sources/curipples-82b20dc261ea",
+  "license": "LicenseRef-Ripples",
+  "license_file": "problems/_sources/curipples-82b20dc261ea/LICENSE.rst",
+  "license_note": "Battelle three-clause Ripples notice including the specific name-use restriction in LICENSE.rst. Preserve the notice and the separate pinned dependency notices.",
+  "entrypoint": "ripples::IMM with omp_parallel_tag, one GPU ICStreamingGenerator or LTStreamingGenerator, then ripples::simulate on an independent TRNG stream",
+  "scope": "Explicit solution_quality=heuristic. One CUDA reverse-sampling worker, original parallel IMM host seed selection and separate CPU holdout simulation. Directed graphs with 2..256 vertices for independent cascade or 2..8 for random linear thresholds. Up to 16 seeds, fewer than the vertex count. Exact float32 normalized probabilities. No fixed thresholds, multi-GPU claim or approximation guarantee.",
+  "dependencies": "library/third_party/ripples/PROVENANCE.json",
+  "patches": [
+    "In the build copy clamp two final GPU batch iterator increments before advancing, preserving the original end-of-batch boundary.",
+    "Use copy initialization for two per-lane TRNG engine copies in CUDA fused BFS. Direct initialization selects an explicit host-only seeding constructor in this toolkit. Keep the original jump offsets and sampling tests."
+  ]
+}

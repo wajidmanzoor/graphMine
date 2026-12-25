@@ -1,0 +1,9 @@
+{
+  "commit": "6697fcbe5bd957fbe1aa7f20bee725bdc1dc4dc7",
+  "archive_sha256": "939b23b7a68f9a73e2d71697810e5b7dd276ab0e9aa1a389406956cae8cb7fc5",
+  "files": {
+    "CN/gpu_partition.cu": "1875b1a8a501009d94b846c18122d6274646b519421bcce9c1cfcf6cb02ae7bd",
+    "LICENSE": "0e11214aa84182701a9dd60d0fb374780d1d5c61b4a642e1ba348d9f6f39636a",
+    "README.md": "80c6b67a4d0ff66b0d881726c0997a55aaff9754a048fb4afb207dab18a2b9ca"
+  }
+}

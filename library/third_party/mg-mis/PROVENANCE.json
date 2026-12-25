@@ -1,0 +1,14 @@
+{
+  "source_url": "https://github.com/burtscher/MG-MIS",
+  "commit": "db7fb2355ac68c3cf96dd2b672ead516c33bf50f",
+  "snapshot": "problems/_sources/mg_mis-db7fb2355ac6",
+  "archive_url": "https://codeload.github.com/burtscher/MG-MIS/tar.gz/db7fb2355ac68c3cf96dd2b672ead516c33bf50f",
+  "license": "BSD-3-Clause",
+  "license_file": "problems/_sources/mg_mis-db7fb2355ac6/LICENSE",
+  "license_note": "BSD-3-Clause in LICENSE and both compiled files. Install the original copyright and disclaimer.",
+  "scope": "Explicit MG-MIS single-device execution on undirected graphs with 1..1000000 vertices and at most 8000000 normalized arcs. Drop loops, ignore weights and collapse duplicate edges. Use original hash priorities without a user seed. Verify independence and maximality including isolates. No maximum-cardinality or multi-GPU claim.",
+  "entrypoint": "MG-MIS_10.cu::runLocalRound, computeMIS1 and checkIfWorkLeft",
+  "patches": [],
+  "build": "Compile the unmodified solver definitions before the benchmark main. Retain the original 512-thread blocks and two computeMIS1 calls per local round.",
+  "adapter": "One device with a single partition containing all vertices. Every neighbor is local. Use original status initialization, priority comparison and flag check until convergence. No exchange with peer GPUs. Return only original in-status IDs. The common native runtime rejects unresolved, adjacent or non-dominating memberships."
+}

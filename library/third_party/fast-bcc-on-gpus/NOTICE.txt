@@ -1,0 +1,6 @@
+Fast-BCC-Filter
+
+https://github.com/Abhijeetkumar96/FAST-BCC-on-GPUs
+147db596535064ee6ea43efbcab315d5b224a1a6
+
+No upstream license file was found. Use the existing research snapshot only in an explicitly enabled private local build. No redistribution permission is assumed.

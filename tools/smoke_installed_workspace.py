@@ -166,6 +166,7 @@ def check(repository, output):
                         "problem": "maximal-cliques",
                         "input": {"input": "main"},
                         "parameters": {},
+                        "bindings": {},
                     }
                 ],
             }
@@ -179,7 +180,8 @@ def check(repository, output):
                     "inputs": {"main": {"file_id": imported["id"], "kind": "graph"}},
                 },
             ).json()
-            assert record["status"] == "awaiting_review" and not runtime.analytics.tasks
+            assert (record["mode"], record["status"], record["approved_hash"]) == ("expert", "ready", None)
+            assert not runtime.analytics.tasks
             request(
                 "POST",
                 f"/api/workflows/{record['id']}/run",
@@ -216,9 +218,7 @@ def check(repository, output):
                 201,
                 json={"inputs": {"main": {"file_id": imported["id"], "kind": "graph"}}},
             ).json()
-            assert reused["status"] == "awaiting_review" and not reused.get(
-                "approved_hash"
-            )
+            assert (reused["mode"], reused["status"], reused["approved_hash"]) == ("expert", "ready", None)
             report["checks"]["template_review"] = True
             raw = request("GET", f"/api/workflows/{record['id']}/report").content
             with zipfile.ZipFile(io.BytesIO(raw)) as bundle:

@@ -1,0 +1,11 @@
+{
+  "commit": "1fd136a12c7a073ac686d197a2397cd36e975973",
+  "source_url": "https://github.com/iwiwi/pruned-landmark-labeling",
+  "archive_url": "https://codeload.github.com/iwiwi/pruned-landmark-labeling/tar.gz/1fd136a12c7a073ac686d197a2397cd36e975973",
+  "archive_sha256": "8bf954ce016adcfe13ca0c725b98f82c8fbad066fe8e6836a9fed22bc684378e",
+  "license": "BSD-3-Clause",
+  "license_file": "upstream/src/pruned_landmark_labeling.h",
+  "source_form": "unchanged pinned upstream snapshot",
+  "patches": [],
+  "license_note": "Full BSD-3-Clause permission and notice are embedded in the unchanged header; CSV no-license-file classification corrected."
+}

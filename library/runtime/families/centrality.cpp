@@ -1,9 +1,11 @@
+#include "thirdparty/gunrock.hpp"
 #include <algorithm>
 #include <cmath>
 #include <numeric>
 #include <set>
 
 #include "internal.hpp"
+#include "thirdparty/graphblast.hpp"
 #include "view_profiles.hpp"
 
 namespace graphmine::runtime {
@@ -55,12 +57,59 @@ WeightedGraph rank_input(const Graph& graph, const ViewProfile& profile, bool we
 struct RankResult {
   std::vector<double> values;
   double residual = 0;
+  json::object upstream;
 };
 RankResult rank(WeightedGraph input, const std::vector<double>& teleport,
                 const std::vector<double>& dangling, double alpha, double tolerance,
-                std::uint64_t iterations, const std::string& backend, int device, Work& work) {
+                std::uint64_t iterations, const std::string& backend, int device, Work& work,
+                bool personalized = false) {
   const auto n = input.rows.size();
   if (!n) return {};
+  std::vector<double> external_scores;
+  json::object upstream;
+  if (backend == "graphblast") {
+    const auto seed = std::find(teleport.begin(), teleport.end(), 1.0);
+    if (seed == teleport.end() || input.directed || !(alpha > 0 && alpha < 1))
+      throw Failure("unsupported_input", "GraphBLAST LGC requires a single seed and undirected topology with restart in (0,1)");
+    std::size_t arcs = 0;
+    for (const auto& row : input.rows) {
+      if (row.empty()) throw Failure("unsupported_input", "GraphBLAST LGC requires positive degree at every vertex");
+      arcs += row.size();
+    }
+    const auto epsilon = std::min(1e-7, tolerance / (8 * arcs));
+    auto lgc = graphblast_call(input, "lgc", seed - teleport.begin(), 0, device, work, iterations, 1 - alpha, epsilon);
+    if (lgc.pending)
+      throw Failure("convergence_failure", "GraphBLAST LGC exhausted max_iterations with a nonempty frontier");
+    upstream = {{"solver", "graphblas::algorithm::lgc"}, {"arithmetic", "upstream_float32"},
+                {"lazy_restart_probability", (1 - alpha) / (1 + alpha)}, {"degree_threshold_factor", epsilon},
+                {"iterations", lgc.iterations}, {"pending_frontier", lgc.pending}, {"termination", "empty_frontier"}};
+    external_scores = std::move(lgc.values);
+  } else if (backend == "gunrock") {
+    if (!(alpha > 0 && alpha < 1) || tolerance < 1e-12)
+      throw Failure("unsupported_input", "Gunrock requires 0 < damping < 1 and tolerance >= 1e-12");
+    GunrockOptions options;
+    options.iterations = iterations;
+    options.alpha = alpha;
+    options.threshold = std::min(1e-6, tolerance / (4 * n));
+    if (personalized) {
+      const auto seed = std::find(teleport.begin(), teleport.end(), 1.0);
+      if (seed == teleport.end()) throw Failure("unsupported_input", "Gunrock PPR requires a single seed");
+      options.source = seed - teleport.begin();
+      // The original PPR operator deposits 2a/(1+a) and propagates (1-a)/(1+a).
+      options.alpha = (1 - alpha) / (1 + alpha);
+      std::size_t arcs = 0;
+      for (const auto& row : input.rows) {
+        if (row.empty()) throw Failure("unsupported_input", "Gunrock PPR requires positive outdegree");
+        arcs += row.size();
+      }
+      options.threshold = std::min(1e-7, tolerance / (8 * arcs));
+    }
+    auto raw = gunrock_call(input, personalized ? "ppr" : "pr", device, work, options);
+    external_scores = std::move(raw.values);
+    upstream = {{"solver", personalized ? "gunrock::ppr" : "gunrock::pr"}, {"arithmetic", "upstream_float64"},
+                {"upstream_alpha", options.alpha}, {"upstream_threshold", options.threshold},
+                {"iterations", raw.steps}, {"termination", personalized ? "empty_frontier" : "maximum_change_below_threshold"}};
+  }
   // Scale each row first. Long-double sums avoid overflow when several finite
   // outgoing weights are close to DBL_MAX. Both solvers see these same values.
   for (auto& row : input.rows) {
@@ -97,8 +146,28 @@ RankResult rank(WeightedGraph input, const std::vector<double>& teleport,
   };
   const double accepted = std::max(tolerance, 1e-12);
   std::vector<double> values(n, 1.0 / n);
-  if (alpha == 0)
+  if (!external_scores.empty())
+    values = std::move(external_scores);
+  else if (alpha == 0)
     values = teleport;
+  else if (backend == "lagraph") {
+    if(tolerance<1e-6 || iterations>INT32_MAX)throw Failure("unsupported_input","LAGraph float32 PageRank requires tolerance>=1e-6 and int32 iterations");
+    auto unit=input;
+    for(auto& row:unit.rows)for(auto& arc:row) {
+      if(std::abs(arc.weight-1.0/row.size())>1e-12)throw Failure("unsupported_input","LAGraph PageRank requires uniform outgoing transitions");
+      arc.weight=1;
+    }
+    const auto result=lagraph_call(unit,false,"pagerank",{{"alpha",alpha},{"tolerance",tolerance/10},{"max_iterations",iterations}},work);
+    values.clear();double mass=0;
+    for(const auto& x:result.at("values").as_array()){auto value=number(x,"PageRank");values.push_back(value);mass+=value;}
+    require(std::isfinite(mass)&&mass>0,"Invalid LAGraph PageRank mass");
+    for(auto& value:values)value/=mass;
+  }
+  else if (backend == "networkit") {
+    for(VertexIndex v=0;v<n;++v) require(std::abs(teleport[v]-1./n)<1e-15 && std::abs(dangling[v]-1./n)<1e-15,"NetworKit PageRank supports uniform teleport and dangling distributions");
+    const auto result=networkit_call(input,true,"pagerank",{{"alpha",alpha},{"tolerance",tolerance/10},{"max_iterations",iterations}},work);
+    values.clear();for(const auto& value:result.at("scores").as_array())values.push_back(number(value,"PageRank"));
+  }
   else if (backend != "cpp")
     values = cugraph_pagerank(input, teleport, alpha, tolerance, iterations, device, work);
   else {
@@ -124,6 +193,18 @@ RankResult rank(WeightedGraph input, const std::vector<double>& teleport,
     require(std::isfinite(value) && value >= 0, "PageRank returned an invalid score");
     mass += value;
   }
+  if (backend == "gunrock" && !personalized) {
+    // pr.hxx stores the dangling sum in a float. Both that contribution and
+    // teleportation are uniform, so unit-mass output normalization preserves
+    // the score ratios. Check the resulting fixed point independently below.
+    if (!std::isfinite(mass) || std::abs(mass - 1) > 1e-6)
+      throw Failure("convergence_failure", "Gunrock PageRank mass drift exceeds the conversion limit");
+    upstream["arithmetic"] = "float64 scores, float32 dangling sum and stopping statistic";
+    upstream["raw_mass"] = static_cast<double>(mass);
+    upstream["output_normalization"] = "divide by raw mass";
+    for (auto& value : values) value = static_cast<double>(value / mass);
+    mass = std::accumulate(values.begin(), values.end(), 0.L);
+  }
   if (std::abs(mass - 1) > std::max(accepted, 1e-10))
     throw Failure("convergence_failure", "PageRank probability mass is not one");
   const auto next = step(values);
@@ -133,7 +214,8 @@ RankResult rank(WeightedGraph input, const std::vector<double>& teleport,
   if (residual > accepted)
     throw Failure("convergence_failure",
                   "PageRank fixed-point residual exceeds the requested tolerance");
-  return {std::move(values), static_cast<double>(residual)};
+  if (!upstream.empty()) upstream["mass_error"] = static_cast<double>(std::abs(mass - 1));
+  return {std::move(values), static_cast<double>(residual), std::move(upstream)};
 }
 json::object score_output(const Graph& graph, const RankResult& computed, json::object parameters,
                           double alpha, double tolerance) {
@@ -143,16 +225,17 @@ json::object score_output(const Graph& graph, const RankResult& computed, json::
         json::object{{"vertex", id_json(graph.external_id(v))}, {"score", computed.values[v]}});
   auto port = result_port("vertex_scores", rows);
   port["score_field"] = "score";
+  auto diagnostics = computed.upstream;
+  diagnostics["fixed_point_residual_l1"] = computed.residual;
+  diagnostics["l1_error_bound"] = computed.residual / (1 - alpha);
+  diagnostics["tolerance"] = tolerance;
+  diagnostics["accepted_residual"] = std::max(tolerance, 1e-12);
   return {{"parameters", parameters},
           {"result", {{"vertices", rows}}},
           {"ports", {{"scores", port}}},
           {"complete", true},
           {"quality", "numerical"},
-          {"diagnostics",
-           {{"fixed_point_residual_l1", computed.residual},
-            {"l1_error_bound", computed.residual / (1 - alpha)},
-            {"tolerance", tolerance},
-            {"accepted_residual", std::max(tolerance, 1e-12)}}}};
+          {"diagnostics", std::move(diagnostics)}};
 }
 void validate(double alpha, double tolerance, std::uint64_t iterations) {
   require(alpha >= 0 && alpha < 1, "PageRank alpha must be in [0, 1)");
@@ -162,7 +245,8 @@ void validate(double alpha, double tolerance, std::uint64_t iterations) {
 
 json::object pagerank(const Graph& graph, const json::object& args, const std::string& backend,
                       int device, Work& work) {
-  fields(args, {"alpha", "tolerance", "max_iterations", "weight_mode"});
+  fields(args, {"alpha", "tolerance", "max_iterations", "weight_mode", "ranking_model"});
+  require(!args.contains("ranking_model") || string(args.at("ranking_model"), "ranking_model") == "pagerank", "BiRank requires its explicitly selected Python backend");
   const auto alpha = args.contains("alpha") ? number(args.at("alpha"), "alpha") : 0.85;
   const auto tolerance =
       args.contains("tolerance") ? number(args.at("tolerance"), "tolerance") : 1e-9;
@@ -172,6 +256,7 @@ json::object pagerank(const Graph& graph, const json::object& args, const std::s
       args.contains("weight_mode") ? string(args.at("weight_mode"), "weight_mode") : "unweighted";
   require(mode == "unweighted" || mode == "edge_weight", "Unknown weight_mode");
   validate(alpha, tolerance, iterations);
+  if(backend=="lagraph" && mode!="unweighted")throw Failure("unsupported_input","LAGraph PageRank supports unweighted input only");
   work.output(graph.vertex_count());
   const auto& profile = mode == "edge_weight" ? pagerank_edge_weight : pagerank_unweighted;
   const auto input = rank_input(graph, profile, mode == "edge_weight", "outgoing", backend, work);
@@ -275,7 +360,7 @@ json::object personalized_pagerank(const Graph& graph, const json::object& args,
   }
   if (policy != "redistribute_uniformly") dangling = teleport;
   const auto computed =
-      rank(input, teleport, dangling, alpha, tolerance, iterations, backend, device, work);
+      rank(input, teleport, dangling, alpha, tolerance, iterations, backend, device, work, true);
   auto output = score_output(graph, computed,
                              {{"seed_vertices", seed_ids},
                               {"restart_probability", restart},
@@ -299,6 +384,7 @@ json::object personalized_pagerank(const Graph& graph, const json::object& args,
   for (const auto v : order)
     ranking.push_back(
         json::object{{"vertex", id_json(graph.external_id(v))}, {"score", computed.values[v]}});
+  if (backend == "graphblast" || backend == "gunrock") output["quality"] = "approximate";
   output.at("result").as_object()["ranking"] = ranking;
   return output;
 }

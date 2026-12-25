@@ -1,12 +1,33 @@
 # Python bindings
 
-Use Python to pass structured requests to the compiled library.
+Use Python to discover the shared catalog and execute an explicit backend.
+The default policy for existing problems continues to select native backends.
 
 Install the package after [building the native runtime](install.md):
 
 ```sh
 python -m pip install -e python/graphmine
 ```
+
+`python -m graphmine catalog` prints Python registry metadata without importing
+optional algorithm packages. `graphmine.list_algorithms()` returns shared problem
+contracts with native and non-native backend declarations. Optional dependencies
+and matching correctness evidence determine availability separately.
+
+```python
+import graphmine
+
+result = graphmine.run("triangle-counting", graph, backend="networkx",
+                       parameters={"mode": "count"}, device="cpu")
+print(result["backend"])  # runtime, library, version, quality and source revision
+```
+
+The explicit example requires the existing `graphmine[reference]` dependencies.
+It raises an availability error if its provider is absent. A requested backend
+is never substituted. The `cugraph` Python GPU ID is distinct from native
+`libcugraph`. The package can still be imported without optional extras.
+
+The lower-level native binding remains available:
 
 Give the binding an explicit shared-library path:
 

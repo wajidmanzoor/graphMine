@@ -1,8 +1,8 @@
 # Learning & embeddings
 
-Find the right topic in this family, understand its contract, and choose a compiled problem to run.
+Find the right topic in this family, understand its contract, and choose a registered backend to run.
 
-Learn from features and labels, or learn vectors for vertices or triples. Train vertex, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.
+Learn from features and labels, or learn vectors for vertices or triples. Train vertex, link, graph or hypergraph predictors, condense training data, infer locations under a declared model, or learn node and knowledge-graph embeddings. Hypergraph inputs are an eligibility requirement, not a separate family.
 
 **Start with this question:** Learn from features and labels, or learn vectors for vertices or triples.
 
@@ -21,6 +21,7 @@ Here, $G=(V,E)$ denotes the input graph, $S$ a vertex subset, and $G[S]$ its ind
 - [Graph-Based Geolocation](#graph_based_geolocation)
 - [Node Embedding](#node_embedding)
 - [Knowledge-Graph Embedding](#knowledge_graph_embedding)
+- [Predict missing links with a trained graph neural network](#gnn_link_prediction)
 
 ## Node Classification and Regression {#node_classification_regression}
 
@@ -44,9 +45,9 @@ The declared graph model produces labels or numerical targets; held-out evaluati
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp` | — | Learned estimate |
+| [`node-learning`](../explorer.md#problem/node_classification_regression) | `cpp`, `dgl-gcn-graphsage-gat` (python; optional), `networkx` (python; optional), `pyg-gcn-graphsage-gat` (python; optional), `pyg-sgconv` (python; optional) | — | Learned estimate |
 
-**`node-learning`** — Native simplified graph convolution: declared mean-message layers, then a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.
+**`node-learning`** — Explicit architecture selects native sgc, PyG gcn/graphsage/gat/sgconv, DGL dgl_gcn/dgl_graphsage/dgl_gat, or NetworkX harmonic_function/local_global_consistency. Native sgc uses mean-message layers and a trained linear softmax or scalar regression readout. Numeric vertex_features and training_labels use objects containing typed {vertex,value} rows. Disjoint train/validation/test IDs; preprocessing and loss use training labels only. Transductive unlabeled features/topology are explicit. Saved coefficients, split metrics, objective and convergence status; one self message, collapsed parallels, weights ignored.
 
 ### Run it
 
@@ -68,6 +69,10 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907). ICLR 2017, 2016 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Graph Attention Networks](https://arxiv.org/abs/1710.10903). ICLR 2018, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 - [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216). NeurIPS 2017, 2017 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- [Pinned PyTorch Geometric node-learning pyg-gcn-graphsage-gat](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- [Pinned PyTorch Geometric node-learning pyg-sgconv](https://github.com/pyg-team/pytorch_geometric). PyTorch Geometric 2.9.0 source pin, 2026 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- [Pinned DGL node-learning](https://github.com/dmlc/dgl). DGL2.5 pinned original CPU build, 2026 · [Author code](https://github.com/dmlc/dgl).
+- Harmonic function / label spreading (no training) — NetworkX. Pinned NetworkX source, 2026 · [Author code](https://github.com/networkx/networkx).
 
 ## Graph Classification and Regression {#graph_classification_regression}
 
@@ -91,9 +96,9 @@ Each graph receives a categorical or numerical prediction.
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-learning`](../explorer.md#problem/graph_classification_regression) | `cpp` | — | Learned estimate |
+| [`graph-learning`](../explorer.md#problem/graph_classification_regression) | `cpp`, `pyg` (python; optional), `pytorch-geometric-hierarchical-representation-learning` (python; optional), `pytorch-geometric-how-powerful-are` (python; optional), `pytorch-geometric-self-attention-pooling` (python; optional) | — | Learned estimate |
 
-**`graph-learning`** — Native independent per-graph mean message passing, sum/mean pooling, and trained linear softmax or scalar regression readout. Structural [one,in-degree,out-degree] or declared attribute features; empty graphs pool to zeros. graph_labels uses typed {graph,value} rows. Train-only fitted preprocessing and supervised loss, disjoint graph splits and saved model state. Weights ignored; no cross-graph edges.
+**`graph-learning`** — Independent graph predictors with explicit architecture: native mean_graph_convolution preserves mean message passing, sum/mean pooling and linear classification/regression. Optional original PyG mean GraphConv, DiffPool, GIN and SAGPool classifiers require explicit named architectures and nonempty graphs. Structural [one,in-degree,out-degree] or attribute features; disjoint graph splits, train-only fitted preprocessing and supervised loss, saved model state and held-out metrics. Weights ignored; no cross-graph edges.
 
 ### Run it
 
@@ -124,7 +129,7 @@ $$
 \hat y_v=f_\theta(H,X)_v
 $$
 
-H preserves hyperedge incidence; predictions follow the declared hypergraph model.
+H preserves hyperedge incidence; predictions follow the declared hypergraph model. Optional DHG models dhg_hnhn/dhg_hypergcn/dhg_hgnn are original two-layer CPU float32 classifiers with unit distinct hyperedges and explicit train-only labels. HyperGCN alone applies its declared original feature-dependent pair/mediator projection. Native hgnn-linear-v1 defaults and regression remain unchanged.
 
 **Example question:** “Predict vertex labels using these multiway relationships.”
 
@@ -138,7 +143,7 @@ H preserves hyperedge incidence; predictions follow the declared hypergraph mode
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`hypergraph-node-learning`](../explorer.md#problem/hypergraph_node_learning) | `cpp` | — | Learned estimate |
+| [`hypergraph-node-learning`](../explorer.md#problem/hypergraph_node_learning) | `cpp`, `deephypergraph-hnhn-hypergraph-networks` (python; optional), `deephypergraph-hypergcn-new-method` (python; optional), `deephypergraph-hypergraph-neural-networks` (python; optional) | — | Learned estimate |
 
 **`hypergraph-node-learning`** — Native hgnn-linear-v1: weighted hyperedge feature means followed by normalized vertex incidence means and a trained linear softmax/regression layer. No pairwise projection. Isolates retain features, singleton edges remain. Feature, target and split attributes are explicit; only train labels fit parameters or preprocessing. Record model state, finite predictions and metrics with split denominators. Optional model_parameters declare layers and optimizer settings.
 
@@ -162,6 +167,9 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Hypergraph Neural Networks](https://arxiv.org/abs/1809.09401). AAAI 2019, 2018 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
 - [HNHN: Hypergraph Networks with Hyperedge Neurons](https://arxiv.org/abs/2006.12278). Research preprint, 2020 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
 - [HyperGCN: A New Method of Training Graph Convolutional Networks on Hypergraphs](https://papers.nips.cc/paper/2019/hash/1efa39bcaec6f3900149160693694536-Abstract.html). NeurIPS 2019, 2019 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
+- [HNHN: Hypergraph Networks with Hyperedge Neurons](https://arxiv.org/abs/2006.12278). Research preprint, 2020 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
+- [HyperGCN: A New Method of Training Graph Convolutional Networks on Hypergraphs](https://papers.nips.cc/paper/2019/hash/1efa39bcaec6f3900149160693694536-Abstract.html). NeurIPS 2019, 2019 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
+- [Hypergraph Neural Networks](https://arxiv.org/abs/1809.09401). AAAI 2019, 2018 · [Author code](https://github.com/iMoonLab/DeepHypergraph).
 
 ## Learned Graph Condensation {#graph_condensation}
 
@@ -185,9 +193,9 @@ The smaller synthetic graph targets supervised utility; it is not an exact topol
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-condensation`](../explorer.md#problem/graph_condensation) | `cpp` | — | Learned estimate |
+| [`graph-condensation`](../explorer.md#problem/graph_condensation) | `cpp`, `graphslim` (python; optional) | — | Learned estimate |
 
-**`graph-condensation`** — Native gradient_matching_linear_sgc_v1 matches training softmax gradients at zero readout parameters. Learn synthetic features and fix class-balanced labels on declared edgeless adjacency; this is not graph coarsening. Original weighted SGC features use summed parallel weights plus self messages; reject original loops. Budget must cover training classes and not exceed training vertices. Train labels only, explicit transductive features/topology, new synthetic IDs. Evaluate full versus synthetic training on held-out original labels over declared seeds; report objective and utility variance.
+**`graph-condensation`** — Learn features for a budgeted synthetic graph and measure held-out classification utility against training on the original graph. Use undirected nonnegative weights, sum parallel edges and reject loops. Only training labels enter fitting. Synthetic vertices have fresh IDs and fixed class labels. Native gradient_matching_linear_sgc_v1 matches softmax gradients at zero parameters on edgeless synthetic data using transductive SGC features. The explicit GraphSlim CPU backend fits on the training subgraph. GCond and DosCond learn weighted adjacency. GCDM uses identity propagation.
 
 ### Run it
 
@@ -224,7 +232,7 @@ Coordinates are inferred from the declared graph model and known locations; they
 
 **Input assumptions.** direction: method declared; weights: optional nonnegative; timestamps: ignored; vertex attributes: required seed locations and method specific features; edge attributes: optional method specific features.
 
-**Guarantee.** Estimates are model-dependent; graph layout coordinates are not geographic predictions.
+**Guarantee.** Estimates depend on the specified model. Supervised profiles use only graph degrees as features and train on this graph. The fixed epoch count provides no convergence or accuracy guarantee.
 
 **Required outputs:** `locations`, `confidence`, `converged`.
 
@@ -232,9 +240,9 @@ Coordinates are inferred from the declared graph model and known locations; they
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`graph-geolocation`](../explorer.md#problem/graph_based_geolocation) | `cpp` | — | Heuristic |
+| [`graph-geolocation`](../explorer.md#problem/graph_based_geolocation) | `cpp`, `gt-geo` (python; optional), `hb-geo` (python; optional) | `gunrock` | Heuristic |
 
-**`graph-geolocation`** — Native spatial propagation by sequential discrete geodesic median coordinate descent. Minimize positive edge weight times spherical distance, restricting coordinates to seed locations in each connected component. Undirected nonnegative input, reject loops, sum parallels. Fixed seeds remain exact; seedless components remain unresolved. Haversine handles the antimeridian; report dispersion, stopping status and optional held-out geodesic errors. No supervised model or calibrated confidence claim.
+**`graph-geolocation`** — Native geodesic median propagation minimizes weighted spherical distance over seed locations in each component. Use undirected nonnegative input, reject loops and sum parallel weights. Seedless components remain unresolved. Explicit gunrock_spatial_median estimates from adjacent fixed seeds at unit strengths with no adjacent unknowns and no convergence claim. Explicit hb-geo and gt-geo fit a CPU model on one simple connected unit graph using degree features and training-only normalization. Report neighbor dispersion and optional held-out haversine errors. Estimates have no accuracy or calibration guarantee.
 
 ### Run it
 
@@ -259,19 +267,19 @@ These papers study this topic. A paper or linked repository does not by itself e
 
 ## Node Embedding {#node_embedding}
 
-Learn a vector for every vertex under a declared graph representation-learning objective.
+Learn vertex vectors under an explicit graph-context objective. Existing native LINE, DeepWalk and node2vec modes use fixed contexts, full-softmax cross entropy and L2 regularization with declared weighted projection. Explicit pyg_sgns_tied uses original PyG Node2Vec with sampled negatives, SparseAdam and a tied table. The pyg backend uses uniform walks. The pyg-biased-node2vec backend accepts bounded return and outward biases on undirected topology. Explicit graphvite_sgns selects GraphVite CUDA LINE, DeepWalk or biased node2vec with separate source and context tables and sampled logistic loss. Preserve typed vertices and declare context, loop, parallel and dead-end semantics. Report the attained objective or its labeled diagnostic sample; no global optimum or unique embedding claim.
 
 $$
 Z\in\mathbb R^{|V|\times d}
 $$
 
-Each row is a learned vertex representation under the declared embedding objective.
+Each row is a learned vertex representation under the declared embedding objective. Explicit pyg_sgns_tied mode uses original sampled positive/negative logistic losses and a tied table, with p=q=1 CPU walks. Its context_size counts vertices per forward window; native window semantics and full-softmax defaults remain unchanged. General biased Node2Vec and separate DeepWalk source are not claimed.
 
 **Example question:** “Represent each vertex with a vector.”
 
 **Input assumptions.** direction: directed or undirected; weights: optional nonnegative; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
 
-**Guarantee.** Numerical stochastic optimization; no unique embedding or global optimum is implied.
+**Guarantee.** Numerical stochastic optimization; no unique embedding or global optimum is implied. PyG mode reports learned_estimate and a final diagnostic minibatch loss; neither convergence nor a population objective value is claimed. GraphVite reports the observed online loss and the attained diagnostic loss on the final batch. Concurrent GPU updates can vary with scheduling even for a fixed seed.
 
 **Required outputs:** `embeddings`, `training_summary`.
 
@@ -279,9 +287,9 @@ Each row is a learned vertex representation under the declared embedding objecti
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`node-embedding`](../explorer.md#problem/node_embedding) | `cpp` | — | Learned estimate |
+| [`node-embedding`](../explorer.md#problem/node_embedding) | `cpp`, `pyg` (python; optional), `pyg-biased-node2vec` (python; optional) | `graphvite` | Learned estimate |
 
-**`node-embedding`** — Native second-order LINE or DeepWalk/node2vec fixed-window contexts, optimized with full-softmax cross entropy and declared L2 regularization. Weighted outgoing transitions preserve direction unless projection is requested. Explicit loop handling and summed parallel weights; every vertex receives source and context vectors. Report actual context masses, objective, gradient norm, seed and stopping reason; no global optimum or unique embedding claim.
+**`node-embedding`** — Learn vertex vectors under an explicit graph-context objective. Existing native LINE, DeepWalk and node2vec modes use fixed contexts, full-softmax cross entropy and L2 regularization with declared weighted projection. Explicit pyg_sgns_tied uses original PyG Node2Vec with sampled negatives, SparseAdam and a tied table. The pyg backend uses uniform walks. The pyg-biased-node2vec backend accepts bounded return and outward biases on undirected topology. Explicit graphvite_sgns selects GraphVite CUDA LINE, DeepWalk or biased node2vec with separate source and context tables and sampled logistic loss. Preserve typed vertices and declare context, loop, parallel and dead-end semantics. Report the attained objective or its labeled diagnostic sample; no global optimum or unique embedding claim.
 
 ### Run it
 
@@ -303,6 +311,7 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [DeepWalk: Online Learning of Social Representations](https://arxiv.org/abs/1403.6652). KDD 2014, 2014 · [Author code](https://github.com/DeepGraphLearning/graphvite).
 - [LINE: Large-scale Information Network Embedding](https://arxiv.org/abs/1503.03578). WWW 2015, 2015 · [Author code](https://github.com/DeepGraphLearning/graphvite).
 - [node2vec: Scalable Feature Learning for Networks](https://arxiv.org/abs/1607.00653). KDD 2016, 2016 · [Author code](https://github.com/DeepGraphLearning/graphvite).
+- [Original PyG Node2Vec uniform CPU variant](https://arxiv.org/abs/1607.00653). KDD, 2016 · [Author code](https://github.com/pyg-team/pytorch_geometric).
 
 ## Knowledge-Graph Embedding {#knowledge_graph_embedding}
 
@@ -312,7 +321,7 @@ $$
 s(h,r,t)=f(z_h,z_r,z_t)
 $$
 
-The declared embedding model scores typed directed triples; a score is not a verified relationship.
+The declared embedding model scores typed directed triples; a score is not a verified relationship. Optional PyKEEN supports original TransE, RotatE, ComplEx and DistMult via explicit loss=pykeen_slcwa_softplus. CPU float32/complex64; complex coordinates are interleaved real/imaginary pairs. Native fixed-negative DistMult defaults remain unchanged.
 
 **Example question:** “Score candidate relationships in this knowledge graph.”
 
@@ -326,9 +335,9 @@ The declared embedding model scores typed directed triples; a score is not a ver
 
 | Problem | CPU | GPU | Quality |
 | --- | --- | --- | --- |
-| [`knowledge-graph-embedding`](../explorer.md#problem/knowledge_graph_embedding) | `cpp` | — | Learned estimate |
+| [`knowledge-graph-embedding`](../explorer.md#problem/knowledge_graph_embedding) | `cpp`, `dgl-ke` (python; optional), `pykeen-distmult` (python; optional), `pykeen-transe-rotate-complex` (python; optional) | — | Learned estimate |
 
-**`knowledge-graph-embedding`** — Native DistMult with mean logistic loss over declared training positives and fixed sampled corruptions, plus L2 regularization. Relations come only from the training split; duplicate triples collapse, distinct relation identities and self triples remain. Validation never affects fitting. Report entity/relation parameters, training examples and filtered head/tail ranking metrics with average ties; no unseen-relation inference.
+**`knowledge-graph-embedding`** — Train on declared directed triples. Preserve relation identities, self triples and isolated entities. Collapse duplicate triples. Validation uses known relations and never affects fitting. Native DistMult uses logistic loss on fixed corruptions plus L2. Explicit PyKEEN and DGL-KE backends offer TransE, RotatE, ComplEx and DistMult. DGL-KE uses alternating head and tail corruptions with row-wise AdaGrad. Report filtered validation ranks with pessimistic ties for DGL-KE and average ties otherwise.
 
 ### Run it
 
@@ -350,3 +359,51 @@ These papers study this topic. A paper or linked repository does not by itself e
 - [Embedding Entities and Relations for Learning and Inference in Knowledge Bases](https://arxiv.org/abs/1412.6575). ICLR 2015, 2014 · [Author code](https://github.com/awslabs/dgl-ke).
 - [Complex Embeddings for Simple Link Prediction](https://arxiv.org/abs/1606.06357). ICML 2016, 2016 · [Author code](https://github.com/awslabs/dgl-ke).
 - [RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space](https://arxiv.org/abs/1902.10197). ICLR 2019, 2019 · [Author code](https://github.com/awslabs/dgl-ke).
+- [Original PyKEEN TransE, RotatE and ComplEx models and sLCWA training](https://github.com/pykeen/pykeen). Original PyKEEN CPU execution profile, 2026 · [Author code](https://github.com/pykeen/pykeen).
+- [Original PyKEEN DistMult models and sLCWA training](https://github.com/pykeen/pykeen). Original PyKEEN CPU execution profile, 2026 · [Author code](https://github.com/pykeen/pykeen).
+
+## Predict missing links with a trained graph neural network {#gnn_link_prediction}
+
+Train on an undirected graph of positive links and explicit negative pairs. Reject loops and nonunit weights, collapse parallel edges and retain isolates. Score disjoint candidate nonedges in caller order with typed vertex IDs. Scores are learned estimates with no accuracy or convergence guarantee.
+
+$$
+s(u,v) = \sigma(z_u^\top z_v) \quad\text{or}\quad s(u,v) = \sigma(f_{\mathrm{SEAL}}(G_{u,v}))
+$$
+
+u and v identify a candidate pair. z is the learned vertex representation, using the posterior mean for VGAE. SEAL scores the two-hop enclosing graph after removing the candidate edge. The sigmoid maps the logit to a score between zero and one.
+
+**Example question:** “Which missing links does a graph neural network predict from labeled training pairs?”
+
+**Input assumptions.** direction: undirected; weights: optional unit only; timestamps: ignored; vertex attributes: ignored; edge attributes: ignored.
+
+**Guarantee.** Learned estimates. No accuracy, optimality or convergence guarantee.
+
+**Required outputs:** `pairs`, `training_summary`, `training_pairs`.
+
+### Available problems
+
+| Problem | CPU | GPU | Quality |
+| --- | --- | --- | --- |
+| [`gnn-link-prediction`](../explorer.md#problem/gnn_link_prediction) | `dgl` (python; optional), `pyg` (python; optional) | — | Approximate |
+
+**`gnn-link-prediction`** — Train on an undirected graph of positive links and explicit negative pairs. Reject loops and nonunit weights, collapse parallel edges and retain isolates. Score disjoint candidate nonedges in caller order with typed vertex IDs. Scores are learned estimates with no accuracy or convergence guarantee.
+
+### Run it
+
+Install the selected Python backend and its dependencies. Supply the graph or other input in `INPUT.json` and the problem parameters in `PARAMETERS.json`.
+
+```sh
+graphmine-python run gnn-link-prediction INPUT.json \
+  --parameters PARAMETERS.json --device cpu --backend dgl
+```
+
+The [problem details](../explorer.md#problem/gnn_link_prediction) list required parameters, defaults and output ports.
+
+[Full formal contract](https://github.com/wajidmanzoor/graphMine/blob/main/problems/137_gnn_link_prediction/problem.json)
+
+### Research references
+
+These papers study this topic. A paper or linked repository does not by itself establish support in the compiled runtime.
+
+- [Variational Graph Auto-Encoders (PyTorch Geometric implementation)](https://arxiv.org/abs/1611.07308). arXiv, 2016 · [Author code](https://github.com/pyg-team/pytorch_geometric).
+- [Variational Graph Auto-Encoders (DGL implementation)](https://arxiv.org/abs/1611.07308). arXiv, 2016 · [Author code](https://github.com/dmlc/dgl).

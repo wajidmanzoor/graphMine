@@ -1,0 +1,18 @@
+{
+  "commit": "9adba41659d320ca2fd0e01c6907916db1f4fdf5",
+  "archive_sha256": "a787a4ef5f929fc7e208d5ac6c96acce93d23c600833c66ed5f5c5b35e5538f2",
+  "files": {
+    "LICENSE": "946d645f2361c55c2f34d3bac11193818ad2b60fe1f7cc9863e8e62e7d5f5d65",
+    "README.md": "fac64ae3209abc1717469b58aeee9f4db834a59bdd5f8c890ec082366b596497",
+    "src/BWDWorkList.cuh": "8ce7e292355785a12394230b2bb11d5880c73deaa479e69ac08b19da065a5e49",
+    "src/CSRGraphRep.h": "e06bf66feb11bc9438051ba5ba81a2bad0b0637d7e5d0f24fc1f149050d22afe",
+    "src/Counters.cuh": "f0593272a77aba7547855e4a6da83769cf14af1d3ed72988e0e890f29aa4ce6e",
+    "src/LocalStacks.cuh": "f77a7edf6ad7c058b61c71318352741d18860b47bd1df0ab9b20ecb0cad8f470",
+    "src/compArray.cuh": "2bb8dc2f66840de0780d7ed50199a23bda742a563fe23198809b241c7e062fb2",
+    "src/config.h": "44d8f94d262d674373076dd2df327e6bfa606bb117631ddae692215ffb82c8d3",
+    "src/crown.hpp": "2c8d5afe93179dcf4700fdaa83cb699f9b38585745ca4e795676446aba080647",
+    "src/helperFunctions.cuh": "53518a34b0892f7e697dc15b0b04d6ab33f2196f16833e0e80a1796018131f8d",
+    "src/stack.cuh": "b9e9c83d3c3af8cea9120b4ec4a0ca78cfe1b2ab7d75b01008d00a6d3feacc80"
+  },
+  "build_header_sha256": "9931ed8f9ceeec12c2059e1c3e4c563a061f669f5c92ebda462541372ca39ea5"
+}

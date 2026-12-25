@@ -29,7 +29,7 @@ from graphmine_agent.models import ConversationEvent
 @pytest.mark.parametrize("case", ["planned", "manual", "followup"])
 def test_completed_run_edit_approve_and_answer_stay_in_same_conversation(settings, triangle_graph, monkeypatch, tmp_path, case):
     manual, followup = case == "manual", case == "followup"
-    card = {"id": "k-core", "title": "K core", "description": "Find a core", "family": "cores",
+    card = {"id": "k-core", "title": "K core", "description": "Find a core", "family": "dense",
         "input_kind": "graph", "parameters": {"requested_k": {"kind": "integer", "minimum": 1, "default": 1}},
         "output_ports": {"count": {"type": "scalar"}}, "execution": {"cpu": True, "gpu": False},
         "backends": [], "quality": "exact"}

@@ -1,3 +1,4 @@
+#include "thirdparty/gunrock.hpp"
 #include "learning.hpp"
 
 namespace graphmine::runtime {
@@ -25,8 +26,8 @@ double geodesic(const Location& a, const Location& b) {
   return numeric::finite(2 * radius * std::atan2(std::sqrt(h), std::sqrt(1 - h)));
 }
 }  // namespace
-json::object graph_geolocation(const Graph& graph, const json::object& args, const std::string&,
-                               int, Work& work) {
+json::object graph_geolocation(const Graph& graph, const json::object& args, const std::string& backend,
+                               int device, Work& work) {
   using namespace family_util;
   using namespace numeric;
   fields(args,
@@ -37,16 +38,23 @@ json::object graph_geolocation(const Graph& graph, const json::object& args, con
   require(!graph.directed(), "Geodesic medoid propagation requires undirected input");
   require(!args.contains("training_definition") || args.at("training_definition").is_null(),
           "training_definition does not apply to spatial propagation");
+  const bool gunrock = backend == "gunrock";
   const auto method = object(args.at("method_definition"), "method_definition");
   fields(method,
          {"objective", "metric", "max_iterations", "tolerance_km", "self_loops", "parallel_edges",
-          "evaluation_locations"},
+          "evaluation_locations", "spatial_iterations"},
          {"objective"});
-  choice(method, "objective", "seed_location_medoid_energy", {"seed_location_medoid_energy"});
+  if (gunrock) {
+    choice(method, "objective", "gunrock_spatial_median", {"gunrock_spatial_median"});
+    if (method.contains("tolerance_km")) throw Failure("unsupported_input", "Gunrock exposes a spatial iteration limit only");
+  } else {
+    choice(method, "objective", "seed_location_medoid_energy", {"seed_location_medoid_energy"});
+    require(!method.contains("spatial_iterations"), "spatial_iterations applies to Gunrock only");
+  }
   choice(method, "metric", "haversine_km", {"haversine_km"});
   choice(method, "self_loops", "reject", {"reject"});
   choice(method, "parallel_edges", "sum", {"sum"});
-  const auto iterations = natural(method, "max_iterations", 100, 1);
+  const auto iterations = natural(method, "max_iterations", gunrock ? 1 : 100, 1);
   const auto tolerance =
       method.contains("tolerance_km") ? number(method.at("tolerance_km"), "tolerance_km") : 1e-6;
   require(tolerance >= 0, "tolerance_km must be nonnegative");
@@ -80,6 +88,121 @@ json::object graph_geolocation(const Graph& graph, const json::object& args, con
       neighbors[edge.u].emplace_back(edge.v, weight);
       neighbors[edge.v].emplace_back(edge.u, weight);
     }
+  auto render = [&](json::object summary, json::value converged, json::object diagnostics, std::size_t history_size) {
+    json::array locations, confidence;
+    for (VertexIndex v = 0; v < n; ++v) {
+      json::object row{{"vertex", id_json(graph.external_id(v))}, {"location", nullptr}},
+          dispersion{{"vertex", id_json(graph.external_id(v))},
+                     {"weighted_mean_neighbor_distance_km", nullptr},
+                     {"located_neighbor_count", neighbors[v].size()},
+                     {"fixed_seed", fixed && seeded[v]}};
+      if (assignment[v]) {
+        const auto& point = candidates[*assignment[v]];
+        row["location"] = json::object{{"latitude", point.latitude}, {"longitude", point.longitude}};
+        long double total = 0, cost = 0;
+        for (const auto& [u, weight] : neighbors[v]) {
+          work.tick();
+          if (!assignment[u]) throw Failure("correctness_mismatch", "Missing neighbor coordinate");
+          total += weight;
+          cost += weight * geodesic(point, candidates[*assignment[u]]);
+        }
+        if (total > 0) dispersion["weighted_mean_neighbor_distance_km"] = finite(cost / total);
+      } else
+        dispersion["located_neighbor_count"] = 0;
+      locations.push_back(row);
+      confidence.push_back(dispersion);
+    }
+    json::array errors;
+    std::set<VertexIndex> evaluated;
+    std::vector<double> values;
+    const auto raw_evaluation = method.contains("evaluation_locations")
+                                    ? method.at("evaluation_locations")
+                                    : json::value(json::array{});
+    require(raw_evaluation.is_array(), "evaluation_locations must be an array");
+    for (const auto& raw : raw_evaluation.as_array()) {
+      const auto row = object(raw, "evaluation location");
+      fields(row, {"vertex", "latitude", "longitude"}, {"vertex", "latitude", "longitude"});
+      const auto v = graph.dense_index(external_id(row.at("vertex")));
+      require(!seeded[v] && evaluated.insert(v).second,
+              "Evaluation vertices must be distinct and excluded from seeds");
+      const auto truth = location(row);
+      json::object error{{"vertex", row.at("vertex")}, {"geodesic_error_km", nullptr}};
+      if (assignment[v]) {
+        const auto distance = geodesic(candidates[*assignment[v]], truth);
+        values.push_back(distance);
+        error["geodesic_error_km"] = distance;
+      }
+      errors.push_back(error);
+    }
+    long double mean = 0;
+    for (double v : values) mean += v;
+    std::sort(values.begin(), values.end());
+    const auto median = values.empty() ? 0
+                        : values.size() % 2
+                            ? values[values.size() / 2]
+                            : (values[values.size() / 2 - 1] + values[values.size() / 2]) / 2;
+    json::object metrics{
+        {"held_out_count", errors.size()},
+        {"resolved_count", values.size()},
+        {"mean_geodesic_error_km",
+         values.empty() ? json::value(nullptr) : json::value(finite(mean / values.size()))},
+        {"median_geodesic_error_km", values.empty() ? json::value(nullptr) : json::value(median)},
+        {"errors", errors}};
+    work.output(2 * n + history_size + errors.size());
+    auto parameters = args;
+    parameters["hold_seeds_fixed"] = fixed;
+    parameters["training_definition"] = nullptr;
+    auto result = output(parameters,
+        {{"locations", locations}, {"confidence", confidence}, {"converged", converged},
+         {"evaluation_metrics", metrics}, {"propagation_summary", std::move(summary)}},
+        {{"locations", result_port("vertex_locations", locations)},
+         {"confidence", result_port("vertex_confidence", confidence)}}, true, "heuristic");
+    diagnostics["seedless_components"] = "unresolved";
+    diagnostics["confidence_interpretation"] = "neighbor dispersion, without probability calibration";
+    diagnostics["held_out_locations_used_for_fitting"] = false;
+    result["diagnostics"] = std::move(diagnostics);
+    return result;
+  };
+
+  if (gunrock) {
+    GunrockOptions options;
+    options.iterations = iterations;
+    options.spatial = natural(method, "spatial_iterations", 1000, 1);
+    if (!fixed || options.iterations > graphmine_gunrock::max_geo_iterations ||
+        options.spatial > graphmine_gunrock::max_geo_iterations || seed_vertices.empty())
+      throw Failure("unsupported_input", "Gunrock geolocation requires fixed seeds and iteration parameters in 1..1000");
+    const auto input = weighted_graph(graph, true, true, "sum", "outgoing", work);
+    // Unknown locations are updated in place by the original GPU code. Only
+    // admit independent unknown vertices so every read sees a fixed seed.
+    for (VertexIndex u = 0; u < n; ++u)
+      for (const auto& arc : input.rows[u])
+        if (arc.weight != 1 || (!seeded[u] && !seeded[arc.target]))
+          throw Failure("unsupported_input", "Gunrock requires unit strengths and no adjacent unknown locations");
+    for (const auto v : seed_vertices) {
+      const auto& point = candidates[*assignment[v]];
+      options.seeds.push_back({v, point.latitude, point.longitude});
+    }
+    const auto raw = gunrock_call(input, "geo", device, work, options);
+    for (VertexIndex v = 0; v < n; ++v) {
+      const auto flag = raw.values[3 * v];
+      const auto lat = raw.values[3 * v + 1], lon = raw.values[3 * v + 2];
+      if (flag != (seeded[v] || !neighbors[v].empty()) || std::abs(lat) > 90 || std::abs(lon) > 360)
+        throw Failure("correctness_mismatch", "Gunrock returned an invalid coordinate or resolution flag");
+      if (seeded[v]) {
+        const auto& fixed_point = candidates[*assignment[v]];
+        if (lat != static_cast<float>(fixed_point.latitude) || lon != static_cast<float>(fixed_point.longitude))
+          throw Failure("correctness_mismatch", "Gunrock changed a fixed location");
+      } else if (flag) {
+        assignment[v] = candidates.size();
+        candidates.push_back({lat, std::remainder(lon, 360.)});
+      }
+    }
+    return render({{"objective", "gunrock_spatial_median"}, {"completed_iterations", raw.steps},
+                   {"spatial_iterations", options.spatial}, {"earth_radius_km", 6371.0088},
+                   {"global_optimum_claimed", false}}, nullptr,
+                  {{"method", "gunrock::geo::run"}, {"arithmetic", "upstream_float32"},
+                   {"termination", "fixed outer iterations, upstream spatial convergence unreported"}}, 0);
+  }
   std::vector<Vertices> components;
   std::vector<std::size_t> component_of(n, SIZE_MAX);
   std::vector<std::vector<std::size_t>> choices;
@@ -169,92 +292,12 @@ json::object graph_geolocation(const Graph& graph, const json::object& args, con
       break;
     }
   }
-  json::array locations, confidence;
-  for (VertexIndex v = 0; v < n; ++v) {
-    json::object row{{"vertex", id_json(graph.external_id(v))}, {"location", nullptr}},
-        dispersion{{"vertex", id_json(graph.external_id(v))},
-                   {"weighted_mean_neighbor_distance_km", nullptr},
-                   {"located_neighbor_count", neighbors[v].size()},
-                   {"fixed_seed", fixed && seeded[v]}};
-    if (assignment[v]) {
-      const auto& point = candidates[*assignment[v]];
-      row["location"] = json::object{{"latitude", point.latitude}, {"longitude", point.longitude}};
-      long double total = 0, cost = 0;
-      for (const auto& [u, weight] : neighbors[v]) {
-        work.tick();
-        total += weight;
-        cost += weight * distances(*assignment[v], *assignment[u]);
-      }
-      if (total > 0) dispersion["weighted_mean_neighbor_distance_km"] = finite(cost / total);
-    } else
-      dispersion["located_neighbor_count"] = 0;
-    locations.push_back(row);
-    confidence.push_back(dispersion);
-  }
-  json::array errors;
-  std::set<VertexIndex> evaluated;
-  std::vector<double> values;
-  const auto raw_evaluation = method.contains("evaluation_locations")
-                                  ? method.at("evaluation_locations")
-                                  : json::value(json::array{});
-  require(raw_evaluation.is_array(), "evaluation_locations must be an array");
-  for (const auto& raw : raw_evaluation.as_array()) {
-    const auto row = object(raw, "evaluation location");
-    fields(row, {"vertex", "latitude", "longitude"}, {"vertex", "latitude", "longitude"});
-    const auto v = graph.dense_index(external_id(row.at("vertex")));
-    require(!seeded[v] && evaluated.insert(v).second,
-            "Evaluation vertices must be distinct and excluded from seeds");
-    const auto truth = location(row);
-    json::object error{{"vertex", row.at("vertex")}, {"geodesic_error_km", nullptr}};
-    if (assignment[v]) {
-      const auto distance = geodesic(candidates[*assignment[v]], truth);
-      values.push_back(distance);
-      error["geodesic_error_km"] = distance;
-    }
-    errors.push_back(error);
-  }
-  long double mean = 0;
-  for (double v : values) mean += v;
-  std::sort(values.begin(), values.end());
-  const auto median = values.empty() ? 0
-                      : values.size() % 2
-                          ? values[values.size() / 2]
-                          : (values[values.size() / 2 - 1] + values[values.size() / 2]) / 2;
-  json::object metrics{
-      {"held_out_count", errors.size()},
-      {"resolved_count", values.size()},
-      {"mean_geodesic_error_km",
-       values.empty() ? json::value(nullptr) : json::value(finite(mean / values.size()))},
-      {"median_geodesic_error_km", values.empty() ? json::value(nullptr) : json::value(median)},
-      {"errors", errors}};
-  work.output(2 * n + history.size() + errors.size());
-  auto parameters = args;
-  parameters["hold_seeds_fixed"] = fixed;
-  parameters["training_definition"] = nullptr;
-  auto result =
-      output(parameters,
-             {{"locations", locations},
-              {"confidence", confidence},
-              {"converged", converged},
-              {"evaluation_metrics", metrics},
-              {"propagation_summary",
-               {{"objective",
-                 "sum of positive edge weight times spherical geodesic distance; coordinates "
-                 "restricted to seed locations in the same positive-weight component"},
-                {"attained_energy_weighted_km", history.back()},
-                {"energy_history", learning::array(history)},
-                {"completed_iterations", completed},
-                {"maximum_coordinate_change_km", maximum_change},
-                {"earth_radius_km", 6371.0088},
-                {"global_optimum_claimed", false}}}},
-             {{"locations", result_port("vertex_locations", locations)},
-              {"confidence", result_port("vertex_confidence", confidence)}},
-             true, "heuristic");
-  result["diagnostics"] = json::object{
-      {"method", "sequential discrete geodesic median coordinate descent"},
-      {"seedless_components", "unresolved"},
-      {"confidence_interpretation", "neighbor dispersion; not a calibrated probability"},
-      {"held_out_locations_used_for_fitting", false}};
-  return result;
+  return render({{"objective",
+                   "sum of positive edge weight times spherical geodesic distance; coordinates "
+                   "restricted to seed locations in the same positive-weight component"},
+                 {"attained_energy_weighted_km", history.back()}, {"energy_history", learning::array(history)},
+                 {"completed_iterations", completed}, {"maximum_coordinate_change_km", maximum_change},
+                 {"earth_radius_km", 6371.0088}, {"global_optimum_claimed", false}},
+                converged, {{"method", "sequential discrete geodesic median coordinate descent"}}, history.size());
 }
 }  // namespace graphmine::runtime

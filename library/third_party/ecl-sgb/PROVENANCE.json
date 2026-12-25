@@ -1,0 +1,13 @@
+{
+  "source_url": "https://github.com/burtscher/ECL-SGB",
+  "commit": "230b2e8b7e82a39e7e627424a77ae724f7f8a92c",
+  "archive_url": "https://codeload.github.com/burtscher/ECL-SGB/tar.gz/230b2e8b7e82a39e7e627424a77ae724f7f8a92c",
+  "archive_sha256": "93a21d9ea90b0efa7198d6b7dd6dc75af2a4a08c986985e591c65931f2815bfb",
+  "snapshot": "problems/_sources/ecl_sgb-230b2e8b7e82",
+  "license": "BSD-3-Clause",
+  "license_file": "library/third_party/ecl-sgb/LICENSE",
+  "entrypoint": "main, one sample with markTreeEdges, calcPathSigns and processCycles",
+  "scope": "One original GPU tree with checked edge signs and spanning certificate. Exact balance decision or explicit approximate frustration with additive gap bound. Undirected input, 2..1024 vertices, at most 65536 normalized edges.",
+  "normalization": "Signed simple undirected edges with positive bridges between components, discarded before scoring. Exact costs remain in the adapter.",
+  "patches": []
+}

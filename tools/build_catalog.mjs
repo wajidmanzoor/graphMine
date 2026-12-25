@@ -18,6 +18,7 @@ const backendRegistry = readJson("catalog/backend_registry.json");
 const artifactSources = readJson("catalog/artifact_sources.json");
 const expansion = readJson("catalog/expansion_profiles.json");
 const repairs = readJson("catalog/repaired_profiles.json");
+const unifiedBackends = readJson("catalog/algo.json");
 const expansionScreening = readJson(expansion.screening_source);
 const validationResults = readJson(
   "validation/gpu_correctness/results/results.json",
@@ -28,9 +29,9 @@ const graphSchema = readJson("problems/graph_input.schema.json");
 
 const problemDirectories = fs
   .readdirSync(path.join(repositoryRoot, "problems"), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^\d{2}_/.test(entry.name))
+  .filter((entry) => entry.isDirectory() && /^\d{2,}_/.test(entry.name))
   .map((entry) => entry.name)
-  .sort();
+  .sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10));
 
 const problemSources = problemDirectories.map((directory) => {
   const source = `problems/${directory}/problem.json`;
@@ -468,6 +469,7 @@ const catalog = {
   purpose:
     "Topic-first context for mapping a user request to a formal graph topic, a validated GraphMine problem, a backend, parameters, and optional outputs.",
   source_of_truth: {
+    unified_backends: "catalog/algo.json",
     problem_contracts:
       "Each problems/*/problem.json object is embedded exactly and remains authoritative for semantics, inputs, outputs, validation rules, and edge cases.",
     runtime_contract: "graphmine_manifest.json",
@@ -481,6 +483,8 @@ const catalog = {
     regeneration_command: "node tools/build_catalog.mjs",
   },
   scope: {
+    unified_problem_count: Object.keys(unifiedBackends).length,
+    unified_backend_count: Object.values(unifiedBackends).reduce((n, backends) => n + Object.keys(backends).length, 0),
     catalog_topic_count: topics.length,
     library_supported_topic_count: supportedProblems.length,
     library_unsupported_topic_count: topics.length - supportedProblems.length,
@@ -617,10 +621,16 @@ const catalog = {
 assert(topics.length > 0 && problems.length > 0, "Catalog must not be empty");
 assert.equal(supportedProblems.length, runtimeManifest.scope.topic_count);
 assert.equal(problems.length, runtimeManifest.scope.runnable_problem_count);
-assert.equal(problems.length, backendRegistry.problem_count);
+assert.equal(registryProblems.size, backendRegistry.problem_count);
 assert.equal(validatedBackendCount, runtimeManifest.scope.validated_backend_count);
-assert.equal(validatedBackendCount, backendRegistry.validated_backend_count);
-assert.deepEqual(new Set(registryProblems.keys()), new Set(problems.map((problem) => problem.id)));
+assert.equal(backendRegistry.problems.reduce((count, problem) =>
+  count + problem.backends.filter((backend) => backend.validated).length, 0),
+  backendRegistry.validated_backend_count);
+// Registry records also cover native-runtime extensions. The legacy C++ class
+// manifest remains authoritative for its own installed classes and reports.
+const legacyIds = new Set(problems.map((problem) => problem.id));
+for (const id of registryProblems.keys())
+  assert(legacyIds.has(id) || unifiedBackends[id], `Unregistered runtime problem: ${id}`);
 assert.equal(
   Object.keys(topicIndex).length,
   topics.length,

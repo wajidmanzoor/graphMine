@@ -1,0 +1,85 @@
+{
+  "faiss_pin": "07979b10e64d39a611196483f103b2d7b349b5f7",
+  "platform": "Linux x86_64, CUDA 12, RAPIDS 26.06",
+  "build_recipe": "upstream/conda/faiss-gpu-cuvs/meta.yaml",
+  "patches": [
+    "patches/offline-rapids.patch"
+  ],
+  "changes": "Replace the upstream network bootstrap with explicit CUDA architectures and offline RAPIDS imports in a scratch copy. No solver changes.",
+  "dependencies": {
+    "libcuvs": {
+      "wheel": "libcuvs_cu12-26.6.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "index": "https://pypi.nvidia.com",
+      "wheel_sha256": "2a853e70a2577a86dca0ad6a1605702dc5d8a02857f117d344a36229bbbfaf25",
+      "license_path": "gpu-licenses/libcuvs/LICENSE",
+      "license_sha256": "756005f963846334943e8bfc08ef98cd254257d8467ac7a7ffd42a1be262f442",
+      "commit": "2bd7cd71d31e39eb9ee00c2a250085a1afb84977",
+      "file_sha256": {
+        "GIT_COMMIT": "df33451d9351d7653676defc9795b0515ea2bcfc81e478eceef561f00a02b5af",
+        "VERSION": "534c1ac024095043db7938e51649195008db51c0305f8c2b29f2cfe84b56dce1",
+        "lib64/libcuvs.so": "293356ee67d08253c36817f155b6e412736aa034c25ad715274e034a8ad29665",
+        "lib64/libcuvs_c.so": "5816ea20b32b0e1e07f922878cc322a8e6b55eda3c173a8f1da12e6e4d8cf60d"
+      },
+      "header_count": 76,
+      "headers_sha256": "31115f0770f5fa9bf4ec4798cd8aa23a7c6f6d3d287a76d8bf830e33c8c4422a"
+    },
+    "libraft": {
+      "wheel": "libraft_cu12-26.6.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "index": "https://pypi.nvidia.com",
+      "wheel_sha256": "5e383580fc5246d3dd4436e2c05e267329dc58e30a82ec778e05128bfb1e8575",
+      "license_path": "gpu-licenses/libraft/LICENSE",
+      "license_sha256": "756005f963846334943e8bfc08ef98cd254257d8467ac7a7ffd42a1be262f442",
+      "commit": "4f467df524788ab627b3f4959c9936c43300370b",
+      "file_sha256": {
+        "GIT_COMMIT": "e708ae50dd87000414a47d64cf628e1d9839ce665a62271be85b27cb05fdae67",
+        "VERSION": "534c1ac024095043db7938e51649195008db51c0305f8c2b29f2cfe84b56dce1",
+        "lib64/libraft.so": "24fca10130f1be051b489b64cafe095af1f417684735e8489b15e0e2bf5aa694"
+      },
+      "header_count": 2649,
+      "headers_sha256": "a7c8d9a016f940906611e420f24c45606206538bff221d7d8d8a9c420576a688"
+    },
+    "librmm": {
+      "wheel": "librmm_cu12-26.6.0-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "index": "https://pypi.nvidia.com",
+      "wheel_sha256": "be0e1879633992b57c4e8c9c8df82419bc5a557029ce5b2aecad5d68743c7fe4",
+      "license_path": "gpu-licenses/librmm/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "commit": "871841839b94c67a61c8ed0d31feecfd92a07156",
+      "file_sha256": {
+        "GIT_COMMIT": "7c16bf1cb401883ed7683f497ec147a5c3069b444a0a8a61db76f1f8d65a3c51",
+        "VERSION": "534c1ac024095043db7938e51649195008db51c0305f8c2b29f2cfe84b56dce1",
+        "lib64/librmm.so": "83da9cb430b957ed7cc9143178ba54bd5ed5fb96f32bc02e50177eb77f090586"
+      },
+      "header_count": 2343,
+      "headers_sha256": "b78ca61484c448973813fe2ae1f71bf575bcf604f7010e1eaa4b1c3a707b063c"
+    },
+    "libkvikio": {
+      "wheel": "libkvikio_cu12-26.6.0-py3-none-manylinux_2_28_x86_64.whl",
+      "index": "https://pypi.nvidia.com",
+      "wheel_sha256": "934b1f8cc1ef11e967f6d93b835d8bbdd24bba30366a3ba51cf200a9b8a711f7",
+      "license_path": "gpu-licenses/libkvikio/LICENSE",
+      "license_sha256": "e180a98d609b60c90c4055b8ec95eca2b64b39a3fde7b1f098fea81d6dbf9e03",
+      "commit": "5eb6c5d8b6e544cead3bdc336516927adb12612a",
+      "file_sha256": {
+        "GIT_COMMIT": "b015401153ab5375f4daccb68efed0259f0649f01892bb8998d14ffbeb63efba",
+        "VERSION": "534c1ac024095043db7938e51649195008db51c0305f8c2b29f2cfe84b56dce1",
+        "lib64/libkvikio.so": "b3b601a69f88939f9bc0ed7942094ba90405c73dc330fc4d0534ec4b009a608a"
+      },
+      "header_count": 72,
+      "headers_sha256": "5df9bc0170188d4e27ae898a07790e6a2cee5e0d9aa11591e91f0dede7536101"
+    },
+    "rapids_logger": {
+      "wheel": "rapids_logger-0.2.3-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "index": "https://pypi.org/simple",
+      "wheel_sha256": "7fe67ef4049c5d8ba6154746325dcf7cc0f327f0efa8f2611fc8f64e67510f60",
+      "license_path": "gpu-licenses/rapids_logger/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "file_sha256": {
+        "VERSION": "5d248a7354b4bb0398626902fdfb34c4a49625be71f71de27fd340e6c3b85e4c",
+        "lib64/librapids_logger.so": "df3f261a1bd3bf10e4634eb8970f153812c526a7e0b26c16932b6ee85dc51e12"
+      },
+      "header_count": 2,
+      "headers_sha256": "f11c0a7af052ab6dcdab80a399732ecb58a674b63314dedbdbb618b304f94d87"
+    }
+  }
+}

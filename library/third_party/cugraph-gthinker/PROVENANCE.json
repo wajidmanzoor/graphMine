@@ -1,0 +1,26 @@
+{
+  "upstream": "git@github.com:yanlab19870714/cugraph-gthinker.git",
+  "commit": "5cd7e8af7b4873c6c9b102dd322387c3ab2e4f3e",
+  "source_form": "private git submodule; source is not republished in GraphMine",
+  "s2": "private submodule approved by user",
+  "s3": "user approved inclusion on 2026-12-06 after gate and review-list explanation",
+  "license": "Apache-2.0 at fork root. Keep NOASSERTION for the private profiles, including unresolved embedded source terms.",
+  "license_path": "upstream/LICENSE",
+  "license_sha256": "063672caf44c3db40901b3bae61f3e7174fe5777fbb550edc92ada2ad8d62877",
+  "license_review": "docs-internal/extension/private_fork_review.json",
+  "patches": [],
+  "entrypoints": {
+    "cuplex": "cugraph::detail::kplex::count",
+    "fastqc": [
+      "cugraph::detail::mqc::fqc_search",
+      "cugraph::detail::mqc::finish_result"
+    ],
+    "gthinker-mce": "cugraph::maximal_clique_enumerator_t::next_batch",
+    "quickplus": "cugraph::maximal_quasi_cliques (QUICK, GPU_ONLY)"
+  },
+  "build_review": "Unchanged private submodule. CuPlex and FastQC use RAPIDS 26.10 RMM and RAFT. With GRAPHMINE_WITH_GTHINKER_ENUMERATION only, the worker links the public libcugraph C++ dependency in SOURCE_LOCK.json for shared graph primitives. Its graph_view.hpp matches the private header byte for byte. No private source is bundled.",
+  "enumeration_scope": {
+    "gthinker-mce": "Explicit hybrid CPU and GPU enumeration on the undirected simple projection of at most 24 vertices. Read original vertex batches and check membership equality against bounded native enumeration before applying the result limit. Worker scheduling can assign all nontrivial results to one processor.",
+    "quickplus": "Explicit Quick+ GPU search on at most 16 vertices. Require gamma in [0.5,1], maximal_only=true, minimum_size>=2 and no restrictive upper bound. Reject threshold rounding differences and incomplete filtering. Verify all memberships with bounded exact enumeration."
+  }
+}

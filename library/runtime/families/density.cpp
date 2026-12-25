@@ -82,6 +82,75 @@ Vertices closure_density(std::size_t n, const std::vector<Term>& terms, Work& wo
     ratio = value / best.size();
   }
 }
+// The upstream scalar uses an exclusive reverse scan. Recover the exact
+// denominator's suffix and score its induced edges under GraphMine semantics.
+json::object gbbs_density(const Graph& graph, const json::object& args, Work& work) {
+  using namespace family_util;
+  fields(args, {"clique_order", "minimum_vertices", "weight_mode", "solution_quality"});
+  const auto n = graph.vertex_count();
+  if (graph.directed() || n < 1 || n > 4096 ||
+      natural(args, "clique_order", 2, 2) != 2 || natural(args, "minimum_vertices", 1, 1) != 1 ||
+      choice(args, "weight_mode", "unweighted", {"unweighted", "edge_weight"}) != "unweighted" ||
+      choice(args, "solution_quality", "exact", {"exact", "approximate"}) != "approximate")
+    throw Failure("unsupported_input", "GBBS Charikar requires 1..4096 undirected vertices, unweighted edges, clique_order=2, minimum_vertices=1 and explicit approximate quality");
+  const auto normalized = edges(graph, density_unweighted, work);
+  if (normalized.size() > 131072)
+    throw Failure("unsupported_input", "GBBS supports at most 131072 normalized edges");
+  json::array pairs;
+  for (const auto& e : normalized) pairs.push_back(json::array{e.u, e.v});
+  const auto reply = gbbs_call(n, pairs, false, false, "densest-subgraph", {}, work);
+  const auto& trace = reply.at("order").as_array();
+  const auto pos = uint(reply.at("position"), "GBBS winning position");
+  if (trace.size() != n || pos >= n)
+    throw Failure("backend_failure", "GBBS omitted the density witness");
+  std::vector<std::size_t> rank(n, n), degree(n), forward(n);
+  Vertices subset;
+  for (std::size_t i = 0; i < n; ++i) {
+    const auto v = uint(trace[i], "GBBS vertex");
+    if (v >= n || rank[v] != n)
+      throw Failure("backend_failure", "Invalid GBBS peeling permutation");
+    rank[v] = i;
+    if (i >= pos) subset.push_back(v);
+  }
+  std::size_t induced = 0, exclusive = 0;
+  for (const auto& e : normalized) {
+    work.tick();
+    ++degree[e.u];
+    ++degree[e.v];
+    ++forward[rank[e.u] < rank[e.v] ? e.u : e.v];
+    const auto first = std::min(rank[e.u], rank[e.v]);
+    induced += first >= pos;
+    exclusive += first > pos;
+  }
+  const double score = reply.at("score").to_number<double>();
+  if (score != static_cast<double>(2 * exclusive) / subset.size())
+    throw Failure("backend_failure", "GBBS density trace disagrees with returned score");
+  // In any induced subgraph, summing forward degrees in the given order
+  // counts every edge once. Half the maximum degree is a second upper bound.
+  const Exact upper = std::min(Exact(*std::max_element(forward.begin(), forward.end())),
+                               Exact(*std::max_element(degree.begin(), degree.end())) / 2);
+  const Exact value = Exact(induced) / subset.size();
+  if (2 * value < upper)
+    throw Failure("unsupported_input", "The original GBBS selection did not certify a factor of two");
+  work.output(subset.size());
+  std::sort(subset.begin(), subset.end());
+  const auto selected = ids(graph, subset);
+  json::object data{{"vertices", selected}, {"optimal", upper == value}, {"clique_order", 2},
+                    {"clique_count", induced}};
+  exact_field(data, "density", value);
+  exact_field(data, "induced_edge_value", Exact(induced));
+  exact_field(data, "approximation_bound", value == 0 ? Exact(1) : Exact(upper / value));
+  auto result = output({{"clique_order", 2}, {"minimum_vertices", 1}, {"weight_mode", "unweighted"},
+                        {"solution_quality", "approximate"}}, data,
+                       {{"vertices", result_port("vertex_set", selected)}}, true, "approximate");
+  json::object diagnostics{{"solver", "gbbs::CharikarAppxDensestSubgraph"},
+                           {"upstream_exclusive_score", score}, {"peeling_position", pos},
+                           {"bound_kind", "multiplicative_upper_bound"}};
+  exact_field(diagnostics, "density_upper_bound", upper);
+  result["diagnostics"] = diagnostics;
+  return result;
+}
+
 json::object density(const Graph& graph, const json::object& args, Work& work, bool fixed) {
   require(!graph.directed(), "Density requires an undirected graph");
   if (fixed)
@@ -152,16 +221,20 @@ json::object density(const Graph& graph, const json::object& args, Work& work, b
   return result;
 }
 }  // namespace
-json::object densest_subgraph(const Graph& graph, const json::object& args, const std::string&, int,
-                              Work& work) {
+json::object densest_subgraph(const Graph& graph, const json::object& args,
+                              const std::string& backend, int, Work& work) {
+  if (backend == "gbbs") return gbbs_density(graph, args, work);
   return density(graph, args, work, false);
 }
 json::object densest_k_subgraph(const Graph& graph, const json::object& args, const std::string&,
                                 int, Work& work) {
   return density(graph, args, work, true);
 }
-json::object quasi_cliques(const Graph& graph, const json::object& args, const std::string&, int,
+json::object private_quickplus(const Graph&, const json::object&, int, Work&);
+json::object quasi_cliques(const Graph& graph, const json::object& args, const std::string& backend, int device,
                            Work& work) {
+  if (backend == "quickplus") return private_quickplus(graph, args, device, work);
+  if (backend == "fastqc") return private_fastqc(graph,args,device,work);
   using namespace family_util;
   fields(args, {"gamma", "minimum_size", "maximum_size", "maximal_only"},
          {"gamma", "minimum_size"});

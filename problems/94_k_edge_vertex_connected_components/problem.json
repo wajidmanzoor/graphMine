@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "topic_id": "k_edge_vertex_connected_components",
+  "name": "Higher-order connected components",
+  "category": "connectivity",
+  "problem_statement": "Exact k-edge components or a Moody-White hierarchy of k-vertex components on simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex groups can overlap. The hierarchy returns all levels. Explicit local_kl mode returns the maximum spanning subgraph in which every edge has two edge-disjoint endpoint paths of length at most k. This mode checks all retained edges and rejects unverified cutoffs.",
+  "graph_input": {
+    "format": "canonical_edge_list_v1",
+    "schema_ref": "../graph_input.schema.json",
+    "cardinality": "single_graph",
+    "requirements": {
+      "direction": "undirected",
+      "weights": "ignored",
+      "timestamps": "ignored",
+      "vertex_attributes": "as_declared",
+      "edge_attributes": "as_declared"
+    },
+    "normalization": [
+      "Exact k-edge components or a Moody-White hierarchy of k-vertex components on simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex groups can overlap. The hierarchy returns all levels. Explicit local_kl mode returns the maximum spanning subgraph in which every edge has two edge-disjoint endpoint paths of length at most k. This mode checks all retained edges and rejects unverified cutoffs.",
+      "Preserve the distinction between integer and string external IDs; include isolates unless the selected upstream profile requires connected input."
+    ]
+  },
+  "problem_inputs": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "required": false,
+      "default": "edge",
+      "allowed_values": [
+        "edge",
+        "vertex",
+        "local_kl"
+      ],
+      "description": "mode"
+    },
+    {
+      "name": "k",
+      "type": "integer",
+      "required": false,
+      "default": 2,
+      "description": "k"
+    },
+    {
+      "name": "l",
+      "type": "integer",
+      "required": false,
+      "default": 2,
+      "description": "Two edge-disjoint endpoint paths per edge in local_kl mode."
+    }
+  ],
+  "required_outputs": [],
+  "optional_outputs": [
+    {
+      "name": "groups",
+      "type": "vertex_groups",
+      "description": "Typed vertex groups port for the selected mode."
+    },
+    {
+      "name": "graph",
+      "type": "graph",
+      "description": "Certified maximum locally (k,2)-connected spanning subgraph."
+    }
+  ],
+  "solution_semantics": {
+    "objective": "Vertices share a k-component if the selected pair connectivity is at least k. In local_kl mode, maximize retained edges with two edge-disjoint paths of length at most k per adjacent pair.",
+    "exactness": "exact",
+    "normalization": "Exact k-edge components or a Moody-White hierarchy of k-vertex components on simple undirected unweighted topology. Drop loops and collapse parallel edges. Vertex groups can overlap. The hierarchy returns all levels. Explicit local_kl mode returns the maximum spanning subgraph in which every edge has two edge-disjoint endpoint paths of length at most k. This mode checks all retained edges and rejects unverified cutoffs.",
+    "id_policy": "Original typed IDs are restored; explicitly synthetic derived vertices are documented by the selected mode."
+  },
+  "validation_rules": [
+    "Reject unsupported direction and parameter modes.",
+    "Validate through graphmine.run with an explicitly selected backend and independently computed fixture expectations.",
+    "Report approximation status and pinned upstream source provenance."
+  ],
+  "edge_cases": [
+    "Undefined mathematical quantities follow the null or error policy stated above.",
+    "Empty and disconnected inputs follow the selected upstream function domain.",
+    "Loop and parallel-edge policies are explicit in the problem statement."
+  ],
+  "evaluation_metrics": {
+    "correctness": [
+      "independent small fixture",
+      "typed external IDs",
+      "public API provenance"
+    ],
+    "performance": [
+      "wall time",
+      "peak memory"
+    ]
+  }
+}

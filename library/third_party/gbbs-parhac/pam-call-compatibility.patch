@@ -1,0 +1,42 @@
+--- a/PAM/include/pam/map.h
++++ b/PAM/include/pam/map.h
+@@ -146,6 +146,19 @@
+   template <class F>
+   static void foreach_seq(M m, const F& f) {
+     Tree::foreach_seq(m.get_root(), f);
++  }
++
++  // ParallelHAC expects a bool visitor. Preserve PAM's in-order traversal
++  // and stop invoking the callback on its first false result.
++  template<class F>
++  static void foreach_cond(M m, const F& f) {
++    bool visit = true;
++    foreach_seq(std::move(m), [&](const auto& e) { if (visit) visit = f(e); });
++  }
++
++  template<class Seq, class F>
++  static M keyed_multi_insert_sorted(M m, const Seq& entries, const F& f) {
++    return M(Tree::multi_insert_sorted(m.get_root(), entries.begin(), entries.size(), f));
+   }
+ 
+   // apply function f to all entries in the tree and flatten them to a sequence
+--- a/PAM/include/pam/map_ops.h
++++ b/PAM/include/pam/map_ops.h
+@@ -538,7 +538,16 @@
+     						  n-mid-dup, op, copy);});
+ 
+     node* r = GC::copy_if(b, copy, extra_ptr);
+-    if (dup) combine_values(r, A[mid], false, op); 
++    if (dup) {
++      // Forward the matching key for ParallelHAC's three-argument combiner.
++      if constexpr (std::is_invocable_v<const BinaryOp&, const K&, const V&, const V&>) {
++        combine_values(r, A[mid], false, [&](const V& old_value, const V& new_value) {
++          return op(bk, old_value, new_value);
++        });
++      } else {
++        combine_values(r, A[mid], false, op);
++      }
++    }
+     return Seq::node_join(P.first, P.second, r);
+   }
+ 

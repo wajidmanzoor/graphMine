@@ -3,7 +3,6 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import islice
 
-import networkx as nx
 
 from ..contracts import AlgorithmOutput
 from ..contracts import Parameter as P
@@ -19,6 +18,8 @@ from ..registry import register
     parameters={"source_vertex": P("vertex_id", required=True)},
 )
 def widest(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if any("weight" not in e for e in graph.to_canonical()["edges"]):
         raise GraphMineError("Widest paths require a capacity on every edge")
     g = graph.to_networkx(
@@ -76,6 +77,8 @@ def widest(graph, args, work, backend="networkx"):
     },
 )
 def critical(graph, args, work, backend="networkx"):
+    import networkx as nx
+
     if not graph.directed:
         raise GraphMineError("Critical DAG paths require a directed graph")
     records = graph.to_canonical()["edges"]

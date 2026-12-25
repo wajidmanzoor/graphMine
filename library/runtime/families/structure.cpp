@@ -1,3 +1,6 @@
+#include "thirdparty/hornet_ktruss.hpp"
+#include "thirdparty/gbbs_ktruss.hpp"
+#include "thirdparty/fast_bcc.hpp"
 #include <algorithm>
 #include <map>
 #include <numeric>
@@ -108,7 +111,7 @@ json::array external(const Graph& graph, const std::vector<VertexIndex>& vertice
 }
 }  // namespace
 
-json::object biconnected(const Graph& graph, const json::object& args, const std::string&, int,
+json::object biconnected(const Graph& graph, const json::object& args, const std::string& backend, int device,
                          Work& work) {
   fields(args, {});
   require(!graph.directed(), "Biconnected blocks require an undirected graph");
@@ -122,7 +125,10 @@ json::object biconnected(const Graph& graph, const json::object& args, const std
   std::vector<std::vector<std::size_t>> blocks;
   std::vector<std::size_t> bridges;
   std::vector<VertexIndex> isolated;
-  // Iterative Tarjan traversal has no host recursion-depth dependence.
+  const bool use_fast_bcc = backend == "fast-bcc-on-gpus";
+  std::vector<std::vector<std::size_t>> gpu_blocks;
+  if (use_fast_bcc) gpu_blocks = fast_bcc(input, device, work);
+  // Iterative Tarjan traversal also certifies the optional GPU decomposition.
   for (VertexIndex root = 0; root < n; ++root) {
     work.tick();
     if (discovered[root]) continue;
@@ -176,6 +182,26 @@ json::object biconnected(const Graph& graph, const json::object& args, const std
       }
     }
     require(edge_stack.empty(), "Native block decomposition left unassigned edges");
+  }
+  if (use_fast_bcc) {
+    std::sort(blocks.begin(), blocks.end());
+    if (blocks != gpu_blocks)
+      throw Failure("backend_failure", "Fast-BCC edge blocks disagree with Tarjan verification");
+    blocks = std::move(gpu_blocks);
+    // Derive the remaining outputs from the validated GPU blocks themselves.
+    std::vector<unsigned> membership(n);
+    bridges.clear();
+    for (const auto& block : blocks) {
+      if (block.size() == 1) bridges.push_back(block.front());
+      std::set<VertexIndex> members;
+      for (const auto e : block) {
+        work.tick();
+        members.insert(input.pairs[e].first);
+        members.insert(input.pairs[e].second);
+      }
+      for (auto v : members) ++membership[v];
+    }
+    for (VertexIndex v = 0; v < n; ++v) cut[v] = membership[v] > 1;
   }
   std::vector<VertexIndex> articulation;
   for (VertexIndex v = 0; v < n; ++v)
@@ -273,6 +299,20 @@ json::object truss(const Graph& graph, const json::object& args, const std::stri
           }
       });
     }
+  } else if (backend == "hornet-ktruss") {
+    values = hornet_ktruss(graph.vertex_count(), input.pairs, device, work);
+  } else if (backend == "gbbs") {
+    values = gbbs_ktruss(graph.vertex_count(), input.pairs, work);
+  } else if(backend=="lagraph") {
+    if(graph.vertex_count()>512 || input.pairs.size()>100000)
+      throw Failure("unsupported_input","LAGraph AllKTruss is bounded to 512 vertices and 100000 simple edges");
+    work.tick(graph.vertex_count()*input.pairs.size());
+    const auto normalized=weighted_graph(graph,false,false,"collapse","outgoing",work);
+    const auto rows=lagraph_call(normalized,false,"truss",{},work).at("edges").as_array();
+    std::map<std::pair<VertexIndex,VertexIndex>,std::uint32_t> numbers;
+    for(const auto& value:rows){const auto& row=value.as_array();numbers[{uint(row[0],"source"),uint(row[1],"target")}]=uint(row[2],"truss number");}
+    require(numbers.size()==input.pairs.size(),"LAGraph omitted normalized truss edges");
+    for(std::size_t e=0;e<input.pairs.size();++e)values[e]=numbers.at(input.pairs[e]);
   } else {
     values =
         cugraph_truss_numbers(weighted_graph(graph, false, false, "collapse", "outgoing", work),
@@ -285,7 +325,7 @@ json::object truss(const Graph& graph, const json::object& args, const std::stri
   for (std::size_t e = 0; e < input.pairs.size(); ++e) {
     work.tick();
     require(values[e] >= 2 && values[e] <= std::max<std::size_t>(2, graph.vertex_count()),
-            "Invalid GPU truss number");
+            "Invalid truss number");
     auto row = input.row(graph, e);
     row["truss_number"] = values[e];
     rows.push_back(row);

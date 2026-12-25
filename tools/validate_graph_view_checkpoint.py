@@ -85,7 +85,8 @@ def main():
     assert not admission["verification_issues"], admission["verification_issues"]
     admitted = [op["id"] for op in admission["problems"]
                 if any(b["id"] == "cpp" and b["verified"] for b in op["backends"])]
-    assert len(admitted) == 82, admitted
+    expected_cpp = {p for p, backends in json.loads((ROOT / "catalog/algo.json").read_text()).items() if "cpp" in backends}
+    assert set(admitted) == expected_cpp, admitted
     assert sha(build / "libgraphmine_runtime.so") == binary_before
     tests = {}
     for name in ("ctest", "native-cpu", "native-original-cpu", "python-bindings-cpu", "evidence-gate", "agent-capabilities"):

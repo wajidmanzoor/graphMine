@@ -42,7 +42,7 @@
       "name": "method_definition",
       "type": "object",
       "required": true,
-      "description": "Propagation objective, geographic metric, confidence thresholds and stopping conditions."
+      "description": "Specify a spatial objective with its controls or coordinate_regression with a haversine metric. Optional evaluation_locations provide held-out labels."
     },
     {
       "name": "hold_seeds_fixed",
@@ -56,7 +56,7 @@
       "type": "object_or_null",
       "required": false,
       "default": null,
-      "description": "Required for supervised_graph_learning: architecture, features, training/validation/test vertex split, target coordinate normalization, optimizer and stopping rule."
+      "description": "For supervised_graph_learning specify architecture, degree_one_hot features, disjoint train, validation and test vertices, train_minmax target scaling, Adam learning rate, seed and fixed epoch count. Seed locations cover only training vertices."
     }
   ],
   "required_outputs": [
@@ -79,7 +79,7 @@
   "optional_outputs": [],
   "solution_semantics": {
     "objective": "Optimize the explicitly declared geographic propagation objective or supervised geographic regression loss.",
-    "exactness": "Estimates are model-dependent; graph layout coordinates are not geographic predictions.",
+    "exactness": "Estimates depend on the specified model. Supervised profiles use only graph degrees as features and train on this graph. The fixed epoch count provides no convergence or accuracy guarantee.",
     "duplicate_policy": "Output identities refer to the normalized input; any multiplicities must follow the declared task.",
     "ordering": "No output order or choice among equally valid optima is required unless specified by an input."
   },

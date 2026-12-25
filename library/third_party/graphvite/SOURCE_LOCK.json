@@ -1,0 +1,30 @@
+{
+  "commit": "5aad6dcc5e6318396a13d1c6a05f44a833b9c3bc",
+  "archive_sha256": "a51393f2713780ae788fe37126e998880cb1525ae6ea8ce3f21169ba5e319706",
+  "files": {
+    "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "include/base/alias_table.cuh": "f7a0669bf91a9f47907f322c0afbe6bac5affad895a6c6ab5c36f9adeb676617",
+    "include/base/memory.h": "2edaf9324d4dc34a400f76a29c8b13fafb03417e1542edd9dc4b3a9cf321dd29",
+    "include/base/vector.h": "9a602b89ccacb196f88491e417812b5099c369910459eb7ff287d052ba80c233",
+    "include/core/graph.h": "1bf7305a5962ffe762522f5dd4cd95319b7e8ccb452313b7ce1d6e81e344d30d",
+    "include/core/optimizer.h": "0db347ffca0e78ec96f83f7b62c3aa63058763322aba335f6c358dd9fec887e9",
+    "include/core/solver.h": "963c66c0d4d0d4fb035ebde07d54fb59ec6fc669708bc2e60c9c95425114aab0",
+    "include/instance/gpu/graph.cuh": "7fa86ec41d59b7f69686fc60dcac0a21131e2240b55f3e159f6948439b9d74e3",
+    "include/instance/graph.cuh": "bb3cb8e98ad0289d90df59630bf636d1cc961ff260e15b54a723c94d4b6dee6c",
+    "include/instance/model/graph.h": "54cdf18c7e5f20f78c4ac20d5571a5b990bb75dbb7f391d0c04069645e664351",
+    "include/util/common.h": "58decda8c6c332e4f38489d9cfaa557c1add739ea90fa917de69c27efaf6cf2f",
+    "include/util/debug.h": "3f2fcf1f80e30d4bf1a377a9001a7cc9c8524be23d2d3a2ccdd5bb58c9f7b5a8",
+    "include/util/gpu.cuh": "c10c5ddb6ebddb17dd8d4894fae89e407e4392647271d01b9e8142472f506382",
+    "include/util/io.h": "d36e29b637417388ed033a6ebf3b31ad66ad6df47b6df82c5882f5809eb250b4",
+    "include/util/math.h": "3f69c49e3c6e570e88c3e27d7ecef500eefd536b0a80b36dc8814c40396a8a23",
+    "include/util/time.h": "4c426f88d629e508c0a2c7b3c13d4d0fa37e9790815f5ff586147f9a7a3b3198"
+  },
+  "glog": {
+    "version": "0.6.0",
+    "url": "https://codeload.github.com/google/glog/tar.gz/refs/tags/v0.6.0",
+    "sha256": "8a83bf982f37bb70825df71a9709fa90ea9f4447fb3c099e1d720a439d88bad6",
+    "notice_sha256": "0fc497129c5c69ff6f22da6933c7e4aaef082fde8437fd57680c2780100772a4"
+  },
+  "patch_sha256": "ec6ff741dcf2b077912e603851940309918fea878707ed34eb5012a1e7b41a26",
+  "patched_source_sha256": "9f47a220243843edcdf6540747f5ab53cf4e61cefa25af3e74581282164b3059"
+}
